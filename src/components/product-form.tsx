@@ -1,5 +1,6 @@
 "use client";
 
+import { keepValues } from "@/components/use-keep-form";
 import { useActionState, useState } from "react";
 import { saveProduct } from "@/app/actions/products";
 import type { Dictionary } from "@/lib/i18n";
@@ -44,7 +45,7 @@ export function ProductForm({
   const [attrs, setAttrs] = useState(values.attributes.length ? values.attributes : [{ key: "", value: "" }]);
 
   return (
-    <form action={action} className="space-y-6">
+    <form onSubmit={keepValues(action)} className="space-y-6">
       <input type="hidden" name="lang" value={lang} />
       {values.id && <input type="hidden" name="productId" value={values.id} />}
       {state.error && (

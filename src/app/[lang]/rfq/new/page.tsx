@@ -1,0 +1,48 @@
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { RfqForm } from "@/components/rfq-forms";
+import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
+import { getProductBySlug } from "@/lib/queries";
+import { formOptions, requireCompany } from "@/lib/seller";
+import { site } from "@/config/site";
+
+export default async function NewRfqPage({ params, searchParams }: PageProps<"/[lang]/rfq/new">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
+  return (
+    <div className="mx-auto max-w-3xl">
+      <h1 className="text-2xl font-bold">{dict.rfqForm.titleNew}</h1>
+      <p className="mb-6 mt-1 text-slate-600">{dict.rfqForm.subtitle}</p>
+      <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-slate-200" />}>
+        <NewRfq lang={lang} dict={dict} searchParams={searchParams} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function NewRfq({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/rfq/new">["searchParams"] }) {
+  const { company, user } = await requireCompany(lang);
+  const sp = await searchParams;
+  const product = typeof sp.product === "string" ? await getProductBySlug(sp.product) : null;
+  const { categories, countries } = await formOptions(lang);
+  return (
+    <RfqForm
+      lang={lang}
+      t={dict.rfqForm}
+      formats={dict.rfq.format}
+      categories={categories}
+      countries={countries}
+      currencies={site.currencies}
+      initial={{
+        title: product ? t(product.name, lang) : "",
+        categoryId: product?.categoryId ?? "",
+        productId: product?.id,
+        quantity: product ? String(product.moq) : "",
+        unit: product?.unit ?? "t",
+        destCountry: company.country,
+        currency: user.currency ?? site.defaultCurrency,
+      }}
+    />
+  );
+}

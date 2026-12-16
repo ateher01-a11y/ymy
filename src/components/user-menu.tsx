@@ -18,6 +18,7 @@ export async function UserMenu({ lang, dict }: { lang: Locale; dict: Dictionary 
   const company = user.memberships[0]?.company;
   return (
     <>
+      <Link href={`/${lang}/account/deals`} className="text-slate-600 hover:text-blue-700">{dict.nav.deals}</Link>
       <Link href={`/${lang}/account`} className="font-medium text-slate-700 hover:text-blue-700">
         {company?.name ?? user.name}
       </Link>
