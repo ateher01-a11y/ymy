@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { addDocument, advanceDeal, cancelDeal, disputeDeal, postMessage, resolveDispute, updateCosts } from "@/app/actions/deal";
+import { confirmPayment, recordPayment } from "@/app/actions/payments";
 import { db } from "@/lib/db";
+import { canAdvance, canCancel, canDispute, costsEditable, dealTotal, FLOW, nextStatus } from "@/lib/deal";
 import { getDictionary, hasLocale } from "@/lib/i18n";
-import { formatMoney } from "@/lib/money";
+import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { requireCompany } from "@/lib/seller";
 
 export default function DealPage({ params }: PageProps<"/[lang]/deals/[id]">) {
@@ -14,30 +17,200 @@ export default function DealPage({ params }: PageProps<"/[lang]/deals/[id]">) {
   );
 }
 
+const card = "rounded-lg border border-slate-200 bg-white p-5";
+const input = "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm";
+const DOC_KINDS = ["CONTRACT", "INVOICE", "PACKING_LIST", "BILL_OF_LADING", "CERTIFICATE", "CUSTOMS", "INSPECTION", "OTHER"] as const;
+
 async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["params"] }) {
   const { lang, id } = await params;
   if (!hasLocale(lang)) notFound();
   const [dict, { company }] = await Promise.all([getDictionary(lang), requireCompany(lang)]);
-  const d = await db.deal.findUnique({ where: { id }, include: { buyer: true, seller: true, rfq: true } });
+  const d = await db.deal.findUnique({
+    where: { id },
+    include: {
+      buyer: true,
+      seller: true,
+      rfq: true,
+      bookings: { include: { offer: { include: { carrier: true } } } },
+      payments: { orderBy: { createdAt: "asc" } },
+      documents: { include: { company: true }, orderBy: { createdAt: "asc" } },
+      messages: { include: { user: true, company: true }, orderBy: { createdAt: "asc" } },
+      events: { include: { user: true }, orderBy: { createdAt: "desc" } },
+    },
+  });
   if (!d || (d.buyerId !== company.id && d.sellerId !== company.id)) notFound();
   const t = dict.deal;
-  const total = Number(d.goodsTotal) + Number(d.freight ?? 0) + Number(d.duties ?? 0);
+  const side = d.buyerId === company.id ? "buyer" : "seller";
+  const total = dealTotal(d);
+  const paid = d.payments.filter((p) => p.status === "CONFIRMED").reduce((s, p) => s + Number(p.amount), 0);
+  const next = nextStatus(d.status);
+  const stage = FLOW.indexOf(d.status === "DISPUTE" ? "PAYMENT" : d.status);
+  const hidden = (
+    <>
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="dealId" value={d.id} />
+    </>
+  );
+  // Event notes are "key|details"; free text (dispute reasons) has no key.
+  const noteText = (note: string) => {
+    const [key, rest] = note.includes("|") ? note.split("|", 2) : ["", note];
+    const label = t.events[key as keyof typeof t.events];
+    return label ? `${label} ${rest}` : rest;
+  };
+  const when = (x: Date) => new Intl.DateTimeFormat(lang, { dateStyle: "short", timeStyle: "short" }).format(x);
+
   return (
     <div className="space-y-6">
-      <header className="rounded-lg border border-slate-200 bg-white p-6">
-        <span className="rounded bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">{t.status[d.status]}</span>
-        <h1 className="mt-2 text-2xl font-bold">{t.title}: {d.rfq?.title}</h1>
-        <div className="mt-1 text-sm text-slate-600">{t.seller}: {d.seller.name} · {t.buyer}: {d.buyer.name} · {d.incoterm}</div>
-        {d.rfq && <Link href={`/${lang}/rfq/${d.rfq.id}`} className="mt-2 inline-block text-sm text-blue-700">{t.fromTender} →</Link>}
+      <header className={card}>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className={`rounded px-2 py-0.5 font-medium ${d.status === "DISPUTE" ? "bg-red-100 text-red-700" : "bg-blue-50 text-blue-700"}`}>{t.status[d.status]}</span>
+          <span className="text-slate-500">{t.opened} {when(d.createdAt)}</span>
+        </div>
+        <h1 className="mt-2 text-2xl font-bold">{d.rfq?.title ?? t.title}</h1>
+        <div className="mt-1 text-sm text-slate-600">
+          {t.seller}: <Link className="hover:underline" href={`/${lang}/companies/${d.seller.id}`}>{d.seller.name}</Link> ({countryName(d.seller.country, lang)}) ·{" "}
+          {t.buyer}: <Link className="hover:underline" href={`/${lang}/companies/${d.buyer.id}`}>{d.buyer.name}</Link> ({countryName(d.buyer.country, lang)}) · {d.incoterm}
+          {d.rfq && <> · <Link href={`/${lang}/rfq/${d.rfq.id}`} className="text-blue-700">{t.fromTender}</Link></>}
+        </div>
+        {/* Stage tracker */}
+        <ol className="mt-5 grid grid-cols-7 gap-1 text-center text-[11px]">
+          {FLOW.map((s, i) => (
+            <li key={s} className={`rounded px-1 py-2 ${i < stage || d.status === "CLOSED" ? "bg-emerald-600 text-white" : i === stage ? "bg-blue-700 text-white" : "bg-slate-100 text-slate-500"}`}>
+              {t.status[s]}
+            </li>
+          ))}
+        </ol>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          {next && canAdvance(d.status, side) && (
+            <form action={advanceDeal}>{hidden}<button className="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">{t.next[d.status as keyof typeof t.next]} →</button></form>
+          )}
+          {next && !canAdvance(d.status, side) && d.status !== "DISPUTE" && <span className="text-sm text-slate-500">{t.waiting}: {t.next[d.status as keyof typeof t.next]}</span>}
+          {d.status === "DISPUTE" && (
+            <form action={resolveDispute}>{hidden}<button className="rounded-md border border-slate-300 px-3 py-2 text-sm">{t.resolve}</button></form>
+          )}
+          {canDispute(d.status) && (
+            <details className="text-sm">
+              <summary className="cursor-pointer text-red-700">{t.dispute}</summary>
+              <form action={disputeDeal} className="mt-2 flex gap-2">{hidden}<input name="note" required placeholder={t.disputeNote} className={input} /><button className="rounded-md bg-red-700 px-3 py-2 text-white">{t.dispute}</button></form>
+            </details>
+          )}
+          {canCancel(d.status) && (
+            <form action={cancelDeal}>{hidden}<button className="text-sm text-slate-500 hover:text-red-700 hover:underline">{t.cancel}</button></form>
+          )}
+        </div>
       </header>
-      <section className="max-w-md rounded-lg border border-slate-200 bg-white p-6 text-sm">
-        <dl className="space-y-2">
-          <div className="flex justify-between"><dt>{t.goods}</dt><dd>{formatMoney(d.goodsTotal, d.currency, lang)}</dd></div>
-          <div className="flex justify-between"><dt>{t.freight}</dt><dd>{d.freight ? formatMoney(d.freight, d.currency, lang) : "—"}</dd></div>
-          <div className="flex justify-between"><dt>{t.duties}</dt><dd>{d.duties ? formatMoney(d.duties, d.currency, lang) : "—"}</dd></div>
-          <div className="flex justify-between border-t border-slate-200 pt-2 font-semibold"><dt>{t.total}</dt><dd>{formatMoney(total, d.currency, lang)}</dd></div>
-        </dl>
-      </section>
+
+      <div className="grid gap-6 lg:grid-cols-3">
+        <div className="space-y-6 lg:col-span-2">
+          <section className={card}>
+            <h2 className="mb-3 font-semibold">{t.messages}</h2>
+            <div className="max-h-96 space-y-3 overflow-y-auto">
+              {d.messages.length === 0 && <p className="text-sm text-slate-500">{t.noMessages}</p>}
+              {d.messages.map((m) => (
+                <div key={m.id} className={`max-w-[85%] rounded-lg px-3 py-2 text-sm ${m.companyId === company.id ? "ms-auto bg-blue-50" : "bg-slate-100"}`}>
+                  <div className="text-[11px] text-slate-500">{m.company.name} · {m.user.name} · {when(m.createdAt)}</div>
+                  <div className="whitespace-pre-line">{m.body}</div>
+                </div>
+              ))}
+            </div>
+            <form action={postMessage} className="mt-3 flex gap-2">
+              {hidden}
+              <textarea name="body" required rows={2} placeholder={t.write} aria-label={t.write} className={input} />
+              <button className="self-end rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white">{t.send}</button>
+            </form>
+          </section>
+
+          <section className={card}>
+            <h2 className="mb-3 font-semibold">{t.documents}</h2>
+            {d.documents.length === 0 && <p className="text-sm text-slate-500">{t.noDocuments}</p>}
+            <ul className="space-y-1 text-sm">
+              {d.documents.map((doc) => (
+                <li key={doc.id} className="flex flex-wrap justify-between gap-2 border-b border-slate-100 py-1">
+                  <span><span className="text-slate-500">{t.docKind[doc.kind]}:</span> <a href={doc.url} target="_blank" rel="noopener noreferrer nofollow" className="text-blue-700 hover:underline">{doc.title}</a></span>
+                  <span className="text-xs text-slate-500">{doc.company.name} · {when(doc.createdAt)}</span>
+                </li>
+              ))}
+            </ul>
+            <form action={addDocument} className="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_1.5fr_auto]">
+              {hidden}
+              <select name="kind" aria-label={t.documents} className={input}>{DOC_KINDS.map((k) => <option key={k} value={k}>{t.docKind[k]}</option>)}</select>
+              <input name="title" required placeholder={t.docTitle} aria-label={t.docTitle} className={input} />
+              <input name="url" type="url" required placeholder={t.docUrl} aria-label={t.docUrl} className={input} />
+              <button className="rounded-md border border-slate-300 px-3 py-2 text-sm">{t.addDoc}</button>
+            </form>
+          </section>
+
+          <section className={card}>
+            <h2 className="mb-3 font-semibold">{t.history}</h2>
+            <ul className="space-y-1 text-xs text-slate-600">
+              {d.events.map((e) => (
+                <li key={e.id}>{when(e.createdAt)} · {e.user?.name ?? "—"} · {e.status ? t.status[e.status] : ""}{e.note ? ` ${noteText(e.note)}` : ""}</li>
+              ))}
+              <li>{when(d.createdAt)} · {t.status.NEGOTIATION}</li>
+            </ul>
+          </section>
+        </div>
+
+        <aside className="space-y-6">
+          <section className={`${card} text-sm`}>
+            <h2 className="mb-3 font-semibold">{t.costs}</h2>
+            <dl className="space-y-2">
+              <div className="flex justify-between"><dt>{t.goods}</dt><dd>{formatMoney(d.goodsTotal, d.currency, lang)}</dd></div>
+              <div className="flex justify-between"><dt>{t.freight}</dt><dd>{d.freight ? formatMoney(d.freight, d.currency, lang) : "—"}</dd></div>
+              <div className="flex justify-between"><dt>{t.duties}</dt><dd>{d.duties ? formatMoney(d.duties, d.currency, lang) : "—"}</dd></div>
+              <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-semibold"><dt>{t.total}</dt><dd>{formatMoney(total, d.currency, lang)}</dd></div>
+              <div className="flex justify-between text-emerald-700"><dt>{t.paid}</dt><dd>{formatMoney(paid, d.currency, lang)}</dd></div>
+              <div className="flex justify-between"><dt>{t.due}</dt><dd>{formatMoney(Math.max(total - paid, 0), d.currency, lang)}</dd></div>
+            </dl>
+            {costsEditable(d.status) && (
+              <details className="mt-3">
+                <summary className="cursor-pointer text-blue-700">{t.editCosts}</summary>
+                <form action={updateCosts} className="mt-2 space-y-2">
+                  {hidden}
+                  <label className="block">{t.freight}, {d.currency}<input name="freight" type="number" min="0" step="any" defaultValue={d.freight ? String(d.freight) : ""} className={input} /></label>
+                  <label className="block">{t.duties}, {d.currency}<input name="duties" type="number" min="0" step="any" defaultValue={d.duties ? String(d.duties) : ""} className={input} /></label>
+                  <p className="text-xs text-slate-500">{t.costsHint}</p>
+                  <button className="rounded-md border border-slate-300 px-3 py-1.5">{t.save}</button>
+                </form>
+              </details>
+            )}
+          </section>
+
+          <section className={`${card} text-sm`}>
+            <h2 className="mb-3 font-semibold">{t.payments}</h2>
+            {d.payments.length === 0 && <p className="text-slate-500">{t.noPayments}</p>}
+            {d.payments.map((p) => (
+              <div key={p.id} className="border-b border-slate-100 py-2">
+                <div className="flex justify-between"><span className="font-medium">{formatMoney(p.amount, p.currency, lang)}</span><span className="text-xs">{t.paymentStatus[p.status]}</span></div>
+                <div className="text-xs text-slate-500">{p.provider}{p.reference ? ` · ${p.reference}` : ""} · {when(p.createdAt)}</div>
+                {side === "seller" && p.status === "PENDING" && p.provider === "manual" && (
+                  <form action={confirmPayment} className="mt-1">{hidden}<input type="hidden" name="paymentId" value={p.id} /><button className="rounded bg-emerald-700 px-2 py-1 text-xs font-semibold text-white">{t.confirmReceipt}</button></form>
+                )}
+              </div>
+            ))}
+            {side === "buyer" && !["CLOSED", "CANCELLED"].includes(d.status) && total - paid > 0.005 && (
+              <form action={recordPayment} className="mt-3 space-y-2">
+                {hidden}
+                <label className="block">{t.amount}, {d.currency}<input name="amount" type="number" min="0" step="any" required defaultValue={Math.max(total - paid, 0).toFixed(2)} className={input} /></label>
+                <input name="reference" placeholder={t.reference} aria-label={t.reference} className={input} />
+                <button className="w-full rounded-md bg-blue-700 px-3 py-2 font-semibold text-white">{t.record}</button>
+              </form>
+            )}
+          </section>
+
+          <section className={`${card} text-sm`}>
+            <h2 className="mb-3 font-semibold">{t.logistics}</h2>
+            {d.bookings.length === 0 && <p className="text-slate-500">{t.noLogistics}</p>}
+            {d.bookings.map((b) => (
+              <Link key={b.id} href={`/${lang}/logistics/${b.offerId}`} className="block border-b border-slate-100 py-2 hover:bg-slate-50">
+                <div className="font-medium">{b.offer.origin} → {b.offer.destination}</div>
+                <div className="text-xs text-slate-500">{b.offer.carrier.name} · {formatNumber(b.quantity, lang)} {b.offer.capacityUnit} · {formatMoney(Number(b.price) * Number(b.quantity), b.offer.currency, lang)} · {dict.offerPage.status[b.status]}</div>
+              </Link>
+            ))}
+            <Link href={`/${lang}/logistics?to=${d.buyer.country}`} className="mt-2 inline-block text-blue-700">{t.findTransport} →</Link>
+          </section>
+        </aside>
+      </div>
     </div>
   );
 }
