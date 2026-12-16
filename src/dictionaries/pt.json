@@ -252,7 +252,13 @@
     "unitWeight": "Peso de uma unidade, kg",
     "unitWeightHint": "Usado para estimar a entrega de peças, m, m², m³ e outras unidades. Toneladas e kg são calculados automaticamente.",
     "unitVolume": "Volume de uma unidade, m³",
-    "unitVolumeHint": "Com embalagem. Para a entrega: carga leve e volumosa paga por volume, não por peso."
+    "unitVolumeHint": "Com embalagem. Para a entrega: carga leve e volumosa paga por volume, não por peso.",
+    "hsCode": "Código SH (alfândega)",
+    "hsCodeHint": "4–10 dígitos, ex. 7208. Liga análogos e estatísticas do país.",
+    "capacityMonth": "Capacidade por mês",
+    "capacityMonthHint": "Quanto pode produzir ou enviar por mês, em unidades do produto.",
+    "capacityMax": "Ampliável até, por mês",
+    "capacityRamp": "Dias para ampliar"
   },
   "myProducts": {
     "title": "Meus produtos",
@@ -1620,5 +1626,47 @@
       "teu": "Contêiner 20 pés (TEU): mar {sea} ₽, ferrovia {rail} ₽, caminhão {road} ₽ por TEU·km; manuseio portuário {port} ₽ por TEU em cada ponta.",
       "speed": "km por dia"
     }
+  },
+  "production": {
+    "capacity": "Capacidade",
+    "perMonth": "{n} {unit}/mês",
+    "upTo": "(até {n})",
+    "scaleUp": "Ampliável até",
+    "rampIn": "em {n} dias",
+    "title": "Produção em {country}",
+    "exportGroup": "Exportação do grupo «{group}» (SH {hs})",
+    "exportOf": "exportação de {country}, {year}",
+    "rank": "{rank}º lugar no mundo entre {n} países",
+    "share": "{p}% das exportações mundiais",
+    "noCountryData": "Sem dados de exportação de {country} neste grupo.",
+    "topExporters": "Maiores exportadores",
+    "source": "Fonte:",
+    "world": "mundo",
+    "usdBn": "{n} bi $",
+    "usdM": "{n} mi $",
+    "onPlatform": "No YMY",
+    "producersIn": "Produtores em {country}",
+    "producersWorld": "Produtores no mundo",
+    "countries": "{n} países",
+    "capacityIn": "A capacidade deles",
+    "capacityWorld": "Capacidade de todos os produtores",
+    "platformNote": "Calculado a partir dos cartões de produtores da plataforma (por ora dados demo).",
+    "analogs": "Análogos de outros produtores e países",
+    "companyTitle": "Capacidade de produção",
+    "colProduct": "Produto",
+    "colStock": "Disponível agora",
+    "colMonth": "Por mês",
+    "colMax": "Ampliável até",
+    "colRamp": "Prazo de ampliação",
+    "days": "{n} dias"
+  },
+  "supplierListing": {
+    "search": "Pesquisar nos produtos do fornecedor",
+    "sortCapacity": "maior capacidade primeiro",
+    "sortStock": "maior estoque primeiro",
+    "sortName": "por nome",
+    "apply": "Mostrar",
+    "shown": "Mostrando {from}–{to} de {n}",
+    "perPage": "Por página"
   }
 }

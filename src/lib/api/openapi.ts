@@ -46,7 +46,7 @@ export function openapi(baseUrl: string) {
             category: { type: "string" }, brand: { type: ["string", "null"] }, origin: { type: "string", description: "ISO country" },
             unit: { type: "string" }, currency: { type: "string" }, moq: { type: "number" }, leadTimeDays: { type: ["integer", "null"] },
             incoterms: { type: "array", items: { type: "string" } }, priceTiers: { type: "array", items: ref("PriceTier") },
-            stock: { type: ["number", "null"] }, stockUpdatedAt: { type: ["string", "null"], format: "date-time" }, published: { type: "boolean" },
+            stock: { type: ["number", "null"] }, stockUpdatedAt: { type: ["string", "null"], format: "date-time" }, hsCode: { type: ["string", "null"] }, capacityMonth: { type: ["number", "null"], description: "Units per month" }, capacityMaxMonth: { type: ["number", "null"], description: "Units per month after scaling up" }, capacityRampDays: { type: ["integer", "null"] }, published: { type: "boolean" },
           },
         },
         ProductInput: {
@@ -60,7 +60,7 @@ export function openapi(baseUrl: string) {
             incoterms: { type: "array", items: { type: "string", enum: ["EXW", "FCA", "FAS", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"] } },
             priceTiers: { type: "array", items: { type: "object", properties: { minQty: { type: "number" }, price: { type: "number" } } } },
             attributes: { type: "array", items: { type: "object", properties: { key: { type: "string" }, value: { type: "string" } } } },
-            certificates: { type: "array", items: { type: "string" } }, stock: { type: "number" }, published: { type: "boolean" },
+            certificates: { type: "array", items: { type: "string" } }, stock: { type: "number" }, hsCode: { type: "string", description: "HS code, 4–10 digits" }, capacityMonth: { type: "number" }, capacityMaxMonth: { type: "number" }, capacityRampDays: { type: "integer" }, published: { type: "boolean" },
           },
         },
         StockRow: {

@@ -5,7 +5,7 @@ import { OfferCard, VerifiedBadge } from "@/components/cards";
 import { getCurrentUser } from "@/lib/auth";
 import { getDictionary, hasLocale, t } from "@/lib/i18n";
 import { convert, countryName, formatMoney, formatNumber } from "@/lib/money";
-import { getBoughtTogether, getProductBySlug, getProductReviews, getRates, getRoutesFrom, getSimilar, isBestPrice } from "@/lib/queries";
+import { getBoughtTogether, getProductBySlug, getProductReviews, getRates, getRoutesFrom, getAnalogs, isBestPrice } from "@/lib/queries";
 import { site } from "@/config/site";
 import { addToCart, toggleFavorite } from "@/app/actions/cart";
 import { leaveProductReview, requestSample } from "@/app/actions/product-extras";
@@ -15,6 +15,7 @@ import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile"
 import { Stars, flag } from "@/components/site/blocks";
 import { SupplierTerms } from "@/components/site/supplier-terms";
 import { LandedBox } from "@/components/site/landed";
+import { CapacityRows, CountryProduction } from "@/components/site/production";
 
 type Params = PageProps<"/[lang]/products/[slug]">["params"];
 type SP = PageProps<"/[lang]/products/[slug]">["searchParams"];
@@ -40,7 +41,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
   const isOwner = !!user?.memberships.some((m) => m.companyId === p.companyId);
   if (!p.published && !isOwner) notFound();
   const [routes, favs, similar, together, best, reviews] = await Promise.all([
-    getRoutesFrom(p.originCountry), getFavoriteIds(), getSimilar(p), getBoughtTogether(p.id), isBestPrice(p), getProductReviews(p.id),
+    getRoutesFrom(p.originCountry), getFavoriteIds(), getAnalogs(p), getBoughtTogether(p.id), isBestPrice(p), getProductReviews(p.id),
   ]);
   const d = dict.product;
   const x = dict.productPage;
@@ -172,6 +173,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
                 </dd>
               </>
             )}
+            <CapacityRows p={p} lang={lang} dict={dict} />
             <dt className="text-muted">{d.incoterms}</dt><dd>{p.incoterms.join(", ")}</dd>
           </dl>
         </div>
@@ -209,6 +211,10 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
         )}
       </section>
 
+      <Suspense fallback={null}>
+        <CountryProduction p={p} lang={lang} dict={dict} />
+      </Suspense>
+
       <section id="supplier" className="scroll-mt-4">
         <Zagolovok title={x.tabs.supplier} href={`/${lang}/companies/${p.company.id}`} linkLabel={x.supplierPage} />
         <div className="grid gap-6 border border-line p-5 md:grid-cols-[1fr_2fr]">
@@ -243,7 +249,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
 
       {similar.length > 0 && (
         <section data-testid="similar">
-          <Zagolovok title={x.similar} href={`/${lang}/catalog?category=${p.category.slug}`} linkLabel={dict.site.showAll} />
+          <Zagolovok title={dict.production.analogs} href={p.hsCode ? `/${lang}/catalog?hs=${p.hsCode}` : `/${lang}/catalog?category=${p.category.slug}`} linkLabel={dict.site.showAll} />
           <TileRow>{similar.map((q) => <ProductTile key={q.id} p={q} lang={lang} dict={dict} fav={favs.has(q.id)} />)}</TileRow>
         </section>
       )}

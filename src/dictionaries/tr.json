@@ -252,7 +252,13 @@
     "unitWeight": "Bir birimin ağırlığı, kg",
     "unitWeightHint": "Adet, m, m², m³ ve diğer birimler için teslimat tahmininde kullanılır. Ton ve kg otomatik hesaplanır.",
     "unitVolume": "Bir birimin hacmi, m³",
-    "unitVolumeHint": "Ambalaj dahil. Teslimat için: hafif ve hacimli yük ağırlığa göre değil hacme göre ödenir."
+    "unitVolumeHint": "Ambalaj dahil. Teslimat için: hafif ve hacimli yük ağırlığa göre değil hacme göre ödenir.",
+    "hsCode": "GTİP kodu (gümrük)",
+    "hsCodeHint": "4–10 hane, ör. 7208. Benzer ürünleri ve ülke istatistiklerini bağlar.",
+    "capacityMonth": "Aylık kapasite",
+    "capacityMonthHint": "Ayda ürün biriminde ne kadar üretebilir veya sevk edebilirsiniz.",
+    "capacityMax": "Aylık artırılabilir",
+    "capacityRamp": "Artırma süresi (gün)"
   },
   "myProducts": {
     "title": "Ürünlerim",
@@ -1620,5 +1626,47 @@
       "teu": "20 ft konteyner (TEU): deniz {sea} ₽, demiryolu {rail} ₽, kamyon {road} ₽ / TEU·km; liman elleçleme her uçta TEU başına {port} ₽.",
       "speed": "Günlük km"
     }
+  },
+  "production": {
+    "capacity": "Kapasite",
+    "perMonth": "{n} {unit}/ay",
+    "upTo": "({n} adede kadar)",
+    "scaleUp": "Artırılabilir",
+    "rampIn": "{n} gün içinde",
+    "title": "{country} üretimi",
+    "exportGroup": "«{group}» grubu ihracatı (GTİP {hs})",
+    "exportOf": "{country} ihracatı, {year}",
+    "rank": "{n} ülke arasında dünyada {rank}. sıra",
+    "share": "dünya ihracatının %{p}'i",
+    "noCountryData": "{country} için bu grupta ihracat verisi yok.",
+    "topExporters": "En büyük ihracatçılar",
+    "source": "Kaynak:",
+    "world": "dünya",
+    "usdBn": "{n} milyar $",
+    "usdM": "{n} milyon $",
+    "onPlatform": "YMY'de",
+    "producersIn": "{country} üreticileri",
+    "producersWorld": "Dünyadaki üreticiler",
+    "countries": "{n} ülke",
+    "capacityIn": "Kapasiteleri",
+    "capacityWorld": "Tüm üreticilerin kapasitesi",
+    "platformNote": "Platformdaki üretici kartlarından hesaplanır (şimdilik demo veri).",
+    "analogs": "Diğer üretici ve ülkelerden benzer ürünler",
+    "companyTitle": "Üretim kapasitesi",
+    "colProduct": "Ürün",
+    "colStock": "Stokta",
+    "colMonth": "Aylık",
+    "colMax": "Artırılabilir",
+    "colRamp": "Artırma süresi",
+    "days": "{n} gün"
+  },
+  "supplierListing": {
+    "search": "Tedarikçinin ürünlerinde ara",
+    "sortCapacity": "önce yüksek kapasite",
+    "sortStock": "önce yüksek stok",
+    "sortName": "ada göre",
+    "apply": "Göster",
+    "shown": "{n} üründen {from}–{to}",
+    "perPage": "Sayfa başına"
   }
 }

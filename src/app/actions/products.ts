@@ -32,6 +32,10 @@ const productSchema = z.object({
   promoUntil: z.iso.date().optional(),
   unitWeightKg: z.coerce.number().positive().max(1e7).optional(),
   unitVolumeM3: z.coerce.number().positive().max(1e6).optional(),
+  hsCode: z.string().regex(/^\d{4,10}$/).optional(),
+  capacityMonth: z.coerce.number().positive().max(1e12).optional(),
+  capacityMaxMonth: z.coerce.number().positive().max(1e12).optional(),
+  capacityRampDays: z.coerce.number().int().min(0).max(1000).optional(),
   incoterms: z.array(z.enum(Incoterm)).min(1),
   tiers: z.array(z.object({ minQty: num, price: num })).min(1),
   attributes: z.array(z.object({ key: z.string().trim().min(1).max(80), value: z.string().trim().min(1).max(200) })),
@@ -83,6 +87,10 @@ function readForm(formData: FormData) {
     promoUntil: opt("promoUntil"),
     unitWeightKg: opt("unitWeightKg"),
     unitVolumeM3: opt("unitVolumeM3"),
+    hsCode: opt("hsCode"),
+    capacityMonth: opt("capacityMonth"),
+    capacityMaxMonth: opt("capacityMaxMonth"),
+    capacityRampDays: opt("capacityRampDays"),
     incoterms: all("incoterms"),
     tiers: tiersQty
       .map((q, i) => ({ minQty: q, price: tiersPrice[i] }))
@@ -139,6 +147,10 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
     promoPercent: d.promoPercent ?? null,
     unitWeightKg: d.unitWeightKg ? new Prisma.Decimal(d.unitWeightKg) : null,
     unitVolumeM3: d.unitVolumeM3 ? new Prisma.Decimal(d.unitVolumeM3) : null,
+    hsCode: d.hsCode ?? null,
+    capacityMonth: d.capacityMonth ? new Prisma.Decimal(d.capacityMonth) : null,
+    capacityMaxMonth: d.capacityMaxMonth ? new Prisma.Decimal(Math.max(d.capacityMaxMonth, d.capacityMonth ?? 0)) : null,
+    capacityRampDays: d.capacityRampDays ?? null,
     // The promotion runs through the whole last day.
     promoUntil: d.promoUntil && d.promoPercent ? new Date(`${d.promoUntil}T23:59:59Z`) : null,
     incoterms: d.incoterms,

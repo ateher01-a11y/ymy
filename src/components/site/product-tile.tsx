@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { LandedLine, ShipFrom } from "@/components/site/landed";
+import { CapacityLine } from "@/components/site/production";
 import type { Prisma } from "@prisma/client";
 import { t, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatMoney, formatNumber } from "@/lib/money";
@@ -64,6 +65,7 @@ export function ProductTile({ p, lang, dict, fav = false, to }: { p: P; lang: Lo
             {fromQty(best.minQty)} <span className="ms-1 text-slate-400">{best.incoterm}</span>
           </div>
           <ShipFrom p={p} lang={lang} dict={dict} className="mt-1 leading-4" />
+          <CapacityLine p={p} lang={lang} dict={dict} />
           <Suspense fallback={null}>
             <LandedLine p={p} price={applyPromo(Number(best.price), p)} lang={lang} dict={dict} to={to} />
           </Suspense>

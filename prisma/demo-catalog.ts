@@ -255,6 +255,44 @@ export async function applyDemoVolumes(db: PrismaClient) {
   return n;
 }
 
+/** Stable pseudo-random number 0…1 from a string (same product, same numbers on every deploy). */
+function unit01(id: string, salt: number) {
+  let h = 2166136261 ^ salt;
+  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
+  return ((h >>> 0) % 100000) / 100000;
+}
+
+/**
+ * One-off for existing data: HS code from the "HS / ТН ВЭД" attribute for every product, and for demo products
+ * a production capacity per month (tens to hundreds of minimum orders), how far it can grow and in how many days.
+ */
+export async function applyDemoCapacity(db: PrismaClient) {
+  const list = await db.product.findMany({
+    where: { OR: [{ hsCode: null }, { capacityMonth: null, company: { regScheme: "DEMO" } }] },
+    select: { id: true, hsCode: true, attributes: true, moq: true, capacityMonth: true, company: { select: { regScheme: true } } },
+  });
+  let n = 0;
+  for (const p of list) {
+    const data: Prisma.ProductUpdateInput = {};
+    if (!p.hsCode && Array.isArray(p.attributes)) {
+      const hs = (p.attributes as { key?: string; value?: string }[]).find((a) => /HS|ТН ВЭД/i.test(a.key ?? ""))?.value?.replace(/\D/g, "");
+      if (hs && hs.length >= 4) data.hsCode = hs.slice(0, 10);
+    }
+    if (p.capacityMonth == null && p.company.regScheme === "DEMO") {
+      const moq = Number(p.moq) || 1;
+      const month = Math.round(moq * (8 + unit01(p.id, 1) * 192));
+      data.capacityMonth = new Prisma.Decimal(month);
+      data.capacityMaxMonth = new Prisma.Decimal(Math.round(month * (1.2 + unit01(p.id, 2) * 1.8)));
+      data.capacityRampDays = 30 + Math.round(unit01(p.id, 3) * 5) * 30;
+    }
+    if (Object.keys(data).length) {
+      await db.product.update({ where: { id: p.id }, data });
+      n++;
+    }
+  }
+  return n;
+}
+
 export const DEMO_COMPANIES = COUNTRIES.reduce((n, c) => n + c.n, 0);
 
 export async function applyDemoCatalog(db: PrismaClient, perCompany = 10) {

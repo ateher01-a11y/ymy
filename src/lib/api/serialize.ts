@@ -22,6 +22,10 @@ export const productOut = (p: P) => ({
   certificates: p.certificates,
   stock: n(p.stock),
   stockUpdatedAt: p.stockUpdatedAt,
+  hsCode: p.hsCode,
+  capacityMonth: n(p.capacityMonth),
+  capacityMaxMonth: n(p.capacityMaxMonth),
+  capacityRampDays: p.capacityRampDays,
   published: p.published,
   updatedAt: p.updatedAt,
 });

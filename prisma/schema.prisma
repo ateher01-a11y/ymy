@@ -275,6 +275,12 @@ model Product {
   unitWeightKg   Decimal?   @db.Decimal(14, 3)
   // Volume of one unit in m³, for volume-based delivery charges (light, bulky goods).
   unitVolumeM3   Decimal?   @db.Decimal(14, 4)
+  // Customs commodity code (HS / ТН ВЭД): links analogues and country statistics.
+  hsCode         String?
+  // Production capacity in product units per month, how far it can grow and the days needed to get there.
+  capacityMonth    Decimal? @db.Decimal(18, 3)
+  capacityMaxMonth Decimal? @db.Decimal(18, 3)
+  capacityRampDays Int?
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
 
@@ -289,6 +295,7 @@ model Product {
 
   @@unique([companyId, sku])
   @@index([categoryId])
+  @@index([hsCode])
   @@index([companyId])
 }
 
