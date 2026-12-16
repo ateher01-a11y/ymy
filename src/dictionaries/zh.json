@@ -1001,7 +1001,8 @@
       "verified": "认证供应商",
       "safeDeal": "安全交易",
       "delivery": "配送",
-      "certified": "证书"
+      "certified": "证书",
+      "shipsFrom": "发货地"
     },
     "footer": {
       "phone": "8 800 222-04-86",

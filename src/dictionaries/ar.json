@@ -1001,7 +1001,8 @@
       "verified": "مورد موثّق",
       "safeDeal": "صفقة آمنة",
       "delivery": "التوصيل",
-      "certified": "الشهادات"
+      "certified": "الشهادات",
+      "shipsFrom": "الشحن من"
     },
     "footer": {
       "phone": "8 800 222-04-86",

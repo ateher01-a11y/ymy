@@ -1001,7 +1001,8 @@
       "verified": "Verified supplier",
       "safeDeal": "Safe deal",
       "delivery": "Delivery",
-      "certified": "Certificates"
+      "certified": "Certificates",
+      "shipsFrom": "Ships from"
     },
     "footer": {
       "phone": "8 800 222-04-86",
