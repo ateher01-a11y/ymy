@@ -1001,7 +1001,8 @@
       "verified": "Doğrulanmış tedarikçi",
       "safeDeal": "Güvenli işlem",
       "delivery": "Teslimat",
-      "certified": "Sertifikalar"
+      "certified": "Sertifikalar",
+      "shipsFrom": "Gönderim yeri"
     },
     "footer": {
       "phone": "8 800 222-04-86",

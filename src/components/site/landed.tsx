@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CITIES, cityName, originCity, type City } from "@/lib/geo";
 import { countryName, formatMoney } from "@/lib/money";
+import { flag } from "@/components/site/blocks";
 import { getDestination, landedEstimate, unitKg, type CalcLeg, type Estimate } from "@/lib/delivery";
 import { getRateCard } from "@/lib/rate-card";
 import { setDestination } from "@/app/actions/destination";
@@ -44,6 +45,22 @@ export async function RegionPicker({ lang, dict }: { lang: Locale; dict: Diction
 
 type Priced = Parameters<typeof landedEstimate>[0];
 
+/** Where the goods ship from: the supplier's city when it is in the country of origin, else the country's main hub. */
+export function shipFromCity(p: { originCountry: string; company?: { city?: string | null; country?: string } | null }) {
+  return originCity(p.originCountry, p.company?.country === p.originCountry ? p.company?.city : null);
+}
+
+/** "Ships from: 🇩🇪 Germany, Hamburg" — always shown under the price, with or without a delivery city. */
+export function ShipFrom({ p, lang, dict, className = "" }: { p: { originCountry: string; company?: { city?: string | null; country?: string } | null }; lang: Locale; dict: Dictionary; className?: string }) {
+  const c = shipFromCity(p);
+  const city = c && c.country === p.originCountry ? cityName(c, lang) : p.company?.country === p.originCountry ? p.company?.city : null;
+  return (
+    <div className={`text-xs text-slate-600 ${className}`} data-testid="ship-from">
+      {dict.site.card.shipsFrom}: <span className="font-medium text-slate-800">{flag(p.originCountry)} {countryName(p.originCountry, lang)}{city ? `, ${city}` : ""}</span>
+    </div>
+  );
+}
+
 export function modeLabel(e: Estimate, dict: Dictionary) {
   return dict.site.landed.modes[e.mode];
 }
@@ -71,7 +88,7 @@ export async function LandedBox({ p, price, incoterm, moq, lang, dict }: { p: Pr
   const l = dict.site.landed;
   const dest = await getDestination();
   const e = dest ? await landedEstimate(p) : null;
-  const from = originCity(p.originCountry, p.company?.country === p.originCountry ? p.company?.city : null);
+  const from = shipFromCity(p);
   const kg = unitKg(p.unit, p.unitWeightKg);
   const tonnes = kg ? Math.max(0.01, Math.round((kg * moq) / 10) / 100) : 1;
   const compare = from ? `/${lang}/freight?from=${from.id}${dest ? `&to=${dest.id}` : ""}&w=${tonnes}` : null;
@@ -86,6 +103,7 @@ export async function LandedBox({ p, price, incoterm, moq, lang, dict }: { p: Pr
         </AutoSubmitSelect>
         <noscript><button className="underline">OK</button></noscript>
       </form>
+      <ShipFrom p={p} lang={lang} dict={dict} className="mt-2" />
       {!dest && <p className="mt-2 text-xs text-muted">{l.chooseHint}</p>}
       {dest && !e && <p className="mt-2 text-xs text-muted">{l.onRequest.replace("{city}", cityName(dest, lang))}</p>}
       {e && (
