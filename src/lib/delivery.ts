@@ -6,6 +6,8 @@ import { db } from "@/lib/db";
 import { convert, type Rates } from "@/lib/money";
 import { getRates } from "@/lib/queries";
 import { cityById, distanceKm, LAND_NETWORK, originCity, type City } from "@/lib/geo";
+import { seaKm } from "@/lib/sea";
+import { portsNear } from "@/lib/freight";
 
 export const DEST_COOKIE = "ymy_dest";
 export type Mode = "ROAD" | "RAIL" | "SEA";
@@ -17,7 +19,7 @@ export type Mode = "ROAD" | "RAIL" | "SEA";
 export const TARIFFS: Record<Mode, { fixed: number; perKm: number; kmPerDay: number; extraDays: number; routeFactor: number }> = {
   ROAD: { fixed: 15, perKm: 0.09, kmPerDay: 600, extraDays: 1, routeFactor: 1.25 },
   RAIL: { fixed: 30, perKm: 0.045, kmPerDay: 450, extraDays: 4, routeFactor: 1.3 },
-  SEA: { fixed: 60, perKm: 0.012, kmPerDay: 550, extraDays: 10, routeFactor: 1.4 },
+  SEA: { fixed: 60, perKm: 0.012, kmPerDay: 550, extraDays: 4, routeFactor: 1.4 },
 };
 /** Payload of a 20-foot container, for carrier prices quoted per TEU. */
 const TEU_TONNES = 20;
@@ -87,6 +89,19 @@ export function estimateDelivery(
   }
   const mode = pickMode(from, to, km);
   const t = TARIFFS[mode];
+  if (mode === "SEA") {
+    // Road to the loading port, sea along shipping lanes, road from the port of discharge.
+    let best: { usd: number; days: number; km: number } | null = null;
+    for (const load of portsNear(from)) for (const disch of portsNear(to)) {
+      const sea = load.id === disch.id ? null : seaKm(load, disch);
+      if (sea == null) continue;
+      const road = [distanceKm(from, load), distanceKm(disch, to)].map((d) => d * TARIFFS.ROAD.routeFactor);
+      const usd = (t.fixed + sea * t.perKm + road.reduce((s, r) => s + (r > 0 ? TARIFFS.ROAD.fixed + r * TARIFFS.ROAD.perKm : 0), 0)) * tonnes;
+      const days = Math.ceil(sea / t.kmPerDay) + t.extraDays + road.reduce((s, r) => s + (r > 0 ? Math.ceil(r / TARIFFS.ROAD.kmPerDay) + 1 : 0), 0);
+      if (!best || usd < best.usd) best = { usd, days, km: sea + road[0] + road[1] };
+    }
+    if (best) return { perUnit: round(convert(best.usd, "USD", p.currency, rates)), currency: p.currency, days: best.days, mode, distance: Math.round(best.km), source: "tariff", city: to };
+  }
   const routeKm = km * t.routeFactor;
   const usd = from.id === to.id ? 0 : (t.fixed + routeKm * t.perKm) * tonnes;
   return {

@@ -119,7 +119,8 @@
     "found": "Bulunan seferler",
     "empty": "Uygun sefer yok. Taşıyıcılar her gün yenilerini ekliyor.",
     "auction": "Açık artırma",
-    "inactive": "Mevcut değil"
+    "inactive": "Mevcut değil",
+    "findDelivery": "Yük için taşıma bul"
   },
   "footer": {
     "demo": "Demo verilerle önizleme. Gösterilen tüm şirketler kurgusaldır.",
@@ -1439,6 +1440,68 @@
       },
       "done": "Tamamlandı",
       "reopen": "Yeniden aç"
+    }
+  },
+  "freight": {
+    "title": "Taşıma bul",
+    "subtitle": "Yükünüz için kapıdan kapıya deniz, demiryolu, karayolu ve hava seçeneklerini karşılaştırın: bağlı tüm navlun kaynaklarından fiyat, süre ve taşıyıcılar; yükler için uçak bileti araması gibi.",
+    "from": "Nereden (şehir veya liman)",
+    "to": "Nereye (şehir veya liman)",
+    "weight": "Ağırlık, t",
+    "volume": "Hacim, m³",
+    "kind": "Yük",
+    "kinds": {
+      "general": "Genel kargo",
+      "container": "Konteynerli",
+      "bulk": "Dökme",
+      "liquid": "Sıvı / tank"
+    },
+    "search": "Seçenekleri bul",
+    "hint": "Çıkış, varış ve yük ağırlığını seçin.",
+    "modes": {
+      "SEA": "Deniz",
+      "RAIL": "Demiryolu",
+      "ROAD": "Karayolu",
+      "AIR": "Hava"
+    },
+    "sorts": {
+      "optimal": "En uygun",
+      "cheap": "En ucuz",
+      "fast": "En hızlı"
+    },
+    "found": "{n} seçenek {from} → {to}",
+    "none": "Bu taşıma türleri için seçenek yok.",
+    "note": "Demo navlunlar mesafe, taşıma türü ve hacimsel ağırlığa göre referans tarifelerle hesaplanır; platformdaki taşıyıcılar hemen rezerve edilebilir. Dış kaynakların navlunları bağlandıkça görünür.",
+    "sources": "Navlun kaynakları",
+    "sourcesHint": "Her kaynak bir adaptördür: yeni taşıyıcı, borsa veya navlun API'si aramayı değiştirmeden eklenir.",
+    "platformSource": "YMY'deki taşıyıcılar",
+    "demoSource": "demo navlun",
+    "status": {
+      "connected": "bağlı",
+      "demo": "demo",
+      "planned": "planlanan"
+    },
+    "badges": {
+      "cheapest": "En ucuz",
+      "fastest": "En hızlı",
+      "optimal": "En uygun"
+    },
+    "km": "km",
+    "d": "gün",
+    "departs": "Kalkış",
+    "days": "kapıdan kapıya ~{n} gün",
+    "book": "Rezervasyon",
+    "demoRate": "Demo navlun",
+    "demoHint": "Bu kaynak bağlandığında rezervasyon açılır",
+    "compare": "Teslimat seçeneklerini karşılaştır",
+    "sourceNames": {
+      "demo-sea": "Demo: deniz hatları",
+      "demo-rail": "Demo: demiryolu operatörleri",
+      "demo-road": "Demo: karayolu yük borsası",
+      "demo-air": "Demo: hava kargo",
+      "lines": "Deniz hattı API'leri (spot navlun)",
+      "rzd": "RZD yük hizmetleri",
+      "port-spb": "Ortak liman, Sankt-Peterburg"
     }
   }
 }

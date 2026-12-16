@@ -119,7 +119,8 @@
     "found": "Trajets trouvés",
     "empty": "Aucun trajet ne correspond. Les transporteurs en ajoutent chaque jour.",
     "auction": "Enchère",
-    "inactive": "Indisponible"
+    "inactive": "Indisponible",
+    "findDelivery": "Trouver un transport pour la marchandise"
   },
   "footer": {
     "demo": "Aperçu avec des données de démonstration. Toutes les entreprises sont fictives.",
@@ -1439,6 +1440,68 @@
       },
       "done": "Traité",
       "reopen": "Rouvrir"
+    }
+  },
+  "freight": {
+    "title": "Trouver un transport",
+    "subtitle": "Comparez les options maritime, ferroviaire, routière et aérienne de porte à porte : prix, délai et transporteurs de toutes les sources de tarifs connectées, comme un comparateur de vols pour le fret.",
+    "from": "Départ (ville ou port)",
+    "to": "Arrivée (ville ou port)",
+    "weight": "Poids, t",
+    "volume": "Volume, m³",
+    "kind": "Marchandise",
+    "kinds": {
+      "general": "Marchandise générale",
+      "container": "En conteneur",
+      "bulk": "Vrac",
+      "liquid": "Liquide / citerne"
+    },
+    "search": "Trouver des options",
+    "hint": "Choisissez le départ, l'arrivée et le poids de la marchandise.",
+    "modes": {
+      "SEA": "Mer",
+      "RAIL": "Rail",
+      "ROAD": "Route",
+      "AIR": "Air"
+    },
+    "sorts": {
+      "optimal": "Optimales",
+      "cheap": "Moins chères",
+      "fast": "Plus rapides"
+    },
+    "found": "{n} options {from} → {to}",
+    "none": "Aucune option pour ces modes de transport.",
+    "note": "Les tarifs démo sont calculés selon des tarifs de référence par distance, mode et poids volumétrique ; les transporteurs de la plateforme se réservent immédiatement. Les tarifs des sources externes apparaîtront à leur connexion.",
+    "sources": "Sources de tarifs",
+    "sourcesHint": "Chaque source est un adaptateur : un nouveau transporteur, bourse ou API de tarifs s'ajoute sans modifier la recherche.",
+    "platformSource": "Transporteurs sur YMY",
+    "demoSource": "tarif démo",
+    "status": {
+      "connected": "connectée",
+      "demo": "démo",
+      "planned": "prévue"
+    },
+    "badges": {
+      "cheapest": "La moins chère",
+      "fastest": "La plus rapide",
+      "optimal": "Optimale"
+    },
+    "km": "km",
+    "d": "j",
+    "departs": "Départ",
+    "days": "~{n} jours de porte à porte",
+    "book": "Réserver",
+    "demoRate": "Tarif démo",
+    "demoHint": "La réservation sera possible une fois cette source connectée",
+    "compare": "Comparer les options de livraison",
+    "sourceNames": {
+      "demo-sea": "Démo : compagnies maritimes",
+      "demo-rail": "Démo : opérateurs ferroviaires",
+      "demo-road": "Démo : bourse de fret routier",
+      "demo-air": "Démo : fret aérien",
+      "lines": "API des compagnies maritimes (tarifs spot)",
+      "rzd": "Services fret RZD",
+      "port-spb": "Port partenaire, Saint-Pétersbourg"
     }
   }
 }

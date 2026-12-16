@@ -120,7 +120,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
 
           {p.priceTiers[0] && (
             <Suspense fallback={<div className="h-24 border border-line" />}>
-              <LandedBox p={p} price={applyPromo(Number(p.priceTiers[0].price), p)} incoterm={p.priceTiers[0].incoterm} lang={lang} dict={dict} />
+              <LandedBox p={p} price={applyPromo(Number(p.priceTiers[0].price), p)} incoterm={p.priceTiers[0].incoterm} moq={Number(p.moq)} lang={lang} dict={dict} />
             </Suspense>
           )}
 

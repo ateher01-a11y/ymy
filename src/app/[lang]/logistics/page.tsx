@@ -18,7 +18,10 @@ export default async function LogisticsPage({ params, searchParams }: PageProps<
           <h1 className="text-2xl font-bold">{dict.logistics.title}</h1>
           <p className="mb-6 mt-1 text-slate-600">{dict.logistics.subtitle}</p>
         </div>
+        <div className="flex flex-wrap gap-2">
+        <Link href={`/${lang}/freight`} className="rounded-md border border-blue-700 px-4 py-2 font-semibold text-blue-700 hover:bg-blue-50" data-testid="find-delivery">🔎 {dict.logistics.findDelivery}</Link>
         <Link href={`/${lang}/logistics/new`} className="rounded-md bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800">+ {dict.logistics.publish}</Link>
+        </div>
       </div>
       <Suspense fallback={<GridSkeleton />}>
         <List lang={lang} dict={dict} searchParams={searchParams} />

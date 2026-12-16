@@ -1,6 +1,7 @@
-import { CITIES, cityName, type City } from "@/lib/geo";
+import Link from "next/link";
+import { CITIES, cityName, originCity, type City } from "@/lib/geo";
 import { countryName, formatMoney } from "@/lib/money";
-import { getDestination, landedEstimate, type Estimate } from "@/lib/delivery";
+import { getDestination, landedEstimate, unitKg, type Estimate } from "@/lib/delivery";
 import { setDestination } from "@/app/actions/destination";
 import { AutoSubmitSelect } from "@/components/auto-submit-select";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -65,10 +66,14 @@ export async function LandedLine({ p, price, lang, dict, to }: { p: Priced; pric
 }
 
 /** Buy box block of the product page: producer price, delivery to the buyer's city, landed price and transit time. */
-export async function LandedBox({ p, price, incoterm, lang, dict }: { p: Priced; price: number; incoterm: string; lang: Locale; dict: Dictionary }) {
+export async function LandedBox({ p, price, incoterm, moq, lang, dict }: { p: Priced; price: number; incoterm: string; moq: number; lang: Locale; dict: Dictionary }) {
   const l = dict.site.landed;
   const dest = await getDestination();
   const e = dest ? await landedEstimate(p) : null;
+  const from = originCity(p.originCountry, p.company?.country === p.originCountry ? p.company?.city : null);
+  const kg = unitKg(p.unit, p.unitWeightKg);
+  const tonnes = kg ? Math.max(0.01, Math.round((kg * moq) / 10) / 100) : 1;
+  const compare = from ? `/${lang}/freight?from=${from.id}${dest ? `&to=${dest.id}` : ""}&w=${tonnes}` : null;
   return (
     <div className="border border-emerald-600/40 bg-emerald-50/50 px-4 py-3 text-sm" data-testid="landed-box">
       <form action={setDestination} className="flex flex-wrap items-center gap-2">
@@ -92,6 +97,7 @@ export async function LandedBox({ p, price, incoterm, lang, dict }: { p: Priced;
           <dd className="col-span-2 mt-1 text-xs text-muted">{e.source === "carrier" ? l.byCarrier.replace("{name}", e.carrier ?? "") : l.byTariff}</dd>
         </dl>
       )}
+      {compare && <Link href={compare} className="mt-2 inline-block text-sm font-medium text-brand hover:underline" data-testid="compare-delivery">{dict.freight.compare} →</Link>}
     </div>
   );
 }
