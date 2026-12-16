@@ -119,7 +119,8 @@
     "found": "Routes found",
     "empty": "No routes match. Carriers add new ones every day.",
     "auction": "Auction",
-    "inactive": "Not available"
+    "inactive": "Not available",
+    "findDelivery": "Find delivery for cargo"
   },
   "footer": {
     "demo": "Preview with demo data. All companies shown are fictional.",
@@ -1439,6 +1440,68 @@
       },
       "done": "Done",
       "reopen": "Reopen"
+    }
+  },
+  "freight": {
+    "title": "Find delivery",
+    "subtitle": "Compare sea, rail, road and air options for your cargo door to door: price, transit time and carriers from every connected rate source, like a flight search for freight.",
+    "from": "From (city or port)",
+    "to": "To (city or port)",
+    "weight": "Weight, t",
+    "volume": "Volume, m³",
+    "kind": "Cargo",
+    "kinds": {
+      "general": "General cargo",
+      "container": "Containerised",
+      "bulk": "Bulk",
+      "liquid": "Liquid / tank"
+    },
+    "search": "Find options",
+    "hint": "Choose where from and where to, and the cargo weight.",
+    "modes": {
+      "SEA": "Sea",
+      "RAIL": "Rail",
+      "ROAD": "Road",
+      "AIR": "Air"
+    },
+    "sorts": {
+      "optimal": "Optimal",
+      "cheap": "Cheapest",
+      "fast": "Fastest"
+    },
+    "found": "{n} options {from} → {to}",
+    "none": "No options for these transport modes.",
+    "note": "Demo rates are calculated from reference tariffs by distance, mode and volume weight; carriers on the platform can be booked right away. Rates from external sources appear as they are connected.",
+    "sources": "Rate sources",
+    "sourcesHint": "Each source is an adapter: a new carrier, exchange or rate API is added without changing the search.",
+    "platformSource": "Carriers on YMY",
+    "demoSource": "demo rate",
+    "status": {
+      "connected": "connected",
+      "demo": "demo",
+      "planned": "planned"
+    },
+    "badges": {
+      "cheapest": "Cheapest",
+      "fastest": "Fastest",
+      "optimal": "Optimal"
+    },
+    "km": "km",
+    "d": "d",
+    "departs": "Departure",
+    "days": "~{n} days door to door",
+    "book": "Book",
+    "demoRate": "Demo rate",
+    "demoHint": "Booking opens when this source is connected",
+    "compare": "Compare delivery options",
+    "sourceNames": {
+      "demo-sea": "Demo ocean lines",
+      "demo-rail": "Demo rail operators",
+      "demo-road": "Demo road freight exchange",
+      "demo-air": "Demo air cargo",
+      "lines": "Ocean carrier APIs (spot rates)",
+      "rzd": "RZD cargo services",
+      "port-spb": "Partner port, St Petersburg"
     }
   }
 }

@@ -119,7 +119,8 @@
     "found": "Tratte trovate",
     "empty": "Nessuna tratta corrispondente. I vettori ne aggiungono di nuove ogni giorno.",
     "auction": "Asta",
-    "inactive": "Non disponibile"
+    "inactive": "Non disponibile",
+    "findDelivery": "Trova la spedizione per il carico"
   },
   "footer": {
     "demo": "Anteprima con dati dimostrativi. Tutte le aziende mostrate sono fittizie.",
@@ -1439,6 +1440,68 @@
       },
       "done": "Fatto",
       "reopen": "Riapri"
+    }
+  },
+  "freight": {
+    "title": "Trova spedizione",
+    "subtitle": "Confronta opzioni via mare, ferrovia, strada e aereo porta a porta: prezzo, tempi e vettori da tutte le fonti di tariffe collegate, come una ricerca voli per le merci.",
+    "from": "Da (città o porto)",
+    "to": "A (città o porto)",
+    "weight": "Peso, t",
+    "volume": "Volume, m³",
+    "kind": "Carico",
+    "kinds": {
+      "general": "Merce generica",
+      "container": "In container",
+      "bulk": "Rinfusa",
+      "liquid": "Liquido / cisterna"
+    },
+    "search": "Trova opzioni",
+    "hint": "Scegli partenza, destinazione e peso del carico.",
+    "modes": {
+      "SEA": "Mare",
+      "RAIL": "Ferrovia",
+      "ROAD": "Strada",
+      "AIR": "Aereo"
+    },
+    "sorts": {
+      "optimal": "Ottimali",
+      "cheap": "Più economiche",
+      "fast": "Più veloci"
+    },
+    "found": "{n} opzioni {from} → {to}",
+    "none": "Nessuna opzione per queste modalità di trasporto.",
+    "note": "Le tariffe demo sono calcolate con tariffe di riferimento per distanza, modalità e peso volumetrico; i vettori della piattaforma si prenotano subito. Le tariffe delle fonti esterne compariranno man mano che vengono collegate.",
+    "sources": "Fonti delle tariffe",
+    "sourcesHint": "Ogni fonte è un adattatore: nuovi vettori, borse o API di tariffe si aggiungono senza cambiare la ricerca.",
+    "platformSource": "Vettori su YMY",
+    "demoSource": "tariffa demo",
+    "status": {
+      "connected": "collegata",
+      "demo": "demo",
+      "planned": "prevista"
+    },
+    "badges": {
+      "cheapest": "La più economica",
+      "fastest": "La più veloce",
+      "optimal": "Ottimale"
+    },
+    "km": "km",
+    "d": "gg",
+    "departs": "Partenza",
+    "days": "~{n} giorni porta a porta",
+    "book": "Prenota",
+    "demoRate": "Tariffa demo",
+    "demoHint": "La prenotazione si aprirà quando questa fonte sarà collegata",
+    "compare": "Confronta le opzioni di consegna",
+    "sourceNames": {
+      "demo-sea": "Demo: compagnie marittime",
+      "demo-rail": "Demo: operatori ferroviari",
+      "demo-road": "Demo: borsa trasporti su strada",
+      "demo-air": "Demo: cargo aereo",
+      "lines": "API delle compagnie marittime (tariffe spot)",
+      "rzd": "Servizi merci RZD",
+      "port-spb": "Porto partner, San Pietroburgo"
     }
   }
 }

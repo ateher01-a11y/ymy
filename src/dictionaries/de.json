@@ -119,7 +119,8 @@
     "found": "Gefundene Routen",
     "empty": "Keine passenden Routen. Spediteure fügen täglich neue hinzu.",
     "auction": "Auktion",
-    "inactive": "Nicht verfügbar"
+    "inactive": "Nicht verfügbar",
+    "findDelivery": "Lieferung für Fracht finden"
   },
   "footer": {
     "demo": "Vorschau mit Demodaten. Alle gezeigten Unternehmen sind fiktiv.",
@@ -1439,6 +1440,68 @@
       },
       "done": "Erledigt",
       "reopen": "Wieder öffnen"
+    }
+  },
+  "freight": {
+    "title": "Lieferung finden",
+    "subtitle": "Vergleichen Sie See-, Bahn-, Straßen- und Luftfracht für Ihre Ladung von Tür zu Tür: Preis, Transitzeit und Spediteure aus allen angebundenen Tarifquellen, wie eine Flugsuche für Fracht.",
+    "from": "Von (Stadt oder Hafen)",
+    "to": "Nach (Stadt oder Hafen)",
+    "weight": "Gewicht, t",
+    "volume": "Volumen, m³",
+    "kind": "Ladung",
+    "kinds": {
+      "general": "Stückgut",
+      "container": "Im Container",
+      "bulk": "Schüttgut",
+      "liquid": "Flüssig / Tank"
+    },
+    "search": "Optionen finden",
+    "hint": "Wählen Sie Start, Ziel und das Gewicht der Ladung.",
+    "modes": {
+      "SEA": "See",
+      "RAIL": "Bahn",
+      "ROAD": "Straße",
+      "AIR": "Luft"
+    },
+    "sorts": {
+      "optimal": "Optimal",
+      "cheap": "Am günstigsten",
+      "fast": "Am schnellsten"
+    },
+    "found": "{n} Optionen {from} → {to}",
+    "none": "Keine Optionen für diese Verkehrsträger.",
+    "note": "Demo-Tarife werden aus Referenztarifen nach Entfernung, Verkehrsträger und Volumengewicht berechnet; Spediteure der Plattform sind sofort buchbar. Tarife externer Quellen erscheinen nach ihrer Anbindung.",
+    "sources": "Tarifquellen",
+    "sourcesHint": "Jede Quelle ist ein Adapter: Neue Spediteure, Börsen oder Tarif-APIs werden ohne Änderung der Suche hinzugefügt.",
+    "platformSource": "Spediteure auf YMY",
+    "demoSource": "Demo-Tarif",
+    "status": {
+      "connected": "angebunden",
+      "demo": "Demo",
+      "planned": "geplant"
+    },
+    "badges": {
+      "cheapest": "Am günstigsten",
+      "fastest": "Am schnellsten",
+      "optimal": "Optimal"
+    },
+    "km": "km",
+    "d": "T.",
+    "departs": "Abfahrt",
+    "days": "~{n} Tage von Tür zu Tür",
+    "book": "Buchen",
+    "demoRate": "Demo-Tarif",
+    "demoHint": "Die Buchung öffnet sich, sobald diese Quelle angebunden ist",
+    "compare": "Lieferoptionen vergleichen",
+    "sourceNames": {
+      "demo-sea": "Demo: Reedereien",
+      "demo-rail": "Demo: Bahnbetreiber",
+      "demo-road": "Demo: Straßenfrachtbörse",
+      "demo-air": "Demo: Luftfracht",
+      "lines": "Reederei-APIs (Spot-Tarife)",
+      "rzd": "RZD-Frachtdienste",
+      "port-spb": "Partnerhafen, Sankt Petersburg"
     }
   }
 }
