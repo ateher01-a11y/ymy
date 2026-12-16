@@ -597,7 +597,8 @@
       "posts": "博客与新闻",
       "faq": "问题与解答",
       "inquiries": "申请",
-      "rates": "测试运价"
+      "rates": "测试运价",
+      "stats": "统计"
     },
     "stats": {
       "companies": "公司",
@@ -685,6 +686,22 @@
         "reset": "运价已恢复默认。",
         "tripsDeleted": "测试班次已删除。"
       }
+    },
+    "tradeStats": {
+      "title": "Export statistics by country",
+      "intro": "Numbers in the “Production in country” block of product pages. Sources: the statbase.ru snapshot (UN Comtrade by SITC group, loaded once) and the official UN Comtrade API by HS heading, refreshed on a schedule and replacing the snapshot for its headings.",
+      "snapshot": "statbase.ru snapshot",
+      "groups": "{n} groups",
+      "updated": "updated {date}",
+      "keySet": "COMTRADE_API_KEY is set.",
+      "keyMissing": "No key: get a free key at comtradeplus.un.org (API section, “comtrade - v1” subscription) and add it in Vercel as COMTRADE_API_KEY.",
+      "schedule": "Auto refresh: the 2nd of every month at 03:00 UTC (needs CRON_SECRET in Vercel). Free limit is 500 calls a day; one run uses about 5.",
+      "refresh": "Refresh now",
+      "countries": "{n} countries",
+      "loaded": "Loaded: {h} HS headings, {n} country rows.",
+      "noKey": "No COMTRADE_API_KEY — nothing was loaded.",
+      "empty": "The API answered but returned no data.",
+      "failed": "UN Comtrade API error (code {code})."
     }
   },
   "crm": {
@@ -1665,7 +1682,8 @@
     "colMonth": "每月",
     "colMax": "可扩产至",
     "colRamp": "扩产时间",
-    "days": "{n}天"
+    "days": "{n}天",
+    "updated": "更新于 {date}"
   },
   "supplierListing": {
     "search": "搜索该供应商的商品",

@@ -597,7 +597,8 @@
       "posts": "Blog ve haberler",
       "faq": "Soru ve cevaplar",
       "inquiries": "Talepler",
-      "rates": "Test tarifeleri"
+      "rates": "Test tarifeleri",
+      "stats": "İstatistik"
     },
     "stats": {
       "companies": "Şirket",
@@ -685,6 +686,22 @@
         "reset": "Tarifeler başlangıç değerlerine döndü.",
         "tripsDeleted": "Test seferleri silindi."
       }
+    },
+    "tradeStats": {
+      "title": "Export statistics by country",
+      "intro": "Numbers in the “Production in country” block of product pages. Sources: the statbase.ru snapshot (UN Comtrade by SITC group, loaded once) and the official UN Comtrade API by HS heading, refreshed on a schedule and replacing the snapshot for its headings.",
+      "snapshot": "statbase.ru snapshot",
+      "groups": "{n} groups",
+      "updated": "updated {date}",
+      "keySet": "COMTRADE_API_KEY is set.",
+      "keyMissing": "No key: get a free key at comtradeplus.un.org (API section, “comtrade - v1” subscription) and add it in Vercel as COMTRADE_API_KEY.",
+      "schedule": "Auto refresh: the 2nd of every month at 03:00 UTC (needs CRON_SECRET in Vercel). Free limit is 500 calls a day; one run uses about 5.",
+      "refresh": "Refresh now",
+      "countries": "{n} countries",
+      "loaded": "Loaded: {h} HS headings, {n} country rows.",
+      "noKey": "No COMTRADE_API_KEY — nothing was loaded.",
+      "empty": "The API answered but returned no data.",
+      "failed": "UN Comtrade API error (code {code})."
     }
   },
   "crm": {
@@ -1665,7 +1682,8 @@
     "colMonth": "Aylık",
     "colMax": "Artırılabilir",
     "colRamp": "Artırma süresi",
-    "days": "{n} gün"
+    "days": "{n} gün",
+    "updated": "güncellendi {date}"
   },
   "supplierListing": {
     "search": "Tedarikçinin ürünlerinde ara",

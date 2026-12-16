@@ -895,3 +895,26 @@ model FreightRateCard {
   rates     Json
   updatedAt DateTime @updatedAt
 }
+
+// Export statistics by commodity: UN Comtrade API (by HS heading, refreshed on a schedule) or the statbase.ru snapshot
+// (by SITC group). key = "HS:7208" or "SITC:<group name>"; one row per exporting country.
+model TradeStatGroup {
+  key       String   @id
+  label     String
+  source    String // COMTRADE | STATBASE
+  worldUsdM Decimal  @db.Decimal(18, 3)
+  countries Int
+  fetchedAt DateTime @default(now())
+}
+
+model TradeStat {
+  id      String  @id @default(cuid())
+  key     String
+  country String // ISO 3166-1 alpha-2
+  year    Int
+  usdM    Decimal @db.Decimal(18, 3)
+  rank    Int
+
+  @@unique([key, country])
+  @@index([key, rank])
+}

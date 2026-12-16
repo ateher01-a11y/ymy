@@ -57,3 +57,14 @@ export async function removeTestTrips(fd: FormData) {
   await deleteTestTrips();
   back(lang, "tripsDeleted");
 }
+
+/** Admin → Statistics: load export statistics from the UN Comtrade API now. */
+export async function refreshTradeStats(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  const { headingsToLoad, refreshComtrade } = await import("@/lib/comtrade");
+  const { STAT_HS } = await import("@/lib/export-stats");
+  const r = await refreshComtrade(db, await headingsToLoad(db, STAT_HS));
+  revalidatePath(`/${lang}`, "layout");
+  redirect(`/${lang}/admin?tab=stats&done=${r.ok ? `ok${r.headings}-${r.rows}` : r.error === "http" ? `http${r.status}` : r.error}`);
+}
