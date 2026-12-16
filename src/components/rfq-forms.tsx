@@ -24,19 +24,25 @@ function ErrorBox({ t, state }: { t: R; state: { error?: keyof R["errors"]; issu
 }
 
 export function RfqForm({
-  lang, t, formats, categories, countries, currencies, initial,
+  lang, t, formats, categories, countries, currencies, initial, payments, deliveryBy,
 }: {
   lang: string;
   t: R;
   formats: Record<string, string>;
+  payments: Record<string, string>;
+  deliveryBy: Record<string, string>;
   categories: { id: string; name: string }[];
   countries: Opt[];
   currencies: readonly string[];
   initial: { title: string; categoryId: string; productId?: string; quantity: string; unit: string; destCountry: string; currency: string };
 }) {
   const [state, action, pending] = useActionState(createRfq, {});
+  const [items, setItems] = useState<number[]>([]);
+  const [docs, setDocs] = useState<number[]>([0]);
+  const [seq, setSeq] = useState(1);
+  const next = () => { setSeq(seq + 1); return seq; };
   return (
-    <form onSubmit={keepValues(action)} className="space-y-5 rounded-lg border border-slate-200 bg-white p-6">
+    <form onSubmit={keepValues(action)} className="space-y-5 border border-line bg-white p-6">
       <input type="hidden" name="lang" value={lang} />
       {initial.productId && <input type="hidden" name="productId" value={initial.productId} />}
       <ErrorBox t={t} state={state} />
@@ -108,10 +114,66 @@ export function RfqForm({
         {t.description}
         <textarea name="description" rows={4} placeholder={t.descriptionPh} className={input} />
       </label>
+      <fieldset className="space-y-4 border border-line p-4" data-testid="lot-terms">
+        <legend className="px-1 text-sm font-medium text-slate-700">{t.lotTerms}</legend>
+        <div className="flex flex-wrap gap-6 text-sm">
+          <label className="flex items-center gap-2"><input type="checkbox" name="hot" /> <img src="/img/fire.png" alt="" className="h-4 w-4" /> {t.hot}</label>
+          <label className="flex items-center gap-2"><input type="checkbox" name="oneOff" /> {t.oneOff}</label>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <label className={label}>
+            {t.priceStep}
+            <input name="priceStep" type="number" min="0" step="any" className={input} />
+          </label>
+          <label className={label}>
+            {t.paymentMethod}
+            <select name="paymentMethod" defaultValue="" className={input}>
+              <option value="">{t.any}</option>
+              {Object.entries(payments).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+          </label>
+          <label className={label}>
+            {t.deliveryBy}
+            <select name="deliveryBy" defaultValue="" className={input}>
+              <option value="">{t.any}</option>
+              {Object.entries(deliveryBy).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+          </label>
+        </div>
+        <label className={label}>
+          {t.requirements}
+          <textarea name="requirements" rows={3} className={input} />
+        </label>
+      </fieldset>
+      <fieldset className="border border-line p-4" data-testid="lot-positions">
+        <legend className="px-1 text-sm font-medium text-slate-700">{t.positions}</legend>
+        <p className="mb-2 text-xs text-slate-500">{t.positionsHint}</p>
+        {items.map((k) => (
+          <div key={k} className="mb-2 grid grid-cols-2 items-end gap-2 sm:grid-cols-[2fr_1fr_1fr_3fr_auto]">
+            <input name="iName" placeholder={t.posName} aria-label={t.posName} className={input} />
+            <input name="iQty" type="number" min="0" step="any" placeholder={t.posQty} aria-label={t.posQty} className={input} />
+            <select name="iUnit" aria-label={t.unit} className={input}>{UNITS.map((u) => <option key={u}>{u}</option>)}</select>
+            <input name="iDesc" placeholder={t.posDesc} aria-label={t.posDesc} className={input} />
+            <button type="button" aria-label="✕" onClick={() => setItems(items.filter((x) => x !== k))} className="mb-1 px-2 py-1.5 text-slate-500 hover:bg-slate-100">✕</button>
+          </div>
+        ))}
+        <button type="button" onClick={() => setItems([...items, next()])} className="text-sm font-medium text-brand" data-testid="add-position">+ {t.addPosition}</button>
+      </fieldset>
+      <fieldset className="border border-line p-4" data-testid="lot-docs-form">
+        <legend className="px-1 text-sm font-medium text-slate-700">{t.docs}</legend>
+        {docs.map((k) => (
+          <div key={k} className="mb-2 grid items-end gap-2 sm:grid-cols-[1fr_2fr_auto]">
+            <input name="docTitle" placeholder={t.docTitle} aria-label={t.docTitle} className={input} />
+            <input name="docUrl" type="url" placeholder="https://…" aria-label="URL" className={input} />
+            <button type="button" aria-label="✕" onClick={() => setDocs(docs.filter((x) => x !== k))} className="mb-1 px-2 py-1.5 text-slate-500 hover:bg-slate-100">✕</button>
+          </div>
+        ))}
+        <button type="button" onClick={() => setDocs([...docs, next()])} className="text-sm font-medium text-brand">+ {t.addDoc}</button>
+      </fieldset>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" name="verifiedOnly" /> {t.verifiedOnly}
       </label>
-      <button disabled={pending} className="rounded-md bg-blue-700 px-5 py-2.5 font-semibold text-white hover:bg-blue-800 disabled:opacity-60">{t.publish}</button>
+      <button type="submit" disabled={pending} data-testid="publish-lot" className="bg-brand px-8 py-3 font-semibold text-white hover:bg-[#003eff] disabled:opacity-60">{t.publish}</button>
     </form>
   );
 }

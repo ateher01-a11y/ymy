@@ -12,7 +12,7 @@ export default async function NewRfqPage({ params, searchParams }: PageProps<"/[
   const dict = await getDictionary(lang);
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-2xl font-bold">{dict.rfqForm.titleNew}</h1>
+      <h1 className="text-[30px] leading-tight text-black">{dict.rfqForm.titleNew}</h1>
       <p className="mb-6 mt-1 text-slate-600">{dict.rfqForm.subtitle}</p>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-slate-200" />}>
         <NewRfq lang={lang} dict={dict} searchParams={searchParams} />
@@ -31,6 +31,8 @@ async function NewRfq({ lang, dict, searchParams }: { lang: Locale; dict: Dictio
       lang={lang}
       t={dict.rfqForm}
       formats={dict.rfq.format}
+      payments={dict.cart.paymentMethods}
+      deliveryBy={dict.lots.deliveryBy}
       categories={categories}
       countries={countries}
       currencies={site.currencies}

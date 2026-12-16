@@ -20,6 +20,13 @@ const opt = (formData: FormData, k: string) => {
   return v === "" ? undefined : v;
 };
 
+/** Parallel repeated fields (row inputs) zipped into objects. */
+function rows<K extends string>(formData: FormData, keys: K[]): Record<K, string>[] {
+  const cols = keys.map((k) => formData.getAll(k).map((v) => String(v).trim()));
+  const n = Math.max(0, ...cols.map((c) => c.length));
+  return Array.from({ length: n }, (_, i) => Object.fromEntries(keys.map((k, j) => [k, cols[j][i] ?? ""])) as Record<K, string>);
+}
+
 async function companyOf(lang: string) {
   const user = await getCurrentUser();
   if (!user) redirect(`/${lang}/login`);
@@ -46,6 +53,14 @@ export async function createRfq(_prev: RfqFormState, formData: FormData): Promis
     incoterms: formData.getAll("incoterms").map(String),
     closesInDays: formData.get("closesInDays"),
     verifiedOnly: formData.get("verifiedOnly") === "on",
+    hot: formData.get("hot") === "on",
+    oneOff: formData.get("oneOff") === "on",
+    priceStep: opt(formData, "priceStep"),
+    paymentMethod: opt(formData, "paymentMethod"),
+    deliveryBy: opt(formData, "deliveryBy"),
+    requirements: opt(formData, "requirements"),
+    items: rows(formData, ["iName", "iQty", "iUnit", "iDesc"]).filter((r) => r.iName).map((r) => ({ name: r.iName, quantity: r.iQty, unit: r.iUnit || String(formData.get("unit")), description: r.iDesc || undefined })),
+    docs: rows(formData, ["docTitle", "docUrl"]).filter((r) => r.docUrl).map((r) => ({ title: r.docTitle || r.docUrl, url: r.docUrl })),
   });
   if (!parsed.success) return { error: "invalid", issues: parsed.error.issues.map((i) => i.path.join(".")) };
   const d = parsed.data;
@@ -66,6 +81,14 @@ export async function createRfq(_prev: RfqFormState, formData: FormData): Promis
       incoterms: d.incoterms,
       closesAt: new Date(Date.now() + d.closesInDays * 86_400_000),
       verifiedOnly: d.verifiedOnly,
+      hot: d.hot,
+      oneOff: d.oneOff,
+      priceStep: d.priceStep ? new Prisma.Decimal(d.priceStep) : null,
+      paymentMethod: d.paymentMethod,
+      deliveryBy: d.deliveryBy,
+      requirements: d.requirements,
+      docs: d.docs.length ? d.docs : undefined,
+      items: { create: d.items.map((i, n) => ({ sort: n, name: i.name, quantity: new Prisma.Decimal(i.quantity), unit: i.unit, description: i.description })) },
     },
   });
   redirect(`/${lang}/rfq/${rfq.id}`);

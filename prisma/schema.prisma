@@ -185,6 +185,7 @@ model Company {
   apiKeys          ApiKey[]
   webhookEndpoints WebhookEndpoint[]
   importRuns       ImportRun[]
+  rfqQuestions     RfqQuestion[]         @relation("RfqQuestionAuthor")
 
   @@index([type, country])
 }
@@ -322,13 +323,24 @@ model Rfq {
   productId       String?
   // Delivery terms the buyer wants quotes on, e.g. CIF / DAP; empty = any.
   incoterms       Incoterm[]
+  // Lot terms in the old ymy.ru auction format.
+  hot             Boolean    @default(false) // "hot" lot: urgent, highlighted
+  oneOff          Boolean    @default(false) // one-off contract (vs. regular supply)
+  priceStep       Decimal?   @db.Decimal(18, 4) // open auction: minimal step down from the best price
+  paymentMethod   String? // one of PAYMENT_METHODS
+  deliveryBy      String? // SUPPLIER | BUYER | CARRIER
+  requirements    String? // requirements to goods and suppliers
+  docs            Json? // [{ title, url }] specification, drawings, contract draft
   createdAt       DateTime   @default(now())
 
-  buyer    Company   @relation("RfqBuyer", fields: [buyerId], references: [id])
-  category Category? @relation(fields: [categoryId], references: [id])
-  product  Product?  @relation(fields: [productId], references: [id], onDelete: SetNull)
-  bids     Bid[]
-  deal     Deal?
+  items     RfqItem[]
+  questions RfqQuestion[]
+  favorites RfqFavorite[]
+  buyer     Company       @relation("RfqBuyer", fields: [buyerId], references: [id])
+  category  Category?     @relation(fields: [categoryId], references: [id])
+  product   Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  bids      Bid[]
+  deal      Deal?
 
   @@index([status, closesAt])
 }
@@ -750,4 +762,53 @@ model ProductReview {
 
   @@unique([productId, companyId])
   @@index([productId])
+}
+
+/**
+ * A position of a lot (old ymy.ru: "Позиция N" with quantity, description and comment).
+ */
+model RfqItem {
+  id          String  @id @default(cuid())
+  rfqId       String
+  sort        Int     @default(0)
+  name        String
+  quantity    Decimal @db.Decimal(18, 3)
+  unit        String
+  description String?
+
+  rfq Rfq @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+
+  @@index([rfqId])
+}
+
+/**
+ * Public question to the customer about a lot, with the customer's answer.
+ */
+model RfqQuestion {
+  id         String    @id @default(cuid())
+  rfqId      String
+  companyId  String
+  userId     String?
+  text       String
+  answer     String?
+  answeredAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  rfq     Rfq     @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  company Company @relation("RfqQuestionAuthor", fields: [companyId], references: [id])
+
+  @@index([rfqId])
+}
+
+/**
+ * Favorite lots, for guests (cookie key) and users, like product favorites.
+ */
+model RfqFavorite {
+  ownerKey  String
+  rfqId     String
+  createdAt DateTime @default(now())
+
+  rfq Rfq @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+
+  @@id([ownerKey, rfqId])
 }

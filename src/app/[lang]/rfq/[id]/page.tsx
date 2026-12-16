@@ -12,17 +12,22 @@ import { getRates } from "@/lib/queries";
 import { formOptions, isSeller } from "@/lib/seller";
 import { deliveryOptions, isOpenForBids, landed } from "@/lib/tender";
 import { site } from "@/config/site";
+import { toggleLotFavorite, askLotQuestion, answerLotQuestion } from "@/app/actions/lots";
+import { currentPrice, daysLeft, getLotFavoriteIds, getLots, isArchived, parseDocs } from "@/lib/lots";
+import { LotTable } from "@/components/site/lot-table";
+import { flag } from "@/components/site/blocks";
 
-export default function RfqDetailPage({ params }: PageProps<"/[lang]/rfq/[id]">) {
+export default function RfqDetailPage({ params, searchParams }: PageProps<"/[lang]/rfq/[id]">) {
   return (
-    <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-slate-200" />}>
-      <RfqDetail params={params} />
+    <Suspense fallback={<div className="h-96 animate-pulse bg-tile-light" />}>
+      <RfqDetail params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function RfqDetail({ params }: { params: PageProps<"/[lang]/rfq/[id]">["params"] }) {
+async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/rfq/[id]">["params"]; searchParams: PageProps<"/[lang]/rfq/[id]">["searchParams"] }) {
   const { lang, id } = await params;
+  const sp = await searchParams;
   if (!hasLocale(lang)) notFound();
   const [dict, user, rates, r] = await Promise.all([
     getDictionary(lang),
@@ -30,10 +35,20 @@ async function RfqDetail({ params }: { params: PageProps<"/[lang]/rfq/[id]">["pa
     getRates(),
     db.rfq.findUnique({
       where: { id },
-      include: { buyer: true, category: true, product: true, deal: true, bids: { include: { supplier: true }, orderBy: { createdAt: "asc" } } },
+      include: {
+        buyer: true, category: true, product: true, deal: true,
+        bids: { include: { supplier: true }, orderBy: { createdAt: "asc" } },
+        items: { orderBy: { sort: "asc" } },
+        questions: { include: { company: true }, orderBy: { createdAt: "asc" } },
+      },
     }),
   ]);
   if (!r) notFound();
+  const [favs, similar] = await Promise.all([
+    getLotFavoriteIds(),
+    getLots({ categorySlug: r.category?.slug, excludeId: r.id, take: 5 }, rates),
+  ]);
+  const isFav = favs.has(r.id);
   const company = user?.memberships[0]?.company;
   const isBuyer = company?.id === r.buyerId;
   const p = dict.rfqPage;
@@ -50,48 +65,114 @@ async function RfqDetail({ params }: { params: PageProps<"/[lang]/rfq/[id]">["pa
   const canBid = !!company && isSeller(company.type) && !isBuyer && open;
   const best = ranked[0];
 
+  const l = dict.lots;
+  const now = new Date();
+  const archived = isArchived(r, now);
+  const left = daysLeft(r.closesAt, now);
+  const cp = currentPrice(r, rates);
+  const docs = parseDocs(r.docs);
+  const items = r.items;
+  const back = `/${lang}/rfq/${r.id}`;
+  const dt = new Intl.DateTimeFormat(lang, { dateStyle: "medium" });
+  const dtt = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" });
+  const types = [dict.rfq.format[r.format], r.oneOff && l.oneOff, r.hot && l.hot, archived && l.archived].filter(Boolean).join(", ");
+  const statusText = open ? l.accepting : dict.rfq.status[r.status === "OPEN" ? "CLOSED" : r.status];
+  const row = (k: string, v: React.ReactNode, testid?: string) => (
+    <div className="grid grid-cols-[180px_1fr] gap-4 border-b border-line py-2.5 last:border-0" data-testid={testid}>
+      <dt className="text-muted">{k}</dt>
+      <dd>{v}</dd>
+    </div>
+  );
+
   return (
-    <div className="space-y-6">
-      <nav className="text-sm text-slate-500">
-        <Link href={`/${lang}/rfq`} className="hover:underline">{dict.rfq.title}</Link>
+    <div className="space-y-10">
+      <nav className="text-sm text-muted">
+        <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/rfq`} className="hover:underline">{l.title}</Link> / {r.title}
       </nav>
-      <header className="rounded-lg border border-slate-200 bg-white p-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded bg-blue-50 px-1.5 py-0.5 font-medium text-blue-700">{dict.rfq.format[r.format]}</span>
-          <span className={`rounded px-1.5 py-0.5 font-medium ${open ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>
-            {open ? dict.rfq.status.OPEN : dict.rfq.status[r.status === "OPEN" ? "CLOSED" : r.status]}
-          </span>
-          {r.verifiedOnly && <span className="text-slate-500">{p.verifiedOnly}</span>}
+      <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+        <div>
+          <h1 className="text-[28px] leading-tight text-black sm:text-[32px]">
+            {r.hot && !archived && <img src="/img/fire.png" alt={l.hot} title={l.hot} className="me-2 inline h-7 w-7 align-[-4px]" />}
+            {r.title}
+          </h1>
+          <h2 className="mb-2 mt-8 text-xl text-navy">{l.info}</h2>
+          <dl className="text-sm" data-testid="lot-info">
+            {row(l.positions, <>{items.length || 1} {items.length > 0 && <a href="#items" className="dash-link ms-2 text-xs text-brand">{l.show}</a>}</>)}
+            {row(l.type, types, "lot-type")}
+            {row(l.status, <span className={open ? "font-medium text-emerald-700" : "text-muted"}>{statusText}</span>)}
+            {row(dict.rfq.quantity, <>{formatNumber(r.quantity, lang)} {r.unit}</>)}
+            {row(l.startPrice, r.targetPrice ? `${formatMoney(r.targetPrice, cur, lang)} / ${r.unit}` : "—")}
+            {row(l.cols.current, r.format === "OPEN_AUCTION"
+              ? <><b>{cp.price != null ? `${formatMoney(cp.price, cur, lang)} / ${r.unit}` : "—"}</b>{r.priceStep && <span className="ms-2 text-xs text-muted">{l.priceStep.replace("{s}", formatMoney(r.priceStep, cur, lang))}</span>}</>
+              : <span className="text-muted">{l.sealed}: {r.bids.filter((b) => b.status !== "WITHDRAWN").length}</span>, "lot-current")}
+            {row(dict.rfq.destination, <>{flag(r.destCountry)} {r.destination}, {countryName(r.destCountry, lang)}</>)}
+            {row("Incoterms", r.incoterms.length ? r.incoterms.join(", ") : p.anyTerms)}
+            {r.paymentMethod && row(l.payment, dict.cart.paymentMethods[r.paymentMethod as keyof typeof dict.cart.paymentMethods] ?? r.paymentMethod)}
+            {r.deliveryBy && row(l.delivery, l.deliveryBy[r.deliveryBy as keyof typeof l.deliveryBy] ?? r.deliveryBy)}
+            {row(l.published, dt.format(r.createdAt))}
+            {row(l.ends, <>{dtt.format(r.closesAt)}{!archived && <span className="ms-2 text-muted">({l.leftDays.replace("{n}", String(left))})</span>}</>)}
+            {row(l.customer, <><Link href={`/${lang}/companies/${r.buyer.id}`} className="text-brand hover:underline">{r.buyer.name}</Link> {r.buyer.verified && <VerifiedBadge label={dict.catalog.verified} />}{r.verifiedOnly && <span className="ms-2 text-xs text-muted">· {p.verifiedOnly}</span>}</>)}
+            {r.category && row(f.category, <Link href={`/${lang}/rfq?cat=${r.category.slug}`} className="text-brand hover:underline">{t(r.category.name, lang)}</Link>)}
+            {r.product && row(p.fromProduct, <Link className="text-brand hover:underline" href={`/${lang}/products/${r.product.slug}`}>{t(r.product.name, lang)}</Link>)}
+            {docs.length > 0 && row(l.docs, <ul className="space-y-1" data-testid="lot-docs">{docs.map((d) => <li key={d.url}><a href={d.url} target="_blank" rel="noopener noreferrer nofollow" className="text-brand underline">📄 {d.title}</a></li>)}</ul>)}
+            {r.requirements && row(l.requirements, <p className="whitespace-pre-line">{r.requirements}</p>)}
+            {r.description && row(l.comments, <p className="whitespace-pre-line">{r.description}</p>)}
+          </dl>
         </div>
-        <h1 className="mt-2 text-2xl font-bold">{r.title}</h1>
-        <div className="mt-1 text-sm text-slate-600">
-          {p.buyer}: {r.buyer.name} · {countryName(r.buyer.country, lang)} {r.buyer.verified && <VerifiedBadge label={dict.catalog.verified} />}
-        </div>
-        <dl className="mt-4 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
-          <div><dt className="text-slate-500">{dict.rfq.quantity}</dt><dd className="font-medium">{formatNumber(r.quantity, lang)} {r.unit}</dd></div>
-          <div><dt className="text-slate-500">{dict.rfq.destination}</dt><dd className="font-medium">{r.destination}, {countryName(r.destCountry, lang)}</dd></div>
-          <div><dt className="text-slate-500">{dict.rfq.target}</dt><dd className="font-medium">{r.targetPrice ? `${formatMoney(r.targetPrice, cur, lang)} / ${r.unit}` : "—"}</dd></div>
-          <div><dt className="text-slate-500">{dict.rfq.closes}</dt><dd className="font-medium">{new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(r.closesAt)}</dd></div>
-          <div><dt className="text-slate-500">Incoterms</dt><dd className="font-medium">{r.incoterms.length ? r.incoterms.join(", ") : p.anyTerms}</dd></div>
-          {r.category && <div><dt className="text-slate-500">{f.category}</dt><dd className="font-medium">{t(r.category.name, lang)}</dd></div>}
-          {r.product && <div><dt className="text-slate-500">{p.fromProduct}</dt><dd><Link className="text-blue-700" href={`/${lang}/products/${r.product.slug}`}>{t(r.product.name, lang)}</Link></dd></div>}
-        </dl>
-        {r.description && <p className="mt-4 whitespace-pre-line text-slate-700">{r.description}</p>}
-        {isBuyer && r.status === "OPEN" && (
-          <form action={closeRfq} className="mt-4 flex gap-3 text-sm">
+
+        <aside className="h-fit space-y-4 border border-navy bg-tile-light p-6" data-testid="lot-price-box">
+          <div className="text-xs font-bold tracking-wide text-muted">{l.currentPrice}</div>
+          <div className="text-[32px] font-bold leading-none text-navy">
+            {r.format === "OPEN_AUCTION" ? (cp.price != null ? formatMoney(cp.price, cur, lang) : "—") : <span className="text-lg font-normal text-muted">{l.sealed}</span>}
+            {r.format === "OPEN_AUCTION" && cp.price != null && <span className="text-sm font-normal text-muted"> / {r.unit}</span>}
+          </div>
+          <div className={`text-sm ${!archived && left <= 2 ? "font-semibold text-ymyred" : "text-muted"}`}>{archived ? statusText : l.leftDays.replace("{n}", String(left))}</div>
+          {open && !isBuyer && <a href="#bid" className="block bg-brand px-6 py-3 text-center text-white hover:bg-[#003eff]">{l.offer}</a>}
+          <form action={toggleLotFavorite}>
             <input type="hidden" name="lang" value={lang} />
             <input type="hidden" name="rfqId" value={r.id} />
-            <button className="rounded border border-slate-300 px-3 py-1.5 hover:bg-slate-50">{p.closeNow}</button>
-            <button name="cancel" value="1" className="rounded px-3 py-1.5 text-red-700 hover:bg-red-50">{p.cancel}</button>
+            <input type="hidden" name="back" value={back} />
+            <button className="flex w-full items-center justify-center gap-2 border border-line bg-white px-4 py-2.5 text-sm text-navy hover:border-navy" data-testid="lot-fav">
+              <img src={isFav ? "/img/favoriteActive.svg" : "/img/favorite.svg"} alt="" className="h-4 w-4" /> {isFav ? l.unfav : l.fav}
+            </button>
           </form>
-        )}
-        {r.deal && (isBuyer || r.deal.sellerId === company?.id) && (
-          <Link href={`/${lang}/deals/${r.deal.id}`} className="mt-4 inline-block rounded-md bg-blue-700 px-4 py-2 font-semibold text-white">{p.deal} →</Link>
-        )}
-      </header>
+          <a href="#questions" className="block border border-line bg-white px-4 py-2.5 text-center text-sm text-navy hover:border-navy">{l.question}</a>
+          <Link href={`/${lang}/companies/${r.buyer.id}`} className="block border border-line bg-white px-4 py-2.5 text-center text-sm text-navy hover:border-navy">{l.contact}</Link>
+          <Link href={r.category ? `/${lang}/rfq?cat=${r.category.slug}` : `/${lang}/rfq`} className="dash-link block text-center text-sm text-brand">{l.similarSearch}</Link>
+          {isBuyer && r.status === "OPEN" && (
+            <form action={closeRfq} className="flex flex-wrap justify-center gap-3 border-t border-line pt-4 text-sm">
+              <input type="hidden" name="lang" value={lang} />
+              <input type="hidden" name="rfqId" value={r.id} />
+              <button className="border border-line bg-white px-3 py-1.5 hover:border-navy">{p.closeNow}</button>
+              <button name="cancel" value="1" className="px-3 py-1.5 text-ymyred hover:underline">{p.cancel}</button>
+            </form>
+          )}
+          {r.deal && (isBuyer || r.deal.sellerId === company?.id) && (
+            <Link href={`/${lang}/deals/${r.deal.id}`} className="block bg-emerald-700 px-4 py-2.5 text-center font-semibold text-white">{p.deal} →</Link>
+          )}
+        </aside>
+      </div>
 
+      {items.length > 0 && (
+        <section id="items" data-testid="lot-items">
+          <h2 className="mb-4 text-xl text-navy">{l.positions}: {items.length}</h2>
+          <div className="space-y-3">
+            {items.map((it, i) => (
+              <div key={it.id} className="border border-line bg-white p-4 text-sm">
+                <div className="mb-2 font-medium text-navy">{l.position.replace("{n}", String(i + 1))}. {it.name}</div>
+                <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-[140px_1fr]">
+                  <dt className="text-muted">{l.qty}</dt><dd>{formatNumber(it.quantity, lang)} {it.unit}</dd>
+                  {it.description && <><dt className="text-muted">{l.description}</dt><dd className="whitespace-pre-line">{it.description}</dd></>}
+                </dl>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div id="bid" className="scroll-mt-4">
       {isBuyer ? (
-        <section className="rounded-lg border border-slate-200 bg-white p-6">
+        <section className="border border-line bg-white p-6">
           <h2 className="font-semibold">{p.compare}</h2>
           <p className="mb-4 text-xs text-slate-500">{p.compareHint}</p>
           {ranked.length === 0 ? (
@@ -169,7 +250,7 @@ async function RfqDetail({ params }: { params: PageProps<"/[lang]/rfq/[id]">["pa
           )}
         </section>
       ) : (
-        <section className="rounded-lg border border-slate-200 bg-white p-6">
+        <section className="border border-line bg-white p-6">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="font-semibold">{myBid ? p.yourOffer : p.makeOffer}</h2>
             <div className="text-sm text-slate-600">
@@ -192,6 +273,57 @@ async function RfqDetail({ params }: { params: PageProps<"/[lang]/rfq/[id]">["pa
               <button className="text-sm text-red-700 hover:underline">{p.withdraw}</button>
             </form>
           )}
+        </section>
+      )}
+      </div>
+
+      <section id="questions" className="scroll-mt-4" data-testid="lot-questions">
+        <h2 className="mb-4 text-xl text-navy">{l.questions}</h2>
+        {sp.q === "sent" && <p className="mb-4 border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{l.sent}</p>}
+        {r.questions.length === 0 ? (
+          <p className="mb-4 text-sm text-muted">{l.noQuestions}</p>
+        ) : (
+          <div className="mb-6 space-y-3">
+            {r.questions.map((q) => (
+              <div key={q.id} className="border border-line bg-white p-4 text-sm" data-testid="lot-question">
+                <div className="text-xs text-muted">{q.company.name} · {dt.format(q.createdAt)}</div>
+                <p className="mt-1 whitespace-pre-line">{q.text}</p>
+                {q.answer ? (
+                  <div className="mt-3 border-s-4 border-brand bg-tile-light px-3 py-2">
+                    <div className="text-xs font-medium text-navy">{l.customerAnswer}</div>
+                    <p className="whitespace-pre-line">{q.answer}</p>
+                  </div>
+                ) : isBuyer ? (
+                  <form action={answerLotQuestion} className="mt-3 flex flex-wrap gap-2">
+                    <input type="hidden" name="lang" value={lang} />
+                    <input type="hidden" name="questionId" value={q.id} />
+                    <input name="answer" required placeholder={l.answerPh} className="min-w-64 flex-1 border border-blue-300 bg-[#EDEFF4] px-3 py-2" />
+                    <button className="bg-brand px-5 py-2 text-white">{l.answer}</button>
+                  </form>
+                ) : (
+                  <div className="mt-2 text-xs text-muted">{l.awaiting}</div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+        {!isBuyer && (company ? (
+          <form action={askLotQuestion} className="max-w-2xl space-y-3 border border-line bg-tile-light/50 p-5" data-testid="ask-form">
+            <input type="hidden" name="lang" value={lang} />
+            <input type="hidden" name="rfqId" value={r.id} />
+            <div className="font-medium">{l.ask}</div>
+            <textarea name="text" required minLength={3} rows={3} placeholder={l.askPh} className="w-full border border-blue-300 bg-white px-3 py-2 text-sm" />
+            <button className="bg-brand px-6 py-2.5 text-white">{l.send}</button>
+          </form>
+        ) : (
+          <Link href={`/${lang}/login?next=${encodeURIComponent(back)}`} className="text-sm text-brand underline">{l.signInToAsk}</Link>
+        ))}
+      </section>
+
+      {similar.length > 0 && (
+        <section data-testid="similar-lots">
+          <h2 className="mb-4 text-xl text-navy">{l.similar}</h2>
+          <LotTable lots={similar} lang={lang} dict={dict} favs={favs} path={`/${lang}/rfq`} query={r.category ? { cat: r.category.slug } : {}} back={back} />
         </section>
       )}
     </div>

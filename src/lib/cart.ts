@@ -42,8 +42,13 @@ export async function adoptGuest(userId: string) {
   for (const f of favs) {
     await db.favorite.upsert({ where: { ownerKey_productId: { ownerKey: to, productId: f.productId } }, create: { ownerKey: to, productId: f.productId }, update: {} });
   }
+  const lots = await db.rfqFavorite.findMany({ where: { ownerKey: from } });
+  for (const f of lots) {
+    await db.rfqFavorite.upsert({ where: { ownerKey_rfqId: { ownerKey: to, rfqId: f.rfqId } }, create: { ownerKey: to, rfqId: f.rfqId }, update: {} });
+  }
   await db.cartItem.deleteMany({ where: { ownerKey: from } });
   await db.favorite.deleteMany({ where: { ownerKey: from } });
+  await db.rfqFavorite.deleteMany({ where: { ownerKey: from } });
   jar.delete(GUEST_COOKIE);
 }
 
