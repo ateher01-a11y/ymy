@@ -8,6 +8,8 @@ import { site } from "@/config/site";
 import { landed } from "@/lib/tender";
 import { touchCrmSafe } from "@/lib/crm";
 import { emit } from "@/lib/webhooks";
+import { PAYMENT_METHODS } from "@/lib/pricing";
+import { DELIVERY_BY } from "@/lib/lots";
 
 const pos = z.coerce.number().positive();
 
@@ -26,6 +28,15 @@ export const rfqSchema = z.object({
   incoterms: z.array(z.enum(Incoterm)),
   closesInDays: z.coerce.number().int().min(1).max(90),
   verifiedOnly: z.boolean(),
+  // Old ymy.ru lot terms; all optional so the API stays compatible.
+  hot: z.boolean().default(false),
+  oneOff: z.boolean().default(false),
+  priceStep: pos.optional(),
+  paymentMethod: z.enum(PAYMENT_METHODS).optional(),
+  deliveryBy: z.enum(DELIVERY_BY).optional(),
+  requirements: z.string().trim().max(8000).optional(),
+  items: z.array(z.object({ name: z.string().trim().min(2).max(200), quantity: pos, unit: z.string().trim().min(1).max(20), description: z.string().trim().max(2000).optional() })).max(100).default([]),
+  docs: z.array(z.object({ title: z.string().trim().max(120), url: z.url({ protocol: /^https?$/ }) })).max(20).default([]),
 });
 
 export const bidSchema = z.object({
@@ -45,14 +56,16 @@ export type BidInput = z.infer<typeof bidSchema>;
 
 /** Shared by the web form and the API: auction rule, upsert, CRM capture and the buyer's webhook. */
 export async function placeBid(supplierId: string, rfq: Rfq & { bids: Bid[] }, d: BidInput): Promise<{ error?: "auctionStep"; bid?: Bid }> {
-  // Open reverse auction: a new bid must beat the current best landed price by at least 0.5%.
+  // Open reverse auction: a new bid must beat the current best landed price by the lot's price step
+  // (or by 0.5% when the customer set no step).
   if (rfq.format === "OPEN_AUCTION") {
     const rates = await getRates();
     const others = rfq.bids.filter((b) => b.supplierId !== supplierId && b.status === "ACTIVE");
     if (others.length) {
       const best = Math.min(...others.map((b) => landed(b, rfq.currency, rates).perUnit));
       const mine = landed({ ...d, deliveryOptions: d.deliveryOptions }, rfq.currency, rates).perUnit;
-      if (mine > best * 0.995) return { error: "auctionStep" };
+      const limit = rfq.priceStep != null ? best - Number(rfq.priceStep) + 1e-9 : best * 0.995;
+      if (mine > limit) return { error: "auctionStep" };
     }
   }
   const data = {

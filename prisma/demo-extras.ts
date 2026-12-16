@@ -47,3 +47,43 @@ export async function applyDemoTerms(db: PrismaClient) {
   for (const [name, data] of Object.entries(terms)) await db.company.updateMany({ where: { name }, data });
   return true;
 }
+
+/**
+ * Demo lot terms for the old-format auction (hot / one-off / archive lots, positions, price step,
+ * a question with the customer's answer). Runs once: only if no lot has positions yet.
+ */
+export async function applyDemoLots(db: PrismaClient) {
+  if (await db.rfqItem.count()) return false;
+  const coil = await db.rfq.findFirst({ where: { title: { startsWith: "Hot-rolled coil S355" } } });
+  if (coil) {
+    await db.rfq.update({
+      where: { id: coil.id },
+      data: {
+        hot: true, priceStep: 5, paymentMethod: "SAFE_DEAL", deliveryBy: "SUPPLIER",
+        requirements: "EN 10025-2, mill certificate 3.1 for every heat. Coils up to 25 t, inner diameter 762 mm. Packing for sea transport.",
+        items: { create: [
+          { sort: 0, name: "Coil S355JR 4 × 1250 mm", quantity: 1200, unit: "t", description: "Edges mill, oiled" },
+          { sort: 1, name: "Coil S355JR 8 × 1500 mm", quantity: 800, unit: "t", description: "Edges trimmed" },
+        ] },
+      },
+    });
+    const seller = await db.company.findFirst({ where: { name: "Anatolia Steel Works (demo)" } });
+    if (seller) {
+      await db.rfqQuestion.create({ data: { rfqId: coil.id, companyId: seller.id, text: "Is delivery in two lots of 1,000 t acceptable, 3 weeks apart?", answer: "Yes, two shipments are fine if the first arrives within 30 days.", answeredAt: new Date() } });
+    }
+  }
+  await db.rfq.updateMany({ where: { title: { startsWith: "Milling wheat 12.5%" } }, data: { oneOff: true, paymentMethod: "LC", deliveryBy: "SUPPLIER", requirements: "Protein ≥ 12.5%, moisture ≤ 14%, gluten ≥ 23%. Phytosanitary certificate." } });
+  await db.rfq.updateMany({ where: { title: { startsWith: "HDPE film grade" } }, data: { paymentMethod: "DEFERRED", deliveryBy: "CARRIER" } });
+  const buyer = await db.company.findFirst({ where: { name: "Nordic Build Group (demo)" } });
+  const cat = await db.category.findFirst({ where: { slug: "construction" } });
+  if (buyer && !(await db.rfq.count({ where: { title: { startsWith: "Portland cement CEM I 42.5" } } }))) {
+    await db.rfq.create({
+      data: {
+        buyerId: buyer.id, categoryId: cat?.id, title: "Portland cement CEM I 42.5, 5,000 t, Saint Petersburg", quantity: 5000, unit: "t",
+        destination: "Saint Petersburg", destCountry: "RU", targetPrice: 62, currency: "USD", format: "OPEN_AUCTION", status: "CLOSED", oneOff: true,
+        closesAt: new Date(Date.now() - 5 * 86_400_000), createdAt: new Date(Date.now() - 20 * 86_400_000), verifiedOnly: false,
+      },
+    });
+  }
+  return true;
+}
