@@ -2,73 +2,129 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
-import { getCategories, getOriginCountries, getProducts } from "@/lib/queries";
+import { getCategories, getHits, getOriginCountries, getProducts, getSuppliers } from "@/lib/queries";
 import { countryName } from "@/lib/money";
-import { GridSkeleton, ProductCard } from "@/components/cards";
+import { getFavoriteIds } from "@/lib/cart";
+import { applyPromo } from "@/lib/pricing";
+import { ProductTile, TileGrid } from "@/components/site/product-tile";
+import { EmptyNote } from "@/components/site/blocks";
+
+type SP = PageProps<"/[lang]/catalog">["searchParams"];
 
 export default async function CatalogPage({ params, searchParams }: PageProps<"/[lang]/catalog">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
-
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-bold">{dict.catalog.title}</h1>
-      <Suspense fallback={<GridSkeleton />}>
+      <Suspense fallback={<div className="h-96" />}>
         <Catalog lang={lang} dict={dict} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/catalog">["searchParams"] }) {
+const field = "mt-1 w-full border border-blue-300 bg-[#EDEFF4] px-3 py-2 text-sm outline-none focus:border-brand";
+
+/** Catalog of the old site: category tags, filter bar (name, supplier, price, promo / hits / new), product tiles. */
+async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: SP }) {
   const sp = await searchParams;
   const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
+  const num = (v: unknown) => (typeof v === "string" && v && Number.isFinite(Number(v)) ? Number(v) : undefined);
   const active = str(sp.category);
   const q = str(sp.q);
   const origin = str(sp.origin);
   const incoterm = str(sp.incoterm);
-  const [categories, products, origins] = await Promise.all([
+  const supplier = str(sp.supplier);
+  const priceMin = num(sp.priceMin);
+  const priceMax = num(sp.priceMax);
+  const promo = sp.promo === "1";
+  const hits = sp.hits === "1";
+  const fresh = sp.new === "1";
+  const sort = str(sp.sort) ?? "new";
+  const [categories, found, origins, suppliers, favs, hitList] = await Promise.all([
     getCategories(),
-    getProducts({ categorySlug: active, q, origin, incoterm }),
+    getProducts({ categorySlug: active, q, origin, incoterm, companyId: supplier, promo, newDays: fresh ? 30 : undefined }),
     getOriginCountries(),
+    getSuppliers(),
+    getFavoriteIds(),
+    hits ? getHits(1000) : Promise.resolve([]),
   ]);
-  const field = "rounded-md border border-slate-300 bg-white px-3 py-2 text-sm";
+  const bestPrice = (p: (typeof found)[number]) => Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p)));
+  const hitIds = new Set(hitList.slice(0, 20).map((h) => h.id));
+  let products = found.filter((p) => (!hits || hitIds.has(p.id)) && (priceMin == null || bestPrice(p) >= priceMin) && (priceMax == null || bestPrice(p) <= priceMax));
+  if (sort === "cheap") products = [...products].sort((a, b) => bestPrice(a) - bestPrice(b));
+  if (sort === "expensive") products = [...products].sort((a, b) => bestPrice(b) - bestPrice(a));
   const c = dict.catalog;
-  const chip = (on: boolean) =>
-    `rounded-full border px-3 py-1 text-sm ${on ? "border-blue-700 bg-blue-700 text-white" : "border-slate-300 bg-white text-slate-700 hover:border-blue-400"}`;
+  const f = dict.catalogPage;
+  const cat = categories.find((x) => x.slug === active);
+  const filtered = !!(q || origin || incoterm || supplier || priceMin != null || priceMax != null || promo || hits || fresh);
 
   return (
     <>
-      <form action={`/${lang}/catalog`} className="mb-4 flex flex-wrap gap-2">
-        {active && <input type="hidden" name="category" value={active} />}
-        <input name="q" defaultValue={q} placeholder={c.search} className={`${field} min-w-56 flex-1`} />
-        <select name="origin" defaultValue={origin ?? ""} className={field}>
-          <option value="">{c.anyOrigin}</option>
-          {origins.map((o) => <option key={o} value={o}>{countryName(o, lang)}</option>)}
-        </select>
-        <select name="incoterm" defaultValue={incoterm ?? ""} className={field}>
-          <option value="">{c.anyIncoterm}</option>
-          {["EXW", "FCA", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"].map((i) => <option key={i}>{i}</option>)}
-        </select>
-        <button className="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white">{c.apply}</button>
-        {(q || origin || incoterm) && <Link href={`/${lang}/catalog${active ? `?category=${active}` : ""}`} className="px-2 py-2 text-sm text-slate-600 hover:underline">{c.reset}</Link>}
-      </form>
-      <div className="mb-6 flex flex-wrap gap-2">
-        <Link href={`/${lang}/catalog`} className={chip(!active)}>{dict.catalog.all}</Link>
-        {categories.map((c) => (
-          <Link key={c.id} href={`/${lang}/catalog?category=${c.slug}`} className={chip(active === c.slug)}>
-            {c.icon} {t(c.name, lang)}
+      <nav className="mb-4 text-sm text-muted">
+        <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/catalog`} className="hover:underline">{c.title}</Link>{cat && <> / {t(cat.name, lang)}</>}
+      </nav>
+      <h1 className="mb-6 text-[30px] leading-tight text-black sm:text-[36px]">{cat ? `${cat.icon ?? ""} ${t(cat.name, lang)}` : c.title}</h1>
+      <div className="mb-8 flex flex-wrap gap-2.5">
+        <Link href={`/${lang}/catalog`} className={`border px-3 py-2 text-xs ${!active ? "border-sky bg-sky text-white" : "border-line bg-[#F3F4F6] text-black hover:border-sky hover:bg-sky hover:text-white"}`}>{c.all}</Link>
+        {categories.map((x) => (
+          <Link key={x.id} href={`/${lang}/catalog?category=${x.slug}`} className={`border px-3 py-2 text-xs ${active === x.slug ? "border-sky bg-sky text-white" : "border-line bg-[#F3F4F6] text-black hover:border-sky hover:bg-sky hover:text-white"}`}>
+            {t(x.name, lang)} <span className="opacity-60">{x._count.products}</span>
           </Link>
         ))}
       </div>
-      <p className="mb-3 text-sm text-slate-500">{c.found}: {products.length}</p>
-      {products.length === 0 ? (
-        <p className="text-slate-500">{dict.catalog.empty}</p>
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((p) => <ProductCard key={p.id} p={p} lang={lang} dict={dict} />)}
+
+      <form action={`/${lang}/catalog`} className="mb-8 grid gap-4 border border-line bg-tile-light/50 p-5 md:grid-cols-6" data-testid="catalog-filters">
+        {active && <input type="hidden" name="category" value={active} />}
+        <label className="text-sm font-medium md:col-span-2">{f.searchName}<input name="q" defaultValue={q} placeholder={c.search} className={field} /></label>
+        <label className="text-sm font-medium">{f.supplier}
+          <select name="supplier" defaultValue={supplier ?? ""} className={field}>
+            <option value="">{f.all}</option>
+            {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          </select>
+        </label>
+        <div className="text-sm font-medium">{f.price}
+          <div className="flex gap-2">
+            <input name="priceMin" type="number" min={0} step="any" defaultValue={priceMin} placeholder={f.from} className={field} />
+            <input name="priceMax" type="number" min={0} step="any" defaultValue={priceMax} placeholder={f.to} className={field} />
+          </div>
         </div>
+        <label className="text-sm font-medium">{c.anyOrigin}
+          <select name="origin" defaultValue={origin ?? ""} className={field}>
+            <option value="">{f.all}</option>
+            {origins.map((o) => <option key={o} value={o}>{countryName(o, lang)}</option>)}
+          </select>
+        </label>
+        <label className="text-sm font-medium">Incoterms
+          <select name="incoterm" defaultValue={incoterm ?? ""} className={field}>
+            <option value="">{f.all}</option>
+            {["EXW", "FCA", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"].map((i) => <option key={i}>{i}</option>)}
+          </select>
+        </label>
+        <div className="flex flex-wrap items-center gap-5 text-sm md:col-span-4">
+          {([["promo", promo, f.promo], ["hits", hits, f.hits], ["new", fresh, f.fresh]] as const).map(([name, on, label]) => (
+            <label key={name} className="flex items-center gap-2"><input type="checkbox" name={name} value="1" defaultChecked={on} className="h-4 w-4 accent-[#364F9D]" /> {label}</label>
+          ))}
+          <label className="flex items-center gap-2">{f.sort}
+            <select name="sort" defaultValue={sort} className="border border-blue-300 bg-white px-2 py-1.5">
+              <option value="new">{f.sortNew}</option>
+              <option value="cheap">{f.sortCheap}</option>
+              <option value="expensive">{f.sortExpensive}</option>
+            </select>
+          </label>
+        </div>
+        <div className="flex items-center justify-end gap-3 md:col-span-2">
+          {filtered && <Link href={`/${lang}/catalog${active ? `?category=${active}` : ""}`} className="text-sm text-muted hover:underline">{c.reset}</Link>}
+          <button className="bg-brand px-8 py-2.5 text-white hover:bg-[#003eff]">{c.apply}</button>
+        </div>
+      </form>
+
+      <p className="mb-4 text-sm text-muted">{c.found}: {products.length}</p>
+      {products.length === 0 ? (
+        <EmptyNote dict={dict} />
+      ) : (
+        <TileGrid>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileGrid>
       )}
     </>
   );

@@ -5,177 +5,279 @@ import { OfferCard, VerifiedBadge } from "@/components/cards";
 import { getCurrentUser } from "@/lib/auth";
 import { getDictionary, hasLocale, t } from "@/lib/i18n";
 import { convert, countryName, formatMoney, formatNumber } from "@/lib/money";
-import { getProductBySlug, getRates, getRoutesFrom } from "@/lib/queries";
+import { getBoughtTogether, getProductBySlug, getProductReviews, getRates, getRoutesFrom, getSimilar, isBestPrice } from "@/lib/queries";
 import { site } from "@/config/site";
 import { addToCart, toggleFavorite } from "@/app/actions/cart";
+import { leaveProductReview, requestSample } from "@/app/actions/product-extras";
 import { getFavoriteIds } from "@/lib/cart";
 import { applyPromo, promoActive } from "@/lib/pricing";
+import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile";
+import { Stars, flag } from "@/components/site/blocks";
+import { SupplierTerms } from "@/components/site/supplier-terms";
+
+type Params = PageProps<"/[lang]/products/[slug]">["params"];
+type SP = PageProps<"/[lang]/products/[slug]">["searchParams"];
 
 // The slug is only known at request time, so the whole page streams inside <Suspense>.
-export default function ProductPage({ params }: PageProps<"/[lang]/products/[slug]">) {
+export default function ProductPage({ params, searchParams }: PageProps<"/[lang]/products/[slug]">) {
   return (
-    <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-slate-200" />}>
-      <Product params={params} />
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-100" />}>
+      <Product params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Product({ params }: { params: PageProps<"/[lang]/products/[slug]">["params"] }) {
+const box = "border border-line bg-white p-5";
+const field = "w-full border border-blue-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand";
+
+/** Product card of the old YMY.ru (catalog_tovari), extended for cross-border wholesale. */
+async function Product({ params, searchParams }: { params: Params; searchParams: SP }) {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
-  const [dict, p, user, rates] = await Promise.all([getDictionary(lang), getProductBySlug(decodeURIComponent(slug)), getCurrentUser(), getRates()]);
+  const [dict, p, user, rates, sp] = await Promise.all([getDictionary(lang), getProductBySlug(decodeURIComponent(slug)), getCurrentUser(), getRates(), searchParams]);
   if (!p) notFound();
   const isOwner = !!user?.memberships.some((m) => m.companyId === p.companyId);
   if (!p.published && !isOwner) notFound();
-  const [routes, favs] = await Promise.all([getRoutesFrom(p.originCountry), getFavoriteIds()]);
+  const [routes, favs, similar, together, best, reviews] = await Promise.all([
+    getRoutesFrom(p.originCountry), getFavoriteIds(), getSimilar(p), getBoughtTogether(p.id), isBestPrice(p), getProductReviews(p.id),
+  ]);
+  const d = dict.product;
+  const x = dict.productPage;
   const promo = promoActive(p);
   const fav = favs.has(p.id);
-  const d = dict.product;
   const view = user?.currency && user.currency !== p.currency ? user.currency : p.currency === site.defaultCurrency ? null : site.defaultCurrency;
   const attrs = Array.isArray(p.attributes) ? (p.attributes as { key: string; value: string }[]) : [];
   const description = t(p.description, lang);
+  const avg = reviews.length ? reviews.reduce((s, r) => s + r.score, 0) / reviews.length : 0;
+  const myReview = user ? reviews.find((r) => user.memberships.some((m) => m.companyId === r.companyId)) : undefined;
+  const hidden = (
+    <>
+      <input type="hidden" name="productId" value={p.id} />
+      <input type="hidden" name="lang" value={lang} />
+    </>
+  );
+  const anchors = [["description", x.tabs.description], ["specs", x.tabs.specs], ["supplier", x.tabs.supplier], ["delivery", x.tabs.delivery], ["reviews", `${x.tabs.reviews} (${reviews.length})`]] as const;
 
   return (
-    <div className="space-y-8">
-      <nav className="text-sm text-slate-500">
-        <Link href={`/${lang}/catalog`} className="hover:underline">{dict.catalog.title}</Link> ·{" "}
+    <div className="space-y-10">
+      <nav className="text-sm text-muted">
+        <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> /{" "}
+        <Link href={`/${lang}/catalog`} className="hover:underline">{dict.catalog.title}</Link> /{" "}
         <Link href={`/${lang}/catalog?category=${p.category.slug}`} className="hover:underline">{t(p.category.name, lang)}</Link>
       </nav>
-      {!p.published && <p className="rounded bg-amber-50 px-3 py-2 text-sm text-amber-800">{d.draft}</p>}
+      {!p.published && <p className="bg-amber-50 px-3 py-2 text-sm text-amber-800">{d.draft}</p>}
+      {sp.request === "ok" && <p className="border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{x.requestSent}</p>}
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-6 lg:col-span-2">
-          <header className="rounded-lg border border-slate-200 bg-white p-6">
-            <h1 className="text-2xl font-bold">
-              {promo && <span className="me-2 bg-ymyred px-2 py-0.5 align-middle text-base text-white" data-testid="promo-badge">−{p.promoPercent}%</span>}
-              {t(p.name, lang)}
-            </h1>
-            <div className="mt-1 text-sm text-slate-600">
-              {[p.brand, countryName(p.originCountry, lang)].filter(Boolean).join(" · ")}
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+        {/* Pictures */}
+        <div>
+          <div className="relative flex aspect-square items-center justify-center border border-line bg-white p-6">
+            {promo && <span className="absolute start-0 top-0 bg-ymyred px-3 py-1 text-lg font-bold text-white" data-testid="promo-badge">−{p.promoPercent}%</span>}
+            {p.images[0] ? <img src={p.images[0]} alt={t(p.name, lang)} className="max-h-full max-w-full object-contain" /> : <span className="text-[120px]">{p.category.icon ?? "📦"}</span>}
+          </div>
+          {p.images.length > 1 && (
+            <div className="mt-3 flex gap-2">
+              {p.images.slice(0, 4).map((src) => <img key={src} src={src} alt="" className="h-20 w-20 border border-line object-contain p-1" />)}
             </div>
-            {description && <p className="mt-4 whitespace-pre-line text-slate-700">{description}</p>}
-          </header>
-
-          <section className="rounded-lg border border-slate-200 bg-white p-6">
-            <h2 className="mb-3 font-semibold">{d.prices}</h2>
-            <table className="w-full text-sm">
-              <thead className="text-start text-slate-500">
-                <tr>
-                  <th className="py-1 text-start font-medium">{d.fromQty}</th>
-                  <th className="py-1 text-end font-medium">{d.pricePer} ({p.currency})</th>
-                  {view && <th className="py-1 text-end font-medium">{d.inYour} {view}</th>}
-                  <th className="py-1 text-end font-medium">Incoterm</th>
-                </tr>
-              </thead>
-              <tbody>
-                {p.priceTiers.map((tier) => (
-                  <tr key={tier.id} className="border-t border-slate-100">
-                    <td className="py-2">{formatNumber(tier.minQty, lang)} {p.unit}</td>
-                    <td className="py-2 text-end font-semibold">
-                      {promo && <span className="me-2 font-normal text-slate-400 line-through">{formatMoney(tier.price, p.currency, lang)}</span>}
-                      {formatMoney(applyPromo(Number(tier.price), p), p.currency, lang)}
-                    </td>
-                    {view && <td className="py-2 text-end text-slate-600">≈ {formatMoney(convert(applyPromo(Number(tier.price), p), p.currency, view, rates), view, lang)}</td>}
-                    <td className="py-2 text-end">{tier.incoterm}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {view && <p className="mt-2 text-xs text-slate-500">{d.convertedNote}</p>}
-          </section>
-
-          {(attrs.length > 0 || p.certificates.length > 0) && (
-            <section className="rounded-lg border border-slate-200 bg-white p-6">
-              <h2 className="mb-3 font-semibold">{d.attributes}</h2>
-              <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-                {attrs.map((a) => (
-                  <div key={a.key} className="flex justify-between gap-3 border-b border-slate-100 pb-1">
-                    <dt className="text-slate-500">{a.key}</dt>
-                    <dd className="text-end">{a.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              {p.certificates.length > 0 && (
-                <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-                  <span className="text-slate-500">{d.certificates}:</span>
-                  {p.certificates.map((c) => <span key={c} className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-emerald-800">{c}</span>)}
-                </div>
-              )}
-            </section>
           )}
-
-          <section>
-            <h2 className="mb-3 font-semibold">{d.routes}</h2>
-            {routes.length === 0 ? (
-              <p className="text-sm text-slate-500">{d.noRoutes}</p>
-            ) : (
-              <div className="grid gap-4 sm:grid-cols-2">
-                {routes.map((o) => <OfferCard key={o.id} o={o} lang={lang} dict={dict} />)}
-              </div>
-            )}
-          </section>
         </div>
 
-        <aside className="space-y-4">
-          <div className="rounded-lg border border-slate-200 bg-white p-5 text-sm">
-            <h2 className="mb-3 font-semibold">{d.terms}</h2>
-            <dl className="space-y-2">
-              <div className="flex justify-between"><dt className="text-slate-500">{dict.catalog.moq}</dt><dd>{formatNumber(p.moq, lang)} {p.unit}</dd></div>
-              <div className="flex justify-between"><dt className="text-slate-500">{dict.catalog.origin}</dt><dd>{countryName(p.originCountry, lang)}</dd></div>
-              {p.leadTimeDays != null && <div className="flex justify-between"><dt className="text-slate-500">{dict.catalog.lead}</dt><dd>{p.leadTimeDays} {dict.catalog.days}</dd></div>}
-              {p.stock != null && (
-                <div className="flex justify-between gap-3">
-                  <dt className="text-slate-500">{dict.catalog.stock}</dt>
-                  <dd className="text-end" data-testid="stock">
-                    {Number(p.stock) > 0 ? `${formatNumber(p.stock, lang)} ${p.unit}` : dict.catalog.outOfStock}
-                    {p.stockUpdatedAt && <span className="block text-xs text-slate-400">{d.stockUpdated} {p.stockUpdatedAt.toLocaleDateString(lang)}</span>}
-                  </dd>
-                </div>
-              )}
-              <div className="flex justify-between gap-3"><dt className="text-slate-500">{d.incoterms}</dt><dd className="text-end">{p.incoterms.join(", ")}</dd></div>
-            </dl>
-            {p.published && !isOwner && (
-              <div className="mt-5 space-y-2">
-                <form action={addToCart} className="flex gap-2">
-                  <input type="hidden" name="productId" value={p.id} />
-                  <input type="hidden" name="lang" value={lang} />
-                  <input type="hidden" name="go" value="cart" />
-                  <input name="quantity" type="number" min={Number(p.moq)} step="any" defaultValue={Number(p.moq)} aria-label={dict.cart.quantity} className="w-28 border border-blue-300 px-2 py-2" />
-                  <button className="flex-1 bg-brand px-4 py-2.5 font-semibold text-white hover:bg-[#003eff]">{dict.site.card.toCart}</button>
-                </form>
+        {/* Buy box */}
+        <div className="space-y-5">
+          <div>
+            {best && <span className="mb-2 inline-flex items-center gap-1.5 bg-emerald-600 px-2.5 py-1 text-xs font-bold tracking-wide text-white" data-testid="best-price"><img src="/img/bestprice.png" alt="" className="h-4 w-4" />{x.bestPrice}</span>}
+            <h1 className="text-[30px] leading-tight text-black">{t(p.name, lang)}</h1>
+            <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted">
+              {p.brand && <Link href={`/${lang}/brands/${encodeURIComponent(p.brand)}`} className="hover:text-brand">{p.brand}</Link>}
+              <span>{flag(p.originCountry)} {countryName(p.originCountry, lang)}</span>
+              {p.sku && <span>{x.sku}: {p.sku}</span>}
+              <a href="#reviews" className="hover:text-brand"><Stars value={avg} /> {x.reviewsCount.replace("{n}", String(reviews.length))}</a>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 border border-line bg-tile-light px-4 py-3 text-sm">
+            <span className="text-muted">{dict.site.card.supplier}:</span>
+            <Link href={`/${lang}/companies/${p.company.id}`} className="font-bold text-navy hover:underline">{p.company.name}</Link>
+            {p.company.verified && <VerifiedBadge label={dict.catalog.verified} />}
+            <span className="text-muted">{flag(p.company.country)} {countryName(p.company.country, lang)}</span>
+            {p.company.rating && <span><Stars value={Number(p.company.rating)} size="text-sm" /></span>}
+          </div>
+
+          <div className="space-y-2" data-testid="tier-prices">
+            {p.priceTiers.map((tier) => (
+              <div key={tier.id} className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+                <span className="text-sm text-muted">{x.priceFrom.replace("{unit}", p.unit).replace("{n}", formatNumber(tier.minQty, lang))} · {tier.incoterm}</span>
+                <span>
+                  {promo && <span className="me-2 text-slate-400 line-through">{formatMoney(tier.price, p.currency, lang)}</span>}
+                  <b className="text-[22px] text-black">{formatMoney(applyPromo(Number(tier.price), p), p.currency, lang)}</b>
+                  {view && <span className="ms-2 text-xs text-muted">≈ {formatMoney(convert(applyPromo(Number(tier.price), p), p.currency, view, rates), view, lang)}</span>}
+                </span>
+              </div>
+            ))}
+            {view && <p className="text-xs text-muted">{d.convertedNote}</p>}
+          </div>
+
+          {p.published && !isOwner && (
+            <div className="space-y-3">
+              <form action={addToCart} data-testid="buy-form" className="flex gap-2">
+                {hidden}
+                <input type="hidden" name="go" value="cart" />
+                <input name="quantity" type="number" min={Number(p.moq)} step="any" defaultValue={Number(p.moq)} aria-label={dict.cart.quantity} className="w-32 border border-blue-300 px-3 py-3" />
+                <span className="self-center text-muted">{p.unit}</span>
+                <button className="flex-1 bg-brand px-6 py-3 text-lg text-white hover:bg-[#003eff]">{x.addToCart}</button>
+              </form>
+              <div className="flex flex-wrap gap-2">
                 <form action={toggleFavorite}>
-                  <input type="hidden" name="productId" value={p.id} />
-                  <input type="hidden" name="lang" value={lang} />
-                  <button className="flex w-full items-center justify-center gap-2 border border-line px-4 py-2 text-slate-700 hover:border-brand">
+                  {hidden}
+                  <button className="flex items-center gap-2 border border-line px-4 py-2 text-sm text-slate-700 hover:border-brand">
                     <img src={fav ? "/img/favoriteActive.svg" : "/img/favorite.svg"} alt="" className="h-5 w-5" />
                     {fav ? dict.cart.inFavorites : dict.site.card.toFavorites}
                   </button>
                 </form>
+                <Link href={`/${lang}/rfq/new?product=${p.slug}`} className="border border-brand px-4 py-2 text-sm text-brand hover:bg-brand hover:text-white">{d.requestQuote}</Link>
+              </div>
+              <details className="border border-line px-4 py-3 text-sm" data-testid="request-sample">
+                <summary className="cursor-pointer font-medium text-brand">{x.request}</summary>
+                <form action={requestSample} className="mt-3 space-y-2">
+                  {hidden}
+                  <select name="kind" className={field} defaultValue="SAMPLE">
+                    {(["SAMPLE", "VISIT", "TEST"] as const).map((k) => <option key={k} value={k}>{x.requestKinds[k]}</option>)}
+                  </select>
+                  <textarea name="note" rows={2} placeholder={x.requestNote} className={field} />
+                  <button className="bg-brand px-5 py-2 text-white">{x.requestSend}</button>
+                </form>
+              </details>
+            </div>
+          )}
+          {isOwner && (
+            <Link href={`/${lang}/account/products/${p.id}/edit`} className="inline-block border border-line px-4 py-2 text-sm hover:border-brand">{d.edit}</Link>
+          )}
+
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
+            <dt className="text-muted">{dict.catalog.moq}</dt><dd>{formatNumber(p.moq, lang)} {p.unit}</dd>
+            {p.leadTimeDays != null && <><dt className="text-muted">{dict.catalog.lead}</dt><dd>{p.leadTimeDays} {dict.catalog.days}</dd></>}
+            {p.stock != null && (
+              <>
+                <dt className="text-muted">{dict.catalog.stock}</dt>
+                <dd data-testid="stock">
+                  {Number(p.stock) > 0 ? `${formatNumber(p.stock, lang)} ${p.unit}` : dict.catalog.outOfStock}
+                  {p.stockUpdatedAt && <span className="block text-xs text-slate-400">{d.stockUpdated} {p.stockUpdatedAt.toLocaleDateString(lang)}</span>}
+                </dd>
+              </>
+            )}
+            <dt className="text-muted">{d.incoterms}</dt><dd>{p.incoterms.join(", ")}</dd>
+          </dl>
+        </div>
+      </div>
+
+      <nav className="flex flex-wrap gap-0 border-b border-line">
+        {anchors.map(([id, label]) => <a key={id} href={`#${id}`} className="border-b-2 border-transparent px-5 py-3 text-[17px] text-navy hover:border-brand">{label}</a>)}
+      </nav>
+
+      <section id="description" className="scroll-mt-4">
+        <Zagolovok title={x.tabs.description} />
+        <p className="whitespace-pre-line text-[17px] leading-7 text-slate-700">{description || x.noDescription}</p>
+      </section>
+
+      <section id="specs" className="scroll-mt-4">
+        <Zagolovok title={x.tabs.specs} />
+        {attrs.length === 0 && p.certificates.length === 0 ? (
+          <p className="text-muted">{x.noSpecs}</p>
+        ) : (
+          <>
+            <dl className="grid gap-x-10 gap-y-2 text-[15px] sm:grid-cols-2">
+              {attrs.map((a) => (
+                <div key={a.key} className="flex justify-between gap-3 border-b border-dotted border-line pb-1">
+                  <dt className="text-muted">{a.key}</dt><dd className="text-end">{a.value}</dd>
+                </div>
+              ))}
+            </dl>
+            {p.certificates.length > 0 && (
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+                <span className="text-muted">{d.certificates}:</span>
+                {p.certificates.map((c) => <span key={c} className="border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-emerald-800">{c}</span>)}
               </div>
             )}
-            <Link href={`/${lang}/rfq/new?product=${p.slug}`} className="mt-3 block rounded-md bg-blue-700 px-4 py-2.5 text-center font-semibold text-white hover:bg-blue-800">
-              {d.requestQuote}
-            </Link>
-            {isOwner && (
-              <Link href={`/${lang}/account/products/${p.id}/edit`} className="mt-2 block rounded-md border border-slate-300 px-4 py-2 text-center font-medium text-slate-700 hover:bg-slate-50">
-                {d.edit}
-              </Link>
-            )}
-          </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-5 text-sm">
-            <div className="text-xs uppercase text-slate-500">{d.supplier}</div>
-            <div className="mt-1 flex flex-wrap items-center gap-2 font-semibold">
-              {p.company.name}
-              {p.company.verified && <VerifiedBadge label={dict.catalog.verified} />}
-            </div>
-            <div className="text-slate-600">{dict.auth.types[p.company.type]} · {countryName(p.company.country, lang)}</div>
-            <div className="mt-2 text-slate-600">
+          </>
+        )}
+      </section>
+
+      <section id="supplier" className="scroll-mt-4">
+        <Zagolovok title={x.tabs.supplier} href={`/${lang}/companies/${p.company.id}`} linkLabel={x.supplierPage} />
+        <div className="grid gap-6 border border-line p-5 md:grid-cols-[1fr_2fr]">
+          <div className="text-sm">
+            <div className="text-lg font-bold text-navy">{p.company.name}</div>
+            <div className="text-muted">{dict.auth.types[p.company.type]} · {countryName(p.company.country, lang)}</div>
+            <div className="mt-2 text-muted">
               {dict.account.rating}: {p.company.rating ? Number(p.company.rating).toFixed(1) : dict.account.noRating} · {dict.account.deals}: {p.company.dealsDone}
             </div>
-            <Link href={`/${lang}/companies/${p.company.id}`} className="mt-3 inline-block font-medium text-blue-700">{d.contact} →</Link>
           </div>
-        </aside>
-      </div>
+          <SupplierTerms c={p.company} lang={lang} dict={dict} compact />
+        </div>
+      </section>
+
+      <section id="delivery" className="scroll-mt-4">
+        <Zagolovok title={d.routes} href={`/${lang}/logistics`} linkLabel={dict.site.showAll} />
+        {routes.length === 0 ? (
+          <p className="text-sm text-muted">{d.noRoutes}</p>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {routes.map((o) => <OfferCard key={o.id} o={o} lang={lang} dict={dict} />)}
+          </div>
+        )}
+      </section>
+
+      {together.length > 0 && (
+        <section data-testid="bought-together">
+          <Zagolovok title={x.together} />
+          <TileRow>{together.map((q) => <ProductTile key={q.id} p={q} lang={lang} dict={dict} fav={favs.has(q.id)} />)}</TileRow>
+        </section>
+      )}
+
+      {similar.length > 0 && (
+        <section data-testid="similar">
+          <Zagolovok title={x.similar} href={`/${lang}/catalog?category=${p.category.slug}`} linkLabel={dict.site.showAll} />
+          <TileRow>{similar.map((q) => <ProductTile key={q.id} p={q} lang={lang} dict={dict} fav={favs.has(q.id)} />)}</TileRow>
+        </section>
+      )}
+
+      <section id="reviews" className="scroll-mt-4">
+        <Zagolovok title={x.tabs.reviews} />
+        {sp.review === "ok" && <p className="mb-3 text-sm text-emerald-700" role="status">✓ {x.reviewSaved}</p>}
+        {reviews.length === 0 ? (
+          <p className="mb-4 text-muted">{x.noReviews}</p>
+        ) : (
+          <div className="mb-6 space-y-3" data-testid="product-reviews">
+            {reviews.map((r) => (
+              <div key={r.id} className="border border-line p-4 text-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Stars value={r.score} /> <b>{r.company.name}</b>
+                  {r.verified && <span className="bg-emerald-50 px-1.5 py-0.5 text-[11px] text-emerald-700">✓ {x.verifiedPurchase}</span>}
+                  <span className="text-muted">· {new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(r.createdAt)}</span>
+                </div>
+                {r.text && <p className="mt-1 whitespace-pre-line text-slate-700">{r.text}</p>}
+              </div>
+            ))}
+          </div>
+        )}
+        {!isOwner && (
+          user ? (
+            <form action={leaveProductReview} className="max-w-2xl space-y-3 border border-line bg-tile-light/50 p-5" data-testid="review-form">
+              {hidden}
+              <div className="font-medium">{myReview ? x.updateReview : x.writeReview}</div>
+              <label className="block text-sm">{x.score}
+                <select name="score" defaultValue={String(myReview?.score ?? 5)} className={`${field} mt-1 max-w-40`}>
+                  {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{"★".repeat(n)}</option>)}
+                </select>
+              </label>
+              <textarea name="text" rows={3} defaultValue={myReview?.text ?? ""} placeholder={x.reviewPlaceholder} className={field} />
+              <button className="bg-brand px-6 py-2.5 text-white">{x.sendReview}</button>
+            </form>
+          ) : (
+            <p className="text-sm"><Link href={`/${lang}/login?next=${encodeURIComponent(`/${lang}/products/${p.slug}`)}`} className="text-brand underline">{dict.site.signIn}</Link> — {x.loginToReview}</p>
+          )
+        )}
+      </section>
     </div>
   );
 }

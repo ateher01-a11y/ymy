@@ -82,7 +82,10 @@ async function Account({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           )}
           <div className="mt-4 flex flex-col gap-1">
             {["MANUFACTURER", "SUPPLIER", "PLATFORM"].includes(c.type) && (
-              <Link href={`/${lang}/account/products`} className="font-medium text-blue-700">{dict.myProducts.manage} →</Link>
+              <>
+                <Link href={`/${lang}/account/products`} className="font-medium text-blue-700">{dict.myProducts.manage} →</Link>
+                <Link href={`/${lang}/account/terms`} className="font-medium text-blue-700">{dict.terms.title} →</Link>
+              </>
             )}
             <Link href={`/${lang}/crm`} className="font-medium text-blue-700">{dict.crm.title} →</Link>
             <Link href={`/${lang}/account/team`} className="font-medium text-blue-700">{dict.team.title} →</Link>

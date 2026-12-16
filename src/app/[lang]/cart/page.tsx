@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
 import { getCart, groupLines } from "@/lib/cart";
+import { getRates } from "@/lib/queries";
 import { clearCart, updateCart } from "@/app/actions/cart";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { PageTitle, flag } from "@/components/site/blocks";
@@ -22,7 +23,7 @@ export default async function CartPage({ params }: PageProps<"/[lang]/cart">) {
 
 async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const c = dict.cart;
-  const lines = await getCart();
+  const [lines, rates] = await Promise.all([getCart(), getRates()]);
   if (!lines.length) {
     return (
       <div className="border border-dashed border-line bg-tile-light p-10 text-center">
@@ -31,7 +32,8 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       </div>
     );
   }
-  const groups = groupLines(lines);
+  const groups = groupLines(lines, rates);
+  const blocked = groups.some((g) => g.belowMin);
   const totals = new Map<string, number>();
   for (const g of groups) totals.set(g.currency, (totals.get(g.currency) ?? 0) + g.total);
 
@@ -60,7 +62,7 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                 </tr>
               </thead>
               <tbody>
-                {g.rows.map(({ l, u, incoterm, total }) => (
+                {g.rows.map(({ l, u, incoterm }) => (
                   <tr key={l.id} className="border-b border-line last:border-0" data-testid="cart-line">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
@@ -88,7 +90,7 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                         {l.product.incoterms.map((i) => <option key={i}>{i}</option>)}
                       </select>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-end font-bold">{formatMoney(total, g.currency, lang)}</td>
+                    <td className="whitespace-nowrap px-3 py-3 text-end font-bold">{formatMoney(u.price * Number(l.quantity), g.currency, lang)}</td>
                     <td className="px-3 py-3 text-end">
                       <button name="remove" value={l.id} className="text-xs text-muted hover:text-ymyred">{c.remove}</button>
                     </td>
@@ -97,8 +99,18 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               </tbody>
             </table>
           </div>
-          <footer className="flex justify-end gap-3 border-t border-line px-5 py-3 text-sm">
-            {c.supplierTotal}: <b className="text-base">{formatMoney(g.total, g.currency, lang)}</b>
+          <footer className="space-y-1 border-t border-line px-5 py-3 text-end text-sm">
+            {g.discount > 0 && (
+              <div className="text-emerald-700" data-testid="supplier-discount">
+                {c.supplierDiscount.replace("{p}", String(g.discount))}: −{formatMoney(g.gross - g.total, g.currency, lang)}
+              </div>
+            )}
+            <div>{c.supplierTotal}: <b className="text-base">{formatMoney(g.total, g.currency, lang)}</b></div>
+            {g.belowMin && (
+              <div className="text-ymyred" data-testid="below-min">
+                {c.belowMin.replace("{min}", formatMoney(g.minOrder, g.currency, lang)).replace("{left}", formatMoney(g.minOrder - g.gross, g.currency, lang))}
+              </div>
+            )}
           </footer>
         </section>
       ))}
@@ -112,7 +124,11 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <div className="flex flex-wrap gap-3">
           <button formAction={clearCart} className="px-4 py-3 text-sm text-muted hover:text-ymyred">{c.clear}</button>
           <button className="border border-brand bg-white px-6 py-3 text-brand hover:bg-brand hover:text-white">{c.recalc}</button>
-          <Link href={`/${lang}/cart/checkout`} className="bg-brand px-8 py-3 text-white hover:bg-[#003eff]">{c.checkout}</Link>
+          {blocked ? (
+            <span className="cursor-not-allowed bg-slate-300 px-8 py-3 text-white" title={c.errors.minOrder}>{c.checkout}</span>
+          ) : (
+            <Link href={`/${lang}/cart/checkout`} className="bg-brand px-8 py-3 text-white hover:bg-[#003eff]">{c.checkout}</Link>
+          )}
         </div>
       </div>
     </form>

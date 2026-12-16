@@ -142,8 +142,27 @@ model Company {
   dealsDone   Int         @default(0)
   // Set by platform staff: hides the company and signs its users out.
   blocked     Boolean     @default(false)
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+
+  // Supplier's conditions of work, shown on its page (the old site's supplier card).
+  paymentMethods   String[] // SAFE_DEAL, BANK_TRANSFER, LC, DEFERRED, CARD_ON_DELIVERY, CASH
+  deferDays        Int?
+  termsCurrency    String?
+  minOrder         Decimal? @db.Decimal(18, 2)
+  deliveryCost     String?
+  freeDeliveryFrom Decimal? @db.Decimal(18, 2)
+  orderDays        Int[] // weekdays 1 (Mon) .. 7 (Sun) when orders are accepted
+  orderCutoff      String? // e.g. "14:00"
+  deliveryDays     Int[] // weekdays of dispatch / delivery
+  deliveryRegions  String[] // ISO countries served
+  returnPolicy     String?
+  // Discount from order sum: [{ "from": 10000, "percent": 3 }]
+  discounts        Json?
+  regularOffer     String?
+  awards           String[]
+  priceFileUrl     String?
+  inventorySystem  String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
   members          Membership[]
   products         Product[]
@@ -158,6 +177,7 @@ model Company {
   verifications    VerificationRequest[]
   reviewsGiven     Review[]              @relation("ReviewAuthor")
   reviewsGot       Review[]              @relation("ReviewTarget")
+  productReviews   ProductReview[]
   crmOwned         CrmContact[]          @relation("CrmOwner")
   crmAsContact     CrmContact[]          @relation("CrmCounterparty")
   crmTasks         CrmTask[]             @relation("CrmTaskOwner")
@@ -253,13 +273,14 @@ model Product {
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
 
-  company    Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  category   Category    @relation(fields: [categoryId], references: [id])
+  company    Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  category   Category        @relation(fields: [categoryId], references: [id])
   priceTiers PriceTier[]
   rfqs       Rfq[]
   cartItems  CartItem[]
   favorites  Favorite[]
   dealItems  DealItem[]
+  reviews    ProductReview[]
 
   @@unique([companyId, sku])
   @@index([categoryId])
@@ -708,5 +729,25 @@ model DealItem {
   product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
 
   @@index([dealId])
+  @@index([productId])
+}
+
+// A buyer's review of a product (the old site's product reviews). One per company and product.
+model ProductReview {
+  id        String   @id @default(cuid())
+  productId String
+  companyId String
+  userId    String?
+  score     Int
+  text      String?
+  // Set when the reviewer's company has ordered this product on the platform.
+  verified  Boolean  @default(false)
+  hidden    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, companyId])
   @@index([productId])
 }
