@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "catalog": "Katalog",
+    "rfq": "Ausschreibungen",
+    "logistics": "Logistik",
+    "signIn": "Anmelden",
+    "register": "Unternehmen registrieren"
+  },
+  "home": {
+    "title": "Großhandel über Grenzen hinweg, inklusive Lieferung",
+    "subtitle": "Hersteller, Lieferanten, Spediteure und Terminals an einem Ort. Jedes Angebot kommt mit Lieferroute und sicherer Zahlung.",
+    "ctaRfq": "Bedarf ausschreiben",
+    "ctaSupplier": "Produkte einstellen",
+    "stats": {
+      "products": "Produkte",
+      "companies": "verifizierte Unternehmen",
+      "routes": "Logistikrouten"
+    },
+    "categories": "Branchen",
+    "openRfqs": "Offene Ausschreibungen",
+    "hotTrips": "Last-Minute-Frachtraum",
+    "hotTripsHint": "Freier Laderaum kurz vor Abfahrt, mit Rabatt oder per Auktion",
+    "featured": "Ausgewählte Produkte",
+    "seeAll": "Alle ansehen",
+    "how": "So läuft ein Geschäft ab",
+    "steps": [
+      {
+        "title": "Finden oder anfragen",
+        "text": "Katalog durchsuchen oder benötigte Menge ausschreiben. Lieferanten konkurrieren mit ihren Konditionen."
+      },
+      {
+        "title": "Gesamtkosten vergleichen",
+        "text": "Jedes Angebot zeigt Ware, Fracht, Zölle und Zahlungsbedingungen nebeneinander."
+      },
+      {
+        "title": "Sicher bezahlen",
+        "text": "Treuhand, Akkreditiv oder Zahlungsagent. Der Verkäufer wird nach Abnahme bezahlt."
+      },
+      {
+        "title": "Bis zur Tür verfolgen",
+        "text": "See, Schiene, Luft oder Straße, über jeden Hafen, Bahnhof oder Flughafen."
+      }
+    ]
+  },
+  "catalog": {
+    "title": "Katalog",
+    "all": "Alle Branchen",
+    "from": "ab",
+    "moq": "MOQ",
+    "origin": "Herkunft",
+    "lead": "Lieferzeit",
+    "days": "Tage",
+    "verified": "Verifiziert",
+    "empty": "In dieser Branche gibt es noch keine Produkte."
+  },
+  "rfq": {
+    "title": "Ausschreibungen und Bedarfsanfragen",
+    "subtitle": "Käufer schreiben eine Menge aus, Lieferanten bieten Preis, Konditionen und Lieferung.",
+    "quantity": "Menge",
+    "destination": "Lieferung nach",
+    "target": "Zielpreis",
+    "closes": "Endet",
+    "bids": "Angebote",
+    "format": {
+      "OPEN_AUCTION": "Offene Rückwärtsauktion",
+      "SEALED": "Verdeckte Angebote",
+      "LONG_TERM": "Rahmenvertrag"
+    }
+  },
+  "logistics": {
+    "title": "Logistik",
+    "subtitle": "Routen und freier Laderaum von Spediteuren, Häfen, Bahnhöfen und Flughäfen.",
+    "mode": {
+      "SEA": "See",
+      "RAIL": "Schiene",
+      "AIR": "Luft",
+      "ROAD": "Straße",
+      "MULTIMODAL": "Multimodal"
+    },
+    "departs": "Abfahrt",
+    "transit": "Transit",
+    "capacity": "Freier Laderaum",
+    "price": "Preis",
+    "per": "pro",
+    "hot": "Last Minute",
+    "auctionUntil": "Auktion bis",
+    "via": "über"
+  },
+  "footer": {
+    "demo": "Vorschau mit Demodaten. Alle gezeigten Unternehmen sind fiktiv."
+  }
+}

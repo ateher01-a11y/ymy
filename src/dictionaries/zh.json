@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "catalog": "目录",
+    "rfq": "招标",
+    "logistics": "物流",
+    "signIn": "登录",
+    "register": "注册公司"
+  },
+  "home": {
+    "title": "跨境批发采购与销售，含物流配送",
+    "subtitle": "制造商、供应商、承运商和码头汇聚一处。每个报价都附带运输路线和安全支付。",
+    "ctaRfq": "发布采购需求",
+    "ctaSupplier": "发布产品",
+    "stats": {
+      "products": "种产品",
+      "companies": "家认证企业",
+      "routes": "条物流线路"
+    },
+    "categories": "行业",
+    "openRfqs": "进行中的招标",
+    "hotTrips": "特价舱位",
+    "hotTripsHint": "临近出发的剩余舱位，可折扣或竞拍",
+    "featured": "精选产品",
+    "seeAll": "查看全部",
+    "how": "交易流程",
+    "steps": [
+      {
+        "title": "查找或询价",
+        "text": "搜索目录或发布所需数量，供应商以条件竞争。"
+      },
+      {
+        "title": "比较到岸成本",
+        "text": "每个报价同时显示货款、运费、关税和付款条件。"
+      },
+      {
+        "title": "安全付款",
+        "text": "托管、信用证或支付代理。验收后卖方收款。"
+      },
+      {
+        "title": "全程追踪",
+        "text": "海运、铁路、空运或公路，经任意港口、车站或机场。"
+      }
+    ]
+  },
+  "catalog": {
+    "title": "产品目录",
+    "all": "全部行业",
+    "from": "起",
+    "moq": "起订量",
+    "origin": "原产地",
+    "lead": "交货期",
+    "days": "天",
+    "verified": "已认证",
+    "empty": "该行业暂无产品。"
+  },
+  "rfq": {
+    "title": "招标与采购需求",
+    "subtitle": "买方发布数量，供应商报出价格、条件和运输方式。",
+    "quantity": "数量",
+    "destination": "交货地",
+    "target": "目标价",
+    "closes": "截止",
+    "bids": "个报价",
+    "format": {
+      "OPEN_AUCTION": "公开反向拍卖",
+      "SEALED": "密封报价",
+      "LONG_TERM": "长期合同"
+    }
+  },
+  "logistics": {
+    "title": "物流",
+    "subtitle": "承运商、港口、铁路站和机场发布的线路与剩余舱位。",
+    "mode": {
+      "SEA": "海运",
+      "RAIL": "铁路",
+      "AIR": "空运",
+      "ROAD": "公路",
+      "MULTIMODAL": "多式联运"
+    },
+    "departs": "出发",
+    "transit": "在途",
+    "capacity": "剩余舱位",
+    "price": "价格",
+    "per": "每",
+    "hot": "特价",
+    "auctionUntil": "竞拍截止",
+    "via": "经由"
+  },
+  "footer": {
+    "demo": "演示数据预览，所示公司均为虚构。"
+  }
+}

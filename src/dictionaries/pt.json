@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "catalog": "Catálogo",
+    "rfq": "Licitações",
+    "logistics": "Logística",
+    "signIn": "Entrar",
+    "register": "Cadastrar empresa"
+  },
+  "home": {
+    "title": "Compre e venda no atacado entre países, com entrega incluída",
+    "subtitle": "Fabricantes, fornecedores, transportadoras e terminais em um só lugar. Cada oferta vem com rota de entrega e pagamento seguro.",
+    "ctaRfq": "Publicar pedido de fornecimento",
+    "ctaSupplier": "Anunciar produtos",
+    "stats": {
+      "products": "produtos",
+      "companies": "empresas verificadas",
+      "routes": "rotas logísticas"
+    },
+    "categories": "Setores",
+    "openRfqs": "Licitações abertas",
+    "hotTrips": "Viagens de última hora",
+    "hotTripsHint": "Espaço livre perto da partida, com desconto ou em leilão",
+    "featured": "Produtos em destaque",
+    "seeAll": "Ver tudo",
+    "how": "Como funciona um negócio",
+    "steps": [
+      {
+        "title": "Encontre ou solicite",
+        "text": "Pesquise o catálogo ou publique o volume necessário. Fornecedores competem com suas condições."
+      },
+      {
+        "title": "Compare o custo total",
+        "text": "Cada oferta mostra mercadoria, frete, impostos e condições de pagamento lado a lado."
+      },
+      {
+        "title": "Pague com segurança",
+        "text": "Custódia, carta de crédito ou agente de pagamento. O vendedor recebe após o aceite."
+      },
+      {
+        "title": "Acompanhe até a porta",
+        "text": "Mar, ferrovia, ar ou estrada, por qualquer porto, estação ou aeroporto."
+      }
+    ]
+  },
+  "catalog": {
+    "title": "Catálogo",
+    "all": "Todos os setores",
+    "from": "a partir de",
+    "moq": "Pedido mín.",
+    "origin": "Origem",
+    "lead": "Prazo",
+    "days": "dias",
+    "verified": "Verificada",
+    "empty": "Ainda não há produtos neste setor."
+  },
+  "rfq": {
+    "title": "Licitações e pedidos de fornecimento",
+    "subtitle": "Compradores publicam um volume, fornecedores oferecem preço, condições e entrega.",
+    "quantity": "Quantidade",
+    "destination": "Entrega em",
+    "target": "Preço-alvo",
+    "closes": "Encerra",
+    "bids": "ofertas",
+    "format": {
+      "OPEN_AUCTION": "Leilão reverso aberto",
+      "SEALED": "Cotações fechadas",
+      "LONG_TERM": "Contrato de longo prazo"
+    }
+  },
+  "logistics": {
+    "title": "Logística",
+    "subtitle": "Rotas e espaço livre de transportadoras, portos, estações ferroviárias e aeroportos.",
+    "mode": {
+      "SEA": "Marítimo",
+      "RAIL": "Ferroviário",
+      "AIR": "Aéreo",
+      "ROAD": "Rodoviário",
+      "MULTIMODAL": "Multimodal"
+    },
+    "departs": "Partida",
+    "transit": "Trânsito",
+    "capacity": "Espaço livre",
+    "price": "Preço",
+    "per": "por",
+    "hot": "Última hora",
+    "auctionUntil": "Leilão até",
+    "via": "via"
+  },
+  "footer": {
+    "demo": "Prévia com dados de demonstração. Todas as empresas exibidas são fictícias."
+  }
+}

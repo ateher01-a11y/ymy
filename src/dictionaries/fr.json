@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "catalog": "Catalogue",
+    "rfq": "Appels d'offres",
+    "logistics": "Logistique",
+    "signIn": "Se connecter",
+    "register": "Inscrire l'entreprise"
+  },
+  "home": {
+    "title": "Achetez et vendez en gros à l'international, livraison comprise",
+    "subtitle": "Fabricants, fournisseurs, transporteurs et terminaux réunis. Chaque offre inclut un itinéraire de livraison et un paiement sécurisé.",
+    "ctaRfq": "Publier une demande d'approvisionnement",
+    "ctaSupplier": "Publier des produits",
+    "stats": {
+      "products": "produits",
+      "companies": "entreprises vérifiées",
+      "routes": "itinéraires logistiques"
+    },
+    "categories": "Secteurs",
+    "openRfqs": "Appels d'offres ouverts",
+    "hotTrips": "Départs de dernière minute",
+    "hotTripsHint": "Espace libre proche du départ, à prix réduit ou aux enchères",
+    "featured": "Produits à la une",
+    "seeAll": "Tout voir",
+    "how": "Déroulement d'une transaction",
+    "steps": [
+      {
+        "title": "Trouvez ou demandez",
+        "text": "Cherchez dans le catalogue ou publiez le volume souhaité. Les fournisseurs rivalisent par leurs conditions."
+      },
+      {
+        "title": "Comparez le coût rendu",
+        "text": "Chaque offre affiche marchandise, fret, droits et conditions de paiement côte à côte."
+      },
+      {
+        "title": "Payez en sécurité",
+        "text": "Séquestre, lettre de crédit ou agent de paiement. Le vendeur est payé après réception."
+      },
+      {
+        "title": "Suivez jusqu'à la porte",
+        "text": "Mer, rail, air ou route, via tout port, gare ou aéroport."
+      }
+    ]
+  },
+  "catalog": {
+    "title": "Catalogue",
+    "all": "Tous les secteurs",
+    "from": "à partir de",
+    "moq": "Qté min.",
+    "origin": "Origine",
+    "lead": "Délai",
+    "days": "jours",
+    "verified": "Vérifiée",
+    "empty": "Aucun produit dans ce secteur pour l'instant."
+  },
+  "rfq": {
+    "title": "Appels d'offres et demandes d'approvisionnement",
+    "subtitle": "Les acheteurs publient un volume, les fournisseurs proposent prix, conditions et livraison.",
+    "quantity": "Quantité",
+    "destination": "Livraison à",
+    "target": "Prix cible",
+    "closes": "Clôture",
+    "bids": "offres",
+    "format": {
+      "OPEN_AUCTION": "Enchère inversée ouverte",
+      "SEALED": "Offres sous pli fermé",
+      "LONG_TERM": "Contrat à long terme"
+    }
+  },
+  "logistics": {
+    "title": "Logistique",
+    "subtitle": "Itinéraires et espace libre des transporteurs, ports, gares et aéroports.",
+    "mode": {
+      "SEA": "Mer",
+      "RAIL": "Rail",
+      "AIR": "Air",
+      "ROAD": "Route",
+      "MULTIMODAL": "Multimodal"
+    },
+    "departs": "Départ",
+    "transit": "Transit",
+    "capacity": "Espace libre",
+    "price": "Prix",
+    "per": "par",
+    "hot": "Dernière minute",
+    "auctionUntil": "Enchère jusqu'au",
+    "via": "via"
+  },
+  "footer": {
+    "demo": "Aperçu avec des données de démonstration. Toutes les entreprises sont fictives."
+  }
+}

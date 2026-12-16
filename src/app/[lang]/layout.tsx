@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Geist } from "next/font/google";
 import "../globals.css";
 import { site } from "@/config/site";
-import { getDictionary, hasLocale, locales } from "@/lib/i18n";
+import { getDictionary, hasLocale, localeNames, locales, rtlLocales } from "@/lib/i18n";
 
 const sans = Geist({ variable: "--font-sans", subsets: ["latin", "cyrillic"] });
 
@@ -22,10 +22,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
-  const other = lang === "en" ? "ru" : "en";
 
   return (
-    <html lang={lang} className={`${sans.variable} h-full antialiased`}>
+    <html lang={lang} dir={rtlLocales.has(lang) ? "rtl" : "ltr"} className={`${sans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
         <header className="border-b border-slate-200 bg-white">
           <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
@@ -37,10 +36,21 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
               <Link href={`/${lang}/rfq`} className="hover:text-blue-700">{dict.nav.rfq}</Link>
               <Link href={`/${lang}/logistics`} className="hover:text-blue-700">{dict.nav.logistics}</Link>
             </nav>
-            <div className="ml-auto flex items-center gap-3 text-sm">
-              <Link href={`/${other}`} className="rounded border border-slate-300 px-2 py-1 uppercase text-slate-600 hover:bg-slate-100">
-                {other}
-              </Link>
+            <div className="ms-auto flex items-center gap-3 text-sm">
+              <details className="relative">
+                <summary className="cursor-pointer list-none rounded border border-slate-300 px-2 py-1 text-slate-600 hover:bg-slate-100">
+                  🌐 {localeNames[lang]}
+                </summary>
+                <ul className="absolute end-0 z-10 mt-1 w-40 rounded-md border border-slate-200 bg-white py-1 shadow-lg">
+                  {locales.map((l) => (
+                    <li key={l}>
+                      <Link href={`/${l}`} lang={l} className={`block px-3 py-1.5 hover:bg-slate-100 ${l === lang ? "font-semibold text-blue-700" : ""}`}>
+                        {localeNames[l]}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
               <span className="text-slate-600">{dict.nav.signIn}</span>
               <span className="rounded bg-blue-700 px-3 py-1.5 font-medium text-white">{dict.nav.register}</span>
             </div>
