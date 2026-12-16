@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { addDocument, advanceDeal, cancelDeal, disputeDeal, postMessage, resolveDispute, updateCosts } from "@/app/actions/deal";
 import { confirmPayment, recordPayment } from "@/app/actions/payments";
+import { leaveReview } from "@/app/actions/trust";
 import { db } from "@/lib/db";
 import { canAdvance, canCancel, canDispute, costsEditable, dealTotal, FLOW, nextStatus } from "@/lib/deal";
 import { getDictionary, hasLocale } from "@/lib/i18n";
@@ -36,6 +37,7 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
       documents: { include: { company: true }, orderBy: { createdAt: "asc" } },
       messages: { include: { user: true, company: true }, orderBy: { createdAt: "asc" } },
       events: { include: { user: true }, orderBy: { createdAt: "desc" } },
+      reviews: true,
     },
   });
   if (!d || (d.buyerId !== company.id && d.sellerId !== company.id)) notFound();
@@ -99,6 +101,23 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
           )}
         </div>
       </header>
+
+      {d.status === "CLOSED" && (
+        <section className={card}>
+          <h2 className="font-semibold">{t.review}</h2>
+          <p className="mb-3 text-xs text-slate-500">{t.reviewHint}</p>
+          {d.reviews.some((r) => r.authorCompanyId === company.id) ? (
+            <p className="text-sm text-emerald-700">{t.reviewed}</p>
+          ) : (
+            <form action={leaveReview} className="flex flex-wrap items-end gap-3 text-sm">
+              {hidden}
+              <label>{t.score}<select name="score" defaultValue="5" className={`${input} mt-1`}>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{"★".repeat(n)}</option>)}</select></label>
+              <label className="min-w-64 flex-1">{t.comment}<input name="comment" className={`${input} mt-1`} /></label>
+              <button className="rounded-md bg-blue-700 px-4 py-2 font-semibold text-white">{t.sendReview}</button>
+            </form>
+          )}
+        </section>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
