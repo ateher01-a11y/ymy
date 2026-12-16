@@ -75,9 +75,12 @@ async function Account({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             </div>
           </dl>
           {!c.verified && <p className="mt-4 rounded bg-amber-50 p-3 text-xs text-amber-800">{a.pendingHint}</p>}
-          <Link href={`/${lang}/companies/${c.id}`} className="mt-4 inline-block font-medium text-blue-700">
-            {a.publicPage} →
-          </Link>
+          <div className="mt-4 flex flex-col gap-1">
+            {["MANUFACTURER", "SUPPLIER", "PLATFORM"].includes(c.type) && (
+              <Link href={`/${lang}/account/products`} className="font-medium text-blue-700">{dict.myProducts.manage} →</Link>
+            )}
+            <Link href={`/${lang}/companies/${c.id}`} className="font-medium text-blue-700">{a.publicPage} →</Link>
+          </div>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-5 text-sm text-slate-600">
           {user.name} · {user.email}
