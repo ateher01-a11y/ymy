@@ -40,6 +40,7 @@ async function EditProduct({ params }: { params: PageProps<"/[lang]/account/prod
           brand: p.brand ?? "",
           promoPercent: p.promoPercent?.toString() ?? "",
           promoUntil: p.promoUntil ? p.promoUntil.toISOString().slice(0, 10) : "",
+          unitWeightKg: p.unitWeightKg?.toString() ?? "",
           categoryId: p.categoryId,
           originCountry: p.originCountry,
           unit: p.unit,

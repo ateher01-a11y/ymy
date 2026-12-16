@@ -271,6 +271,8 @@ model Product {
   // Promotion: a discount in percent off every price tier, optionally until a date.
   promoPercent   Int?
   promoUntil     DateTime?
+  // Weight of one unit, for delivery estimates when the unit is not t / kg (pcs, m, m3...).
+  unitWeightKg   Decimal?   @db.Decimal(14, 3)
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
 

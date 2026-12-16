@@ -247,7 +247,9 @@
     "promo": "Promotion",
     "promoHint": "A discount off every price tier. The product appears in Promotions with the old price crossed out.",
     "promoPercent": "Discount, %",
-    "promoUntil": "Valid until (optional)"
+    "promoUntil": "Valid until (optional)",
+    "unitWeight": "Weight of one unit, kg",
+    "unitWeightHint": "Used to estimate delivery for pcs, m, m², m³ and other units. Tonnes and kg are counted automatically."
   },
   "myProducts": {
     "title": "My products",
@@ -960,7 +962,31 @@
     "comingNext": "This section is being moved from the old site and will work in the next update.",
     "productsCount": "products",
     "allSuppliers": "All suppliers",
-    "searchResults": "Search results"
+    "searchResults": "Search results",
+    "landed": {
+      "withDelivery": "With delivery to {city}",
+      "atProducer": "Producer price",
+      "delivery": "Delivery",
+      "days": "~{n} days",
+      "km": "{n} km",
+      "onRequest": "Delivery to {city}: on request",
+      "chooseCity": "Choose city or port",
+      "deliverTo": "Deliver to",
+      "chooseHint": "Choose your city to see the price with delivery and the transit time.",
+      "transit": "Transit time",
+      "byCarrier": "Estimate from a carrier's route on the platform: {name}. The final cost is agreed in the deal.",
+      "byTariff": "Estimate by reference tariffs for distance and transport mode. The final cost is agreed in the deal.",
+      "modes": {
+        "ROAD": "road",
+        "RAIL": "rail",
+        "SEA": "sea"
+      },
+      "cartDelivery": "Delivery to {city} (estimate)",
+      "partOnRequest": "Some items: delivery on request (no unit weight given)",
+      "supplierLanded": "With delivery",
+      "totalLanded": "Total with delivery to {city}",
+      "estimateNote": "Delivery is an estimate; the carrier and the final price are chosen in the deal."
+    }
   },
   "pages": {
     "about": {
@@ -1194,7 +1220,13 @@
     "sort": "Sort:",
     "sortNew": "newest first",
     "sortCheap": "cheapest first",
-    "sortExpensive": "most expensive first"
+    "sortExpensive": "most expensive first",
+    "deliverTo": "Deliver to (city or port)",
+    "noDelivery": "Without delivery (producer price)",
+    "maxDays": "Delivery within, days",
+    "deliveryHint": "Prices with delivery are estimates by distance and mode; carrier routes on the platform come first.",
+    "sortLanded": "Cheapest with delivery",
+    "sortFast": "Fastest delivery"
   },
   "lots": {
     "title": "Auction",

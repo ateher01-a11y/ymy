@@ -247,7 +247,9 @@
     "promo": "Promotion",
     "promoHint": "Une remise sur tous les paliers de prix. Le produit apparaît dans Promotions avec l'ancien prix barré.",
     "promoPercent": "Remise, %",
-    "promoUntil": "Valable jusqu'au (facultatif)"
+    "promoUntil": "Valable jusqu'au (facultatif)",
+    "unitWeight": "Poids d'une unité, kg",
+    "unitWeightHint": "Sert à estimer la livraison des pièces, m, m², m³ et autres unités. Les tonnes et kg sont calculés automatiquement."
   },
   "myProducts": {
     "title": "Mes produits",
@@ -960,7 +962,31 @@
     "comingNext": "Cette rubrique est en cours de transfert depuis l'ancien site et fonctionnera à la prochaine mise à jour.",
     "productsCount": "produits",
     "allSuppliers": "Tous les fournisseurs",
-    "searchResults": "Résultats de recherche"
+    "searchResults": "Résultats de recherche",
+    "landed": {
+      "withDelivery": "Livré à {city}",
+      "atProducer": "Prix producteur",
+      "delivery": "Livraison",
+      "days": "~{n} jours",
+      "km": "{n} km",
+      "onRequest": "Livraison à {city} : sur demande",
+      "chooseCity": "Choisir une ville ou un port",
+      "deliverTo": "Livrer à",
+      "chooseHint": "Choisissez votre ville pour voir le prix livré et le délai de transit.",
+      "transit": "Délai de transit",
+      "byCarrier": "Estimation d'après l'itinéraire d'un transporteur sur la plateforme : {name}. Le coût final est convenu dans la transaction.",
+      "byTariff": "Estimation selon des tarifs de référence par distance et mode de transport. Le coût final est convenu dans la transaction.",
+      "modes": {
+        "ROAD": "route",
+        "RAIL": "rail",
+        "SEA": "mer"
+      },
+      "cartDelivery": "Livraison à {city} (estimation)",
+      "partOnRequest": "Certains articles : livraison sur demande (poids unitaire non indiqué)",
+      "supplierLanded": "Livré",
+      "totalLanded": "Total livré à {city}",
+      "estimateNote": "La livraison est une estimation ; le transporteur et le prix final sont choisis dans la transaction."
+    }
   },
   "pages": {
     "about": {
@@ -1194,7 +1220,13 @@
     "sort": "Trier :",
     "sortNew": "plus récents d'abord",
     "sortCheap": "moins chers d'abord",
-    "sortExpensive": "plus chers d'abord"
+    "sortExpensive": "plus chers d'abord",
+    "deliverTo": "Livrer à (ville ou port)",
+    "noDelivery": "Sans livraison (prix producteur)",
+    "maxDays": "Livraison sous, jours",
+    "deliveryHint": "Les prix livrés sont des estimations selon la distance et le mode ; les itinéraires des transporteurs de la plateforme sont prioritaires.",
+    "sortLanded": "Le moins cher livré",
+    "sortFast": "Livraison la plus rapide"
   },
   "lots": {
     "title": "Enchères",

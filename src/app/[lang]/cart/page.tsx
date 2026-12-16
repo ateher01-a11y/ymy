@@ -5,9 +5,11 @@ import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib
 import { getCart, groupLines } from "@/lib/cart";
 import { getRates } from "@/lib/queries";
 import { clearCart, updateCart } from "@/app/actions/cart";
-import { countryName, formatMoney, formatNumber } from "@/lib/money";
+import { convert as convertTo, countryName, formatMoney, formatNumber } from "@/lib/money";
 import { PageTitle, flag } from "@/components/site/blocks";
 import { VerifiedBadge } from "@/components/cards";
+import { deliveryContext, estimateDelivery } from "@/lib/delivery";
+import { cityName } from "@/lib/geo";
 
 export default async function CartPage({ params }: PageProps<"/[lang]/cart">) {
   const { lang } = await params;
@@ -36,6 +38,22 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const blocked = groups.some((g) => g.belowMin);
   const totals = new Map<string, number>();
   for (const g of groups) totals.set(g.currency, (totals.get(g.currency) ?? 0) + g.total);
+  // Delivery to the buyer's region, estimated per supplier order (informative; the deal fixes the real cost).
+  const ctx = await deliveryContext();
+  const l = dict.site.landed;
+  const shipping = new Map(groups.map((g) => {
+    if (!ctx) return [g.key, null] as const;
+    let sum = 0, days = 0, missing = false;
+    for (const { l: line } of g.rows) {
+      const e = estimateDelivery(line.product, ctx.to, ctx.rates, ctx.offers);
+      if (!e) { missing = true; continue; }
+      sum += convertTo(e.perUnit * Number(line.quantity), e.currency, g.currency, rates);
+      days = Math.max(days, e.days);
+    }
+    return [g.key, { sum: Math.round(sum * 100) / 100, days, missing }] as const;
+  }));
+  const landedTotals = new Map<string, number>();
+  for (const g of groups) landedTotals.set(g.currency, (landedTotals.get(g.currency) ?? 0) + g.total + (shipping.get(g.key)?.sum ?? 0));
 
   return (
     <form action={updateCart} className="space-y-8">
@@ -106,6 +124,16 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               </div>
             )}
             <div>{c.supplierTotal}: <b className="text-base">{formatMoney(g.total, g.currency, lang)}</b></div>
+            {ctx && (() => {
+              const sh = shipping.get(g.key)!;
+              return (
+                <div className="text-emerald-800" data-testid="cart-delivery">
+                  {l.cartDelivery.replace("{city}", cityName(ctx.to, lang))}: +{formatMoney(sh.sum, g.currency, lang)}{sh.days ? ` · ${l.days.replace("{n}", String(sh.days))}` : ""}
+                  {sh.missing && <span className="block text-xs text-muted">{l.partOnRequest}</span>}
+                  <div>{l.supplierLanded}: <b className="text-base">{formatMoney(g.total + sh.sum, g.currency, lang)}</b></div>
+                </div>
+              );
+            })()}
             {g.belowMin && (
               <div className="text-ymyred" data-testid="below-min">
                 {c.belowMin.replace("{min}", formatMoney(g.minOrder, g.currency, lang)).replace("{left}", formatMoney(g.minOrder - g.gross, g.currency, lang))}
@@ -120,6 +148,12 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <div className="text-2xl font-bold" data-testid="cart-total">
             {[...totals.entries()].map(([cur, sum]) => formatMoney(sum, cur, lang)).join(" + ")}
           </div>
+          {ctx && (
+            <div className="mt-1 text-sm text-emerald-800" data-testid="cart-landed-total">
+              {l.totalLanded.replace("{city}", cityName(ctx.to, lang))}: <b>{[...landedTotals.entries()].map(([cur, sum]) => formatMoney(sum, cur, lang)).join(" + ")}</b>
+              <span className="block text-xs text-muted">{l.estimateNote}</span>
+            </div>
+          )}
         </div>
         <div className="flex flex-wrap gap-3">
           <button formAction={clearCart} className="px-4 py-3 text-sm text-muted hover:text-ymyred">{c.clear}</button>

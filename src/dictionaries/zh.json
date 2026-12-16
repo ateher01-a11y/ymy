@@ -247,7 +247,9 @@
     "promo": "促销",
     "promoHint": "对所有价格阶梯打折。商品将出现在“促销”中，原价显示为划线价。",
     "promoPercent": "折扣，%",
-    "promoUntil": "有效期至（可选）"
+    "promoUntil": "有效期至（可选）",
+    "unitWeight": "单位重量，公斤",
+    "unitWeightHint": "用于估算件、米、平方米、立方米等单位的运费。吨和公斤自动计算。"
   },
   "myProducts": {
     "title": "我的产品",
@@ -960,7 +962,31 @@
     "comingNext": "此板块正在从旧网站迁移，将在下次更新中上线。",
     "productsCount": "件商品",
     "allSuppliers": "全部供应商",
-    "searchResults": "搜索结果"
+    "searchResults": "搜索结果",
+    "landed": {
+      "withDelivery": "含运至{city}的运费",
+      "atProducer": "厂家价格",
+      "delivery": "运费",
+      "days": "约{n}天",
+      "km": "{n}公里",
+      "onRequest": "运至{city}：按询价",
+      "chooseCity": "选择城市或港口",
+      "deliverTo": "运至",
+      "chooseHint": "选择您的城市，查看含运费价格和运输时间。",
+      "transit": "运输时间",
+      "byCarrier": "根据平台上承运商的线路估算：{name}。最终费用在交易中商定。",
+      "byTariff": "根据距离和运输方式的参考运价估算。最终费用在交易中商定。",
+      "modes": {
+        "ROAD": "公路",
+        "RAIL": "铁路",
+        "SEA": "海运"
+      },
+      "cartDelivery": "运至{city}的运费（估算）",
+      "partOnRequest": "部分商品：运费按询价（未填写单位重量）",
+      "supplierLanded": "含运费",
+      "totalLanded": "运至{city}含运费合计",
+      "estimateNote": "运费为估算值；承运商和最终价格在交易中选择。"
+    }
   },
   "pages": {
     "about": {
@@ -1194,7 +1220,13 @@
     "sort": "排序：",
     "sortNew": "最新优先",
     "sortCheap": "最便宜优先",
-    "sortExpensive": "最贵优先"
+    "sortExpensive": "最贵优先",
+    "deliverTo": "运至（城市或港口）",
+    "noDelivery": "不含运费（厂家价格）",
+    "maxDays": "运输时间不超过（天）",
+    "deliveryHint": "含运费价格按距离和运输方式估算；平台上的承运商线路优先。",
+    "sortLanded": "含运费最便宜",
+    "sortFast": "最快送达"
   },
   "lots": {
     "title": "竞价",

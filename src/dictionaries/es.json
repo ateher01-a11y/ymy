@@ -247,7 +247,9 @@
     "promo": "Promoción",
     "promoHint": "Un descuento sobre todas las escalas de precio. El producto aparece en Promociones con el precio anterior tachado.",
     "promoPercent": "Descuento, %",
-    "promoUntil": "Válido hasta (opcional)"
+    "promoUntil": "Válido hasta (opcional)",
+    "unitWeight": "Peso de una unidad, kg",
+    "unitWeightHint": "Sirve para estimar el envío de piezas, m, m², m³ y otras unidades. Toneladas y kg se calculan automáticamente."
   },
   "myProducts": {
     "title": "Mis productos",
@@ -960,7 +962,31 @@
     "comingNext": "Esta sección se está trasladando desde el sitio antiguo y funcionará en la próxima actualización.",
     "productsCount": "productos",
     "allSuppliers": "Todos los proveedores",
-    "searchResults": "Resultados de búsqueda"
+    "searchResults": "Resultados de búsqueda",
+    "landed": {
+      "withDelivery": "Con entrega en {city}",
+      "atProducer": "Precio del fabricante",
+      "delivery": "Entrega",
+      "days": "~{n} días",
+      "km": "{n} km",
+      "onRequest": "Entrega en {city}: bajo consulta",
+      "chooseCity": "Elija ciudad o puerto",
+      "deliverTo": "Entregar en",
+      "chooseHint": "Elija su ciudad para ver el precio con entrega y el plazo de tránsito.",
+      "transit": "Plazo de tránsito",
+      "byCarrier": "Estimación según la ruta de un transportista en la plataforma: {name}. El coste final se acuerda en la operación.",
+      "byTariff": "Estimación según tarifas de referencia por distancia y modo de transporte. El coste final se acuerda en la operación.",
+      "modes": {
+        "ROAD": "carretera",
+        "RAIL": "ferrocarril",
+        "SEA": "marítimo"
+      },
+      "cartDelivery": "Entrega en {city} (estimación)",
+      "partOnRequest": "Algunos artículos: entrega bajo consulta (sin peso por unidad)",
+      "supplierLanded": "Con entrega",
+      "totalLanded": "Total con entrega en {city}",
+      "estimateNote": "La entrega es una estimación; el transportista y el precio final se eligen en la operación."
+    }
   },
   "pages": {
     "about": {
@@ -1194,7 +1220,13 @@
     "sort": "Ordenar:",
     "sortNew": "más recientes primero",
     "sortCheap": "más baratos primero",
-    "sortExpensive": "más caros primero"
+    "sortExpensive": "más caros primero",
+    "deliverTo": "Entregar en (ciudad o puerto)",
+    "noDelivery": "Sin entrega (precio del fabricante)",
+    "maxDays": "Entrega en un máximo de, días",
+    "deliveryHint": "Los precios con entrega son estimaciones por distancia y modo; las rutas de transportistas de la plataforma tienen prioridad.",
+    "sortLanded": "Más barato con entrega",
+    "sortFast": "Entrega más rápida"
   },
   "lots": {
     "title": "Subasta",

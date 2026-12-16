@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { LandedLine } from "@/components/site/landed";
 import type { Prisma } from "@prisma/client";
 import { t, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatMoney, formatNumber } from "@/lib/money";
@@ -9,7 +11,7 @@ type P = Prisma.ProductGetPayload<{ include: { company: true; category: true; pr
 
 /** Product card of the old YMY.ru: name and supplier on top, cart and favorite icons,
  *  picture, service icons, the best tier price, and every tier in a hover popup. */
-export function ProductTile({ p, lang, dict, fav = false }: { p: P; lang: Locale; dict: Dictionary; fav?: boolean }) {
+export function ProductTile({ p, lang, dict, fav = false, to }: { p: P; lang: Locale; dict: Dictionary; fav?: boolean; to?: string | null }) {
   const c = dict.site.card;
   const href = `/${lang}/products/${p.slug}`;
   const tiers = [...p.priceTiers].sort((a, b) => Number(a.minQty) - Number(b.minQty));
@@ -61,6 +63,9 @@ export function ProductTile({ p, lang, dict, fav = false }: { p: P; lang: Locale
           <div className="text-xs text-muted">
             {fromQty(best.minQty)} <span className="ms-1 text-slate-400">{best.incoterm}</span>
           </div>
+          <Suspense fallback={null}>
+            <LandedLine p={p} price={applyPromo(Number(best.price), p)} lang={lang} dict={dict} to={to} />
+          </Suspense>
           {tiers.length > 1 && (
             <div className="pointer-events-none absolute bottom-full start-0 z-10 mb-2 hidden w-full border border-line bg-white p-3 shadow-lg group-hover:block">
               {tiers.map((x) => (

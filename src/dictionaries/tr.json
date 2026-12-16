@@ -247,7 +247,9 @@
     "promo": "Kampanya",
     "promoHint": "Tüm fiyat kademelerine indirim. Ürün, eski fiyatı üstü çizili olarak Kampanyalar bölümünde görünür.",
     "promoPercent": "İndirim, %",
-    "promoUntil": "Geçerlilik tarihi (isteğe bağlı)"
+    "promoUntil": "Geçerlilik tarihi (isteğe bağlı)",
+    "unitWeight": "Bir birimin ağırlığı, kg",
+    "unitWeightHint": "Adet, m, m², m³ ve diğer birimler için teslimat tahmininde kullanılır. Ton ve kg otomatik hesaplanır."
   },
   "myProducts": {
     "title": "Ürünlerim",
@@ -960,7 +962,31 @@
     "comingNext": "Bu bölüm eski siteden taşınıyor ve bir sonraki güncellemede çalışacak.",
     "productsCount": "ürün",
     "allSuppliers": "Tüm tedarikçiler",
-    "searchResults": "Arama sonuçları"
+    "searchResults": "Arama sonuçları",
+    "landed": {
+      "withDelivery": "{city} teslim",
+      "atProducer": "Üretici fiyatı",
+      "delivery": "Teslimat",
+      "days": "~{n} gün",
+      "km": "{n} km",
+      "onRequest": "{city} teslimatı: talep üzerine",
+      "chooseCity": "Şehir veya liman seçin",
+      "deliverTo": "Teslimat yeri",
+      "chooseHint": "Teslimatlı fiyatı ve transit süresini görmek için şehrinizi seçin.",
+      "transit": "Transit süresi",
+      "byCarrier": "Platformdaki bir taşıyıcının güzergâhına göre tahmin: {name}. Nihai maliyet anlaşmada kararlaştırılır.",
+      "byTariff": "Mesafe ve taşıma türüne göre referans tarifelerle tahmin. Nihai maliyet anlaşmada kararlaştırılır.",
+      "modes": {
+        "ROAD": "karayolu",
+        "RAIL": "demiryolu",
+        "SEA": "deniz"
+      },
+      "cartDelivery": "{city} teslimatı (tahmini)",
+      "partOnRequest": "Bazı kalemler: teslimat talep üzerine (birim ağırlığı belirtilmemiş)",
+      "supplierLanded": "Teslimatlı",
+      "totalLanded": "{city} teslim toplam",
+      "estimateNote": "Teslimat tahminidir; taşıyıcı ve nihai fiyat anlaşmada seçilir."
+    }
   },
   "pages": {
     "about": {
@@ -1194,7 +1220,13 @@
     "sort": "Sırala:",
     "sortNew": "önce en yeniler",
     "sortCheap": "önce en ucuzlar",
-    "sortExpensive": "önce en pahalılar"
+    "sortExpensive": "önce en pahalılar",
+    "deliverTo": "Teslimat yeri (şehir veya liman)",
+    "noDelivery": "Teslimatsız (üretici fiyatı)",
+    "maxDays": "Teslimat süresi en fazla, gün",
+    "deliveryHint": "Teslimatlı fiyatlar mesafe ve taşıma türüne göre tahminidir; platformdaki taşıyıcı güzergâhları önceliklidir.",
+    "sortLanded": "Teslimatlı en ucuz",
+    "sortFast": "En hızlı teslimat"
   },
   "lots": {
     "title": "İhale",
