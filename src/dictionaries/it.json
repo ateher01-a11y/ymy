@@ -8,7 +8,8 @@
     "account": "Il mio account",
     "rfqs": "Le mie gare",
     "deals": "Trattative",
-    "admin": "Admin"
+    "admin": "Admin",
+    "crm": "CRM"
   },
   "home": {
     "title": "Compra e vendi all'ingrosso tra paesi, consegna inclusa",
@@ -582,5 +583,103 @@
     "decisionNote": "Motivazione",
     "search": "Cerca per nome",
     "open": "Apri"
+  },
+  "crm": {
+    "title": "CRM",
+    "subtitle": "Clienti, fornitori e spedizionieri in un'unica pipeline. Gare, offerte, prenotazioni e trattative arrivano qui automaticamente.",
+    "stages": {
+      "LEAD": "Lead",
+      "QUALIFIED": "Qualificato",
+      "PROPOSAL": "Proposta",
+      "NEGOTIATION": "Negoziazione",
+      "CUSTOMER": "Cliente",
+      "LOST": "Perso"
+    },
+    "all": "Tutti i contatti",
+    "mine": "I miei contatti",
+    "add": "Aggiungi contatto",
+    "tasks": "Attività",
+    "dueToday": "Oggi e in ritardo",
+    "noTasks": "Nessuna attività aperta.",
+    "empty": "Ancora nessun contatto.",
+    "move": "Sposta in",
+    "manager": "Responsabile",
+    "noManager": "—",
+    "contactPerson": "Referente",
+    "email": "Email",
+    "phone": "Telefono",
+    "country": "Paese",
+    "tags": "Tag (separati da virgola)",
+    "save": "Salva",
+    "name": "Azienda o persona",
+    "onPlatform": "Sulla piattaforma",
+    "external": "Contatto esterno",
+    "source": "Fonte",
+    "sources": {
+      "manual": "Aggiunto a mano",
+      "rfq": "Gara",
+      "bid": "Offerta",
+      "deal": "Trattativa",
+      "booking": "Prenotazione",
+      "import": "Importazione"
+    },
+    "timeline": "Cronologia",
+    "kind": {
+      "NOTE": "Nota",
+      "CALL": "Chiamata",
+      "EMAIL": "Email",
+      "MEETING": "Incontro",
+      "SYSTEM": "Piattaforma"
+    },
+    "addActivity": "Aggiungi",
+    "activityPh": "Cosa è successo, cosa si è concordato",
+    "taskTitle": "Attività",
+    "taskPh": "es. inviare il certificato, richiamare",
+    "due": "Scadenza",
+    "assignee": "Assegnatario",
+    "addTask": "Aggiungi attività",
+    "done": "Fatto",
+    "reopen": "Riapri",
+    "deals": "Trattative insieme",
+    "turnover": "Fatturato",
+    "noDeals": "Ancora nessuna trattativa.",
+    "openCompany": "Pagina dell'azienda",
+    "events": {
+      "bidSent": "Offerta inviata alla gara:",
+      "bidReceived": "Offerta ricevuta nella gara:",
+      "awarded": "Scelto come vincitore:",
+      "won": "Gara vinta:",
+      "lost": "Non scelto nella gara:",
+      "dealClosed": "Trattativa chiusa",
+      "bookingRequest": "Richiesta di prenotazione:",
+      "bookingSent": "Spazio richiesto:",
+      "bookingConfirmed": "Prenotazione confermata:",
+      "stage": "Fase cambiata:"
+    },
+    "count": "contatti"
+  },
+  "team": {
+    "title": "Team",
+    "subtitle": "Invita i colleghi: vendite, logistica, contabilità. Tutti lavorano in un unico account aziendale e CRM.",
+    "members": "Membri",
+    "invite": "Invita un collega",
+    "email": "Email",
+    "role": "Ruolo",
+    "send": "Crea invito",
+    "link": "Invia questo link al tuo collega (valido 7 giorni):",
+    "pending": "Inviti in attesa",
+    "errors": {
+      "invalid": "Controlla l'email",
+      "notAllowed": "Solo il titolare o un amministratore può invitare",
+      "exists": "Già membro"
+    },
+    "acceptTitle": "Unisciti all'azienda",
+    "acceptFor": "Invito per",
+    "accept": "Unisciti",
+    "acceptErrors": {
+      "invalid": "L'invito non è valido o è già stato usato",
+      "expired": "L'invito è scaduto, chiedine uno nuovo",
+      "emailTaken": "Questa email ha già un account; accedi e chiedi di essere aggiunto"
+    }
   }
 }

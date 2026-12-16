@@ -95,6 +95,23 @@ enum ReviewStatus {
   REJECTED
 }
 
+enum CrmStage {
+  LEAD
+  QUALIFIED
+  PROPOSAL
+  NEGOTIATION
+  CUSTOMER
+  LOST
+}
+
+enum CrmActivityKind {
+  NOTE
+  CALL
+  EMAIL
+  MEETING
+  SYSTEM
+}
+
 enum DealStatus {
   NEGOTIATION
   CONTRACT
@@ -141,24 +158,31 @@ model Company {
   verifications   VerificationRequest[]
   reviewsGiven    Review[]              @relation("ReviewAuthor")
   reviewsGot      Review[]              @relation("ReviewTarget")
+  crmOwned        CrmContact[]          @relation("CrmOwner")
+  crmAsContact    CrmContact[]          @relation("CrmCounterparty")
+  crmTasks        CrmTask[]             @relation("CrmTaskOwner")
+  invitations     Invitation[]
 
   @@index([type, country])
 }
 
 model User {
-  id           String        @id @default(cuid())
-  email        String        @unique
-  name         String?
-  passwordHash String?
-  locale       String        @default("en")
-  currency     String        @default("USD")
+  id            String        @id @default(cuid())
+  email         String        @unique
+  name          String?
+  passwordHash  String?
+  locale        String        @default("en")
+  currency      String        @default("USD")
   // Platform staff: verification, moderation, disputes.
-  isAdmin      Boolean       @default(false)
-  createdAt    DateTime      @default(now())
-  memberships  Membership[]
-  sessions     Session[]
-  dealEvents   DealEvent[]
-  dealMessages DealMessage[]
+  isAdmin       Boolean       @default(false)
+  createdAt     DateTime      @default(now())
+  memberships   Membership[]
+  sessions      Session[]
+  dealEvents    DealEvent[]
+  dealMessages  DealMessage[]
+  crmManaged    CrmContact[]  @relation("CrmManager")
+  crmActivities CrmActivity[] @relation("CrmActivityUser")
+  crmTasks      CrmTask[]     @relation("CrmTaskAssignee")
 }
 
 // Database sessions: the browser cookie holds a random token, the database stores only its SHA-256 hash.
@@ -483,4 +507,78 @@ model Review {
 
   @@unique([dealId, authorCompanyId])
   @@index([targetCompanyId])
+}
+
+// ---- CRM: each company's own view of its clients, suppliers and shippers ----
+
+model CrmContact {
+  id             String   @id @default(cuid())
+  ownerCompanyId String
+  // Set when the counterparty is a company on the platform; empty for outside contacts.
+  counterpartyId String?
+  name           String
+  contactPerson  String?
+  email          String?
+  phone          String?
+  country        String?
+  tags           String[]
+  stage          CrmStage @default(LEAD)
+  source         String   @default("manual") // manual, rfq, bid, deal, booking, import
+  managerId      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  owner        Company       @relation("CrmOwner", fields: [ownerCompanyId], references: [id], onDelete: Cascade)
+  counterparty Company?      @relation("CrmCounterparty", fields: [counterpartyId], references: [id], onDelete: SetNull)
+  manager      User?         @relation("CrmManager", fields: [managerId], references: [id], onDelete: SetNull)
+  activities   CrmActivity[]
+  tasks        CrmTask[]
+
+  @@unique([ownerCompanyId, counterpartyId])
+  @@index([ownerCompanyId, stage])
+}
+
+model CrmActivity {
+  id        String          @id @default(cuid())
+  contactId String
+  userId    String?
+  kind      CrmActivityKind @default(NOTE)
+  body      String
+  createdAt DateTime        @default(now())
+
+  contact CrmContact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  user    User?      @relation("CrmActivityUser", fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([contactId, createdAt])
+}
+
+model CrmTask {
+  id             String    @id @default(cuid())
+  ownerCompanyId String
+  contactId      String?
+  assigneeId     String?
+  title          String
+  dueAt          DateTime?
+  done           Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+
+  owner    Company     @relation("CrmTaskOwner", fields: [ownerCompanyId], references: [id], onDelete: Cascade)
+  contact  CrmContact? @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  assignee User?       @relation("CrmTaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  @@index([ownerCompanyId, done, dueAt])
+}
+
+// Invitation of a colleague into the company account.
+model Invitation {
+  id         String    @id @default(cuid())
+  companyId  String
+  email      String
+  role       String    @default("member")
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
 }

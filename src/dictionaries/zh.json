@@ -8,7 +8,8 @@
     "account": "我的账户",
     "rfqs": "我的招标",
     "deals": "交易",
-    "admin": "管理"
+    "admin": "管理",
+    "crm": "CRM"
   },
   "home": {
     "title": "跨境批发采购与销售，含物流配送",
@@ -582,5 +583,103 @@
     "decisionNote": "理由",
     "search": "按名称搜索",
     "open": "打开"
+  },
+  "crm": {
+    "title": "CRM",
+    "subtitle": "客户、供应商和托运人集中在一个销售漏斗中。招标、报价、预订和交易会自动进入这里。",
+    "stages": {
+      "LEAD": "线索",
+      "QUALIFIED": "已确认",
+      "PROPOSAL": "报价",
+      "NEGOTIATION": "谈判",
+      "CUSTOMER": "客户",
+      "LOST": "已流失"
+    },
+    "all": "全部联系人",
+    "mine": "我的联系人",
+    "add": "添加联系人",
+    "tasks": "任务",
+    "dueToday": "今日到期及逾期",
+    "noTasks": "没有未完成的任务。",
+    "empty": "暂无联系人。",
+    "move": "移至",
+    "manager": "负责人",
+    "noManager": "—",
+    "contactPerson": "联系人",
+    "email": "邮箱",
+    "phone": "电话",
+    "country": "国家",
+    "tags": "标签（用逗号分隔）",
+    "save": "保存",
+    "name": "公司或个人",
+    "onPlatform": "平台用户",
+    "external": "外部联系人",
+    "source": "来源",
+    "sources": {
+      "manual": "手动添加",
+      "rfq": "招标",
+      "bid": "报价",
+      "deal": "交易",
+      "booking": "预订",
+      "import": "导入"
+    },
+    "timeline": "动态",
+    "kind": {
+      "NOTE": "备注",
+      "CALL": "电话",
+      "EMAIL": "邮件",
+      "MEETING": "会议",
+      "SYSTEM": "平台"
+    },
+    "addActivity": "添加",
+    "activityPh": "发生了什么，达成了什么",
+    "taskTitle": "任务",
+    "taskPh": "例如：发送证书、回电",
+    "due": "截止",
+    "assignee": "执行人",
+    "addTask": "添加任务",
+    "done": "完成",
+    "reopen": "重新打开",
+    "deals": "共同交易",
+    "turnover": "成交额",
+    "noDeals": "暂无交易。",
+    "openCompany": "公司页面",
+    "events": {
+      "bidSent": "已对招标报价：",
+      "bidReceived": "收到招标报价：",
+      "awarded": "被选为中标方：",
+      "won": "赢得招标：",
+      "lost": "招标中未被选中：",
+      "dealClosed": "交易已关闭",
+      "bookingRequest": "预订申请：",
+      "bookingSent": "已申请舱位：",
+      "bookingConfirmed": "预订已确认：",
+      "stage": "阶段已变更："
+    },
+    "count": "个联系人"
+  },
+  "team": {
+    "title": "团队",
+    "subtitle": "邀请同事：销售、物流、财务。所有人在同一个公司账户和 CRM 中工作。",
+    "members": "成员",
+    "invite": "邀请同事",
+    "email": "邮箱",
+    "role": "角色",
+    "send": "生成邀请",
+    "link": "把此链接发给您的同事（7 天内有效）：",
+    "pending": "待接受的邀请",
+    "errors": {
+      "invalid": "请检查邮箱",
+      "notAllowed": "只有所有者或管理员可以邀请",
+      "exists": "已是成员"
+    },
+    "acceptTitle": "加入公司",
+    "acceptFor": "邀请对象",
+    "accept": "加入",
+    "acceptErrors": {
+      "invalid": "邀请无效或已被使用",
+      "expired": "邀请已过期，请索取新的邀请",
+      "emailTaken": "该邮箱已有账户；请登录并请求加入"
+    }
   }
 }

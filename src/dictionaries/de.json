@@ -8,7 +8,8 @@
     "account": "Mein Konto",
     "rfqs": "Meine Ausschreibungen",
     "deals": "Geschäfte",
-    "admin": "Admin"
+    "admin": "Admin",
+    "crm": "CRM"
   },
   "home": {
     "title": "Großhandel über Grenzen hinweg, inklusive Lieferung",
@@ -582,5 +583,103 @@
     "decisionNote": "Begründung",
     "search": "Nach Name suchen",
     "open": "Öffnen"
+  },
+  "crm": {
+    "title": "CRM",
+    "subtitle": "Kunden, Lieferanten und Versender in einer Pipeline. Ausschreibungen, Angebote, Buchungen und Geschäfte landen hier automatisch.",
+    "stages": {
+      "LEAD": "Lead",
+      "QUALIFIED": "Qualifiziert",
+      "PROPOSAL": "Angebot",
+      "NEGOTIATION": "Verhandlung",
+      "CUSTOMER": "Kunde",
+      "LOST": "Verloren"
+    },
+    "all": "Alle Kontakte",
+    "mine": "Meine Kontakte",
+    "add": "Kontakt hinzufügen",
+    "tasks": "Aufgaben",
+    "dueToday": "Heute fällig und überfällig",
+    "noTasks": "Keine offenen Aufgaben.",
+    "empty": "Noch keine Kontakte.",
+    "move": "Verschieben nach",
+    "manager": "Verantwortlich",
+    "noManager": "—",
+    "contactPerson": "Ansprechpartner",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "country": "Land",
+    "tags": "Tags (durch Komma getrennt)",
+    "save": "Speichern",
+    "name": "Unternehmen oder Person",
+    "onPlatform": "Auf der Plattform",
+    "external": "Externer Kontakt",
+    "source": "Quelle",
+    "sources": {
+      "manual": "Manuell hinzugefügt",
+      "rfq": "Ausschreibung",
+      "bid": "Angebot",
+      "deal": "Geschäft",
+      "booking": "Buchung",
+      "import": "Import"
+    },
+    "timeline": "Verlauf",
+    "kind": {
+      "NOTE": "Notiz",
+      "CALL": "Anruf",
+      "EMAIL": "E-Mail",
+      "MEETING": "Termin",
+      "SYSTEM": "Plattform"
+    },
+    "addActivity": "Hinzufügen",
+    "activityPh": "Was ist passiert, was wurde vereinbart",
+    "taskTitle": "Aufgabe",
+    "taskPh": "z. B. Zertifikat senden, zurückrufen",
+    "due": "Fällig",
+    "assignee": "Zuständig",
+    "addTask": "Aufgabe hinzufügen",
+    "done": "Erledigt",
+    "reopen": "Wieder öffnen",
+    "deals": "Gemeinsame Geschäfte",
+    "turnover": "Umsatz",
+    "noDeals": "Noch keine Geschäfte.",
+    "openCompany": "Unternehmensseite",
+    "events": {
+      "bidSent": "Angebot zur Ausschreibung gesendet:",
+      "bidReceived": "Angebot zur Ausschreibung erhalten:",
+      "awarded": "Als Gewinner gewählt:",
+      "won": "Ausschreibung gewonnen:",
+      "lost": "In der Ausschreibung nicht gewählt:",
+      "dealClosed": "Geschäft abgeschlossen",
+      "bookingRequest": "Buchungsanfrage:",
+      "bookingSent": "Platz angefragt:",
+      "bookingConfirmed": "Buchung bestätigt:",
+      "stage": "Phase geändert:"
+    },
+    "count": "Kontakte"
+  },
+  "team": {
+    "title": "Team",
+    "subtitle": "Laden Sie Kollegen ein: Vertrieb, Logistik, Buchhaltung. Alle arbeiten in einem Unternehmenskonto und CRM.",
+    "members": "Mitglieder",
+    "invite": "Kollegen einladen",
+    "email": "E-Mail",
+    "role": "Rolle",
+    "send": "Einladung erstellen",
+    "link": "Senden Sie diesen Link an Ihren Kollegen (7 Tage gültig):",
+    "pending": "Offene Einladungen",
+    "errors": {
+      "invalid": "Prüfen Sie die E-Mail",
+      "notAllowed": "Nur Inhaber oder Administratoren können einladen",
+      "exists": "Bereits Mitglied"
+    },
+    "acceptTitle": "Dem Unternehmen beitreten",
+    "acceptFor": "Einladung für",
+    "accept": "Beitreten",
+    "acceptErrors": {
+      "invalid": "Die Einladung ist ungültig oder wurde bereits verwendet",
+      "expired": "Die Einladung ist abgelaufen, bitten Sie um eine neue",
+      "emailTaken": "Für diese E-Mail gibt es bereits ein Konto; melden Sie sich an und bitten Sie um Aufnahme"
+    }
   }
 }

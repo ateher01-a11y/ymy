@@ -8,7 +8,8 @@
     "account": "Hesabım",
     "rfqs": "İhalelerim",
     "deals": "Anlaşmalar",
-    "admin": "Yönetim"
+    "admin": "Yönetim",
+    "crm": "CRM"
   },
   "home": {
     "title": "Sınır ötesi toptan alım ve satış, teslimat dahil",
@@ -582,5 +583,103 @@
     "decisionNote": "Gerekçe",
     "search": "Ada göre ara",
     "open": "Aç"
+  },
+  "crm": {
+    "title": "CRM",
+    "subtitle": "Müşteriler, tedarikçiler ve göndericiler tek bir hunide. İhaleler, teklifler, rezervasyonlar ve anlaşmalar buraya otomatik gelir.",
+    "stages": {
+      "LEAD": "Aday",
+      "QUALIFIED": "Nitelikli",
+      "PROPOSAL": "Teklif",
+      "NEGOTIATION": "Müzakere",
+      "CUSTOMER": "Müşteri",
+      "LOST": "Kaybedildi"
+    },
+    "all": "Tüm kişiler",
+    "mine": "Kişilerim",
+    "add": "Kişi ekle",
+    "tasks": "Görevler",
+    "dueToday": "Bugün ve gecikmiş",
+    "noTasks": "Açık görev yok.",
+    "empty": "Henüz kişi yok.",
+    "move": "Taşı:",
+    "manager": "Sorumlu",
+    "noManager": "—",
+    "contactPerson": "İrtibat kişisi",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "country": "Ülke",
+    "tags": "Etiketler (virgülle ayırın)",
+    "save": "Kaydet",
+    "name": "Şirket veya kişi",
+    "onPlatform": "Platformda",
+    "external": "Dış kişi",
+    "source": "Kaynak",
+    "sources": {
+      "manual": "Elle eklendi",
+      "rfq": "İhale",
+      "bid": "Teklif",
+      "deal": "Anlaşma",
+      "booking": "Rezervasyon",
+      "import": "İçe aktarma"
+    },
+    "timeline": "Zaman akışı",
+    "kind": {
+      "NOTE": "Not",
+      "CALL": "Arama",
+      "EMAIL": "E-posta",
+      "MEETING": "Toplantı",
+      "SYSTEM": "Platform"
+    },
+    "addActivity": "Ekle",
+    "activityPh": "Ne oldu, ne kararlaştırıldı",
+    "taskTitle": "Görev",
+    "taskPh": "örn. sertifikayı gönder, geri ara",
+    "due": "Son tarih",
+    "assignee": "Atanan",
+    "addTask": "Görev ekle",
+    "done": "Tamam",
+    "reopen": "Yeniden aç",
+    "deals": "Ortak anlaşmalar",
+    "turnover": "Ciro",
+    "noDeals": "Henüz anlaşma yok.",
+    "openCompany": "Şirket sayfası",
+    "events": {
+      "bidSent": "İhaleye teklif gönderildi:",
+      "bidReceived": "İhaleye teklif alındı:",
+      "awarded": "Kazanan seçildi:",
+      "won": "İhale kazanıldı:",
+      "lost": "İhalede seçilmedi:",
+      "dealClosed": "Anlaşma kapandı",
+      "bookingRequest": "Rezervasyon talebi:",
+      "bookingSent": "Yer talep edildi:",
+      "bookingConfirmed": "Rezervasyon onaylandı:",
+      "stage": "Aşama değişti:"
+    },
+    "count": "kişi"
+  },
+  "team": {
+    "title": "Ekip",
+    "subtitle": "İş arkadaşlarınızı davet edin: satış, lojistik, muhasebe. Herkes tek şirket hesabında ve CRM'de çalışır.",
+    "members": "Üyeler",
+    "invite": "İş arkadaşı davet et",
+    "email": "E-posta",
+    "role": "Rol",
+    "send": "Davet oluştur",
+    "link": "Bu bağlantıyı iş arkadaşınıza gönderin (7 gün geçerli):",
+    "pending": "Bekleyen davetler",
+    "errors": {
+      "invalid": "E-postayı kontrol edin",
+      "notAllowed": "Yalnızca sahip veya yönetici davet edebilir",
+      "exists": "Zaten üye"
+    },
+    "acceptTitle": "Şirkete katıl",
+    "acceptFor": "Davet:",
+    "accept": "Katıl",
+    "acceptErrors": {
+      "invalid": "Davet geçersiz veya zaten kullanılmış",
+      "expired": "Davetin süresi doldu, yenisini isteyin",
+      "emailTaken": "Bu e-postanın zaten hesabı var; giriş yapın ve eklenmeyi isteyin"
+    }
   }
 }

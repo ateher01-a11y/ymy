@@ -11,6 +11,7 @@ import { hasLocale } from "@/lib/i18n";
 import { getRates } from "@/lib/queries";
 import { site } from "@/config/site";
 import { isOpenForBids, landed } from "@/lib/tender";
+import { touchCrmSafe } from "@/lib/crm";
 
 export type RfqFormState = { error?: "invalid" | "unauthorized" | "notSeller" | "closed" | "ownRfq" | "notVerified" | "auctionStep"; issues?: string[]; saved?: boolean };
 
@@ -158,6 +159,9 @@ export async function submitBid(_prev: RfqFormState, formData: FormData): Promis
     create: { ...data, rfqId: rfq.id, supplierId: company.id },
     update: data,
   });
+  // System notes are stored as "key|details" and rendered in the reader's language.
+  await touchCrmSafe(company.id, rfq.buyerId, "bid", "PROPOSAL", `bidSent|${rfq.title}`);
+  await touchCrmSafe(rfq.buyerId, company.id, "bid", "PROPOSAL", `bidReceived|${rfq.title}`);
   revalidatePath(`/${lang}/rfq/${rfq.id}`);
   return { saved: true };
 }
@@ -198,6 +202,10 @@ export async function awardBid(formData: FormData) {
       },
     });
   });
+  await touchCrmSafe(company.id, bid.supplierId, "deal", "NEGOTIATION", `awarded|${bid.rfq.title}`);
+  await touchCrmSafe(bid.supplierId, company.id, "deal", "NEGOTIATION", `won|${bid.rfq.title}`);
+  const losers = await db.bid.findMany({ where: { rfqId: bid.rfqId, status: "LOST" } });
+  for (const l of losers) await touchCrmSafe(l.supplierId, company.id, "bid", "LOST", `lost|${bid.rfq.title}`);
   redirect(`/${lang}/deals/${deal.id}`);
 }
 

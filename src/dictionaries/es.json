@@ -8,7 +8,8 @@
     "account": "Mi cuenta",
     "rfqs": "Mis licitaciones",
     "deals": "Operaciones",
-    "admin": "Admin"
+    "admin": "Admin",
+    "crm": "CRM"
   },
   "home": {
     "title": "Compra y vende al por mayor entre países, con entrega incluida",
@@ -582,5 +583,103 @@
     "decisionNote": "Motivo",
     "search": "Buscar por nombre",
     "open": "Abrir"
+  },
+  "crm": {
+    "title": "CRM",
+    "subtitle": "Clientes, proveedores y cargadores en un solo embudo. Licitaciones, ofertas, reservas y operaciones llegan aquí automáticamente.",
+    "stages": {
+      "LEAD": "Lead",
+      "QUALIFIED": "Calificado",
+      "PROPOSAL": "Propuesta",
+      "NEGOTIATION": "Negociación",
+      "CUSTOMER": "Cliente",
+      "LOST": "Perdido"
+    },
+    "all": "Todos los contactos",
+    "mine": "Mis contactos",
+    "add": "Añadir contacto",
+    "tasks": "Tareas",
+    "dueToday": "Para hoy y vencidas",
+    "noTasks": "No hay tareas abiertas.",
+    "empty": "Aún no hay contactos.",
+    "move": "Mover a",
+    "manager": "Responsable",
+    "noManager": "—",
+    "contactPerson": "Persona de contacto",
+    "email": "Correo",
+    "phone": "Teléfono",
+    "country": "País",
+    "tags": "Etiquetas (separadas por comas)",
+    "save": "Guardar",
+    "name": "Empresa o persona",
+    "onPlatform": "En la plataforma",
+    "external": "Contacto externo",
+    "source": "Origen",
+    "sources": {
+      "manual": "Añadido a mano",
+      "rfq": "Licitación",
+      "bid": "Oferta",
+      "deal": "Operación",
+      "booking": "Reserva",
+      "import": "Importación"
+    },
+    "timeline": "Cronología",
+    "kind": {
+      "NOTE": "Nota",
+      "CALL": "Llamada",
+      "EMAIL": "Correo",
+      "MEETING": "Reunión",
+      "SYSTEM": "Plataforma"
+    },
+    "addActivity": "Añadir",
+    "activityPh": "Qué pasó, qué se acordó",
+    "taskTitle": "Tarea",
+    "taskPh": "p. ej. enviar el certificado, devolver la llamada",
+    "due": "Vence",
+    "assignee": "Responsable",
+    "addTask": "Añadir tarea",
+    "done": "Hecha",
+    "reopen": "Reabrir",
+    "deals": "Operaciones conjuntas",
+    "turnover": "Facturación",
+    "noDeals": "Aún no hay operaciones.",
+    "openCompany": "Página de la empresa",
+    "events": {
+      "bidSent": "Oferta enviada a la licitación:",
+      "bidReceived": "Oferta recibida en la licitación:",
+      "awarded": "Elegido como ganador:",
+      "won": "Licitación ganada:",
+      "lost": "No elegido en la licitación:",
+      "dealClosed": "Operación cerrada",
+      "bookingRequest": "Solicitud de reserva:",
+      "bookingSent": "Espacio solicitado:",
+      "bookingConfirmed": "Reserva confirmada:",
+      "stage": "Etapa cambiada:"
+    },
+    "count": "contactos"
+  },
+  "team": {
+    "title": "Equipo",
+    "subtitle": "Invite a colegas: ventas, logística, contabilidad. Todos trabajan en una misma cuenta de empresa y CRM.",
+    "members": "Miembros",
+    "invite": "Invitar a un colega",
+    "email": "Correo",
+    "role": "Rol",
+    "send": "Crear invitación",
+    "link": "Envíe este enlace a su colega (válido 7 días):",
+    "pending": "Invitaciones pendientes",
+    "errors": {
+      "invalid": "Revise el correo",
+      "notAllowed": "Solo el propietario o un administrador puede invitar",
+      "exists": "Ya es miembro"
+    },
+    "acceptTitle": "Unirse a la empresa",
+    "acceptFor": "Invitación para",
+    "accept": "Unirse",
+    "acceptErrors": {
+      "invalid": "La invitación no es válida o ya se usó",
+      "expired": "La invitación ha caducado, pida una nueva",
+      "emailTaken": "Este correo ya tiene cuenta; inicie sesión y pida que le añadan"
+    }
   }
 }

@@ -17,6 +17,7 @@ export type LogisticsFormState = {
 };
 
 import { CARRIER_TYPES } from "@/lib/roles";
+import { touchCrmSafe } from "@/lib/crm";
 const pos = z.coerce.number().positive();
 
 async function companyOf(lang: string) {
@@ -116,6 +117,8 @@ export async function requestSpace(_prev: LogisticsFormState, fd: FormData): Pro
   await db.spaceBooking.create({
     data: { offerId: offer.id, shipperId: company.id, quantity: new Prisma.Decimal(d.quantity), price: new Prisma.Decimal(price), cargo: d.cargo, dealId: deal?.id },
   });
+  await touchCrmSafe(offer.carrierId, company.id, "booking", "LEAD", `bookingRequest|${offer.origin} → ${offer.destination}`);
+  await touchCrmSafe(company.id, offer.carrierId, "booking", "PROPOSAL", `bookingSent|${offer.origin} → ${offer.destination}`);
   revalidatePath(`/${lang}/logistics/${offer.id}`);
   return { saved: true };
 }
@@ -134,6 +137,7 @@ export async function decideBooking(fd: FormData) {
       db.spaceBooking.update({ where: { id: booking.id }, data: { status: "CONFIRMED" } }),
       db.logisticsOffer.update({ where: { id: booking.offerId }, data: { capacity: new Prisma.Decimal(left), active: left > 0 } }),
     ]);
+    await touchCrmSafe(company.id, booking.shipperId, "booking", "CUSTOMER", `bookingConfirmed|${booking.offer.origin} → ${booking.offer.destination}`, true);
   } else {
     await db.spaceBooking.update({ where: { id: booking.id }, data: { status: "DECLINED" } });
   }

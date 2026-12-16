@@ -7,6 +7,7 @@ import { DocKind, Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { hasLocale } from "@/lib/i18n";
+import { touchCrmSafe } from "@/lib/crm";
 import { canAdvance, canCancel, canDispute, costsEditable, nextStatus, type Side } from "@/lib/deal";
 
 /** Loads the deal for the signed-in user and tells which side of it they are on. */
@@ -35,6 +36,10 @@ export async function advanceDeal(fd: FormData) {
         await tx.company.updateMany({ where: { id: { in: [deal.buyerId, deal.sellerId] } }, data: { dealsDone: { increment: 1 } } });
       }
     });
+    if (next === "CLOSED") {
+      await touchCrmSafe(deal.buyerId, deal.sellerId, "deal", "CUSTOMER", `dealClosed|${deal.id}`, true);
+      await touchCrmSafe(deal.sellerId, deal.buyerId, "deal", "CUSTOMER", `dealClosed|${deal.id}`, true);
+    }
   }
   redirect(back);
 }
