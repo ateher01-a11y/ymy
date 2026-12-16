@@ -784,5 +784,201 @@
       "offers": "rotas e espaço livre; publicar uma rota"
     },
     "errorsText": "Os erros chegam como { error: { code, message } } com status HTTP 401, 403, 404, 409 ou 422. As listas aceitam limit (até 200) e offset."
+  },
+  "site": {
+    "region": "Sua região",
+    "worldwide": "Mundo inteiro",
+    "brandTagline": "Marketplace B2B de indústria e comércio",
+    "about": "Sobre nós",
+    "faq": "Perguntas e respostas",
+    "contacts": "Contatos",
+    "blog": "Blog",
+    "requisites": "Dados da empresa",
+    "signIn": "Entrar",
+    "register": "Cadastro",
+    "logout": "Sair",
+    "cabinet": "Minha conta",
+    "searchPlaceholder": "Pesquisar",
+    "scope": {
+      "all": "Em tudo",
+      "catalog": "Catálogo",
+      "rfq": "Leilão",
+      "logistics": "Logística",
+      "suppliers": "Fornecedores"
+    },
+    "favorites": "Favoritos",
+    "cart": "Carrinho",
+    "catalogButton": "Catálogo",
+    "categoriesTitle": "CATEGORIAS",
+    "menu": {
+      "promos": "Promoções",
+      "brands": "Marcas",
+      "novelties": "Novidades",
+      "hits": "Mais vendidos",
+      "suppliers": "Fornecedores",
+      "orders": "Meus pedidos",
+      "auction": "Leilão",
+      "logistics": "Logística",
+      "menu": "Menu"
+    },
+    "tiles": {
+      "promos": {
+        "name": "PROMOÇÕES",
+        "text": "Produtos no atacado com desconto: preços especiais dos fornecedores"
+      },
+      "novelties": {
+        "name": "NOVIDADES",
+        "text": "Novas ofertas de fabricantes do mundo todo"
+      },
+      "catalog": {
+        "name": "CATÁLOGO",
+        "text": "Produtos de fabricantes e fornecedores de todos os setores"
+      },
+      "brands": {
+        "name": "MARCAS",
+        "text": "Empresas que apresentam seus próprios produtos"
+      },
+      "suppliers": {
+        "name": "FORNECEDORES",
+        "text": "Nossos fornecedores e os produtos que oferecem"
+      },
+      "auction": {
+        "name": "LEILÃO",
+        "text": "Publique o volume de que precisa: os fornecedores competem em preço e condições"
+      },
+      "logistics": {
+        "name": "LOGÍSTICA",
+        "text": "Mar, ferrovia, ar e estrada: viagens de última hora e espaço livre"
+      }
+    },
+    "popularCategories": "Categorias populares",
+    "showAll": "Ver tudo",
+    "mayLike": "Você também pode gostar",
+    "recommended": "Recomendados para você",
+    "suppliersTitle": "Fornecedores",
+    "brandsTitle": "Marcas",
+    "auctionTitle": "Leilão: lotes abertos",
+    "hotTripsTitle": "Viagens de última hora",
+    "coverage": "Zona de cobertura",
+    "coverageText": "Conectamos diretamente fabricantes e compradores de diferentes países. A entrega está integrada a cada negócio: transportadores marítimos, ferroviários, aéreos e rodoviários, por qualquer porto, estação ou aeroporto. O comprador escolhe a opção de entrega; quem a oferece é o fornecedor ou um transportador.",
+    "coverageStats": {
+      "countries": "países de fornecedores",
+      "routes": "rotas logísticas",
+      "companies": "empresas"
+    },
+    "faqTitle": "Perguntas frequentes",
+    "faqItems": [
+      {
+        "q": "Quem pode comprar no marketplace?",
+        "a": "Qualquer empresa cadastrada: fabricantes, distribuidores, redes varejistas e trading companies. Os preços são de atacado, com faixas por volume."
+      },
+      {
+        "q": "Como me torno fornecedor?",
+        "a": "Cadastre sua empresa, preencha os dados e as condições de trabalho, adicione produtos manualmente, por lista de preços ou pela API. Após a verificação, sua empresa recebe um selo."
+      },
+      {
+        "q": "Como funciona o leilão?",
+        "a": "O comprador publica um lote: produto, volume, condições de entrega e prazo. Os fornecedores baixam o preço e oferecem suas condições. O comprador escolhe a melhor oferta."
+      },
+      {
+        "q": "Como a entrega é organizada?",
+        "a": "O comprador escolhe a opção ao finalizar o pedido: entrega pelo fornecedor, retirada ou um transportador da nossa seção de logística com preço e data fixos."
+      },
+      {
+        "q": "Como os pagamentos são protegidos?",
+        "a": "Negócio seguro: o dinheiro fica retido até o comprador aceitar a mercadoria. Também há transferência bancária, carta de crédito e pagamento a prazo."
+      }
+    ],
+    "banner": {
+      "title": "Torne-se fornecedor",
+      "text": "Apresente seus produtos a compradores atacadistas de diferentes países. O cadastro é gratuito.",
+      "cta": "Saiba mais"
+    },
+    "banner2": {
+      "title": "Publique um lote no leilão",
+      "text": "Informe aos fornecedores o volume de que precisa e deixe-os disputar seu pedido.",
+      "cta": "Publicar lote"
+    },
+    "card": {
+      "supplier": "Fornecedor",
+      "fromQty": "na compra a partir de {n} {unit}",
+      "noVat": "Sem impostos",
+      "toCart": "Adicionar ao carrinho",
+      "toFavorites": "Adicionar aos favoritos",
+      "verified": "Fornecedor verificado",
+      "safeDeal": "Negócio seguro",
+      "delivery": "Entrega",
+      "certified": "Certificados"
+    },
+    "footer": {
+      "phone": "8 800 222-04-86",
+      "phoneNote": "Ligação gratuita na Rússia",
+      "clients": "Para clientes",
+      "partners": "Para parceiros",
+      "becomeSupplier": "Tornar-se fornecedor",
+      "help": "Ajuda",
+      "legal": "Documentos legais",
+      "returns": "Política de devolução",
+      "api": "API para desenvolvedores",
+      "copyright": "© {year} YMY. Todos os direitos reservados."
+    },
+    "empty": "Ainda não há nada aqui.",
+    "comingNext": "Esta seção está sendo transferida do site antigo e funcionará na próxima atualização.",
+    "productsCount": "produtos",
+    "allSuppliers": "Todos os fornecedores",
+    "searchResults": "Resultados da pesquisa"
+  },
+  "pages": {
+    "about": {
+      "title": "Sobre o serviço",
+      "body": [
+        "O YMY é um marketplace B2B para atacado e grandes volumes. Ele conecta diretamente fabricantes, fornecedores e compradores de diferentes países, sem cadeias de intermediários.",
+        "A logística está integrada ao marketplace: cada oferta pode ser entregue por mar, ferrovia, ar ou estrada, por qualquer porto, estação ou aeroporto. O comprador vê o preço até a porta.",
+        "Negócio seguro, cartas de crédito e pagamento a prazo protegem os dois lados. A avaliação das empresas se baseia apenas em negócios concluídos."
+      ]
+    },
+    "contacts": {
+      "title": "Contatos",
+      "body": [
+        "Telefone: 8 800 222-04-86 (gratuito na Rússia).",
+        "Escreva-nos pelo formulário de contato na sua conta ou ligue em dias úteis.",
+        "Dúvidas de fornecedores sobre a conexão: veja a página «Tornar-se fornecedor»."
+      ]
+    },
+    "how": {
+      "title": "Como se tornar fornecedor",
+      "body": [
+        "1. Cadastre sua empresa e escolha o tipo: fabricante, fornecedor ou transportador.",
+        "2. Preencha as condições de trabalho: formas de pagamento, pedido mínimo, custo e calendário de entrega, devoluções.",
+        "3. Adicione produtos manualmente, envie uma lista de preços (CSV ou YML) ou conecte seu sistema contábil pela API.",
+        "4. Passe pela verificação: envie os documentos de registro e receba o selo «Verificado».",
+        "5. Receba pedidos e lotes de leilão e responda aos compradores na sua conta."
+      ]
+    },
+    "requisites": {
+      "title": "Dados da empresa",
+      "body": [
+        "Os dados do operador serão publicados aqui após o registro da pessoa jurídica."
+      ]
+    },
+    "legal": {
+      "title": "Documentos legais",
+      "body": [
+        "Termos de uso, oferta para fornecedores, política de privacidade e de tratamento de dados pessoais. Os documentos estão em preparação."
+      ]
+    },
+    "returns": {
+      "title": "Política de devolução",
+      "body": [
+        "Cada fornecedor define suas próprias condições de devolução; elas aparecem na página do fornecedor.",
+        "No negócio seguro o dinheiro fica retido até o comprador aceitar a mercadoria. Se a mercadoria não corresponder ao pedido, abra uma disputa no negócio."
+      ]
+    },
+    "blog": {
+      "title": "Blog",
+      "body": [
+        "Aqui aparecerão notícias do marketplace e análises de mercados e rotas logísticas."
+      ]
+    }
   }
 }

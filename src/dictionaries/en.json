@@ -784,5 +784,201 @@
       "offers": "routes and free space; publish a route"
     },
     "errorsText": "Errors come as { error: { code, message } } with HTTP status 401, 403, 404, 409 or 422. Lists take limit (up to 200) and offset."
+  },
+  "site": {
+    "region": "Your region",
+    "worldwide": "Worldwide",
+    "brandTagline": "B2B marketplace for industry and trade",
+    "about": "About",
+    "faq": "Q&A",
+    "contacts": "Contacts",
+    "blog": "Blog",
+    "requisites": "Company details",
+    "signIn": "Sign in",
+    "register": "Registration",
+    "logout": "Sign out",
+    "cabinet": "My account",
+    "searchPlaceholder": "Search",
+    "scope": {
+      "all": "Everywhere",
+      "catalog": "Catalog",
+      "rfq": "Auction",
+      "logistics": "Logistics",
+      "suppliers": "Suppliers"
+    },
+    "favorites": "Favorites",
+    "cart": "Cart",
+    "catalogButton": "Catalog",
+    "categoriesTitle": "CATEGORIES",
+    "menu": {
+      "promos": "Promotions",
+      "brands": "Brands",
+      "novelties": "New arrivals",
+      "hits": "Best sellers",
+      "suppliers": "Suppliers",
+      "orders": "My orders",
+      "auction": "Auction",
+      "logistics": "Logistics",
+      "menu": "Menu"
+    },
+    "tiles": {
+      "promos": {
+        "name": "PROMOTIONS",
+        "text": "Wholesale goods at a discount: special prices from suppliers"
+      },
+      "novelties": {
+        "name": "NEW ARRIVALS",
+        "text": "Fresh offers from manufacturers around the world"
+      },
+      "catalog": {
+        "name": "CATALOG",
+        "text": "Goods from manufacturers and suppliers in every industry"
+      },
+      "brands": {
+        "name": "BRANDS",
+        "text": "Companies presenting their own products"
+      },
+      "suppliers": {
+        "name": "SUPPLIERS",
+        "text": "Our suppliers and the goods they offer"
+      },
+      "auction": {
+        "name": "AUCTION",
+        "text": "Post the volume you need: suppliers compete on price and terms"
+      },
+      "logistics": {
+        "name": "LOGISTICS",
+        "text": "Sea, rail, air and road: hot trips and free space"
+      }
+    },
+    "popularCategories": "Popular categories",
+    "showAll": "Show all",
+    "mayLike": "You may like",
+    "recommended": "Recommended for you",
+    "suppliersTitle": "Suppliers",
+    "brandsTitle": "Brands",
+    "auctionTitle": "Auction: open lots",
+    "hotTripsTitle": "Hot trips",
+    "coverage": "Coverage zone",
+    "coverageText": "We connect manufacturers and buyers in different countries directly. Delivery is built into every deal: sea, rail, air and road carriers, through any port, station or airport. The buyer chooses the delivery option; the supplier or a carrier offers it.",
+    "coverageStats": {
+      "countries": "countries of suppliers",
+      "routes": "logistics routes",
+      "companies": "companies"
+    },
+    "faqTitle": "Frequently asked questions",
+    "faqItems": [
+      {
+        "q": "Who can buy on the marketplace?",
+        "a": "Any registered company: manufacturers, distributors, retail chains and trading houses. Prices are wholesale, with tiers by volume."
+      },
+      {
+        "q": "How do I become a supplier?",
+        "a": "Register your company, fill in the details and conditions of work, add products by hand, from a price file or through the API. After verification your company gets a badge."
+      },
+      {
+        "q": "How does the auction work?",
+        "a": "The buyer posts a lot: product, volume, delivery terms and deadline. Suppliers bid down the price and offer their terms. The buyer chooses the best offer."
+      },
+      {
+        "q": "How is delivery arranged?",
+        "a": "The buyer chooses the option at checkout: delivery by the supplier, pickup, or a carrier from our logistics section with a fixed price and date."
+      },
+      {
+        "q": "How are payments protected?",
+        "a": "Safe deal: the money is held until the buyer accepts the goods. Bank transfer, letter of credit and deferred payment are also available."
+      }
+    ],
+    "banner": {
+      "title": "Become a supplier",
+      "text": "Place your goods in front of wholesale buyers from different countries. Registration is free.",
+      "cta": "Learn more"
+    },
+    "banner2": {
+      "title": "Post a lot on the auction",
+      "text": "Tell suppliers the volume you need and let them compete for your order.",
+      "cta": "Post a lot"
+    },
+    "card": {
+      "supplier": "Supplier",
+      "fromQty": "when buying from {n} {unit}",
+      "noVat": "Excl. VAT",
+      "toCart": "Add to cart",
+      "toFavorites": "Add to favorites",
+      "verified": "Verified supplier",
+      "safeDeal": "Safe deal",
+      "delivery": "Delivery",
+      "certified": "Certificates"
+    },
+    "footer": {
+      "phone": "8 800 222-04-86",
+      "phoneNote": "Free call in Russia",
+      "clients": "For clients",
+      "partners": "For partners",
+      "becomeSupplier": "Become a supplier",
+      "help": "Help",
+      "legal": "Legal documents",
+      "returns": "Return policy",
+      "api": "API for developers",
+      "copyright": "© {year} YMY. All rights reserved."
+    },
+    "empty": "Nothing here yet.",
+    "comingNext": "This section is being moved from the old site and will work in the next update.",
+    "productsCount": "products",
+    "allSuppliers": "All suppliers",
+    "searchResults": "Search results"
+  },
+  "pages": {
+    "about": {
+      "title": "About the service",
+      "body": [
+        "YMY is a B2B marketplace for wholesale and large-scale wholesale trade. It connects manufacturers, suppliers and buyers from different countries directly, without chains of intermediaries.",
+        "Logistics is built into the marketplace: every offer can be delivered by sea, rail, air or road through any port, station or airport. The buyer sees the price to the door.",
+        "Safe deal, letters of credit and deferred payment protect both sides. The rating of companies is based only on completed deals."
+      ]
+    },
+    "contacts": {
+      "title": "Contacts",
+      "body": [
+        "Phone: 8 800 222-04-86 (free call in Russia).",
+        "Write to us through the feedback form in your account, or by phone on weekdays.",
+        "Questions from suppliers about connecting: see the page \"Become a supplier\"."
+      ]
+    },
+    "how": {
+      "title": "How to become a supplier",
+      "body": [
+        "1. Register your company and choose the type: manufacturer, supplier or carrier.",
+        "2. Fill in the conditions of work: payment methods, minimum order, delivery cost and schedule, returns.",
+        "3. Add products by hand, upload a price file (CSV or YML) or connect your accounting system through the API.",
+        "4. Pass verification: upload registration documents and get the \"Verified\" badge.",
+        "5. Receive orders and auction lots, and answer buyers in your account."
+      ]
+    },
+    "requisites": {
+      "title": "Company details",
+      "body": [
+        "The operator's details will be published here after the legal entity is registered."
+      ]
+    },
+    "legal": {
+      "title": "Legal documents",
+      "body": [
+        "User agreement, offer for suppliers, privacy policy and personal data processing policy. The documents are being prepared."
+      ]
+    },
+    "returns": {
+      "title": "Return policy",
+      "body": [
+        "Each supplier sets its own return conditions; they are shown on the supplier's page.",
+        "For a safe deal the money is held until the buyer accepts the goods. If the goods do not match the order, open a dispute in the deal."
+      ]
+    },
+    "blog": {
+      "title": "Blog",
+      "body": [
+        "News of the marketplace, reviews of markets and logistics routes will appear here."
+      ]
+    }
   }
 }

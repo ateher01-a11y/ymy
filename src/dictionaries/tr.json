@@ -784,5 +784,201 @@
       "offers": "rotalar ve boş kapasite; rota yayınlama"
     },
     "errorsText": "Hatalar { error: { code, message } } biçiminde, 401, 403, 404, 409 veya 422 HTTP durumuyla gelir. Listeler limit (en fazla 200) ve offset alır."
+  },
+  "site": {
+    "region": "Bölgeniz",
+    "worldwide": "Tüm dünya",
+    "brandTagline": "Sanayi ve ticaret için B2B pazar yeri",
+    "about": "Hakkımızda",
+    "faq": "Soru ve cevaplar",
+    "contacts": "İletişim",
+    "blog": "Blog",
+    "requisites": "Şirket bilgileri",
+    "signIn": "Giriş",
+    "register": "Kayıt",
+    "logout": "Çıkış",
+    "cabinet": "Hesabım",
+    "searchPlaceholder": "Ara",
+    "scope": {
+      "all": "Her yerde",
+      "catalog": "Katalog",
+      "rfq": "İhale",
+      "logistics": "Lojistik",
+      "suppliers": "Tedarikçiler"
+    },
+    "favorites": "Favoriler",
+    "cart": "Sepet",
+    "catalogButton": "Katalog",
+    "categoriesTitle": "KATEGORİLER",
+    "menu": {
+      "promos": "Kampanyalar",
+      "brands": "Markalar",
+      "novelties": "Yeni ürünler",
+      "hits": "Çok satanlar",
+      "suppliers": "Tedarikçiler",
+      "orders": "Siparişlerim",
+      "auction": "İhale",
+      "logistics": "Lojistik",
+      "menu": "Menü"
+    },
+    "tiles": {
+      "promos": {
+        "name": "KAMPANYALAR",
+        "text": "İndirimli toptan ürünler: tedarikçilerden özel fiyatlar"
+      },
+      "novelties": {
+        "name": "YENİ ÜRÜNLER",
+        "text": "Dünyanın dört bir yanındaki üreticilerden yeni teklifler"
+      },
+      "catalog": {
+        "name": "KATALOG",
+        "text": "Her sektörden üretici ve tedarikçilerin ürünleri"
+      },
+      "brands": {
+        "name": "MARKALAR",
+        "text": "Kendi ürünlerini sunan şirketler"
+      },
+      "suppliers": {
+        "name": "TEDARİKÇİLER",
+        "text": "Tedarikçilerimiz ve sundukları ürünler"
+      },
+      "auction": {
+        "name": "İHALE",
+        "text": "İhtiyacınız olan miktarı yayınlayın: tedarikçiler fiyat ve koşullarla yarışsın"
+      },
+      "logistics": {
+        "name": "LOJİSTİK",
+        "text": "Deniz, demiryolu, hava ve kara: son dakika seferleri ve boş kapasite"
+      }
+    },
+    "popularCategories": "Popüler kategoriler",
+    "showAll": "Tümünü göster",
+    "mayLike": "Beğenebilecekleriniz",
+    "recommended": "Size önerilenler",
+    "suppliersTitle": "Tedarikçiler",
+    "brandsTitle": "Markalar",
+    "auctionTitle": "İhale: açık lotlar",
+    "hotTripsTitle": "Son dakika seferleri",
+    "coverage": "Kapsama alanı",
+    "coverageText": "Farklı ülkelerdeki üreticileri ve alıcıları doğrudan buluşturuyoruz. Teslimat her işleme dahildir: deniz, demiryolu, hava ve kara taşıyıcıları, herhangi bir liman, istasyon veya havalimanı üzerinden. Teslimat seçeneğini alıcı seçer; tedarikçi veya bir taşıyıcı sunar.",
+    "coverageStats": {
+      "countries": "tedarikçi ülkesi",
+      "routes": "lojistik rota",
+      "companies": "şirket"
+    },
+    "faqTitle": "Sık sorulan sorular",
+    "faqItems": [
+      {
+        "q": "Pazar yerinden kimler alışveriş yapabilir?",
+        "a": "Kayıtlı her şirket: üreticiler, distribütörler, perakende zincirleri ve dış ticaret şirketleri. Fiyatlar toptandır ve miktara göre kademelidir."
+      },
+      {
+        "q": "Nasıl tedarikçi olurum?",
+        "a": "Şirketinizi kaydedin, bilgileri ve çalışma koşullarını doldurun, ürünleri elle, fiyat listesinden veya API ile ekleyin. Doğrulamadan sonra şirketiniz bir rozet alır."
+      },
+      {
+        "q": "İhale nasıl işler?",
+        "a": "Alıcı bir lot yayınlar: ürün, miktar, teslim koşulları ve süre. Tedarikçiler fiyatı düşürür ve koşullarını sunar. Alıcı en iyi teklifi seçer."
+      },
+      {
+        "q": "Teslimat nasıl düzenlenir?",
+        "a": "Alıcı siparişi tamamlarken seçeneği belirler: tedarikçi teslimatı, gel-al veya lojistik bölümümüzden sabit fiyat ve tarihli bir taşıyıcı."
+      },
+      {
+        "q": "Ödemeler nasıl korunur?",
+        "a": "Güvenli işlem: para, alıcı malı teslim alana kadar tutulur. Banka havalesi, akreditif ve vadeli ödeme de mümkündür."
+      }
+    ],
+    "banner": {
+      "title": "Tedarikçi olun",
+      "text": "Ürünlerinizi farklı ülkelerden toptan alıcılara sunun. Kayıt ücretsizdir.",
+      "cta": "Daha fazla bilgi"
+    },
+    "banner2": {
+      "title": "İhaleye lot yayınlayın",
+      "text": "Tedarikçilere ihtiyacınız olan miktarı bildirin ve siparişiniz için yarışsınlar.",
+      "cta": "Lot yayınla"
+    },
+    "card": {
+      "supplier": "Tedarikçi",
+      "fromQty": "{n} {unit} ve üzeri alımda",
+      "noVat": "KDV hariç",
+      "toCart": "Sepete ekle",
+      "toFavorites": "Favorilere ekle",
+      "verified": "Doğrulanmış tedarikçi",
+      "safeDeal": "Güvenli işlem",
+      "delivery": "Teslimat",
+      "certified": "Sertifikalar"
+    },
+    "footer": {
+      "phone": "8 800 222-04-86",
+      "phoneNote": "Rusya içi ücretsiz arama",
+      "clients": "Müşterilere",
+      "partners": "İş ortaklarına",
+      "becomeSupplier": "Tedarikçi olun",
+      "help": "Yardım",
+      "legal": "Yasal belgeler",
+      "returns": "İade politikası",
+      "api": "Geliştiriciler için API",
+      "copyright": "© {year} YMY. Tüm hakları saklıdır."
+    },
+    "empty": "Burada henüz bir şey yok.",
+    "comingNext": "Bu bölüm eski siteden taşınıyor ve bir sonraki güncellemede çalışacak.",
+    "productsCount": "ürün",
+    "allSuppliers": "Tüm tedarikçiler",
+    "searchResults": "Arama sonuçları"
+  },
+  "pages": {
+    "about": {
+      "title": "Hizmet hakkında",
+      "body": [
+        "YMY, toptan ve büyük hacimli ticaret için bir B2B pazar yeridir. Farklı ülkelerden üreticileri, tedarikçileri ve alıcıları aracı zincirleri olmadan doğrudan buluşturur.",
+        "Lojistik pazar yerine yerleşiktir: her teklif herhangi bir liman, istasyon veya havalimanı üzerinden deniz, demiryolu, hava veya karayoluyla teslim edilebilir. Alıcı kapıya kadar fiyatı görür.",
+        "Güvenli işlem, akreditif ve vadeli ödeme her iki tarafı da korur. Şirket puanı yalnızca tamamlanan işlemlere dayanır."
+      ]
+    },
+    "contacts": {
+      "title": "İletişim",
+      "body": [
+        "Telefon: 8 800 222-04-86 (Rusya içi ücretsiz).",
+        "Hesabınızdaki iletişim formundan bize yazın veya iş günlerinde arayın.",
+        "Tedarikçilerin bağlantı soruları için «Tedarikçi olun» sayfasına bakın."
+      ]
+    },
+    "how": {
+      "title": "Nasıl tedarikçi olunur",
+      "body": [
+        "1. Şirketinizi kaydedin ve türü seçin: üretici, tedarikçi veya taşıyıcı.",
+        "2. Çalışma koşullarını doldurun: ödeme yöntemleri, minimum sipariş, teslimat ücreti ve takvimi, iadeler.",
+        "3. Ürünleri elle ekleyin, fiyat listesi (CSV veya YML) yükleyin ya da muhasebe sisteminizi API ile bağlayın.",
+        "4. Doğrulamadan geçin: kayıt belgelerini yükleyin ve «Doğrulandı» rozetini alın.",
+        "5. Siparişleri ve ihale lotlarını alın, alıcılara hesabınızdan yanıt verin."
+      ]
+    },
+    "requisites": {
+      "title": "Şirket bilgileri",
+      "body": [
+        "Platform işletmecisinin bilgileri tüzel kişilik kaydından sonra burada yayınlanacaktır."
+      ]
+    },
+    "legal": {
+      "title": "Yasal belgeler",
+      "body": [
+        "Kullanıcı sözleşmesi, tedarikçi teklifi, gizlilik politikası ve kişisel verilerin işlenmesi politikası. Belgeler hazırlanıyor."
+      ]
+    },
+    "returns": {
+      "title": "İade politikası",
+      "body": [
+        "Her tedarikçi kendi iade koşullarını belirler; bunlar tedarikçinin sayfasında yer alır.",
+        "Güvenli işlemde para, alıcı malı teslim alana kadar tutulur. Mal siparişe uymuyorsa işlemde bir anlaşmazlık açın."
+      ]
+    },
+    "blog": {
+      "title": "Blog",
+      "body": [
+        "Burada pazar yeri haberleri, pazar ve lojistik rota incelemeleri yer alacak."
+      ]
+    }
   }
 }
