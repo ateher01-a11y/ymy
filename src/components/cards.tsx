@@ -61,7 +61,7 @@ export function RfqCard({ r, lang, dict }: { r: RfqWithRelations; lang: Locale; 
         <span className="rounded bg-blue-50 px-1.5 py-0.5 font-medium text-blue-700">{dict.rfq.format[r.format]}</span>
         <span className="text-slate-500">{dict.rfq.closes}: {dateFmt(r.closesAt, lang)}</span>
       </div>
-      <h3 className="mt-2 font-semibold leading-snug">{r.title}</h3>
+      <h3 className="mt-2 font-semibold leading-snug"><a href={`/${lang}/rfq/${r.id}`} className="hover:text-blue-700 hover:underline">{r.title}</a></h3>
       <div className="mt-1 text-xs text-slate-600">
         {r.buyer.name} · {countryName(r.buyer.country, lang)}
       </div>

@@ -55,6 +55,13 @@ enum RfqFormat {
   LONG_TERM // framework contract with deliveries in lots
 }
 
+enum BidStatus {
+  ACTIVE
+  WITHDRAWN
+  WON
+  LOST
+}
+
 enum DealStatus {
   NEGOTIATION
   CONTRACT
@@ -170,6 +177,7 @@ model Product {
   company    Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
   category   Category    @relation(fields: [categoryId], references: [id])
   priceTiers PriceTier[]
+  rfqs       Rfq[]
 
   @@index([categoryId])
   @@index([companyId])
@@ -177,12 +185,12 @@ model Product {
 
 // Volume pricing: "from 1 / from 100 / from 1000 units".
 model PriceTier {
-  id        String  @id @default(cuid())
+  id        String   @id @default(cuid())
   productId String
-  minQty    Decimal @db.Decimal(18, 3)
-  price     Decimal @db.Decimal(18, 4)
+  minQty    Decimal  @db.Decimal(18, 3)
+  price     Decimal  @db.Decimal(18, 4)
   incoterm  Incoterm @default(EXW)
-  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@index([productId])
 }
@@ -190,26 +198,31 @@ model PriceTier {
 // Request for supply: a buyer posts a volume, suppliers compete with terms.
 // Designed so that standardized lots can later grow into a commodity exchange.
 model Rfq {
-  id              String    @id @default(cuid())
+  id              String     @id @default(cuid())
   buyerId         String
   categoryId      String?
   title           String
   description     String?
-  quantity        Decimal   @db.Decimal(18, 3)
+  quantity        Decimal    @db.Decimal(18, 3)
   unit            String
   destination     String // city / port, free text for now
   destCountry     String
-  targetPrice     Decimal?  @db.Decimal(18, 4)
+  targetPrice     Decimal?   @db.Decimal(18, 4)
   currency        String
-  format          RfqFormat @default(SEALED)
-  status          RfqStatus @default(OPEN)
+  format          RfqFormat  @default(SEALED)
+  status          RfqStatus  @default(OPEN)
   closesAt        DateTime
-  verifiedOnly    Boolean   @default(true)
-  depositRequired Decimal?  @db.Decimal(18, 2)
-  createdAt       DateTime  @default(now())
+  verifiedOnly    Boolean    @default(true)
+  depositRequired Decimal?   @db.Decimal(18, 2)
+  // Optional link when the request started from a catalog product.
+  productId       String?
+  // Delivery terms the buyer wants quotes on, e.g. CIF / DAP; empty = any.
+  incoterms       Incoterm[]
+  createdAt       DateTime   @default(now())
 
   buyer    Company   @relation("RfqBuyer", fields: [buyerId], references: [id])
   category Category? @relation(fields: [categoryId], references: [id])
+  product  Product?  @relation(fields: [productId], references: [id], onDelete: SetNull)
   bids     Bid[]
   deal     Deal?
 
@@ -217,23 +230,26 @@ model Rfq {
 }
 
 model Bid {
-  id           String   @id @default(cuid())
-  rfqId        String
-  supplierId   String
-  unitPrice    Decimal  @db.Decimal(18, 4)
-  currency     String
-  incoterm     Incoterm
-  leadTimeDays Int
-  paymentTerms String // e.g. "30% prepayment, 70% against B/L", "L/C at sight"
-  originCountry String?
+  id              String    @id @default(cuid())
+  rfqId           String
+  supplierId      String
+  unitPrice       Decimal   @db.Decimal(18, 4)
+  currency        String
+  incoterm        Incoterm
+  leadTimeDays    Int
+  paymentTerms    String // e.g. "30% prepayment, 70% against B/L", "L/C at sight"
+  originCountry   String?
   // Delivery options attached by the supplier or a carrier: [{ mode, price, days, offerId? }]
   deliveryOptions Json?
-  note         String?
-  createdAt    DateTime @default(now())
+  note            String?
+  status          BidStatus @default(ACTIVE)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @default(now()) @updatedAt
 
   rfq      Rfq     @relation(fields: [rfqId], references: [id], onDelete: Cascade)
   supplier Company @relation(fields: [supplierId], references: [id])
 
+  @@unique([rfqId, supplierId])
   @@index([rfqId])
 }
 
@@ -279,6 +295,7 @@ model Deal {
   createdAt  DateTime   @default(now())
   updatedAt  DateTime   @updatedAt
 
+  bidId  String? @unique
   rfq    Rfq?    @relation(fields: [rfqId], references: [id])
   buyer  Company @relation("DealBuyer", fields: [buyerId], references: [id])
   seller Company @relation("DealSeller", fields: [sellerId], references: [id])

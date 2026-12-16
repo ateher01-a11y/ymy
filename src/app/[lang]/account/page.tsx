@@ -79,6 +79,8 @@ async function Account({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             {["MANUFACTURER", "SUPPLIER", "PLATFORM"].includes(c.type) && (
               <Link href={`/${lang}/account/products`} className="font-medium text-blue-700">{dict.myProducts.manage} →</Link>
             )}
+            <Link href={`/${lang}/account/rfqs`} className="font-medium text-blue-700">{dict.nav.rfqs} →</Link>
+            <Link href={`/${lang}/account/deals`} className="font-medium text-blue-700">{dict.nav.deals} →</Link>
             <Link href={`/${lang}/companies/${c.id}`} className="font-medium text-blue-700">{a.publicPage} →</Link>
           </div>
         </div>

@@ -1,0 +1,193 @@
+"use client";
+
+import { keepValues } from "@/components/use-keep-form";
+import { useActionState, useState } from "react";
+import { createRfq, submitBid } from "@/app/actions/rfq";
+import type { Dictionary } from "@/lib/i18n";
+
+type R = Dictionary["rfqForm"];
+const input = "mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none";
+const label = "block text-sm font-medium text-slate-700";
+const INCOTERMS = ["EXW", "FCA", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"];
+const UNITS = ["t", "kg", "pcs", "m", "m2", "m3", "l", "set", "pallet", "TEU"];
+const MODES = ["SEA", "RAIL", "AIR", "ROAD", "MULTIMODAL"];
+type Opt = { code: string; name: string };
+
+function ErrorBox({ t, state }: { t: R; state: { error?: keyof R["errors"]; issues?: string[] } }) {
+  if (!state.error) return null;
+  return (
+    <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+      {t.errors[state.error]}
+      {state.issues && state.issues.length > 0 && <span className="block text-xs">({state.issues.join(", ")})</span>}
+    </p>
+  );
+}
+
+export function RfqForm({
+  lang, t, formats, categories, countries, currencies, initial,
+}: {
+  lang: string;
+  t: R;
+  formats: Record<string, string>;
+  categories: { id: string; name: string }[];
+  countries: Opt[];
+  currencies: readonly string[];
+  initial: { title: string; categoryId: string; productId?: string; quantity: string; unit: string; destCountry: string; currency: string };
+}) {
+  const [state, action, pending] = useActionState(createRfq, {});
+  return (
+    <form onSubmit={keepValues(action)} className="space-y-5 rounded-lg border border-slate-200 bg-white p-6">
+      <input type="hidden" name="lang" value={lang} />
+      {initial.productId && <input type="hidden" name="productId" value={initial.productId} />}
+      <ErrorBox t={t} state={state} />
+      <label className={label}>
+        {t.title}
+        <input name="title" required minLength={5} defaultValue={initial.title} placeholder={t.titlePh} className={input} />
+      </label>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <label className={label}>
+          {t.category}
+          <select name="categoryId" defaultValue={initial.categoryId} className={input}>
+            <option value="">—</option>
+            {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+        </label>
+        <label className={label}>
+          {t.quantity}
+          <input name="quantity" type="number" min="0" step="any" required defaultValue={initial.quantity} className={input} />
+        </label>
+        <label className={label}>
+          {t.unit}
+          <select name="unit" defaultValue={initial.unit} className={input}>
+            {UNITS.map((u) => <option key={u}>{u}</option>)}
+          </select>
+        </label>
+        <label className={label}>
+          {t.destination}
+          <input name="destination" required placeholder={t.destinationPh} className={input} />
+        </label>
+        <label className={label}>
+          {t.destCountry}
+          <select name="destCountry" required defaultValue={initial.destCountry} className={input}>
+            {countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+          </select>
+        </label>
+        <label className={label}>
+          {t.currency}
+          <select name="currency" defaultValue={initial.currency} className={input}>
+            {currencies.map((c) => <option key={c}>{c}</option>)}
+          </select>
+        </label>
+        <label className={label}>
+          {t.targetPrice}
+          <input name="targetPrice" type="number" min="0" step="any" className={input} />
+        </label>
+        <label className={label}>
+          {t.format}
+          <select name="format" defaultValue="SEALED" className={input}>
+            {Object.entries(formats).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </label>
+        <label className={label}>
+          {t.closesIn}
+          <input name="closesInDays" type="number" min="1" max="90" defaultValue="10" className={input} />
+        </label>
+      </div>
+      <fieldset>
+        <legend className={label}>{t.incoterms}</legend>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {INCOTERMS.map((i) => (
+            <label key={i} className="flex items-center gap-1.5 rounded border border-slate-300 px-2 py-1 text-sm">
+              <input type="checkbox" name="incoterms" value={i} /> {i}
+            </label>
+          ))}
+        </div>
+        <p className="mt-1 text-xs text-slate-500">{t.incotermsHint}</p>
+      </fieldset>
+      <label className={label}>
+        {t.description}
+        <textarea name="description" rows={4} placeholder={t.descriptionPh} className={input} />
+      </label>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" name="verifiedOnly" /> {t.verifiedOnly}
+      </label>
+      <button disabled={pending} className="rounded-md bg-blue-700 px-5 py-2.5 font-semibold text-white hover:bg-blue-800 disabled:opacity-60">{t.publish}</button>
+    </form>
+  );
+}
+
+export function BidForm({
+  lang, t, modes, rfqId, countries, currencies, initial,
+}: {
+  lang: string;
+  t: R;
+  modes: Record<string, string>;
+  rfqId: string;
+  countries: Opt[];
+  currencies: readonly string[];
+  initial: { unitPrice: string; currency: string; incoterm: string; leadTimeDays: string; paymentTerms: string; originCountry: string; note: string; options: { mode: string; price: string; days: string; via: string }[] };
+}) {
+  const [state, action, pending] = useActionState(submitBid, {});
+  const [opts, setOpts] = useState(initial.options.length ? initial.options : [{ mode: "SEA", price: "", days: "", via: "" }]);
+  return (
+    <form onSubmit={keepValues(action)} className="space-y-4">
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="rfqId" value={rfqId} />
+      <ErrorBox t={t} state={state} />
+      {state.saved && <p className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t.bidSaved}</p>}
+      <div className="grid gap-4 sm:grid-cols-3">
+        <label className={label}>
+          {t.unitPrice}
+          <input name="unitPrice" type="number" min="0" step="any" required defaultValue={initial.unitPrice} className={input} />
+        </label>
+        <label className={label}>
+          {t.currency}
+          <select name="currency" defaultValue={initial.currency} className={input}>
+            {currencies.map((c) => <option key={c}>{c}</option>)}
+          </select>
+        </label>
+        <label className={label}>
+          Incoterm
+          <select name="incoterm" defaultValue={initial.incoterm} className={input}>
+            {INCOTERMS.map((i) => <option key={i}>{i}</option>)}
+          </select>
+        </label>
+        <label className={label}>
+          {t.leadTime}
+          <input name="leadTimeDays" type="number" min="0" required defaultValue={initial.leadTimeDays} className={input} />
+        </label>
+        <label className={label}>
+          {t.origin}
+          <select name="originCountry" defaultValue={initial.originCountry} className={input}>
+            {countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+          </select>
+        </label>
+        <label className={label}>
+          {t.paymentTerms}
+          <input name="paymentTerms" required defaultValue={initial.paymentTerms} placeholder={t.paymentTermsPh} className={input} />
+        </label>
+      </div>
+      <fieldset className="rounded-md border border-slate-200 p-4">
+        <legend className="px-1 text-sm font-medium text-slate-700">{t.delivery}</legend>
+        <p className="mb-2 text-xs text-slate-500">{t.deliveryHint}</p>
+        {opts.map((o, i) => (
+          <div key={i} className="mb-2 grid grid-cols-2 items-end gap-2 sm:grid-cols-[1fr_1fr_1fr_2fr_auto]">
+            <select name="dMode" defaultValue={o.mode} aria-label={t.mode} className={input}>
+              {MODES.map((m) => <option key={m} value={m}>{modes[m]}</option>)}
+            </select>
+            <input name="dPrice" type="number" min="0" step="any" defaultValue={o.price} placeholder={t.deliveryPrice} aria-label={t.deliveryPrice} className={input} />
+            <input name="dDays" type="number" min="0" defaultValue={o.days} placeholder={t.days} aria-label={t.days} className={input} />
+            <input name="dVia" defaultValue={o.via} placeholder={t.via} aria-label={t.via} className={input} />
+            <button type="button" aria-label="✕" onClick={() => setOpts(opts.filter((_, j) => j !== i))} className="mb-1 rounded px-2 py-1.5 text-slate-500 hover:bg-slate-100">✕</button>
+          </div>
+        ))}
+        <button type="button" onClick={() => setOpts([...opts, { mode: "RAIL", price: "", days: "", via: "" }])} className="text-sm font-medium text-blue-700">+ {t.addDelivery}</button>
+      </fieldset>
+      <label className={label}>
+        {t.note}
+        <textarea name="note" rows={2} defaultValue={initial.note} className={input} />
+      </label>
+      <button disabled={pending} className="rounded-md bg-blue-700 px-5 py-2.5 font-semibold text-white hover:bg-blue-800 disabled:opacity-60">{t.submitBid}</button>
+    </form>
+  );
+}
