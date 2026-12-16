@@ -1479,7 +1479,8 @@
     "status": {
       "connected": "connected",
       "demo": "demo",
-      "planned": "planned"
+      "planned": "planned",
+      "test": "test mode"
     },
     "badges": {
       "cheapest": "Cheapest",
@@ -1502,6 +1503,16 @@
       "lines": "Ocean carrier APIs (spot rates)",
       "rzd": "RZD cargo services",
       "port-spb": "Partner port, St Petersburg"
-    }
+    },
+    "atiSource": "ATI.su market rate",
+    "atiVat": {
+      "without": "excl. VAT",
+      "with": "incl. VAT",
+      "cash": "cash"
+    },
+    "atiTrucks": "{n} trucks",
+    "atiApprox": "rate from similar routes",
+    "atiDemo": "ATI test answer",
+    "atiFind": "Find a carrier on ATI.su"
   }
 }

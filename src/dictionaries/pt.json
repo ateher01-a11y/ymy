@@ -1479,7 +1479,8 @@
     "status": {
       "connected": "conectado",
       "demo": "demo",
-      "planned": "previsto"
+      "planned": "previsto",
+      "test": "modo de teste"
     },
     "badges": {
       "cheapest": "Mais barata",
@@ -1502,6 +1503,16 @@
       "lines": "APIs de armadores (tarifas spot)",
       "rzd": "Serviços de carga da RZD",
       "port-spb": "Porto parceiro, São Petersburgo"
-    }
+    },
+    "atiSource": "tarifa de mercado ATI.su",
+    "atiVat": {
+      "without": "sem IVA",
+      "with": "com IVA",
+      "cash": "à vista"
+    },
+    "atiTrucks": "{n} caminhões",
+    "atiApprox": "tarifa de rotas semelhantes",
+    "atiDemo": "resposta de teste da ATI",
+    "atiFind": "Encontrar transportadora na ATI.su"
   }
 }

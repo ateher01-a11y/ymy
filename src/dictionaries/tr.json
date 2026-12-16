@@ -1479,7 +1479,8 @@
     "status": {
       "connected": "bağlı",
       "demo": "demo",
-      "planned": "planlanan"
+      "planned": "planlanan",
+      "test": "test modu"
     },
     "badges": {
       "cheapest": "En ucuz",
@@ -1502,6 +1503,16 @@
       "lines": "Deniz hattı API'leri (spot navlun)",
       "rzd": "RZD yük hizmetleri",
       "port-spb": "Ortak liman, Sankt-Peterburg"
-    }
+    },
+    "atiSource": "ATI.su piyasa navlunu",
+    "atiVat": {
+      "without": "KDV hariç",
+      "with": "KDV dahil",
+      "cash": "nakit"
+    },
+    "atiTrucks": "{n} tır",
+    "atiApprox": "benzer güzergâhlardan navlun",
+    "atiDemo": "ATI test yanıtı",
+    "atiFind": "ATI.su'da taşıyıcı bul"
   }
 }

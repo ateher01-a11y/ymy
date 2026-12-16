@@ -5,7 +5,7 @@ import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i1
 import { formatMoney, formatNumber } from "@/lib/money";
 import { cityById, cityName } from "@/lib/geo";
 import { getDestination } from "@/lib/delivery";
-import { SOURCES, searchFreight, type CargoKind, type FreightMode, type Itinerary } from "@/lib/freight";
+import { getSources, searchFreight, type CargoKind, type FreightMode, type Itinerary } from "@/lib/freight";
 import { CityOptions } from "@/components/site/landed";
 import { PageTitle } from "@/components/site/blocks";
 
@@ -99,10 +99,10 @@ async function Freight({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
         <h2 className="text-lg font-semibold text-black">{f.sources}</h2>
         <p className="text-xs text-muted">{f.sourcesHint}</p>
         <ul className="space-y-1.5">
-          {SOURCES.map((s) => (
+          {getSources().map((s) => (
             <li key={s.id} className="flex items-start justify-between gap-2 border-b border-dotted border-line pb-1.5">
               <span>{s.modes.map((m) => ICON[m]).join("")} {s.id === "platform" ? f.platformSource : (f.sourceNames as Record<string, string>)[s.id] ?? s.name}</span>
-              <span className={`shrink-0 px-1.5 text-[11px] ${s.status === "connected" ? "bg-emerald-100 text-emerald-800" : s.status === "demo" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-500"}`}>{f.status[s.status]}</span>
+              <span className={`shrink-0 px-1.5 text-[11px] ${s.status === "connected" ? "bg-emerald-100 text-emerald-800" : s.status === "demo" || s.status === "test" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-500"}`}>{f.status[s.status]}</span>
             </li>
           ))}
         </ul>
@@ -119,7 +119,8 @@ function Option({ r, lang, dict }: { r: Itinerary; lang: Locale; dict: Dictionar
         <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
           {r.badges.map((b) => <span key={b} className={`px-2 py-0.5 font-bold text-white ${b === "cheapest" ? "bg-emerald-600" : b === "fastest" ? "bg-sky" : "bg-brand"}`} data-testid={`badge-${b}`}>{f.badges[b]}</span>)}
           <span className="font-semibold text-navy">{r.carrier}</span>
-          <span className={r.source === "platform" ? "text-emerald-700" : "text-amber-700"}>· {r.source === "platform" ? f.platformSource : f.demoSource}</span>
+          <span className={r.source === "demo" ? "text-amber-700" : "text-emerald-700"}>· {r.source === "platform" ? f.platformSource : r.source === "ati" ? f.atiSource : f.demoSource}</span>
+          {r.ati && <span className="text-muted" data-testid="ati-note">· {f.atiVat[r.ati.vat]}{r.ati.trucks > 1 ? ` · ${f.atiTrucks.replace("{n}", String(r.ati.trucks))}` : ""}{r.ati.approximated ? ` · ${f.atiApprox}` : ""}{r.ati.demo ? ` · ${f.atiDemo}` : ""}</span>}
         </div>
         <ol className="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm">
           <li className="font-medium">{cityName(r.legs[0].from, lang)}</li>
@@ -137,7 +138,9 @@ function Option({ r, lang, dict }: { r: Itinerary; lang: Locale; dict: Dictionar
           <div className="text-[24px] font-bold text-black" data-testid="option-price">{formatMoney(r.usd, "USD", lang)}</div>
           <div className="text-sm text-muted">{f.days.replace("{n}", String(r.days))}</div>
         </div>
-        {r.offerId ? (
+        {r.source === "ati" ? (
+          <a href="https://ati.su/" target="_blank" rel="noreferrer" className="border border-brand px-3 py-1.5 text-xs text-brand hover:bg-brand hover:text-white">{f.atiFind}</a>
+        ) : r.offerId ? (
           <Link href={`/${lang}/logistics/${r.offerId}`} className="bg-brand px-5 py-2 text-white hover:bg-[#003eff]">{f.book}</Link>
         ) : (
           <span className="border border-line px-3 py-1.5 text-xs text-muted" title={f.demoHint}>{f.demoRate}</span>

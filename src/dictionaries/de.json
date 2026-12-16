@@ -1479,7 +1479,8 @@
     "status": {
       "connected": "angebunden",
       "demo": "Demo",
-      "planned": "geplant"
+      "planned": "geplant",
+      "test": "Testmodus"
     },
     "badges": {
       "cheapest": "Am günstigsten",
@@ -1502,6 +1503,16 @@
       "lines": "Reederei-APIs (Spot-Tarife)",
       "rzd": "RZD-Frachtdienste",
       "port-spb": "Partnerhafen, Sankt Petersburg"
-    }
+    },
+    "atiSource": "ATI.su-Marktpreis",
+    "atiVat": {
+      "without": "ohne MwSt.",
+      "with": "inkl. MwSt.",
+      "cash": "bar"
+    },
+    "atiTrucks": "{n} Lkw",
+    "atiApprox": "Preis nach ähnlichen Strecken",
+    "atiDemo": "ATI-Testantwort",
+    "atiFind": "Spediteur auf ATI.su finden"
   }
 }

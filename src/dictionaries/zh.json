@@ -1479,7 +1479,8 @@
     "status": {
       "connected": "已接入",
       "demo": "演示",
-      "planned": "计划中"
+      "planned": "计划中",
+      "test": "测试模式"
     },
     "badges": {
       "cheapest": "最便宜",
@@ -1502,6 +1503,16 @@
       "lines": "船公司接口（即期运价）",
       "rzd": "俄铁货运服务",
       "port-spb": "合作港口，圣彼得堡"
-    }
+    },
+    "atiSource": "ATI.su市场运价",
+    "atiVat": {
+      "without": "不含增值税",
+      "with": "含增值税",
+      "cash": "现金"
+    },
+    "atiTrucks": "{n}辆车",
+    "atiApprox": "参考相似线路的运价",
+    "atiDemo": "ATI测试响应",
+    "atiFind": "在ATI.su上寻找承运商"
   }
 }
