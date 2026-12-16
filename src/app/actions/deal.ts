@@ -30,6 +30,8 @@ export async function advanceDeal(fd: FormData) {
       await tx.deal.update({ where: { id: deal.id }, data: { status: next } });
       await tx.dealEvent.create({ data: { dealId: deal.id, userId: user.id, status: next } });
       if (next === "CLOSED") {
+        // The buyer accepted the goods: escrowed money goes to the seller.
+        await tx.payment.updateMany({ where: { dealId: deal.id, status: "HELD" }, data: { status: "RELEASED" } });
         await tx.company.updateMany({ where: { id: { in: [deal.buyerId, deal.sellerId] } }, data: { dealsDone: { increment: 1 } } });
       }
     });

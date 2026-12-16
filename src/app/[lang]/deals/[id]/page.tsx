@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { addDocument, advanceDeal, cancelDeal, disputeDeal, postMessage, resolveDispute, updateCosts } from "@/app/actions/deal";
-import { confirmPayment, recordPayment } from "@/app/actions/payments";
+import { confirmPayment, simulateProvider, startPayment } from "@/app/actions/payments";
+import { availableProviders } from "@/lib/payments/providers";
 import { leaveReview } from "@/app/actions/trust";
 import { db } from "@/lib/db";
 import { canAdvance, canCancel, canDispute, costsEditable, dealTotal, FLOW, nextStatus } from "@/lib/deal";
@@ -44,7 +45,12 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
   const t = dict.deal;
   const side = d.buyerId === company.id ? "buyer" : "seller";
   const total = dealTotal(d);
-  const paid = d.payments.filter((p) => p.status === "CONFIRMED").reduce((s, p) => s + Number(p.amount), 0);
+  const PAID = ["CONFIRMED", "HELD", "RELEASED"];
+  const paid = d.payments.filter((p) => PAID.includes(p.status)).reduce((s, p) => s + Number(p.amount), 0);
+  const pending = d.payments.filter((p) => p.status === "PENDING").reduce((s, p) => s + Number(p.amount), 0);
+  const payable = Math.max(total - paid - pending, 0);
+  const held = d.payments.filter((p) => p.status === "HELD").reduce((s, p) => s + Number(p.amount), 0);
+  const rails = availableProviders(d.currency).map((p) => ({ id: p.id, sandbox: p.sandbox() }));
   const next = nextStatus(d.status);
   const stage = FLOW.indexOf(d.status === "DISPUTE" ? "PAYMENT" : d.status);
   const hidden = (
@@ -184,7 +190,7 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
             {costsEditable(d.status) && (
               <details className="mt-3">
                 <summary className="cursor-pointer text-blue-700">{t.editCosts}</summary>
-                <form action={updateCosts} className="mt-2 space-y-2">
+                <form key={`costs-${d.freight}-${d.duties}`} action={updateCosts} className="mt-2 space-y-2">
                   {hidden}
                   <label className="block">{t.freight}, {d.currency}<input name="freight" type="number" min="0" step="any" defaultValue={d.freight ? String(d.freight) : ""} className={input} /></label>
                   <label className="block">{t.duties}, {d.currency}<input name="duties" type="number" min="0" step="any" defaultValue={d.duties ? String(d.duties) : ""} className={input} /></label>
@@ -198,21 +204,44 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
           <section className={`${card} text-sm`}>
             <h2 className="mb-3 font-semibold">{t.payments}</h2>
             {d.payments.length === 0 && <p className="text-slate-500">{t.noPayments}</p>}
-            {d.payments.map((p) => (
-              <div key={p.id} className="border-b border-slate-100 py-2">
-                <div className="flex justify-between"><span className="font-medium">{formatMoney(p.amount, p.currency, lang)}</span><span className="text-xs">{t.paymentStatus[p.status]}</span></div>
-                <div className="text-xs text-slate-500">{p.provider}{p.reference ? ` · ${p.reference}` : ""} · {when(p.createdAt)}</div>
-                {side === "seller" && p.status === "PENDING" && p.provider === "manual" && (
-                  <form action={confirmPayment} className="mt-1">{hidden}<input type="hidden" name="paymentId" value={p.id} /><button className="rounded bg-emerald-700 px-2 py-1 text-xs font-semibold text-white">{t.confirmReceipt}</button></form>
-                )}
-              </div>
-            ))}
-            {side === "buyer" && !["CLOSED", "CANCELLED"].includes(d.status) && total - paid > 0.005 && (
-              <form action={recordPayment} className="mt-3 space-y-2">
+            {held > 0 && <p className="mb-2 rounded bg-amber-50 px-2 py-1 text-xs text-amber-800">{t.escrowHeld}: {formatMoney(held, d.currency, lang)}</p>}
+            {d.payments.map((p) => {
+              const ins = (p.instructions ?? {}) as Record<string, string>;
+              const rail = rails.find((r) => r.id === p.provider);
+              return (
+                <div key={p.id} className="border-b border-slate-100 py-2">
+                  <div className="flex justify-between"><span className="font-medium">{formatMoney(p.amount, p.currency, lang)}</span><span className="text-xs">{t.paymentStatus[p.status]}</span></div>
+                  <div className="text-xs text-slate-500">{t.rails[p.provider as keyof typeof t.rails] ?? p.provider}{p.reference ? ` · ${p.reference}` : ""} · {when(p.createdAt)}</div>
+                  {p.status === "PENDING" && Object.keys(ins).length > 0 && (
+                    <dl className="mt-1 rounded bg-slate-50 p-2 text-xs">
+                      {Object.entries(ins).filter(([, v]) => v).map(([k, v]) => <div key={k} className="flex justify-between gap-2"><dt className="text-slate-500">{k}</dt><dd className="break-all font-mono">{v}</dd></div>)}
+                    </dl>
+                  )}
+                  {side === "seller" && p.status === "PENDING" && p.provider === "manual" && (
+                    <form action={confirmPayment} className="mt-1">{hidden}<input type="hidden" name="paymentId" value={p.id} /><button className="rounded bg-emerald-700 px-2 py-1 text-xs font-semibold text-white">{t.confirmReceipt}</button></form>
+                  )}
+                  {side === "buyer" && p.status === "PENDING" && rail?.sandbox && (
+                    <form action={simulateProvider} className="mt-1">{hidden}<input type="hidden" name="paymentId" value={p.id} /><button className="rounded border border-dashed border-slate-400 px-2 py-1 text-xs">{t.simulate}</button></form>
+                  )}
+                </div>
+              );
+            })}
+            {side === "buyer" && !["CLOSED", "CANCELLED"].includes(d.status) && payable > 0.005 && (
+              <form key={`pay-${d.payments.length}-${paid}`} action={startPayment} className="mt-3 space-y-2">
                 {hidden}
-                <label className="block">{t.amount}, {d.currency}<input name="amount" type="number" min="0" step="any" required defaultValue={Math.max(total - paid, 0).toFixed(2)} className={input} /></label>
+                <fieldset className="space-y-1">
+                  <legend className="mb-1 text-xs text-slate-500">{t.payWith}</legend>
+                  {rails.map((r, i) => (
+                    <label key={r.id} className="flex items-start gap-2">
+                      <input type="radio" name="provider" value={r.id} defaultChecked={i === 0} className="mt-1" />
+                      <span>{t.rails[r.id as keyof typeof t.rails] ?? r.id}{r.sandbox && <span className="ms-1 rounded bg-slate-100 px-1 text-[10px] uppercase text-slate-500">{t.sandbox}</span>}
+                        <span className="block text-xs text-slate-500">{t.railHints[r.id as keyof typeof t.railHints]}</span></span>
+                    </label>
+                  ))}
+                </fieldset>
+                <label className="block">{t.amount}, {d.currency}<input name="amount" type="number" min="0" step="any" required max={payable.toFixed(2)} defaultValue={payable.toFixed(2)} className={input} /></label>
                 <input name="reference" placeholder={t.reference} aria-label={t.reference} className={input} />
-                <button className="w-full rounded-md bg-blue-700 px-3 py-2 font-semibold text-white">{t.record}</button>
+                <button className="w-full rounded-md bg-blue-700 px-3 py-2 font-semibold text-white">{t.pay}</button>
               </form>
             )}
           </section>

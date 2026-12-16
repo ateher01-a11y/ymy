@@ -82,6 +82,8 @@ enum DocKind {
 
 enum PaymentStatus {
   PENDING
+  HELD // in escrow, released to the seller when the buyer accepts the goods
+  RELEASED
   CONFIRMED
   FAILED
   REFUNDED
@@ -429,16 +431,18 @@ model DealDocument {
 // A payment in a deal. "provider" is the payment rail (manual bank transfer, escrow, crypto…);
 // providerRef is the id at that provider.
 model Payment {
-  id          String        @id @default(cuid())
-  dealId      String
-  amount      Decimal       @db.Decimal(18, 2)
-  currency    String
-  provider    String        @default("manual")
-  providerRef String?
-  reference   String?
-  status      PaymentStatus @default(PENDING)
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @default(now()) @updatedAt
+  id           String        @id @default(cuid())
+  dealId       String
+  amount       Decimal       @db.Decimal(18, 2)
+  currency     String
+  provider     String        @default("manual")
+  providerRef  String?
+  reference    String?
+  // What the payer needs: bank details, crypto address and network, checkout link.
+  instructions Json?
+  status       PaymentStatus @default(PENDING)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @default(now()) @updatedAt
 
   deal Deal @relation(fields: [dealId], references: [id], onDelete: Cascade)
 

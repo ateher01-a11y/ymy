@@ -116,6 +116,8 @@ export async function decideDispute(fd: FormData) {
     await db.$transaction([
       db.deal.update({ where: { id: deal.id }, data: { status: status.data } }),
       db.dealEvent.create({ data: { dealId: deal.id, userId: admin.id, status: status.data, note } }),
+      // A cancelled deal returns escrowed money to the buyer.
+      ...(status.data === "CANCELLED" ? [db.payment.updateMany({ where: { dealId: deal.id, status: "HELD" }, data: { status: "REFUNDED" } })] : []),
     ]);
   }
   redirect(`/${lang}/admin?tab=disputes`);
