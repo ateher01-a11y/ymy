@@ -36,6 +36,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   const num = (v: unknown) => (typeof v === "string" && v && Number.isFinite(Number(v)) ? Number(v) : undefined);
   const active = str(sp.category);
   const q = str(sp.q);
+  const hs = str(sp.hs)?.replace(/\D/g, "") || undefined;
   const origin = str(sp.origin);
   const incoterm = str(sp.incoterm);
   const supplier = str(sp.supplier);
@@ -51,7 +52,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   const calc = sp.calc === "1";
   const [categories, found, origins, suppliers, favs, hitList] = await Promise.all([
     getCategories(),
-    getProducts({ categorySlug: active, q, origin, incoterm, companyId: supplier, promo, newDays: fresh ? 30 : undefined }),
+    getProducts({ categorySlug: active, q, hs, origin, incoterm, companyId: supplier, promo, newDays: fresh ? 30 : undefined }),
     getOriginCountries(),
     getSuppliers(),
     getFavoriteIds(),
@@ -75,7 +76,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   const c = dict.catalog;
   const f = dict.catalogPage;
   const cat = categories.find((x) => x.slug === active);
-  const filtered = !!(toParam || maxDays != null || q || origin || incoterm || supplier || priceMin != null || priceMax != null || promo || hits || fresh);
+  const filtered = !!(hs || toParam || maxDays != null || q || origin || incoterm || supplier || priceMin != null || priceMax != null || promo || hits || fresh);
 
   return (
     <>
@@ -94,6 +95,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
 
       <form action={`/${lang}/catalog`} className="mb-8 grid gap-4 border border-line bg-tile-light/50 p-5 md:grid-cols-6" data-testid="catalog-filters">
         {active && <input type="hidden" name="category" value={active} />}
+        {hs && <input type="hidden" name="hs" value={hs} />}
         <label className="text-sm font-medium md:col-span-2">{f.searchName}<input name="q" defaultValue={q} placeholder={c.search} className={field} /></label>
         <label className="text-sm font-medium">{f.supplier}
           <select name="supplier" defaultValue={supplier ?? ""} className={field}>

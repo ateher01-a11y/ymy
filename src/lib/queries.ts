@@ -22,7 +22,7 @@ export async function getCategories() {
   });
 }
 
-export type ProductFilter = { categorySlug?: string; q?: string; origin?: string; incoterm?: string; companyId?: string; promo?: boolean; newDays?: number; take?: number };
+export type ProductFilter = { categorySlug?: string; q?: string; origin?: string; incoterm?: string; companyId?: string; hs?: string; promo?: boolean; newDays?: number; take?: number };
 
 export async function getProducts(opts: ProductFilter = {}) {
   await connection();
@@ -43,6 +43,7 @@ export async function getProducts(opts: ProductFilter = {}) {
       ...(opts.origin ? { originCountry: opts.origin } : {}),
       ...(opts.incoterm ? { incoterms: { has: opts.incoterm as Incoterm } } : {}),
       ...(opts.companyId ? { companyId: opts.companyId } : {}),
+      ...(opts.hs ? { hsCode: { startsWith: opts.hs } } : {}),
       ...(opts.promo ? { promoPercent: { gt: 0 }, OR: [{ promoUntil: null }, { promoUntil: { gt: new Date() } }] } : {}),
       ...(opts.newDays ? { createdAt: { gt: new Date(Date.now() - opts.newDays * 86400_000) } } : {}),
     },
@@ -258,4 +259,57 @@ export async function isBestPrice(p: { id: string; categoryId: string; unit: str
 export async function getProductReviews(productId: string) {
   await connection();
   return db.productReview.findMany({ where: { productId, hidden: false }, include: { company: true }, orderBy: { createdAt: "desc" } });
+}
+
+/** Words of a product name used to tell analogues apart within one HS heading (e.g. diesel vs fuel oil, both 2710). */
+function nameWords(name: unknown) {
+  const en = typeof name === "object" && name ? String((name as Record<string, string>).en ?? "") : String(name ?? "");
+  return new Set(en.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2).slice(0, 3));
+}
+
+/**
+ * Analogues: the same goods (same HS code, closest name) from other producers, other countries first,
+ * so a buyer can compare origins and prices; falls back to the category.
+ */
+export async function getAnalogs(p: { id: string; companyId: string; categoryId: string; hsCode: string | null; originCountry: string; name: unknown }, take = 12) {
+  await connection();
+  const base = { published: true, company: { blocked: false }, id: { not: p.id }, companyId: { not: p.companyId } };
+  const list = p.hsCode
+    ? await db.product.findMany({ where: { ...base, hsCode: p.hsCode }, include: tileInclude, take: 200 })
+    : [];
+  const words = nameWords(p.name);
+  const score = (q: (typeof list)[number]) => {
+    const w = nameWords(q.name);
+    let s = [...words].filter((x) => w.has(x)).length * 10;
+    if (q.originCountry !== p.originCountry) s += 3;
+    return s;
+  };
+  // One product per producer, best match first, then spread across countries.
+  const seen = new Set<string>();
+  const picked = [...list].sort((a, b) => score(b) - score(a)).filter((q) => (seen.has(q.companyId) ? false : (seen.add(q.companyId), true)));
+  const relevant = picked.filter((q) => score(q) >= 10 || !words.size);
+  const out = (relevant.length >= 3 ? relevant : picked).slice(0, take);
+  if (out.length >= 4) return out;
+  const more = await db.product.findMany({ where: { ...base, categoryId: p.categoryId, id: { notIn: [p.id, ...out.map((q) => q.id)] } }, include: tileInclude, orderBy: { createdAt: "desc" }, take: take - out.length });
+  return [...out, ...more];
+}
+
+/** The platform's own picture of an HS heading: producers and capacity in the country and worldwide. */
+export async function getHsPlatformStats(hsCode: string | null, country: string) {
+  await connection();
+  if (!hsCode) return null;
+  const rows = await db.product.findMany({
+    where: { published: true, hsCode, company: { blocked: false } },
+    select: { companyId: true, originCountry: true, capacityMonth: true, unit: true },
+  });
+  const inCountry = rows.filter((r) => r.originCountry === country);
+  const sum = (xs: typeof rows) => xs.reduce((s, r) => s + Number(r.capacityMonth ?? 0), 0);
+  return {
+    producers: new Set(inCountry.map((r) => r.companyId)).size,
+    producersWorld: new Set(rows.map((r) => r.companyId)).size,
+    countries: new Set(rows.map((r) => r.originCountry)).size,
+    capacity: sum(inCountry),
+    capacityWorld: sum(rows),
+    sameUnit: new Set(rows.map((r) => r.unit)).size === 1,
+  };
 }

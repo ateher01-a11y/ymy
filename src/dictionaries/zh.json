@@ -252,7 +252,13 @@
     "unitWeight": "单位重量，公斤",
     "unitWeightHint": "用于估算件、米、平方米、立方米等单位的运费。吨和公斤自动计算。",
     "unitVolume": "单位体积，m³",
-    "unitVolumeHint": "含包装。用于运费计算：轻泡货按体积而非重量计费。"
+    "unitVolumeHint": "含包装。用于运费计算：轻泡货按体积而非重量计费。",
+    "hsCode": "HS编码（海关）",
+    "hsCodeHint": "4–10位数字，例如7208。用于关联同类产品和国家统计。",
+    "capacityMonth": "月产能",
+    "capacityMonthHint": "每月可生产或发货的数量（按产品单位）。",
+    "capacityMax": "可扩产至（每月）",
+    "capacityRamp": "扩产所需天数"
   },
   "myProducts": {
     "title": "我的产品",
@@ -1620,5 +1626,47 @@
       "teu": "20 英尺集装箱（TEU）：海运 {sea} ₽、铁路 {rail} ₽、拖车 {road} ₽ 每 TEU·公里；港口装卸每端每 TEU {port} ₽。",
       "speed": "每日公里"
     }
+  },
+  "production": {
+    "capacity": "产能",
+    "perMonth": "{n} {unit}/月",
+    "upTo": "（最高 {n}）",
+    "scaleUp": "可扩产至",
+    "rampIn": "{n}天内",
+    "title": "{country}的生产",
+    "exportGroup": "«{group}»类出口（HS {hs}）",
+    "exportOf": "{country}出口，{year}年",
+    "rank": "世界第{rank}位，共{n}个国家",
+    "share": "占世界出口的{p}%",
+    "noCountryData": "{country}在该类别无出口数据。",
+    "topExporters": "主要出口国",
+    "source": "来源：",
+    "world": "全球",
+    "usdBn": "{n} 十亿美元",
+    "usdM": "{n}百万美元",
+    "onPlatform": "在YMY上",
+    "producersIn": "{country}的生产商",
+    "producersWorld": "全球生产商",
+    "countries": "{n}个国家",
+    "capacityIn": "其产能",
+    "capacityWorld": "所有生产商产能",
+    "platformNote": "根据平台上的生产商卡片计算（目前为演示数据）。",
+    "analogs": "其他生产商和国家的同类产品",
+    "companyTitle": "生产能力",
+    "colProduct": "产品",
+    "colStock": "现货",
+    "colMonth": "每月",
+    "colMax": "可扩产至",
+    "colRamp": "扩产时间",
+    "days": "{n}天"
+  },
+  "supplierListing": {
+    "search": "搜索该供应商的商品",
+    "sortCapacity": "产能从高到低",
+    "sortStock": "库存从多到少",
+    "sortName": "按名称",
+    "apply": "显示",
+    "shown": "显示第 {from}–{to} 项，共 {n} 项",
+    "perPage": "每页"
   }
 }

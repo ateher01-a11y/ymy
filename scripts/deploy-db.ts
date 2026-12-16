@@ -5,7 +5,7 @@
  */
 import { execSync } from "node:child_process";
 import { PrismaClient } from "@prisma/client";
-import { applyDemoCatalog, applyDemoVolumes } from "../prisma/demo-catalog";
+import { applyDemoCapacity, applyDemoCatalog, applyDemoVolumes } from "../prisma/demo-catalog";
 import { applyDemoContent, applyDemoExtras, applyDemoLots, applyDemoTerms, dictionaryFaq } from "../prisma/demo-extras";
 
 const db = new PrismaClient();
@@ -26,6 +26,8 @@ async function main() {
   if (catalog) console.log(`Demo catalog added: ${catalog.companies} companies, ${catalog.products} products`);
   const volumes = await applyDemoVolumes(db);
   if (volumes) console.log(`Unit volumes filled for ${volumes} demo products`);
+  const capacity = await applyDemoCapacity(db);
+  if (capacity) console.log(`HS codes and capacity filled for ${capacity} products`);
   const admins = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[,\s]+/).filter(Boolean);
   if (admins.length) {
     const r = await db.user.updateMany({ where: { email: { in: admins } }, data: { isAdmin: true } });

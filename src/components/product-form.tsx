@@ -24,6 +24,10 @@ export type ProductFormValues = {
   promoUntil: string;
   unitWeightKg?: string;
   unitVolumeM3?: string;
+  hsCode?: string;
+  capacityMonth?: string;
+  capacityMaxMonth?: string;
+  capacityRampDays?: string;
   incoterms: string[];
   tiers: { minQty: string; price: string }[];
   attributes: { key: string; value: string }[];
@@ -126,6 +130,24 @@ export function ProductForm({
           <label className={label}>
             {t.leadTime}
             <input name="leadTimeDays" type="number" min="0" defaultValue={values.leadTimeDays} className={input} />
+          </label>
+          <label className={label}>
+            {t.hsCode}
+            <input name="hsCode" inputMode="numeric" pattern="[0-9]{4,10}" maxLength={10} defaultValue={values.hsCode} className={input} />
+            <span className="text-xs font-normal text-slate-500">{t.hsCodeHint}</span>
+          </label>
+          <label className={label}>
+            {t.capacityMonth}
+            <input name="capacityMonth" type="number" min="0" step="any" defaultValue={values.capacityMonth} className={input} />
+            <span className="text-xs font-normal text-slate-500">{t.capacityMonthHint}</span>
+          </label>
+          <label className={label}>
+            {t.capacityMax}
+            <input name="capacityMaxMonth" type="number" min="0" step="any" defaultValue={values.capacityMaxMonth} className={input} />
+          </label>
+          <label className={label}>
+            {t.capacityRamp}
+            <input name="capacityRampDays" type="number" min="0" max="1000" defaultValue={values.capacityRampDays} className={input} />
           </label>
           <label className={label}>
             {t.sku}

@@ -45,6 +45,10 @@ export const POST = handle(async (request: Request) => {
     attributes: d.attributes ?? [],
     certificates: d.certificates ?? [],
     published: d.published ?? true,
+    hsCode: d.hsCode ?? null,
+    capacityMonth: d.capacityMonth != null ? new Prisma.Decimal(d.capacityMonth) : null,
+    capacityMaxMonth: d.capacityMaxMonth != null ? new Prisma.Decimal(Math.max(d.capacityMaxMonth, d.capacityMonth ?? 0)) : null,
+    capacityRampDays: d.capacityRampDays ?? null,
     ...(d.stock !== undefined ? { stock: new Prisma.Decimal(d.stock), stockUpdatedAt: new Date() } : {}),
   };
   const existing = await db.product.findUnique({ where: { companyId_sku: { companyId: me.companyId, sku: d.sku } } });

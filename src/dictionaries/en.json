@@ -252,7 +252,13 @@
     "unitWeight": "Weight of one unit, kg",
     "unitWeightHint": "Used to estimate delivery for pcs, m, m², m³ and other units. Tonnes and kg are counted automatically.",
     "unitVolume": "Volume of one unit, m³",
-    "unitVolumeHint": "With packing. For delivery: light bulky goods pay by volume, not weight."
+    "unitVolumeHint": "With packing. For delivery: light bulky goods pay by volume, not weight.",
+    "hsCode": "HS code (customs)",
+    "hsCodeHint": "4–10 digits, e.g. 7208. Links analogues and country statistics.",
+    "capacityMonth": "Capacity per month",
+    "capacityMonthHint": "How much you can produce or ship per month, in product units.",
+    "capacityMax": "Can scale up to, per month",
+    "capacityRamp": "Days to scale up"
   },
   "myProducts": {
     "title": "My products",
@@ -1620,5 +1626,47 @@
       "teu": "Container 20 ft (TEU): sea {sea} ₽, rail {rail} ₽, truck {road} ₽ per TEU·km; port handling {port} ₽ per TEU at each end.",
       "speed": "km per day"
     }
+  },
+  "production": {
+    "capacity": "Capacity",
+    "perMonth": "{n} {unit}/month",
+    "upTo": "(up to {n})",
+    "scaleUp": "Can scale up to",
+    "rampIn": "in {n} days",
+    "title": "Production in {country}",
+    "exportGroup": "Export of the group «{group}» (HS {hs})",
+    "exportOf": "export from {country}, {year}",
+    "rank": "{rank} place in the world of {n} countries",
+    "share": "{p}% of world exports",
+    "noCountryData": "No export data for {country} in this group.",
+    "topExporters": "Top exporters",
+    "source": "Source:",
+    "world": "world",
+    "usdBn": "${n} bn",
+    "usdM": "${n} m",
+    "onPlatform": "On YMY",
+    "producersIn": "Producers in {country}",
+    "producersWorld": "Producers worldwide",
+    "countries": "{n} countries",
+    "capacityIn": "Their capacity",
+    "capacityWorld": "Capacity of all producers",
+    "platformNote": "Counted from producers' cards on the platform (demo data now).",
+    "analogs": "Analogues from other producers and countries",
+    "companyTitle": "Production capacity",
+    "colProduct": "Product",
+    "colStock": "Available now",
+    "colMonth": "Per month",
+    "colMax": "Can scale up to",
+    "colRamp": "Scale-up time",
+    "days": "{n} days"
+  },
+  "supplierListing": {
+    "search": "Search this supplier's goods",
+    "sortCapacity": "most capacity first",
+    "sortStock": "most in stock first",
+    "sortName": "by name",
+    "apply": "Show",
+    "shown": "Showing {from}–{to} of {n}",
+    "perPage": "Per page"
   }
 }

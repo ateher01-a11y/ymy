@@ -6,24 +6,34 @@ import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { getFavoriteIds } from "@/lib/cart";
 import { getDictionary, hasLocale, t } from "@/lib/i18n";
-import { countryName } from "@/lib/money";
+import { countryName, formatNumber } from "@/lib/money";
+import { applyPromo } from "@/lib/pricing";
 import { ProductTile, TileGrid, Zagolovok } from "@/components/site/product-tile";
 import { EmptyNote, Stars, flag } from "@/components/site/blocks";
 import { SupplierTerms, supplierBadges } from "@/components/site/supplier-terms";
 import { VerifiedBadge } from "@/components/cards";
 
 // The company id is only known at request time, so the whole page streams inside <Suspense>.
-export default function CompanyPage({ params }: PageProps<"/[lang]/companies/[id]">) {
+export default function CompanyPage({ params, searchParams }: PageProps<"/[lang]/companies/[id]">) {
   return (
     <Suspense fallback={<div className="h-64 animate-pulse bg-slate-100" />}>
-      <Company params={params} />
+      <Company params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Company({ params }: { params: PageProps<"/[lang]/companies/[id]">["params"] }) {
+const PER = [12, 24, 48, 96];
+const SORTS = ["new", "cheap", "expensive", "capacity", "stock", "name"] as const;
+type Sort = (typeof SORTS)[number];
+
+async function Company({ params, searchParams }: { params: PageProps<"/[lang]/companies/[id]">["params"]; searchParams: PageProps<"/[lang]/companies/[id]">["searchParams"] }) {
   await connection();
   const { lang, id } = await params;
+  const sp = await searchParams;
+  const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
+  const q = one(sp.q)?.trim().slice(0, 100) ?? "";
+  const cat = one(sp.cat) ?? "";
+  const sort: Sort = (SORTS as readonly string[]).includes(one(sp.sort) ?? "") ? (one(sp.sort) as Sort) : "new";
   if (!hasLocale(lang)) notFound();
   const [dict, user, favs] = await Promise.all([getDictionary(lang), getCurrentUser(), getFavoriteIds()]);
   const c = await db.company.findUnique({
@@ -40,6 +50,33 @@ async function Company({ params }: { params: PageProps<"/[lang]/companies/[id]">
     include: { product: { select: { name: true, slug: true } }, company: { select: { name: true } } },
     orderBy: { createdAt: "desc" }, take: 20,
   });
+  // Listing of the supplier's goods: search, category, sort and pages (a producer can have thousands of items).
+  type Item = NonNullable<typeof c>["products"][number];
+  const cats = [...new Map(c.products.map((p) => [p.category.slug, p.category])).values()]
+    .map((k) => ({ slug: k.slug, name: t(k.name, lang), n: c.products.filter((p) => p.category.slug === k.slug).length }))
+    .sort((a, b) => b.n - a.n);
+  const ql = q.toLowerCase();
+  const price = (p: Item) => Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p)));
+  const sorters: Record<Sort, (a: Item, b: Item) => number> = {
+    new: () => 0,
+    cheap: (a, b) => price(a) - price(b),
+    expensive: (a, b) => price(b) - price(a),
+    capacity: (a, b) => Number(b.capacityMonth ?? -1) - Number(a.capacityMonth ?? -1),
+    stock: (a, b) => Number(b.stock ?? -1) - Number(a.stock ?? -1),
+    name: (a, b) => t(a.name, lang).localeCompare(t(b.name, lang), lang),
+  };
+  const listed = c.products
+    .filter((p) => (!cat || p.category.slug === cat) && (!ql || `${t(p.name, lang)} ${p.sku ?? ""} ${p.hsCode ?? ""}`.toLowerCase().includes(ql)))
+    .sort(sorters[sort]);
+  const PER_PAGE = PER.includes(Number(one(sp.per))) ? Number(one(sp.per)) : 24;
+  const pages = Math.max(1, Math.ceil(listed.length / PER_PAGE));
+  const page = Math.min(pages, Math.max(1, Math.floor(Number(one(sp.page)) || 1)));
+  const shown = listed.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const href = (patch: Record<string, string | null>) => {
+    const qs = new URLSearchParams(Object.entries({ q, cat, sort: sort === "new" ? "" : sort, per: PER_PAGE === 24 ? "" : String(PER_PAGE), page: "", ...patch }).flatMap(([k, v]) => (v ? [[k, v]] : [])));
+    return `/${lang}/companies/${c.id}${qs.size ? `?${qs}` : ""}#goods`;
+  };
+  const L = dict.supplierListing;
   const s = dict.supplier;
   const about = t(c.description, lang);
   const badges = supplierBadges(c, dict);
@@ -96,13 +133,78 @@ async function Company({ params }: { params: PageProps<"/[lang]/companies/[id]">
 
       <div className="grid gap-10 lg:grid-cols-3">
         <div className="space-y-10 lg:col-span-2">
+          {isSeller && shown.some((p) => p.capacityMonth != null) && (
+            <section data-testid="company-capacity">
+              <Zagolovok title={dict.production.companyTitle} />
+              <div className="overflow-x-auto border border-line">
+                <table className="w-full text-sm">
+                  <thead className="bg-tile-light/60 text-xs text-muted">
+                    <tr>{[dict.production.colProduct, dict.production.colStock, dict.production.colMonth, dict.production.colMax, dict.production.colRamp].map((h) => <th key={h} className="px-3 py-2 text-start font-normal">{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {shown.filter((p) => p.capacityMonth != null).map((p) => (
+                      <tr key={p.id} className="border-t border-line" data-testid="capacity-row">
+                        <td className="px-3 py-1.5"><Link href={`/${lang}/products/${p.slug}`} className="text-brand hover:underline">{t(p.name, lang)}</Link></td>
+                        <td className="whitespace-nowrap px-3 py-1.5">{p.stock != null ? `${formatNumber(p.stock, lang)} ${p.unit}` : "—"}</td>
+                        <td className="whitespace-nowrap px-3 py-1.5 font-medium">{formatNumber(p.capacityMonth!, lang)} {p.unit}</td>
+                        <td className="whitespace-nowrap px-3 py-1.5">{p.capacityMaxMonth != null ? `${formatNumber(p.capacityMaxMonth, lang)} ${p.unit}` : "—"}</td>
+                        <td className="whitespace-nowrap px-3 py-1.5">{p.capacityRampDays != null ? dict.production.days.replace("{n}", String(p.capacityRampDays)) : "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
           {isSeller && (
-            <section>
+            <section id="goods" className="scroll-mt-4" data-testid="supplier-goods">
               <Zagolovok title={s.products} />
-              {c.products.length ? (
-                <TileGrid>{c.products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileGrid>
+              {c.products.length > 0 && (
+                <>
+                  <form action={`/${lang}/companies/${c.id}#goods`} className="mb-3 flex flex-wrap items-center gap-3 text-sm" data-testid="goods-filter">
+                    <input type="search" name="q" defaultValue={q} placeholder={L.search} className="min-w-52 flex-1 border border-line px-3 py-1.5" />
+                    {cat && <input type="hidden" name="cat" value={cat} />}
+                    <label className="flex items-center gap-2">{dict.catalogPage.sort}
+                      <select name="sort" defaultValue={sort} className="border border-line bg-white px-2 py-1.5" data-testid="goods-sort">
+                        <option value="new">{dict.catalogPage.sortNew}</option>
+                        <option value="cheap">{dict.catalogPage.sortCheap}</option>
+                        <option value="expensive">{dict.catalogPage.sortExpensive}</option>
+                        <option value="capacity">{L.sortCapacity}</option>
+                        <option value="stock">{L.sortStock}</option>
+                        <option value="name">{L.sortName}</option>
+                      </select>
+                    </label>
+                    <label className="flex items-center gap-2">{L.perPage}
+                      <select name="per" defaultValue={String(PER_PAGE)} className="border border-line bg-white px-2 py-1.5" data-testid="goods-per">
+                        {PER.map((n) => <option key={n} value={n}>{n}</option>)}
+                      </select>
+                    </label>
+                    <button className="bg-brand px-4 py-1.5 text-white">{L.apply}</button>
+                  </form>
+                  {cats.length > 1 && (
+                    <div className="mb-4 flex flex-wrap gap-2 text-sm" data-testid="goods-cats">
+                      <Link href={href({ cat: null })} className={`border px-2.5 py-1 ${!cat ? "border-brand bg-brand text-white" : "border-line hover:border-brand"}`}>{dict.catalogPage.all} ({c.products.length})</Link>
+                      {cats.map((k) => (
+                        <Link key={k.slug} href={href({ cat: k.slug })} className={`border px-2.5 py-1 ${cat === k.slug ? "border-brand bg-brand text-white" : "border-line hover:border-brand"}`}>{k.name} ({k.n})</Link>
+                      ))}
+                    </div>
+                  )}
+                  <p className="mb-3 text-sm text-muted" data-testid="goods-count">
+                    {L.shown.replace("{from}", String(listed.length ? (page - 1) * PER_PAGE + 1 : 0)).replace("{to}", String((page - 1) * PER_PAGE + shown.length)).replace("{n}", String(listed.length))}
+                  </p>
+                </>
+              )}
+              {shown.length ? (
+                <TileGrid>{shown.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileGrid>
               ) : (
                 <EmptyNote dict={dict} />
+              )}
+              {pages > 1 && (
+                <nav className="mt-6 flex flex-wrap gap-2" data-testid="goods-pages">
+                  {Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 2).map((n, i, arr) => (
+                    <Link key={n} data-gap={i > 0 && n - arr[i - 1] > 1 ? "1" : undefined} href={href({ page: n > 1 ? String(n) : null })} className={`min-w-9 border px-3 py-1.5 text-center text-sm data-[gap]:ms-6 ${n === page ? "border-brand bg-brand text-white" : "border-line hover:border-brand"}`}>{n}</Link>
+                  ))}
+                </nav>
               )}
             </section>
           )}

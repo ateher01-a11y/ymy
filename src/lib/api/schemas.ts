@@ -19,6 +19,10 @@ export const productIn = z.object({
   attributes: z.array(z.object({ key: z.string().max(80), value: z.string().max(200) })).optional(),
   certificates: z.array(z.string().max(80)).optional(),
   stock: z.number().min(0).optional(),
+  hsCode: z.string().regex(/^\d{4,10}$/).optional(),
+  capacityMonth: z.number().positive().optional(),
+  capacityMaxMonth: z.number().positive().optional(),
+  capacityRampDays: z.number().int().min(0).max(1000).optional(),
   published: z.boolean().optional(),
 });
 

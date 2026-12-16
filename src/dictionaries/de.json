@@ -252,7 +252,13 @@
     "unitWeight": "Gewicht einer Einheit, kg",
     "unitWeightHint": "Wird zur Schätzung der Lieferung für Stück, m, m², m³ und andere Einheiten verwendet. Tonnen und kg werden automatisch berechnet.",
     "unitVolume": "Volumen einer Einheit, m³",
-    "unitVolumeHint": "Mit Verpackung. Für die Lieferung: leichte, sperrige Ware zahlt nach Volumen, nicht nach Gewicht."
+    "unitVolumeHint": "Mit Verpackung. Für die Lieferung: leichte, sperrige Ware zahlt nach Volumen, nicht nach Gewicht.",
+    "hsCode": "HS-Code (Zoll)",
+    "hsCodeHint": "4–10 Ziffern, z. B. 7208. Verknüpft Analoga und Länderstatistik.",
+    "capacityMonth": "Kapazität pro Monat",
+    "capacityMonthHint": "Wie viel Sie pro Monat produzieren oder liefern können, in Produkteinheiten.",
+    "capacityMax": "Steigerbar auf, pro Monat",
+    "capacityRamp": "Tage bis zur Steigerung"
   },
   "myProducts": {
     "title": "Meine Produkte",
@@ -1620,5 +1626,47 @@
       "teu": "Container 20 Fuß (TEU): See {sea} ₽, Bahn {rail} ₽, Lkw {road} ₽ pro TEU·km; Hafenumschlag {port} ₽ pro TEU an jedem Ende.",
       "speed": "km pro Tag"
     }
+  },
+  "production": {
+    "capacity": "Kapazität",
+    "perMonth": "{n} {unit}/Monat",
+    "upTo": "(bis zu {n})",
+    "scaleUp": "Steigerbar auf",
+    "rampIn": "in {n} Tagen",
+    "title": "Produktion in {country}",
+    "exportGroup": "Export der Gruppe «{group}» (HS {hs})",
+    "exportOf": "Export aus {country}, {year}",
+    "rank": "Platz {rank} weltweit von {n} Ländern",
+    "share": "{p}% der Weltexporte",
+    "noCountryData": "Keine Exportdaten für {country} in dieser Gruppe.",
+    "topExporters": "Top-Exporteure",
+    "source": "Quelle:",
+    "world": "Welt",
+    "usdBn": "{n} Mrd. $",
+    "usdM": "{n} Mio. $",
+    "onPlatform": "Auf YMY",
+    "producersIn": "Hersteller in {country}",
+    "producersWorld": "Hersteller weltweit",
+    "countries": "{n} Länder",
+    "capacityIn": "Ihre Kapazität",
+    "capacityWorld": "Kapazität aller Hersteller",
+    "platformNote": "Aus den Herstellerkarten der Plattform berechnet (derzeit Demodaten).",
+    "analogs": "Analoga anderer Hersteller und Länder",
+    "companyTitle": "Produktionskapazitäten",
+    "colProduct": "Produkt",
+    "colStock": "Sofort verfügbar",
+    "colMonth": "Pro Monat",
+    "colMax": "Steigerbar auf",
+    "colRamp": "Zeit bis zur Steigerung",
+    "days": "{n} Tage"
+  },
+  "supplierListing": {
+    "search": "Waren dieses Anbieters durchsuchen",
+    "sortCapacity": "höchste Kapazität zuerst",
+    "sortStock": "größter Bestand zuerst",
+    "sortName": "nach Name",
+    "apply": "Anzeigen",
+    "shown": "{from}–{to} von {n}",
+    "perPage": "Pro Seite"
   }
 }
