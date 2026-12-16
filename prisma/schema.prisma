@@ -69,6 +69,24 @@ enum BookingStatus {
   CANCELLED
 }
 
+enum DocKind {
+  CONTRACT
+  INVOICE
+  PACKING_LIST
+  BILL_OF_LADING
+  CERTIFICATE
+  CUSTOMS
+  INSPECTION
+  OTHER
+}
+
+enum PaymentStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  REFUNDED
+}
+
 enum DealStatus {
   NEGOTIATION
   CONTRACT
@@ -106,6 +124,8 @@ model Company {
   bids            Bid[]
   logisticsOffers LogisticsOffer[]
   bookings        SpaceBooking[]
+  dealMessages    DealMessage[]
+  dealDocuments   DealDocument[]
   dealsAsBuyer    Deal[]           @relation("DealBuyer")
   dealsAsSeller   Deal[]           @relation("DealSeller")
 
@@ -113,15 +133,17 @@ model Company {
 }
 
 model User {
-  id           String       @id @default(cuid())
-  email        String       @unique
+  id           String        @id @default(cuid())
+  email        String        @unique
   name         String?
   passwordHash String?
-  locale       String       @default("en")
-  currency     String       @default("USD")
-  createdAt    DateTime     @default(now())
+  locale       String        @default("en")
+  currency     String        @default("USD")
+  createdAt    DateTime      @default(now())
   memberships  Membership[]
   sessions     Session[]
+  dealEvents   DealEvent[]
+  dealMessages DealMessage[]
 }
 
 // Database sessions: the browser cookie holds a random token, the database stores only its SHA-256 hash.
@@ -305,11 +327,15 @@ model Deal {
   createdAt  DateTime   @default(now())
   updatedAt  DateTime   @updatedAt
 
-  bidId    String?        @unique
-  bookings SpaceBooking[]
-  rfq      Rfq?           @relation(fields: [rfqId], references: [id])
-  buyer    Company        @relation("DealBuyer", fields: [buyerId], references: [id])
-  seller   Company        @relation("DealSeller", fields: [sellerId], references: [id])
+  bidId     String?        @unique
+  bookings  SpaceBooking[]
+  rfq       Rfq?           @relation(fields: [rfqId], references: [id])
+  buyer     Company        @relation("DealBuyer", fields: [buyerId], references: [id])
+  seller    Company        @relation("DealSeller", fields: [sellerId], references: [id])
+  events    DealEvent[]
+  messages  DealMessage[]
+  documents DealDocument[]
+  payments  Payment[]
 }
 
 // Units of `quote` per 1 USD. Refreshed by a job later; seeded for now.
@@ -338,4 +364,69 @@ model SpaceBooking {
 
   @@index([offerId])
   @@index([shipperId])
+}
+
+// History of status changes and notable actions in a deal.
+model DealEvent {
+  id        String      @id @default(cuid())
+  dealId    String
+  userId    String?
+  status    DealStatus?
+  note      String?
+  createdAt DateTime    @default(now())
+
+  deal Deal  @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([dealId])
+}
+
+model DealMessage {
+  id        String   @id @default(cuid())
+  dealId    String
+  userId    String
+  companyId String
+  body      String
+  createdAt DateTime @default(now())
+
+  deal    Deal    @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id])
+  company Company @relation(fields: [companyId], references: [id])
+
+  @@index([dealId, createdAt])
+}
+
+// Documents are links for now (file storage comes with the production setup).
+model DealDocument {
+  id        String   @id @default(cuid())
+  dealId    String
+  companyId String
+  kind      DocKind
+  title     String
+  url       String
+  createdAt DateTime @default(now())
+
+  deal    Deal    @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [companyId], references: [id])
+
+  @@index([dealId])
+}
+
+// A payment in a deal. "provider" is the payment rail (manual bank transfer, escrow, crypto…);
+// providerRef is the id at that provider.
+model Payment {
+  id          String        @id @default(cuid())
+  dealId      String
+  amount      Decimal       @db.Decimal(18, 2)
+  currency    String
+  provider    String        @default("manual")
+  providerRef String?
+  reference   String?
+  status      PaymentStatus @default(PENDING)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @default(now()) @updatedAt
+
+  deal Deal @relation(fields: [dealId], references: [id], onDelete: Cascade)
+
+  @@index([dealId])
 }
