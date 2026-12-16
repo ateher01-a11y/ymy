@@ -726,6 +726,14 @@
       "pending": "Not loaded yet: {list}",
       "load": "Cargar todos los restantes",
       "done": "Loaded: {list}"
+    },
+    "world": {
+      "title": "Precios mundiales de materias primas",
+      "intro": "Precios medios mensuales de {n} materias primas bursátiles del resumen del Banco Mundial (Pink Sheet), sin clave. Se actualizan automáticamente el día 5 de cada mes.",
+      "status": "Última carga: {date}, estado {status}, último mes {month}, productos {n}.",
+      "refresh": "Actualizar ahora",
+      "done": "Productos cargados: {n}, último mes {month}",
+      "failed": "Error al actualizar: {error}"
     }
   },
   "crm": {
@@ -964,7 +972,8 @@
       "orders": "Mis pedidos",
       "auction": "Subasta",
       "logistics": "Logística",
-      "menu": "Menú"
+      "menu": "Menú",
+      "exchanges": "Bolsas"
     },
     "tiles": {
       "promos": {
@@ -1776,6 +1785,78 @@
       "EAEU": "UEEA",
       "GCC": "CCG",
       "MERCOSUR": "Mercosur"
+    }
+  },
+  "world": {
+    "title": "Precio bursátil mundial",
+    "bench": "Referencia",
+    "basis": "Base",
+    "exchanges": "Bolsas",
+    "last": "Precio mundial, {month}",
+    "perUnit": "Precio mundial por 1 {unit}",
+    "avg12": "Media de 12 meses",
+    "range12": "Mín.–máx. de 12 meses",
+    "mom": "Mes",
+    "yoy": "Año",
+    "tileBelow": "{p} por debajo del precio mundial",
+    "tileAbove": "{p} por encima del precio mundial",
+    "tileLevel": "al nivel del precio mundial",
+    "verdictBelow": "El precio del vendedor está {p} por debajo del mundial",
+    "verdictAbove": "El precio del vendedor está {p} por encima del mundial",
+    "verdictLevel": "Precio del vendedor al nivel mundial (±5 %)",
+    "note": "El precio mundial es la media mensual del Banco Mundial (Pink Sheet), que recoge cotizaciones de las principales bolsas y mercados. La base y la calidad pueden diferir de las condiciones del vendedor ({incoterm}), por lo que la comparación es orientativa.",
+    "source": "Fuente: {source}.",
+    "all": "Todas las bolsas y precios mundiales",
+    "units": {
+      "bbl": "bbl",
+      "t": "t",
+      "kg": "kg",
+      "mmbtu": "MMBtu",
+      "oz": "oz troy",
+      "m3": "m³"
+    },
+    "groups": {
+      "energy": "Energía",
+      "metals": "Metales y mineral",
+      "agri": "Productos agrícolas y alimentos",
+      "fertilizers": "Fertilizantes",
+      "wood": "Madera"
+    },
+    "filter": "Frente al precio mundial",
+    "filterAny": "Cualquiera",
+    "optBelow": "Por debajo del mundial",
+    "optLevel": "Al nivel mundial",
+    "optAbove": "Por encima del mundial",
+    "sortWorld": "Primero más baratos que el mundial",
+    "benchFilter": "Materia prima bursátil: {name}",
+    "page": {
+      "title": "Bolsas de materias primas y precios mundiales",
+      "intro": "Precios mundiales de materias primas con los que el portal compara los precios de los vendedores, y las bolsas donde se forman. En cada producto bursátil la ficha muestra si el vendedor pide más o menos que el precio mundial.",
+      "benchTitle": "Precios mundiales de materias primas",
+      "updated": "Precios de {month} · Fuente: {source}.",
+      "empty": "Los precios mundiales aún no están cargados.",
+      "colName": "Producto",
+      "colPrice": "Precio",
+      "goods": "Productos",
+      "exchTitle": "Bolsas de materias primas del mundo",
+      "exchIntro": "{n} bolsas y mercados. Los precios vienen ahora del resumen del Banco Mundial; se planea la conexión directa a las bolsas (muchas requieren licencia de datos).",
+      "regions": {
+        "europe": "Europa",
+        "americas": "América",
+        "asia": "Asia",
+        "cis": "Rusia y CEI",
+        "mena": "Oriente Medio y Turquía",
+        "africa": "África"
+      },
+      "data": {
+        "free": "Resultados gratis en el sitio",
+        "api": "API por suscripción",
+        "licensed": "Datos bajo licencia"
+      },
+      "status": {
+        "benchmark": "Precios ya en uso (vía Banco Mundial)",
+        "planned": "Conexión directa prevista"
+      }
     }
   }
 }

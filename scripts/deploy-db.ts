@@ -9,6 +9,8 @@ import { applyDemoCapacity, applyDemoCatalog, applyDemoVolumes } from "../prisma
 import { applyStatbaseSnapshot } from "../prisma/trade-stats";
 import { refreshFx } from "../src/lib/fx-refresh";
 import { loadDueTariffs } from "../src/lib/wits";
+import { applyPinkSnapshot, refreshPinkSheet } from "../src/lib/pink-sheet";
+import { applyDemoWorldPrices } from "../prisma/world-prices";
 import { applyDemoContent, applyDemoExtras, applyDemoLots, applyDemoTerms, dictionaryFaq } from "../prisma/demo-extras";
 
 const db = new PrismaClient();
@@ -35,6 +37,13 @@ async function main() {
   if (stats) console.log(`Export statistics snapshot loaded: ${stats} groups`);
   const fx = await refreshFx(db).catch((e) => ({ ok: false, error: String(e) }));
   console.log("Market currency rates:", JSON.stringify(fx));
+  // World commodity prices (World Bank Pink Sheet); the bundled snapshot when the site can't be reached.
+  const world = await refreshPinkSheet(db).catch((e) => ({ ok: false, error: String(e) }));
+  console.log("World commodity prices:", JSON.stringify(world));
+  const snap = await applyPinkSnapshot(db);
+  if (snap) console.log(`World price snapshot loaded: ${snap} commodities`);
+  const aligned = await applyDemoWorldPrices(db);
+  if (aligned) console.log(`Demo prices of ${aligned} exchange-traded products moved to world level`);
   // Import tariffs (WITS): every missing territory, within 20 minutes of the build; the daily cron refreshes and finishes the rest.
   const tariffs = await loadDueTariffs(db, Infinity, {}, 20 * 60_000).catch((e) => [{ error: String(e) }]);
   console.log("Import tariffs:", JSON.stringify(tariffs));

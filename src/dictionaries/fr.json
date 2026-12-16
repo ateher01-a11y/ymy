@@ -726,6 +726,14 @@
       "pending": "Not loaded yet: {list}",
       "load": "Charger tous les restants",
       "done": "Loaded: {list}"
+    },
+    "world": {
+      "title": "Prix mondiaux des matières premières",
+      "intro": "Prix moyens mensuels de {n} matières premières cotées de la synthèse de la Banque mondiale (Pink Sheet), sans clé. Mise à jour automatique le 5 de chaque mois.",
+      "status": "Dernier chargement : {date}, statut {status}, dernier mois {month}, produits {n}.",
+      "refresh": "Actualiser",
+      "done": "Produits chargés : {n}, dernier mois {month}",
+      "failed": "Échec de l'actualisation : {error}"
     }
   },
   "crm": {
@@ -964,7 +972,8 @@
       "orders": "Mes commandes",
       "auction": "Enchères",
       "logistics": "Logistique",
-      "menu": "Menu"
+      "menu": "Menu",
+      "exchanges": "Bourses"
     },
     "tiles": {
       "promos": {
@@ -1776,6 +1785,78 @@
       "EAEU": "UEEA",
       "GCC": "CCG",
       "MERCOSUR": "Mercosur"
+    }
+  },
+  "world": {
+    "title": "Prix boursier mondial",
+    "bench": "Référence",
+    "basis": "Base",
+    "exchanges": "Bourses",
+    "last": "Prix mondial, {month}",
+    "perUnit": "Prix mondial pour 1 {unit}",
+    "avg12": "Moyenne sur 12 mois",
+    "range12": "Min–max sur 12 mois",
+    "mom": "Mois",
+    "yoy": "Année",
+    "tileBelow": "{p} sous le prix mondial",
+    "tileAbove": "{p} au-dessus du prix mondial",
+    "tileLevel": "au niveau du prix mondial",
+    "verdictBelow": "Le prix du vendeur est {p} sous le prix mondial",
+    "verdictAbove": "Le prix du vendeur est {p} au-dessus du prix mondial",
+    "verdictLevel": "Prix du vendeur au niveau mondial (±5 %)",
+    "note": "Le prix mondial est la moyenne mensuelle de la Banque mondiale (Pink Sheet), qui réunit les cotations des principales bourses et marchés. La base et la qualité peuvent différer des conditions du vendeur ({incoterm}) ; la comparaison est indicative.",
+    "source": "Source : {source}.",
+    "all": "Toutes les bourses et prix mondiaux",
+    "units": {
+      "bbl": "bbl",
+      "t": "t",
+      "kg": "kg",
+      "mmbtu": "MMBtu",
+      "oz": "once troy",
+      "m3": "m³"
+    },
+    "groups": {
+      "energy": "Énergie",
+      "metals": "Métaux et minerai",
+      "agri": "Produits agricoles et alimentaires",
+      "fertilizers": "Engrais",
+      "wood": "Bois"
+    },
+    "filter": "Par rapport au prix mondial",
+    "filterAny": "Tous",
+    "optBelow": "Sous le prix mondial",
+    "optLevel": "Au niveau mondial",
+    "optAbove": "Au-dessus du prix mondial",
+    "sortWorld": "D'abord moins chers que le mondial",
+    "benchFilter": "Matière première cotée : {name}",
+    "page": {
+      "title": "Bourses de matières premières et prix mondiaux",
+      "intro": "Les prix mondiaux des matières premières avec lesquels le portail compare les prix des vendeurs, et les bourses où ces prix se forment. Pour chaque produit coté, la fiche indique si le vendeur demande plus ou moins que le prix mondial.",
+      "benchTitle": "Prix mondiaux des matières premières",
+      "updated": "Prix de {month} · Source : {source}.",
+      "empty": "Les prix mondiaux ne sont pas encore chargés.",
+      "colName": "Produit",
+      "colPrice": "Prix",
+      "goods": "Produits",
+      "exchTitle": "Bourses de matières premières du monde",
+      "exchIntro": "{n} bourses et marchés. Les prix proviennent pour l'instant de la synthèse de la Banque mondiale ; la connexion directe aux bourses est prévue (beaucoup exigent une licence de données).",
+      "regions": {
+        "europe": "Europe",
+        "americas": "Amériques",
+        "asia": "Asie",
+        "cis": "Russie et CEI",
+        "mena": "Moyen-Orient et Turquie",
+        "africa": "Afrique"
+      },
+      "data": {
+        "free": "Résultats gratuits sur le site",
+        "api": "API sur abonnement",
+        "licensed": "Données sous licence"
+      },
+      "status": {
+        "benchmark": "Prix déjà utilisés (via la Banque mondiale)",
+        "planned": "Connexion directe prévue"
+      }
     }
   }
 }

@@ -23,6 +23,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     [`/${lang}/suppliers`, s.menu.suppliers],
     [`/${lang}/account/deals`, s.menu.orders],
     [`/${lang}/logistics`, s.menu.logistics],
+    [`/${lang}/exchanges`, s.menu.exchanges],
   ] as const;
 
   return (

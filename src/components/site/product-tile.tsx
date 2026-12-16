@@ -5,6 +5,7 @@ import type { Lot } from "@/lib/lot";
 import type { Duty } from "@/lib/duties";
 import type { Estimate } from "@/lib/delivery";
 import { CapacityLine } from "@/components/site/production";
+import { WorldBadge } from "@/components/site/world-price";
 import { InDisplay } from "@/components/site/fx";
 import type { Prisma } from "@prisma/client";
 import { t, type Dictionary, type Locale } from "@/lib/i18n";
@@ -71,6 +72,7 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
           </div>
           <ShipFrom p={p} lang={lang} dict={dict} className="mt-1 leading-4" />
           <CapacityLine p={p} lang={lang} dict={dict} />
+          <Suspense fallback={null}><WorldBadge p={p} price={applyPromo(Number(best.price), p)} lang={lang} dict={dict} /></Suspense>
           {lot ? (
             <LotLine p={p} lot={lot.l} e={lot.e} duty={lot.duty} lang={lang} dict={dict} />
           ) : (

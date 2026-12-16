@@ -15,6 +15,9 @@ import { deliveryContext, estimateDelivery } from "@/lib/delivery";
 import { lotFor, parseWant, wantQuery } from "@/lib/lot";
 import { getTariffData } from "@/lib/duties-server";
 import { dutyFor, territoryOf } from "@/lib/duties";
+import { BENCH, benchmarkFor, compareWorld, type Verdict } from "@/lib/commodities";
+import { getWorldStats } from "@/lib/commodities-server";
+import { benchName } from "@/components/site/world-price";
 
 type SP = PageProps<"/[lang]/catalog">["searchParams"];
 
@@ -56,6 +59,8 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   const maxDays = num(sp.days);
   const calc = sp.calc === "1";
   const want = parseWant(sp.qty, sp.qu);
+  const world = (["below", "level", "above"] as const).find((v) => v === sp.world);
+  const bench = BENCH.get(str(sp.bench) ?? "");
   const fx = await getFx(lang);
   // Prices of different currencies compare in the buyer's currency, conversion and transfer costs included.
   const buyer = (v: number, cur: string) => inDisplay(v, cur, fx).value;
@@ -70,6 +75,11 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   const bestPrice = (p: (typeof found)[number]) => Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p)));
   const hitIds = new Set(hitList.slice(0, 20).map((h) => h.id));
   let products = found.filter((p) => (!hits || hitIds.has(p.id)) && (priceMin == null || buyer(bestPrice(p), p.currency) >= priceMin) && (priceMax == null || buyer(bestPrice(p), p.currency) <= priceMax));
+  // World benchmark price (exchange-traded goods): filter by "below / at / above the world price" and by commodity.
+  const { stats: worldStats } = await getWorldStats();
+  const vsWorld = new Map(products.map((p) => [p.id, compareWorld(p, bestPrice(p), worldStats, fx.rates)] as const));
+  if (bench) products = products.filter((p) => benchmarkFor(p.hsCode, p.name)?.code === bench.code);
+  if (world) products = products.filter((p) => vsWorld.get(p.id)?.verdict === (world as Verdict));
   // The buyer's quantity: every product is priced for that lot (tier price, minimum order, supply time); products
   // whose unit can't be converted (tonnes of goods sold by the piece without a weight) are left out and counted.
   const lots = new Map(want ? products.map((p) => [p.id, lotFor(p, want)] as const) : []);
@@ -94,11 +104,12 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   if (sort === "fast") products = [...products].sort((a, b) => (est.get(a.id)?.days ?? Infinity) - (est.get(b.id)?.days ?? Infinity));
   if (sort === "cheap") products = [...products].sort((a, b) => goods(a) - goods(b));
   if (sort === "expensive") products = [...products].sort((a, b) => goods(b) - goods(a));
+  if (sort === "world") products = [...products].sort((a, b) => (vsWorld.get(a.id)?.diffPct ?? Infinity) - (vsWorld.get(b.id)?.diffPct ?? Infinity));
   const query = wantQuery(want);
   const c = dict.catalog;
   const f = dict.catalogPage;
   const cat = categories.find((x) => x.slug === active);
-  const filtered = !!(want || hs || toParam || maxDays != null || q || origin || incoterm || supplier || priceMin != null || priceMax != null || promo || hits || fresh);
+  const filtered = !!(want || world || bench || hs || toParam || maxDays != null || q || origin || incoterm || supplier || priceMin != null || priceMax != null || promo || hits || fresh);
 
   return (
     <>
@@ -118,6 +129,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
       <form action={`/${lang}/catalog`} className="mb-8 grid gap-4 border border-line bg-tile-light/50 p-5 md:grid-cols-6" data-testid="catalog-filters">
         {active && <input type="hidden" name="category" value={active} />}
         {hs && <input type="hidden" name="hs" value={hs} />}
+        {bench && <input type="hidden" name="bench" value={bench.code} />}
         <label className="text-sm font-medium md:col-span-2">{f.searchName}<input name="q" defaultValue={q} placeholder={c.search} className={field} /></label>
         <div className="text-sm font-medium md:col-span-2" data-testid="filter-qty">{dict.lot.qty}
           <QtyFields want={want} dict={dict} className="mt-1 w-full [&>input]:flex-1 [&>input]:py-2 [&>select]:py-2" />
@@ -153,10 +165,18 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
             <CityOptions lang={lang} />
           </select>
         </label>
+        <label className="text-sm font-medium">{dict.world.filter}
+          <select name="world" defaultValue={world ?? ""} className={field} data-testid="filter-world">
+            <option value="">{dict.world.filterAny}</option>
+            <option value="below">{dict.world.optBelow}</option>
+            <option value="level">{dict.world.optLevel}</option>
+            <option value="above">{dict.world.optAbove}</option>
+          </select>
+        </label>
         <label className="text-sm font-medium">{f.maxDays}
           <input name="days" type="number" min={1} defaultValue={maxDays} placeholder="—" className={field} />
         </label>
-        <p className="self-end pb-2 text-xs text-muted md:col-span-3">{f.deliveryHint}</p>
+        <p className="self-end pb-2 text-xs text-muted md:col-span-2">{f.deliveryHint}</p>
         <div className="flex flex-wrap items-center gap-5 text-sm md:col-span-4">
           {([["promo", promo, f.promo], ["hits", hits, f.hits], ["new", fresh, f.fresh]] as const).map(([name, on, label]) => (
             <label key={name} className="flex items-center gap-2"><input type="checkbox" name={name} value="1" defaultChecked={on} className="h-4 w-4 accent-[#364F9D]" /> {label}</label>
@@ -169,6 +189,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
               <option value="expensive">{f.sortExpensive}</option>
               {ctx && <option value="landed">{want ? dict.lot.sortTotal : f.sortLanded}</option>}
               {ctx && <option value="fast">{f.sortFast}</option>}
+              <option value="world">{dict.world.sortWorld}</option>
             </select>
           </label>
         </div>
@@ -178,6 +199,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
         </div>
       </form>
 
+      {bench && <p className="mb-2 text-sm" data-testid="bench-filter">{dict.world.benchFilter.replace("{name}", benchName(bench, lang))} · <Link href={`/${lang}/exchanges`} className="text-brand hover:underline">{dict.world.all}</Link></p>}
       <p className="mb-4 text-sm text-muted">{c.found}: {products.length}</p>
       {notConvertible > 0 && want && <p className="mb-4 text-sm text-amber-700" data-testid="qty-hidden">{dict.lot.hidden.replace("{n}", String(notConvertible)).replace("{unit}", unitLabel(want.unit, dict))}</p>}
 

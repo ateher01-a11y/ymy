@@ -15,6 +15,7 @@ import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile"
 import { Stars, flag } from "@/components/site/blocks";
 import { SupplierTerms } from "@/components/site/supplier-terms";
 import { LandedBox } from "@/components/site/landed";
+import { WorldPriceBox } from "@/components/site/world-price";
 import { parseWant, toProductUnits } from "@/lib/lot";
 import { CapacityRows, CountryProduction } from "@/components/site/production";
 
@@ -125,6 +126,12 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
           {p.priceTiers[0] && (
             <Suspense fallback={<div className="h-24 border border-line" />}>
               <LandedBox p={p} price={applyPromo(Number(p.priceTiers[0].price), p)} incoterm={p.priceTiers[0].incoterm} moq={Number(p.moq)} lang={lang} dict={dict} want={want} self={`/${lang}/products/${p.slug}`} />
+            </Suspense>
+          )}
+
+          {p.priceTiers[0] && (
+            <Suspense fallback={null}>
+              <WorldPriceBox p={p} price={Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p)))} incoterm={p.priceTiers.reduce((m, x) => (Number(x.price) < Number(m.price) ? x : m)).incoterm} lang={lang} dict={dict} />
             </Suspense>
           )}
 

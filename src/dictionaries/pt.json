@@ -726,6 +726,14 @@
       "pending": "Not loaded yet: {list}",
       "load": "Carregar todos os restantes",
       "done": "Loaded: {list}"
+    },
+    "world": {
+      "title": "Preços mundiais de commodities",
+      "intro": "Preços médios mensais de {n} commodities de bolsa do resumo do Banco Mundial (Pink Sheet), sem chave. Atualizados automaticamente no dia 5 de cada mês.",
+      "status": "Último carregamento: {date}, estado {status}, último mês {month}, produtos {n}.",
+      "refresh": "Atualizar agora",
+      "done": "Produtos carregados: {n}, último mês {month}",
+      "failed": "Falha na atualização: {error}"
     }
   },
   "crm": {
@@ -964,7 +972,8 @@
       "orders": "Meus pedidos",
       "auction": "Leilão",
       "logistics": "Logística",
-      "menu": "Menu"
+      "menu": "Menu",
+      "exchanges": "Bolsas"
     },
     "tiles": {
       "promos": {
@@ -1776,6 +1785,78 @@
       "EAEU": "UEEA",
       "GCC": "CCG",
       "MERCOSUR": "Mercosul"
+    }
+  },
+  "world": {
+    "title": "Preço mundial em bolsa",
+    "bench": "Referência",
+    "basis": "Base",
+    "exchanges": "Bolsas",
+    "last": "Preço mundial, {month}",
+    "perUnit": "Preço mundial por 1 {unit}",
+    "avg12": "Média de 12 meses",
+    "range12": "Mín.–máx. de 12 meses",
+    "mom": "Mês",
+    "yoy": "Ano",
+    "tileBelow": "{p} abaixo do preço mundial",
+    "tileAbove": "{p} acima do preço mundial",
+    "tileLevel": "no nível do preço mundial",
+    "verdictBelow": "O preço do vendedor está {p} abaixo do mundial",
+    "verdictAbove": "O preço do vendedor está {p} acima do mundial",
+    "verdictLevel": "Preço do vendedor no nível mundial (±5%)",
+    "note": "O preço mundial é a média mensal do Banco Mundial (Pink Sheet), que reúne cotações das principais bolsas e mercados. Base e qualidade podem diferir das condições do vendedor ({incoterm}), por isso a comparação é indicativa.",
+    "source": "Fonte: {source}.",
+    "all": "Todas as bolsas e preços mundiais",
+    "units": {
+      "bbl": "bbl",
+      "t": "t",
+      "kg": "kg",
+      "mmbtu": "MMBtu",
+      "oz": "onça troy",
+      "m3": "m³"
+    },
+    "groups": {
+      "energy": "Energia",
+      "metals": "Metais e minério",
+      "agri": "Produtos agrícolas e alimentos",
+      "fertilizers": "Fertilizantes",
+      "wood": "Madeira"
+    },
+    "filter": "Frente ao preço mundial",
+    "filterAny": "Qualquer",
+    "optBelow": "Abaixo do mundial",
+    "optLevel": "No nível mundial",
+    "optAbove": "Acima do mundial",
+    "sortWorld": "Primeiro mais baratos que o mundial",
+    "benchFilter": "Commodity de bolsa: {name}",
+    "page": {
+      "title": "Bolsas de mercadorias e preços mundiais",
+      "intro": "Preços mundiais de matérias-primas com que o portal compara os preços dos vendedores, e as bolsas onde esses preços se formam. Em cada produto de bolsa o cartão mostra se o vendedor pede mais ou menos que o preço mundial.",
+      "benchTitle": "Preços mundiais de commodities",
+      "updated": "Preços de {month} · Fonte: {source}.",
+      "empty": "Os preços mundiais ainda não foram carregados.",
+      "colName": "Produto",
+      "colPrice": "Preço",
+      "goods": "Produtos",
+      "exchTitle": "Bolsas de mercadorias do mundo",
+      "exchIntro": "{n} bolsas e mercados. Os preços vêm agora do resumo do Banco Mundial; a ligação direta às bolsas está prevista (muitas exigem licença de dados).",
+      "regions": {
+        "europe": "Europa",
+        "americas": "Américas",
+        "asia": "Ásia",
+        "cis": "Rússia e CEI",
+        "mena": "Oriente Médio e Turquia",
+        "africa": "África"
+      },
+      "data": {
+        "free": "Resultados grátis no site",
+        "api": "API por assinatura",
+        "licensed": "Dados sob licença"
+      },
+      "status": {
+        "benchmark": "Preços já em uso (via Banco Mundial)",
+        "planned": "Ligação direta prevista"
+      }
     }
   }
 }

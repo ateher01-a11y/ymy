@@ -102,3 +102,13 @@ export async function loadTariffs(fd: FormData) {
   revalidatePath(`/${lang}`, "layout");
   redirect(`/${lang}/admin?tab=stats&tariffs=${encodeURIComponent(r.map((x) => `${x.territory}:${x.status}`).join(",") || "none")}`);
 }
+
+/** Admin → Statistics: load world commodity prices (World Bank Pink Sheet) now. */
+export async function refreshWorldPrices(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  const { refreshPinkSheet } = await import("@/lib/pink-sheet");
+  const r = await refreshPinkSheet(db);
+  revalidatePath(`/${lang}`, "layout");
+  redirect(`/${lang}/admin?tab=stats&world=${encodeURIComponent(r.ok ? `ok:${r.series}:${r.lastMonth}` : `err:${r.error}`)}`);
+}
