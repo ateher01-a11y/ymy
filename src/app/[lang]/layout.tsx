@@ -63,6 +63,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <footer className="border-t border-slate-200 bg-white">
           <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-slate-500">
             © {site.brand} · {site.tagline[lang]} · {dict.footer.demo}
+            {" · "}
+            <Link href={`/${lang}/developers`} className="hover:text-blue-700">{dict.footer.api}</Link>
           </div>
         </footer>
       </body>

@@ -112,6 +112,15 @@ async function Product({ params }: { params: PageProps<"/[lang]/products/[slug]"
               <div className="flex justify-between"><dt className="text-slate-500">{dict.catalog.moq}</dt><dd>{formatNumber(p.moq, lang)} {p.unit}</dd></div>
               <div className="flex justify-between"><dt className="text-slate-500">{dict.catalog.origin}</dt><dd>{countryName(p.originCountry, lang)}</dd></div>
               {p.leadTimeDays != null && <div className="flex justify-between"><dt className="text-slate-500">{dict.catalog.lead}</dt><dd>{p.leadTimeDays} {dict.catalog.days}</dd></div>}
+              {p.stock != null && (
+                <div className="flex justify-between gap-3">
+                  <dt className="text-slate-500">{dict.catalog.stock}</dt>
+                  <dd className="text-end" data-testid="stock">
+                    {Number(p.stock) > 0 ? `${formatNumber(p.stock, lang)} ${p.unit}` : dict.catalog.outOfStock}
+                    {p.stockUpdatedAt && <span className="block text-xs text-slate-400">{d.stockUpdated} {p.stockUpdatedAt.toLocaleDateString(lang)}</span>}
+                  </dd>
+                </div>
+              )}
               <div className="flex justify-between gap-3"><dt className="text-slate-500">{d.incoterms}</dt><dd className="text-end">{p.incoterms.join(", ")}</dd></div>
             </dl>
             <Link href={`/${lang}/rfq/new?product=${p.slug}`} className="mt-5 block rounded-md bg-blue-700 px-4 py-2.5 text-center font-semibold text-white hover:bg-blue-800">

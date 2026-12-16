@@ -44,6 +44,8 @@ async function EditProduct({ params }: { params: PageProps<"/[lang]/account/prod
           currency: p.currency,
           moq: String(p.moq),
           leadTimeDays: p.leadTimeDays == null ? "" : String(p.leadTimeDays),
+          sku: p.sku ?? "",
+          stock: p.stock == null ? "" : String(p.stock),
           incoterms: p.incoterms,
           tiers: p.priceTiers.map((x) => ({ minQty: String(x.minQty), price: String(x.price) })),
           attributes: attrs.map((a) => ({ key: String(a.key), value: String(a.value) })),

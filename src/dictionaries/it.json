@@ -62,7 +62,9 @@
     "anyIncoterm": "Qualsiasi Incoterm",
     "apply": "Cerca",
     "reset": "Azzera",
-    "found": "Trovati"
+    "found": "Trovati",
+    "stock": "Disponibile",
+    "outOfStock": "Non disponibile"
   },
   "rfq": {
     "title": "Gare e richieste di fornitura",
@@ -120,7 +122,8 @@
     "inactive": "Non disponibile"
   },
   "footer": {
-    "demo": "Anteprima con dati dimostrativi. Tutte le aziende mostrate sono fittizie."
+    "demo": "Anteprima con dati dimostrativi. Tutte le aziende mostrate sono fittizie.",
+    "api": "API per sviluppatori"
   },
   "auth": {
     "registerTitle": "Registra la tua azienda",
@@ -199,7 +202,8 @@
     "contact": "Pagina del fornitore",
     "edit": "Modifica",
     "draft": "Bozza: non visibile nel catalogo",
-    "convertedNote": "Convertito al cambio di riferimento della piattaforma; la trattativa si regola nella valuta del venditore."
+    "convertedNote": "Convertito al cambio di riferimento della piattaforma; la trattativa si regola nella valuta del venditore.",
+    "stockUpdated": "aggiornato"
   },
   "productForm": {
     "titleNew": "Nuovo prodotto",
@@ -207,7 +211,8 @@
     "errors": {
       "invalid": "Controlla i campi evidenziati",
       "unauthorized": "Non puoi modificare questo prodotto",
-      "notSeller": "Solo produttori, fornitori e piattaforme possono pubblicare prodotti"
+      "notSeller": "Solo produttori, fornitori e piattaforme possono pubblicare prodotti",
+      "skuTaken": "Un altro dei tuoi prodotti ha già questo SKU"
     },
     "basics": "Dati principali",
     "name": "Nome del prodotto",
@@ -236,7 +241,9 @@
     "addAttribute": "Aggiungi campo",
     "certificates": "Certificati (separati da virgola)",
     "published": "Pubblicato nel catalogo",
-    "save": "Salva"
+    "save": "Salva",
+    "sku": "SKU (il tuo codice articolo)",
+    "stock": "Giacenza"
   },
   "myProducts": {
     "title": "I miei prodotti",
@@ -428,7 +435,8 @@
       "costs": "Consegna / dazi aggiornati:",
       "disputeResolved": "Contestazione ritirata",
       "adminDecision": "Decisione della piattaforma:",
-      "provider": "Fornitore di pagamento:"
+      "provider": "Fornitore di pagamento:",
+      "tracking": "Stato del carico:"
     },
     "review": "Valuta l'altra parte",
     "reviewHint": "Le valutazioni arrivano solo da trattative chiuse, quindi sono difficili da falsificare.",
@@ -681,5 +689,100 @@
       "expired": "L'invito è scaduto, chiedine uno nuovo",
       "emailTaken": "Questa email ha già un account; accedi e chiedi di essere aggiunto"
     }
+  },
+  "integrations": {
+    "title": "Integrazioni e API",
+    "subtitle": "Collega il tuo ERP, CRM, magazzino o sistema di trasporto: giacenze e prezzi si aggiornano da soli, gare, trattative e pagamenti arrivano nel tuo sistema.",
+    "docs": "Documentazione API",
+    "keys": "Chiavi API",
+    "noKeys": "Nessuna chiave per ora.",
+    "lastUsed": "ultimo utilizzo",
+    "revoked": "revocata",
+    "revoke": "Revoca",
+    "newKey": "Nuova chiave API",
+    "keyName": "Nome (quale sistema la usa)",
+    "scopeWrite": "Consenti modifiche (write)",
+    "scopeHint": "Senza write la chiave può solo leggere: catalogo, gare, trattative.",
+    "createKey": "Crea chiave",
+    "keyOnce": "Copia la chiave ora: viene mostrata una sola volta.",
+    "hooks": "Webhook",
+    "hooksHint": "Il portale invia gli eventi al tuo URL come POST JSON, firmati con x-ymy-signature: sha256=HMAC(segreto, corpo).",
+    "noHooks": "Nessun webhook per ora.",
+    "test": "Invia test",
+    "remove": "Rimuovi",
+    "secret": "Segreto di firma",
+    "newHook": "Nuovo webhook",
+    "hookUrl": "Il tuo URL",
+    "hookEvents": "Eventi",
+    "addHook": "Aggiungi webhook",
+    "hookSaved": "Webhook aggiunto.",
+    "events": {
+      "bid.received": "un fornitore ha inviato o modificato un'offerta nella tua gara",
+      "bid.awarded": "la tua offerta ha vinto una gara",
+      "deal.status_changed": "una trattativa è passata a una nuova fase",
+      "payment.updated": "un pagamento è stato inviato, trattenuto, confermato o rilasciato",
+      "booking.requested": "uno spedizioniere ha chiesto spazio sulla tua tratta",
+      "booking.updated": "il vettore ha confermato o rifiutato la tua prenotazione",
+      "tracking.updated": "nuovo stato del carico in una trattativa"
+    },
+    "delivery": {
+      "sent": "consegnato",
+      "failed": "non riuscito",
+      "pending": "in attesa"
+    },
+    "importLog": "Registro importazioni",
+    "noImports": "Nessuna importazione per ora.",
+    "when": "Quando",
+    "source": "Origine",
+    "rows": "righe",
+    "updated": "aggiornati",
+    "created": "creati",
+    "rowErrors": "errori",
+    "feeds": "Feed prezzi e giacenze",
+    "feedUrl": "Link al feed (CSV o YML)",
+    "feedFile": "oppure un file",
+    "feedHint": "CSV con intestazione: sku, stock, price, currency (più name, category, origin, unit, moq per creare nuovi prodotti). YML: formato Yandex Market, offer con vendorCode, price, currencyId, count.",
+    "importNow": "Importa",
+    "importDone": "Fatto",
+    "errors": {
+      "invalid": "Controlla i campi",
+      "notAllowed": "Solo il titolare o un amministratore può farlo",
+      "url": "Questo indirizzo non è consentito: usa un URL https pubblico",
+      "feed": "Impossibile leggere il feed",
+      "empty": "Nessuna riga trovata nel feed"
+    }
+  },
+  "developers": {
+    "title": "API per sviluppatori",
+    "intro": "Un'API REST aperta con descrizione OpenAPI. Qualsiasi ERP, CRM, sistema di magazzino o di trasporto può lavorare con il portale: 1C, SAP, Odoo, Bitrix24, amoCRM o il tuo. Non serve un connettore dedicato.",
+    "getKey": "Ottieni una chiave API",
+    "authTitle": "Autorizzazione",
+    "authText": "Ogni richiesta porta la chiave aziendale nell'intestazione Authorization. Una chiave read vede catalogo, gare e trattative; una chiave write può anche modificare prodotti, giacenze, offerte e stati.",
+    "stockTitle": "Giacenze e prezzi",
+    "stockText": "Invia le modifiche per SKU in blocchi fino a 5000 righe, ad esempio ogni 15 minuti dal tuo gestionale. Gli SKU sconosciuti con nome, categoria, origine e prezzo creano nuovi prodotti.",
+    "feedTitle": "Feed CSV e YML",
+    "feedText": "Se il tuo sistema sa solo esportare un listino, carica un file CSV (virgola o punto e virgola, virgola decimale ammessa) o YML, oppure dai al portale un link.",
+    "hooksTitle": "Webhook",
+    "hooksText": "Aggiungi il tuo URL in Account → Integrazioni e scegli gli eventi. Ogni chiamata è un POST JSON con le intestazioni x-ymy-event, x-ymy-delivery e x-ymy-signature. Verifica la firma con il tuo segreto:",
+    "trackingTitle": "Tracciamento del carico",
+    "trackingText": "Vettori, terminal ed entrambe le parti di una trattativa possono comunicare lo stato del carico dal proprio TMS. Stati: booked, picked_up, departed, in_transit, transshipment, customs, arrived, delivered, delayed.",
+    "methods": "Metodi",
+    "endpoints": {
+      "me": "la tua azienda e i permessi della chiave",
+      "catalog": "cerca nel catalogo di tutti i venditori",
+      "categories": "elenco categorie (slug)",
+      "products": "i tuoi prodotti; crea o aggiorna per SKU",
+      "product": "un prodotto; elimina",
+      "stock": "aggiornamento in blocco di giacenze e prezzi",
+      "imports": "registro importazioni; carica un feed CSV/YML",
+      "rfqs": "gare aperte o le tue; pubblica una gara",
+      "rfq": "gara con offerte ordinate per prezzo con consegna",
+      "bids": "invia o modifica la tua offerta",
+      "deals": "le tue trattative",
+      "deal": "trattativa con pagamenti, cronologia e prenotazioni",
+      "tracking": "comunica lo stato del carico",
+      "offers": "tratte e spazio libero; pubblica una tratta"
+    },
+    "errorsText": "Gli errori arrivano come { error: { code, message } } con stato HTTP 401, 403, 404, 409 o 422. Gli elenchi accettano limit (fino a 200) e offset."
   }
 }

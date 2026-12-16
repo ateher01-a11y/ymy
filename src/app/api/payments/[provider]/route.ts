@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import { providers } from "@/lib/payments/providers";
+import { paymentEvent } from "@/lib/webhooks";
 
 /** Provider callbacks: signature-checked status updates for a payment. */
 export async function POST(request: Request, ctx: RouteContext<"/api/payments/[provider]">) {
@@ -15,5 +16,6 @@ export async function POST(request: Request, ctx: RouteContext<"/api/payments/[p
     db.payment.update({ where: { id: payment.id }, data: { status: event.status } }),
     db.dealEvent.create({ data: { dealId: payment.dealId, note: `provider|${id}: ${event.status}` } }),
   ]);
+  await paymentEvent(payment.id);
   return Response.json({ ok: true });
 }

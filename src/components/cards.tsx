@@ -44,6 +44,14 @@ export function ProductCard({ p, lang, dict }: { p: ProductWithRelations; lang: 
             <dd className="text-right">{p.leadTimeDays} {dict.catalog.days}</dd>
           </>
         )}
+        {p.stock != null && (
+          <>
+            <dt>{dict.catalog.stock}</dt>
+            <dd className={`text-right ${Number(p.stock) > 0 ? "text-emerald-700" : "text-slate-400"}`}>
+              {Number(p.stock) > 0 ? `${formatNumber(p.stock, lang)} ${p.unit}` : dict.catalog.outOfStock}
+            </dd>
+          </>
+        )}
       </dl>
       <div className="mt-3 flex flex-wrap gap-1">
         {p.incoterms.map((i) => (
