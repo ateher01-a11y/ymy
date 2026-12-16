@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { requireAdmin } from "@/lib/admin";
 import { hasLocale } from "@/lib/i18n";
+import { dealStatusEvent } from "@/lib/webhooks";
 
 const langOf = (fd: FormData) => (hasLocale(String(fd.get("lang"))) ? String(fd.get("lang")) : "en");
 
@@ -119,6 +120,7 @@ export async function decideDispute(fd: FormData) {
       // A cancelled deal returns escrowed money to the buyer.
       ...(status.data === "CANCELLED" ? [db.payment.updateMany({ where: { dealId: deal.id, status: "HELD" }, data: { status: "REFUNDED" } })] : []),
     ]);
+    await dealStatusEvent(deal, status.data);
   }
   redirect(`/${lang}/admin?tab=disputes`);
 }

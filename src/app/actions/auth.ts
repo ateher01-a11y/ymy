@@ -51,6 +51,8 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
         email: d.email,
         name: d.name,
         passwordHash: await hashPassword(d.password),
+        // Platform staff on a fresh deployment: emails listed in ADMIN_EMAILS get admin rights at sign-up.
+        isAdmin: (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[,\s]+/).includes(d.email.toLowerCase()),
         locale: lang,
         memberships: { create: { companyId: company.id, role: "owner" } },
       },

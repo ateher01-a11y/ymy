@@ -9,7 +9,8 @@
     "lint": "eslint",
     "seed": "tsx prisma/seed.ts",
     "db:migrate": "prisma migrate dev",
-    "make-admin": "tsx scripts/make-admin.ts"
+    "make-admin": "tsx scripts/make-admin.ts",
+    "vercel-build": "sh scripts/vercel-build.sh"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

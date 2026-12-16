@@ -3,12 +3,10 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { Prisma, TransportMode } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
-import { countryCodes } from "@/lib/countries";
 import { hasLocale } from "@/lib/i18n";
-import { site } from "@/config/site";
 
 export type LogisticsFormState = {
   error?: "invalid" | "notCarrier" | "closed" | "ownOffer" | "capacity" | "belowReserve" | "auctionOver";
@@ -18,6 +16,8 @@ export type LogisticsFormState = {
 
 import { CARRIER_TYPES } from "@/lib/roles";
 import { touchCrmSafe } from "@/lib/crm";
+import { emit } from "@/lib/webhooks";
+import { offerSchema } from "@/lib/api/schemas";
 const pos = z.coerce.number().positive();
 
 async function companyOf(lang: string) {
@@ -32,23 +32,6 @@ const opt = (fd: FormData, k: string) => {
   const v = String(fd.get(k) ?? "").trim();
   return v === "" ? undefined : v;
 };
-
-const offerSchema = z.object({
-  mode: z.enum(TransportMode),
-  origin: z.string().trim().min(2).max(120),
-  originCountry: z.string().refine((c) => countryCodes.includes(c)),
-  destination: z.string().trim().min(2).max(120),
-  destCountry: z.string().refine((c) => countryCodes.includes(c)),
-  via: z.array(z.string().trim().min(1).max(80)).max(10),
-  departsAt: z.coerce.date().optional(),
-  transitDays: z.coerce.number().int().min(0).max(365),
-  capacity: pos,
-  capacityUnit: z.enum(["TEU", "FEU", "t", "m3", "pallet", "kg", "wagon", "truck"]),
-  price: pos,
-  currency: z.string().refine((c) => (site.currencies as readonly string[]).includes(c)),
-  hot: z.boolean(),
-  auctionDays: z.coerce.number().int().min(1).max(30).optional(),
-});
 
 /** Carriers, terminals (ports, rail stations, airports) and platforms publish routes and free space. */
 export async function createOffer(_prev: LogisticsFormState, fd: FormData): Promise<LogisticsFormState> {
@@ -114,11 +97,12 @@ export async function requestSpace(_prev: LogisticsFormState, fd: FormData): Pro
   if (auction && price < Number(offer.price)) return { error: "belowReserve" };
   // Only link deals the shipper is part of.
   const deal = d.dealId ? await db.deal.findFirst({ where: { id: d.dealId, OR: [{ buyerId: company.id }, { sellerId: company.id }] } }) : null;
-  await db.spaceBooking.create({
+  const booking = await db.spaceBooking.create({
     data: { offerId: offer.id, shipperId: company.id, quantity: new Prisma.Decimal(d.quantity), price: new Prisma.Decimal(price), cargo: d.cargo, dealId: deal?.id },
   });
   await touchCrmSafe(offer.carrierId, company.id, "booking", "LEAD", `bookingRequest|${offer.origin} → ${offer.destination}`);
   await touchCrmSafe(company.id, offer.carrierId, "booking", "PROPOSAL", `bookingSent|${offer.origin} → ${offer.destination}`);
+  await emit([offer.carrierId], "booking.requested", { bookingId: booking.id, offerId: offer.id, quantity: d.quantity, price, cargo: d.cargo });
   revalidatePath(`/${lang}/logistics/${offer.id}`);
   return { saved: true };
 }
@@ -141,6 +125,7 @@ export async function decideBooking(fd: FormData) {
   } else {
     await db.spaceBooking.update({ where: { id: booking.id }, data: { status: "DECLINED" } });
   }
+  await emit([booking.shipperId], "booking.updated", { bookingId: booking.id, offerId: booking.offerId, status: fd.get("decision") === "confirm" ? "CONFIRMED" : "DECLINED" });
   redirect(back);
 }
 

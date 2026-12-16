@@ -145,23 +145,26 @@ model Company {
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
 
-  members         Membership[]
-  products        Product[]
-  rfqs            Rfq[]                 @relation("RfqBuyer")
-  bids            Bid[]
-  logisticsOffers LogisticsOffer[]
-  bookings        SpaceBooking[]
-  dealMessages    DealMessage[]
-  dealDocuments   DealDocument[]
-  dealsAsBuyer    Deal[]                @relation("DealBuyer")
-  dealsAsSeller   Deal[]                @relation("DealSeller")
-  verifications   VerificationRequest[]
-  reviewsGiven    Review[]              @relation("ReviewAuthor")
-  reviewsGot      Review[]              @relation("ReviewTarget")
-  crmOwned        CrmContact[]          @relation("CrmOwner")
-  crmAsContact    CrmContact[]          @relation("CrmCounterparty")
-  crmTasks        CrmTask[]             @relation("CrmTaskOwner")
-  invitations     Invitation[]
+  members          Membership[]
+  products         Product[]
+  rfqs             Rfq[]                 @relation("RfqBuyer")
+  bids             Bid[]
+  logisticsOffers  LogisticsOffer[]
+  bookings         SpaceBooking[]
+  dealMessages     DealMessage[]
+  dealDocuments    DealDocument[]
+  dealsAsBuyer     Deal[]                @relation("DealBuyer")
+  dealsAsSeller    Deal[]                @relation("DealSeller")
+  verifications    VerificationRequest[]
+  reviewsGiven     Review[]              @relation("ReviewAuthor")
+  reviewsGot       Review[]              @relation("ReviewTarget")
+  crmOwned         CrmContact[]          @relation("CrmOwner")
+  crmAsContact     CrmContact[]          @relation("CrmCounterparty")
+  crmTasks         CrmTask[]             @relation("CrmTaskOwner")
+  invitations      Invitation[]
+  apiKeys          ApiKey[]
+  webhookEndpoints WebhookEndpoint[]
+  importRuns       ImportRun[]
 
   @@index([type, country])
 }
@@ -222,32 +225,37 @@ model Category {
 }
 
 model Product {
-  id            String     @id @default(cuid())
-  companyId     String
-  categoryId    String
-  slug          String     @unique
-  name          Json // localized
-  description   Json? // localized
-  brand         String?
-  originCountry String
-  unit          String     @default("pcs") // pcs, t, kg, m3, container...
-  currency      String
-  moq           Decimal    @db.Decimal(18, 3) // minimum order quantity
-  leadTimeDays  Int? // production / dispatch time
-  incoterms     Incoterm[]
+  id             String     @id @default(cuid())
+  companyId      String
+  categoryId     String
+  slug           String     @unique
+  name           Json // localized
+  description    Json? // localized
+  brand          String?
+  originCountry  String
+  unit           String     @default("pcs") // pcs, t, kg, m3, container...
+  currency       String
+  moq            Decimal    @db.Decimal(18, 3) // minimum order quantity
+  leadTimeDays   Int? // production / dispatch time
+  incoterms      Incoterm[]
   // Manufacturer-defined characteristics: [{ "key": "Steel grade", "value": "S355" }]
-  attributes    Json?
-  certificates  String[]
-  images        String[]
-  published     Boolean    @default(true)
-  createdAt     DateTime   @default(now())
-  updatedAt     DateTime   @updatedAt
+  attributes     Json?
+  certificates   String[]
+  images         String[]
+  published      Boolean    @default(true)
+  // Seller's own article number: the key for API and feed updates.
+  sku            String?
+  stock          Decimal?   @db.Decimal(18, 3)
+  stockUpdatedAt DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
 
   company    Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
   category   Category    @relation(fields: [categoryId], references: [id])
   priceTiers PriceTier[]
   rfqs       Rfq[]
 
+  @@unique([companyId, sku])
   @@index([categoryId])
   @@index([companyId])
 }
@@ -581,4 +589,66 @@ model Invitation {
   createdAt  DateTime  @default(now())
 
   company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+// ---- Open API and integrations ----
+
+model ApiKey {
+  id          String    @id @default(cuid())
+  companyId   String
+  name        String
+  prefix      String // first characters, shown to tell keys apart
+  keyHash     String    @unique
+  scopes      String[] // read, write
+  createdById String?
+  lastUsedAt  DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+model WebhookEndpoint {
+  id        String   @id @default(cuid())
+  companyId String
+  url       String
+  // Shared secret for the HMAC signature; shown to the company so it can verify calls.
+  secret    String
+  events    String[]
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  company    Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  deliveries WebhookDelivery[]
+}
+
+model WebhookDelivery {
+  id           String   @id @default(cuid())
+  endpointId   String
+  event        String
+  payload      Json
+  status       String   @default("pending") // pending, sent, failed
+  responseCode Int?
+  attempts     Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  endpoint WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId, createdAt])
+}
+
+// Log of stock/price imports through the API, a CSV/YML feed or a pasted file.
+model ImportRun {
+  id        String   @id @default(cuid())
+  companyId String
+  source    String // api, csv, yml
+  total     Int
+  updated   Int
+  created   Int
+  errors    Json // [{ row, sku, error }]
+  createdAt DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, createdAt])
 }

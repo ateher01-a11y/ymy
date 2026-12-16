@@ -1,0 +1,26 @@
+/**
+ * Runs on every deployment build (see "vercel-build"): fills an empty database with demo data
+ * and gives admin rights to existing users listed in ADMIN_EMAILS. Never wipes a database
+ * that already has data.
+ */
+import { execSync } from "node:child_process";
+import { PrismaClient } from "@prisma/client";
+
+const db = new PrismaClient();
+
+async function main() {
+  const categories = await db.category.count();
+  if (categories === 0) {
+    console.log("Empty database: loading demo data");
+    execSync("npx tsx prisma/seed.ts", { stdio: "inherit" });
+  } else {
+    console.log("Database already has data: demo seed skipped");
+  }
+  const admins = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[,\s]+/).filter(Boolean);
+  if (admins.length) {
+    const r = await db.user.updateMany({ where: { email: { in: admins } }, data: { isAdmin: true } });
+    console.log(`Admin rights: ${r.count} user(s)`);
+  }
+}
+
+main().finally(() => db.$disconnect());

@@ -1,0 +1,26 @@
+import { ApiError, authenticate, handle, invalid, readJson } from "@/lib/api/auth";
+import { bidOut } from "@/lib/api/serialize";
+import { bidSchema, placeBid } from "@/lib/bids";
+import { db } from "@/lib/db";
+import { SELLER_TYPES } from "@/lib/roles";
+import { isOpenForBids } from "@/lib/tender";
+
+/** Send or update your offer on a tender (one live bid per supplier). Same rules as the web form. */
+export const POST = handle(async (request: Request, ctx: RouteContext<"/api/v1/rfqs/[id]/bids">) => {
+  const me = await authenticate(request, "write");
+  const { id } = await ctx.params;
+  const company = await db.company.findUniqueOrThrow({ where: { id: me.companyId } });
+  if (!SELLER_TYPES.includes(company.type)) throw new ApiError(403, "not_a_seller");
+  const rfq = await db.rfq.findUnique({ where: { id }, include: { bids: true } });
+  if (!rfq) throw new ApiError(404, "not_found");
+  if (!isOpenForBids(rfq)) throw new ApiError(409, "tender_closed");
+  if (rfq.buyerId === company.id) throw new ApiError(409, "own_tender");
+  if (rfq.verifiedOnly && !company.verified) throw new ApiError(403, "verification_required", "This tender accepts verified suppliers only");
+  const body = await readJson(request);
+  const parsed = bidSchema.safeParse({ ...body, deliveryOptions: body?.deliveryOptions ?? [] });
+  if (!parsed.success) invalid(parsed.error.issues);
+  const res = await placeBid(company.id, rfq, parsed.data);
+  if (res.error) throw new ApiError(409, "auction_step", "Open auction: beat the best landed price by at least 0.5%");
+  const bid = await db.bid.findUniqueOrThrow({ where: { id: res.bid!.id }, include: { supplier: true } });
+  return Response.json({ data: bidOut(bid) }, { status: 201 });
+});

@@ -62,7 +62,9 @@
     "anyIncoterm": "Any Incoterm",
     "apply": "Find",
     "reset": "Reset",
-    "found": "Found"
+    "found": "Found",
+    "stock": "In stock",
+    "outOfStock": "Out of stock"
   },
   "rfq": {
     "title": "Tenders and requests for supply",
@@ -120,7 +122,8 @@
     "inactive": "Not available"
   },
   "footer": {
-    "demo": "Preview with demo data. All companies shown are fictional."
+    "demo": "Preview with demo data. All companies shown are fictional.",
+    "api": "API for developers"
   },
   "auth": {
     "registerTitle": "Register your company",
@@ -199,7 +202,8 @@
     "contact": "Supplier page",
     "edit": "Edit",
     "draft": "Draft: not visible in the catalog",
-    "convertedNote": "Converted at the platform's reference rate; the deal is settled in the seller's currency."
+    "convertedNote": "Converted at the platform's reference rate; the deal is settled in the seller's currency.",
+    "stockUpdated": "updated"
   },
   "productForm": {
     "titleNew": "New product",
@@ -207,7 +211,8 @@
     "errors": {
       "invalid": "Please check the highlighted fields",
       "unauthorized": "You can't edit this product",
-      "notSeller": "Only manufacturers, suppliers and platforms can list products"
+      "notSeller": "Only manufacturers, suppliers and platforms can list products",
+      "skuTaken": "Another of your products already has this SKU"
     },
     "basics": "Basics",
     "name": "Product name",
@@ -236,7 +241,9 @@
     "addAttribute": "Add field",
     "certificates": "Certificates (comma separated)",
     "published": "Published in catalog",
-    "save": "Save"
+    "save": "Save",
+    "sku": "SKU (your article code)",
+    "stock": "Stock on hand"
   },
   "myProducts": {
     "title": "My products",
@@ -428,7 +435,8 @@
       "costs": "Delivery / duties updated:",
       "disputeResolved": "Dispute withdrawn",
       "adminDecision": "Platform decision:",
-      "provider": "Payment provider:"
+      "provider": "Payment provider:",
+      "tracking": "Cargo status:"
     },
     "review": "Rate the other party",
     "reviewHint": "Ratings come only from closed deals, so they are hard to fake.",
@@ -681,5 +689,100 @@
       "expired": "The invitation has expired, ask for a new one",
       "emailTaken": "This email already has an account; sign in and ask to be added"
     }
+  },
+  "integrations": {
+    "title": "Integrations and API",
+    "subtitle": "Connect your ERP, CRM, warehouse or transport system: stock and prices update by themselves, tenders, deals and payments arrive in your system.",
+    "docs": "API documentation",
+    "keys": "API keys",
+    "noKeys": "No keys yet.",
+    "lastUsed": "last used",
+    "revoked": "revoked",
+    "revoke": "Revoke",
+    "newKey": "New API key",
+    "keyName": "Name (which system uses it)",
+    "scopeWrite": "Allow changes (write)",
+    "scopeHint": "Without write the key can only read: catalog, tenders, deals.",
+    "createKey": "Create key",
+    "keyOnce": "Copy the key now: it is shown only once.",
+    "hooks": "Webhooks",
+    "hooksHint": "The portal sends events to your URL as POST JSON, signed with x-ymy-signature: sha256=HMAC(secret, body).",
+    "noHooks": "No webhooks yet.",
+    "test": "Send test",
+    "remove": "Remove",
+    "secret": "Signing secret",
+    "newHook": "New webhook",
+    "hookUrl": "Your URL",
+    "hookEvents": "Events",
+    "addHook": "Add webhook",
+    "hookSaved": "Webhook added.",
+    "events": {
+      "bid.received": "a supplier sent or updated a bid on your tender",
+      "bid.awarded": "your bid won a tender",
+      "deal.status_changed": "a deal moved to a new stage",
+      "payment.updated": "a payment was sent, held, confirmed or released",
+      "booking.requested": "a shipper asked for space on your route",
+      "booking.updated": "the carrier confirmed or declined your booking",
+      "tracking.updated": "new cargo status in a deal"
+    },
+    "delivery": {
+      "sent": "delivered",
+      "failed": "failed",
+      "pending": "pending"
+    },
+    "importLog": "Import log",
+    "noImports": "No imports yet.",
+    "when": "When",
+    "source": "Source",
+    "rows": "rows",
+    "updated": "updated",
+    "created": "created",
+    "rowErrors": "errors",
+    "feeds": "Price and stock feed",
+    "feedUrl": "Feed link (CSV or YML)",
+    "feedFile": "or a file",
+    "feedHint": "CSV with a header: sku, stock, price, currency (plus name, category, origin, unit, moq to create new products). YML: Yandex Market format, offers with vendorCode, price, currencyId, count.",
+    "importNow": "Import",
+    "importDone": "Done",
+    "errors": {
+      "invalid": "Check the fields",
+      "notAllowed": "Only the owner or an admin can do this",
+      "url": "This address is not allowed: use a public https URL",
+      "feed": "Could not read the feed",
+      "empty": "No rows found in the feed"
+    }
+  },
+  "developers": {
+    "title": "API for developers",
+    "intro": "An open REST API with an OpenAPI description. Any ERP, CRM, warehouse or transport system can work with the portal: 1C, SAP, Odoo, Bitrix24, amoCRM or your own. No special connector needed.",
+    "getKey": "Get an API key",
+    "authTitle": "Authorization",
+    "authText": "Every request carries the company key in the Authorization header. A read key sees the catalog, tenders and deals; a write key can also change products, stock, bids and statuses.",
+    "stockTitle": "Stock and prices",
+    "stockText": "Send changes by SKU in batches of up to 5000 rows, for example every 15 minutes from your accounting system. Unknown SKUs with name, category, origin and price create new products.",
+    "feedTitle": "CSV and YML feeds",
+    "feedText": "If your system can only export a price list, upload a CSV (comma or semicolon, decimal comma allowed) or YML file, or give the portal a link.",
+    "hooksTitle": "Webhooks",
+    "hooksText": "Add your URL in Account → Integrations and pick events. Each call is a JSON POST with headers x-ymy-event, x-ymy-delivery and x-ymy-signature. Check the signature with your secret:",
+    "trackingTitle": "Cargo tracking",
+    "trackingText": "Carriers, terminals and both sides of a deal can report cargo status from their TMS. Statuses: booked, picked_up, departed, in_transit, transshipment, customs, arrived, delivered, delayed.",
+    "methods": "Methods",
+    "endpoints": {
+      "me": "your company and key scopes",
+      "catalog": "search the catalog of all sellers",
+      "categories": "category list (slugs)",
+      "products": "your products; create or update by SKU",
+      "product": "one product; delete",
+      "stock": "batch stock and price update",
+      "imports": "import log; upload a CSV/YML feed",
+      "rfqs": "open tenders or your own; post a tender",
+      "rfq": "tender with bids sorted by landed cost",
+      "bids": "send or update your bid",
+      "deals": "your deals",
+      "deal": "deal with payments, history and bookings",
+      "tracking": "report cargo status",
+      "offers": "routes and free space; publish a route"
+    },
+    "errorsText": "Errors come as { error: { code, message } } with HTTP status 401, 403, 404, 409 or 422. Lists take limit (up to 200) and offset."
   }
 }

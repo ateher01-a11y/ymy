@@ -62,7 +62,9 @@
     "anyIncoterm": "任意贸易术语",
     "apply": "搜索",
     "reset": "重置",
-    "found": "找到"
+    "found": "找到",
+    "stock": "有现货",
+    "outOfStock": "缺货"
   },
   "rfq": {
     "title": "招标与采购需求",
@@ -120,7 +122,8 @@
     "inactive": "不可用"
   },
   "footer": {
-    "demo": "演示数据预览，所示公司均为虚构。"
+    "demo": "演示数据预览，所示公司均为虚构。",
+    "api": "开发者 API"
   },
   "auth": {
     "registerTitle": "注册您的公司",
@@ -199,7 +202,8 @@
     "contact": "供应商页面",
     "edit": "编辑",
     "draft": "草稿：目录中不可见",
-    "convertedNote": "按平台参考汇率折算；交易以卖方货币结算。"
+    "convertedNote": "按平台参考汇率折算；交易以卖方货币结算。",
+    "stockUpdated": "更新于"
   },
   "productForm": {
     "titleNew": "新建产品",
@@ -207,7 +211,8 @@
     "errors": {
       "invalid": "请检查标出的字段",
       "unauthorized": "您不能编辑此产品",
-      "notSeller": "只有生产商、供应商和平台可以发布产品"
+      "notSeller": "只有生产商、供应商和平台可以发布产品",
+      "skuTaken": "您的另一个商品已使用此 SKU"
     },
     "basics": "基本信息",
     "name": "产品名称",
@@ -236,7 +241,9 @@
     "addAttribute": "添加字段",
     "certificates": "证书（用逗号分隔）",
     "published": "在目录中发布",
-    "save": "保存"
+    "save": "保存",
+    "sku": "SKU（您的商品编码）",
+    "stock": "库存数量"
   },
   "myProducts": {
     "title": "我的产品",
@@ -428,7 +435,8 @@
       "costs": "运费 / 关税已更新：",
       "disputeResolved": "争议已撤回",
       "adminDecision": "平台裁决：",
-      "provider": "支付服务商："
+      "provider": "支付服务商：",
+      "tracking": "货物状态："
     },
     "review": "评价对方",
     "reviewHint": "评分只来自已关闭的交易，因此难以作假。",
@@ -681,5 +689,100 @@
       "expired": "邀请已过期，请索取新的邀请",
       "emailTaken": "该邮箱已有账户；请登录并请求加入"
     }
+  },
+  "integrations": {
+    "title": "集成与 API",
+    "subtitle": "连接您的 ERP、CRM、仓储或运输系统：库存和价格自动更新，招标、交易和付款信息直接进入您的系统。",
+    "docs": "API 文档",
+    "keys": "API 密钥",
+    "noKeys": "暂无密钥。",
+    "lastUsed": "最近使用",
+    "revoked": "已撤销",
+    "revoke": "撤销",
+    "newKey": "新建 API 密钥",
+    "keyName": "名称（由哪个系统使用）",
+    "scopeWrite": "允许修改（write）",
+    "scopeHint": "没有 write 权限的密钥只能读取：目录、招标、交易。",
+    "createKey": "创建密钥",
+    "keyOnce": "请立即复制密钥：它只显示一次。",
+    "hooks": "Webhook",
+    "hooksHint": "平台以 JSON POST 方式向您的 URL 发送事件，并用 x-ymy-signature 签名：sha256=HMAC(密钥, 请求体)。",
+    "noHooks": "暂无 Webhook。",
+    "test": "发送测试",
+    "remove": "删除",
+    "secret": "签名密钥",
+    "newHook": "新建 Webhook",
+    "hookUrl": "您的 URL",
+    "hookEvents": "事件",
+    "addHook": "添加 Webhook",
+    "hookSaved": "Webhook 已添加。",
+    "events": {
+      "bid.received": "供应商在您的招标中提交或修改了报价",
+      "bid.awarded": "您的报价中标了",
+      "deal.status_changed": "交易进入了新阶段",
+      "payment.updated": "付款已发送、托管、确认或放款",
+      "booking.requested": "发货人申请了您航线上的舱位",
+      "booking.updated": "承运人已确认或拒绝您的订舱",
+      "tracking.updated": "交易中有新的货物状态"
+    },
+    "delivery": {
+      "sent": "已送达",
+      "failed": "失败",
+      "pending": "等待中"
+    },
+    "importLog": "导入日志",
+    "noImports": "暂无导入记录。",
+    "when": "时间",
+    "source": "来源",
+    "rows": "行",
+    "updated": "已更新",
+    "created": "已创建",
+    "rowErrors": "错误",
+    "feeds": "价格和库存数据源",
+    "feedUrl": "数据源链接（CSV 或 YML）",
+    "feedFile": "或上传文件",
+    "feedHint": "CSV 需含表头：sku, stock, price, currency（另加 name, category, origin, unit, moq 可创建新商品）。YML：Yandex Market 格式，offer 含 vendorCode, price, currencyId, count。",
+    "importNow": "导入",
+    "importDone": "完成",
+    "errors": {
+      "invalid": "请检查各字段",
+      "notAllowed": "只有所有者或管理员可以执行此操作",
+      "url": "不允许此地址：请使用公开的 https 地址",
+      "feed": "无法读取数据源",
+      "empty": "数据源中没有找到任何行"
+    }
+  },
+  "developers": {
+    "title": "开发者 API",
+    "intro": "开放的 REST API，附 OpenAPI 描述。任何 ERP、CRM、仓储或运输系统都可以对接平台：1C、SAP、Odoo、Bitrix24、amoCRM 或您自建的系统，无需专用连接器。",
+    "getKey": "获取 API 密钥",
+    "authTitle": "授权",
+    "authText": "每个请求在 Authorization 请求头中携带公司密钥。read 密钥可查看目录、招标和交易；write 密钥还可修改商品、库存、报价和状态。",
+    "stockTitle": "库存和价格",
+    "stockText": "按 SKU 批量发送变更，每批最多 5000 行，例如每 15 分钟从您的财务系统同步一次。带有名称、类别、产地和价格的未知 SKU 会自动创建新商品。",
+    "feedTitle": "CSV 和 YML 数据源",
+    "feedText": "如果您的系统只能导出价目表，请上传 CSV（逗号或分号分隔，允许小数逗号）或 YML 文件，或向平台提供链接。",
+    "hooksTitle": "Webhook",
+    "hooksText": "在“账户 → 集成”中添加您的 URL 并选择事件。每次调用都是带有 x-ymy-event、x-ymy-delivery 和 x-ymy-signature 请求头的 JSON POST。请用您的密钥验证签名：",
+    "trackingTitle": "货物跟踪",
+    "trackingText": "承运人、码头/场站以及交易双方都可以从其 TMS 上报货物状态。状态：booked, picked_up, departed, in_transit, transshipment, customs, arrived, delivered, delayed。",
+    "methods": "方法",
+    "endpoints": {
+      "me": "您的公司和密钥权限",
+      "catalog": "在所有卖家的目录中搜索",
+      "categories": "类别列表（slug）",
+      "products": "您的商品；按 SKU 创建或更新",
+      "product": "单个商品；删除",
+      "stock": "批量更新库存和价格",
+      "imports": "导入日志；上传 CSV/YML 数据源",
+      "rfqs": "公开招标或您的招标；发布招标",
+      "rfq": "招标及按到岸价排序的报价",
+      "bids": "提交或修改您的报价",
+      "deals": "您的交易",
+      "deal": "交易及其付款、历史和订舱",
+      "tracking": "上报货物状态",
+      "offers": "航线和空余舱位；发布航线"
+    },
+    "errorsText": "错误以 { error: { code, message } } 形式返回，HTTP 状态码为 401、403、404、409 或 422。列表接口支持 limit（最多 200）和 offset。"
   }
 }

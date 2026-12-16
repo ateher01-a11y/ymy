@@ -62,7 +62,9 @@
     "anyIncoterm": "Tüm Incoterm'ler",
     "apply": "Ara",
     "reset": "Sıfırla",
-    "found": "Bulunan"
+    "found": "Bulunan",
+    "stock": "Stokta",
+    "outOfStock": "Stokta yok"
   },
   "rfq": {
     "title": "İhaleler ve tedarik talepleri",
@@ -120,7 +122,8 @@
     "inactive": "Mevcut değil"
   },
   "footer": {
-    "demo": "Demo verilerle önizleme. Gösterilen tüm şirketler kurgusaldır."
+    "demo": "Demo verilerle önizleme. Gösterilen tüm şirketler kurgusaldır.",
+    "api": "Geliştiriciler için API"
   },
   "auth": {
     "registerTitle": "Şirketinizi kaydedin",
@@ -199,7 +202,8 @@
     "contact": "Tedarikçi sayfası",
     "edit": "Düzenle",
     "draft": "Taslak: katalogda görünmez",
-    "convertedNote": "Platformun referans kuruyla çevrildi; anlaşma satıcının para biriminde ödenir."
+    "convertedNote": "Platformun referans kuruyla çevrildi; anlaşma satıcının para biriminde ödenir.",
+    "stockUpdated": "güncellendi"
   },
   "productForm": {
     "titleNew": "Yeni ürün",
@@ -207,7 +211,8 @@
     "errors": {
       "invalid": "Lütfen işaretli alanları kontrol edin",
       "unauthorized": "Bu ürünü düzenleyemezsiniz",
-      "notSeller": "Yalnızca üreticiler, tedarikçiler ve platformlar ürün listeleyebilir"
+      "notSeller": "Yalnızca üreticiler, tedarikçiler ve platformlar ürün listeleyebilir",
+      "skuTaken": "Başka bir ürününüz bu SKU'ya zaten sahip"
     },
     "basics": "Temel bilgiler",
     "name": "Ürün adı",
@@ -236,7 +241,9 @@
     "addAttribute": "Alan ekle",
     "certificates": "Sertifikalar (virgülle ayırın)",
     "published": "Katalogda yayında",
-    "save": "Kaydet"
+    "save": "Kaydet",
+    "sku": "SKU (ürün kodunuz)",
+    "stock": "Stok miktarı"
   },
   "myProducts": {
     "title": "Ürünlerim",
@@ -428,7 +435,8 @@
       "costs": "Teslimat / vergiler güncellendi:",
       "disputeResolved": "Anlaşmazlık geri çekildi",
       "adminDecision": "Platform kararı:",
-      "provider": "Ödeme sağlayıcısı:"
+      "provider": "Ödeme sağlayıcısı:",
+      "tracking": "Yük durumu:"
     },
     "review": "Karşı tarafı değerlendirin",
     "reviewHint": "Puanlar yalnızca kapanmış anlaşmalardan gelir, bu yüzden sahtesini yapmak zordur.",
@@ -681,5 +689,100 @@
       "expired": "Davetin süresi doldu, yenisini isteyin",
       "emailTaken": "Bu e-postanın zaten hesabı var; giriş yapın ve eklenmeyi isteyin"
     }
+  },
+  "integrations": {
+    "title": "Entegrasyonlar ve API",
+    "subtitle": "ERP, CRM, depo veya taşıma sisteminizi bağlayın: stok ve fiyatlar kendiliğinden güncellenir, ihaleler, anlaşmalar ve ödemeler sisteminize gelir.",
+    "docs": "API belgeleri",
+    "keys": "API anahtarları",
+    "noKeys": "Henüz anahtar yok.",
+    "lastUsed": "son kullanım",
+    "revoked": "iptal edildi",
+    "revoke": "İptal et",
+    "newKey": "Yeni API anahtarı",
+    "keyName": "Ad (hangi sistem kullanıyor)",
+    "scopeWrite": "Değişikliklere izin ver (write)",
+    "scopeHint": "write olmadan anahtar yalnızca okur: katalog, ihaleler, anlaşmalar.",
+    "createKey": "Anahtar oluştur",
+    "keyOnce": "Anahtarı şimdi kopyalayın: yalnızca bir kez gösterilir.",
+    "hooks": "Webhook'lar",
+    "hooksHint": "Portal olayları URL'nize JSON POST olarak gönderir ve x-ymy-signature ile imzalar: sha256=HMAC(gizli anahtar, gövde).",
+    "noHooks": "Henüz webhook yok.",
+    "test": "Test gönder",
+    "remove": "Kaldır",
+    "secret": "İmza anahtarı",
+    "newHook": "Yeni webhook",
+    "hookUrl": "URL'niz",
+    "hookEvents": "Olaylar",
+    "addHook": "Webhook ekle",
+    "hookSaved": "Webhook eklendi.",
+    "events": {
+      "bid.received": "bir tedarikçi ihalenize teklif gönderdi veya teklifini değiştirdi",
+      "bid.awarded": "teklifiniz bir ihaleyi kazandı",
+      "deal.status_changed": "bir anlaşma yeni bir aşamaya geçti",
+      "payment.updated": "bir ödeme gönderildi, bloke edildi, onaylandı veya serbest bırakıldı",
+      "booking.requested": "bir gönderici rotanızda yer istedi",
+      "booking.updated": "taşıyıcı rezervasyonunuzu onayladı veya reddetti",
+      "tracking.updated": "bir anlaşmada yeni yük durumu"
+    },
+    "delivery": {
+      "sent": "iletildi",
+      "failed": "başarısız",
+      "pending": "bekliyor"
+    },
+    "importLog": "İçe aktarma günlüğü",
+    "noImports": "Henüz içe aktarma yok.",
+    "when": "Ne zaman",
+    "source": "Kaynak",
+    "rows": "satır",
+    "updated": "güncellendi",
+    "created": "oluşturuldu",
+    "rowErrors": "hata",
+    "feeds": "Fiyat ve stok beslemesi",
+    "feedUrl": "Besleme bağlantısı (CSV veya YML)",
+    "feedFile": "veya bir dosya",
+    "feedHint": "Başlıklı CSV: sku, stock, price, currency (yeni ürün oluşturmak için ayrıca name, category, origin, unit, moq). YML: Yandex Market biçimi, vendorCode, price, currencyId, count içeren offer.",
+    "importNow": "İçe aktar",
+    "importDone": "Tamam",
+    "errors": {
+      "invalid": "Alanları kontrol edin",
+      "notAllowed": "Bunu yalnızca sahip veya yönetici yapabilir",
+      "url": "Bu adrese izin verilmiyor: herkese açık bir https URL'si kullanın",
+      "feed": "Besleme okunamadı",
+      "empty": "Beslemede satır bulunamadı"
+    }
+  },
+  "developers": {
+    "title": "Geliştiriciler için API",
+    "intro": "OpenAPI açıklamalı açık bir REST API. Her ERP, CRM, depo veya taşıma sistemi portal ile çalışabilir: 1C, SAP, Odoo, Bitrix24, amoCRM veya kendi sisteminiz. Özel bir bağlayıcı gerekmez.",
+    "getKey": "API anahtarı al",
+    "authTitle": "Yetkilendirme",
+    "authText": "Her istek şirket anahtarını Authorization başlığında taşır. read anahtarı katalog, ihaleler ve anlaşmaları görür; write anahtarı ayrıca ürünleri, stokları, teklifleri ve durumları değiştirebilir.",
+    "stockTitle": "Stok ve fiyatlar",
+    "stockText": "Değişiklikleri SKU bazında 5000 satıra kadar paketler halinde gönderin, örneğin muhasebe sisteminizden her 15 dakikada bir. Ad, kategori, menşe ve fiyat içeren bilinmeyen SKU'lar yeni ürün oluşturur.",
+    "feedTitle": "CSV ve YML beslemeleri",
+    "feedText": "Sisteminiz yalnızca fiyat listesi dışa aktarabiliyorsa CSV (virgül veya noktalı virgül, ondalık virgül kabul edilir) ya da YML dosyası yükleyin veya portala bir bağlantı verin.",
+    "hooksTitle": "Webhook'lar",
+    "hooksText": "URL'nizi Hesap → Entegrasyonlar bölümüne ekleyin ve olayları seçin. Her çağrı x-ymy-event, x-ymy-delivery ve x-ymy-signature başlıklı bir JSON POST'tur. İmzayı gizli anahtarınızla doğrulayın:",
+    "trackingTitle": "Yük takibi",
+    "trackingText": "Taşıyıcılar, terminaller ve anlaşmanın iki tarafı yük durumunu kendi TMS'lerinden bildirebilir. Durumlar: booked, picked_up, departed, in_transit, transshipment, customs, arrived, delivered, delayed.",
+    "methods": "Yöntemler",
+    "endpoints": {
+      "me": "şirketiniz ve anahtar yetkileri",
+      "catalog": "tüm satıcıların kataloğunda arama",
+      "categories": "kategori listesi (slug)",
+      "products": "ürünleriniz; SKU ile oluşturma veya güncelleme",
+      "product": "tek ürün; silme",
+      "stock": "stok ve fiyatların toplu güncellenmesi",
+      "imports": "içe aktarma günlüğü; CSV/YML beslemesi yükleme",
+      "rfqs": "açık ihaleler veya sizinkiler; ihale yayınlama",
+      "rfq": "teslimli fiyata göre sıralı tekliflerle ihale",
+      "bids": "teklifinizi gönderme veya değiştirme",
+      "deals": "anlaşmalarınız",
+      "deal": "ödemeler, geçmiş ve rezervasyonlarla anlaşma",
+      "tracking": "yük durumunu bildirme",
+      "offers": "rotalar ve boş kapasite; rota yayınlama"
+    },
+    "errorsText": "Hatalar { error: { code, message } } biçiminde, 401, 403, 404, 409 veya 422 HTTP durumuyla gelir. Listeler limit (en fazla 200) ve offset alır."
   }
 }

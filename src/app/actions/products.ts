@@ -10,7 +10,7 @@ import { countryCodes } from "@/lib/countries";
 import { hasLocale } from "@/lib/i18n";
 import { site } from "@/config/site";
 
-export type ProductFormState = { error?: "invalid" | "unauthorized" | "notSeller"; issues?: string[] };
+export type ProductFormState = { error?: "invalid" | "unauthorized" | "notSeller" | "skuTaken"; issues?: string[] };
 
 const SELLER_TYPES = ["MANUFACTURER", "SUPPLIER", "PLATFORM"];
 
@@ -26,6 +26,8 @@ const productSchema = z.object({
   currency: z.string().refine((c) => (site.currencies as readonly string[]).includes(c)),
   moq: num,
   leadTimeDays: z.coerce.number().int().min(0).max(730).optional(),
+  sku: z.string().trim().max(100).optional(),
+  stock: z.coerce.number().min(0).optional(),
   incoterms: z.array(z.enum(Incoterm)).min(1),
   tiers: z.array(z.object({ minQty: num, price: num })).min(1),
   attributes: z.array(z.object({ key: z.string().trim().min(1).max(80), value: z.string().trim().min(1).max(200) })),
@@ -71,6 +73,8 @@ function readForm(formData: FormData) {
     currency: String(formData.get("currency") ?? ""),
     moq: formData.get("moq"),
     leadTimeDays: opt("leadTimeDays"),
+    sku: opt("sku"),
+    stock: opt("stock"),
     incoterms: all("incoterms"),
     tiers: tiersQty
       .map((q, i) => ({ minQty: q, price: tiersPrice[i] }))
@@ -117,6 +121,13 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
     currency: d.currency,
     moq: new Prisma.Decimal(d.moq),
     leadTimeDays: d.leadTimeDays ?? null,
+    sku: d.sku ?? null,
+    // Stock typed by hand; ERP/API updates overwrite it.
+    ...(d.stock === undefined
+      ? { stock: null, stockUpdatedAt: null }
+      : existing?.stock != null && Number(existing.stock) === d.stock
+        ? {}
+        : { stock: new Prisma.Decimal(d.stock), stockUpdatedAt: new Date() }),
     incoterms: d.incoterms,
     attributes: d.attributes,
     certificates: d.certificates,
@@ -126,6 +137,10 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
     .sort((a, b) => a.minQty - b.minQty)
     .map((t) => ({ minQty: new Prisma.Decimal(t.minQty), price: new Prisma.Decimal(t.price), incoterm: d.incoterms[0] }));
 
+  if (d.sku) {
+    const clash = await db.product.findFirst({ where: { companyId: company.id, sku: d.sku, ...(existing ? { id: { not: existing.id } } : {}) } });
+    if (clash) return { error: "skuTaken" };
+  }
   const saved = await db.$transaction(async (tx) => {
     if (existing) {
       await tx.priceTier.deleteMany({ where: { productId: existing.id } });

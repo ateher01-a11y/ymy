@@ -9,6 +9,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { hasLocale } from "@/lib/i18n";
 import { touchCrmSafe } from "@/lib/crm";
 import { canAdvance, canCancel, canDispute, costsEditable, nextStatus, type Side } from "@/lib/deal";
+import { dealStatusEvent } from "@/lib/webhooks";
 
 /** Loads the deal for the signed-in user and tells which side of it they are on. */
 async function dealFor(fd: FormData) {
@@ -40,6 +41,7 @@ export async function advanceDeal(fd: FormData) {
       await touchCrmSafe(deal.buyerId, deal.sellerId, "deal", "CUSTOMER", `dealClosed|${deal.id}`, true);
       await touchCrmSafe(deal.sellerId, deal.buyerId, "deal", "CUSTOMER", `dealClosed|${deal.id}`, true);
     }
+    await dealStatusEvent(deal, next);
   }
   redirect(back);
 }
@@ -52,6 +54,7 @@ export async function disputeDeal(fd: FormData) {
       db.deal.update({ where: { id: deal.id }, data: { status: "DISPUTE" } }),
       db.dealEvent.create({ data: { dealId: deal.id, userId: user.id, status: "DISPUTE", note } }),
     ]);
+    await dealStatusEvent(deal, "DISPUTE");
   }
   redirect(back);
 }
@@ -69,6 +72,7 @@ export async function resolveDispute(fd: FormData) {
       db.deal.update({ where: { id: deal.id }, data: { status } }),
       db.dealEvent.create({ data: { dealId: deal.id, userId: user.id, status, note: "disputeResolved|" } }),
     ]);
+    await dealStatusEvent(deal, status);
   }
   redirect(back);
 }
@@ -80,6 +84,7 @@ export async function cancelDeal(fd: FormData) {
       db.deal.update({ where: { id: deal.id }, data: { status: "CANCELLED" } }),
       db.dealEvent.create({ data: { dealId: deal.id, userId: user.id, status: "CANCELLED" } }),
     ]);
+    await dealStatusEvent(deal, "CANCELLED");
   }
   redirect(back);
 }

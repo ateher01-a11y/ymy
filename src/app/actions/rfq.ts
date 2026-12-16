@@ -2,21 +2,19 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { z } from "zod";
-import { Incoterm, Prisma, RfqFormat } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
-import { countryCodes } from "@/lib/countries";
 import { hasLocale } from "@/lib/i18n";
 import { getRates } from "@/lib/queries";
-import { site } from "@/config/site";
 import { isOpenForBids, landed } from "@/lib/tender";
+import { bidSchema, placeBid, rfqSchema } from "@/lib/bids";
+import { emit } from "@/lib/webhooks";
 import { touchCrmSafe } from "@/lib/crm";
 
 export type RfqFormState = { error?: "invalid" | "unauthorized" | "notSeller" | "closed" | "ownRfq" | "notVerified" | "auctionStep"; issues?: string[]; saved?: boolean };
 
 const SELLER_TYPES = ["MANUFACTURER", "SUPPLIER", "PLATFORM"];
-const pos = z.coerce.number().positive();
 const opt = (formData: FormData, k: string) => {
   const v = String(formData.get(k) ?? "").trim();
   return v === "" ? undefined : v;
@@ -29,23 +27,6 @@ async function companyOf(lang: string) {
   if (!m) redirect(`/${lang}/register`);
   return { user, company: m.company };
 }
-
-const rfqSchema = z.object({
-  title: z.string().trim().min(5).max(200),
-  description: z.string().trim().max(8000).optional(),
-  categoryId: z.string().optional(),
-  productId: z.string().optional(),
-  quantity: pos,
-  unit: z.string().trim().min(1).max(20),
-  destination: z.string().trim().min(2).max(120),
-  destCountry: z.string().refine((c) => countryCodes.includes(c)),
-  targetPrice: pos.optional(),
-  currency: z.string().refine((c) => (site.currencies as readonly string[]).includes(c)),
-  format: z.enum(RfqFormat),
-  incoterms: z.array(z.enum(Incoterm)),
-  closesInDays: z.coerce.number().int().min(1).max(90),
-  verifiedOnly: z.boolean(),
-});
 
 export async function createRfq(_prev: RfqFormState, formData: FormData): Promise<RfqFormState> {
   const lang = hasLocale(String(formData.get("lang"))) ? String(formData.get("lang")) : "en";
@@ -90,19 +71,6 @@ export async function createRfq(_prev: RfqFormState, formData: FormData): Promis
   redirect(`/${lang}/rfq/${rfq.id}`);
 }
 
-const bidSchema = z.object({
-  unitPrice: pos,
-  currency: z.string().refine((c) => (site.currencies as readonly string[]).includes(c)),
-  incoterm: z.enum(Incoterm),
-  leadTimeDays: z.coerce.number().int().min(0).max(730),
-  paymentTerms: z.string().trim().min(2).max(300),
-  originCountry: z.string().refine((c) => countryCodes.includes(c)),
-  note: z.string().trim().max(2000).optional(),
-  deliveryOptions: z.array(
-    z.object({ mode: z.enum(["SEA", "RAIL", "AIR", "ROAD", "MULTIMODAL"]), price: z.coerce.number().min(0), days: z.coerce.number().int().min(0).max(365), via: z.string().trim().max(120).optional() }),
-  ),
-});
-
 export async function submitBid(_prev: RfqFormState, formData: FormData): Promise<RfqFormState> {
   const lang = hasLocale(String(formData.get("lang"))) ? String(formData.get("lang")) : "en";
   const { company } = await companyOf(lang);
@@ -130,38 +98,8 @@ export async function submitBid(_prev: RfqFormState, formData: FormData): Promis
       .filter((o) => String(o.price ?? "").trim() !== ""),
   });
   if (!parsed.success) return { error: "invalid", issues: parsed.error.issues.map((i) => i.path.join(".")) };
-  const d = parsed.data;
-
-  // Open reverse auction: a new bid must beat the current best landed price by at least 0.5%.
-  if (rfq.format === "OPEN_AUCTION") {
-    const rates = await getRates();
-    const others = rfq.bids.filter((b) => b.supplierId !== company.id && b.status === "ACTIVE");
-    if (others.length) {
-      const best = Math.min(...others.map((b) => landed(b, rfq.currency, rates).perUnit));
-      const mine = landed({ ...d, deliveryOptions: d.deliveryOptions }, rfq.currency, rates).perUnit;
-      if (mine > best * 0.995) return { error: "auctionStep" };
-    }
-  }
-
-  const data = {
-    unitPrice: new Prisma.Decimal(d.unitPrice),
-    currency: d.currency,
-    incoterm: d.incoterm,
-    leadTimeDays: d.leadTimeDays,
-    paymentTerms: d.paymentTerms,
-    originCountry: d.originCountry,
-    note: d.note ?? null,
-    deliveryOptions: d.deliveryOptions.map((o) => ({ ...o, by: "supplier" })),
-    status: "ACTIVE" as const,
-  };
-  await db.bid.upsert({
-    where: { rfqId_supplierId: { rfqId: rfq.id, supplierId: company.id } },
-    create: { ...data, rfqId: rfq.id, supplierId: company.id },
-    update: data,
-  });
-  // System notes are stored as "key|details" and rendered in the reader's language.
-  await touchCrmSafe(company.id, rfq.buyerId, "bid", "PROPOSAL", `bidSent|${rfq.title}`);
-  await touchCrmSafe(rfq.buyerId, company.id, "bid", "PROPOSAL", `bidReceived|${rfq.title}`);
+  const res = await placeBid(company.id, rfq, parsed.data);
+  if (res.error) return { error: res.error };
   revalidatePath(`/${lang}/rfq/${rfq.id}`);
   return { saved: true };
 }
@@ -204,6 +142,8 @@ export async function awardBid(formData: FormData) {
   });
   await touchCrmSafe(company.id, bid.supplierId, "deal", "NEGOTIATION", `awarded|${bid.rfq.title}`);
   await touchCrmSafe(bid.supplierId, company.id, "deal", "NEGOTIATION", `won|${bid.rfq.title}`);
+  await emit([bid.supplierId], "bid.awarded", { rfqId: bid.rfqId, bidId: bid.id, dealId: deal.id });
+  await emit([company.id, bid.supplierId], "deal.status_changed", { dealId: deal.id, status: deal.status });
   const losers = await db.bid.findMany({ where: { rfqId: bid.rfqId, status: "LOST" } });
   for (const l of losers) await touchCrmSafe(l.supplierId, company.id, "bid", "LOST", `lost|${bid.rfq.title}`);
   redirect(`/${lang}/deals/${deal.id}`);

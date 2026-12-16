@@ -32,7 +32,7 @@ async function NewProduct({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       currencies={site.currencies}
       values={{
         name: "", description: "", brand: "", categoryId: "", originCountry: company.country, unit: "t",
-        currency: user.currency ?? site.defaultCurrency, moq: "", leadTimeDays: "", incoterms: ["FOB"],
+        currency: user.currency ?? site.defaultCurrency, moq: "", leadTimeDays: "", sku: "", stock: "", incoterms: ["FOB"],
         tiers: [], attributes: [], certificates: "", published: true,
       }}
     />

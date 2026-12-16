@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { hasLocale } from "@/lib/i18n";
 import { availableProviders, providers } from "@/lib/payments/providers";
+import { paymentEvent } from "@/lib/webhooks";
 
 async function dealFor(fd: FormData) {
   const lang = hasLocale(String(fd.get("lang"))) ? String(fd.get("lang")) : "en";
@@ -46,6 +47,7 @@ export async function startPayment(fd: FormData) {
     db.payment.update({ where: { id: payment.id }, data: { providerRef: result.providerRef, status: result.status, instructions: result.instructions } }),
     db.dealEvent.create({ data: { dealId: deal.id, userId: user.id, note: `paymentSent|${amount.data} ${deal.currency} · ${provider.id}` } }),
   ]);
+  await paymentEvent(payment.id);
   redirect(back);
 }
 
@@ -58,6 +60,7 @@ export async function confirmPayment(fd: FormData) {
       db.payment.update({ where: { id: payment.id }, data: { status: "CONFIRMED" } }),
       db.dealEvent.create({ data: { dealId: deal.id, userId: user.id, note: `paymentReceived|${payment.amount} ${payment.currency}` } }),
     ]);
+    await paymentEvent(payment.id);
   }
   redirect(back);
 }
@@ -73,6 +76,7 @@ export async function simulateProvider(fd: FormData) {
       db.payment.update({ where: { id: payment.id }, data: { status } }),
       db.dealEvent.create({ data: { dealId: deal.id, userId: user.id, note: `provider|${provider.id} (sandbox): ${status}` } }),
     ]);
+    await paymentEvent(payment.id);
   }
   redirect(back);
 }

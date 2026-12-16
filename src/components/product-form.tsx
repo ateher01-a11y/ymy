@@ -18,6 +18,8 @@ export type ProductFormValues = {
   currency: string;
   moq: string;
   leadTimeDays: string;
+  sku: string;
+  stock: string;
   incoterms: string[];
   tiers: { minQty: string; price: string }[];
   attributes: { key: string; value: string }[];
@@ -110,6 +112,14 @@ export function ProductForm({
           <label className={label}>
             {t.leadTime}
             <input name="leadTimeDays" type="number" min="0" defaultValue={values.leadTimeDays} className={input} />
+          </label>
+          <label className={label}>
+            {t.sku}
+            <input name="sku" maxLength={100} defaultValue={values.sku} className={input} />
+          </label>
+          <label className={label}>
+            {t.stock}
+            <input name="stock" type="number" min="0" step="any" defaultValue={values.stock} className={input} />
           </label>
         </div>
         <fieldset>

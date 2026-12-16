@@ -62,7 +62,9 @@
     "anyIncoterm": "Jeder Incoterm",
     "apply": "Suchen",
     "reset": "Zurücksetzen",
-    "found": "Gefunden"
+    "found": "Gefunden",
+    "stock": "Auf Lager",
+    "outOfStock": "Nicht auf Lager"
   },
   "rfq": {
     "title": "Ausschreibungen und Bedarfsanfragen",
@@ -120,7 +122,8 @@
     "inactive": "Nicht verfügbar"
   },
   "footer": {
-    "demo": "Vorschau mit Demodaten. Alle gezeigten Unternehmen sind fiktiv."
+    "demo": "Vorschau mit Demodaten. Alle gezeigten Unternehmen sind fiktiv.",
+    "api": "API für Entwickler"
   },
   "auth": {
     "registerTitle": "Unternehmen registrieren",
@@ -199,7 +202,8 @@
     "contact": "Lieferantenseite",
     "edit": "Bearbeiten",
     "draft": "Entwurf: im Katalog nicht sichtbar",
-    "convertedNote": "Umgerechnet zum Referenzkurs der Plattform; abgerechnet wird in der Währung des Verkäufers."
+    "convertedNote": "Umgerechnet zum Referenzkurs der Plattform; abgerechnet wird in der Währung des Verkäufers.",
+    "stockUpdated": "aktualisiert"
   },
   "productForm": {
     "titleNew": "Neues Produkt",
@@ -207,7 +211,8 @@
     "errors": {
       "invalid": "Bitte prüfen Sie die markierten Felder",
       "unauthorized": "Sie können dieses Produkt nicht bearbeiten",
-      "notSeller": "Nur Hersteller, Lieferanten und Plattformen können Produkte einstellen"
+      "notSeller": "Nur Hersteller, Lieferanten und Plattformen können Produkte einstellen",
+      "skuTaken": "Ein anderes Ihrer Produkte hat bereits diese Artikelnummer"
     },
     "basics": "Grunddaten",
     "name": "Produktname",
@@ -236,7 +241,9 @@
     "addAttribute": "Feld hinzufügen",
     "certificates": "Zertifikate (durch Komma getrennt)",
     "published": "Im Katalog veröffentlicht",
-    "save": "Speichern"
+    "save": "Speichern",
+    "sku": "Artikelnummer (SKU)",
+    "stock": "Lagerbestand"
   },
   "myProducts": {
     "title": "Meine Produkte",
@@ -428,7 +435,8 @@
       "costs": "Lieferung / Zölle aktualisiert:",
       "disputeResolved": "Streitfall zurückgezogen",
       "adminDecision": "Entscheidung der Plattform:",
-      "provider": "Zahlungsanbieter:"
+      "provider": "Zahlungsanbieter:",
+      "tracking": "Frachtstatus:"
     },
     "review": "Bewerten Sie die andere Partei",
     "reviewHint": "Bewertungen gibt es nur für abgeschlossene Geschäfte, daher sind sie schwer zu fälschen.",
@@ -681,5 +689,100 @@
       "expired": "Die Einladung ist abgelaufen, bitten Sie um eine neue",
       "emailTaken": "Für diese E-Mail gibt es bereits ein Konto; melden Sie sich an und bitten Sie um Aufnahme"
     }
+  },
+  "integrations": {
+    "title": "Integrationen und API",
+    "subtitle": "Verbinden Sie Ihr ERP, CRM, Lager- oder Transportsystem: Bestände und Preise aktualisieren sich selbst, Ausschreibungen, Deals und Zahlungen kommen in Ihrem System an.",
+    "docs": "API-Dokumentation",
+    "keys": "API-Schlüssel",
+    "noKeys": "Noch keine Schlüssel.",
+    "lastUsed": "zuletzt verwendet",
+    "revoked": "widerrufen",
+    "revoke": "Widerrufen",
+    "newKey": "Neuer API-Schlüssel",
+    "keyName": "Name (welches System ihn nutzt)",
+    "scopeWrite": "Änderungen erlauben (write)",
+    "scopeHint": "Ohne write kann der Schlüssel nur lesen: Katalog, Ausschreibungen, Deals.",
+    "createKey": "Schlüssel erstellen",
+    "keyOnce": "Kopieren Sie den Schlüssel jetzt: Er wird nur einmal angezeigt.",
+    "hooks": "Webhooks",
+    "hooksHint": "Das Portal sendet Ereignisse als POST mit JSON an Ihre URL, signiert mit x-ymy-signature: sha256=HMAC(Secret, Body).",
+    "noHooks": "Noch keine Webhooks.",
+    "test": "Test senden",
+    "remove": "Entfernen",
+    "secret": "Signatur-Secret",
+    "newHook": "Neuer Webhook",
+    "hookUrl": "Ihre URL",
+    "hookEvents": "Ereignisse",
+    "addHook": "Webhook hinzufügen",
+    "hookSaved": "Webhook hinzugefügt.",
+    "events": {
+      "bid.received": "ein Lieferant hat ein Angebot zu Ihrer Ausschreibung gesendet oder geändert",
+      "bid.awarded": "Ihr Angebot hat eine Ausschreibung gewonnen",
+      "deal.status_changed": "ein Deal ist in eine neue Phase übergegangen",
+      "payment.updated": "eine Zahlung wurde gesendet, hinterlegt, bestätigt oder freigegeben",
+      "booking.requested": "ein Versender hat Platz auf Ihrer Route angefragt",
+      "booking.updated": "der Frachtführer hat Ihre Buchung bestätigt oder abgelehnt",
+      "tracking.updated": "neuer Frachtstatus in einem Deal"
+    },
+    "delivery": {
+      "sent": "zugestellt",
+      "failed": "fehlgeschlagen",
+      "pending": "ausstehend"
+    },
+    "importLog": "Importprotokoll",
+    "noImports": "Noch keine Importe.",
+    "when": "Wann",
+    "source": "Quelle",
+    "rows": "Zeilen",
+    "updated": "aktualisiert",
+    "created": "angelegt",
+    "rowErrors": "Fehler",
+    "feeds": "Preis- und Bestandsfeed",
+    "feedUrl": "Feed-Link (CSV oder YML)",
+    "feedFile": "oder eine Datei",
+    "feedHint": "CSV mit Kopfzeile: sku, stock, price, currency (dazu name, category, origin, unit, moq, um neue Produkte anzulegen). YML: Yandex-Market-Format, offer mit vendorCode, price, currencyId, count.",
+    "importNow": "Importieren",
+    "importDone": "Fertig",
+    "errors": {
+      "invalid": "Prüfen Sie die Felder",
+      "notAllowed": "Nur der Inhaber oder ein Administrator kann das tun",
+      "url": "Diese Adresse ist nicht erlaubt: Verwenden Sie eine öffentliche https-URL",
+      "feed": "Der Feed konnte nicht gelesen werden",
+      "empty": "Im Feed wurden keine Zeilen gefunden"
+    }
+  },
+  "developers": {
+    "title": "API für Entwickler",
+    "intro": "Eine offene REST-API mit OpenAPI-Beschreibung. Jedes ERP-, CRM-, Lager- oder Transportsystem kann mit dem Portal arbeiten: 1C, SAP, Odoo, Bitrix24, amoCRM oder Ihr eigenes. Kein spezieller Konnektor nötig.",
+    "getKey": "API-Schlüssel erhalten",
+    "authTitle": "Autorisierung",
+    "authText": "Jede Anfrage trägt den Firmenschlüssel im Header Authorization. Ein read-Schlüssel sieht Katalog, Ausschreibungen und Deals; ein write-Schlüssel kann zusätzlich Produkte, Bestände, Angebote und Status ändern.",
+    "stockTitle": "Bestände und Preise",
+    "stockText": "Senden Sie Änderungen nach Artikelnummer in Paketen bis 5000 Zeilen, zum Beispiel alle 15 Minuten aus Ihrer Buchhaltung. Unbekannte Artikelnummern mit Name, Kategorie, Herkunft und Preis legen neue Produkte an.",
+    "feedTitle": "CSV- und YML-Feeds",
+    "feedText": "Wenn Ihr System nur eine Preisliste exportieren kann, laden Sie eine CSV-Datei (Komma oder Semikolon, Dezimalkomma erlaubt) oder YML-Datei hoch oder geben Sie dem Portal einen Link.",
+    "hooksTitle": "Webhooks",
+    "hooksText": "Fügen Sie Ihre URL unter Konto → Integrationen hinzu und wählen Sie Ereignisse. Jeder Aufruf ist ein JSON-POST mit den Headern x-ymy-event, x-ymy-delivery und x-ymy-signature. Prüfen Sie die Signatur mit Ihrem Secret:",
+    "trackingTitle": "Sendungsverfolgung",
+    "trackingText": "Frachtführer, Terminals und beide Seiten eines Deals können den Frachtstatus aus ihrem TMS melden. Status: booked, picked_up, departed, in_transit, transshipment, customs, arrived, delivered, delayed.",
+    "methods": "Methoden",
+    "endpoints": {
+      "me": "Ihre Firma und die Rechte des Schlüssels",
+      "catalog": "Suche im Katalog aller Verkäufer",
+      "categories": "Kategorienliste (Slugs)",
+      "products": "Ihre Produkte; nach Artikelnummer anlegen oder aktualisieren",
+      "product": "ein Produkt; löschen",
+      "stock": "Bestände und Preise im Paket aktualisieren",
+      "imports": "Importprotokoll; CSV/YML-Feed hochladen",
+      "rfqs": "offene oder eigene Ausschreibungen; Ausschreibung anlegen",
+      "rfq": "Ausschreibung mit Angeboten nach Preis inkl. Lieferung",
+      "bids": "eigenes Angebot senden oder ändern",
+      "deals": "Ihre Deals",
+      "deal": "Deal mit Zahlungen, Verlauf und Buchungen",
+      "tracking": "Frachtstatus melden",
+      "offers": "Routen und freie Kapazität; Route veröffentlichen"
+    },
+    "errorsText": "Fehler kommen als { error: { code, message } } mit HTTP-Status 401, 403, 404, 409 oder 422. Listen akzeptieren limit (bis 200) und offset."
   }
 }
