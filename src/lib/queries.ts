@@ -121,3 +121,74 @@ export async function getStats() {
   ]);
   return { products, companies, routes };
 }
+
+/** Selling companies (manufacturers, suppliers, platforms) with their product counts. */
+export async function getSuppliers(opts: { q?: string; take?: number } = {}) {
+  await connection();
+  return db.company.findMany({
+    where: {
+      type: { in: ["MANUFACTURER", "SUPPLIER", "PLATFORM"] },
+      blocked: false,
+      ...(opts.q?.trim() ? { name: { contains: opts.q.trim(), mode: "insensitive" as const } } : {}),
+    },
+    include: { _count: { select: { products: { where: { published: true } } } } },
+    orderBy: [{ verified: "desc" }, { dealsDone: "desc" }, { name: "asc" }],
+    take: opts.take,
+  });
+}
+
+/** Brands: the product's own brand, or the manufacturer's name for its own goods. */
+export async function getBrands() {
+  await connection();
+  const rows = await db.product.findMany({
+    where: { published: true, company: { blocked: false } },
+    select: { brand: true, company: { select: { name: true, type: true, logoUrl: true } } },
+  });
+  const map = new Map<string, { name: string; count: number; logoUrl: string | null }>();
+  for (const r of rows) {
+    const name = r.brand?.trim() || (r.company.type === "MANUFACTURER" ? r.company.name : "");
+    if (!name) continue;
+    const e = map.get(name) ?? { name, count: 0, logoUrl: r.brand ? null : r.company.logoUrl };
+    e.count++;
+    map.set(name, e);
+  }
+  return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+/** Products of one brand (same rule as getBrands). */
+export async function getProductsByBrand(brand: string) {
+  await connection();
+  return db.product.findMany({
+    where: {
+      published: true,
+      company: { blocked: false },
+      OR: [{ brand: { equals: brand, mode: "insensitive" } }, { brand: null, company: { name: brand, type: "MANUFACTURER" } }],
+    },
+    include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } },
+    orderBy: { createdAt: "desc" },
+  });
+}
+
+/** Best sellers: products with the most bids and deals behind them, newest first as a tie-break. */
+export async function getHits(take = 12) {
+  await connection();
+  const products = await db.product.findMany({
+    where: { published: true, company: { blocked: false } },
+    include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } }, _count: { select: { rfqs: true } } },
+    orderBy: { createdAt: "desc" },
+  });
+  return products
+    .sort((a, b) => b._count.rfqs - a._count.rfqs || b.company.dealsDone - a.company.dealsDone)
+    .slice(0, take);
+}
+
+export async function getCoverage() {
+  await connection();
+  const [origins, routes, companies] = await Promise.all([
+    db.product.findMany({ where: { published: true }, select: { originCountry: true }, distinct: ["originCountry"] }),
+    db.logisticsOffer.findMany({ where: { active: true }, select: { originCountry: true, destCountry: true } }),
+    db.company.count({ where: { blocked: false } }),
+  ]);
+  const countries = new Set([...origins.map((o) => o.originCountry), ...routes.flatMap((r) => [r.originCountry, r.destCountry])]);
+  return { countries: [...countries].sort(), routes: routes.length, companies };
+}

@@ -784,5 +784,201 @@
       "offers": "tratte e spazio libero; pubblica una tratta"
     },
     "errorsText": "Gli errori arrivano come { error: { code, message } } con stato HTTP 401, 403, 404, 409 o 422. Gli elenchi accettano limit (fino a 200) e offset."
+  },
+  "site": {
+    "region": "La tua regione",
+    "worldwide": "Tutto il mondo",
+    "brandTagline": "Marketplace B2B per industria e commercio",
+    "about": "Chi siamo",
+    "faq": "Domande e risposte",
+    "contacts": "Contatti",
+    "blog": "Blog",
+    "requisites": "Dati aziendali",
+    "signIn": "Accedi",
+    "register": "Registrazione",
+    "logout": "Esci",
+    "cabinet": "Il mio account",
+    "searchPlaceholder": "Cerca",
+    "scope": {
+      "all": "Ovunque",
+      "catalog": "Catalogo",
+      "rfq": "Asta",
+      "logistics": "Logistica",
+      "suppliers": "Fornitori"
+    },
+    "favorites": "Preferiti",
+    "cart": "Carrello",
+    "catalogButton": "Catalogo",
+    "categoriesTitle": "CATEGORIE",
+    "menu": {
+      "promos": "Promozioni",
+      "brands": "Marchi",
+      "novelties": "Novità",
+      "hits": "Più venduti",
+      "suppliers": "Fornitori",
+      "orders": "I miei ordini",
+      "auction": "Asta",
+      "logistics": "Logistica",
+      "menu": "Menu"
+    },
+    "tiles": {
+      "promos": {
+        "name": "PROMOZIONI",
+        "text": "Merci all'ingrosso scontate: prezzi speciali dei fornitori"
+      },
+      "novelties": {
+        "name": "NOVITÀ",
+        "text": "Nuove offerte da produttori di tutto il mondo"
+      },
+      "catalog": {
+        "name": "CATALOGO",
+        "text": "Merci di produttori e fornitori di ogni settore"
+      },
+      "brands": {
+        "name": "MARCHI",
+        "text": "Aziende che presentano i propri prodotti"
+      },
+      "suppliers": {
+        "name": "FORNITORI",
+        "text": "I nostri fornitori e le merci che offrono"
+      },
+      "auction": {
+        "name": "ASTA",
+        "text": "Pubblica il volume che ti serve: i fornitori competono su prezzo e condizioni"
+      },
+      "logistics": {
+        "name": "LOGISTICA",
+        "text": "Mare, ferrovia, aereo e strada: viaggi last minute e spazio libero"
+      }
+    },
+    "popularCategories": "Categorie popolari",
+    "showAll": "Mostra tutto",
+    "mayLike": "Potrebbe piacerti",
+    "recommended": "Consigliati per te",
+    "suppliersTitle": "Fornitori",
+    "brandsTitle": "Marchi",
+    "auctionTitle": "Asta: lotti aperti",
+    "hotTripsTitle": "Viaggi last minute",
+    "coverage": "Area di copertura",
+    "coverageText": "Colleghiamo direttamente produttori e acquirenti di paesi diversi. La consegna è integrata in ogni affare: vettori marittimi, ferroviari, aerei e stradali, attraverso qualsiasi porto, stazione o aeroporto. L'acquirente sceglie l'opzione di consegna; la offre il fornitore o un vettore.",
+    "coverageStats": {
+      "countries": "paesi dei fornitori",
+      "routes": "rotte logistiche",
+      "companies": "aziende"
+    },
+    "faqTitle": "Domande frequenti",
+    "faqItems": [
+      {
+        "q": "Chi può acquistare sul marketplace?",
+        "a": "Qualsiasi azienda registrata: produttori, distributori, catene di vendita e case commerciali. I prezzi sono all'ingrosso, con scaglioni per volume."
+      },
+      {
+        "q": "Come divento fornitore?",
+        "a": "Registra la tua azienda, compila i dati e le condizioni di lavoro, aggiungi i prodotti a mano, da un listino o tramite API. Dopo la verifica l'azienda riceve un badge."
+      },
+      {
+        "q": "Come funziona l'asta?",
+        "a": "L'acquirente pubblica un lotto: prodotto, volume, condizioni di consegna e scadenza. I fornitori abbassano il prezzo e offrono le loro condizioni. L'acquirente sceglie l'offerta migliore."
+      },
+      {
+        "q": "Come è organizzata la consegna?",
+        "a": "L'acquirente sceglie l'opzione al checkout: consegna del fornitore, ritiro o un vettore della nostra sezione logistica con prezzo e data fissi."
+      },
+      {
+        "q": "Come sono protetti i pagamenti?",
+        "a": "Affare sicuro: il denaro è trattenuto finché l'acquirente non accetta la merce. Sono disponibili anche bonifico, lettera di credito e pagamento dilazionato."
+      }
+    ],
+    "banner": {
+      "title": "Diventa fornitore",
+      "text": "Presenta le tue merci ad acquirenti all'ingrosso di paesi diversi. La registrazione è gratuita.",
+      "cta": "Scopri di più"
+    },
+    "banner2": {
+      "title": "Pubblica un lotto all'asta",
+      "text": "Indica ai fornitori il volume che ti serve e lasciali competere per il tuo ordine.",
+      "cta": "Pubblica lotto"
+    },
+    "card": {
+      "supplier": "Fornitore",
+      "fromQty": "acquistando da {n} {unit}",
+      "noVat": "IVA esclusa",
+      "toCart": "Aggiungi al carrello",
+      "toFavorites": "Aggiungi ai preferiti",
+      "verified": "Fornitore verificato",
+      "safeDeal": "Affare sicuro",
+      "delivery": "Consegna",
+      "certified": "Certificati"
+    },
+    "footer": {
+      "phone": "8 800 222-04-86",
+      "phoneNote": "Chiamata gratuita in Russia",
+      "clients": "Per i clienti",
+      "partners": "Per i partner",
+      "becomeSupplier": "Diventa fornitore",
+      "help": "Aiuto",
+      "legal": "Documenti legali",
+      "returns": "Politica di reso",
+      "api": "API per sviluppatori",
+      "copyright": "© {year} YMY. Tutti i diritti riservati."
+    },
+    "empty": "Qui non c'è ancora nulla.",
+    "comingNext": "Questa sezione viene trasferita dal vecchio sito e funzionerà con il prossimo aggiornamento.",
+    "productsCount": "prodotti",
+    "allSuppliers": "Tutti i fornitori",
+    "searchResults": "Risultati della ricerca"
+  },
+  "pages": {
+    "about": {
+      "title": "Il servizio",
+      "body": [
+        "YMY è un marketplace B2B per il commercio all'ingrosso e di grandi volumi. Collega direttamente produttori, fornitori e acquirenti di paesi diversi, senza catene di intermediari.",
+        "La logistica è integrata nel marketplace: ogni offerta può essere consegnata via mare, ferrovia, aereo o strada attraverso qualsiasi porto, stazione o aeroporto. L'acquirente vede il prezzo fino alla porta.",
+        "Affare sicuro, lettere di credito e pagamento dilazionato proteggono entrambe le parti. Il rating delle aziende si basa solo sugli affari conclusi."
+      ]
+    },
+    "contacts": {
+      "title": "Contatti",
+      "body": [
+        "Telefono: 8 800 222-04-86 (gratuito in Russia).",
+        "Scrivici tramite il modulo di contatto nel tuo account o chiama nei giorni feriali.",
+        "Domande dei fornitori sul collegamento: vedi la pagina «Diventa fornitore»."
+      ]
+    },
+    "how": {
+      "title": "Come diventare fornitore",
+      "body": [
+        "1. Registra la tua azienda e scegli il tipo: produttore, fornitore o vettore.",
+        "2. Compila le condizioni di lavoro: metodi di pagamento, ordine minimo, costo e calendario di consegna, resi.",
+        "3. Aggiungi prodotti a mano, carica un listino (CSV o YML) o collega il tuo sistema contabile tramite API.",
+        "4. Supera la verifica: carica i documenti di registrazione e ottieni il badge «Verificato».",
+        "5. Ricevi ordini e lotti d'asta e rispondi agli acquirenti nel tuo account."
+      ]
+    },
+    "requisites": {
+      "title": "Dati aziendali",
+      "body": [
+        "I dati del gestore saranno pubblicati qui dopo la registrazione della persona giuridica."
+      ]
+    },
+    "legal": {
+      "title": "Documenti legali",
+      "body": [
+        "Accordo d'uso, offerta per i fornitori, informativa sulla privacy e sul trattamento dei dati personali. I documenti sono in preparazione."
+      ]
+    },
+    "returns": {
+      "title": "Politica di reso",
+      "body": [
+        "Ogni fornitore stabilisce le proprie condizioni di reso, indicate nella sua pagina.",
+        "Con l'affare sicuro il denaro è trattenuto finché l'acquirente non accetta la merce. Se la merce non corrisponde all'ordine, apri una contestazione nell'affare."
+      ]
+    },
+    "blog": {
+      "title": "Blog",
+      "body": [
+        "Qui appariranno le notizie del marketplace e analisi di mercati e rotte logistiche."
+      ]
+    }
   }
 }

@@ -784,5 +784,201 @@
       "offers": "Routen und freie Kapazität; Route veröffentlichen"
     },
     "errorsText": "Fehler kommen als { error: { code, message } } mit HTTP-Status 401, 403, 404, 409 oder 422. Listen akzeptieren limit (bis 200) und offset."
+  },
+  "site": {
+    "region": "Ihre Region",
+    "worldwide": "Weltweit",
+    "brandTagline": "B2B-Marktplatz für Industrie und Handel",
+    "about": "Über uns",
+    "faq": "Fragen und Antworten",
+    "contacts": "Kontakt",
+    "blog": "Blog",
+    "requisites": "Firmendaten",
+    "signIn": "Anmelden",
+    "register": "Registrierung",
+    "logout": "Abmelden",
+    "cabinet": "Mein Konto",
+    "searchPlaceholder": "Suchen",
+    "scope": {
+      "all": "Überall",
+      "catalog": "Katalog",
+      "rfq": "Auktion",
+      "logistics": "Logistik",
+      "suppliers": "Lieferanten"
+    },
+    "favorites": "Favoriten",
+    "cart": "Warenkorb",
+    "catalogButton": "Katalog",
+    "categoriesTitle": "KATEGORIEN",
+    "menu": {
+      "promos": "Aktionen",
+      "brands": "Marken",
+      "novelties": "Neuheiten",
+      "hits": "Bestseller",
+      "suppliers": "Lieferanten",
+      "orders": "Meine Bestellungen",
+      "auction": "Auktion",
+      "logistics": "Logistik",
+      "menu": "Menü"
+    },
+    "tiles": {
+      "promos": {
+        "name": "AKTIONEN",
+        "text": "Großhandelsware mit Rabatt: Sonderpreise der Lieferanten"
+      },
+      "novelties": {
+        "name": "NEUHEITEN",
+        "text": "Neue Angebote von Herstellern aus aller Welt"
+      },
+      "catalog": {
+        "name": "KATALOG",
+        "text": "Waren von Herstellern und Lieferanten aller Branchen"
+      },
+      "brands": {
+        "name": "MARKEN",
+        "text": "Unternehmen, die ihre eigenen Produkte präsentieren"
+      },
+      "suppliers": {
+        "name": "LIEFERANTEN",
+        "text": "Unsere Lieferanten und ihre Waren"
+      },
+      "auction": {
+        "name": "AUKTION",
+        "text": "Geben Sie die benötigte Menge an: Lieferanten konkurrieren mit Preis und Konditionen"
+      },
+      "logistics": {
+        "name": "LOGISTIK",
+        "text": "See, Schiene, Luft und Straße: Last-Minute-Fahrten und freie Kapazitäten"
+      }
+    },
+    "popularCategories": "Beliebte Kategorien",
+    "showAll": "Alle anzeigen",
+    "mayLike": "Das könnte Ihnen gefallen",
+    "recommended": "Für Sie empfohlen",
+    "suppliersTitle": "Lieferanten",
+    "brandsTitle": "Marken",
+    "auctionTitle": "Auktion: offene Lose",
+    "hotTripsTitle": "Last-Minute-Fahrten",
+    "coverage": "Abdeckungsgebiet",
+    "coverageText": "Wir verbinden Hersteller und Käufer in verschiedenen Ländern direkt. Die Lieferung ist in jedes Geschäft integriert: See-, Bahn-, Luft- und Straßentransporteure, über jeden Hafen, Bahnhof oder Flughafen. Der Käufer wählt die Lieferoption, der Lieferant oder ein Spediteur bietet sie an.",
+    "coverageStats": {
+      "countries": "Länder der Lieferanten",
+      "routes": "Logistikrouten",
+      "companies": "Unternehmen"
+    },
+    "faqTitle": "Häufig gestellte Fragen",
+    "faqItems": [
+      {
+        "q": "Wer kann auf dem Marktplatz einkaufen?",
+        "a": "Jedes registrierte Unternehmen: Hersteller, Distributoren, Handelsketten und Handelshäuser. Die Preise sind Großhandelspreise mit Staffeln nach Menge."
+      },
+      {
+        "q": "Wie werde ich Lieferant?",
+        "a": "Registrieren Sie Ihr Unternehmen, tragen Sie Firmendaten und Konditionen ein, fügen Sie Produkte manuell, per Preisliste oder über die API hinzu. Nach der Prüfung erhält Ihr Unternehmen ein Abzeichen."
+      },
+      {
+        "q": "Wie funktioniert die Auktion?",
+        "a": "Der Käufer stellt ein Los ein: Ware, Menge, Lieferbedingungen und Frist. Lieferanten unterbieten den Preis und nennen ihre Konditionen. Der Käufer wählt das beste Angebot."
+      },
+      {
+        "q": "Wie wird die Lieferung organisiert?",
+        "a": "Der Käufer wählt die Option beim Bestellabschluss: Lieferung durch den Lieferanten, Selbstabholung oder ein Spediteur aus unserem Logistikbereich mit festem Preis und Termin."
+      },
+      {
+        "q": "Wie sind Zahlungen geschützt?",
+        "a": "Sicherer Handel: Das Geld wird zurückgehalten, bis der Käufer die Ware abnimmt. Banküberweisung, Akkreditiv und Zahlungsaufschub sind ebenfalls möglich."
+      }
+    ],
+    "banner": {
+      "title": "Werden Sie Lieferant",
+      "text": "Präsentieren Sie Ihre Waren Großhandelskäufern aus verschiedenen Ländern. Die Registrierung ist kostenlos.",
+      "cta": "Mehr erfahren"
+    },
+    "banner2": {
+      "title": "Stellen Sie ein Los in die Auktion",
+      "text": "Nennen Sie den Lieferanten die benötigte Menge und lassen Sie sie um Ihren Auftrag konkurrieren.",
+      "cta": "Los einstellen"
+    },
+    "card": {
+      "supplier": "Lieferant",
+      "fromQty": "beim Kauf ab {n} {unit}",
+      "noVat": "Ohne MwSt.",
+      "toCart": "In den Warenkorb",
+      "toFavorites": "Zu Favoriten",
+      "verified": "Geprüfter Lieferant",
+      "safeDeal": "Sicherer Handel",
+      "delivery": "Lieferung",
+      "certified": "Zertifikate"
+    },
+    "footer": {
+      "phone": "8 800 222-04-86",
+      "phoneNote": "Kostenloser Anruf in Russland",
+      "clients": "Für Kunden",
+      "partners": "Für Partner",
+      "becomeSupplier": "Lieferant werden",
+      "help": "Hilfe",
+      "legal": "Rechtliche Dokumente",
+      "returns": "Rückgaberichtlinie",
+      "api": "API für Entwickler",
+      "copyright": "© {year} YMY. Alle Rechte vorbehalten."
+    },
+    "empty": "Hier ist noch nichts.",
+    "comingNext": "Dieser Bereich wird von der alten Website übernommen und funktioniert ab dem nächsten Update.",
+    "productsCount": "Produkte",
+    "allSuppliers": "Alle Lieferanten",
+    "searchResults": "Suchergebnisse"
+  },
+  "pages": {
+    "about": {
+      "title": "Über den Service",
+      "body": [
+        "YMY ist ein B2B-Marktplatz für Groß- und Großmengenhandel. Er verbindet Hersteller, Lieferanten und Käufer aus verschiedenen Ländern direkt, ohne Ketten von Zwischenhändlern.",
+        "Die Logistik ist in den Marktplatz integriert: Jedes Angebot kann per See, Schiene, Luft oder Straße über jeden Hafen, Bahnhof oder Flughafen geliefert werden. Der Käufer sieht den Preis bis zur Tür.",
+        "Sicherer Handel, Akkreditive und Zahlungsaufschub schützen beide Seiten. Die Bewertung von Unternehmen basiert nur auf abgeschlossenen Geschäften."
+      ]
+    },
+    "contacts": {
+      "title": "Kontakt",
+      "body": [
+        "Telefon: 8 800 222-04-86 (kostenlos innerhalb Russlands).",
+        "Schreiben Sie uns über das Kontaktformular in Ihrem Konto oder rufen Sie werktags an.",
+        "Fragen von Lieferanten zur Anbindung: siehe Seite „Lieferant werden“."
+      ]
+    },
+    "how": {
+      "title": "So werden Sie Lieferant",
+      "body": [
+        "1. Registrieren Sie Ihr Unternehmen und wählen Sie den Typ: Hersteller, Lieferant oder Spediteur.",
+        "2. Tragen Sie die Konditionen ein: Zahlungsarten, Mindestbestellung, Lieferkosten und -plan, Rückgaben.",
+        "3. Fügen Sie Produkte manuell hinzu, laden Sie eine Preisliste (CSV oder YML) hoch oder binden Sie Ihr Buchhaltungssystem über die API an.",
+        "4. Durchlaufen Sie die Prüfung: Laden Sie Registrierungsdokumente hoch und erhalten Sie das Abzeichen „Geprüft“.",
+        "5. Erhalten Sie Bestellungen und Auktionslose und antworten Sie Käufern in Ihrem Konto."
+      ]
+    },
+    "requisites": {
+      "title": "Firmendaten",
+      "body": [
+        "Die Daten des Betreibers werden hier nach der Registrierung der juristischen Person veröffentlicht."
+      ]
+    },
+    "legal": {
+      "title": "Rechtliche Dokumente",
+      "body": [
+        "Nutzungsvereinbarung, Angebot für Lieferanten, Datenschutzrichtlinie und Richtlinie zur Verarbeitung personenbezogener Daten. Die Dokumente werden vorbereitet."
+      ]
+    },
+    "returns": {
+      "title": "Rückgaberichtlinie",
+      "body": [
+        "Jeder Lieferant legt seine eigenen Rückgabebedingungen fest; sie stehen auf der Seite des Lieferanten.",
+        "Beim sicheren Handel wird das Geld zurückgehalten, bis der Käufer die Ware abnimmt. Entspricht die Ware nicht der Bestellung, eröffnen Sie im Geschäft einen Streitfall."
+      ]
+    },
+    "blog": {
+      "title": "Blog",
+      "body": [
+        "Hier erscheinen Neuigkeiten des Marktplatzes, Markt- und Logistikroutenübersichten."
+      ]
+    }
   }
 }

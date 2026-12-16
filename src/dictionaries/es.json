@@ -784,5 +784,201 @@
       "offers": "rutas y espacio libre; publicar una ruta"
     },
     "errorsText": "Los errores llegan como { error: { code, message } } con estado HTTP 401, 403, 404, 409 o 422. Las listas aceptan limit (hasta 200) y offset."
+  },
+  "site": {
+    "region": "Su región",
+    "worldwide": "Todo el mundo",
+    "brandTagline": "Marketplace B2B de industria y comercio",
+    "about": "Sobre nosotros",
+    "faq": "Preguntas y respuestas",
+    "contacts": "Contactos",
+    "blog": "Blog",
+    "requisites": "Datos de la empresa",
+    "signIn": "Entrar",
+    "register": "Registro",
+    "logout": "Salir",
+    "cabinet": "Mi cuenta",
+    "searchPlaceholder": "Buscar",
+    "scope": {
+      "all": "En todo",
+      "catalog": "Catálogo",
+      "rfq": "Subasta",
+      "logistics": "Logística",
+      "suppliers": "Proveedores"
+    },
+    "favorites": "Favoritos",
+    "cart": "Carrito",
+    "catalogButton": "Catálogo",
+    "categoriesTitle": "CATEGORÍAS",
+    "menu": {
+      "promos": "Promociones",
+      "brands": "Marcas",
+      "novelties": "Novedades",
+      "hits": "Más vendidos",
+      "suppliers": "Proveedores",
+      "orders": "Mis pedidos",
+      "auction": "Subasta",
+      "logistics": "Logística",
+      "menu": "Menú"
+    },
+    "tiles": {
+      "promos": {
+        "name": "PROMOCIONES",
+        "text": "Productos al por mayor con descuento: precios especiales de los proveedores"
+      },
+      "novelties": {
+        "name": "NOVEDADES",
+        "text": "Nuevas ofertas de fabricantes de todo el mundo"
+      },
+      "catalog": {
+        "name": "CATÁLOGO",
+        "text": "Productos de fabricantes y proveedores de todos los sectores"
+      },
+      "brands": {
+        "name": "MARCAS",
+        "text": "Empresas que presentan sus propios productos"
+      },
+      "suppliers": {
+        "name": "PROVEEDORES",
+        "text": "Nuestros proveedores y los productos que ofrecen"
+      },
+      "auction": {
+        "name": "SUBASTA",
+        "text": "Publique el volumen que necesita: los proveedores compiten en precio y condiciones"
+      },
+      "logistics": {
+        "name": "LOGÍSTICA",
+        "text": "Mar, ferrocarril, aire y carretera: viajes de última hora y espacio libre"
+      }
+    },
+    "popularCategories": "Categorías populares",
+    "showAll": "Ver todo",
+    "mayLike": "Puede que le guste",
+    "recommended": "Recomendados para usted",
+    "suppliersTitle": "Proveedores",
+    "brandsTitle": "Marcas",
+    "auctionTitle": "Subasta: lotes abiertos",
+    "hotTripsTitle": "Viajes de última hora",
+    "coverage": "Zona de cobertura",
+    "coverageText": "Conectamos directamente a fabricantes y compradores de distintos países. La entrega está integrada en cada operación: transportistas marítimos, ferroviarios, aéreos y por carretera, a través de cualquier puerto, estación o aeropuerto. El comprador elige la opción de entrega; la ofrece el proveedor o un transportista.",
+    "coverageStats": {
+      "countries": "países de proveedores",
+      "routes": "rutas logísticas",
+      "companies": "empresas"
+    },
+    "faqTitle": "Preguntas frecuentes",
+    "faqItems": [
+      {
+        "q": "¿Quién puede comprar en el marketplace?",
+        "a": "Cualquier empresa registrada: fabricantes, distribuidores, cadenas minoristas y casas comerciales. Los precios son mayoristas, con escalas por volumen."
+      },
+      {
+        "q": "¿Cómo me hago proveedor?",
+        "a": "Registre su empresa, complete los datos y las condiciones de trabajo, añada productos a mano, desde una lista de precios o mediante la API. Tras la verificación su empresa recibe una insignia."
+      },
+      {
+        "q": "¿Cómo funciona la subasta?",
+        "a": "El comprador publica un lote: producto, volumen, condiciones de entrega y plazo. Los proveedores bajan el precio y ofrecen sus condiciones. El comprador elige la mejor oferta."
+      },
+      {
+        "q": "¿Cómo se organiza la entrega?",
+        "a": "El comprador elige la opción al finalizar el pedido: entrega por el proveedor, recogida o un transportista de nuestra sección de logística con precio y fecha fijos."
+      },
+      {
+        "q": "¿Cómo están protegidos los pagos?",
+        "a": "Operación segura: el dinero se retiene hasta que el comprador acepta la mercancía. También hay transferencia bancaria, carta de crédito y pago aplazado."
+      }
+    ],
+    "banner": {
+      "title": "Hágase proveedor",
+      "text": "Presente sus productos a compradores mayoristas de distintos países. El registro es gratuito.",
+      "cta": "Más información"
+    },
+    "banner2": {
+      "title": "Publique un lote en la subasta",
+      "text": "Indique a los proveedores el volumen que necesita y deje que compitan por su pedido.",
+      "cta": "Publicar lote"
+    },
+    "card": {
+      "supplier": "Proveedor",
+      "fromQty": "al comprar desde {n} {unit}",
+      "noVat": "Sin IVA",
+      "toCart": "Añadir al carrito",
+      "toFavorites": "Añadir a favoritos",
+      "verified": "Proveedor verificado",
+      "safeDeal": "Operación segura",
+      "delivery": "Entrega",
+      "certified": "Certificados"
+    },
+    "footer": {
+      "phone": "8 800 222-04-86",
+      "phoneNote": "Llamada gratuita en Rusia",
+      "clients": "Para clientes",
+      "partners": "Para socios",
+      "becomeSupplier": "Hacerse proveedor",
+      "help": "Ayuda",
+      "legal": "Documentos legales",
+      "returns": "Política de devoluciones",
+      "api": "API para desarrolladores",
+      "copyright": "© {year} YMY. Todos los derechos reservados."
+    },
+    "empty": "Aquí aún no hay nada.",
+    "comingNext": "Esta sección se está trasladando desde el sitio antiguo y funcionará en la próxima actualización.",
+    "productsCount": "productos",
+    "allSuppliers": "Todos los proveedores",
+    "searchResults": "Resultados de búsqueda"
+  },
+  "pages": {
+    "about": {
+      "title": "Sobre el servicio",
+      "body": [
+        "YMY es un marketplace B2B para el comercio mayorista y de gran volumen. Conecta directamente a fabricantes, proveedores y compradores de distintos países, sin cadenas de intermediarios.",
+        "La logística está integrada en el marketplace: cada oferta puede entregarse por mar, ferrocarril, aire o carretera a través de cualquier puerto, estación o aeropuerto. El comprador ve el precio hasta la puerta.",
+        "La operación segura, las cartas de crédito y el pago aplazado protegen a ambas partes. La valoración de las empresas se basa solo en operaciones completadas."
+      ]
+    },
+    "contacts": {
+      "title": "Contactos",
+      "body": [
+        "Teléfono: 8 800 222-04-86 (gratuito en Rusia).",
+        "Escríbanos mediante el formulario de contacto de su cuenta o llame en días laborables.",
+        "Preguntas de proveedores sobre la conexión: consulte la página «Hacerse proveedor»."
+      ]
+    },
+    "how": {
+      "title": "Cómo hacerse proveedor",
+      "body": [
+        "1. Registre su empresa y elija el tipo: fabricante, proveedor o transportista.",
+        "2. Complete las condiciones de trabajo: formas de pago, pedido mínimo, coste y calendario de entrega, devoluciones.",
+        "3. Añada productos a mano, suba una lista de precios (CSV o YML) o conecte su sistema contable mediante la API.",
+        "4. Supere la verificación: suba los documentos de registro y obtenga la insignia «Verificado».",
+        "5. Reciba pedidos y lotes de subasta y responda a los compradores en su cuenta."
+      ]
+    },
+    "requisites": {
+      "title": "Datos de la empresa",
+      "body": [
+        "Los datos del operador se publicarán aquí tras el registro de la persona jurídica."
+      ]
+    },
+    "legal": {
+      "title": "Documentos legales",
+      "body": [
+        "Acuerdo de usuario, oferta para proveedores, política de privacidad y política de tratamiento de datos personales. Los documentos están en preparación."
+      ]
+    },
+    "returns": {
+      "title": "Política de devoluciones",
+      "body": [
+        "Cada proveedor fija sus propias condiciones de devolución; figuran en la página del proveedor.",
+        "En una operación segura el dinero se retiene hasta que el comprador acepta la mercancía. Si la mercancía no corresponde al pedido, abra una disputa en la operación."
+      ]
+    },
+    "blog": {
+      "title": "Blog",
+      "body": [
+        "Aquí aparecerán noticias del marketplace y reseñas de mercados y rutas logísticas."
+      ]
+    }
   }
 }

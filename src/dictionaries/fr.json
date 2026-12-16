@@ -784,5 +784,201 @@
       "offers": "trajets et espace libre ; publier un trajet"
     },
     "errorsText": "Les erreurs arrivent sous la forme { error: { code, message } } avec le statut HTTP 401, 403, 404, 409 ou 422. Les listes acceptent limit (jusqu'à 200) et offset."
+  },
+  "site": {
+    "region": "Votre région",
+    "worldwide": "Monde entier",
+    "brandTagline": "Place de marché B2B de l'industrie et du commerce",
+    "about": "À propos",
+    "faq": "Questions et réponses",
+    "contacts": "Contacts",
+    "blog": "Blog",
+    "requisites": "Coordonnées de la société",
+    "signIn": "Connexion",
+    "register": "Inscription",
+    "logout": "Déconnexion",
+    "cabinet": "Mon compte",
+    "searchPlaceholder": "Rechercher",
+    "scope": {
+      "all": "Partout",
+      "catalog": "Catalogue",
+      "rfq": "Enchères",
+      "logistics": "Logistique",
+      "suppliers": "Fournisseurs"
+    },
+    "favorites": "Favoris",
+    "cart": "Panier",
+    "catalogButton": "Catalogue",
+    "categoriesTitle": "CATÉGORIES",
+    "menu": {
+      "promos": "Promotions",
+      "brands": "Marques",
+      "novelties": "Nouveautés",
+      "hits": "Meilleures ventes",
+      "suppliers": "Fournisseurs",
+      "orders": "Mes commandes",
+      "auction": "Enchères",
+      "logistics": "Logistique",
+      "menu": "Menu"
+    },
+    "tiles": {
+      "promos": {
+        "name": "PROMOTIONS",
+        "text": "Produits en gros à prix réduit : prix spéciaux des fournisseurs"
+      },
+      "novelties": {
+        "name": "NOUVEAUTÉS",
+        "text": "Nouvelles offres de fabricants du monde entier"
+      },
+      "catalog": {
+        "name": "CATALOGUE",
+        "text": "Produits de fabricants et fournisseurs de tous les secteurs"
+      },
+      "brands": {
+        "name": "MARQUES",
+        "text": "Entreprises présentant leurs propres produits"
+      },
+      "suppliers": {
+        "name": "FOURNISSEURS",
+        "text": "Nos fournisseurs et les produits qu'ils proposent"
+      },
+      "auction": {
+        "name": "ENCHÈRES",
+        "text": "Publiez le volume nécessaire : les fournisseurs rivalisent sur le prix et les conditions"
+      },
+      "logistics": {
+        "name": "LOGISTIQUE",
+        "text": "Mer, rail, air et route : départs de dernière minute et capacité libre"
+      }
+    },
+    "popularCategories": "Catégories populaires",
+    "showAll": "Tout afficher",
+    "mayLike": "Vous aimerez peut-être",
+    "recommended": "Recommandés pour vous",
+    "suppliersTitle": "Fournisseurs",
+    "brandsTitle": "Marques",
+    "auctionTitle": "Enchères : lots ouverts",
+    "hotTripsTitle": "Départs de dernière minute",
+    "coverage": "Zone de couverture",
+    "coverageText": "Nous mettons directement en relation fabricants et acheteurs de différents pays. La livraison est intégrée à chaque transaction : transporteurs maritimes, ferroviaires, aériens et routiers, via n'importe quel port, gare ou aéroport. L'acheteur choisit l'option de livraison ; le fournisseur ou un transporteur la propose.",
+    "coverageStats": {
+      "countries": "pays des fournisseurs",
+      "routes": "itinéraires logistiques",
+      "companies": "entreprises"
+    },
+    "faqTitle": "Questions fréquentes",
+    "faqItems": [
+      {
+        "q": "Qui peut acheter sur la place de marché ?",
+        "a": "Toute entreprise inscrite : fabricants, distributeurs, chaînes de distribution et maisons de commerce. Les prix sont de gros, avec des paliers selon le volume."
+      },
+      {
+        "q": "Comment devenir fournisseur ?",
+        "a": "Inscrivez votre entreprise, renseignez les coordonnées et les conditions de travail, ajoutez des produits à la main, depuis une liste de prix ou via l'API. Après vérification, votre entreprise reçoit un badge."
+      },
+      {
+        "q": "Comment fonctionnent les enchères ?",
+        "a": "L'acheteur publie un lot : produit, volume, conditions de livraison et délai. Les fournisseurs baissent le prix et proposent leurs conditions. L'acheteur choisit la meilleure offre."
+      },
+      {
+        "q": "Comment la livraison est-elle organisée ?",
+        "a": "L'acheteur choisit l'option lors de la commande : livraison par le fournisseur, retrait ou un transporteur de notre rubrique logistique avec prix et date fixes."
+      },
+      {
+        "q": "Comment les paiements sont-ils protégés ?",
+        "a": "Transaction sécurisée : l'argent est bloqué jusqu'à ce que l'acheteur réceptionne la marchandise. Le virement, la lettre de crédit et le paiement différé sont aussi disponibles."
+      }
+    ],
+    "banner": {
+      "title": "Devenez fournisseur",
+      "text": "Présentez vos produits à des acheteurs en gros de différents pays. L'inscription est gratuite.",
+      "cta": "En savoir plus"
+    },
+    "banner2": {
+      "title": "Publiez un lot aux enchères",
+      "text": "Indiquez aux fournisseurs le volume nécessaire et laissez-les se disputer votre commande.",
+      "cta": "Publier un lot"
+    },
+    "card": {
+      "supplier": "Fournisseur",
+      "fromQty": "à l'achat dès {n} {unit}",
+      "noVat": "Hors TVA",
+      "toCart": "Ajouter au panier",
+      "toFavorites": "Ajouter aux favoris",
+      "verified": "Fournisseur vérifié",
+      "safeDeal": "Transaction sécurisée",
+      "delivery": "Livraison",
+      "certified": "Certificats"
+    },
+    "footer": {
+      "phone": "8 800 222-04-86",
+      "phoneNote": "Appel gratuit en Russie",
+      "clients": "Pour les clients",
+      "partners": "Pour les partenaires",
+      "becomeSupplier": "Devenir fournisseur",
+      "help": "Aide",
+      "legal": "Documents juridiques",
+      "returns": "Politique de retour",
+      "api": "API pour les développeurs",
+      "copyright": "© {year} YMY. Tous droits réservés."
+    },
+    "empty": "Rien ici pour l'instant.",
+    "comingNext": "Cette rubrique est en cours de transfert depuis l'ancien site et fonctionnera à la prochaine mise à jour.",
+    "productsCount": "produits",
+    "allSuppliers": "Tous les fournisseurs",
+    "searchResults": "Résultats de recherche"
+  },
+  "pages": {
+    "about": {
+      "title": "À propos du service",
+      "body": [
+        "YMY est une place de marché B2B pour le commerce de gros et de très gros volumes. Elle met directement en relation fabricants, fournisseurs et acheteurs de différents pays, sans chaînes d'intermédiaires.",
+        "La logistique est intégrée à la place de marché : chaque offre peut être livrée par mer, rail, air ou route via n'importe quel port, gare ou aéroport. L'acheteur voit le prix jusqu'à la porte.",
+        "La transaction sécurisée, les lettres de crédit et le paiement différé protègent les deux parties. La note des entreprises repose uniquement sur les transactions conclues."
+      ]
+    },
+    "contacts": {
+      "title": "Contacts",
+      "body": [
+        "Téléphone : 8 800 222-04-86 (gratuit en Russie).",
+        "Écrivez-nous via le formulaire de contact de votre compte ou appelez en semaine.",
+        "Questions des fournisseurs sur la connexion : voir la page « Devenir fournisseur »."
+      ]
+    },
+    "how": {
+      "title": "Comment devenir fournisseur",
+      "body": [
+        "1. Inscrivez votre entreprise et choisissez le type : fabricant, fournisseur ou transporteur.",
+        "2. Renseignez les conditions de travail : modes de paiement, commande minimale, coût et calendrier de livraison, retours.",
+        "3. Ajoutez des produits à la main, importez une liste de prix (CSV ou YML) ou connectez votre système comptable via l'API.",
+        "4. Passez la vérification : téléversez les documents d'immatriculation et obtenez le badge « Vérifié ».",
+        "5. Recevez commandes et lots d'enchères, et répondez aux acheteurs dans votre compte."
+      ]
+    },
+    "requisites": {
+      "title": "Coordonnées de la société",
+      "body": [
+        "Les coordonnées de l'opérateur seront publiées ici après l'immatriculation de la personne morale."
+      ]
+    },
+    "legal": {
+      "title": "Documents juridiques",
+      "body": [
+        "Conditions d'utilisation, offre pour les fournisseurs, politique de confidentialité et de traitement des données personnelles. Les documents sont en préparation."
+      ]
+    },
+    "returns": {
+      "title": "Politique de retour",
+      "body": [
+        "Chaque fournisseur fixe ses propres conditions de retour ; elles figurent sur sa page.",
+        "Avec une transaction sécurisée, l'argent est bloqué jusqu'à la réception de la marchandise. Si elle ne correspond pas à la commande, ouvrez un litige dans la transaction."
+      ]
+    },
+    "blog": {
+      "title": "Blog",
+      "body": [
+        "Les actualités de la place de marché et des analyses de marchés et d'itinéraires logistiques apparaîtront ici."
+      ]
+    }
   }
 }
