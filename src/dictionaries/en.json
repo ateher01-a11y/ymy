@@ -102,7 +102,20 @@
     "per": "per",
     "hot": "Hot",
     "auctionUntil": "Auction until",
-    "via": "via"
+    "via": "via",
+    "publish": "Publish a route",
+    "filters": {
+      "mode": "Any mode",
+      "from": "From: any country",
+      "to": "To: any country",
+      "hot": "Hot trips only",
+      "apply": "Find",
+      "reset": "Reset"
+    },
+    "found": "Routes found",
+    "empty": "No routes match. Carriers add new ones every day.",
+    "auction": "Auction",
+    "inactive": "Not available"
   },
   "footer": {
     "demo": "Preview with demo data. All companies shown are fictional."
@@ -349,5 +362,73 @@
     },
     "fromTender": "From tender",
     "opened": "Opened"
+  },
+  "logisticsForm": {
+    "title": "Publish a route or free space",
+    "subtitle": "Sea lines, rail operators, airlines, trucking companies, ports, rail stations and airports publish departures and free capacity. Mark a trip as hot to sell remaining space fast, or put the space up for auction.",
+    "errors": {
+      "invalid": "Please check the fields",
+      "notCarrier": "Routes are published by carriers, terminals and platforms",
+      "closed": "This offer is no longer available",
+      "ownOffer": "This is your own offer",
+      "capacity": "Requested quantity is larger than the free capacity",
+      "belowReserve": "The bid is below the starting price",
+      "auctionOver": "The auction has ended"
+    },
+    "mode": "Transport",
+    "origin": "From (port, station, airport, city)",
+    "originCountry": "Country",
+    "destination": "To",
+    "destCountry": "Country",
+    "via": "Via hubs (comma separated)",
+    "departsAt": "Departure",
+    "transitDays": "Transit, days",
+    "capacity": "Free capacity",
+    "capacityUnit": "Unit",
+    "price": "Price per unit",
+    "currency": "Currency",
+    "hot": "Hot trip: discounted space close to departure",
+    "auction": "Sell the space by auction (price above = starting price)",
+    "auctionDays": "Auction, days",
+    "submit": "Publish"
+  },
+  "offerPage": {
+    "carrier": "Carrier",
+    "route": "Route",
+    "book": "Book space",
+    "bid": "Bid for space",
+    "quantity": "Quantity",
+    "yourPrice": "Your price per unit",
+    "reserve": "Starting price",
+    "highest": "Highest bid",
+    "cargo": "Cargo description",
+    "cargoPh": "e.g. Rebar in bundles, 25 t per container",
+    "linkDeal": "Link to deal (optional)",
+    "noDeal": "—",
+    "send": "Send request",
+    "sent": "Request sent. The carrier will confirm it.",
+    "requests": "Booking requests",
+    "noRequests": "No requests yet.",
+    "confirm": "Confirm",
+    "decline": "Decline",
+    "status": {
+      "REQUESTED": "Requested",
+      "CONFIRMED": "Confirmed",
+      "DECLINED": "Declined",
+      "CANCELLED": "Cancelled"
+    },
+    "yourRequests": "Your requests",
+    "deactivate": "Withdraw offer",
+    "activate": "Put back on sale",
+    "signIn": "Sign in to book space.",
+    "endsAt": "Auction ends",
+    "total": "Total"
+  },
+  "myLogistics": {
+    "title": "My routes and bookings",
+    "offers": "My routes",
+    "bookings": "My bookings",
+    "empty": "Nothing yet.",
+    "requests": "requests"
   }
 }
