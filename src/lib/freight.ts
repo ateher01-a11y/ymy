@@ -6,6 +6,7 @@ import { convert, type Rates } from "@/lib/money";
 import { getRates } from "@/lib/queries";
 import { CITIES, LAND_NETWORK, distanceKm, originCity, type City } from "@/lib/geo";
 import { seaKm } from "@/lib/sea";
+import { atiMode, atiRoadQuote, type AtiQuote } from "@/lib/ati";
 
 /**
  * Freight aggregator: "Aviasales for cargo". Every rate source is an adapter that quotes legs for a cargo;
@@ -25,14 +26,16 @@ export type Itinerary = {
   usd: number;
   days: number; // waiting for departure + transit
   departs: Date;
-  source: "platform" | "demo";
+  source: "platform" | "demo" | "ati";
+  ati?: Pick<AtiQuote, "vat" | "approximated" | "demo" | "trucks">;
   offerId?: string; // platform offer to book
   carrier: string;
   badges: ("cheapest" | "fastest" | "optimal")[];
 };
 
 /** Rate sources: connected, demo, and planned integrations (no keys yet). */
-export const SOURCES: { id: string; name: string; modes: FreightMode[]; status: "connected" | "demo" | "planned" }[] = [
+export type SourceStatus = "connected" | "demo" | "test" | "planned";
+const BASE_SOURCES: { id: string; name: string; modes: FreightMode[]; status: SourceStatus }[] = [
   { id: "platform", name: "YMY carriers", modes: ["SEA", "RAIL", "ROAD", "AIR"], status: "connected" },
   { id: "demo-sea", name: "Demo ocean lines", modes: ["SEA"], status: "demo" },
   { id: "demo-rail", name: "Demo rail operators", modes: ["RAIL"], status: "demo" },
@@ -46,6 +49,12 @@ export const SOURCES: { id: string; name: string; modes: FreightMode[]; status: 
   { id: "rzd", name: "RZD cargo services", modes: ["RAIL"], status: "planned" },
   { id: "port-spb", name: "Partner port, St Petersburg", modes: ["SEA"], status: "planned" },
 ];
+
+/** Rate sources with their current state: ATI.su is live with a token, a test answer in its demo mode. */
+export function getSources() {
+  const ati = atiMode();
+  return BASE_SOURCES.map((x) => (x.id === "ati" && ati !== "off" ? { ...x, status: (ati === "live" ? "connected" : "test") as SourceStatus } : x));
+}
 
 /** Reference tariffs, USD per chargeable tonne; density is tonnes charged per m³ (volume weight). */
 const TARIFF: Record<FreightMode, { fixed: number; perKm: number; kmPerDay: number; extraDays: number; routeFactor: number; density: number; minT: number }> = {
@@ -166,10 +175,22 @@ async function platformQuotes(c: Cargo, rates: Rates): Promise<Itinerary[]> {
   return out;
 }
 
+/** ATI.su: market road rate between the two cities (Russia and neighbours), with our transit time. */
+async function atiQuotes(c: Cargo, rates: Rates): Promise<Itinerary[]> {
+  if (c.from.id === c.to.id || !landLinked(c.from, c.to)) return [];
+  const road = leg("ROAD", c.from, c.to, c);
+  const q = await atiRoadQuote(c.from, c.to, { tonnes: c.tonnes, m3: c.m3, km: road.km });
+  if (!q) return [];
+  const usd = Math.round(convert(q.rub, "RUB", "USD", rates));
+  const legs: Leg[] = [{ ...road, usd, carrier: "ATI.su" }];
+  return [itinerary(legs, "ati", "ATI.su", nextDeparture(7, 0), { ati: { vat: q.vat, approximated: q.approximated, demo: q.demo, trucks: q.trucks } })];
+}
+
 /** All options for a cargo, best first by the chosen order, with cheapest / fastest / optimal marked. */
 export async function searchFreight(c: Cargo, sort: "optimal" | "cheap" | "fast" = "optimal") {
   const rates = await getRates();
-  const all = [...(await platformQuotes(c, rates)), ...demoQuotes(c)];
+  const [platform, ati] = await Promise.all([platformQuotes(c, rates), atiQuotes(c, rates)]);
+  const all = [...platform, ...ati, ...demoQuotes(c)];
   // One option per route and carrier.
   const seen = new Set<string>();
   const list = all.filter((x) => (seen.has(x.id) ? false : (seen.add(x.id), true)));

@@ -1479,7 +1479,8 @@
     "status": {
       "connected": "connectée",
       "demo": "démo",
-      "planned": "prévue"
+      "planned": "prévue",
+      "test": "mode test"
     },
     "badges": {
       "cheapest": "La moins chère",
@@ -1502,6 +1503,16 @@
       "lines": "API des compagnies maritimes (tarifs spot)",
       "rzd": "Services fret RZD",
       "port-spb": "Port partenaire, Saint-Pétersbourg"
-    }
+    },
+    "atiSource": "tarif du marché ATI.su",
+    "atiVat": {
+      "without": "HT",
+      "with": "TTC",
+      "cash": "espèces"
+    },
+    "atiTrucks": "{n} camions",
+    "atiApprox": "tarif d'itinéraires similaires",
+    "atiDemo": "réponse de test ATI",
+    "atiFind": "Trouver un transporteur sur ATI.su"
   }
 }

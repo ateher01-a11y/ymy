@@ -1479,7 +1479,8 @@
     "status": {
       "connected": "collegata",
       "demo": "demo",
-      "planned": "prevista"
+      "planned": "prevista",
+      "test": "modalità test"
     },
     "badges": {
       "cheapest": "La più economica",
@@ -1502,6 +1503,16 @@
       "lines": "API delle compagnie marittime (tariffe spot)",
       "rzd": "Servizi merci RZD",
       "port-spb": "Porto partner, San Pietroburgo"
-    }
+    },
+    "atiSource": "tariffa di mercato ATI.su",
+    "atiVat": {
+      "without": "IVA esclusa",
+      "with": "IVA inclusa",
+      "cash": "contanti"
+    },
+    "atiTrucks": "{n} camion",
+    "atiApprox": "tariffa da tratte simili",
+    "atiDemo": "risposta di test ATI",
+    "atiFind": "Trova un vettore su ATI.su"
   }
 }
