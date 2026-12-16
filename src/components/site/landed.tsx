@@ -7,6 +7,7 @@ import { getRateCard } from "@/lib/rate-card";
 import { setDestination } from "@/app/actions/destination";
 import { AutoSubmitSelect } from "@/components/auto-submit-select";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { QTY_UNITS, lotFor, type Lot, type Supply, type Want } from "@/lib/lot";
 
 /** Cities and ports grouped by country, countries in alphabetical order of the page language. */
 export function CityOptions({ lang }: { lang: Locale }) {
@@ -84,13 +85,14 @@ export async function LandedLine({ p, price, lang, dict, to }: { p: Priced; pric
 }
 
 /** Buy box block of the product page: producer price, delivery to the buyer's city, landed price and transit time. */
-export async function LandedBox({ p, price, incoterm, moq, lang, dict }: { p: Priced; price: number; incoterm: string; moq: number; lang: Locale; dict: Dictionary }) {
+export async function LandedBox({ p, price, incoterm, moq, lang, dict, want, self }: { p: Priced & Parameters<typeof lotFor>[0]; price: number; incoterm: string; moq: number; lang: Locale; dict: Dictionary; want?: Want | null; self?: string }) {
   const l = dict.site.landed;
   const dest = await getDestination();
-  const e = dest ? await landedEstimate(p) : null;
+  const lot = want ? lotFor(p, want) : null;
+  const e = dest ? await landedEstimate(p, undefined, lot?.qty) : null;
   const from = shipFromCity(p);
   const kg = unitKg(p.unit, p.unitWeightKg);
-  const tonnes = kg ? Math.max(0.01, Math.round((kg * moq) / 10) / 100) : 1;
+  const tonnes = kg ? Math.max(0.01, Math.round((kg * (lot?.qty ?? moq)) / 10) / 100) : 1;
   const compare = from ? `/${lang}/freight?from=${from.id}${dest ? `&to=${dest.id}` : ""}&w=${tonnes}` : null;
   return (
     <div className="border border-emerald-600/40 bg-emerald-50/50 px-4 py-3 text-sm" data-testid="landed-box">
@@ -104,9 +106,18 @@ export async function LandedBox({ p, price, incoterm, moq, lang, dict }: { p: Pr
         <noscript><button className="underline">OK</button></noscript>
       </form>
       <ShipFrom p={p} lang={lang} dict={dict} className="mt-2" />
+      {self && (
+        <form action={self} className="mt-3 flex flex-wrap items-center gap-2" data-testid="lot-form">
+          <span className="font-medium">{dict.lot.qty}</span>
+          <QtyFields want={want ?? null} unit={p.unit} dict={dict} />
+          <button className="border border-brand px-3 py-1 text-brand hover:bg-brand hover:text-white">{dict.lot.recalc}</button>
+        </form>
+      )}
+      {want && !lot && <p className="mt-2 text-xs text-amber-700" data-testid="lot-noconv">{dict.lot.noConvert.replace("{unit}", unitLabel(want.unit === "auto" ? p.unit : want.unit, dict))}</p>}
+      {lot && <LotLine p={p} lot={lot} e={e} lang={lang} dict={dict} big />}
       {!dest && <p className="mt-2 text-xs text-muted">{l.chooseHint}</p>}
       {dest && !e && <p className="mt-2 text-xs text-muted">{l.onRequest.replace("{city}", cityName(dest, lang))}</p>}
-      {e && (
+      {e && !lot && (
         <dl className="mt-3 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1">
           <dt className="text-muted">{l.atProducer} ({incoterm})</dt><dd className="text-end">{formatMoney(price, p.currency, lang)} / {p.unit}</dd>
           <dt className="text-muted">{l.delivery} · {modeLabel(e, dict)} · {l.km.replace("{n}", String(e.distance))}</dt><dd className="text-end">+ {formatMoney(e.perUnit, p.currency, lang)}</dd>
@@ -130,7 +141,7 @@ export function legText(leg: CalcLeg, lang: Locale, dict: Dictionary) {
   const c = dict.site.landed.calc;
   const head = `${cityName(leg.from, lang)} → ${cityName(leg.to, lang)} · ${dict.site.landed.km.replace("{n}", fmtN(leg.km, lang, 0))} · ${dict.site.landed.modes[leg.mode]}`;
   const tpl = leg.basis === "offer" ? c.offer.replace("{name}", leg.carrier ?? "") : leg.basis === "container" ? c.byContainer : leg.basis === "volume" ? c.byVolume : c.byWeight;
-  const body = tpl.replace("{rate}", fmtN(leg.rate, lang)).replace("{n}", fmtN(leg.chargeable, lang, 3)).replace("{km}", fmtN(leg.km, lang, 0));
+  const body = tpl.replace("{rate}", fmtN(leg.rate, lang)).replace("{n}", fmtN(leg.chargeable, lang, 3)).replace("{km}", fmtN(leg.km, lang, 0)) + (leg.bulk ? ` (${c.bulk})` : "");
   const extra = [leg.fixedRub > 0 ? `${c.fixed} ${rub(leg.fixedRub, lang)}` : "", leg.handlingRub > 0 ? `${c.handling} ${rub(leg.handlingRub, lang)}` : ""].filter(Boolean).join(" + ");
   return { head, body: extra ? `${body} + ${extra}` : body, total: rub(leg.rub, lang) };
 }
@@ -139,7 +150,7 @@ export function legText(leg: CalcLeg, lang: Locale, dict: Dictionary) {
 export async function CalcBreakdown({ e, unit, lang, dict }: { e: Estimate; unit: string; lang: Locale; dict: Dictionary }) {
   const c = dict.site.landed.calc;
   const { scenario } = await getRateCard();
-  const lot = c.lot.replace("{qty}", fmtN(e.lot.qty, lang, 3)).replace("{unit}", unit).replace("{t}", fmtN(e.lot.tons, lang, 3)) + (e.lot.m3 ? c.lotM3.replace("{n}", fmtN(e.lot.m3, lang, 2)) : "");
+  const lot = (e.lot.asked ? c.lotAsked : c.lot).replace("{qty}", fmtN(e.lot.qty, lang, 3)).replace("{unit}", unit).replace("{t}", fmtN(e.lot.tons, lang, 3)) + (e.lot.m3 ? c.lotM3.replace("{n}", fmtN(e.lot.m3, lang, 2)) : "");
   return (
     <details className="mt-3 border-t border-dashed border-emerald-600/40 pt-2 text-xs" data-testid="calc-breakdown" open>
       <summary className="cursor-pointer font-medium text-emerald-800">{c.how}</summary>
@@ -208,4 +219,64 @@ export async function CalcTable({ rows, offset, city, lang, dict }: { rows: Calc
       </table>
     </div>
   );
+}
+
+export function unitLabel(u: string, dict: Dictionary) {
+  return (dict.lot.units as Record<string, string>)[u] ?? u;
+}
+
+/** Quantity and unit inputs for search and the buy box: "50 000" + "t". */
+export function QtyFields({ want, unit, dict, className = "" }: { want: Want | null; unit?: string; dict: Dictionary; className?: string }) {
+  return (
+    <span className={`inline-flex ${className}`}>
+      <input name="qty" type="number" min={0} step="any" defaultValue={want?.qty} placeholder={dict.lot.qtyPlaceholder} aria-label={dict.lot.qty} className="w-32 border border-blue-300 bg-white px-2 py-1" data-testid="qty-input" />
+      <select name="qu" defaultValue={want && want.unit !== "auto" ? want.unit : unit ?? ""} aria-label={dict.lot.unit} className="border border-s-0 border-blue-300 bg-white px-1 py-1" data-testid="qty-unit">
+        {!unit && <option value="">{dict.lot.unitAuto}</option>}
+        {QTY_UNITS.map((u) => <option key={u} value={u}>{unitLabel(u, dict)}</option>)}
+      </select>
+    </span>
+  );
+}
+
+function supplyText(s: Supply, dict: Dictionary) {
+  const x = dict.lot;
+  if (s.kind === "stock") return { text: x.supplyStock, tone: "text-emerald-700" };
+  if (s.kind === "months") return { text: x.supplyMonths.replace("{n}", String(s.months)), tone: s.months > 3 ? "text-amber-700" : "text-slate-700" };
+  if (s.kind === "scaleUp") return { text: x.supplyScale.replace("{n}", String(s.months)), tone: "text-amber-700" };
+  return { text: x.supplyUnknown, tone: "text-muted" };
+}
+
+/** The buyer's lot on a tile or in the buy box: goods, delivery for the whole lot, total, per unit and supply time. */
+export function LotLine({ p, lot, e, lang, dict, big = false }: { p: { unit: string; currency: string }; lot: Lot; e: Estimate | null; lang: Locale; dict: Dictionary; big?: boolean }) {
+  const x = dict.lot;
+  const u = unitLabel(p.unit, dict);
+  const want = lot.want.unit === "auto" || lot.want.unit === p.unit ? null : `${fmtN(lot.want.qty, lang)} ${unitLabel(lot.want.unit, dict)}`;
+  const head = x.forLot.replace("{qty}", `${fmtN(lot.qty, lang, 3)} ${u}`) + (want ? ` (${want})` : "") + (lot.tons != null && p.unit !== "t" ? ` · ${x.tons.replace("{n}", fmtN(lot.tons, lang, 2))}` : "");
+  const delivery = e ? convertSafe(e) : null;
+  const total = lot.goods + (delivery ?? 0);
+  const sup = supplyText(lot.supply, dict);
+  const row = "flex justify-between gap-2";
+  return (
+    <div className={`mt-1.5 border-t border-dashed border-line pt-1.5 ${big ? "text-sm" : "text-xs"}`} data-testid="lot">
+      <div className="font-medium text-slate-800" data-testid="lot-head">{head}</div>
+      {lot.belowMoq && <div className="text-amber-700" data-testid="lot-moq">{x.belowMoq.replace("{n}", `${fmtN(lot.moq, lang, 3)} ${u}`)}</div>}
+      <div className={row}><span className="text-muted">{x.goods} · {formatMoney(lot.unitPrice, p.currency, lang)}/{u}</span><span>{formatMoney(lot.goods, p.currency, lang)}</span></div>
+      {e ? (
+        <div className={row} data-testid="lot-delivery">
+          <span className="text-muted">{x.delivery.replace("{city}", cityName(e.city, lang))} · {e.legs.map((l) => dict.site.landed.modes[l.mode]).join(" → ")} · {dict.site.landed.days.replace("{n}", String(e.days))}</span>
+          <span>{formatMoney(delivery!, p.currency, lang)}</span>
+        </div>
+      ) : (
+        <div className="text-muted">{x.noDelivery}</div>
+      )}
+      <div className={`${row} font-semibold`}><span>{x.total}</span><b className={`${big ? "text-lg" : "text-[15px]"} text-emerald-700`} data-testid="lot-total">{formatMoney(total, p.currency, lang)}</b></div>
+      <div className="text-end text-muted" data-testid="lot-per-unit">{x.perUnit.replace("{price}", formatMoney(total / lot.qty, p.currency, lang)).replace("{unit}", u)}</div>
+      <div className={sup.tone} data-testid="lot-supply">{sup.text}</div>
+    </div>
+  );
+}
+
+/** Delivery of the whole lot in the product currency (perUnit × qty keeps the conversion done by the estimate). */
+function convertSafe(e: Estimate) {
+  return e.perUnit * e.lot.qty;
 }

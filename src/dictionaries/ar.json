@@ -662,7 +662,12 @@
         "railPerTeuKm": "السكك، ₽ لكل TEU·كم",
         "railFixedPerTeu": "السكك، ثابت ₽/TEU",
         "roadPerTeuKm": "الشاحنة، ₽ لكل TEU·كم",
-        "roadFixedPerTeu": "الشاحنة، ثابت ₽/TEU"
+        "roadFixedPerTeu": "الشاحنة، ثابت ₽/TEU",
+        "bulkTons": "Bulk from, t",
+        "bulkFactor": "Bulk factor",
+        "maxTons": "Max lot, t (0 = no limit)",
+        "tonsPerDay": "Loading, t/day",
+        "portBulkPerTon": "Port, bulk ₽ per t (each end)"
       },
       "handling": "المناولة (تحميل + تفريغ)",
       "container": "الحاويات (20 قدماً، TEU)",
@@ -1083,7 +1088,9 @@
         "unitM3": "₽/م³·كم",
         "unitTeu": "₽/TEU·كم",
         "tons": "{n} طن",
-        "noCalc": "لا حساب: لم يُحدد وزن الوحدة أو لا يوجد مسار"
+        "noCalc": "لا حساب: لم يُحدد وزن الوحدة أو لا يوجد مسار",
+        "bulk": "سعر الجملة",
+        "lotAsked": "دفعة الحساب: كميتك {qty} {unit} = {t} طن"
       }
     }
   },
@@ -1668,5 +1675,37 @@
     "apply": "عرض",
     "shown": "عرض {from}–{to} من {n}",
     "perPage": "لكل صفحة"
+  },
+  "lot": {
+    "qty": "الكمية",
+    "qtyPlaceholder": "مثلًا 50 000",
+    "unit": "الوحدة",
+    "unitAuto": "وحدات المنتج",
+    "recalc": "أعد الحساب",
+    "noConvert": "لا يمكن تحويل هذا المنتج إلى «{unit}»: لا يوجد وزن أو حجم للوحدة.",
+    "forLot": "مقابل {qty}",
+    "tons": "{n} طن",
+    "belowMoq": "الحد الأدنى للطلب {n} — حُسب عليه",
+    "goods": "البضاعة",
+    "delivery": "التوصيل إلى {city}",
+    "noDelivery": "اختر مدينة التوصيل لحساب الشحن لهذه الكمية",
+    "total": "الإجمالي مع التوصيل",
+    "perUnit": "{price} لكل 1 {unit}",
+    "supplyStock": "الكمية متوفرة في المخزون",
+    "supplyMonths": "التوريد ≈ {n} شهر بالطاقة الحالية",
+    "supplyScale": "≈ {n} شهر مع زيادة الطاقة",
+    "supplyUnknown": "مدة التوريد عند الطلب",
+    "hidden": "مخفي: {n} منتجات لا يمكن تحويلها إلى «{unit}» (بلا وزن أو حجم)",
+    "hint": "السعر والتوصيل محسوبان للكمية كاملة: 1 طن و50 000 طن تستخدم نقلًا ومناولة وأسعار جملة مختلفة.",
+    "sortTotal": "الأرخص للكمية كاملة",
+    "units": {
+      "t": "طن",
+      "kg": "كغ",
+      "pcs": "قطعة",
+      "m3": "م³",
+      "m2": "م²",
+      "m": "م",
+      "set": "طقم"
+    }
   }
 }

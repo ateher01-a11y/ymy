@@ -6,8 +6,8 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 
 const card = "rounded-lg border border-slate-200 bg-white p-4";
 const num = "w-24 rounded border border-slate-300 px-2 py-1 text-end text-sm";
-const MODE_KEYS: (keyof ModeRate)[] = ["perTonKm", "perM3Km", "fixedPerTon", "minTons", "kmPerDay", "extraDays"];
-const HANDLING_KEYS: (keyof Handling)[] = ["portPerTon", "portPerTeu", "railPerTon", "railPerTeu", "airPerTon"];
+const MODE_KEYS: (keyof ModeRate)[] = ["perTonKm", "perM3Km", "fixedPerTon", "minTons", "kmPerDay", "extraDays", "bulkTons", "bulkFactor", "maxTons", "tonsPerDay"];
+const HANDLING_KEYS: (keyof Handling)[] = ["portPerTon", "portPerTeu", "railPerTon", "railPerTeu", "airPerTon", "portBulkPerTon"];
 const CONTAINER_KEYS: (keyof ContainerRate)[] = ["teuTons", "teuM3", "seaPerTeuKm", "seaFixedPerTeu", "railPerTeuKm", "railFixedPerTeu", "roadPerTeuKm", "roadFixedPerTeu"];
 
 /** Admin → Test rates: the rate card, market scenario and test carriers' trips. */

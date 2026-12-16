@@ -662,7 +662,12 @@
         "railPerTeuKm": "铁路，₽/TEU·公里",
         "railFixedPerTeu": "铁路，固定 ₽/TEU",
         "roadPerTeuKm": "拖车，₽/TEU·公里",
-        "roadFixedPerTeu": "拖车，固定 ₽/TEU"
+        "roadFixedPerTeu": "拖车，固定 ₽/TEU",
+        "bulkTons": "Bulk from, t",
+        "bulkFactor": "Bulk factor",
+        "maxTons": "Max lot, t (0 = no limit)",
+        "tonsPerDay": "Loading, t/day",
+        "portBulkPerTon": "Port, bulk ₽ per t (each end)"
       },
       "handling": "中转装卸（装货 + 卸货）",
       "container": "集装箱（20 英尺，TEU）",
@@ -1083,7 +1088,9 @@
         "unitM3": "₽/m³·公里",
         "unitTeu": "₽/TEU·公里",
         "tons": "{n} 吨",
-        "noCalc": "无法计算：未填写单位重量或无可用路线"
+        "noCalc": "无法计算：未填写单位重量或无可用路线",
+        "bulk": "大宗费率",
+        "lotAsked": "计算批量：您的数量 {qty} {unit} = {t} 吨"
       }
     }
   },
@@ -1668,5 +1675,37 @@
     "apply": "显示",
     "shown": "显示第 {from}–{to} 项，共 {n} 项",
     "perPage": "每页"
+  },
+  "lot": {
+    "qty": "数量",
+    "qtyPlaceholder": "例如 50 000",
+    "unit": "单位",
+    "unitAuto": "按商品单位",
+    "recalc": "重新计算",
+    "noConvert": "该商品无法换算为“{unit}”：未填写单位重量或体积。",
+    "forLot": "{qty} 的报价",
+    "tons": "{n} 吨",
+    "belowMoq": "最小起订量 {n}——按此计算",
+    "goods": "货款",
+    "delivery": "运至{city}",
+    "noDelivery": "选择收货城市以计算该数量的物流",
+    "total": "含运费合计",
+    "perUnit": "每 1 {unit} {price}",
+    "supplyStock": "现货充足",
+    "supplyMonths": "按当前产能约 {n} 个月供货",
+    "supplyScale": "扩产后约 {n} 个月",
+    "supplyUnknown": "供货期面议",
+    "hidden": "已隐藏 {n} 个无法换算为“{unit}”的商品（缺少单位重量或体积）",
+    "hint": "价格和运费按总量计算：1 吨与 50 000 吨所用运输方式、转运和大宗费率不同。",
+    "sortTotal": "总量最便宜",
+    "units": {
+      "t": "吨",
+      "kg": "千克",
+      "pcs": "件",
+      "m3": "立方米",
+      "m2": "平方米",
+      "m": "米",
+      "set": "套"
+    }
   }
 }

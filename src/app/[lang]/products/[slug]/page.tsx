@@ -15,6 +15,7 @@ import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile"
 import { Stars, flag } from "@/components/site/blocks";
 import { SupplierTerms } from "@/components/site/supplier-terms";
 import { LandedBox } from "@/components/site/landed";
+import { parseWant, toProductUnits } from "@/lib/lot";
 import { CapacityRows, CountryProduction } from "@/components/site/production";
 
 type Params = PageProps<"/[lang]/products/[slug]">["params"];
@@ -38,6 +39,8 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
   if (!hasLocale(lang)) notFound();
   const [dict, p, user, rates, sp] = await Promise.all([getDictionary(lang), getProductBySlug(decodeURIComponent(slug)), getCurrentUser(), getRates(), searchParams]);
   if (!p) notFound();
+  const want = parseWant(sp.qty, sp.qu);
+  const wantUnits = want ? (() => { const u = toProductUnits(want, p); return u == null ? null : Math.max(u, Number(p.moq)); })() : null;
   const isOwner = !!user?.memberships.some((m) => m.companyId === p.companyId);
   if (!p.published && !isOwner) notFound();
   const [routes, favs, similar, together, best, reviews] = await Promise.all([
@@ -121,7 +124,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
 
           {p.priceTiers[0] && (
             <Suspense fallback={<div className="h-24 border border-line" />}>
-              <LandedBox p={p} price={applyPromo(Number(p.priceTiers[0].price), p)} incoterm={p.priceTiers[0].incoterm} moq={Number(p.moq)} lang={lang} dict={dict} />
+              <LandedBox p={p} price={applyPromo(Number(p.priceTiers[0].price), p)} incoterm={p.priceTiers[0].incoterm} moq={Number(p.moq)} lang={lang} dict={dict} want={want} self={`/${lang}/products/${p.slug}`} />
             </Suspense>
           )}
 
@@ -130,7 +133,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
               <form action={addToCart} data-testid="buy-form" className="flex gap-2">
                 {hidden}
                 <input type="hidden" name="go" value="cart" />
-                <input name="quantity" type="number" min={Number(p.moq)} step="any" defaultValue={Number(p.moq)} aria-label={dict.cart.quantity} className="w-32 border border-blue-300 px-3 py-3" />
+                <input name="quantity" type="number" min={Number(p.moq)} step="any" defaultValue={wantUnits ?? Number(p.moq)} aria-label={dict.cart.quantity} className="w-32 border border-blue-300 px-3 py-3" />
                 <span className="self-center text-muted">{p.unit}</span>
                 <button className="flex-1 bg-brand px-6 py-3 text-lg text-white hover:bg-[#003eff]">{x.addToCart}</button>
               </form>

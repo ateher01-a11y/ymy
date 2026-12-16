@@ -662,7 +662,12 @@
         "railPerTeuKm": "Rail, ₽ per TEU·km",
         "railFixedPerTeu": "Rail, fixed ₽/TEU",
         "roadPerTeuKm": "Truck, ₽ per TEU·km",
-        "roadFixedPerTeu": "Truck, fixed ₽/TEU"
+        "roadFixedPerTeu": "Truck, fixed ₽/TEU",
+        "bulkTons": "Bulk from, t",
+        "bulkFactor": "Bulk factor",
+        "maxTons": "Max lot, t (0 = no limit)",
+        "tonsPerDay": "Loading, t/day",
+        "portBulkPerTon": "Port, bulk ₽ per t (each end)"
       },
       "handling": "Transshipment (loading + unloading)",
       "container": "Containers (20-ft, TEU)",
@@ -1083,7 +1088,9 @@
         "unitM3": "₽/m³·km",
         "unitTeu": "₽/TEU·km",
         "tons": "{n} t",
-        "noCalc": "No calculation: no weight given for the unit or no route"
+        "noCalc": "No calculation: no weight given for the unit or no route",
+        "bulk": "bulk rate",
+        "lotAsked": "Lot for the calculation: your quantity {qty} {unit} = {t} t"
       }
     }
   },
@@ -1668,5 +1675,37 @@
     "apply": "Show",
     "shown": "Showing {from}–{to} of {n}",
     "perPage": "Per page"
+  },
+  "lot": {
+    "qty": "Quantity",
+    "qtyPlaceholder": "e.g. 50,000",
+    "unit": "Unit",
+    "unitAuto": "product units",
+    "recalc": "Recalculate",
+    "noConvert": "This product can't be counted in “{unit}”: its unit has no weight or volume.",
+    "forLot": "For {qty}",
+    "tons": "{n} t",
+    "belowMoq": "Minimum order {n} — counted for it",
+    "goods": "Goods",
+    "delivery": "Delivery to {city}",
+    "noDelivery": "Choose a delivery city to price logistics for this quantity",
+    "total": "Total with delivery",
+    "perUnit": "{price} per 1 {unit}",
+    "supplyStock": "The quantity is in stock",
+    "supplyMonths": "Supply ≈ {n} mo. at current capacity",
+    "supplyScale": "≈ {n} mo. with scaled-up capacity",
+    "supplyUnknown": "Supply time on request",
+    "hidden": "Hidden: {n} products can't be counted in “{unit}” (no unit weight or volume)",
+    "hint": "Price and delivery are counted for the whole quantity: 1 t and 50,000 t use different transport, transshipment and bulk rates.",
+    "sortTotal": "Cheapest for the whole quantity",
+    "units": {
+      "t": "t",
+      "kg": "kg",
+      "pcs": "pcs",
+      "m3": "m³",
+      "m2": "m²",
+      "m": "m",
+      "set": "set"
+    }
   }
 }
