@@ -62,6 +62,13 @@ enum BidStatus {
   LOST
 }
 
+enum BookingStatus {
+  REQUESTED
+  CONFIRMED
+  DECLINED
+  CANCELLED
+}
+
 enum DealStatus {
   NEGOTIATION
   CONTRACT
@@ -98,6 +105,7 @@ model Company {
   rfqs            Rfq[]            @relation("RfqBuyer")
   bids            Bid[]
   logisticsOffers LogisticsOffer[]
+  bookings        SpaceBooking[]
   dealsAsBuyer    Deal[]           @relation("DealBuyer")
   dealsAsSeller   Deal[]           @relation("DealSeller")
 
@@ -273,9 +281,11 @@ model LogisticsOffer {
   hot           Boolean       @default(false)
   // Optional auction for the free space; bids accepted until this time.
   auctionEndsAt DateTime?
+  active        Boolean       @default(true)
   createdAt     DateTime      @default(now())
 
-  carrier Company @relation(fields: [carrierId], references: [id])
+  carrier  Company        @relation(fields: [carrierId], references: [id])
+  bookings SpaceBooking[]
 
   @@index([originCountry, destCountry])
   @@index([hot, departsAt])
@@ -295,10 +305,11 @@ model Deal {
   createdAt  DateTime   @default(now())
   updatedAt  DateTime   @updatedAt
 
-  bidId  String? @unique
-  rfq    Rfq?    @relation(fields: [rfqId], references: [id])
-  buyer  Company @relation("DealBuyer", fields: [buyerId], references: [id])
-  seller Company @relation("DealSeller", fields: [sellerId], references: [id])
+  bidId    String?        @unique
+  bookings SpaceBooking[]
+  rfq      Rfq?           @relation(fields: [rfqId], references: [id])
+  buyer    Company        @relation("DealBuyer", fields: [buyerId], references: [id])
+  seller   Company        @relation("DealSeller", fields: [sellerId], references: [id])
 }
 
 // Units of `quote` per 1 USD. Refreshed by a job later; seeded for now.
@@ -306,4 +317,25 @@ model CurrencyRate {
   quote     String   @id
   perUsd    Decimal  @db.Decimal(20, 8)
   updatedAt DateTime @updatedAt
+}
+
+// A shipper's request for space on a carrier's offer. In an auction the price is the shipper's bid.
+model SpaceBooking {
+  id        String        @id @default(cuid())
+  offerId   String
+  shipperId String
+  quantity  Decimal       @db.Decimal(18, 3)
+  price     Decimal       @db.Decimal(18, 2) // per capacity unit, offer currency
+  cargo     String
+  dealId    String?
+  status    BookingStatus @default(REQUESTED)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @default(now()) @updatedAt
+
+  offer   LogisticsOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  shipper Company        @relation(fields: [shipperId], references: [id])
+  deal    Deal?          @relation(fields: [dealId], references: [id], onDelete: SetNull)
+
+  @@index([offerId])
+  @@index([shipperId])
 }

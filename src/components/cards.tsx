@@ -90,7 +90,7 @@ export function OfferCard({ o, lang, dict }: { o: OfferWithCarrier; lang: Locale
         {o.hot && <span className="rounded bg-orange-100 px-1.5 py-0.5 font-semibold text-orange-700">🔥 {dict.logistics.hot}</span>}
       </div>
       <h3 className="mt-2 font-semibold">
-        {o.origin} → {o.destination}
+        <a href={`/${lang}/logistics/${o.id}`} className="hover:text-blue-700 hover:underline">{o.origin} → {o.destination}</a>
       </h3>
       <div className="text-xs text-slate-500">
         {countryName(o.originCountry, lang)} → {countryName(o.destCountry, lang)}

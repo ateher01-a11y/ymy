@@ -1,30 +1,65 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
-import { getLogisticsOffers } from "@/lib/queries";
+import { countryName } from "@/lib/money";
+import { getLogisticsOffers, getRouteCountries } from "@/lib/queries";
 import { GridSkeleton, OfferCard } from "@/components/cards";
 
-export default async function LogisticsPage({ params }: PageProps<"/[lang]/logistics">) {
+export default async function LogisticsPage({ params, searchParams }: PageProps<"/[lang]/logistics">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">{dict.logistics.title}</h1>
-      <p className="mb-6 mt-1 text-slate-600">{dict.logistics.subtitle}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold">{dict.logistics.title}</h1>
+          <p className="mb-6 mt-1 text-slate-600">{dict.logistics.subtitle}</p>
+        </div>
+        <Link href={`/${lang}/logistics/new`} className="rounded-md bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800">+ {dict.logistics.publish}</Link>
+      </div>
       <Suspense fallback={<GridSkeleton />}>
-        <List lang={lang} dict={dict} />
+        <List lang={lang} dict={dict} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function List({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const offers = await getLogisticsOffers();
+async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/logistics">["searchParams"] }) {
+  const sp = await searchParams;
+  const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
+  const f = { mode: str(sp.mode), from: str(sp.from), to: str(sp.to), hotOnly: sp.hot === "1" };
+  const [offers, countries] = await Promise.all([getLogisticsOffers(f), getRouteCountries()]);
+  const l = dict.logistics;
+  const field = "rounded-md border border-slate-300 bg-white px-3 py-2 text-sm";
+  const byName = (codes: string[]) => codes.map((c) => ({ c, n: countryName(c, lang) })).sort((a, b) => a.n.localeCompare(b.n, lang));
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {offers.map((o) => <OfferCard key={o.id} o={o} lang={lang} dict={dict} />)}
-    </div>
+    <>
+      <form action={`/${lang}/logistics`} className="mb-4 flex flex-wrap items-center gap-2">
+        <select name="mode" defaultValue={f.mode ?? ""} className={field}>
+          <option value="">{l.filters.mode}</option>
+          {Object.entries(l.mode).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+        <select name="from" defaultValue={f.from ?? ""} className={field}>
+          <option value="">{l.filters.from}</option>
+          {byName(countries.from).map(({ c, n }) => <option key={c} value={c}>{n}</option>)}
+        </select>
+        <select name="to" defaultValue={f.to ?? ""} className={field}>
+          <option value="">{l.filters.to}</option>
+          {byName(countries.to).map(({ c, n }) => <option key={c} value={c}>{n}</option>)}
+        </select>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="hot" value="1" defaultChecked={f.hotOnly} /> 🔥 {l.filters.hot}</label>
+        <button className="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white">{l.filters.apply}</button>
+        {(f.mode || f.from || f.to || f.hotOnly) && <Link href={`/${lang}/logistics`} className="px-2 text-sm text-slate-600 hover:underline">{l.filters.reset}</Link>}
+      </form>
+      <p className="mb-3 text-sm text-slate-500">{l.found}: {offers.length}</p>
+      {offers.length === 0 ? <p className="text-slate-500">{l.empty}</p> : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {offers.map((o) => <OfferCard key={o.id} o={o} lang={lang} dict={dict} />)}
+        </div>
+      )}
+    </>
   );
 }

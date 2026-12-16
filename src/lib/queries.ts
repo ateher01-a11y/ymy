@@ -1,6 +1,6 @@
 import "server-only";
 import { connection } from "next/server";
-import type { Incoterm } from "@prisma/client";
+import type { Incoterm, TransportMode } from "@prisma/client";
 import { db } from "@/lib/db";
 import type { Rates } from "@/lib/money";
 
@@ -60,7 +60,7 @@ export async function getProductBySlug(slug: string) {
 export async function getRoutesFrom(country: string, take = 4) {
   await connection();
   return db.logisticsOffer.findMany({
-    where: { originCountry: country },
+    where: { originCountry: country, active: true },
     include: { carrier: true },
     orderBy: [{ hot: "desc" }, { price: "asc" }],
     take,
@@ -83,14 +83,31 @@ export async function getOpenRfqs(take?: number) {
   });
 }
 
-export async function getLogisticsOffers(opts: { hotOnly?: boolean; take?: number } = {}) {
+export type LogisticsFilter = { hotOnly?: boolean; take?: number; mode?: string; from?: string; to?: string };
+
+export async function getLogisticsOffers(opts: LogisticsFilter = {}) {
   await connection();
   return db.logisticsOffer.findMany({
-    where: opts.hotOnly ? { hot: true } : {},
+    where: {
+      active: true,
+      ...(opts.hotOnly ? { hot: true } : {}),
+      ...(opts.mode ? { mode: opts.mode as TransportMode } : {}),
+      ...(opts.from ? { originCountry: opts.from } : {}),
+      ...(opts.to ? { destCountry: opts.to } : {}),
+    },
     include: { carrier: true },
     orderBy: [{ hot: "desc" }, { departsAt: "asc" }],
     take: opts.take,
   });
+}
+
+export async function getRouteCountries() {
+  await connection();
+  const rows = await db.logisticsOffer.findMany({ where: { active: true }, select: { originCountry: true, destCountry: true } });
+  return {
+    from: [...new Set(rows.map((r) => r.originCountry))],
+    to: [...new Set(rows.map((r) => r.destCountry))],
+  };
 }
 
 export async function getStats() {
