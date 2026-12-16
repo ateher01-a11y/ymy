@@ -68,3 +68,27 @@ export async function refreshTradeStats(fd: FormData) {
   revalidatePath(`/${lang}`, "layout");
   redirect(`/${lang}/admin?tab=stats&done=${r.ok ? `ok${r.headings}-${r.rows}` : r.error === "http" ? `http${r.status}` : r.error}`);
 }
+
+/** Admin → Currencies: pull market rates now. */
+export async function refreshRates(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  const { refreshFx } = await import("@/lib/fx-refresh");
+  const r = await refreshFx(db);
+  revalidatePath(`/${lang}`, "layout");
+  redirect(`/${lang}/admin?tab=currencies&done=${r.ok ? `ok${r.updated}` : "fail"}`);
+}
+
+/** Admin → Currencies: conversion and transfer cost per currency, percent (fields spread.<CODE>). */
+export async function saveSpreads(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  for (const [k, v] of fd.entries()) {
+    if (!k.startsWith("spread.")) continue;
+    const n = Number(String(v).replace(",", "."));
+    if (!Number.isFinite(n) || n < 0 || n > 50) continue;
+    await db.currencyRate.updateMany({ where: { quote: k.slice(7) }, data: { spreadPct: n } });
+  }
+  revalidatePath(`/${lang}`, "layout");
+  redirect(`/${lang}/admin?tab=currencies&done=saved`);
+}

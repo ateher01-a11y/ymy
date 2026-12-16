@@ -598,7 +598,8 @@
       "faq": "Fragen und Antworten",
       "inquiries": "Anfragen",
       "rates": "Testtarife",
-      "stats": "Statistik"
+      "stats": "Statistik",
+      "currencies": "Währungen"
     },
     "stats": {
       "companies": "Unternehmen",
@@ -702,6 +703,21 @@
       "noKey": "No COMTRADE_API_KEY — nothing was loaded.",
       "empty": "The API answered but returned no data.",
       "failed": "UN Comtrade API error (code {code})."
+    },
+    "currencies": {
+      "intro": "Rates come from the currency market (forex, pairs to USD) daily. On top, each currency has its own conversion cost in %: bank spread, currency control, the real settlement rate of foreign trade (higher than the exchange rate for RUB, KZT, BYN). A payment between currencies A and B costs: % of A + % of B + {t}% transfer.",
+      "refresh": "Refresh rates",
+      "schedule": "Auto refresh: daily at 06:15 UTC",
+      "colCode": "Currency",
+      "colRate": "Per 1 USD",
+      "colSource": "Source",
+      "colUpdated": "Updated",
+      "colSpread": "Conversion, %",
+      "save": "Save",
+      "seed": "starting data",
+      "saved": "Saved.",
+      "loaded": "Rates updated: {n} currencies.",
+      "failed": "Could not get rates from any source."
     }
   },
   "crm": {
@@ -1725,5 +1741,10 @@
       "m": "m",
       "set": "Satz"
     }
+  },
+  "fx": {
+    "currency": "Währung",
+    "hint": "Preis in Ihrer Währung zum Marktkurs plus Umtausch und Überweisung ({p} %)",
+    "rateLine": "Kurs 1 {from} = {market} {to} (Markt) + {cost} % Umtausch und Überweisung ≈ {eff} {to}"
   }
 }

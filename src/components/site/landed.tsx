@@ -7,6 +7,8 @@ import { getRateCard } from "@/lib/rate-card";
 import { setDestination } from "@/app/actions/destination";
 import { AutoSubmitSelect } from "@/components/auto-submit-select";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { InDisplay, PairRate } from "@/components/site/fx";
+import { Suspense } from "react";
 import { QTY_UNITS, lotFor, type Lot, type Supply, type Want } from "@/lib/lot";
 
 /** Cities and ports grouped by country, countries in alphabetical order of the page language. */
@@ -80,6 +82,7 @@ export async function LandedLine({ p, price, lang, dict, to }: { p: Priced; pric
         <b className="text-[15px] text-emerald-700">{formatMoney(price + e.perUnit, p.currency, lang)}</b> <span className="text-muted">/ {p.unit}</span>
         <span className="ms-1.5 text-muted">· {l.days.replace("{n}", String(e.days))}</span>
       </div>
+      <InDisplay amount={price + e.perUnit} currency={p.currency} lang={lang} dict={dict} />
     </div>
   );
 }
@@ -123,10 +126,12 @@ export async function LandedBox({ p, price, incoterm, moq, lang, dict, want, sel
           <dt className="text-muted">{l.delivery} · {modeLabel(e, dict)} · {l.km.replace("{n}", String(e.distance))}</dt><dd className="text-end">+ {formatMoney(e.perUnit, p.currency, lang)}</dd>
           <dt className="font-medium">{l.withDelivery.replace("{city}", cityName(e.city, lang))}</dt>
           <dd className="text-end text-lg font-bold text-emerald-700" data-testid="landed-price">{formatMoney(price + e.perUnit, p.currency, lang)} / {p.unit}</dd>
+          <dd className="col-span-2 -mt-1 text-end text-xs"><InDisplay amount={price + e.perUnit} currency={p.currency} lang={lang} dict={dict} /></dd>
           <dt className="text-muted">{l.transit}</dt><dd className="text-end" data-testid="landed-days">{l.days.replace("{n}", String(e.days))}</dd>
           <dd className="col-span-2 mt-1 text-xs text-muted">{e.source === "carrier" ? l.byCarrier.replace("{name}", e.carrier ?? "") : l.byTariff}</dd>
         </dl>
       )}
+      <PairRate currency={p.currency} lang={lang} dict={dict} />
       {e && <CalcBreakdown e={e} unit={p.unit} lang={lang} dict={dict} />}
       {compare && <Link href={compare} className="mt-2 inline-block text-sm font-medium text-brand hover:underline" data-testid="compare-delivery">{dict.freight.compare} →</Link>}
     </div>
@@ -270,6 +275,7 @@ export function LotLine({ p, lot, e, lang, dict, big = false }: { p: { unit: str
         <div className="text-muted">{x.noDelivery}</div>
       )}
       <div className={`${row} font-semibold`}><span>{x.total}</span><b className={`${big ? "text-lg" : "text-[15px]"} text-emerald-700`} data-testid="lot-total">{formatMoney(total, p.currency, lang)}</b></div>
+      <div className="text-end"><Suspense fallback={null}><InDisplay amount={total} currency={p.currency} lang={lang} dict={dict} /></Suspense></div>
       <div className="text-end text-muted" data-testid="lot-per-unit">{x.perUnit.replace("{price}", formatMoney(total / lot.qty, p.currency, lang)).replace("{unit}", u)}</div>
       <div className={sup.tone} data-testid="lot-supply">{sup.text}</div>
     </div>

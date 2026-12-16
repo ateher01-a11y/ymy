@@ -7,6 +7,7 @@ import { execSync } from "node:child_process";
 import { PrismaClient } from "@prisma/client";
 import { applyDemoCapacity, applyDemoCatalog, applyDemoVolumes } from "../prisma/demo-catalog";
 import { applyStatbaseSnapshot } from "../prisma/trade-stats";
+import { refreshFx } from "../src/lib/fx-refresh";
 import { applyDemoContent, applyDemoExtras, applyDemoLots, applyDemoTerms, dictionaryFaq } from "../prisma/demo-extras";
 
 const db = new PrismaClient();
@@ -31,6 +32,8 @@ async function main() {
   if (capacity) console.log(`HS codes and capacity filled for ${capacity} products`);
   const stats = await applyStatbaseSnapshot(db);
   if (stats) console.log(`Export statistics snapshot loaded: ${stats} groups`);
+  const fx = await refreshFx(db).catch((e) => ({ ok: false, error: String(e) }));
+  console.log("Market currency rates:", JSON.stringify(fx));
   const admins = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[,\s]+/).filter(Boolean);
   if (admins.length) {
     const r = await db.user.updateMany({ where: { email: { in: admins } }, data: { isAdmin: true } });
