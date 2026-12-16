@@ -11,7 +11,11 @@
     "subtitle": "Manufacturers, suppliers, carriers and terminals in one place. Every offer comes with a delivery route and a safe payment.",
     "ctaRfq": "Post a request for supply",
     "ctaSupplier": "List your products",
-    "stats": { "products": "products", "companies": "verified companies", "routes": "logistics routes" },
+    "stats": {
+      "products": "products",
+      "companies": "verified companies",
+      "routes": "logistics routes"
+    },
     "categories": "Industries",
     "openRfqs": "Open tenders",
     "hotTrips": "Hot trips",
@@ -20,10 +24,22 @@
     "seeAll": "See all",
     "how": "How a deal works",
     "steps": [
-      { "title": "Find or request", "text": "Search the catalog or post the volume you need. Suppliers compete with their terms." },
-      { "title": "Compare the landed cost", "text": "Each offer shows goods, freight, duties and payment terms side by side." },
-      { "title": "Pay safely", "text": "Escrow, letters of credit or payment agents. The seller is paid after acceptance." },
-      { "title": "Track to the door", "text": "Sea, rail, air or road, through any port, station or airport." }
+      {
+        "title": "Find or request",
+        "text": "Search the catalog or post the volume you need. Suppliers compete with their terms."
+      },
+      {
+        "title": "Compare the landed cost",
+        "text": "Each offer shows goods, freight, duties and payment terms side by side."
+      },
+      {
+        "title": "Pay safely",
+        "text": "Escrow, letters of credit or payment agents. The seller is paid after acceptance."
+      },
+      {
+        "title": "Track to the door",
+        "text": "Sea, rail, air or road, through any port, station or airport."
+      }
     ]
   },
   "catalog": {
@@ -45,12 +61,22 @@
     "target": "Target price",
     "closes": "Closes",
     "bids": "offers",
-    "format": { "OPEN_AUCTION": "Open reverse auction", "SEALED": "Sealed quotes", "LONG_TERM": "Long-term contract" }
+    "format": {
+      "OPEN_AUCTION": "Open reverse auction",
+      "SEALED": "Sealed quotes",
+      "LONG_TERM": "Long-term contract"
+    }
   },
   "logistics": {
     "title": "Logistics",
     "subtitle": "Routes and free capacity from carriers, ports, rail stations and airports.",
-    "mode": { "SEA": "Sea", "RAIL": "Rail", "AIR": "Air", "ROAD": "Road", "MULTIMODAL": "Multimodal" },
+    "mode": {
+      "SEA": "Sea",
+      "RAIL": "Rail",
+      "AIR": "Air",
+      "ROAD": "Road",
+      "MULTIMODAL": "Multimodal"
+    },
     "departs": "Departs",
     "transit": "Transit",
     "capacity": "Free capacity",
@@ -62,5 +88,65 @@
   },
   "footer": {
     "demo": "Preview with demo data. All companies shown are fictional."
+  },
+  "auth": {
+    "registerTitle": "Register your company",
+    "registerSubtitle": "One account for your company: buy, sell, ship and take part in tenders.",
+    "loginTitle": "Sign in",
+    "company": "Company",
+    "companyName": "Company name",
+    "companyType": "Company type",
+    "types": {
+      "MANUFACTURER": "Manufacturer",
+      "SUPPLIER": "Supplier / distributor",
+      "PLATFORM": "Trading platform",
+      "CARRIER": "Carrier / forwarder",
+      "TERMINAL": "Port, station, airport, warehouse",
+      "BUYER": "Buyer"
+    },
+    "country": "Country",
+    "city": "City",
+    "regNumber": "Company registration or tax number",
+    "regHint": "For example",
+    "you": "Your account",
+    "name": "Your name",
+    "email": "Work email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "submitRegister": "Create account",
+    "submitLogin": "Sign in",
+    "haveAccount": "Already registered?",
+    "noAccount": "No account yet?",
+    "errors": {
+      "invalid": "Please check the highlighted fields.",
+      "emailTaken": "This email is already registered. Sign in instead.",
+      "badCredentials": "Wrong email or password.",
+      "unauthorized": "You don't have permission to change this company."
+    },
+    "logout": "Sign out"
+  },
+  "account": {
+    "title": "Company account",
+    "profile": "Company profile",
+    "website": "Website",
+    "description": "About the company",
+    "descriptionHint": "Saved for the current language. Switch the language to add a translation.",
+    "save": "Save",
+    "saved": "Saved",
+    "status": "Status",
+    "verified": "Verified",
+    "pending": "Verification pending",
+    "pendingHint": "We check registration documents before the company can win tenders and receive payments.",
+    "role": "Your role",
+    "publicPage": "Public company page",
+    "products": "Products",
+    "deals": "Completed deals",
+    "rating": "Rating",
+    "noRating": "No deals yet",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Administrator",
+      "member": "Member"
+    }
   }
 }

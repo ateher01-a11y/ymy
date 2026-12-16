@@ -24,7 +24,7 @@ export function ProductCard({ p, lang, dict }: { p: ProductWithRelations; lang: 
       <div className="text-xs text-slate-500">{t(p.category.name, lang)}</div>
       <h3 className="mt-1 font-semibold leading-snug">{t(p.name, lang)}</h3>
       <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-600">
-        <span>{p.company.name}</span>
+        <a href={`/${lang}/companies/${p.company.id}`} className="hover:text-blue-700 hover:underline">{p.company.name}</a>
         {p.company.verified && <VerifiedBadge label={dict.catalog.verified} />}
       </div>
       {lowest && (
