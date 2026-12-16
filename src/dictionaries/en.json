@@ -726,6 +726,14 @@
       "pending": "Not loaded yet: {list}",
       "load": "Load all remaining",
       "done": "Loaded: {list}"
+    },
+    "world": {
+      "title": "World commodity prices",
+      "intro": "Monthly average prices of {n} exchange-traded commodities from the World Bank summary (Pink Sheet), no key. Refreshed automatically on the 5th of every month.",
+      "status": "Last load: {date}, status {status}, last month {month}, commodities {n}.",
+      "refresh": "Refresh now",
+      "done": "Commodities loaded: {n}, last month {month}",
+      "failed": "Refresh failed: {error}"
     }
   },
   "crm": {
@@ -964,7 +972,8 @@
       "orders": "My orders",
       "auction": "Auction",
       "logistics": "Logistics",
-      "menu": "Menu"
+      "menu": "Menu",
+      "exchanges": "Exchanges"
     },
     "tiles": {
       "promos": {
@@ -1776,6 +1785,78 @@
       "EAEU": "EAEU",
       "GCC": "GCC",
       "MERCOSUR": "Mercosur"
+    }
+  },
+  "world": {
+    "title": "World exchange price",
+    "bench": "Benchmark",
+    "basis": "Basis",
+    "exchanges": "Exchanges",
+    "last": "World price, {month}",
+    "perUnit": "World price per 1 {unit}",
+    "avg12": "12-month average",
+    "range12": "12-month low–high",
+    "mom": "Month",
+    "yoy": "Year",
+    "tileBelow": "{p} below world price",
+    "tileAbove": "{p} above world price",
+    "tileLevel": "at world price level",
+    "verdictBelow": "Seller's price is {p} below the world price",
+    "verdictAbove": "Seller's price is {p} above the world price",
+    "verdictLevel": "Seller's price is at the world level (±5%)",
+    "note": "World price is the monthly average from the World Bank (Pink Sheet), which collects quotes of the leading exchanges and markets. Basis and grade may differ from the seller's terms ({incoterm}), so the comparison is indicative.",
+    "source": "Source: {source}.",
+    "all": "All exchanges and world prices",
+    "units": {
+      "bbl": "bbl",
+      "t": "t",
+      "kg": "kg",
+      "mmbtu": "MMBtu",
+      "oz": "troy oz",
+      "m3": "m³"
+    },
+    "groups": {
+      "energy": "Energy",
+      "metals": "Metals and ore",
+      "agri": "Agricultural goods and food",
+      "fertilizers": "Fertilizers",
+      "wood": "Timber"
+    },
+    "filter": "Against world price",
+    "filterAny": "Any",
+    "optBelow": "Below world price",
+    "optLevel": "At world level",
+    "optAbove": "Above world price",
+    "sortWorld": "Cheapest vs world first",
+    "benchFilter": "Exchange commodity: {name}",
+    "page": {
+      "title": "World commodity exchanges and prices",
+      "intro": "World raw material prices the portal compares sellers' prices with, and the commodity exchanges where these prices are made. For every exchange-traded product the card shows whether the seller asks more or less than the world price.",
+      "benchTitle": "World commodity prices",
+      "updated": "Prices for {month} · Source: {source}.",
+      "empty": "World prices are not loaded yet.",
+      "colName": "Commodity",
+      "colPrice": "Price",
+      "goods": "Products",
+      "exchTitle": "Commodity exchanges of the world",
+      "exchIntro": "{n} exchanges and markets. Prices currently come from the World Bank summary; direct exchange feeds are planned (many need a market data licence).",
+      "regions": {
+        "europe": "Europe",
+        "americas": "Americas",
+        "asia": "Asia",
+        "cis": "Russia and CIS",
+        "mena": "Middle East and Turkey",
+        "africa": "Africa"
+      },
+      "data": {
+        "free": "Trading results free on the website",
+        "api": "API by subscription",
+        "licensed": "Data under licence"
+      },
+      "status": {
+        "benchmark": "Prices already used (via the World Bank)",
+        "planned": "Direct feed planned"
+      }
     }
   }
 }

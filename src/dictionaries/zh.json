@@ -726,6 +726,14 @@
       "pending": "Not loaded yet: {list}",
       "load": "加载全部剩余",
       "done": "Loaded: {list}"
+    },
+    "world": {
+      "title": "全球大宗商品价格",
+      "intro": "来自世界银行汇总（Pink Sheet）的 {n} 种交易所商品月均价，无需密钥。每月 5 日自动更新。",
+      "status": "上次加载：{date}，状态 {status}，最新月份 {month}，商品 {n} 种。",
+      "refresh": "立即更新",
+      "done": "已加载商品：{n}，最新月份 {month}",
+      "failed": "更新失败：{error}"
     }
   },
   "crm": {
@@ -964,7 +972,8 @@
       "orders": "我的订单",
       "auction": "拍卖",
       "logistics": "物流",
-      "menu": "菜单"
+      "menu": "菜单",
+      "exchanges": "交易所"
     },
     "tiles": {
       "promos": {
@@ -1776,6 +1785,78 @@
       "EAEU": "欧亚经济联盟",
       "GCC": "海合会",
       "MERCOSUR": "南共市"
+    }
+  },
+  "world": {
+    "title": "全球交易所价格",
+    "bench": "基准",
+    "basis": "基差",
+    "exchanges": "交易所",
+    "last": "{month}世界价格",
+    "perUnit": "每 1 {unit} 世界价格",
+    "avg12": "12 个月均价",
+    "range12": "12 个月最低–最高",
+    "mom": "月变化",
+    "yoy": "年变化",
+    "tileBelow": "低于世界价格 {p}",
+    "tileAbove": "高于世界价格 {p}",
+    "tileLevel": "与世界价格持平",
+    "verdictBelow": "卖方价格低于世界价格 {p}",
+    "verdictAbove": "卖方价格高于世界价格 {p}",
+    "verdictLevel": "卖方价格与世界水平持平（±5%）",
+    "note": "世界价格为世界银行（Pink Sheet）月均价，汇集主要交易所和市场的报价。基差和品级可能与卖方条件（{incoterm}）不同，因此比较仅供参考。",
+    "source": "来源：{source}。",
+    "all": "全部交易所和世界价格",
+    "units": {
+      "bbl": "桶",
+      "t": "吨",
+      "kg": "千克",
+      "mmbtu": "MMBtu",
+      "oz": "金衡盎司",
+      "m3": "立方米"
+    },
+    "groups": {
+      "energy": "能源",
+      "metals": "金属和矿石",
+      "agri": "农产品和食品",
+      "fertilizers": "化肥",
+      "wood": "木材"
+    },
+    "filter": "相对世界价格",
+    "filterAny": "任意",
+    "optBelow": "低于世界价格",
+    "optLevel": "与世界持平",
+    "optAbove": "高于世界价格",
+    "sortWorld": "先显示低于世界价格的",
+    "benchFilter": "交易所商品：{name}",
+    "page": {
+      "title": "全球商品交易所与价格",
+      "intro": "门户用来比较卖方价格的全球原材料价格，以及形成这些价格的全球商品交易所。每个交易所商品的卡片都会显示卖方报价高于还是低于世界价格。",
+      "benchTitle": "全球大宗商品价格",
+      "updated": "{month}价格。来源：{source}。",
+      "empty": "世界价格尚未加载。",
+      "colName": "商品",
+      "colPrice": "价格",
+      "goods": "商品",
+      "exchTitle": "全球商品交易所",
+      "exchIntro": "{n} 个交易所和市场。目前价格来自世界银行汇总；计划直接接入交易所行情（许多需要数据许可）。",
+      "regions": {
+        "europe": "欧洲",
+        "americas": "美洲",
+        "asia": "亚洲",
+        "cis": "俄罗斯和独联体",
+        "mena": "中东和土耳其",
+        "africa": "非洲"
+      },
+      "data": {
+        "free": "交易结果在网站免费公布",
+        "api": "订阅 API",
+        "licensed": "需数据许可"
+      },
+      "status": {
+        "benchmark": "价格已用于计算（经世界银行）",
+        "planned": "计划直接接入"
+      }
     }
   }
 }

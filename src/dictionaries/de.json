@@ -726,6 +726,14 @@
       "pending": "Not loaded yet: {list}",
       "load": "Alle restlichen laden",
       "done": "Loaded: {list}"
+    },
+    "world": {
+      "title": "Weltrohstoffpreise",
+      "intro": "Monatsdurchschnittspreise von {n} Börsenwaren aus der Weltbank-Übersicht (Pink Sheet), ohne Schlüssel. Automatische Aktualisierung am 5. jedes Monats.",
+      "status": "Letzter Abruf: {date}, Status {status}, letzter Monat {month}, Waren {n}.",
+      "refresh": "Jetzt aktualisieren",
+      "done": "Geladene Waren: {n}, letzter Monat {month}",
+      "failed": "Aktualisierung fehlgeschlagen: {error}"
     }
   },
   "crm": {
@@ -964,7 +972,8 @@
       "orders": "Meine Bestellungen",
       "auction": "Auktion",
       "logistics": "Logistik",
-      "menu": "Menü"
+      "menu": "Menü",
+      "exchanges": "Börsen"
     },
     "tiles": {
       "promos": {
@@ -1776,6 +1785,78 @@
       "EAEU": "EAWU",
       "GCC": "GCC",
       "MERCOSUR": "Mercosur"
+    }
+  },
+  "world": {
+    "title": "Weltbörsenpreis",
+    "bench": "Referenz",
+    "basis": "Basis",
+    "exchanges": "Börsen",
+    "last": "Weltpreis {month}",
+    "perUnit": "Weltpreis je 1 {unit}",
+    "avg12": "12-Monats-Durchschnitt",
+    "range12": "12-Monats-Tief–Hoch",
+    "mom": "Monat",
+    "yoy": "Jahr",
+    "tileBelow": "{p} unter Weltpreis",
+    "tileAbove": "{p} über Weltpreis",
+    "tileLevel": "auf Weltpreisniveau",
+    "verdictBelow": "Verkäuferpreis liegt {p} unter dem Weltpreis",
+    "verdictAbove": "Verkäuferpreis liegt {p} über dem Weltpreis",
+    "verdictLevel": "Verkäuferpreis auf Weltniveau (±5 %)",
+    "note": "Der Weltpreis ist der Monatsdurchschnitt der Weltbank (Pink Sheet), die Notierungen der führenden Börsen und Märkte sammelt. Basis und Qualität können von den Bedingungen des Verkäufers ({incoterm}) abweichen, daher ist der Vergleich ein Richtwert.",
+    "source": "Quelle: {source}.",
+    "all": "Alle Börsen und Weltpreise",
+    "units": {
+      "bbl": "bbl",
+      "t": "t",
+      "kg": "kg",
+      "mmbtu": "MMBtu",
+      "oz": "Feinunze",
+      "m3": "m³"
+    },
+    "groups": {
+      "energy": "Energie",
+      "metals": "Metalle und Erz",
+      "agri": "Agrargüter und Lebensmittel",
+      "fertilizers": "Düngemittel",
+      "wood": "Holz"
+    },
+    "filter": "Gegenüber Weltpreis",
+    "filterAny": "Beliebig",
+    "optBelow": "Unter Weltpreis",
+    "optLevel": "Auf Weltniveau",
+    "optAbove": "Über Weltpreis",
+    "sortWorld": "Zuerst günstiger als Weltpreis",
+    "benchFilter": "Börsenware: {name}",
+    "page": {
+      "title": "Weltweite Rohstoffbörsen und Preise",
+      "intro": "Weltrohstoffpreise, mit denen das Portal die Preise der Verkäufer vergleicht, und die Rohstoffbörsen, an denen diese Preise entstehen. Bei jeder Börsenware zeigt die Karte, ob der Verkäufer über oder unter dem Weltpreis anbietet.",
+      "benchTitle": "Weltrohstoffpreise",
+      "updated": "Preise für {month} · Quelle: {source}.",
+      "empty": "Weltpreise sind noch nicht geladen.",
+      "colName": "Ware",
+      "colPrice": "Preis",
+      "goods": "Produkte",
+      "exchTitle": "Rohstoffbörsen der Welt",
+      "exchIntro": "{n} Börsen und Märkte. Preise stammen derzeit aus der Weltbank-Übersicht; direkte Börsenanbindungen sind geplant (viele erfordern eine Datenlizenz).",
+      "regions": {
+        "europe": "Europa",
+        "americas": "Amerika",
+        "asia": "Asien",
+        "cis": "Russland und GUS",
+        "mena": "Naher Osten und Türkei",
+        "africa": "Afrika"
+      },
+      "data": {
+        "free": "Handelsergebnisse kostenlos auf der Website",
+        "api": "API im Abonnement",
+        "licensed": "Daten unter Lizenz"
+      },
+      "status": {
+        "benchmark": "Preise bereits genutzt (über Weltbank)",
+        "planned": "Direkte Anbindung geplant"
+      }
     }
   }
 }

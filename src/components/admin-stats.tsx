@@ -1,4 +1,5 @@
-import { loadTariffs, refreshTradeStats } from "@/app/actions/rates";
+import { loadTariffs, refreshTradeStats, refreshWorldPrices } from "@/app/actions/rates";
+import { BENCHMARKS } from "@/lib/commodities";
 import { allTerritories } from "@/lib/wits";
 import { db } from "@/lib/db";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -6,7 +7,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 const card = "rounded-lg border border-slate-200 bg-white p-4";
 
 /** Admin → Statistics: where country export numbers come from, when they were loaded, and a refresh button. */
-export async function AdminStats({ lang, dict, done, tariffs }: { lang: Locale; dict: Dictionary; done?: string; tariffs?: string }) {
+export async function AdminStats({ lang, dict, done, tariffs, world }: { lang: Locale; dict: Dictionary; done?: string; tariffs?: string; world?: string }) {
   const s = dict.admin.tradeStats;
   const groups = await db.tradeStatGroup.groupBy({ by: ["source"], _count: true, _max: { fetchedAt: true } });
   const recent = await db.tradeStatGroup.findMany({ where: { source: "COMTRADE" }, orderBy: { fetchedAt: "desc" }, take: 12 });
@@ -46,6 +47,7 @@ export async function AdminStats({ lang, dict, done, tariffs }: { lang: Locale; 
           </ul>
         )}
       </section>
+      <WorldBlock lang={lang} dict={dict} result={world} />
       <TariffsBlock lang={lang} dict={dict} result={tariffs} />
     </div>
   );
@@ -68,6 +70,26 @@ async function TariffsBlock({ lang, dict, result }: { lang: Locale; dict: Dictio
       <form action={loadTariffs} className="mt-3">
         <input type="hidden" name="lang" value={lang} />
         <button className="rounded bg-blue-700 px-4 py-2 text-sm text-white" data-testid="tariffs-load">{s.load}</button>
+      </form>
+    </section>
+  );
+}
+
+async function WorldBlock({ lang, dict, result }: { lang: Locale; dict: Dictionary; result?: string }) {
+  const s = dict.admin.world;
+  const imp = await db.commodityImport.findUnique({ where: { id: "WB_PINK" } });
+  const [kind, a, b] = (result ?? "").split(":");
+  return (
+    <section className={card} data-testid="admin-world">
+      <h2 className="mb-2 font-semibold">{s.title}</h2>
+      {kind === "ok" && <p className="mb-2 rounded bg-emerald-50 px-3 py-2 text-sm text-emerald-800" data-testid="world-done">{s.done.replace("{n}", a).replace("{month}", b)}</p>}
+      {kind === "err" && <p className="mb-2 rounded bg-red-50 px-3 py-2 text-sm text-red-800" data-testid="world-failed">{s.failed.replace("{error}", result!.slice(4))}</p>}
+      <p className="text-sm text-slate-700">{s.intro.replace("{n}", String(BENCHMARKS.length))}</p>
+      {imp && <p className="mt-2 text-sm" data-testid="world-status">{s.status.replace("{date}", new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(imp.fetchedAt)).replace("{status}", imp.status).replace("{month}", imp.lastMonth ?? "—").replace("{n}", String(imp.series))}</p>}
+      {imp?.note && <p className="mt-1 text-xs text-muted">{imp.note}</p>}
+      <form action={refreshWorldPrices} className="mt-3">
+        <input type="hidden" name="lang" value={lang} />
+        <button className="rounded bg-blue-700 px-4 py-2 text-sm text-white" data-testid="world-refresh">{s.refresh}</button>
       </form>
     </section>
   );

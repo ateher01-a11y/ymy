@@ -726,6 +726,14 @@
       "pending": "Not loaded yet: {list}",
       "load": "Kalanların hepsini yükle",
       "done": "Loaded: {list}"
+    },
+    "world": {
+      "title": "Dünya emtia fiyatları",
+      "intro": "Dünya Bankası özetinden (Pink Sheet) {n} borsa emtiasının aylık ortalama fiyatları, anahtarsız. Her ayın 5'inde otomatik güncellenir.",
+      "status": "Son yükleme: {date}, durum {status}, son ay {month}, emtia {n}.",
+      "refresh": "Şimdi güncelle",
+      "done": "Yüklenen emtia: {n}, son ay {month}",
+      "failed": "Güncelleme başarısız: {error}"
     }
   },
   "crm": {
@@ -964,7 +972,8 @@
       "orders": "Siparişlerim",
       "auction": "İhale",
       "logistics": "Lojistik",
-      "menu": "Menü"
+      "menu": "Menü",
+      "exchanges": "Borsalar"
     },
     "tiles": {
       "promos": {
@@ -1776,6 +1785,78 @@
       "EAEU": "AEB",
       "GCC": "KİK",
       "MERCOSUR": "Mercosur"
+    }
+  },
+  "world": {
+    "title": "Dünya borsa fiyatı",
+    "bench": "Gösterge",
+    "basis": "Baz",
+    "exchanges": "Borsalar",
+    "last": "Dünya fiyatı, {month}",
+    "perUnit": "1 {unit} için dünya fiyatı",
+    "avg12": "12 aylık ortalama",
+    "range12": "12 aylık en düşük–en yüksek",
+    "mom": "Ay",
+    "yoy": "Yıl",
+    "tileBelow": "dünya fiyatının {p} altında",
+    "tileAbove": "dünya fiyatının {p} üstünde",
+    "tileLevel": "dünya fiyatı seviyesinde",
+    "verdictBelow": "Satıcı fiyatı dünya fiyatının {p} altında",
+    "verdictAbove": "Satıcı fiyatı dünya fiyatının {p} üstünde",
+    "verdictLevel": "Satıcı fiyatı dünya seviyesinde (±%5)",
+    "note": "Dünya fiyatı, önde gelen borsa ve piyasaların fiyatlarını derleyen Dünya Bankası'nın (Pink Sheet) aylık ortalamasıdır. Baz ve kalite satıcının koşullarından ({incoterm}) farklı olabilir; karşılaştırma yol göstericidir.",
+    "source": "Kaynak: {source}.",
+    "all": "Tüm borsalar ve dünya fiyatları",
+    "units": {
+      "bbl": "varil",
+      "t": "t",
+      "kg": "kg",
+      "mmbtu": "MMBtu",
+      "oz": "troy ons",
+      "m3": "m³"
+    },
+    "groups": {
+      "energy": "Enerji",
+      "metals": "Metaller ve cevher",
+      "agri": "Tarım ürünleri ve gıda",
+      "fertilizers": "Gübreler",
+      "wood": "Kereste"
+    },
+    "filter": "Dünya fiyatına göre",
+    "filterAny": "Hepsi",
+    "optBelow": "Dünya fiyatının altında",
+    "optLevel": "Dünya seviyesinde",
+    "optAbove": "Dünya fiyatının üstünde",
+    "sortWorld": "Önce dünya fiyatından ucuz olanlar",
+    "benchFilter": "Borsa emtiası: {name}",
+    "page": {
+      "title": "Dünya emtia borsaları ve fiyatlar",
+      "intro": "Portalın satıcı fiyatlarını karşılaştırdığı dünya hammadde fiyatları ve bu fiyatların oluştuğu emtia borsaları. Her borsa ürününde kart, satıcının dünya fiyatının üstünde mi altında mı teklif verdiğini gösterir.",
+      "benchTitle": "Dünya emtia fiyatları",
+      "updated": "{month} fiyatları. Kaynak: {source}.",
+      "empty": "Dünya fiyatları henüz yüklenmedi.",
+      "colName": "Emtia",
+      "colPrice": "Fiyat",
+      "goods": "Ürünler",
+      "exchTitle": "Dünyanın emtia borsaları",
+      "exchIntro": "{n} borsa ve piyasa. Fiyatlar şu an Dünya Bankası özetinden geliyor; borsalara doğrudan bağlantı planlanıyor (çoğu veri lisansı gerektirir).",
+      "regions": {
+        "europe": "Avrupa",
+        "americas": "Amerika",
+        "asia": "Asya",
+        "cis": "Rusya ve BDT",
+        "mena": "Orta Doğu ve Türkiye",
+        "africa": "Afrika"
+      },
+      "data": {
+        "free": "İşlem sonuçları sitede ücretsiz",
+        "api": "Abonelikli API",
+        "licensed": "Lisanslı veri"
+      },
+      "status": {
+        "benchmark": "Fiyatlar hesaplamada (Dünya Bankası üzerinden)",
+        "planned": "Doğrudan bağlantı planlanıyor"
+      }
     }
   }
 }

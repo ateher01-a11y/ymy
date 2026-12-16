@@ -941,3 +941,23 @@ model TariffImport {
   status    String // OK | NODATA | ERROR
   fetchedAt DateTime @default(now())
 }
+
+/// Monthly world benchmark price of a commodity (World Bank Pink Sheet: prices from the main exchanges and markets), US dollars per the benchmark's unit.
+model CommodityPrice {
+  code  String
+  month String // "2026-11"
+  usd   Decimal @db.Decimal(16, 4)
+
+  @@id([code, month])
+  @@index([month])
+}
+
+/// Last load of world commodity prices from a source.
+model CommodityImport {
+  id        String   @id // "WB_PINK"
+  status    String // OK | ERROR | SNAPSHOT
+  lastMonth String?
+  series    Int      @default(0)
+  note      String?
+  fetchedAt DateTime @default(now())
+}
