@@ -3,11 +3,11 @@ import { Suspense } from "react";
 import { getFavoriteIds } from "@/lib/cart";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
-import { getBrands, getCategories, getCoverage, getHits, getLogisticsOffers, getOpenRfqs, getProducts, getSuppliers } from "@/lib/queries";
+import { getBrands, getCategories, getHits, getLogisticsOffers, getOpenRfqs, getProducts, getSuppliers } from "@/lib/queries";
 import { OfferCard, RfqCard } from "@/components/cards";
 import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile";
-import { Banner, Faq, NameTile, flag } from "@/components/site/blocks";
-import { countryName } from "@/lib/money";
+import { Banner, Faq, NameTile } from "@/components/site/blocks";
+import { Coverage } from "@/components/site/coverage";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -198,24 +198,3 @@ async function Brands({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   );
 }
 
-async function Coverage({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const cov = await getCoverage();
-  const st = dict.site.coverageStats;
-  return (
-    <div className="mt-6 border border-line bg-tile-light p-6">
-      <dl className="mb-5 flex flex-wrap gap-10">
-        {([[cov.countries.length, st.countries], [cov.routes, st.routes], [cov.companies, st.companies]] as const).map(([n, label]) => (
-          <div key={label}>
-            <dt className="text-[32px] font-bold text-brand">{n}</dt>
-            <dd className="text-sm text-muted">{label}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="flex flex-wrap gap-2">
-        {cov.countries.map((c) => (
-          <span key={c} className="border border-line bg-white px-2.5 py-1 text-sm">{flag(c)} {countryName(c, lang)}</span>
-        ))}
-      </div>
-    </div>
-  );
-}

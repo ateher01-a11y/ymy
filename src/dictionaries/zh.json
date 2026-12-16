@@ -582,7 +582,10 @@
       "companies": "公司",
       "products": "产品",
       "disputes": "争议",
-      "reviews": "评价"
+      "reviews": "评价",
+      "posts": "博客与新闻",
+      "faq": "问题与解答",
+      "inquiries": "申请"
     },
     "stats": {
       "companies": "公司",
@@ -1272,5 +1275,138 @@
     "signInToAsk": "登录后即可提问",
     "similar": "类似标段",
     "customerAnswer": "采购方回答"
+  },
+  "content": {
+    "blog": "博客",
+    "all": "全部",
+    "kinds": {
+      "BLOG": "文章",
+      "NEWS": "新闻"
+    },
+    "read": "阅读",
+    "more": "更多文章",
+    "writeUs": "给我们留言",
+    "askTitle": "没有找到答案？",
+    "askText": "请提问：我们会通过邮件回复，并把常见问题添加到本页。",
+    "form": {
+      "name": "您的姓名",
+      "company": "公司",
+      "email": "邮箱",
+      "phone": "电话",
+      "country": "国家",
+      "message": "留言",
+      "question": "您的问题",
+      "aboutGoods": "您生产或供应什么、数量、国家",
+      "submit": {
+        "SUPPLIER": "提交申请",
+        "CONTACT": "发送",
+        "QUESTION": "提问"
+      },
+      "sent": {
+        "SUPPLIER": "谢谢！申请已收到，我们将在两周内与您联系。",
+        "CONTACT": "谢谢！留言已发送，我们会通过邮件回复。",
+        "QUESTION": "谢谢！问题已发送，我们会通过邮件回复。"
+      },
+      "error": "请检查字段：姓名、有效邮箱和内容为必填项。",
+      "privacy": "提交表单即表示您同意我们为回复您而处理所填写的数据。"
+    },
+    "how": {
+      "heroTitle": "卖得更多",
+      "heroText": "YMY 是在不同国家寻找新批发买家、提升销量的最简单方式。",
+      "apply": "提交申请",
+      "applyText": "介绍一下您的公司；我们会审核申请并帮助您开始。您也可以立即自行注册。",
+      "stats": {
+        "companies": "家平台企业",
+        "products": "件目录商品",
+        "countries": "个参与国家",
+        "lots": "个开放竞价标段"
+      },
+      "featuresTitle": "供应商的机会",
+      "features": [
+        {
+          "title": "吸引新客户",
+          "text": "不同国家的买家会在目录和竞价中找到您。把您的客户群转到线上下单。"
+        },
+        {
+          "title": "发布促销信息",
+          "text": "面向现有和新受众快速推出新品和促销。"
+        },
+        {
+          "title": "减少应收账款",
+          "text": "安全交易、信用证和延期付款：资金对双方都有保障。"
+        },
+        {
+          "title": "优化客户服务",
+          "text": "订单、交易、CRM 和买家问题集中在一个账户中。"
+        },
+        {
+          "title": "分析效果",
+          "text": "透明的销售报表。将您的报价与竞争对手比较并掌控价格。"
+        },
+        {
+          "title": "即时更新目录",
+          "text": "以任何方便的方式上传商品：API、YML / CSV 数据源、1C 或在账户中手动添加。"
+        }
+      ],
+      "stepsTitle": "如何开始",
+      "steps": [
+        "您提交申请或自行注册公司",
+        "我们审核申请并核验公司文件",
+        "您填写合作条件，并在目录中发布商品和促销",
+        "您接收来自不同国家企业的订单和竞价标段"
+      ],
+      "commissionTitle": "佣金",
+      "commissionValue": "2%",
+      "commissionText": "按已完成订单收取",
+      "conditionsTitle": "合作条件",
+      "conditionsText": "我们与符合以下要求的制造商、分销商、贸易商和物流公司合作：",
+      "conditions": [
+        "平台与您的销售团队采用统一价格政策",
+        "最新的价格表和库存",
+        "自有物流或合作承运商",
+        "愿意提供促销和批量折扣"
+      ],
+      "inviteTitle": "诚邀合作！",
+      "inviteText": "我们正在寻找工业品、原材料和设备的制造商、分销商、进口商和出口商，以及承运商、港口、铁路站和机场。",
+      "ourSuppliers": "我们的供应商",
+      "showAll": "查看全部",
+      "articles": "文章"
+    },
+    "admin": {
+      "newPost": "新文章",
+      "editPost": "编辑文章",
+      "noPosts": "暂无文章。",
+      "published": "已发布",
+      "draft": "草稿",
+      "title": "标题",
+      "kind": "栏目",
+      "slug": "地址（slug）",
+      "emoji": "图标",
+      "cover": "封面图片（链接）",
+      "excerpt": "摘要",
+      "body": "正文",
+      "bodyHint": "段落之间用空行分隔。",
+      "publish": "在网站上发布",
+      "save": "保存",
+      "saved": "已保存。",
+      "open": "在网站上打开",
+      "error": "请检查字段：标题至少 3 个字符，正文至少 10 个字符，链接以 https:// 开头。",
+      "langHint": "文本按 {lang} 语言保存；切换网站语言即可添加译文。没有译文时显示英文。",
+      "question": "问题",
+      "answer": "回答",
+      "sort": "顺序",
+      "add": "添加",
+      "hide": "隐藏",
+      "show": "显示",
+      "faqHint": "“问题与解答”页面的条目。列表为空时，页面显示内置问题。",
+      "noInquiries": "暂无申请。",
+      "kinds": {
+        "SUPPLIER": "供应商申请",
+        "CONTACT": "联系表单",
+        "QUESTION": "问题"
+      },
+      "done": "已处理",
+      "reopen": "重新打开"
+    }
   }
 }

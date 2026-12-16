@@ -582,7 +582,10 @@
       "companies": "Aziende",
       "products": "Prodotti",
       "disputes": "Contestazioni",
-      "reviews": "Recensioni"
+      "reviews": "Recensioni",
+      "posts": "Blog e notizie",
+      "faq": "Domande e risposte",
+      "inquiries": "Richieste"
     },
     "stats": {
       "companies": "Aziende",
@@ -1272,5 +1275,138 @@
     "signInToAsk": "Accedi per fare una domanda",
     "similar": "Lotti simili",
     "customerAnswer": "Risposta del committente"
+  },
+  "content": {
+    "blog": "Blog",
+    "all": "Tutto",
+    "kinds": {
+      "BLOG": "Articoli",
+      "NEWS": "Notizie"
+    },
+    "read": "Leggi",
+    "more": "Altri articoli",
+    "writeUs": "Scrivici",
+    "askTitle": "Non hai trovato la risposta?",
+    "askText": "Fai una domanda: risponderemo via email e aggiungeremo le domande frequenti a questa pagina.",
+    "form": {
+      "name": "Il tuo nome",
+      "company": "Azienda",
+      "email": "Email",
+      "phone": "Telefono",
+      "country": "Paese",
+      "message": "Messaggio",
+      "question": "La tua domanda",
+      "aboutGoods": "Cosa produci o fornisci, volumi, paesi",
+      "submit": {
+        "SUPPLIER": "Invia la richiesta",
+        "CONTACT": "Invia",
+        "QUESTION": "Chiedi"
+      },
+      "sent": {
+        "SUPPLIER": "Grazie! La richiesta è stata ricevuta; ti contatteremo entro due settimane.",
+        "CONTACT": "Grazie! Il messaggio è stato inviato; risponderemo via email.",
+        "QUESTION": "Grazie! La domanda è stata inviata; risponderemo via email."
+      },
+      "error": "Controlla i campi: nome, email valida e messaggio sono obbligatori.",
+      "privacy": "Inviando il modulo accetti il trattamento dei dati inseriti per risponderti."
+    },
+    "how": {
+      "heroTitle": "Vendi di più",
+      "heroText": "YMY è il modo più semplice per trovare nuovi acquirenti all'ingrosso in diversi paesi e aumentare le vendite.",
+      "apply": "Invia una richiesta",
+      "applyText": "Raccontaci della tua azienda; esamineremo la richiesta e ti aiuteremo a iniziare. Puoi anche registrarti subito da solo.",
+      "stats": {
+        "companies": "aziende sulla piattaforma",
+        "products": "prodotti nel catalogo",
+        "countries": "paesi dei partecipanti",
+        "lots": "lotti d'asta aperti"
+      },
+      "featuresTitle": "Opportunità per i fornitori",
+      "features": [
+        {
+          "title": "Attira nuovi clienti",
+          "text": "Acquirenti di diversi paesi ti trovano nel catalogo e nell'asta. Porta la tua clientela agli ordini online."
+        },
+        {
+          "title": "Comunica le promozioni",
+          "text": "Lancio rapido di novità e promo per il pubblico attuale e nuovo."
+        },
+        {
+          "title": "Riduci i crediti",
+          "text": "Affare sicuro, lettera di credito e pagamento dilazionato: il denaro è protetto per entrambe le parti."
+        },
+        {
+          "title": "Ottimizza il servizio clienti",
+          "text": "Ordini, affari, CRM e domande degli acquirenti in un unico account."
+        },
+        {
+          "title": "Analizza l'efficacia",
+          "text": "Report di vendita trasparenti. Confronta le tue offerte con i concorrenti e controlla i prezzi."
+        },
+        {
+          "title": "Aggiorna il catalogo all'istante",
+          "text": "Carica i prodotti come preferisci: API, feed YML / CSV, 1C o manualmente nell'account."
+        }
+      ],
+      "stepsTitle": "Come iniziare",
+      "steps": [
+        "Invii una richiesta o registri tu stesso l'azienda",
+        "Esaminiamo la richiesta e verifichiamo i documenti dell'azienda",
+        "Compili le condizioni di lavoro e pubblichi prodotti e promozioni nel catalogo",
+        "Ricevi ordini e lotti d'asta da aziende di diversi paesi"
+      ],
+      "commissionTitle": "Commissione",
+      "commissionValue": "2%",
+      "commissionText": "di un ordine completato",
+      "conditionsTitle": "Condizioni di collaborazione",
+      "conditionsText": "Lavoriamo con produttori, distributori, trader e aziende logistiche che soddisfano i requisiti:",
+      "conditions": [
+        "Politica dei prezzi unica per la piattaforma e il tuo team commerciale",
+        "Listino e giacenze aggiornati",
+        "Logistica propria o un vettore partner",
+        "Disponibilità a offrire promozioni e sconti per volume"
+      ],
+      "inviteTitle": "Ti invitiamo a collaborare!",
+      "inviteText": "Cerchiamo produttori, distributori, importatori ed esportatori di beni industriali, materie prime e attrezzature, oltre a vettori, porti, stazioni ferroviarie e aeroporti.",
+      "ourSuppliers": "I nostri fornitori",
+      "showAll": "Mostra tutti",
+      "articles": "Articoli"
+    },
+    "admin": {
+      "newPost": "Nuovo articolo",
+      "editPost": "Modifica articolo",
+      "noPosts": "Ancora nessun articolo.",
+      "published": "Pubblicato",
+      "draft": "Bozza",
+      "title": "Titolo",
+      "kind": "Sezione",
+      "slug": "Indirizzo (slug)",
+      "emoji": "Icona",
+      "cover": "Immagine di copertina (link)",
+      "excerpt": "Testo breve",
+      "body": "Testo",
+      "bodyHint": "Separa i paragrafi con una riga vuota.",
+      "publish": "Pubblicato sul sito",
+      "save": "Salva",
+      "saved": "Salvato.",
+      "open": "Apri sul sito",
+      "error": "Controlla i campi: titolo da 3 caratteri, testo da 10, i link iniziano con https://.",
+      "langHint": "I testi sono salvati per la lingua {lang}; cambia la lingua del sito per aggiungere una traduzione. Senza traduzione viene mostrato l'inglese.",
+      "question": "Domanda",
+      "answer": "Risposta",
+      "sort": "Ordine",
+      "add": "Aggiungi",
+      "hide": "Nascondi",
+      "show": "Mostra",
+      "faqHint": "Voci della pagina Domande e risposte. Finché l'elenco è vuoto, la pagina mostra le domande integrate.",
+      "noInquiries": "Ancora nessuna richiesta.",
+      "kinds": {
+        "SUPPLIER": "Richiesta fornitore",
+        "CONTACT": "Modulo contatti",
+        "QUESTION": "Domanda"
+      },
+      "done": "Fatto",
+      "reopen": "Riapri"
+    }
   }
 }

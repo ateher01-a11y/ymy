@@ -582,7 +582,10 @@
       "companies": "Companies",
       "products": "Products",
       "disputes": "Disputes",
-      "reviews": "Reviews"
+      "reviews": "Reviews",
+      "posts": "Blog and news",
+      "faq": "Q&A",
+      "inquiries": "Requests"
     },
     "stats": {
       "companies": "Companies",
@@ -1272,5 +1275,138 @@
     "signInToAsk": "Sign in to ask a question",
     "similar": "Similar lots",
     "customerAnswer": "Customer's answer"
+  },
+  "content": {
+    "blog": "Blog",
+    "all": "All",
+    "kinds": {
+      "BLOG": "Articles",
+      "NEWS": "News"
+    },
+    "read": "Read",
+    "more": "More articles",
+    "writeUs": "Write to us",
+    "askTitle": "Didn't find the answer?",
+    "askText": "Ask a question: we will answer by email and add frequent questions to this page.",
+    "form": {
+      "name": "Your name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "country": "Country",
+      "message": "Message",
+      "question": "Your question",
+      "aboutGoods": "What you produce or supply, volumes, countries",
+      "submit": {
+        "SUPPLIER": "Send application",
+        "CONTACT": "Send",
+        "QUESTION": "Ask"
+      },
+      "sent": {
+        "SUPPLIER": "Thank you! The application is received; we will contact you within two weeks.",
+        "CONTACT": "Thank you! The message is sent; we will answer by email.",
+        "QUESTION": "Thank you! The question is sent; we will answer by email."
+      },
+      "error": "Check the fields: name, a valid email and the message are required.",
+      "privacy": "By sending the form you agree to the processing of the data you entered to answer you."
+    },
+    "how": {
+      "heroTitle": "Sell more",
+      "heroText": "YMY is the simplest way to find new wholesale buyers in different countries and increase sales.",
+      "apply": "Leave an application",
+      "applyText": "Tell us about your company; we will review the application and help you get started. You can also register yourself right away.",
+      "stats": {
+        "companies": "companies on the platform",
+        "products": "products in the catalog",
+        "countries": "countries of participants",
+        "lots": "open auction lots"
+      },
+      "featuresTitle": "Opportunities for suppliers",
+      "features": [
+        {
+          "title": "Attract new clients",
+          "text": "Buyers from different countries find you in the catalog and the auction. Move your own client base to online orders."
+        },
+        {
+          "title": "Announce promotions",
+          "text": "Quick launch of novelties and promos for the current and new audience."
+        },
+        {
+          "title": "Reduce receivables",
+          "text": "Safe deal, letter of credit and deferred payment: money is protected for both sides."
+        },
+        {
+          "title": "Optimize customer service",
+          "text": "Orders, deals, CRM and buyer questions in one personal account."
+        },
+        {
+          "title": "Analyse efficiency",
+          "text": "Transparent sales reports. Compare your offers with competitors and control prices."
+        },
+        {
+          "title": "Update the catalog instantly",
+          "text": "Load goods in any convenient way: API, YML / CSV feed, 1C or manually in the personal account."
+        }
+      ],
+      "stepsTitle": "How to start",
+      "steps": [
+        "You leave an application or register your company yourself",
+        "We review the application and verify the company's documents",
+        "You fill in your terms of work and place goods and promotions in the catalog",
+        "You receive orders and auction lots from businesses in different countries"
+      ],
+      "commissionTitle": "Commission",
+      "commissionValue": "2%",
+      "commissionText": "of a completed order",
+      "conditionsTitle": "Terms of cooperation",
+      "conditionsText": "We work with manufacturers, distributors, traders and logistics companies that meet the requirements:",
+      "conditions": [
+        "One price policy for the platform and your sales team",
+        "An up-to-date price list and stock levels",
+        "Own logistics or a partner carrier",
+        "Readiness to give promotions and volume discounts"
+      ],
+      "inviteTitle": "We invite you to cooperate!",
+      "inviteText": "We are looking for manufacturers, distributors, importers and exporters of industrial goods, raw materials and equipment, as well as carriers, ports, railway stations and airports.",
+      "ourSuppliers": "Our suppliers",
+      "showAll": "Show all",
+      "articles": "Articles"
+    },
+    "admin": {
+      "newPost": "New article",
+      "editPost": "Edit article",
+      "noPosts": "No articles yet.",
+      "published": "Published",
+      "draft": "Draft",
+      "title": "Title",
+      "kind": "Section",
+      "slug": "Address (slug)",
+      "emoji": "Icon",
+      "cover": "Cover image (link)",
+      "excerpt": "Short text",
+      "body": "Text",
+      "bodyHint": "Separate paragraphs with an empty line.",
+      "publish": "Published on the site",
+      "save": "Save",
+      "saved": "Saved.",
+      "open": "Open on the site",
+      "error": "Check the fields: title from 3 characters, text from 10, links start with https://.",
+      "langHint": "Texts are saved for the {lang} language; switch the site language to add a translation. Without a translation English is shown.",
+      "question": "Question",
+      "answer": "Answer",
+      "sort": "Order",
+      "add": "Add",
+      "hide": "Hide",
+      "show": "Show",
+      "faqHint": "Items of the Q&A page. While the list is empty the page shows the built-in questions.",
+      "noInquiries": "No requests yet.",
+      "kinds": {
+        "SUPPLIER": "Supplier application",
+        "CONTACT": "Contacts form",
+        "QUESTION": "Question"
+      },
+      "done": "Done",
+      "reopen": "Reopen"
+    }
   }
 }

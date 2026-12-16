@@ -582,7 +582,10 @@
       "companies": "Entreprises",
       "products": "Produits",
       "disputes": "Litiges",
-      "reviews": "Avis"
+      "reviews": "Avis",
+      "posts": "Blog et actualités",
+      "faq": "Questions et réponses",
+      "inquiries": "Demandes"
     },
     "stats": {
       "companies": "Entreprises",
@@ -1272,5 +1275,138 @@
     "signInToAsk": "Connectez-vous pour poser une question",
     "similar": "Lots similaires",
     "customerAnswer": "Réponse du client"
+  },
+  "content": {
+    "blog": "Blog",
+    "all": "Tout",
+    "kinds": {
+      "BLOG": "Articles",
+      "NEWS": "Actualités"
+    },
+    "read": "Lire",
+    "more": "Autres articles",
+    "writeUs": "Écrivez-nous",
+    "askTitle": "Vous n'avez pas trouvé la réponse ?",
+    "askText": "Posez une question : nous répondrons par e-mail et ajouterons les questions fréquentes à cette page.",
+    "form": {
+      "name": "Votre nom",
+      "company": "Entreprise",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "country": "Pays",
+      "message": "Message",
+      "question": "Votre question",
+      "aboutGoods": "Ce que vous produisez ou fournissez, volumes, pays",
+      "submit": {
+        "SUPPLIER": "Envoyer la demande",
+        "CONTACT": "Envoyer",
+        "QUESTION": "Poser la question"
+      },
+      "sent": {
+        "SUPPLIER": "Merci ! La demande est reçue ; nous vous contacterons sous deux semaines.",
+        "CONTACT": "Merci ! Le message est envoyé ; nous répondrons par e-mail.",
+        "QUESTION": "Merci ! La question est envoyée ; nous répondrons par e-mail."
+      },
+      "error": "Vérifiez les champs : le nom, un e-mail valide et le message sont obligatoires.",
+      "privacy": "En envoyant le formulaire, vous acceptez le traitement des données saisies pour vous répondre."
+    },
+    "how": {
+      "heroTitle": "Vendez plus",
+      "heroText": "YMY est le moyen le plus simple de trouver de nouveaux acheteurs en gros dans différents pays et d'augmenter vos ventes.",
+      "apply": "Déposer une demande",
+      "applyText": "Parlez-nous de votre entreprise ; nous examinerons la demande et vous aiderons à démarrer. Vous pouvez aussi vous inscrire vous-même tout de suite.",
+      "stats": {
+        "companies": "entreprises sur la plateforme",
+        "products": "produits au catalogue",
+        "countries": "pays des participants",
+        "lots": "lots d'enchères ouverts"
+      },
+      "featuresTitle": "Possibilités pour les fournisseurs",
+      "features": [
+        {
+          "title": "Attirez de nouveaux clients",
+          "text": "Des acheteurs de différents pays vous trouvent dans le catalogue et aux enchères. Passez votre clientèle aux commandes en ligne."
+        },
+        {
+          "title": "Annoncez vos promotions",
+          "text": "Lancement rapide de nouveautés et de promos pour l'audience actuelle et nouvelle."
+        },
+        {
+          "title": "Réduisez les créances",
+          "text": "Transaction sécurisée, lettre de crédit et paiement différé : l'argent est protégé pour les deux parties."
+        },
+        {
+          "title": "Optimisez le service client",
+          "text": "Commandes, transactions, CRM et questions des acheteurs dans un seul compte."
+        },
+        {
+          "title": "Analysez l'efficacité",
+          "text": "Rapports de ventes transparents. Comparez vos offres à la concurrence et contrôlez les prix."
+        },
+        {
+          "title": "Mettez à jour le catalogue instantanément",
+          "text": "Chargez vos produits comme vous le souhaitez : API, flux YML / CSV, 1C ou manuellement dans votre compte."
+        }
+      ],
+      "stepsTitle": "Comment démarrer",
+      "steps": [
+        "Vous déposez une demande ou inscrivez vous-même votre entreprise",
+        "Nous examinons la demande et vérifions les documents de l'entreprise",
+        "Vous renseignez vos conditions de travail et publiez produits et promotions au catalogue",
+        "Vous recevez des commandes et des lots d'enchères d'entreprises de différents pays"
+      ],
+      "commissionTitle": "Commission",
+      "commissionValue": "2 %",
+      "commissionText": "d'une commande réalisée",
+      "conditionsTitle": "Conditions de coopération",
+      "conditionsText": "Nous travaillons avec des fabricants, distributeurs, traders et entreprises logistiques qui répondent aux exigences :",
+      "conditions": [
+        "Une politique de prix unique pour la plateforme et votre équipe commerciale",
+        "Une liste de prix et des stocks à jour",
+        "Logistique propre ou transporteur partenaire",
+        "Disposition à proposer des promotions et des remises sur volume"
+      ],
+      "inviteTitle": "Nous vous invitons à coopérer !",
+      "inviteText": "Nous recherchons des fabricants, distributeurs, importateurs et exportateurs de biens industriels, de matières premières et d'équipements, ainsi que des transporteurs, ports, gares ferroviaires et aéroports.",
+      "ourSuppliers": "Nos fournisseurs",
+      "showAll": "Voir tout",
+      "articles": "Articles"
+    },
+    "admin": {
+      "newPost": "Nouvel article",
+      "editPost": "Modifier l'article",
+      "noPosts": "Pas encore d'articles.",
+      "published": "Publié",
+      "draft": "Brouillon",
+      "title": "Titre",
+      "kind": "Rubrique",
+      "slug": "Adresse (slug)",
+      "emoji": "Icône",
+      "cover": "Image de couverture (lien)",
+      "excerpt": "Texte court",
+      "body": "Texte",
+      "bodyHint": "Séparez les paragraphes par une ligne vide.",
+      "publish": "Publié sur le site",
+      "save": "Enregistrer",
+      "saved": "Enregistré.",
+      "open": "Ouvrir sur le site",
+      "error": "Vérifiez les champs : titre d'au moins 3 caractères, texte d'au moins 10, les liens commencent par https://.",
+      "langHint": "Les textes sont enregistrés pour la langue {lang} ; changez la langue du site pour ajouter une traduction. Sans traduction, l'anglais est affiché.",
+      "question": "Question",
+      "answer": "Réponse",
+      "sort": "Ordre",
+      "add": "Ajouter",
+      "hide": "Masquer",
+      "show": "Afficher",
+      "faqHint": "Éléments de la page Questions et réponses. Tant que la liste est vide, la page affiche les questions intégrées.",
+      "noInquiries": "Pas encore de demandes.",
+      "kinds": {
+        "SUPPLIER": "Demande de fournisseur",
+        "CONTACT": "Formulaire de contact",
+        "QUESTION": "Question"
+      },
+      "done": "Traité",
+      "reopen": "Rouvrir"
+    }
   }
 }

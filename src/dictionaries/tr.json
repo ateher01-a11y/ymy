@@ -582,7 +582,10 @@
       "companies": "Şirketler",
       "products": "Ürünler",
       "disputes": "Anlaşmazlıklar",
-      "reviews": "Değerlendirmeler"
+      "reviews": "Değerlendirmeler",
+      "posts": "Blog ve haberler",
+      "faq": "Soru ve cevaplar",
+      "inquiries": "Talepler"
     },
     "stats": {
       "companies": "Şirket",
@@ -1272,5 +1275,138 @@
     "signInToAsk": "Soru sormak için giriş yapın",
     "similar": "Benzer lotlar",
     "customerAnswer": "Alıcının cevabı"
+  },
+  "content": {
+    "blog": "Blog",
+    "all": "Tümü",
+    "kinds": {
+      "BLOG": "Makaleler",
+      "NEWS": "Haberler"
+    },
+    "read": "Oku",
+    "more": "Diğer makaleler",
+    "writeUs": "Bize yazın",
+    "askTitle": "Cevabı bulamadınız mı?",
+    "askText": "Soru sorun: e-postayla cevap verip sık sorulan soruları bu sayfaya ekleyeceğiz.",
+    "form": {
+      "name": "Adınız",
+      "company": "Şirket",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "country": "Ülke",
+      "message": "Mesaj",
+      "question": "Sorunuz",
+      "aboutGoods": "Ne üretiyor veya tedarik ediyorsunuz, hacimler, ülkeler",
+      "submit": {
+        "SUPPLIER": "Başvuruyu gönder",
+        "CONTACT": "Gönder",
+        "QUESTION": "Sor"
+      },
+      "sent": {
+        "SUPPLIER": "Teşekkürler! Başvurunuz alındı; iki hafta içinde sizinle iletişime geçeceğiz.",
+        "CONTACT": "Teşekkürler! Mesaj gönderildi; e-postayla cevap vereceğiz.",
+        "QUESTION": "Teşekkürler! Soru gönderildi; e-postayla cevap vereceğiz."
+      },
+      "error": "Alanları kontrol edin: ad, geçerli bir e-posta ve mesaj zorunludur.",
+      "privacy": "Formu göndererek girdiğiniz verilerin size cevap vermek için işlenmesini kabul edersiniz."
+    },
+    "how": {
+      "heroTitle": "Daha fazla satın",
+      "heroText": "YMY, farklı ülkelerde yeni toptan alıcılar bulmanın ve satışları artırmanın en kolay yoludur.",
+      "apply": "Başvuru bırakın",
+      "applyText": "Şirketinizi anlatın; başvuruyu inceleyip başlamanıza yardımcı olacağız. Dilerseniz hemen kendiniz de kaydolabilirsiniz.",
+      "stats": {
+        "companies": "platformdaki şirket",
+        "products": "katalogdaki ürün",
+        "countries": "katılımcı ülke",
+        "lots": "açık ihale lotu"
+      },
+      "featuresTitle": "Tedarikçiler için olanaklar",
+      "features": [
+        {
+          "title": "Yeni müşteriler kazanın",
+          "text": "Farklı ülkelerden alıcılar sizi katalogda ve ihalede bulur. Mevcut müşterilerinizi çevrim içi siparişe taşıyın."
+        },
+        {
+          "title": "Kampanyaları duyurun",
+          "text": "Mevcut ve yeni kitleye yeni ürün ve promosyonları hızla sunun."
+        },
+        {
+          "title": "Alacakları azaltın",
+          "text": "Güvenli işlem, akreditif ve vadeli ödeme: para her iki taraf için de korunur."
+        },
+        {
+          "title": "Müşteri hizmetini iyileştirin",
+          "text": "Siparişler, işlemler, CRM ve alıcı soruları tek hesapta."
+        },
+        {
+          "title": "Verimliliği analiz edin",
+          "text": "Şeffaf satış raporları. Tekliflerinizi rakiplerle karşılaştırın ve fiyatları kontrol edin."
+        },
+        {
+          "title": "Kataloğu anında güncelleyin",
+          "text": "Ürünleri dilediğiniz gibi yükleyin: API, YML / CSV feed, 1C veya hesabınızdan elle."
+        }
+      ],
+      "stepsTitle": "Nasıl başlanır",
+      "steps": [
+        "Başvuru bırakırsınız ya da şirketinizi kendiniz kaydedersiniz",
+        "Başvuruyu inceler ve şirket belgelerini doğrularız",
+        "Çalışma koşullarınızı doldurur, ürün ve kampanyaları kataloğa eklersiniz",
+        "Farklı ülkelerdeki şirketlerden sipariş ve ihale lotları alırsınız"
+      ],
+      "commissionTitle": "Komisyon",
+      "commissionValue": "%2",
+      "commissionText": "tamamlanan siparişten",
+      "conditionsTitle": "İş birliği koşulları",
+      "conditionsText": "Şu gereksinimleri karşılayan üreticiler, distribütörler, tüccarlar ve lojistik şirketleriyle çalışıyoruz:",
+      "conditions": [
+        "Platform ve satış ekibiniz için tek fiyat politikası",
+        "Güncel fiyat listesi ve stok bilgisi",
+        "Kendi lojistiğiniz veya iş ortağı taşıyıcı",
+        "Kampanya ve hacim indirimi sunmaya hazır olmak"
+      ],
+      "inviteTitle": "Sizi iş birliğine davet ediyoruz!",
+      "inviteText": "Endüstriyel ürün, hammadde ve ekipman üreticileri, distribütörleri, ithalatçıları ve ihracatçılarının yanı sıra taşıyıcılar, limanlar, demiryolu istasyonları ve havalimanları arıyoruz.",
+      "ourSuppliers": "Tedarikçilerimiz",
+      "showAll": "Tümünü göster",
+      "articles": "Makaleler"
+    },
+    "admin": {
+      "newPost": "Yeni makale",
+      "editPost": "Makaleyi düzenle",
+      "noPosts": "Henüz makale yok.",
+      "published": "Yayında",
+      "draft": "Taslak",
+      "title": "Başlık",
+      "kind": "Bölüm",
+      "slug": "Adres (slug)",
+      "emoji": "Simge",
+      "cover": "Kapak görseli (bağlantı)",
+      "excerpt": "Kısa metin",
+      "body": "Metin",
+      "bodyHint": "Paragrafları boş bir satırla ayırın.",
+      "publish": "Sitede yayınlandı",
+      "save": "Kaydet",
+      "saved": "Kaydedildi.",
+      "open": "Sitede aç",
+      "error": "Alanları kontrol edin: başlık en az 3, metin en az 10 karakter, bağlantılar https:// ile başlar.",
+      "langHint": "Metinler {lang} dili için kaydedilir; çeviri eklemek için sitenin dilini değiştirin. Çeviri yoksa İngilizce gösterilir.",
+      "question": "Soru",
+      "answer": "Cevap",
+      "sort": "Sıra",
+      "add": "Ekle",
+      "hide": "Gizle",
+      "show": "Göster",
+      "faqHint": "Soru ve cevap sayfasının öğeleri. Liste boşken sayfa yerleşik soruları gösterir.",
+      "noInquiries": "Henüz talep yok.",
+      "kinds": {
+        "SUPPLIER": "Tedarikçi başvurusu",
+        "CONTACT": "İletişim formu",
+        "QUESTION": "Soru"
+      },
+      "done": "Tamamlandı",
+      "reopen": "Yeniden aç"
+    }
   }
 }

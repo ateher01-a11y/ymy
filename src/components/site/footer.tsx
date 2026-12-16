@@ -7,7 +7,7 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const s = dict.site;
   const f = s.footer;
   const cols: [string, [string, string][]][] = [
-    [s.about, [[`/${lang}/info/blog`, s.blog], [`/${lang}/info/contacts`, s.contacts], [`/${lang}/info/requisites`, s.requisites]]],
+    [s.about, [[`/${lang}/blog`, s.blog], [`/${lang}/info/contacts`, s.contacts], [`/${lang}/info/requisites`, s.requisites]]],
     [f.clients, [[`/${lang}/account/deals`, s.menu.orders], [`/${lang}/faq`, s.faq], [`/${lang}/info/returns`, f.returns], [`/${lang}/rfq`, s.menu.auction]]],
     [f.partners, [[`/${lang}/info/how`, f.becomeSupplier], [`/${lang}/developers`, f.api], [`/${lang}/faq`, f.help], [`/${lang}/info/legal`, f.legal]]],
   ];

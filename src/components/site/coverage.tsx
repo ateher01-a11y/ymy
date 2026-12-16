@@ -1,0 +1,27 @@
+import type { Dictionary, Locale } from "@/lib/i18n";
+import { getCoverage } from "@/lib/queries";
+import { countryName } from "@/lib/money";
+import { flag } from "@/components/site/blocks";
+
+/** "Зона охвата": countries, routes and companies on the platform. */
+export async function Coverage({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const cov = await getCoverage();
+  const st = dict.site.coverageStats;
+  return (
+    <div className="mt-6 border border-line bg-tile-light p-6">
+      <dl className="mb-5 flex flex-wrap gap-10">
+        {([[cov.countries.length, st.countries], [cov.routes, st.routes], [cov.companies, st.companies]] as const).map(([n, label]) => (
+          <div key={label}>
+            <dt className="text-[32px] font-bold text-brand">{n}</dt>
+            <dd className="text-sm text-muted">{label}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="flex flex-wrap gap-2">
+        {cov.countries.map((c) => (
+          <span key={c} className="border border-line bg-white px-2.5 py-1 text-sm">{flag(c)} {countryName(c, lang)}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
