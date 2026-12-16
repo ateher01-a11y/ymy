@@ -396,7 +396,9 @@
       "PENDING": "Waiting for confirmation",
       "CONFIRMED": "Confirmed",
       "FAILED": "Failed",
-      "REFUNDED": "Refunded"
+      "REFUNDED": "Refunded",
+      "HELD": "Held in escrow",
+      "RELEASED": "Released to seller"
     },
     "documents": "Documents",
     "noDocuments": "No documents yet.",
@@ -424,14 +426,32 @@
       "paymentReceived": "Payment received:",
       "costs": "Delivery / duties updated:",
       "disputeResolved": "Dispute withdrawn",
-      "adminDecision": "Platform decision:"
+      "adminDecision": "Platform decision:",
+      "provider": "Payment provider:"
     },
     "review": "Rate the other party",
     "reviewHint": "Ratings come only from closed deals, so they are hard to fake.",
     "score": "Score",
     "comment": "Comment",
     "sendReview": "Publish review",
-    "reviewed": "Your review is published. Thank you."
+    "reviewed": "Your review is published. Thank you.",
+    "payWith": "Payment method",
+    "pay": "Pay",
+    "simulate": "Simulate provider confirmation (test)",
+    "sandbox": "test mode",
+    "escrowHeld": "Held in escrow until you accept the goods",
+    "rails": {
+      "manual": "Bank transfer",
+      "escrow": "Safe deal (escrow)",
+      "crypto": "Stablecoin (USDT/USDC)",
+      "bank": "Bank API"
+    },
+    "railHints": {
+      "manual": "Pay by invoice details; the seller confirms receipt.",
+      "escrow": "Money is held and goes to the seller only after you accept the goods.",
+      "crypto": "Invoice in USDT/USDC via a licensed gateway, where legal.",
+      "bank": "Direct payment from your business account."
+    }
   },
   "logisticsForm": {
     "title": "Publish a route or free space",
