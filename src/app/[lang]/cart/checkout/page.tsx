@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
 import { getCart, groupLines } from "@/lib/cart";
 import { getCurrentUser } from "@/lib/auth";
+import { getRates } from "@/lib/queries";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { PageTitle } from "@/components/site/blocks";
 import { CheckoutForm } from "@/components/checkout-form";
@@ -22,7 +23,7 @@ export default async function CheckoutPage({ params }: PageProps<"/[lang]/cart/c
 
 async function Checkout({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const c = dict.cart;
-  const [user, lines] = await Promise.all([getCurrentUser(), getCart()]);
+  const [user, lines, rates] = await Promise.all([getCurrentUser(), getCart(), getRates()]);
   if (!lines.length) redirect(`/${lang}/cart`);
   if (!user || !user.memberships[0]) {
     const next = encodeURIComponent(`/${lang}/cart/checkout`);
@@ -37,13 +38,17 @@ async function Checkout({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     );
   }
   const company = user.memberships[0].company;
-  const groups = groupLines(lines).map((g) => ({
+  const all = groupLines(lines, rates);
+  if (all.some((g) => g.belowMin)) redirect(`/${lang}/cart`);
+  const groups = all.map((g) => ({
     key: g.key,
     supplier: g.company.name,
     supplierCountry: countryName(g.company.country, lang),
     own: g.company.id === company.id,
     total: formatMoney(g.total, g.currency, lang),
-    items: g.rows.map((r) => `${t(r.l.product.name, lang)} — ${formatNumber(r.l.quantity, lang)} ${r.l.product.unit} × ${formatMoney(r.u.price, g.currency, lang)} (${r.incoterm})`),
+    discount: g.discount ? c.supplierDiscount.replace("{p}", String(g.discount)) : "",
+    payments: g.payments,
+    items: g.rows.map((r) => `${t(r.l.product.name, lang)} — ${formatNumber(r.l.quantity, lang)} ${r.l.product.unit} × ${formatMoney(r.price, g.currency, lang)} (${r.incoterm})`),
   }));
   const defaultAddress = [company.city, countryName(company.country, lang)].filter(Boolean).join(", ");
   return <CheckoutForm lang={lang} c={c} groups={groups} defaultAddress={defaultAddress} buyer={company.name} />;

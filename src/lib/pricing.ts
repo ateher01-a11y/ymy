@@ -28,4 +28,29 @@ export function unitPrice(p: Priced, qty: number) {
 }
 
 export const DELIVERY_METHODS = ["SUPPLIER", "PICKUP", "CARRIER"] as const;
-export const PAYMENT_METHODS = ["SAFE_DEAL", "BANK_TRANSFER", "LC", "DEFERRED", "CARD_ON_DELIVERY"] as const;
+export const PAYMENT_METHODS = ["SAFE_DEAL", "BANK_TRANSFER", "LC", "DEFERRED", "CARD_ON_DELIVERY", "CASH"] as const;
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+
+export type OrderDiscount = { from: number; percent: number };
+
+/** Supplier's discount ladder from its JSON field, sorted by threshold. */
+export function parseDiscounts(v: unknown): OrderDiscount[] {
+  if (!Array.isArray(v)) return [];
+  return v
+    .map((x) => ({ from: Number((x as OrderDiscount).from), percent: Number((x as OrderDiscount).percent) }))
+    .filter((x) => x.from > 0 && x.percent > 0 && x.percent < 100)
+    .sort((a, b) => a.from - b.from);
+}
+
+/** The discount percent an order of this sum earns (0 if none). */
+export function discountFor(ladder: OrderDiscount[], sum: number) {
+  let pct = 0;
+  for (const d of ladder) if (sum >= d.from) pct = d.percent;
+  return pct;
+}
+
+/** Payment methods a supplier accepts; all of them if it has not said. */
+export function acceptedPayments(methods: string[]): PaymentMethod[] {
+  const ok = methods.filter((m): m is PaymentMethod => (PAYMENT_METHODS as readonly string[]).includes(m));
+  return ok.length ? ok : [...PAYMENT_METHODS];
+}

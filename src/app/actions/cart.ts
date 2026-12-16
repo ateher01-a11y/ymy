@@ -6,11 +6,12 @@ import { z } from "zod";
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
-import { ensureOwnerKey, getCart, ownerKey } from "@/lib/cart";
+import { ensureOwnerKey, getCart, groupLines, ownerKey } from "@/lib/cart";
+import { getRates } from "@/lib/queries";
 import { hasLocale } from "@/lib/i18n";
 import { touchCrmSafe } from "@/lib/crm";
 import { emit } from "@/lib/webhooks";
-import { DELIVERY_METHODS, PAYMENT_METHODS, unitPrice } from "@/lib/pricing";
+import { DELIVERY_METHODS, PAYMENT_METHODS } from "@/lib/pricing";
 
 const langOf = (fd: FormData) => (hasLocale(String(fd.get("lang"))) ? String(fd.get("lang")) : "en");
 const qtyOf = (v: FormDataEntryValue | null) => {
@@ -84,7 +85,7 @@ const groupSchema = z.object({
   comment: z.string().max(1000).optional(),
 });
 
-export type CheckoutState = { error?: "address" | "own" | "empty" | "invalid" };
+export type CheckoutState = { error?: "address" | "own" | "empty" | "invalid" | "minOrder" | "payment" };
 
 /** One order (deal) per supplier and currency, with the cart lines as its items. */
 export async function checkout(_prev: CheckoutState, fd: FormData): Promise<CheckoutState> {
@@ -94,59 +95,56 @@ export async function checkout(_prev: CheckoutState, fd: FormData): Promise<Chec
   const buyer = user.memberships[0]?.company;
   if (!buyer) redirect(`/${lang}/register`);
 
-  const lines = await getCart();
+  const [lines, rates] = await Promise.all([getCart(), getRates()]);
   if (!lines.length) return { error: "empty" };
   const address = String(fd.get("address") ?? "").trim();
-  const groups = new Map<string, typeof lines>();
-  for (const l of lines) {
-    const k = `${l.product.companyId}|${l.product.currency}`;
-    groups.set(k, [...(groups.get(k) ?? []), l]);
-  }
-  if ([...groups.keys()].some((k) => k.startsWith(`${buyer.id}|`))) return { error: "own" };
+  const groups = groupLines(lines, rates);
+  if (groups.some((g) => g.company.id === buyer.id)) return { error: "own" };
+  if (groups.some((g) => g.belowMin)) return { error: "minOrder" };
 
   const parsed = new Map<string, z.infer<typeof groupSchema>>();
-  for (const k of groups.keys()) {
-    const g = groupSchema.safeParse({
+  for (const g of groups) {
+    const k = g.key;
+    const v = groupSchema.safeParse({
       delivery: fd.get(`delivery_${k}`),
       payment: fd.get(`payment_${k}`),
       date: String(fd.get(`date_${k}`) ?? "") || undefined,
       comment: String(fd.get(`comment_${k}`) ?? "") || undefined,
     });
-    if (!g.success) return { error: "invalid" };
-    if (g.data.delivery !== "PICKUP" && address.length < 5) return { error: "address" };
-    parsed.set(k, g.data);
+    if (!v.success) return { error: "invalid" };
+    if (!g.payments.includes(v.data.payment)) return { error: "payment" };
+    if (v.data.delivery !== "PICKUP" && address.length < 5) return { error: "address" };
+    parsed.set(k, v.data);
   }
 
   const created: string[] = [];
-  for (const [k, ls] of groups) {
-    const g = parsed.get(k)!;
-    const priced = ls.map((l) => ({ l, u: unitPrice(l.product, Number(l.quantity))! }));
-    const total = priced.reduce((s, { l, u }) => s + u.price * Number(l.quantity), 0);
-    const incoterm = (ls[0].incoterm ?? priced[0].u.incoterm) as Prisma.DealCreateInput["incoterm"];
+  for (const g of groups) {
+    const v = parsed.get(g.key)!;
+    const first = g.rows[0];
     const deal = await db.deal.create({
       data: {
         buyer: { connect: { id: buyer.id } },
-        seller: { connect: { id: ls[0].product.companyId } },
-        currency: ls[0].product.currency,
-        incoterm,
-        goodsTotal: Math.round(total * 100) / 100,
-        deliveryMethod: g.delivery,
-        deliveryAddress: g.delivery === "PICKUP" ? null : address,
-        deliveryDate: g.date ? new Date(g.date) : null,
-        paymentMethod: g.payment,
-        buyerComment: g.comment ?? null,
+        seller: { connect: { id: g.company.id } },
+        currency: g.currency,
+        incoterm: first.incoterm as Prisma.DealCreateInput["incoterm"],
+        goodsTotal: Math.round(g.total * 100) / 100,
+        deliveryMethod: v.delivery,
+        deliveryAddress: v.delivery === "PICKUP" ? null : address,
+        deliveryDate: v.date ? new Date(v.date) : null,
+        paymentMethod: v.payment,
+        buyerComment: v.comment ?? null,
         items: {
-          create: priced.map(({ l, u }) => ({
-            productId: l.productId,
-            name: l.product.name as Prisma.InputJsonValue,
-            sku: l.product.sku,
-            quantity: l.quantity,
-            unit: l.product.unit,
-            price: u.price,
-            oldPrice: u.promo ? u.base : null,
+          create: g.rows.map((r) => ({
+            productId: r.l.productId,
+            name: r.l.product.name as Prisma.InputJsonValue,
+            sku: r.l.product.sku,
+            quantity: r.l.quantity,
+            unit: r.l.product.unit,
+            price: r.price,
+            oldPrice: r.price < r.u.base ? r.u.base : null,
           })),
         },
-        events: { create: { userId: user.id, status: "NEGOTIATION", note: `order|${ls.length}` } },
+        events: { create: { userId: user.id, status: "NEGOTIATION", note: `order|${g.rows.length}${g.discount ? ` (−${g.discount}%)` : ""}` } },
       },
     });
     created.push(deal.id);

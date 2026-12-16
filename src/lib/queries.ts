@@ -22,7 +22,7 @@ export async function getCategories() {
   });
 }
 
-export type ProductFilter = { categorySlug?: string; q?: string; origin?: string; incoterm?: string; take?: number };
+export type ProductFilter = { categorySlug?: string; q?: string; origin?: string; incoterm?: string; companyId?: string; promo?: boolean; newDays?: number; take?: number };
 
 export async function getProducts(opts: ProductFilter = {}) {
   await connection();
@@ -42,6 +42,9 @@ export async function getProducts(opts: ProductFilter = {}) {
       ...(opts.categorySlug ? { category: { slug: opts.categorySlug } } : {}),
       ...(opts.origin ? { originCountry: opts.origin } : {}),
       ...(opts.incoterm ? { incoterms: { has: opts.incoterm as Incoterm } } : {}),
+      ...(opts.companyId ? { companyId: opts.companyId } : {}),
+      ...(opts.promo ? { promoPercent: { gt: 0 }, OR: [{ promoUntil: null }, { promoUntil: { gt: new Date() } }] } : {}),
+      ...(opts.newDays ? { createdAt: { gt: new Date(Date.now() - opts.newDays * 86400_000) } } : {}),
     },
     include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } },
     orderBy: { createdAt: "desc" },
@@ -207,4 +210,52 @@ export async function getPromos(take?: number) {
     orderBy: [{ promoPercent: "desc" }, { createdAt: "desc" }],
     take,
   });
+}
+
+const tileInclude = { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" as const } } };
+
+/** Same category, other products, most recent first. */
+export async function getSimilar(p: { id: string; categoryId: string }, take = 8) {
+  await connection();
+  return db.product.findMany({
+    where: { published: true, company: { blocked: false }, categoryId: p.categoryId, id: { not: p.id } },
+    include: tileInclude,
+    orderBy: { createdAt: "desc" },
+    take,
+  });
+}
+
+/** "Bought together": other products from the orders that contained this one. */
+export async function getBoughtTogether(productId: string, take = 8) {
+  await connection();
+  const deals = await db.dealItem.findMany({ where: { productId }, select: { dealId: true } });
+  if (!deals.length) return [];
+  const rows = await db.dealItem.groupBy({
+    by: ["productId"],
+    where: { dealId: { in: deals.map((d) => d.dealId) }, productId: { not: productId } },
+    _count: { productId: true },
+    orderBy: { _count: { productId: "desc" } },
+    take,
+  });
+  const ids = rows.map((r) => r.productId).filter((x): x is string => !!x);
+  const products = await db.product.findMany({ where: { id: { in: ids }, published: true }, include: tileInclude });
+  return ids.map((id) => products.find((p) => p.id === id)).filter((p) => !!p);
+}
+
+/** True when this product has the lowest best-tier price among same-category products in the same unit and currency. */
+export async function isBestPrice(p: { id: string; categoryId: string; unit: string; currency: string }) {
+  await connection();
+  const peers = await db.product.findMany({
+    where: { published: true, categoryId: p.categoryId, unit: p.unit, currency: p.currency },
+    select: { id: true, priceTiers: { select: { price: true } } },
+  });
+  if (peers.length < 2) return false;
+  const best = (x: (typeof peers)[number]) => Math.min(...x.priceTiers.map((t) => Number(t.price)));
+  const mine = peers.find((x) => x.id === p.id);
+  return !!mine && peers.every((x) => x.id === p.id || best(mine) <= best(x));
+}
+
+export async function getProductReviews(productId: string) {
+  await connection();
+  return db.productReview.findMany({ where: { productId, hidden: false }, include: { company: true }, orderBy: { createdAt: "desc" } });
 }

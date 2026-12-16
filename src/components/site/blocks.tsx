@@ -63,3 +63,8 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
     </div>
   );
 }
+
+export function Stars({ value, size = "text-base" }: { value: number; size?: string }) {
+  const n = Math.round(value);
+  return <span className={`${size} text-amber-400`} aria-label={value.toFixed(1)}>{"★".repeat(n)}<span className="text-slate-300">{"★".repeat(5 - n)}</span></span>;
+}

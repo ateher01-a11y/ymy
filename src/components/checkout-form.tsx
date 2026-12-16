@@ -4,12 +4,11 @@ import { useActionState, useState } from "react";
 import { checkout, type CheckoutState } from "@/app/actions/cart";
 import type { Dictionary } from "@/lib/i18n";
 
-type Group = { key: string; supplier: string; supplierCountry: string; own: boolean; total: string; items: string[] };
+type Group = { key: string; supplier: string; supplierCountry: string; own: boolean; total: string; discount: string; payments: string[]; items: string[] };
 type C = Dictionary["cart"];
 
 const field = "mt-1 w-full border border-blue-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand";
 const DELIVERY = ["SUPPLIER", "PICKUP", "CARRIER"] as const;
-const PAYMENT = ["SAFE_DEAL", "BANK_TRANSFER", "LC", "DEFERRED", "CARD_ON_DELIVERY"] as const;
 
 /** Checkout of the old site (cart2): per supplier, how to receive, when, and how to pay. */
 export function CheckoutForm({ lang, c, groups, defaultAddress, buyer }: { lang: string; c: C; groups: Group[]; defaultAddress: string; buyer: string }) {
@@ -27,7 +26,7 @@ export function CheckoutForm({ lang, c, groups, defaultAddress, buyer }: { lang:
         <section key={g.key} className="border border-line" data-testid="checkout-group">
           <header className="flex flex-wrap items-center justify-between gap-3 bg-tile-light px-5 py-3">
             <span className="font-bold text-navy">{c.order} {i + 1}: {g.supplier} <span className="font-normal text-muted">· {g.supplierCountry}</span></span>
-            <span className="font-bold">{g.total}</span>
+            <span className="font-bold">{g.discount && <span className="me-3 text-sm font-normal text-emerald-700">{g.discount}</span>}{g.total}</span>
           </header>
           <ul className="list-disc space-y-1 px-10 py-3 text-sm text-slate-700">
             {g.items.map((it) => <li key={it}>{it}</li>)}
@@ -46,8 +45,8 @@ export function CheckoutForm({ lang, c, groups, defaultAddress, buyer }: { lang:
             <div className="space-y-3">
               <label className="block text-sm font-medium">{c.date}<input type="date" name={`date_${g.key}`} className={field} /></label>
               <label className="block text-sm font-medium">{c.payment}
-                <select name={`payment_${g.key}`} defaultValue="SAFE_DEAL" className={field}>
-                  {PAYMENT.map((p) => <option key={p} value={p}>{c.paymentMethods[p]}</option>)}
+                <select name={`payment_${g.key}`} defaultValue={g.payments[0]} className={field}>
+                  {g.payments.map((p) => <option key={p} value={p}>{c.paymentMethods[p as keyof C["paymentMethods"]]}</option>)}
                 </select>
               </label>
             </div>

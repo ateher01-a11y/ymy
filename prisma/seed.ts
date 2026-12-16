@@ -1,6 +1,6 @@
 // Demo data for local development and previews. All companies are fictional.
 import { PrismaClient, Prisma, type Incoterm } from "@prisma/client";
-import { applyDemoExtras } from "./demo-extras";
+import { applyDemoExtras, applyDemoTerms } from "./demo-extras";
 
 const db = new PrismaClient();
 const D = (v: number | string) => new Prisma.Decimal(v);
@@ -103,6 +103,7 @@ async function main() {
   ] });
 
   await applyDemoExtras(db);
+  await applyDemoTerms(db);
   console.log("Seeded demo data.");
 }
 
