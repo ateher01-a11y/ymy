@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { UserMenu } from "@/components/user-menu";
 import { Logo } from "@/components/site/logo";
+import { RegionPicker } from "@/components/site/landed";
 import { getCategories } from "@/lib/queries";
 import { getCounts } from "@/lib/cart";
 import { localeNames, locales, t, type Dictionary, type Locale } from "@/lib/i18n";
@@ -28,9 +29,9 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       {/* Top bar */}
       <div className="bg-navy text-white">
         <div className="mx-auto flex max-w-[1150px] flex-wrap items-center gap-x-8 gap-y-1 px-4">
-          <span className="py-2 text-[12px]">
-            {s.region}: <span className="border-b border-dashed">{s.worldwide}</span>
-          </span>
+          <Suspense fallback={<span className="py-2 text-[12px]">{s.region}: <span className="border-b border-dashed">{s.worldwide}</span></span>}>
+            <RegionPicker lang={lang} dict={dict} />
+          </Suspense>
           <nav className="hidden gap-7 md:flex">
             {top.map(([href, label]) => (
               <Link key={href} href={href} className="py-2 text-[12px] font-medium hover:underline">{label}</Link>

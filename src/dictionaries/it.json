@@ -247,7 +247,9 @@
     "promo": "Promozione",
     "promoHint": "Uno sconto su tutti gli scaglioni di prezzo. Il prodotto compare in Promozioni con il vecchio prezzo barrato.",
     "promoPercent": "Sconto, %",
-    "promoUntil": "Valido fino al (facoltativo)"
+    "promoUntil": "Valido fino al (facoltativo)",
+    "unitWeight": "Peso di un'unità, kg",
+    "unitWeightHint": "Serve a stimare la consegna per pezzi, m, m², m³ e altre unità. Tonnellate e kg sono calcolati automaticamente."
   },
   "myProducts": {
     "title": "I miei prodotti",
@@ -960,7 +962,31 @@
     "comingNext": "Questa sezione viene trasferita dal vecchio sito e funzionerà con il prossimo aggiornamento.",
     "productsCount": "prodotti",
     "allSuppliers": "Tutti i fornitori",
-    "searchResults": "Risultati della ricerca"
+    "searchResults": "Risultati della ricerca",
+    "landed": {
+      "withDelivery": "Con consegna a {city}",
+      "atProducer": "Prezzo del produttore",
+      "delivery": "Consegna",
+      "days": "~{n} giorni",
+      "km": "{n} km",
+      "onRequest": "Consegna a {city}: su richiesta",
+      "chooseCity": "Scegli città o porto",
+      "deliverTo": "Consegna a",
+      "chooseHint": "Scegli la tua città per vedere il prezzo con consegna e i tempi di transito.",
+      "transit": "Tempi di transito",
+      "byCarrier": "Stima dalla rotta di un vettore sulla piattaforma: {name}. Il costo finale si concorda nell'affare.",
+      "byTariff": "Stima con tariffe di riferimento per distanza e modalità di trasporto. Il costo finale si concorda nell'affare.",
+      "modes": {
+        "ROAD": "strada",
+        "RAIL": "ferrovia",
+        "SEA": "mare"
+      },
+      "cartDelivery": "Consegna a {city} (stima)",
+      "partOnRequest": "Alcuni articoli: consegna su richiesta (peso unitario non indicato)",
+      "supplierLanded": "Con consegna",
+      "totalLanded": "Totale con consegna a {city}",
+      "estimateNote": "La consegna è una stima; il vettore e il prezzo finale si scelgono nell'affare."
+    }
   },
   "pages": {
     "about": {
@@ -1194,7 +1220,13 @@
     "sort": "Ordina:",
     "sortNew": "prima i più recenti",
     "sortCheap": "prima i più economici",
-    "sortExpensive": "prima i più cari"
+    "sortExpensive": "prima i più cari",
+    "deliverTo": "Consegna a (città o porto)",
+    "noDelivery": "Senza consegna (prezzo del produttore)",
+    "maxDays": "Consegna entro, giorni",
+    "deliveryHint": "I prezzi con consegna sono stime per distanza e modalità; le rotte dei vettori sulla piattaforma hanno la precedenza.",
+    "sortLanded": "Più economico con consegna",
+    "sortFast": "Consegna più rapida"
   },
   "lots": {
     "title": "Asta",

@@ -247,7 +247,9 @@
     "promo": "Aktion",
     "promoHint": "Ein Rabatt auf alle Preisstaffeln. Das Produkt erscheint unter Aktionen mit durchgestrichenem alten Preis.",
     "promoPercent": "Rabatt, %",
-    "promoUntil": "Gültig bis (optional)"
+    "promoUntil": "Gültig bis (optional)",
+    "unitWeight": "Gewicht einer Einheit, kg",
+    "unitWeightHint": "Wird zur Schätzung der Lieferung für Stück, m, m², m³ und andere Einheiten verwendet. Tonnen und kg werden automatisch berechnet."
   },
   "myProducts": {
     "title": "Meine Produkte",
@@ -960,7 +962,31 @@
     "comingNext": "Dieser Bereich wird von der alten Website übernommen und funktioniert ab dem nächsten Update.",
     "productsCount": "Produkte",
     "allSuppliers": "Alle Lieferanten",
-    "searchResults": "Suchergebnisse"
+    "searchResults": "Suchergebnisse",
+    "landed": {
+      "withDelivery": "Mit Lieferung nach {city}",
+      "atProducer": "Herstellerpreis",
+      "delivery": "Lieferung",
+      "days": "~{n} Tage",
+      "km": "{n} km",
+      "onRequest": "Lieferung nach {city}: auf Anfrage",
+      "chooseCity": "Stadt oder Hafen wählen",
+      "deliverTo": "Lieferung nach",
+      "chooseHint": "Wählen Sie Ihre Stadt, um den Preis mit Lieferung und die Transitzeit zu sehen.",
+      "transit": "Transitzeit",
+      "byCarrier": "Schätzung nach der Route eines Spediteurs auf der Plattform: {name}. Der endgültige Preis wird im Geschäft vereinbart.",
+      "byTariff": "Schätzung nach Referenztarifen für Entfernung und Verkehrsträger. Der endgültige Preis wird im Geschäft vereinbart.",
+      "modes": {
+        "ROAD": "Straße",
+        "RAIL": "Bahn",
+        "SEA": "See"
+      },
+      "cartDelivery": "Lieferung nach {city} (Schätzung)",
+      "partOnRequest": "Einige Positionen: Lieferung auf Anfrage (kein Stückgewicht angegeben)",
+      "supplierLanded": "Mit Lieferung",
+      "totalLanded": "Gesamt mit Lieferung nach {city}",
+      "estimateNote": "Die Lieferung ist eine Schätzung; Spediteur und Endpreis werden im Geschäft gewählt."
+    }
   },
   "pages": {
     "about": {
@@ -1194,7 +1220,13 @@
     "sort": "Sortieren:",
     "sortNew": "neueste zuerst",
     "sortCheap": "günstigste zuerst",
-    "sortExpensive": "teuerste zuerst"
+    "sortExpensive": "teuerste zuerst",
+    "deliverTo": "Lieferung nach (Stadt oder Hafen)",
+    "noDelivery": "Ohne Lieferung (Herstellerpreis)",
+    "maxDays": "Lieferung innerhalb von, Tagen",
+    "deliveryHint": "Preise mit Lieferung sind Schätzungen nach Entfernung und Verkehrsträger; Spediteurrouten auf der Plattform haben Vorrang.",
+    "sortLanded": "Günstigste mit Lieferung",
+    "sortFast": "Schnellste Lieferung"
   },
   "lots": {
     "title": "Auktion",

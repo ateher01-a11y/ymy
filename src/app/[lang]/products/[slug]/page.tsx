@@ -14,6 +14,7 @@ import { applyPromo, promoActive } from "@/lib/pricing";
 import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile";
 import { Stars, flag } from "@/components/site/blocks";
 import { SupplierTerms } from "@/components/site/supplier-terms";
+import { LandedBox } from "@/components/site/landed";
 
 type Params = PageProps<"/[lang]/products/[slug]">["params"];
 type SP = PageProps<"/[lang]/products/[slug]">["searchParams"];
@@ -116,6 +117,12 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
             ))}
             {view && <p className="text-xs text-muted">{d.convertedNote}</p>}
           </div>
+
+          {p.priceTiers[0] && (
+            <Suspense fallback={<div className="h-24 border border-line" />}>
+              <LandedBox p={p} price={applyPromo(Number(p.priceTiers[0].price), p)} incoterm={p.priceTiers[0].incoterm} lang={lang} dict={dict} />
+            </Suspense>
+          )}
 
           {p.published && !isOwner && (
             <div className="space-y-3">

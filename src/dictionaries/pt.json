@@ -247,7 +247,9 @@
     "promo": "Promoção",
     "promoHint": "Um desconto em todas as faixas de preço. O produto aparece em Promoções com o preço antigo riscado.",
     "promoPercent": "Desconto, %",
-    "promoUntil": "Válido até (opcional)"
+    "promoUntil": "Válido até (opcional)",
+    "unitWeight": "Peso de uma unidade, kg",
+    "unitWeightHint": "Usado para estimar a entrega de peças, m, m², m³ e outras unidades. Toneladas e kg são calculados automaticamente."
   },
   "myProducts": {
     "title": "Meus produtos",
@@ -960,7 +962,31 @@
     "comingNext": "Esta seção está sendo transferida do site antigo e funcionará na próxima atualização.",
     "productsCount": "produtos",
     "allSuppliers": "Todos os fornecedores",
-    "searchResults": "Resultados da pesquisa"
+    "searchResults": "Resultados da pesquisa",
+    "landed": {
+      "withDelivery": "Com entrega em {city}",
+      "atProducer": "Preço do fabricante",
+      "delivery": "Entrega",
+      "days": "~{n} dias",
+      "km": "{n} km",
+      "onRequest": "Entrega em {city}: sob consulta",
+      "chooseCity": "Escolha cidade ou porto",
+      "deliverTo": "Entregar em",
+      "chooseHint": "Escolha sua cidade para ver o preço com entrega e o prazo de trânsito.",
+      "transit": "Prazo de trânsito",
+      "byCarrier": "Estimativa pela rota de uma transportadora na plataforma: {name}. O custo final é acordado no negócio.",
+      "byTariff": "Estimativa por tarifas de referência de distância e modal. O custo final é acordado no negócio.",
+      "modes": {
+        "ROAD": "rodoviário",
+        "RAIL": "ferroviário",
+        "SEA": "marítimo"
+      },
+      "cartDelivery": "Entrega em {city} (estimativa)",
+      "partOnRequest": "Alguns itens: entrega sob consulta (peso unitário não informado)",
+      "supplierLanded": "Com entrega",
+      "totalLanded": "Total com entrega em {city}",
+      "estimateNote": "A entrega é uma estimativa; a transportadora e o preço final são escolhidos no negócio."
+    }
   },
   "pages": {
     "about": {
@@ -1194,7 +1220,13 @@
     "sort": "Ordenar:",
     "sortNew": "mais recentes primeiro",
     "sortCheap": "mais baratos primeiro",
-    "sortExpensive": "mais caros primeiro"
+    "sortExpensive": "mais caros primeiro",
+    "deliverTo": "Entregar em (cidade ou porto)",
+    "noDelivery": "Sem entrega (preço do fabricante)",
+    "maxDays": "Entrega em até, dias",
+    "deliveryHint": "Preços com entrega são estimativas por distância e modal; rotas de transportadoras na plataforma têm prioridade.",
+    "sortLanded": "Mais barato com entrega",
+    "sortFast": "Entrega mais rápida"
   },
   "lots": {
     "title": "Leilão",

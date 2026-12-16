@@ -8,6 +8,8 @@ import { getFavoriteIds } from "@/lib/cart";
 import { applyPromo } from "@/lib/pricing";
 import { ProductTile, TileGrid } from "@/components/site/product-tile";
 import { EmptyNote } from "@/components/site/blocks";
+import { CityOptions } from "@/components/site/landed";
+import { deliveryContext, estimateDelivery } from "@/lib/delivery";
 
 type SP = PageProps<"/[lang]/catalog">["searchParams"];
 
@@ -24,6 +26,7 @@ export default async function CatalogPage({ params, searchParams }: PageProps<"/
   );
 }
 
+const PER_PAGE = 48;
 const field = "mt-1 w-full border border-blue-300 bg-[#EDEFF4] px-3 py-2 text-sm outline-none focus:border-brand";
 
 /** Catalog of the old site: category tags, filter bar (name, supplier, price, promo / hits / new), product tiles. */
@@ -42,6 +45,9 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   const hits = sp.hits === "1";
   const fresh = sp.new === "1";
   const sort = str(sp.sort) ?? "new";
+  const toParam = str(sp.to);
+  const page = Math.max(1, Math.floor(num(sp.page) ?? 1));
+  const maxDays = num(sp.days);
   const [categories, found, origins, suppliers, favs, hitList] = await Promise.all([
     getCategories(),
     getProducts({ categorySlug: active, q, origin, incoterm, companyId: supplier, promo, newDays: fresh ? 30 : undefined }),
@@ -53,12 +59,22 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   const bestPrice = (p: (typeof found)[number]) => Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p)));
   const hitIds = new Set(hitList.slice(0, 20).map((h) => h.id));
   let products = found.filter((p) => (!hits || hitIds.has(p.id)) && (priceMin == null || bestPrice(p) >= priceMin) && (priceMax == null || bestPrice(p) <= priceMax));
+  // Delivery to the chosen city: the filter's city, otherwise the buyer's saved region.
+  const ctx = await deliveryContext(toParam ?? null);
+  const est = new Map(ctx ? products.map((p) => [p.id, estimateDelivery(p, ctx.to, ctx.rates, ctx.offers)] as const) : []);
+  if (ctx && maxDays != null) products = products.filter((p) => (est.get(p.id)?.days ?? Infinity) <= maxDays);
+  const landed = (p: (typeof found)[number]) => {
+    const e = est.get(p.id);
+    return e ? bestPrice(p) + e.perUnit : Infinity;
+  };
+  if (sort === "landed") products = [...products].sort((a, b) => landed(a) - landed(b));
+  if (sort === "fast") products = [...products].sort((a, b) => (est.get(a.id)?.days ?? Infinity) - (est.get(b.id)?.days ?? Infinity));
   if (sort === "cheap") products = [...products].sort((a, b) => bestPrice(a) - bestPrice(b));
   if (sort === "expensive") products = [...products].sort((a, b) => bestPrice(b) - bestPrice(a));
   const c = dict.catalog;
   const f = dict.catalogPage;
   const cat = categories.find((x) => x.slug === active);
-  const filtered = !!(q || origin || incoterm || supplier || priceMin != null || priceMax != null || promo || hits || fresh);
+  const filtered = !!(toParam || maxDays != null || q || origin || incoterm || supplier || priceMin != null || priceMax != null || promo || hits || fresh);
 
   return (
     <>
@@ -102,6 +118,16 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
             {["EXW", "FCA", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"].map((i) => <option key={i}>{i}</option>)}
           </select>
         </label>
+        <label className="text-sm font-medium md:col-span-2">{f.deliverTo}
+          <select name="to" defaultValue={ctx?.to.id ?? ""} className={field} data-testid="filter-to">
+            <option value="">{f.noDelivery}</option>
+            <CityOptions lang={lang} />
+          </select>
+        </label>
+        <label className="text-sm font-medium">{f.maxDays}
+          <input name="days" type="number" min={1} defaultValue={maxDays} placeholder="—" className={field} />
+        </label>
+        <p className="self-end pb-2 text-xs text-muted md:col-span-3">{f.deliveryHint}</p>
         <div className="flex flex-wrap items-center gap-5 text-sm md:col-span-4">
           {([["promo", promo, f.promo], ["hits", hits, f.hits], ["new", fresh, f.fresh]] as const).map(([name, on, label]) => (
             <label key={name} className="flex items-center gap-2"><input type="checkbox" name={name} value="1" defaultChecked={on} className="h-4 w-4 accent-[#364F9D]" /> {label}</label>
@@ -111,6 +137,8 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
               <option value="new">{f.sortNew}</option>
               <option value="cheap">{f.sortCheap}</option>
               <option value="expensive">{f.sortExpensive}</option>
+              {ctx && <option value="landed">{f.sortLanded}</option>}
+              {ctx && <option value="fast">{f.sortFast}</option>}
             </select>
           </label>
         </div>
@@ -124,7 +152,20 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
       {products.length === 0 ? (
         <EmptyNote dict={dict} />
       ) : (
-        <TileGrid>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileGrid>
+        <>
+          <TileGrid>{products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} to={toParam ?? null} />)}</TileGrid>
+          {products.length > PER_PAGE && (
+            <nav className="mt-8 flex flex-wrap gap-1.5" data-testid="pager">
+              {Array.from({ length: Math.ceil(products.length / PER_PAGE) }, (_, i) => i + 1).map((n) => {
+                const qs = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === "string" && k !== "page" ? [[k, v]] : [])));
+                if (n > 1) qs.set("page", String(n));
+                return (
+                  <Link key={n} href={`/${lang}/catalog${qs.size ? `?${qs}` : ""}`} className={`min-w-9 border px-3 py-1.5 text-center text-sm ${n === page ? "border-brand bg-brand text-white" : "border-line hover:border-brand"}`}>{n}</Link>
+                );
+              })}
+            </nav>
+          )}
+        </>
       )}
     </>
   );

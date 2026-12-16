@@ -22,6 +22,7 @@ export type ProductFormValues = {
   stock: string;
   promoPercent: string;
   promoUntil: string;
+  unitWeightKg?: string;
   incoterms: string[];
   tiers: { minQty: string; price: string }[];
   attributes: { key: string; value: string }[];
@@ -100,6 +101,11 @@ export function ProductForm({
             <select name="unit" defaultValue={values.unit} className={input}>
               {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
             </select>
+          </label>
+          <label className={label}>
+            {t.unitWeight}
+            <input name="unitWeightKg" type="number" min="0" step="any" defaultValue={values.unitWeightKg} className={input} />
+            <span className="text-xs font-normal text-slate-500">{t.unitWeightHint}</span>
           </label>
           <label className={label}>
             {t.currency}
