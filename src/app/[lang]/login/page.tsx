@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { LoginForm } from "@/components/auth-forms";
 import { getDictionary, hasLocale } from "@/lib/i18n";
@@ -10,7 +11,7 @@ export default async function LoginPage({ params }: PageProps<"/[lang]/login">) 
   return (
     <div className="mx-auto max-w-sm">
       <h1 className="mb-6 text-2xl font-bold">{dict.auth.loginTitle}</h1>
-      <LoginForm lang={lang} t={dict.auth} />
+      <Suspense fallback={<div className="h-80" />}><LoginForm lang={lang} t={dict.auth} /></Suspense>
     </div>
   );
 }

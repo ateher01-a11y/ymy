@@ -243,7 +243,11 @@
     "published": "Publicado no catálogo",
     "save": "Salvar",
     "sku": "SKU (seu código de artigo)",
-    "stock": "Estoque disponível"
+    "stock": "Estoque disponível",
+    "promo": "Promoção",
+    "promoHint": "Um desconto em todas as faixas de preço. O produto aparece em Promoções com o preço antigo riscado.",
+    "promoPercent": "Desconto, %",
+    "promoUntil": "Válido até (opcional)"
   },
   "myProducts": {
     "title": "Meus produtos",
@@ -436,7 +440,8 @@
       "disputeResolved": "Disputa retirada",
       "adminDecision": "Decisão da plataforma:",
       "provider": "Provedor de pagamento:",
-      "tracking": "Status da carga:"
+      "tracking": "Status da carga:",
+      "order": "Pedido do carrinho, itens:"
     },
     "review": "Avalie a outra parte",
     "reviewHint": "As avaliações vêm apenas de negócios encerrados, por isso são difíceis de falsificar.",
@@ -662,7 +667,9 @@
       "bookingRequest": "Pedido de reserva:",
       "bookingSent": "Espaço solicitado:",
       "bookingConfirmed": "Reserva confirmada:",
-      "stage": "Etapa alterada:"
+      "stage": "Etapa alterada:",
+      "ordered": "Pedido feito:",
+      "order": "Novo pedido:"
     },
     "count": "contatos"
   },
@@ -980,5 +987,64 @@
         "Aqui aparecerão notícias do marketplace e análises de mercados e rotas logísticas."
       ]
     }
+  },
+  "cart": {
+    "title": "Carrinho",
+    "empty": "Seu carrinho está vazio.",
+    "toCatalog": "Ir ao catálogo",
+    "hint": "Produtos de fornecedores diferentes viram pedidos separados: cada fornecedor tem suas próprias condições de entrega e pagamento.",
+    "product": "Produto",
+    "price": "Preço",
+    "quantity": "Quantidade",
+    "sum": "Valor",
+    "remove": "Remover",
+    "moq": "Pedido mín.",
+    "supplierTotal": "Total do fornecedor",
+    "total": "Total",
+    "orders": "pedidos",
+    "clear": "Esvaziar carrinho",
+    "recalc": "Recalcular",
+    "checkout": "Fazer pedido",
+    "checkoutTitle": "Finalização do pedido",
+    "loginToOrder": "Entre ou cadastre sua empresa para fazer o pedido. O carrinho fica salvo.",
+    "buyer": "Comprador",
+    "order": "Pedido",
+    "delivery": "Forma de recebimento",
+    "deliveryMethods": {
+      "SUPPLIER": "Entrega pelo fornecedor",
+      "PICKUP": "Retirada no armazém do fornecedor",
+      "CARRIER": "Transportador da seção de logística"
+    },
+    "date": "Data de entrega desejada",
+    "payment": "Forma de pagamento",
+    "paymentMethods": {
+      "SAFE_DEAL": "Negócio seguro (custódia)",
+      "BANK_TRANSFER": "Transferência bancária",
+      "LC": "Carta de crédito",
+      "DEFERRED": "Pagamento a prazo",
+      "CARD_ON_DELIVERY": "Cartão na entrega"
+    },
+    "comment": "Comentário para o fornecedor",
+    "address": "Endereço de entrega",
+    "addressHint": "Usado em todos os pedidos com entrega.",
+    "confirm": "Confirmar pedido",
+    "confirmHint": "Os fornecedores confirmarão preços, condições e prazos de entrega no pedido.",
+    "errors": {
+      "address": "Informe o endereço de entrega.",
+      "own": "Você não pode pedir produtos da sua própria empresa. Remova-os do carrinho.",
+      "empty": "O carrinho está vazio.",
+      "invalid": "Escolha entrega e pagamento para cada pedido."
+    },
+    "inFavorites": "Nos favoritos",
+    "myOrders": "Meus pedidos",
+    "tabs": {
+      "all": "Todos",
+      "buy": "Compras",
+      "sell": "Vendas"
+    },
+    "ordered": "Pedidos feitos: {n}. Os fornecedores vão confirmá-los; acompanhe o status aqui.",
+    "orderNo": "Pedido nº",
+    "positions": "itens",
+    "orderItems": "Conteúdo do pedido"
   }
 }

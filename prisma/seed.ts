@@ -1,5 +1,6 @@
 // Demo data for local development and previews. All companies are fictional.
 import { PrismaClient, Prisma, type Incoterm } from "@prisma/client";
+import { applyDemoExtras } from "./demo-extras";
 
 const db = new PrismaClient();
 const D = (v: number | string) => new Prisma.Decimal(v);
@@ -101,6 +102,7 @@ async function main() {
     { carrierId: baltic.id, mode: "MULTIMODAL", origin: "Saint Petersburg", originCountry: "RU", destination: "Almaty", destCountry: "KZ", via: ["Baltic Port Terminal", "Moscow"], transitDays: 12, capacity: D(500), capacityUnit: "TEU", price: D(2400), currency: "USD" },
   ] });
 
+  await applyDemoExtras(db);
   console.log("Seeded demo data.");
 }
 

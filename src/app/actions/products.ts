@@ -28,6 +28,8 @@ const productSchema = z.object({
   leadTimeDays: z.coerce.number().int().min(0).max(730).optional(),
   sku: z.string().trim().max(100).optional(),
   stock: z.coerce.number().min(0).optional(),
+  promoPercent: z.coerce.number().int().min(1).max(90).optional(),
+  promoUntil: z.iso.date().optional(),
   incoterms: z.array(z.enum(Incoterm)).min(1),
   tiers: z.array(z.object({ minQty: num, price: num })).min(1),
   attributes: z.array(z.object({ key: z.string().trim().min(1).max(80), value: z.string().trim().min(1).max(200) })),
@@ -75,6 +77,8 @@ function readForm(formData: FormData) {
     leadTimeDays: opt("leadTimeDays"),
     sku: opt("sku"),
     stock: opt("stock"),
+    promoPercent: opt("promoPercent"),
+    promoUntil: opt("promoUntil"),
     incoterms: all("incoterms"),
     tiers: tiersQty
       .map((q, i) => ({ minQty: q, price: tiersPrice[i] }))
@@ -128,6 +132,9 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
       : existing?.stock != null && Number(existing.stock) === d.stock
         ? {}
         : { stock: new Prisma.Decimal(d.stock), stockUpdatedAt: new Date() }),
+    promoPercent: d.promoPercent ?? null,
+    // The promotion runs through the whole last day.
+    promoUntil: d.promoUntil && d.promoPercent ? new Date(`${d.promoUntil}T23:59:59Z`) : null,
     incoterms: d.incoterms,
     attributes: d.attributes,
     certificates: d.certificates,

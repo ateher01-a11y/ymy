@@ -1,15 +1,20 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { PageTitle } from "@/components/site/blocks";
 
 const slugs = ["about", "contacts", "how", "requisites", "legal", "returns", "blog"] as const;
 type Slug = (typeof slugs)[number];
 
-export function generateStaticParams() {
-  return slugs.map((slug) => ({ slug }));
+export default function InfoPage({ params }: PageProps<"/[lang]/info/[slug]">) {
+  return (
+    <Suspense fallback={<div className="h-80" />}>
+      <Info params={params} />
+    </Suspense>
+  );
 }
 
-export default async function InfoPage({ params }: PageProps<"/[lang]/info/[slug]">) {
+async function Info({ params }: { params: PageProps<"/[lang]/info/[slug]">["params"] }) {
   const { lang, slug } = await params;
   if (!hasLocale(lang) || !(slugs as readonly string[]).includes(slug)) notFound();
   const dict = await getDictionary(lang);

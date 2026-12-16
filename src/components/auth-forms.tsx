@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { useSearchParams } from "next/navigation";
 import { login, register, updateCompany, type FormState } from "@/app/actions/auth";
 import type { Dictionary } from "@/lib/i18n";
 
@@ -21,12 +22,14 @@ export function RegisterForm({
   lang, t, countries, regSchemes,
 }: { lang: string; t: Auth; countries: { code: string; name: string }[]; regSchemes: Record<string, string> }) {
   const [state, action, pending] = useActionState(register, {});
+  const next = useSearchParams().get("next") ?? "";
   const f = state.fields ?? {};
   const types = Object.entries(t.types) as [string, string][];
 
   return (
     <form action={action} className="space-y-6">
       <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="next" value={next} />
       <ErrorNote state={state} t={t} />
       <fieldset className="space-y-4 rounded-lg border border-slate-200 bg-white p-5">
         <legend className="px-1 text-sm font-semibold">{t.company}</legend>
@@ -89,9 +92,11 @@ export function RegisterForm({
 
 export function LoginForm({ lang, t }: { lang: string; t: Auth }) {
   const [state, action, pending] = useActionState(login, {});
+  const next = useSearchParams().get("next") ?? "";
   return (
     <form action={action} className="space-y-4 rounded-lg border border-slate-200 bg-white p-5">
       <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="next" value={next} />
       <ErrorNote state={state} t={t} />
       <label className={label}>
         {t.email}
@@ -103,7 +108,7 @@ export function LoginForm({ lang, t }: { lang: string; t: Auth }) {
       </label>
       <button disabled={pending} className={button}>{t.submitLogin}</button>
       <p className="text-center text-sm text-slate-600">
-        {t.noAccount} <Link href={`/${lang}/register`} className="font-medium text-blue-700">{t.submitRegister}</Link>
+        {t.noAccount} <Link href={`/${lang}/register${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-medium text-blue-700">{t.submitRegister}</Link>
       </p>
     </form>
   );

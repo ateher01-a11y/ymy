@@ -1,5 +1,8 @@
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale } from "@/lib/i18n";
+import { Suspense } from "react";
+import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getFavorites } from "@/lib/cart";
+import { ProductTile, TileGrid } from "@/components/site/product-tile";
 import { EmptyNote, PageTitle } from "@/components/site/blocks";
 
 export default async function Favorites({ params }: PageProps<"/[lang]/favorites">) {
@@ -9,7 +12,13 @@ export default async function Favorites({ params }: PageProps<"/[lang]/favorites
   return (
     <div>
       <PageTitle>{dict.site.favorites}</PageTitle>
-      <EmptyNote dict={dict} next />
+      <Suspense fallback={<div className="h-80" />}><List lang={lang} dict={dict} /></Suspense>
     </div>
   );
+}
+
+async function List({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const products = await getFavorites();
+  if (!products.length) return <EmptyNote dict={dict} />;
+  return <TileGrid>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav />)}</TileGrid>;
 }

@@ -7,6 +7,9 @@ import { getDictionary, hasLocale, t } from "@/lib/i18n";
 import { convert, countryName, formatMoney, formatNumber } from "@/lib/money";
 import { getProductBySlug, getRates, getRoutesFrom } from "@/lib/queries";
 import { site } from "@/config/site";
+import { addToCart, toggleFavorite } from "@/app/actions/cart";
+import { getFavoriteIds } from "@/lib/cart";
+import { applyPromo, promoActive } from "@/lib/pricing";
 
 // The slug is only known at request time, so the whole page streams inside <Suspense>.
 export default function ProductPage({ params }: PageProps<"/[lang]/products/[slug]">) {
@@ -24,7 +27,9 @@ async function Product({ params }: { params: PageProps<"/[lang]/products/[slug]"
   if (!p) notFound();
   const isOwner = !!user?.memberships.some((m) => m.companyId === p.companyId);
   if (!p.published && !isOwner) notFound();
-  const routes = await getRoutesFrom(p.originCountry);
+  const [routes, favs] = await Promise.all([getRoutesFrom(p.originCountry), getFavoriteIds()]);
+  const promo = promoActive(p);
+  const fav = favs.has(p.id);
   const d = dict.product;
   const view = user?.currency && user.currency !== p.currency ? user.currency : p.currency === site.defaultCurrency ? null : site.defaultCurrency;
   const attrs = Array.isArray(p.attributes) ? (p.attributes as { key: string; value: string }[]) : [];
@@ -41,7 +46,10 @@ async function Product({ params }: { params: PageProps<"/[lang]/products/[slug]"
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <header className="rounded-lg border border-slate-200 bg-white p-6">
-            <h1 className="text-2xl font-bold">{t(p.name, lang)}</h1>
+            <h1 className="text-2xl font-bold">
+              {promo && <span className="me-2 bg-ymyred px-2 py-0.5 align-middle text-base text-white" data-testid="promo-badge">−{p.promoPercent}%</span>}
+              {t(p.name, lang)}
+            </h1>
             <div className="mt-1 text-sm text-slate-600">
               {[p.brand, countryName(p.originCountry, lang)].filter(Boolean).join(" · ")}
             </div>
@@ -63,8 +71,11 @@ async function Product({ params }: { params: PageProps<"/[lang]/products/[slug]"
                 {p.priceTiers.map((tier) => (
                   <tr key={tier.id} className="border-t border-slate-100">
                     <td className="py-2">{formatNumber(tier.minQty, lang)} {p.unit}</td>
-                    <td className="py-2 text-end font-semibold">{formatMoney(tier.price, p.currency, lang)}</td>
-                    {view && <td className="py-2 text-end text-slate-600">≈ {formatMoney(convert(tier.price, p.currency, view, rates), view, lang)}</td>}
+                    <td className="py-2 text-end font-semibold">
+                      {promo && <span className="me-2 font-normal text-slate-400 line-through">{formatMoney(tier.price, p.currency, lang)}</span>}
+                      {formatMoney(applyPromo(Number(tier.price), p), p.currency, lang)}
+                    </td>
+                    {view && <td className="py-2 text-end text-slate-600">≈ {formatMoney(convert(applyPromo(Number(tier.price), p), p.currency, view, rates), view, lang)}</td>}
                     <td className="py-2 text-end">{tier.incoterm}</td>
                   </tr>
                 ))}
@@ -123,7 +134,26 @@ async function Product({ params }: { params: PageProps<"/[lang]/products/[slug]"
               )}
               <div className="flex justify-between gap-3"><dt className="text-slate-500">{d.incoterms}</dt><dd className="text-end">{p.incoterms.join(", ")}</dd></div>
             </dl>
-            <Link href={`/${lang}/rfq/new?product=${p.slug}`} className="mt-5 block rounded-md bg-blue-700 px-4 py-2.5 text-center font-semibold text-white hover:bg-blue-800">
+            {p.published && !isOwner && (
+              <div className="mt-5 space-y-2">
+                <form action={addToCart} className="flex gap-2">
+                  <input type="hidden" name="productId" value={p.id} />
+                  <input type="hidden" name="lang" value={lang} />
+                  <input type="hidden" name="go" value="cart" />
+                  <input name="quantity" type="number" min={Number(p.moq)} step="any" defaultValue={Number(p.moq)} aria-label={dict.cart.quantity} className="w-28 border border-blue-300 px-2 py-2" />
+                  <button className="flex-1 bg-brand px-4 py-2.5 font-semibold text-white hover:bg-[#003eff]">{dict.site.card.toCart}</button>
+                </form>
+                <form action={toggleFavorite}>
+                  <input type="hidden" name="productId" value={p.id} />
+                  <input type="hidden" name="lang" value={lang} />
+                  <button className="flex w-full items-center justify-center gap-2 border border-line px-4 py-2 text-slate-700 hover:border-brand">
+                    <img src={fav ? "/img/favoriteActive.svg" : "/img/favorite.svg"} alt="" className="h-5 w-5" />
+                    {fav ? dict.cart.inFavorites : dict.site.card.toFavorites}
+                  </button>
+                </form>
+              </div>
+            )}
+            <Link href={`/${lang}/rfq/new?product=${p.slug}`} className="mt-3 block rounded-md bg-blue-700 px-4 py-2.5 text-center font-semibold text-white hover:bg-blue-800">
               {d.requestQuote}
             </Link>
             {isOwner && (

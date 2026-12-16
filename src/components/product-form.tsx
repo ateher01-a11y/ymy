@@ -20,6 +20,8 @@ export type ProductFormValues = {
   leadTimeDays: string;
   sku: string;
   stock: string;
+  promoPercent: string;
+  promoUntil: string;
   incoterms: string[];
   tiers: { minQty: string; price: string }[];
   attributes: { key: string; value: string }[];
@@ -153,6 +155,21 @@ export function ProductForm({
           </div>
         ))}
         <button type="button" onClick={() => setTiers([...tiers, { minQty: "", price: "" }])} className="text-sm font-medium text-blue-700">+ {t.addTier}</button>
+      </section>
+
+      <section className="space-y-4 rounded-lg border border-slate-200 bg-white p-5">
+        <h2 className="font-semibold">{t.promo}</h2>
+        <p className="text-xs text-slate-500">{t.promoHint}</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className={label}>
+            {t.promoPercent}
+            <input name="promoPercent" type="number" min={1} max={90} defaultValue={values.promoPercent} className={input} />
+          </label>
+          <label className={label}>
+            {t.promoUntil}
+            <input name="promoUntil" type="date" defaultValue={values.promoUntil} className={input} />
+          </label>
+        </div>
       </section>
 
       <section className="space-y-3 rounded-lg border border-slate-200 bg-white p-5">

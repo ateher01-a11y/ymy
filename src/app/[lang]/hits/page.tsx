@@ -1,3 +1,4 @@
+import { getFavoriteIds } from "@/lib/cart";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
@@ -19,6 +20,7 @@ export default async function Hits({ params }: PageProps<"/[lang]/hits">) {
 
 async function List({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const products = await getHits(40);
+  const favs = await getFavoriteIds();
   if (!products.length) return <EmptyNote dict={dict} />;
-  return <TileGrid>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} />)}</TileGrid>;
+  return <TileGrid>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileGrid>;
 }

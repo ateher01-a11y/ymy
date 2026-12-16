@@ -1,3 +1,4 @@
+import { getFavoriteIds } from "@/lib/cart";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
@@ -28,6 +29,7 @@ async function Results({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   if (scope === "logistics") redirect(`/${lang}/logistics`);
 
   const [products, suppliers] = await Promise.all([getProducts({ q, take: 40 }), getSuppliers({ q, take: 12 })]);
+  const favs = await getFavoriteIds();
   if (!products.length && !suppliers.length) return <EmptyNote dict={dict} />;
   return (
     <div className="space-y-12">
@@ -44,7 +46,7 @@ async function Results({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
       {products.length > 0 && (
         <section>
           <Zagolovok title={dict.site.scope.catalog} />
-          <TileGrid>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} />)}</TileGrid>
+          <TileGrid>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileGrid>
         </section>
       )}
     </div>

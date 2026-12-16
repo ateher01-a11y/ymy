@@ -5,6 +5,7 @@
  */
 import { execSync } from "node:child_process";
 import { PrismaClient } from "@prisma/client";
+import { applyDemoExtras } from "../prisma/demo-extras";
 
 const db = new PrismaClient();
 
@@ -16,6 +17,7 @@ async function main() {
   } else {
     console.log("Database already has data: demo seed skipped");
   }
+  if (await applyDemoExtras(db)) console.log("Demo promotions and brands added");
   const admins = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[,\s]+/).filter(Boolean);
   if (admins.length) {
     const r = await db.user.updateMany({ where: { email: { in: admins } }, data: { isAdmin: true } });

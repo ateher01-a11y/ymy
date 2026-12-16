@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { adoptGuest } from "@/lib/cart";
 import { z } from "zod";
 import { CompanyType } from "@prisma/client";
 import { db } from "@/lib/db";
@@ -60,7 +61,8 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
   });
 
   await createSession(user.id);
-  redirect(`/${lang}/account`);
+  await adoptGuest(user.id);
+  redirect(safeNext(formData) ?? `/${lang}/account`);
 }
 
 const loginSchema = z.object({ email: z.email().trim().toLowerCase(), password: z.string().min(1) });
@@ -79,7 +81,14 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
     return { error: "blocked", fields };
   }
   await createSession(user.id);
-  redirect(`/${lang}/account`);
+  await adoptGuest(user.id);
+  redirect(safeNext(formData) ?? `/${lang}/account`);
+}
+
+/** Where to go after sign-in: only a path on this site. */
+function safeNext(fd: FormData) {
+  const n = String(fd.get("next") ?? "");
+  return /^\/[a-z]{2}\/[\w\-/?=&]*$/.test(n) && !n.startsWith("//") ? n : null;
 }
 
 export async function logout(formData: FormData) {
