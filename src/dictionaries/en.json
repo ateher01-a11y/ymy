@@ -51,7 +51,13 @@
     "lead": "Lead time",
     "days": "days",
     "verified": "Verified",
-    "empty": "No products in this industry yet."
+    "empty": "No products in this industry yet.",
+    "search": "Search products, brands…",
+    "anyOrigin": "Any origin",
+    "anyIncoterm": "Any Incoterm",
+    "apply": "Find",
+    "reset": "Reset",
+    "found": "Found"
   },
   "rfq": {
     "title": "Tenders and requests for supply",
@@ -148,5 +154,73 @@
       "admin": "Administrator",
       "member": "Member"
     }
+  },
+  "product": {
+    "supplier": "Supplier",
+    "prices": "Volume prices",
+    "fromQty": "From quantity",
+    "pricePer": "Price per unit",
+    "inYour": "In",
+    "attributes": "Specifications",
+    "certificates": "Certificates",
+    "terms": "Trade terms",
+    "incoterms": "Incoterms",
+    "routes": "Shipping routes from the origin country",
+    "noRoutes": "No published routes yet. Request a quote and carriers will offer delivery.",
+    "requestQuote": "Request a quote",
+    "contact": "Supplier page",
+    "edit": "Edit",
+    "draft": "Draft: not visible in the catalog",
+    "convertedNote": "Converted at the platform's reference rate; the deal is settled in the seller's currency."
+  },
+  "productForm": {
+    "titleNew": "New product",
+    "titleEdit": "Edit product",
+    "errors": {
+      "invalid": "Please check the highlighted fields",
+      "unauthorized": "You can't edit this product",
+      "notSeller": "Only manufacturers, suppliers and platforms can list products"
+    },
+    "basics": "Basics",
+    "name": "Product name",
+    "langHint": "Texts are saved for the current site language; switch the language to add a translation.",
+    "category": "Category",
+    "brand": "Brand",
+    "description": "Description",
+    "terms": "Trade terms",
+    "origin": "Country of origin",
+    "unit": "Unit",
+    "currency": "Currency",
+    "moq": "Minimum order",
+    "leadTime": "Lead time, days",
+    "incoterms": "Incoterms you offer",
+    "incotermsHint": "The first ticked term is the basis for your price list.",
+    "prices": "Volume prices",
+    "pricesHint": "The larger the volume, the lower the price. Add a row per quantity break.",
+    "fromQty": "From quantity",
+    "price": "Unit price",
+    "remove": "Remove",
+    "addTier": "Add price break",
+    "attributes": "Specifications",
+    "attributesHint": "Your own fields: grade, size, packaging, standard — anything buyers compare.",
+    "attrKey": "Field",
+    "attrValue": "Value",
+    "addAttribute": "Add field",
+    "certificates": "Certificates (comma separated)",
+    "published": "Published in catalog",
+    "save": "Save"
+  },
+  "myProducts": {
+    "title": "My products",
+    "add": "Add product",
+    "empty": "No products yet. Add the first one, buyers will find it in the catalog and in tenders.",
+    "status": "Status",
+    "live": "Live",
+    "draft": "Draft",
+    "edit": "Edit",
+    "delete": "Delete",
+    "view": "View",
+    "notSeller": "Your company type does not list products. Buyers post tenders instead.",
+    "manage": "Manage products"
   }
 }

@@ -22,7 +22,7 @@ export function ProductCard({ p, lang, dict }: { p: ProductWithRelations; lang: 
   return (
     <article className="flex flex-col rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
       <div className="text-xs text-slate-500">{t(p.category.name, lang)}</div>
-      <h3 className="mt-1 font-semibold leading-snug">{t(p.name, lang)}</h3>
+      <h3 className="mt-1 font-semibold leading-snug"><a href={`/${lang}/products/${p.slug}`} className="hover:text-blue-700 hover:underline">{t(p.name, lang)}</a></h3>
       <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-600">
         <a href={`/${lang}/companies/${p.company.id}`} className="hover:text-blue-700 hover:underline">{p.company.name}</a>
         {p.company.verified && <VerifiedBadge label={dict.catalog.verified} />}

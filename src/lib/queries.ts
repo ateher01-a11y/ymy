@@ -1,5 +1,6 @@
 import "server-only";
 import { connection } from "next/server";
+import type { Incoterm } from "@prisma/client";
 import { db } from "@/lib/db";
 import type { Rates } from "@/lib/money";
 
@@ -21,14 +22,55 @@ export async function getCategories() {
   });
 }
 
-export async function getProducts(opts: { categorySlug?: string; take?: number } = {}) {
+export type ProductFilter = { categorySlug?: string; q?: string; origin?: string; incoterm?: string; take?: number };
+
+export async function getProducts(opts: ProductFilter = {}) {
   await connection();
+  // Full-text-ish search over every language of the name and the brand.
+  let ids: string[] | undefined;
+  if (opts.q?.trim()) {
+    const like = `%${opts.q.trim()}%`;
+    const rows = await db.$queryRaw<{ id: string }[]>`
+      SELECT id FROM "Product" WHERE published AND (name::text ILIKE ${like} OR coalesce(brand, '') ILIKE ${like})`;
+    ids = rows.map((r) => r.id);
+  }
   return db.product.findMany({
-    where: { published: true, ...(opts.categorySlug ? { category: { slug: opts.categorySlug } } : {}) },
+    where: {
+      published: true,
+      ...(ids ? { id: { in: ids } } : {}),
+      ...(opts.categorySlug ? { category: { slug: opts.categorySlug } } : {}),
+      ...(opts.origin ? { originCountry: opts.origin } : {}),
+      ...(opts.incoterm ? { incoterms: { has: opts.incoterm as Incoterm } } : {}),
+    },
     include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } },
     orderBy: { createdAt: "desc" },
     take: opts.take,
   });
+}
+
+export async function getProductBySlug(slug: string) {
+  await connection();
+  return db.product.findUnique({
+    where: { slug },
+    include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } },
+  });
+}
+
+/** Routes that start in the product's country of origin: a first answer to "how do I get it". */
+export async function getRoutesFrom(country: string, take = 4) {
+  await connection();
+  return db.logisticsOffer.findMany({
+    where: { originCountry: country },
+    include: { carrier: true },
+    orderBy: [{ hot: "desc" }, { price: "asc" }],
+    take,
+  });
+}
+
+export async function getOriginCountries() {
+  await connection();
+  const rows = await db.product.findMany({ where: { published: true }, select: { originCountry: true }, distinct: ["originCountry"] });
+  return rows.map((r) => r.originCountry);
 }
 
 export async function getOpenRfqs(take?: number) {
