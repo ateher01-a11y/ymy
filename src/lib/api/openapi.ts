@@ -191,6 +191,15 @@ export function openapi(baseUrl: string) {
         get: { summary: "Routes and free space; ?mine=1 for your own", security: read, parameters: [q("mode", "SEA, RAIL, AIR, ROAD, MULTIMODAL"), q("from", "ISO country"), q("to", "ISO country"), q("hot", "1 = hot trips"), q("mine", "1"), ...paging], responses: { "200": ok(list("Offer")), ...errors } },
         post: { summary: "Publish a route with free capacity", security: write, requestBody: { required: true, content: json(ref("OfferInput")) }, responses: { "201": ok(one("Offer")), ...errors } },
       },
+      "/test-rates": { get: { summary: "Test rate card (RUB): base rates, market scenario, rates in effect. Test data, no key", security: [], responses: { "200": ok({ type: "object" }) } } },
+      "/test-rates/quote": {
+        get: {
+          summary: "Test rate API: price of a leg between two cities for each mode (by weight, volume or container, with transshipment). No key",
+          security: [],
+          parameters: [q("from", "City id, e.g. moscow"), q("to", "City id, e.g. kazan"), q("weight_t", "Tonnes"), q("volume_m3", "Cubic metres"), q("mode", "ROAD, RAIL, SEA, AIR")],
+          responses: { "200": ok({ type: "object" }), "400": { description: "Invalid parameters" } },
+        },
+      },
     },
     webhooks: Object.fromEntries(
       WEBHOOK_EVENTS.map((e) => [e, { post: { summary: e, requestBody: { content: json(ref("WebhookEvent")) }, responses: { "200": { description: "Any 2xx confirms delivery" } } } }]),

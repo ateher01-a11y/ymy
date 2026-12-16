@@ -273,6 +273,8 @@ model Product {
   promoUntil     DateTime?
   // Weight of one unit, for delivery estimates when the unit is not t / kg (pcs, m, m3...).
   unitWeightKg   Decimal?   @db.Decimal(14, 3)
+  // Volume of one unit in m³, for volume-based delivery charges (light, bulky goods).
+  unitVolumeM3   Decimal?   @db.Decimal(14, 4)
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
 
@@ -877,4 +879,12 @@ model Inquiry {
   createdAt DateTime    @default(now())
 
   @@index([done, createdAt])
+}
+
+/// Test rate card for delivery estimates (₽ per t·km / m³·km by mode) and the active market scenario.
+model FreightRateCard {
+  id        String   @id @default("default")
+  scenario  String   @default("normal")
+  rates     Json
+  updatedAt DateTime @updatedAt
 }

@@ -219,6 +219,42 @@ function round(v: number) {
   return Math.round(v * 100) / 100;
 }
 
+/**
+ * Stowage factor, m³ per tonne of cargo as shipped (packing included): dense steel takes little room,
+ * machines in crates and textiles a lot. It decides whether a lot pays by weight or by volume.
+ */
+const M3_PER_T: Record<Cat, number> = { metals: 0.3, chemicals: 1.6, machinery: 3, construction: 0.9, energy: 1.25, agro: 1.5, textiles: 3.5, auto: 4 };
+const M3_PER_T_TPL: Record<string, number> = {
+  alu: 0.5, copper: 0.15, methanol: 1.27, urea: 1.4, caustic: 1.0, excavator: 2.5, gypsum: 1.3, tiles: 0.55, glass: 0.45, marble: 0.4, bricks: 0.6,
+  bitumen: 1.0, lpg: 1.9, lng: 2.2, coal: 1.25, pellets: 1.6, petcoke: 1.4, wheat: 1.3, barley: 1.45, corn: 1.4, sunoil: 1.15, palm: 1.15, olive: 1.2,
+  sugar: 1.3, coffee: 1.8, chicken: 2.2, beef: 2.0, salmon: 2.0, apples: 2.5, tea: 3.0, milkpowder: 2.0, butter: 1.6, rawcotton: 2.5, yarn: 3.0,
+};
+
+/** Volume of one unit, m³ (null for pieces without weight). */
+function unitVolume(key: string, tpl: Tpl): number | null {
+  if (tpl.unit === "m3") return 1;
+  const kg = tpl.kg ?? (tpl.unit === "t" ? 1000 : tpl.unit === "kg" ? 1 : null);
+  if (kg == null) return null;
+  return Math.round((kg / 1000) * (M3_PER_T_TPL[key] ?? M3_PER_T[tpl.cat]) * 10000) / 10000;
+}
+
+/** One-off for catalogs created before volumes existed: fills the unit volume of demo products from their template. */
+export async function applyDemoVolumes(db: PrismaClient) {
+  const list = await db.product.findMany({ where: { unitVolumeM3: null, company: { regScheme: "DEMO" } }, select: { id: true, name: true } });
+  if (!list.length) return 0;
+  const tpls = Object.entries(TEMPLATES).sort((a, b) => b[1].en.length - a[1].en.length);
+  let n = 0;
+  for (const p of list) {
+    const en = (p.name as { en?: string })?.en ?? "";
+    const hit = tpls.find(([, t]) => en.startsWith(`${t.en} `));
+    const v = hit ? unitVolume(hit[0], hit[1]) : null;
+    if (v == null) continue;
+    await db.product.update({ where: { id: p.id }, data: { unitVolumeM3: new Prisma.Decimal(v) } });
+    n++;
+  }
+  return n;
+}
+
 export const DEMO_COMPANIES = COUNTRIES.reduce((n, c) => n + c.n, 0);
 
 export async function applyDemoCatalog(db: PrismaClient, perCompany = 10) {
@@ -318,6 +354,7 @@ export async function applyDemoCatalog(db: PrismaClient, perCompany = 10) {
             originCountry: country.code,
             unit: tpl.unit,
             unitWeightKg: tpl.kg ? new Prisma.Decimal(tpl.kg) : null,
+            unitVolumeM3: unitVolume(key, tpl) != null ? new Prisma.Decimal(unitVolume(key, tpl)!) : null,
             currency,
             moq: new Prisma.Decimal(moq),
             leadTimeDays: Math.floor(between(5, 45)),
