@@ -721,10 +721,10 @@
     },
     "tariffs": {
       "title": "Import duties",
-      "intro": "Import duty rates for every HS code for {n} customs territories (countries and the EU) from WITS (World Bank) / UNCTAD TRAINS, no key. Eight territories load per day; rates refresh every six months.",
+      "intro": "Einfuhrzollsätze für alle HS-Codes von {n} Zollgebieten (Länder und EU) aus WITS (Weltbank) / UNCTAD TRAINS, ohne Schlüssel. Alle Gebiete werden bei jedem Deployment und per Schaltfläche unten geladen; ein täglicher Job aktualisiert die Sätze halbjährlich.",
       "loaded": "Territories loaded: {n} of {all}",
       "pending": "Not loaded yet: {list}",
-      "load": "Load 8 more",
+      "load": "Alle restlichen laden",
       "done": "Loaded: {list}"
     }
   },

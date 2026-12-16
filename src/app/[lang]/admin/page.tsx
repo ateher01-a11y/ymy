@@ -16,6 +16,8 @@ import { countryName } from "@/lib/money";
 const TABS = ["overview", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "inquiries", "rates", "stats", "currencies"] as const;
 type Tab = (typeof TABS)[number];
 
+export const maxDuration = 300;
+
 export default async function AdminPage({ params, searchParams }: PageProps<"/[lang]/admin">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();

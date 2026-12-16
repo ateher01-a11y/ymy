@@ -98,7 +98,7 @@ export async function loadTariffs(fd: FormData) {
   const lang = langOf(fd);
   await requireAdmin(lang);
   const { loadDueTariffs } = await import("@/lib/wits");
-  const r = await loadDueTariffs(db, 8);
+  const r = await loadDueTariffs(db, Infinity, {}, 240_000);
   revalidatePath(`/${lang}`, "layout");
   redirect(`/${lang}/admin?tab=stats&tariffs=${encodeURIComponent(r.map((x) => `${x.territory}:${x.status}`).join(",") || "none")}`);
 }

@@ -63,11 +63,26 @@ export function allTerritories() {
 }
 
 /** Loads up to `limit` territories never loaded, failed, or older than 180 days. */
-export async function loadDueTariffs(db: PrismaClient, limit = 8, opts: Parameters<typeof loadTariff>[2] = {}) {
+/** Loads territories that are missing, failed or older than 180 days: `limit` at most, 4 at a time, starting no new one after `budgetMs`. */
+export async function loadDueTariffs(db: PrismaClient, limit = 8, opts: Parameters<typeof loadTariff>[2] = {}, budgetMs = Infinity) {
   const done = await db.tariffImport.findMany();
   const fresh = new Set(done.filter((d) => d.status !== "ERROR" && Date.now() - d.fetchedAt.getTime() < 180 * 864e5).map((d) => d.territory));
   const due = allTerritories().filter((t) => !fresh.has(t)).slice(0, limit);
-  const out = [];
-  for (const t of due) out.push(await loadTariff(db, t, opts));
+  const until = Date.now() + budgetMs;
+  const out: Awaited<ReturnType<typeof loadTariff>>[] = [];
+  let next = 0;
+  const worker = async () => {
+    while (next < due.length && Date.now() < until) {
+      const t = due[next++];
+      out.push(await loadTariff(db, t, opts));
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
   return out;
+}
+
+/** How many customs territories still have no tariff loaded (missing or failed). */
+export async function tariffsLeft(db: PrismaClient) {
+  const done = new Set((await db.tariffImport.findMany({ where: { status: { not: "ERROR" } }, select: { territory: true } })).map((d) => d.territory));
+  return allTerritories().filter((t) => !done.has(t)).length;
 }

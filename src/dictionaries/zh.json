@@ -721,10 +721,10 @@
     },
     "tariffs": {
       "title": "Import duties",
-      "intro": "Import duty rates for every HS code for {n} customs territories (countries and the EU) from WITS (World Bank) / UNCTAD TRAINS, no key. Eight territories load per day; rates refresh every six months.",
+      "intro": "来自 WITS（世界银行）/ UNCTAD TRAINS 的 {n} 个关税区（国家和欧盟）所有 HS 编码的进口关税税率，无需密钥。每次部署及点击下方按钮时加载全部关税区；每日任务每半年更新一次税率。",
       "loaded": "Territories loaded: {n} of {all}",
       "pending": "Not loaded yet: {list}",
-      "load": "Load 8 more",
+      "load": "加载全部剩余",
       "done": "Loaded: {list}"
     }
   },

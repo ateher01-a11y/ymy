@@ -35,8 +35,8 @@ async function main() {
   if (stats) console.log(`Export statistics snapshot loaded: ${stats} groups`);
   const fx = await refreshFx(db).catch((e) => ({ ok: false, error: String(e) }));
   console.log("Market currency rates:", JSON.stringify(fx));
-  // Import tariffs (WITS): a few territories per deployment, the daily cron loads the rest.
-  const tariffs = await loadDueTariffs(db, 4).catch((e) => [{ error: String(e) }]);
+  // Import tariffs (WITS): every missing territory, within 20 minutes of the build; the daily cron refreshes and finishes the rest.
+  const tariffs = await loadDueTariffs(db, Infinity, {}, 20 * 60_000).catch((e) => [{ error: String(e) }]);
   console.log("Import tariffs:", JSON.stringify(tariffs));
   const admins = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[,\s]+/).filter(Boolean);
   if (admins.length) {

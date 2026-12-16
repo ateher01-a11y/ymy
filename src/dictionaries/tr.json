@@ -721,10 +721,10 @@
     },
     "tariffs": {
       "title": "Import duties",
-      "intro": "Import duty rates for every HS code for {n} customs territories (countries and the EU) from WITS (World Bank) / UNCTAD TRAINS, no key. Eight territories load per day; rates refresh every six months.",
+      "intro": "WITS (Dünya Bankası) / UNCTAD TRAINS'ten {n} gümrük bölgesi (ülkeler ve AB) için tüm GTİP kodlarının ithalat vergisi oranları, anahtarsız. Tüm bölgeler her dağıtımda ve aşağıdaki düğmeyle yüklenir; günlük görev oranları altı ayda bir yeniler.",
       "loaded": "Territories loaded: {n} of {all}",
       "pending": "Not loaded yet: {list}",
-      "load": "Load 8 more",
+      "load": "Kalanların hepsini yükle",
       "done": "Loaded: {list}"
     }
   },
