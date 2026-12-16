@@ -1,0 +1,66 @@
+{
+  "nav": {
+    "catalog": "Catalog",
+    "rfq": "Tenders",
+    "logistics": "Logistics",
+    "signIn": "Sign in",
+    "register": "Register company"
+  },
+  "home": {
+    "title": "Buy and sell wholesale across borders, delivery included",
+    "subtitle": "Manufacturers, suppliers, carriers and terminals in one place. Every offer comes with a delivery route and a safe payment.",
+    "ctaRfq": "Post a request for supply",
+    "ctaSupplier": "List your products",
+    "stats": { "products": "products", "companies": "verified companies", "routes": "logistics routes" },
+    "categories": "Industries",
+    "openRfqs": "Open tenders",
+    "hotTrips": "Hot trips",
+    "hotTripsHint": "Free space close to departure, at a discount or by auction",
+    "featured": "Featured products",
+    "seeAll": "See all",
+    "how": "How a deal works",
+    "steps": [
+      { "title": "Find or request", "text": "Search the catalog or post the volume you need. Suppliers compete with their terms." },
+      { "title": "Compare the landed cost", "text": "Each offer shows goods, freight, duties and payment terms side by side." },
+      { "title": "Pay safely", "text": "Escrow, letters of credit or payment agents. The seller is paid after acceptance." },
+      { "title": "Track to the door", "text": "Sea, rail, air or road, through any port, station or airport." }
+    ]
+  },
+  "catalog": {
+    "title": "Catalog",
+    "all": "All industries",
+    "from": "from",
+    "moq": "MOQ",
+    "origin": "Origin",
+    "lead": "Lead time",
+    "days": "days",
+    "verified": "Verified",
+    "empty": "No products in this industry yet."
+  },
+  "rfq": {
+    "title": "Tenders and requests for supply",
+    "subtitle": "Buyers post a volume, suppliers offer price, terms and delivery.",
+    "quantity": "Quantity",
+    "destination": "Delivery to",
+    "target": "Target price",
+    "closes": "Closes",
+    "bids": "offers",
+    "format": { "OPEN_AUCTION": "Open reverse auction", "SEALED": "Sealed quotes", "LONG_TERM": "Long-term contract" }
+  },
+  "logistics": {
+    "title": "Logistics",
+    "subtitle": "Routes and free capacity from carriers, ports, rail stations and airports.",
+    "mode": { "SEA": "Sea", "RAIL": "Rail", "AIR": "Air", "ROAD": "Road", "MULTIMODAL": "Multimodal" },
+    "departs": "Departs",
+    "transit": "Transit",
+    "capacity": "Free capacity",
+    "price": "Price",
+    "per": "per",
+    "hot": "Hot",
+    "auctionUntil": "Auction until",
+    "via": "via"
+  },
+  "footer": {
+    "demo": "Preview with demo data. All companies shown are fictional."
+  }
+}

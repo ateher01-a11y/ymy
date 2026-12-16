@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Geist } from "next/font/google";
+import "../globals.css";
+import { site } from "@/config/site";
+import { getDictionary, hasLocale, locales } from "@/lib/i18n";
+
+const sans = Geist({ variable: "--font-sans", subsets: ["latin", "cyrillic"] });
+
+export async function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  const tagline = hasLocale(lang) ? site.tagline[lang] : site.tagline.en;
+  return { title: { default: `${site.brand} — ${tagline}`, template: `%s · ${site.brand}` }, description: tagline };
+}
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
+  const other = lang === "en" ? "ru" : "en";
+
+  return (
+    <html lang={lang} className={`${sans.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+        <header className="border-b border-slate-200 bg-white">
+          <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
+            <Link href={`/${lang}`} className="text-xl font-bold tracking-tight text-blue-700">
+              {site.brand}
+            </Link>
+            <nav className="flex gap-5 text-sm font-medium text-slate-700">
+              <Link href={`/${lang}/catalog`} className="hover:text-blue-700">{dict.nav.catalog}</Link>
+              <Link href={`/${lang}/rfq`} className="hover:text-blue-700">{dict.nav.rfq}</Link>
+              <Link href={`/${lang}/logistics`} className="hover:text-blue-700">{dict.nav.logistics}</Link>
+            </nav>
+            <div className="ml-auto flex items-center gap-3 text-sm">
+              <Link href={`/${other}`} className="rounded border border-slate-300 px-2 py-1 uppercase text-slate-600 hover:bg-slate-100">
+                {other}
+              </Link>
+              <span className="text-slate-600">{dict.nav.signIn}</span>
+              <span className="rounded bg-blue-700 px-3 py-1.5 font-medium text-white">{dict.nav.register}</span>
+            </div>
+          </div>
+        </header>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
+        <footer className="border-t border-slate-200 bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-slate-500">
+            © {site.brand} · {site.tagline[lang]} · {dict.footer.demo}
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

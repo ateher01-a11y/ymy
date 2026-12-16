@@ -1,0 +1,279 @@
+// YMY portal — data model.
+// Text shown to users in several languages is stored as JSON: { "en": "...", "ru": "..." }.
+// Money is stored as Decimal in the seller's currency; display currency is converted with CurrencyRate.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CompanyType {
+  MANUFACTURER // makes the goods
+  SUPPLIER // distributor / trader
+  PLATFORM // another trading platform listing its sellers
+  CARRIER // shipping line, rail operator, airline, trucking, forwarder
+  TERMINAL // sea port, rail station, airport, warehouse
+  BUYER
+}
+
+enum TransportMode {
+  SEA
+  RAIL
+  AIR
+  ROAD
+  MULTIMODAL
+}
+
+enum Incoterm {
+  EXW
+  FCA
+  FOB
+  CFR
+  CIF
+  CPT
+  CIP
+  DAP
+  DPU
+  DDP
+}
+
+enum RfqStatus {
+  DRAFT
+  OPEN
+  CLOSED
+  AWARDED
+  CANCELLED
+}
+
+enum RfqFormat {
+  OPEN_AUCTION // reverse auction, bidders see the best price
+  SEALED // closed request for quotes
+  LONG_TERM // framework contract with deliveries in lots
+}
+
+enum DealStatus {
+  NEGOTIATION
+  CONTRACT
+  PAYMENT
+  PRODUCTION
+  IN_TRANSIT
+  DELIVERED
+  CLOSED
+  DISPUTE
+  CANCELLED
+}
+
+model Company {
+  id          String      @id @default(cuid())
+  type        CompanyType
+  name        String
+  country     String // ISO 3166-1 alpha-2
+  city        String?
+  // National company number: INN, VAT, EIN, USCC, etc.
+  regNumber   String?
+  regScheme   String?
+  website     String?
+  description Json? // localized
+  logoUrl     String?
+  verified    Boolean     @default(false)
+  // Rating is calculated only from completed deals.
+  rating      Decimal?    @db.Decimal(3, 2)
+  dealsDone   Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  members         Membership[]
+  products        Product[]
+  rfqs            Rfq[]            @relation("RfqBuyer")
+  bids            Bid[]
+  logisticsOffers LogisticsOffer[]
+  dealsAsBuyer    Deal[]           @relation("DealBuyer")
+  dealsAsSeller   Deal[]           @relation("DealSeller")
+
+  @@index([type, country])
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String?
+  passwordHash String?
+  locale       String       @default("en")
+  currency     String       @default("USD")
+  createdAt    DateTime     @default(now())
+  memberships  Membership[]
+}
+
+model Membership {
+  id        String  @id @default(cuid())
+  userId    String
+  companyId String
+  role      String  @default("member") // owner | admin | member
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, companyId])
+}
+
+model Category {
+  id       String     @id @default(cuid())
+  slug     String     @unique
+  name     Json // localized
+  icon     String?
+  parentId String?
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryTree")
+  sort     Int        @default(0)
+  products Product[]
+  rfqs     Rfq[]
+}
+
+model Product {
+  id            String     @id @default(cuid())
+  companyId     String
+  categoryId    String
+  slug          String     @unique
+  name          Json // localized
+  description   Json? // localized
+  brand         String?
+  originCountry String
+  unit          String     @default("pcs") // pcs, t, kg, m3, container...
+  currency      String
+  moq           Decimal    @db.Decimal(18, 3) // minimum order quantity
+  leadTimeDays  Int? // production / dispatch time
+  incoterms     Incoterm[]
+  // Manufacturer-defined characteristics: [{ "key": "Steel grade", "value": "S355" }]
+  attributes    Json?
+  certificates  String[]
+  images        String[]
+  published     Boolean    @default(true)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  company    Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  category   Category    @relation(fields: [categoryId], references: [id])
+  priceTiers PriceTier[]
+
+  @@index([categoryId])
+  @@index([companyId])
+}
+
+// Volume pricing: "from 1 / from 100 / from 1000 units".
+model PriceTier {
+  id        String  @id @default(cuid())
+  productId String
+  minQty    Decimal @db.Decimal(18, 3)
+  price     Decimal @db.Decimal(18, 4)
+  incoterm  Incoterm @default(EXW)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+// Request for supply: a buyer posts a volume, suppliers compete with terms.
+// Designed so that standardized lots can later grow into a commodity exchange.
+model Rfq {
+  id              String    @id @default(cuid())
+  buyerId         String
+  categoryId      String?
+  title           String
+  description     String?
+  quantity        Decimal   @db.Decimal(18, 3)
+  unit            String
+  destination     String // city / port, free text for now
+  destCountry     String
+  targetPrice     Decimal?  @db.Decimal(18, 4)
+  currency        String
+  format          RfqFormat @default(SEALED)
+  status          RfqStatus @default(OPEN)
+  closesAt        DateTime
+  verifiedOnly    Boolean   @default(true)
+  depositRequired Decimal?  @db.Decimal(18, 2)
+  createdAt       DateTime  @default(now())
+
+  buyer    Company   @relation("RfqBuyer", fields: [buyerId], references: [id])
+  category Category? @relation(fields: [categoryId], references: [id])
+  bids     Bid[]
+  deal     Deal?
+
+  @@index([status, closesAt])
+}
+
+model Bid {
+  id           String   @id @default(cuid())
+  rfqId        String
+  supplierId   String
+  unitPrice    Decimal  @db.Decimal(18, 4)
+  currency     String
+  incoterm     Incoterm
+  leadTimeDays Int
+  paymentTerms String // e.g. "30% prepayment, 70% against B/L", "L/C at sight"
+  originCountry String?
+  // Delivery options attached by the supplier or a carrier: [{ mode, price, days, offerId? }]
+  deliveryOptions Json?
+  note         String?
+  createdAt    DateTime @default(now())
+
+  rfq      Rfq     @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  supplier Company @relation(fields: [supplierId], references: [id])
+
+  @@index([rfqId])
+}
+
+// A route or a sailing / train / flight with free capacity published by a carrier or terminal.
+model LogisticsOffer {
+  id            String        @id @default(cuid())
+  carrierId     String
+  mode          TransportMode
+  origin        String
+  originCountry String
+  destination   String
+  destCountry   String
+  via           String[] // hubs: ports, stations, airports
+  departsAt     DateTime?
+  transitDays   Int
+  capacity      Decimal       @db.Decimal(18, 3)
+  capacityUnit  String // TEU, t, m3, pallet, kg
+  price         Decimal       @db.Decimal(18, 2) // per capacity unit
+  currency      String
+  // "Hot trip": discounted free space close to departure.
+  hot           Boolean       @default(false)
+  // Optional auction for the free space; bids accepted until this time.
+  auctionEndsAt DateTime?
+  createdAt     DateTime      @default(now())
+
+  carrier Company @relation(fields: [carrierId], references: [id])
+
+  @@index([originCountry, destCountry])
+  @@index([hot, departsAt])
+}
+
+model Deal {
+  id         String     @id @default(cuid())
+  rfqId      String?    @unique
+  buyerId    String
+  sellerId   String
+  status     DealStatus @default(NEGOTIATION)
+  goodsTotal Decimal    @db.Decimal(18, 2)
+  freight    Decimal?   @db.Decimal(18, 2)
+  duties     Decimal?   @db.Decimal(18, 2)
+  currency   String
+  incoterm   Incoterm
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  rfq    Rfq?    @relation(fields: [rfqId], references: [id])
+  buyer  Company @relation("DealBuyer", fields: [buyerId], references: [id])
+  seller Company @relation("DealSeller", fields: [sellerId], references: [id])
+}
+
+// Units of `quote` per 1 USD. Refreshed by a job later; seeded for now.
+model CurrencyRate {
+  quote     String   @id
+  perUsd    Decimal  @db.Decimal(20, 8)
+  updatedAt DateTime @updatedAt
+}
