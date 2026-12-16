@@ -59,6 +59,9 @@ export async function getCurrentUser() {
     include: { user: { include: { memberships: { include: { company: true } } } } },
   });
   if (!session || session.expiresAt < new Date()) return null;
+  // Users of a blocked company are signed out everywhere (platform staff excepted).
+  const m = session.user.memberships;
+  if (!session.user.isAdmin && m.length > 0 && m.every((x) => x.company.blocked)) return null;
   const { passwordHash: _omit, ...user } = session.user;
   void _omit;
   return user;

@@ -7,7 +7,8 @@
     "register": "Register company",
     "account": "My account",
     "rfqs": "My tenders",
-    "deals": "Deals"
+    "deals": "Deals",
+    "admin": "Admin"
   },
   "home": {
     "title": "Buy and sell wholesale across borders, delivery included",
@@ -152,7 +153,8 @@
       "invalid": "Please check the highlighted fields.",
       "emailTaken": "This email is already registered. Sign in instead.",
       "badCredentials": "Wrong email or password.",
-      "unauthorized": "You don't have permission to change this company."
+      "unauthorized": "You don't have permission to change this company.",
+      "blocked": "This company's access is suspended. Contact the platform support."
     },
     "logout": "Sign out"
   },
@@ -421,8 +423,15 @@
       "paymentSent": "Payment sent:",
       "paymentReceived": "Payment received:",
       "costs": "Delivery / duties updated:",
-      "disputeResolved": "Dispute withdrawn"
-    }
+      "disputeResolved": "Dispute withdrawn",
+      "adminDecision": "Platform decision:"
+    },
+    "review": "Rate the other party",
+    "reviewHint": "Ratings come only from closed deals, so they are hard to fake.",
+    "score": "Score",
+    "comment": "Comment",
+    "sendReview": "Publish review",
+    "reviewed": "Your review is published. Thank you."
   },
   "logisticsForm": {
     "title": "Publish a route or free space",
@@ -491,5 +500,67 @@
     "bookings": "My bookings",
     "empty": "Nothing yet.",
     "requests": "requests"
+  },
+  "verification": {
+    "title": "Company verification",
+    "intro": "Verified companies get a badge, take part in tenders for verified suppliers only, and rank higher. Send links to your registration extract and other documents; the platform team checks them.",
+    "status": "Status",
+    "verified": "Your company is verified.",
+    "pending": "Request sent, we are checking.",
+    "rejected": "Last request was rejected",
+    "docs": "Documents",
+    "docTitle": "Document",
+    "docUrl": "Link",
+    "docTitlePh": "e.g. Registration extract",
+    "note": "Note for the reviewer",
+    "send": "Send for verification",
+    "ownerOnly": "Only the company owner or admin can request verification.",
+    "addDoc": "Add document",
+    "request": "Get verified"
+  },
+  "reviews": {
+    "title": "Reviews",
+    "none": "No reviews yet.",
+    "from": "deal with"
+  },
+  "admin": {
+    "title": "Platform administration",
+    "tabs": {
+      "overview": "Overview",
+      "verifications": "Verification",
+      "companies": "Companies",
+      "products": "Products",
+      "disputes": "Disputes",
+      "reviews": "Reviews"
+    },
+    "stats": {
+      "companies": "Companies",
+      "verified": "Verified",
+      "products": "Products",
+      "rfqs": "Open tenders",
+      "deals": "Active deals",
+      "disputes": "Disputes",
+      "pendingVerifications": "Waiting for verification"
+    },
+    "approve": "Approve",
+    "reject": "Reject",
+    "reviewNote": "Note to the company",
+    "noPending": "Nothing waiting.",
+    "verify": "Verify",
+    "unverify": "Remove badge",
+    "block": "Block",
+    "unblock": "Unblock",
+    "blocked": "Blocked",
+    "unpublish": "Unpublish",
+    "publish": "Publish",
+    "hide": "Hide",
+    "show": "Show",
+    "hidden": "Hidden",
+    "continueAt": "Continue at stage",
+    "cancelDeal": "Cancel deal",
+    "decide": "Decide",
+    "decisionNote": "Reason",
+    "search": "Search by name",
+    "open": "Open"
   }
 }

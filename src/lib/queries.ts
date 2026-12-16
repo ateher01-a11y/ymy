@@ -37,6 +37,7 @@ export async function getProducts(opts: ProductFilter = {}) {
   return db.product.findMany({
     where: {
       published: true,
+      company: { blocked: false },
       ...(ids ? { id: { in: ids } } : {}),
       ...(opts.categorySlug ? { category: { slug: opts.categorySlug } } : {}),
       ...(opts.origin ? { originCountry: opts.origin } : {}),
@@ -76,7 +77,7 @@ export async function getOriginCountries() {
 export async function getOpenRfqs(take?: number) {
   await connection();
   return db.rfq.findMany({
-    where: { status: "OPEN", closesAt: { gt: new Date() } },
+    where: { status: "OPEN", closesAt: { gt: new Date() }, buyer: { blocked: false } },
     include: { buyer: true, category: true, _count: { select: { bids: true } } },
     orderBy: { closesAt: "asc" },
     take,
@@ -90,6 +91,7 @@ export async function getLogisticsOffers(opts: LogisticsFilter = {}) {
   return db.logisticsOffer.findMany({
     where: {
       active: true,
+      carrier: { blocked: false },
       ...(opts.hotOnly ? { hot: true } : {}),
       ...(opts.mode ? { mode: opts.mode as TransportMode } : {}),
       ...(opts.from ? { originCountry: opts.from } : {}),

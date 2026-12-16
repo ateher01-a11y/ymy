@@ -10,7 +10,7 @@ import { hasLocale } from "@/lib/i18n";
 
 /** Error codes are translated on the client from the dictionary. */
 export type FormState = {
-  error?: "invalid" | "emailTaken" | "badCredentials" | "unauthorized";
+  error?: "invalid" | "emailTaken" | "badCredentials" | "unauthorized" | "blocked";
   fields?: Record<string, string>;
   saved?: boolean;
 };
@@ -69,9 +69,12 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   const fields = { email: String(formData.get("email") ?? "") };
   if (!parsed.success) return { error: "invalid", fields };
 
-  const user = await db.user.findUnique({ where: { email: parsed.data.email } });
+  const user = await db.user.findUnique({ where: { email: parsed.data.email }, include: { memberships: { include: { company: true } } } });
   if (!user || !(await verifyPassword(parsed.data.password, user.passwordHash))) {
     return { error: "badCredentials", fields };
+  }
+  if (!user.isAdmin && user.memberships.length > 0 && user.memberships.every((m) => m.company.blocked)) {
+    return { error: "blocked", fields };
   }
   await createSession(user.id);
   redirect(`/${lang}/account`);

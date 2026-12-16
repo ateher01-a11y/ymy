@@ -87,6 +87,12 @@ enum PaymentStatus {
   REFUNDED
 }
 
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 enum DealStatus {
   NEGOTIATION
   CONTRACT
@@ -115,19 +121,24 @@ model Company {
   // Rating is calculated only from completed deals.
   rating      Decimal?    @db.Decimal(3, 2)
   dealsDone   Int         @default(0)
+  // Set by platform staff: hides the company and signs its users out.
+  blocked     Boolean     @default(false)
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
 
   members         Membership[]
   products        Product[]
-  rfqs            Rfq[]            @relation("RfqBuyer")
+  rfqs            Rfq[]                 @relation("RfqBuyer")
   bids            Bid[]
   logisticsOffers LogisticsOffer[]
   bookings        SpaceBooking[]
   dealMessages    DealMessage[]
   dealDocuments   DealDocument[]
-  dealsAsBuyer    Deal[]           @relation("DealBuyer")
-  dealsAsSeller   Deal[]           @relation("DealSeller")
+  dealsAsBuyer    Deal[]                @relation("DealBuyer")
+  dealsAsSeller   Deal[]                @relation("DealSeller")
+  verifications   VerificationRequest[]
+  reviewsGiven    Review[]              @relation("ReviewAuthor")
+  reviewsGot      Review[]              @relation("ReviewTarget")
 
   @@index([type, country])
 }
@@ -139,6 +150,8 @@ model User {
   passwordHash String?
   locale       String        @default("en")
   currency     String        @default("USD")
+  // Platform staff: verification, moderation, disputes.
+  isAdmin      Boolean       @default(false)
   createdAt    DateTime      @default(now())
   memberships  Membership[]
   sessions     Session[]
@@ -336,6 +349,7 @@ model Deal {
   messages  DealMessage[]
   documents DealDocument[]
   payments  Payment[]
+  reviews   Review[]
 }
 
 // Units of `quote` per 1 USD. Refreshed by a job later; seeded for now.
@@ -429,4 +443,40 @@ model Payment {
   deal Deal @relation(fields: [dealId], references: [id], onDelete: Cascade)
 
   @@index([dealId])
+}
+
+// A company asks the platform to check its registration and documents.
+model VerificationRequest {
+  id         String       @id @default(cuid())
+  companyId  String
+  documents  Json // [{ title, url }]
+  note       String?
+  status     ReviewStatus @default(PENDING)
+  reviewerId String?
+  reviewNote String?
+  createdAt  DateTime     @default(now())
+  decidedAt  DateTime?
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+}
+
+// Each side of a closed deal rates the other once. Company.rating is the average.
+model Review {
+  id              String   @id @default(cuid())
+  dealId          String
+  authorCompanyId String
+  targetCompanyId String
+  score           Int
+  comment         String?
+  hidden          Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  deal   Deal    @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  author Company @relation("ReviewAuthor", fields: [authorCompanyId], references: [id])
+  target Company @relation("ReviewTarget", fields: [targetCompanyId], references: [id])
+
+  @@unique([dealId, authorCompanyId])
+  @@index([targetCompanyId])
 }

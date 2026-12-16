@@ -74,7 +74,12 @@ async function Account({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               <dd>{c.rating ? `${Number(c.rating).toFixed(1)} · ${c.dealsDone} ${a.deals}` : a.noRating}</dd>
             </div>
           </dl>
-          {!c.verified && <p className="mt-4 rounded bg-amber-50 p-3 text-xs text-amber-800">{a.pendingHint}</p>}
+          {!c.verified && (
+            <div className="mt-4 rounded bg-amber-50 p-3 text-xs text-amber-800">
+              {a.pendingHint}{" "}
+              <Link href={`/${lang}/account/verification`} className="font-semibold underline">{dict.verification.request} →</Link>
+            </div>
+          )}
           <div className="mt-4 flex flex-col gap-1">
             {["MANUFACTURER", "SUPPLIER", "PLATFORM"].includes(c.type) && (
               <Link href={`/${lang}/account/products`} className="font-medium text-blue-700">{dict.myProducts.manage} →</Link>

@@ -22,9 +22,12 @@ async function Company({ params }: { params: PageProps<"/[lang]/companies/[id]">
   const dict = await getDictionary(lang);
   const c = await db.company.findUnique({
     where: { id },
-    include: { products: { where: { published: true }, include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } } } },
+    include: {
+      products: { where: { published: true }, include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } } },
+      reviewsGot: { where: { hidden: false }, include: { author: true }, orderBy: { createdAt: "desc" }, take: 20 },
+    },
   });
-  if (!c) notFound();
+  if (!c || c.blocked) notFound();
   const about = t(c.description, lang);
 
   return (
@@ -44,6 +47,21 @@ async function Company({ params }: { params: PageProps<"/[lang]/companies/[id]">
         </div>
         {about && <p className="mt-4 whitespace-pre-line text-slate-700">{about}</p>}
       </header>
+      <section>
+        <h2 className="mb-4 text-xl font-bold">{dict.reviews.title}</h2>
+        {c.reviewsGot.length === 0 ? (
+          <p className="text-sm text-slate-500">{dict.reviews.none}</p>
+        ) : (
+          <div className="space-y-3">
+            {c.reviewsGot.map((r) => (
+              <div key={r.id} className="rounded-lg border border-slate-200 bg-white p-4 text-sm">
+                <div><span className="text-amber-500">{"★".repeat(r.score)}{"☆".repeat(5 - r.score)}</span> · {dict.reviews.from} {r.author.name} · {new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(r.createdAt)}</div>
+                {r.comment && <p className="mt-1 text-slate-700">{r.comment}</p>}
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
       {c.products.length > 0 && (
         <section>
           <h2 className="mb-4 text-xl font-bold">{dict.account.products}</h2>
