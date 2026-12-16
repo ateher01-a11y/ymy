@@ -1,6 +1,6 @@
 import { cityById, distanceKm, landLinked } from "@/lib/geo";
 import { seaKm } from "@/lib/sea";
-import { RATE_MODES, ROUTE_FACTOR, legCost, type RateMode } from "@/lib/rates";
+import { RATE_MODES, ROUTE_FACTOR, legCost, modeFits, type RateMode } from "@/lib/rates";
 import { getRateCard } from "@/lib/rate-card";
 
 /**
@@ -22,12 +22,12 @@ export async function GET(request: Request) {
   const direct = distanceKm(from, to);
   const quotes = modes.flatMap((mode: RateMode) => {
     const km = mode === "SEA" ? (from.port && to.port ? seaKm(from, to) : null) : (mode === "AIR" || landLinked(from, to)) ? direct * ROUTE_FACTOR[mode] : null;
-    if (km == null) return [];
+    if (km == null || !modeFits(mode, tons, card)) return []; // no route, or the lot is too big for the mode (e.g. 50 000 t by truck)
     const c = legCost(mode, tons, m3, Math.round(km), card);
     return [{
       mode, distance_km: Math.round(km), price_rub: c.rub, basis: c.basis, rate: c.rate,
       rate_unit: c.basis === "container" ? "RUB/TEU·km" : c.basis === "volume" ? "RUB/m3·km" : "RUB/t·km",
-      chargeable: c.chargeable, teus: c.teus ?? null, fixed_rub: c.fixedRub, handling_rub: c.handlingRub, transit_days: c.days,
+      chargeable: c.chargeable, teus: c.teus ?? null, bulk: !!c.bulk, fixed_rub: c.fixedRub, handling_rub: c.handlingRub, transit_days: c.days,
       per_ton_rub: Math.round(c.rub / tons), per_ton_km_rub: Math.round((c.rub / tons / km) * 100) / 100,
     }];
   });

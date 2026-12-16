@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { LandedLine, ShipFrom } from "@/components/site/landed";
+import { LandedLine, LotLine, ShipFrom } from "@/components/site/landed";
+import type { Lot } from "@/lib/lot";
+import type { Estimate } from "@/lib/delivery";
 import { CapacityLine } from "@/components/site/production";
 import type { Prisma } from "@prisma/client";
 import { t, type Dictionary, type Locale } from "@/lib/i18n";
@@ -12,9 +14,9 @@ type P = Prisma.ProductGetPayload<{ include: { company: true; category: true; pr
 
 /** Product card of the old YMY.ru: name and supplier on top, cart and favorite icons,
  *  picture, service icons, the best tier price, and every tier in a hover popup. */
-export function ProductTile({ p, lang, dict, fav = false, to }: { p: P; lang: Locale; dict: Dictionary; fav?: boolean; to?: string | null }) {
+export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p: P; lang: Locale; dict: Dictionary; fav?: boolean; to?: string | null; lot?: { l: Lot; e: Estimate | null } | null; query?: string }) {
   const c = dict.site.card;
-  const href = `/${lang}/products/${p.slug}`;
+  const href = `/${lang}/products/${p.slug}${query ? `?${query}` : ""}`;
   const tiers = [...p.priceTiers].sort((a, b) => Number(a.minQty) - Number(b.minQty));
   const best = tiers.reduce<(typeof tiers)[number] | undefined>((m, x) => (!m || Number(x.price) < Number(m.price) ? x : m), undefined);
   const fromQty = (q: unknown) => c.fromQty.replace("{n}", formatNumber(q as number, lang)).replace("{unit}", p.unit);
@@ -66,9 +68,13 @@ export function ProductTile({ p, lang, dict, fav = false, to }: { p: P; lang: Lo
           </div>
           <ShipFrom p={p} lang={lang} dict={dict} className="mt-1 leading-4" />
           <CapacityLine p={p} lang={lang} dict={dict} />
-          <Suspense fallback={null}>
-            <LandedLine p={p} price={applyPromo(Number(best.price), p)} lang={lang} dict={dict} to={to} />
-          </Suspense>
+          {lot ? (
+            <LotLine p={p} lot={lot.l} e={lot.e} lang={lang} dict={dict} />
+          ) : (
+            <Suspense fallback={null}>
+              <LandedLine p={p} price={applyPromo(Number(best.price), p)} lang={lang} dict={dict} to={to} />
+            </Suspense>
+          )}
           {tiers.length > 1 && (
             <div className="pointer-events-none absolute bottom-full start-0 z-10 mb-2 hidden w-full border border-line bg-white p-3 shadow-lg group-hover:block">
               {tiers.map((x) => (

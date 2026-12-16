@@ -662,7 +662,12 @@
         "railPerTeuKm": "Rail, ₽ par EVP·km",
         "railFixedPerTeu": "Rail, fixe ₽/EVP",
         "roadPerTeuKm": "Camion, ₽ par EVP·km",
-        "roadFixedPerTeu": "Camion, fixe ₽/EVP"
+        "roadFixedPerTeu": "Camion, fixe ₽/EVP",
+        "bulkTons": "Bulk from, t",
+        "bulkFactor": "Bulk factor",
+        "maxTons": "Max lot, t (0 = no limit)",
+        "tonsPerDay": "Loading, t/day",
+        "portBulkPerTon": "Port, bulk ₽ per t (each end)"
       },
       "handling": "Transbordement (chargement + déchargement)",
       "container": "Conteneurs (20 pieds, EVP)",
@@ -1083,7 +1088,9 @@
         "unitM3": "₽/m³·km",
         "unitTeu": "₽/EVP·km",
         "tons": "{n} t",
-        "noCalc": "Pas de calcul : poids de l'unité non indiqué ou pas d'itinéraire"
+        "noCalc": "Pas de calcul : poids de l'unité non indiqué ou pas d'itinéraire",
+        "bulk": "tarif vrac",
+        "lotAsked": "Lot du calcul : votre quantité {qty} {unit} = {t} t"
       }
     }
   },
@@ -1668,5 +1675,37 @@
     "apply": "Afficher",
     "shown": "{from}–{to} sur {n}",
     "perPage": "Par page"
+  },
+  "lot": {
+    "qty": "Quantité",
+    "qtyPlaceholder": "ex. 50 000",
+    "unit": "Unité",
+    "unitAuto": "unités du produit",
+    "recalc": "Recalculer",
+    "noConvert": "Ce produit ne peut pas être compté en « {unit} » : poids ou volume de l'unité manquant.",
+    "forLot": "Pour {qty}",
+    "tons": "{n} t",
+    "belowMoq": "Commande minimale {n} — calculé sur celle-ci",
+    "goods": "Marchandise",
+    "delivery": "Livraison à {city}",
+    "noDelivery": "Choisissez une ville de livraison pour chiffrer la logistique de cette quantité",
+    "total": "Total livré",
+    "perUnit": "{price} par 1 {unit}",
+    "supplyStock": "La quantité est en stock",
+    "supplyMonths": "Livraison ≈ {n} mois à capacité actuelle",
+    "supplyScale": "≈ {n} mois avec montée en capacité",
+    "supplyUnknown": "Délai sur demande",
+    "hidden": "Masqués : {n} produits non convertibles en « {unit} » (sans poids ni volume)",
+    "hint": "Prix et livraison sont calculés pour toute la quantité : 1 t et 50 000 t utilisent d'autres transports, transbordements et tarifs vrac.",
+    "sortTotal": "Le moins cher pour toute la quantité",
+    "units": {
+      "t": "t",
+      "kg": "kg",
+      "pcs": "pcs",
+      "m3": "m³",
+      "m2": "m²",
+      "m": "m",
+      "set": "lot"
+    }
   }
 }

@@ -662,7 +662,12 @@
         "railPerTeuKm": "Demiryolu, TEU·km başına ₽",
         "railFixedPerTeu": "Demiryolu, sabit ₽/TEU",
         "roadPerTeuKm": "Kamyon, TEU·km başına ₽",
-        "roadFixedPerTeu": "Kamyon, sabit ₽/TEU"
+        "roadFixedPerTeu": "Kamyon, sabit ₽/TEU",
+        "bulkTons": "Bulk from, t",
+        "bulkFactor": "Bulk factor",
+        "maxTons": "Max lot, t (0 = no limit)",
+        "tonsPerDay": "Loading, t/day",
+        "portBulkPerTon": "Port, bulk ₽ per t (each end)"
       },
       "handling": "Aktarma (yükleme + boşaltma)",
       "container": "Konteynerler (20 ft, TEU)",
@@ -1083,7 +1088,9 @@
         "unitM3": "₽/m³·km",
         "unitTeu": "₽/TEU·km",
         "tons": "{n} t",
-        "noCalc": "Hesap yok: birim ağırlığı girilmemiş veya rota yok"
+        "noCalc": "Hesap yok: birim ağırlığı girilmemiş veya rota yok",
+        "bulk": "toplu tarife",
+        "lotAsked": "Hesap partisi: miktarınız {qty} {unit} = {t} t"
       }
     }
   },
@@ -1668,5 +1675,37 @@
     "apply": "Göster",
     "shown": "{n} üründen {from}–{to}",
     "perPage": "Sayfa başına"
+  },
+  "lot": {
+    "qty": "Miktar",
+    "qtyPlaceholder": "ör. 50 000",
+    "unit": "Birim",
+    "unitAuto": "ürün birimi",
+    "recalc": "Yeniden hesapla",
+    "noConvert": "Bu ürün «{unit}» cinsine çevrilemiyor: birim ağırlığı veya hacmi yok.",
+    "forLot": "{qty} için",
+    "tons": "{n} t",
+    "belowMoq": "Asgari sipariş {n} — buna göre hesaplandı",
+    "goods": "Ürün",
+    "delivery": "{city} teslimat",
+    "noDelivery": "Bu miktarın lojistiğini hesaplamak için teslimat şehri seçin",
+    "total": "Teslimat dahil toplam",
+    "perUnit": "1 {unit} için {price}",
+    "supplyStock": "Miktar stokta",
+    "supplyMonths": "Mevcut kapasiteyle ≈ {n} ay",
+    "supplyScale": "Kapasite artırımıyla ≈ {n} ay",
+    "supplyUnknown": "Teslim süresi talep üzerine",
+    "hidden": "Gizlendi: «{unit}» cinsine çevrilemeyen {n} ürün (ağırlık/hacim yok)",
+    "hint": "Fiyat ve teslimat tüm miktar için hesaplanır: 1 t ile 50 000 t farklı taşıma, aktarma ve toplu tarifeler kullanır.",
+    "sortTotal": "Tüm miktar için en ucuz",
+    "units": {
+      "t": "t",
+      "kg": "kg",
+      "pcs": "adet",
+      "m3": "m³",
+      "m2": "m²",
+      "m": "m",
+      "set": "takım"
+    }
   }
 }

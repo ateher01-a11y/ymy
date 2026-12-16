@@ -7,21 +7,28 @@
 
 export type RateMode = "ROAD" | "RAIL" | "SEA" | "AIR";
 export const RATE_MODES: RateMode[] = ["ROAD", "RAIL", "SEA", "AIR"];
-export type ModeRate = { perTonKm: number; perM3Km: number; fixedPerTon: number; minTons: number; kmPerDay: number; extraDays: number };
+/**
+ * bulkTons/bulkFactor: from this lot size the distance and fixed parts are cheaper (route train, bulk carrier charter,
+ * contract fleet); maxTons: the largest lot the mode takes (0 = no limit); tonsPerDay: loading pace, so a big lot
+ * takes extra days to load.
+ */
+export type ModeRate = { perTonKm: number; perM3Km: number; fixedPerTon: number; minTons: number; kmPerDay: number; extraDays: number; bulkTons: number; bulkFactor: number; maxTons: number; tonsPerDay: number };
 /** Transshipment: loading and unloading at each end of a sea, rail or air leg (stevedoring, terminal handling). */
-export type Handling = { portPerTon: number; portPerTeu: number; railPerTon: number; railPerTeu: number; airPerTon: number };
+export type Handling = { portPerTon: number; portPerTeu: number; railPerTon: number; railPerTeu: number; airPerTon: number; portBulkPerTon: number };
 /** Container shipping: a 20-foot box (TEU) priced per box-km plus a fixed part per box. */
 export type ContainerRate = { teuTons: number; teuM3: number; seaPerTeuKm: number; seaFixedPerTeu: number; railPerTeuKm: number; railFixedPerTeu: number; roadPerTeuKm: number; roadFixedPerTeu: number };
 export type RateCard = Record<RateMode, ModeRate> & { HANDLING: Handling; CONTAINER: ContainerRate };
 
 /** Starting values, roubles (2026 market level, rounded): a 20 t truck at ~4.5 ₽/t·km is ~90 ₽/km. */
 export const DEFAULT_RATES: RateCard = {
-  ROAD: { perTonKm: 4.5, perM3Km: 1.2, fixedPerTon: 600, minTons: 1, kmPerDay: 600, extraDays: 1 },
-  RAIL: { perTonKm: 2.2, perM3Km: 0.8, fixedPerTon: 800, minTons: 5, kmPerDay: 450, extraDays: 4 },
-  SEA: { perTonKm: 0.9, perM3Km: 0.35, fixedPerTon: 1500, minTons: 1, kmPerDay: 550, extraDays: 4 },
-  AIR: { perTonKm: 45, perM3Km: 7.5, fixedPerTon: 6000, minTons: 0.05, kmPerDay: 6000, extraDays: 2 },
+  // Lot size matters: a route train from 3 000 t is ~20% cheaper, a chartered bulk carrier from 5 000 t about a quarter of the general-cargo rate;
+  // trucks stop making sense past ~3 000 t (150 trucks) and air past 100 t.
+  ROAD: { perTonKm: 4.5, perM3Km: 1.2, fixedPerTon: 600, minTons: 1, kmPerDay: 600, extraDays: 1, bulkTons: 500, bulkFactor: 0.92, maxTons: 3000, tonsPerDay: 400 },
+  RAIL: { perTonKm: 2.2, perM3Km: 0.8, fixedPerTon: 800, minTons: 5, kmPerDay: 450, extraDays: 4, bulkTons: 3000, bulkFactor: 0.8, maxTons: 0, tonsPerDay: 3000 },
+  SEA: { perTonKm: 0.9, perM3Km: 0.35, fixedPerTon: 1500, minTons: 1, kmPerDay: 550, extraDays: 4, bulkTons: 5000, bulkFactor: 0.25, maxTons: 0, tonsPerDay: 10000 },
+  AIR: { perTonKm: 45, perM3Km: 7.5, fixedPerTon: 6000, minTons: 0.05, kmPerDay: 6000, extraDays: 2, bulkTons: 0, bulkFactor: 1, maxTons: 100, tonsPerDay: 60 },
   // Per end of a leg: a sea leg pays at the port of loading and at the port of discharge.
-  HANDLING: { portPerTon: 650, portPerTeu: 15000, railPerTon: 300, railPerTeu: 6000, airPerTon: 8000 },
+  HANDLING: { portPerTon: 650, portPerTeu: 15000, railPerTon: 300, railPerTeu: 6000, airPerTon: 8000, portBulkPerTon: 350 },
   // TEU: ~20 t / 33 m³ of cargo. Sea ~5 ₽ per box-km (China → St Petersburg ≈ 140 000 ₽ per TEU), rail ~30, truck ~100.
   CONTAINER: { teuTons: 20, teuM3: 33, seaPerTeuKm: 5, seaFixedPerTeu: 20000, railPerTeuKm: 30, railFixedPerTeu: 20000, roadPerTeuKm: 100, roadFixedPerTeu: 5000 },
 };
@@ -70,7 +77,10 @@ export function normalizeCard(raw: unknown): RateCard {
     const d = DEFAULT_RATES[m];
     const r = src[m] ?? {};
     const num = (k: keyof ModeRate) => (typeof r[k] === "number" && (r[k] as number) >= 0 && Number.isFinite(r[k]) ? (r[k] as number) : d[k]);
-    out[m] = { perTonKm: num("perTonKm"), perM3Km: num("perM3Km"), fixedPerTon: num("fixedPerTon"), minTons: num("minTons"), kmPerDay: Math.max(1, num("kmPerDay")), extraDays: num("extraDays") };
+    out[m] = {
+      perTonKm: num("perTonKm"), perM3Km: num("perM3Km"), fixedPerTon: num("fixedPerTon"), minTons: num("minTons"), kmPerDay: Math.max(1, num("kmPerDay")), extraDays: num("extraDays"),
+      bulkTons: num("bulkTons"), bulkFactor: Math.min(1, Math.max(0.1, num("bulkFactor"))), maxTons: num("maxTons"), tonsPerDay: Math.max(1, num("tonsPerDay")),
+    };
   }
   return out;
 }
@@ -84,7 +94,13 @@ export type LegCost = {
   handlingRub: number; // transshipment at both ends (0 for road)
   teus?: number;
   days: number;
+  bulk?: boolean; // the lot got the mode's bulk rate
 };
+
+/** Whether the mode takes a lot of this size at all. */
+export function modeFits(mode: RateMode, tons: number, card: RateCard) {
+  return !(card[mode].maxTons > 0 && tons > card[mode].maxTons);
+}
 
 /** Containers for a lot: by weight or by volume, whichever needs more boxes. */
 export function teusFor(tons: number, m3: number | undefined, card: RateCard) {
@@ -97,7 +113,8 @@ export function handlingCost(mode: RateMode, tons: number, teus: number | undefi
   if (mode === "ROAD") return 0;
   if (mode === "AIR") return 2 * h.airPerTon * tons;
   if (teus) return 2 * teus * (mode === "SEA" ? h.portPerTeu : h.railPerTeu);
-  return 2 * tons * (mode === "SEA" ? h.portPerTon : h.railPerTon);
+  if (mode === "SEA") return 2 * tons * (tons >= card.SEA.bulkTons && card.SEA.bulkTons > 0 ? h.portBulkPerTon : h.portPerTon);
+  return 2 * tons * h.railPerTon;
 }
 
 /**
@@ -109,13 +126,16 @@ export function handlingCost(mode: RateMode, tons: number, teus: number | undefi
 export function legCost(mode: RateMode, tons: number, m3: number | undefined, km: number, card: RateCard): LegCost {
   const r = card[mode];
   const t = Math.max(tons, r.minTons);
-  const byWeight = t * r.perTonKm;
-  const byVolume = (m3 ?? 0) * r.perM3Km;
+  const bulk = r.bulkTons > 0 && t >= r.bulkTons && r.bulkFactor < 1;
+  const k = bulk ? r.bulkFactor : 1;
+  const byWeight = t * r.perTonKm * k;
+  const byVolume = (m3 ?? 0) * r.perM3Km * k;
   const basis = byVolume > byWeight ? "volume" : "weight";
-  const fixedRub = r.fixedPerTon * t;
+  const fixedRub = r.fixedPerTon * k * t;
   const handlingRub = handlingCost(mode, t, undefined, card);
-  const days = Math.ceil(km / r.kmPerDay) + r.extraDays;
-  const general: LegCost = { rub: Math.round(fixedRub + km * Math.max(byWeight, byVolume) + handlingRub), basis, rate: basis === "volume" ? r.perM3Km : r.perTonKm, chargeable: basis === "volume" ? m3 ?? 0 : t, fixedRub: Math.round(fixedRub), handlingRub: Math.round(handlingRub), days };
+  const loadDays = Math.max(0, Math.ceil(t / r.tonsPerDay) - 1);
+  const days = Math.ceil(km / r.kmPerDay) + r.extraDays + loadDays;
+  const general: LegCost = { rub: Math.round(fixedRub + km * Math.max(byWeight, byVolume) + handlingRub), basis, rate: (basis === "volume" ? r.perM3Km : r.perTonKm) * k, chargeable: basis === "volume" ? m3 ?? 0 : t, fixedRub: Math.round(fixedRub), handlingRub: Math.round(handlingRub), days, bulk };
   if (mode === "AIR") return general;
   const c = card.CONTAINER;
   const teus = teusFor(tons, m3, card);

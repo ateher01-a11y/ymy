@@ -662,7 +662,12 @@
         "railPerTeuKm": "Ferrocarril, ₽ por TEU·km",
         "railFixedPerTeu": "Ferrocarril, fijo ₽/TEU",
         "roadPerTeuKm": "Camión, ₽ por TEU·km",
-        "roadFixedPerTeu": "Camión, fijo ₽/TEU"
+        "roadFixedPerTeu": "Camión, fijo ₽/TEU",
+        "bulkTons": "Bulk from, t",
+        "bulkFactor": "Bulk factor",
+        "maxTons": "Max lot, t (0 = no limit)",
+        "tonsPerDay": "Loading, t/day",
+        "portBulkPerTon": "Port, bulk ₽ per t (each end)"
       },
       "handling": "Transbordo (carga + descarga)",
       "container": "Contenedores (20 pies, TEU)",
@@ -1083,7 +1088,9 @@
         "unitM3": "₽/m³·km",
         "unitTeu": "₽/TEU·km",
         "tons": "{n} t",
-        "noCalc": "Sin cálculo: la unidad no tiene peso o no hay ruta"
+        "noCalc": "Sin cálculo: la unidad no tiene peso o no hay ruta",
+        "bulk": "tarifa a granel",
+        "lotAsked": "Lote del cálculo: su cantidad {qty} {unit} = {t} t"
       }
     }
   },
@@ -1668,5 +1675,37 @@
     "apply": "Mostrar",
     "shown": "Mostrando {from}–{to} de {n}",
     "perPage": "Por página"
+  },
+  "lot": {
+    "qty": "Cantidad",
+    "qtyPlaceholder": "p. ej. 50 000",
+    "unit": "Unidad",
+    "unitAuto": "unidades del producto",
+    "recalc": "Recalcular",
+    "noConvert": "Este producto no se puede expresar en «{unit}»: falta el peso o volumen de la unidad.",
+    "forLot": "Por {qty}",
+    "tons": "{n} t",
+    "belowMoq": "Pedido mínimo {n}: se calcula con él",
+    "goods": "Mercancía",
+    "delivery": "Entrega a {city}",
+    "noDelivery": "Elija una ciudad de entrega para calcular la logística de esta cantidad",
+    "total": "Total con entrega",
+    "perUnit": "{price} por 1 {unit}",
+    "supplyStock": "La cantidad está en stock",
+    "supplyMonths": "Suministro ≈ {n} meses con la capacidad actual",
+    "supplyScale": "≈ {n} meses ampliando capacidad",
+    "supplyUnknown": "Plazo a consultar",
+    "hidden": "Ocultos: {n} productos no convertibles a «{unit}» (sin peso o volumen)",
+    "hint": "Precio y entrega se calculan para toda la cantidad: 1 t y 50 000 t usan distinto transporte, transbordo y tarifas a granel.",
+    "sortTotal": "Más barato para toda la cantidad",
+    "units": {
+      "t": "t",
+      "kg": "kg",
+      "pcs": "uds.",
+      "m3": "m³",
+      "m2": "m²",
+      "m": "m",
+      "set": "juego"
+    }
   }
 }

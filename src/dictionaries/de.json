@@ -662,7 +662,12 @@
         "railPerTeuKm": "Bahn, ₽ pro TEU·km",
         "railFixedPerTeu": "Bahn, fix ₽/TEU",
         "roadPerTeuKm": "Lkw, ₽ pro TEU·km",
-        "roadFixedPerTeu": "Lkw, fix ₽/TEU"
+        "roadFixedPerTeu": "Lkw, fix ₽/TEU",
+        "bulkTons": "Bulk from, t",
+        "bulkFactor": "Bulk factor",
+        "maxTons": "Max lot, t (0 = no limit)",
+        "tonsPerDay": "Loading, t/day",
+        "portBulkPerTon": "Port, bulk ₽ per t (each end)"
       },
       "handling": "Umschlag (Be- und Entladen)",
       "container": "Container (20 Fuß, TEU)",
@@ -1083,7 +1088,9 @@
         "unitM3": "₽/m³·km",
         "unitTeu": "₽/TEU·km",
         "tons": "{n} t",
-        "noCalc": "Keine Berechnung: kein Gewicht für die Einheit angegeben oder keine Route"
+        "noCalc": "Keine Berechnung: kein Gewicht für die Einheit angegeben oder keine Route",
+        "bulk": "Großmengentarif",
+        "lotAsked": "Partie für die Berechnung: Ihre Menge {qty} {unit} = {t} t"
       }
     }
   },
@@ -1668,5 +1675,37 @@
     "apply": "Anzeigen",
     "shown": "{from}–{to} von {n}",
     "perPage": "Pro Seite"
+  },
+  "lot": {
+    "qty": "Menge",
+    "qtyPlaceholder": "z. B. 50 000",
+    "unit": "Einheit",
+    "unitAuto": "Produkteinheiten",
+    "recalc": "Neu berechnen",
+    "noConvert": "Dieses Produkt lässt sich nicht in „{unit}“ umrechnen: Gewicht oder Volumen der Einheit fehlt.",
+    "forLot": "Für {qty}",
+    "tons": "{n} t",
+    "belowMoq": "Mindestbestellung {n} – danach berechnet",
+    "goods": "Ware",
+    "delivery": "Lieferung nach {city}",
+    "noDelivery": "Wählen Sie eine Lieferstadt, um die Logistik für diese Menge zu berechnen",
+    "total": "Gesamt mit Lieferung",
+    "perUnit": "{price} pro 1 {unit}",
+    "supplyStock": "Die Menge ist auf Lager",
+    "supplyMonths": "Lieferung ≈ {n} Mon. bei aktueller Kapazität",
+    "supplyScale": "≈ {n} Mon. mit Kapazitätsausbau",
+    "supplyUnknown": "Lieferzeit auf Anfrage",
+    "hidden": "Ausgeblendet: {n} Produkte nicht in „{unit}“ umrechenbar (kein Gewicht/Volumen)",
+    "hint": "Preis und Lieferung gelten für die gesamte Menge: 1 t und 50 000 t nutzen andere Transportmittel, Umschlag und Großmengentarife.",
+    "sortTotal": "Am günstigsten für die gesamte Menge",
+    "units": {
+      "t": "t",
+      "kg": "kg",
+      "pcs": "Stk.",
+      "m3": "m³",
+      "m2": "m²",
+      "m": "m",
+      "set": "Satz"
+    }
   }
 }

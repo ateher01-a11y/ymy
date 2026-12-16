@@ -2,14 +2,15 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
-import { getCategories, getHits, getOriginCountries, getProducts, getSuppliers } from "@/lib/queries";
-import { countryName } from "@/lib/money";
+import { getCategories, getHits, getOriginCountries, getProducts, getRates, getSuppliers } from "@/lib/queries";
+import { convert, countryName } from "@/lib/money";
 import { getFavoriteIds } from "@/lib/cart";
 import { applyPromo } from "@/lib/pricing";
 import { ProductTile, TileGrid } from "@/components/site/product-tile";
 import { EmptyNote } from "@/components/site/blocks";
-import { CalcTable, CityOptions } from "@/components/site/landed";
+import { CalcTable, CityOptions, QtyFields, unitLabel } from "@/components/site/landed";
 import { deliveryContext, estimateDelivery } from "@/lib/delivery";
+import { lotFor, parseWant, wantQuery } from "@/lib/lot";
 
 type SP = PageProps<"/[lang]/catalog">["searchParams"];
 
@@ -50,6 +51,9 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   const page = Math.max(1, Math.floor(num(sp.page) ?? 1));
   const maxDays = num(sp.days);
   const calc = sp.calc === "1";
+  const want = parseWant(sp.qty, sp.qu);
+  const fx = await getRates();
+  const usd = (v: number, cur: string) => convert(v, cur, "USD", fx); // prices of different currencies sort together
   const [categories, found, origins, suppliers, favs, hitList] = await Promise.all([
     getCategories(),
     getProducts({ categorySlug: active, q, hs, origin, incoterm, companyId: supplier, promo, newDays: fresh ? 30 : undefined }),
@@ -61,22 +65,31 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   const bestPrice = (p: (typeof found)[number]) => Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p)));
   const hitIds = new Set(hitList.slice(0, 20).map((h) => h.id));
   let products = found.filter((p) => (!hits || hitIds.has(p.id)) && (priceMin == null || bestPrice(p) >= priceMin) && (priceMax == null || bestPrice(p) <= priceMax));
-  // Delivery to the chosen city: the filter's city, otherwise the buyer's saved region.
+  // The buyer's quantity: every product is priced for that lot (tier price, minimum order, supply time); products
+  // whose unit can't be converted (tonnes of goods sold by the piece without a weight) are left out and counted.
+  const lots = new Map(want ? products.map((p) => [p.id, lotFor(p, want)] as const) : []);
+  const notConvertible = want ? products.filter((p) => !lots.get(p.id)).length : 0;
+  if (want) products = products.filter((p) => lots.get(p.id));
+  // Delivery to the chosen city: the filter's city, otherwise the buyer's saved region — for the buyer's lot when given.
   const ctx = await deliveryContext(toParam ?? null);
-  const est = new Map(ctx ? products.map((p) => [p.id, estimateDelivery(p, ctx.to, ctx.rates, ctx.offers, ctx.card)] as const) : []);
+  const est = new Map(ctx ? products.map((p) => [p.id, estimateDelivery(p, ctx.to, ctx.rates, ctx.offers, ctx.card, lots.get(p.id)?.qty)] as const) : []);
   if (ctx && maxDays != null) products = products.filter((p) => (est.get(p.id)?.days ?? Infinity) <= maxDays);
   const landed = (p: (typeof found)[number]) => {
     const e = est.get(p.id);
-    return e ? bestPrice(p) + e.perUnit : Infinity;
+    const l = lots.get(p.id);
+    const v = l ? (e ? l.goods + e.perUnit * e.lot.qty : Infinity) : e ? bestPrice(p) + e.perUnit : Infinity; // a lot: the whole lot with delivery
+    return Number.isFinite(v) ? usd(v, p.currency) : v;
   };
+  const goods = (p: (typeof found)[number]) => usd(lots.get(p.id)?.goods ?? bestPrice(p), p.currency);
   if (sort === "landed") products = [...products].sort((a, b) => landed(a) - landed(b));
   if (sort === "fast") products = [...products].sort((a, b) => (est.get(a.id)?.days ?? Infinity) - (est.get(b.id)?.days ?? Infinity));
-  if (sort === "cheap") products = [...products].sort((a, b) => bestPrice(a) - bestPrice(b));
-  if (sort === "expensive") products = [...products].sort((a, b) => bestPrice(b) - bestPrice(a));
+  if (sort === "cheap") products = [...products].sort((a, b) => goods(a) - goods(b));
+  if (sort === "expensive") products = [...products].sort((a, b) => goods(b) - goods(a));
+  const query = wantQuery(want);
   const c = dict.catalog;
   const f = dict.catalogPage;
   const cat = categories.find((x) => x.slug === active);
-  const filtered = !!(hs || toParam || maxDays != null || q || origin || incoterm || supplier || priceMin != null || priceMax != null || promo || hits || fresh);
+  const filtered = !!(want || hs || toParam || maxDays != null || q || origin || incoterm || supplier || priceMin != null || priceMax != null || promo || hits || fresh);
 
   return (
     <>
@@ -97,6 +110,10 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
         {active && <input type="hidden" name="category" value={active} />}
         {hs && <input type="hidden" name="hs" value={hs} />}
         <label className="text-sm font-medium md:col-span-2">{f.searchName}<input name="q" defaultValue={q} placeholder={c.search} className={field} /></label>
+        <div className="text-sm font-medium md:col-span-2" data-testid="filter-qty">{dict.lot.qty}
+          <QtyFields want={want} dict={dict} className="mt-1 w-full [&>input]:flex-1 [&>input]:py-2 [&>select]:py-2" />
+          <p className="mt-1 text-xs font-normal text-muted">{dict.lot.hint}</p>
+        </div>
         <label className="text-sm font-medium">{f.supplier}
           <select name="supplier" defaultValue={supplier ?? ""} className={field}>
             <option value="">{f.all}</option>
@@ -141,7 +158,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
               <option value="new">{f.sortNew}</option>
               <option value="cheap">{f.sortCheap}</option>
               <option value="expensive">{f.sortExpensive}</option>
-              {ctx && <option value="landed">{f.sortLanded}</option>}
+              {ctx && <option value="landed">{want ? dict.lot.sortTotal : f.sortLanded}</option>}
               {ctx && <option value="fast">{f.sortFast}</option>}
             </select>
           </label>
@@ -153,6 +170,8 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
       </form>
 
       <p className="mb-4 text-sm text-muted">{c.found}: {products.length}</p>
+      {notConvertible > 0 && want && <p className="mb-4 text-sm text-amber-700" data-testid="qty-hidden">{dict.lot.hidden.replace("{n}", String(notConvertible)).replace("{unit}", unitLabel(want.unit, dict))}</p>}
+
       {products.length === 0 ? (
         <EmptyNote dict={dict} />
       ) : (
@@ -163,10 +182,10 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
               offset={(page - 1) * PER_PAGE}
               lang={lang}
               dict={dict}
-              rows={products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => ({ id: p.id, slug: p.slug, name: t(p.name, lang), unit: p.unit, currency: p.currency, price: bestPrice(p), e: est.get(p.id) }))}
+              rows={products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => ({ id: p.id, slug: p.slug, name: t(p.name, lang), unit: p.unit, currency: p.currency, price: lots.get(p.id)?.unitPrice ?? bestPrice(p), e: est.get(p.id) }))}
             />
           )}
-          <TileGrid>{products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} to={toParam ?? null} />)}</TileGrid>
+          <TileGrid>{products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} to={toParam ?? null} lot={want ? { l: lots.get(p.id)!, e: est.get(p.id) ?? null } : null} query={query} />)}</TileGrid>
           {products.length > PER_PAGE && (
             <nav className="mt-8 flex flex-wrap gap-1.5" data-testid="pager">
               {Array.from({ length: Math.ceil(products.length / PER_PAGE) }, (_, i) => i + 1).map((n) => {
