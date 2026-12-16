@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "catalog": "Catalogo",
+    "rfq": "Gare",
+    "logistics": "Logistica",
+    "signIn": "Accedi",
+    "register": "Registra azienda"
+  },
+  "home": {
+    "title": "Compra e vendi all'ingrosso tra paesi, consegna inclusa",
+    "subtitle": "Produttori, fornitori, vettori e terminal in un unico posto. Ogni offerta include percorso di consegna e pagamento sicuro.",
+    "ctaRfq": "Pubblica una richiesta di fornitura",
+    "ctaSupplier": "Pubblica i prodotti",
+    "stats": {
+      "products": "prodotti",
+      "companies": "aziende verificate",
+      "routes": "rotte logistiche"
+    },
+    "categories": "Settori",
+    "openRfqs": "Gare aperte",
+    "hotTrips": "Viaggi last minute",
+    "hotTripsHint": "Spazio libero vicino alla partenza, scontato o all'asta",
+    "featured": "Prodotti in evidenza",
+    "seeAll": "Vedi tutto",
+    "how": "Come funziona un affare",
+    "steps": [
+      {
+        "title": "Cerca o richiedi",
+        "text": "Cerca nel catalogo o pubblica il volume che ti serve. I fornitori competono con le loro condizioni."
+      },
+      {
+        "title": "Confronta il costo totale",
+        "text": "Ogni offerta mostra merce, nolo, dazi e condizioni di pagamento affiancati."
+      },
+      {
+        "title": "Paga in sicurezza",
+        "text": "Escrow, lettera di credito o agente di pagamento. Il venditore è pagato dopo l'accettazione."
+      },
+      {
+        "title": "Traccia fino alla porta",
+        "text": "Mare, ferrovia, aereo o strada, attraverso qualsiasi porto, stazione o aeroporto."
+      }
+    ]
+  },
+  "catalog": {
+    "title": "Catalogo",
+    "all": "Tutti i settori",
+    "from": "da",
+    "moq": "Ordine min.",
+    "origin": "Origine",
+    "lead": "Tempi",
+    "days": "giorni",
+    "verified": "Verificata",
+    "empty": "Nessun prodotto in questo settore."
+  },
+  "rfq": {
+    "title": "Gare e richieste di fornitura",
+    "subtitle": "Gli acquirenti pubblicano un volume, i fornitori offrono prezzo, condizioni e consegna.",
+    "quantity": "Quantità",
+    "destination": "Consegna a",
+    "target": "Prezzo obiettivo",
+    "closes": "Chiude",
+    "bids": "offerte",
+    "format": {
+      "OPEN_AUCTION": "Asta inversa aperta",
+      "SEALED": "Offerte in busta chiusa",
+      "LONG_TERM": "Contratto a lungo termine"
+    }
+  },
+  "logistics": {
+    "title": "Logistica",
+    "subtitle": "Rotte e spazio libero da vettori, porti, stazioni ferroviarie e aeroporti.",
+    "mode": {
+      "SEA": "Mare",
+      "RAIL": "Ferrovia",
+      "AIR": "Aereo",
+      "ROAD": "Strada",
+      "MULTIMODAL": "Multimodale"
+    },
+    "departs": "Partenza",
+    "transit": "Transito",
+    "capacity": "Spazio libero",
+    "price": "Prezzo",
+    "per": "per",
+    "hot": "Last minute",
+    "auctionUntil": "Asta fino al",
+    "via": "via"
+  },
+  "footer": {
+    "demo": "Anteprima con dati dimostrativi. Tutte le aziende mostrate sono fittizie."
+  }
+}

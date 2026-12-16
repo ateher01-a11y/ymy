@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "catalog": "Catálogo",
+    "rfq": "Licitaciones",
+    "logistics": "Logística",
+    "signIn": "Iniciar sesión",
+    "register": "Registrar empresa"
+  },
+  "home": {
+    "title": "Compra y vende al por mayor entre países, con entrega incluida",
+    "subtitle": "Fabricantes, proveedores, transportistas y terminales en un solo lugar. Cada oferta incluye ruta de entrega y pago seguro.",
+    "ctaRfq": "Publicar solicitud de suministro",
+    "ctaSupplier": "Publicar productos",
+    "stats": {
+      "products": "productos",
+      "companies": "empresas verificadas",
+      "routes": "rutas logísticas"
+    },
+    "categories": "Industrias",
+    "openRfqs": "Licitaciones abiertas",
+    "hotTrips": "Viajes de última hora",
+    "hotTripsHint": "Espacio libre cerca de la salida, con descuento o por subasta",
+    "featured": "Productos destacados",
+    "seeAll": "Ver todo",
+    "how": "Cómo funciona un trato",
+    "steps": [
+      {
+        "title": "Busca o solicita",
+        "text": "Busca en el catálogo o publica el volumen que necesitas. Los proveedores compiten con sus condiciones."
+      },
+      {
+        "title": "Compara el costo total",
+        "text": "Cada oferta muestra mercancía, flete, aranceles y condiciones de pago lado a lado."
+      },
+      {
+        "title": "Paga con seguridad",
+        "text": "Depósito en garantía, carta de crédito o agente de pagos. El vendedor cobra tras la aceptación."
+      },
+      {
+        "title": "Rastrea hasta la puerta",
+        "text": "Mar, ferrocarril, aire o carretera, por cualquier puerto, estación o aeropuerto."
+      }
+    ]
+  },
+  "catalog": {
+    "title": "Catálogo",
+    "all": "Todas las industrias",
+    "from": "desde",
+    "moq": "Pedido mín.",
+    "origin": "Origen",
+    "lead": "Plazo",
+    "days": "días",
+    "verified": "Verificado",
+    "empty": "Todavía no hay productos en esta industria."
+  },
+  "rfq": {
+    "title": "Licitaciones y solicitudes de suministro",
+    "subtitle": "Los compradores publican un volumen, los proveedores ofrecen precio, condiciones y entrega.",
+    "quantity": "Cantidad",
+    "destination": "Entrega en",
+    "target": "Precio objetivo",
+    "closes": "Cierra",
+    "bids": "ofertas",
+    "format": {
+      "OPEN_AUCTION": "Subasta inversa abierta",
+      "SEALED": "Cotizaciones cerradas",
+      "LONG_TERM": "Contrato a largo plazo"
+    }
+  },
+  "logistics": {
+    "title": "Logística",
+    "subtitle": "Rutas y espacio libre de transportistas, puertos, estaciones y aeropuertos.",
+    "mode": {
+      "SEA": "Marítimo",
+      "RAIL": "Ferroviario",
+      "AIR": "Aéreo",
+      "ROAD": "Carretera",
+      "MULTIMODAL": "Multimodal"
+    },
+    "departs": "Salida",
+    "transit": "Tránsito",
+    "capacity": "Espacio libre",
+    "price": "Precio",
+    "per": "por",
+    "hot": "Última hora",
+    "auctionUntil": "Subasta hasta",
+    "via": "vía"
+  },
+  "footer": {
+    "demo": "Vista previa con datos de demostración. Todas las empresas son ficticias."
+  }
+}

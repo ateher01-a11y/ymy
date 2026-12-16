@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "catalog": "Katalog",
+    "rfq": "İhaleler",
+    "logistics": "Lojistik",
+    "signIn": "Giriş yap",
+    "register": "Şirket kaydı"
+  },
+  "home": {
+    "title": "Sınır ötesi toptan alım ve satış, teslimat dahil",
+    "subtitle": "Üreticiler, tedarikçiler, taşıyıcılar ve terminaller tek yerde. Her teklif bir teslimat rotası ve güvenli ödeme ile gelir.",
+    "ctaRfq": "Tedarik talebi yayınla",
+    "ctaSupplier": "Ürünlerini listele",
+    "stats": {
+      "products": "ürün",
+      "companies": "doğrulanmış şirket",
+      "routes": "lojistik rota"
+    },
+    "categories": "Sektörler",
+    "openRfqs": "Açık ihaleler",
+    "hotTrips": "Son dakika seferleri",
+    "hotTripsHint": "Kalkışa yakın boş kapasite, indirimli veya açık artırmayla",
+    "featured": "Öne çıkan ürünler",
+    "seeAll": "Tümünü gör",
+    "how": "Bir işlem nasıl yürür",
+    "steps": [
+      {
+        "title": "Bul veya talep et",
+        "text": "Katalogda ara ya da ihtiyacın olan miktarı yayınla. Tedarikçiler koşullarıyla yarışır."
+      },
+      {
+        "title": "Toplam maliyeti karşılaştır",
+        "text": "Her teklif mal, navlun, gümrük vergisi ve ödeme koşullarını yan yana gösterir."
+      },
+      {
+        "title": "Güvenle öde",
+        "text": "Emanet hesabı, akreditif veya ödeme acentesi. Satıcı kabulden sonra ödeme alır."
+      },
+      {
+        "title": "Kapıya kadar takip et",
+        "text": "Deniz, demiryolu, hava veya kara; her liman, istasyon ya da havalimanı üzerinden."
+      }
+    ]
+  },
+  "catalog": {
+    "title": "Katalog",
+    "all": "Tüm sektörler",
+    "from": "başlayan",
+    "moq": "Min. sipariş",
+    "origin": "Menşe",
+    "lead": "Termin",
+    "days": "gün",
+    "verified": "Doğrulandı",
+    "empty": "Bu sektörde henüz ürün yok."
+  },
+  "rfq": {
+    "title": "İhaleler ve tedarik talepleri",
+    "subtitle": "Alıcılar miktar yayınlar, tedarikçiler fiyat, koşul ve teslimat teklif eder.",
+    "quantity": "Miktar",
+    "destination": "Teslim yeri",
+    "target": "Hedef fiyat",
+    "closes": "Kapanış",
+    "bids": "teklif",
+    "format": {
+      "OPEN_AUCTION": "Açık ters açık artırma",
+      "SEALED": "Kapalı teklif",
+      "LONG_TERM": "Uzun vadeli sözleşme"
+    }
+  },
+  "logistics": {
+    "title": "Lojistik",
+    "subtitle": "Taşıyıcılar, limanlar, tren istasyonları ve havalimanlarından rotalar ve boş kapasite.",
+    "mode": {
+      "SEA": "Deniz",
+      "RAIL": "Demiryolu",
+      "AIR": "Hava",
+      "ROAD": "Kara",
+      "MULTIMODAL": "Çok modlu"
+    },
+    "departs": "Kalkış",
+    "transit": "Transit",
+    "capacity": "Boş kapasite",
+    "price": "Fiyat",
+    "per": "başına",
+    "hot": "Son dakika",
+    "auctionUntil": "Açık artırma bitişi",
+    "via": "üzerinden"
+  },
+  "footer": {
+    "demo": "Demo verilerle önizleme. Gösterilen tüm şirketler kurgusaldır."
+  }
+}
