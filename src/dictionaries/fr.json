@@ -718,6 +718,14 @@
       "saved": "Saved.",
       "loaded": "Rates updated: {n} currencies.",
       "failed": "Could not get rates from any source."
+    },
+    "tariffs": {
+      "title": "Import duties",
+      "intro": "Import duty rates for every HS code for {n} customs territories (countries and the EU) from WITS (World Bank) / UNCTAD TRAINS, no key. Eight territories load per day; rates refresh every six months.",
+      "loaded": "Territories loaded: {n} of {all}",
+      "pending": "Not loaded yet: {list}",
+      "load": "Load 8 more",
+      "done": "Loaded: {list}"
     }
   },
   "crm": {
@@ -1746,5 +1754,28 @@
     "currency": "Devise",
     "hint": "Prix dans votre devise au cours du marché plus conversion et virement ({p} %)",
     "rateLine": "Cours 1 {from} = {market} {to} (marché) + {cost} % conversion et virement ≈ {eff} {to}"
+  },
+  "duty": {
+    "dutyShort": "Droit {p}",
+    "vatShort": "TVA {p}",
+    "dutyUnknown": "Droit à confirmer",
+    "unionShort": "Exonéré ({u})",
+    "domestic": "Livraison intérieure, sans douane",
+    "union": "0 % — {u}",
+    "rate": "{p}, tarif {year}",
+    "pending": "taux du pays en chargement",
+    "noHs": "le produit n'a pas de code SH",
+    "noData": "pas de taux dans la base",
+    "specific": "avec partie spécifique",
+    "duty": "Droit d'importation ({country})",
+    "totalWithDuty": "Total livré, droits inclus",
+    "vat": "TVA à l'importation {p} (généralement déductible)",
+    "note": "Estimation : droit NPF du pays acheteur, sans préférences d'accords de libre-échange, accises ni frais ; 0 % dans les unions douanières. Source : WITS (Banque mondiale) / CNUCED TRAINS.",
+    "unions": {
+      "EU": "UE",
+      "EAEU": "UEEA",
+      "GCC": "CCG",
+      "MERCOSUR": "Mercosur"
+    }
   }
 }

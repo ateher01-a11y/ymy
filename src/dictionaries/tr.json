@@ -718,6 +718,14 @@
       "saved": "Saved.",
       "loaded": "Rates updated: {n} currencies.",
       "failed": "Could not get rates from any source."
+    },
+    "tariffs": {
+      "title": "Import duties",
+      "intro": "Import duty rates for every HS code for {n} customs territories (countries and the EU) from WITS (World Bank) / UNCTAD TRAINS, no key. Eight territories load per day; rates refresh every six months.",
+      "loaded": "Territories loaded: {n} of {all}",
+      "pending": "Not loaded yet: {list}",
+      "load": "Load 8 more",
+      "done": "Loaded: {list}"
     }
   },
   "crm": {
@@ -1746,5 +1754,28 @@
     "currency": "Para birimi",
     "hint": "Piyasa kuruyla sizin para biriminizde fiyat, dönüşüm ve transfer dahil (%{p})",
     "rateLine": "Kur 1 {from} = {market} {to} (piyasa) + %{cost} dönüşüm ve transfer ≈ {eff} {to}"
+  },
+  "duty": {
+    "dutyShort": "Gümrük vergisi {p}",
+    "vatShort": "KDV {p}",
+    "dutyUnknown": "Gümrük vergisi netleşecek",
+    "unionShort": "Vergisiz ({u})",
+    "domestic": "Yurt içi teslim, gümrük yok",
+    "union": "%0 — {u}",
+    "rate": "{p}, {year} tarifesi",
+    "pending": "ülke oranları yükleniyor",
+    "noHs": "üründe GTİP kodu yok",
+    "noData": "veritabanında oran yok",
+    "specific": "spesifik kısmı var",
+    "duty": "İthalat vergisi ({country})",
+    "totalWithDuty": "Teslimat ve vergi dahil toplam",
+    "vat": "İthalat KDV'si {p} (genellikle indirilebilir)",
+    "note": "Tahmin: alıcı ülkenin MFN ithalat vergisi; serbest ticaret anlaşması tercihleri, ÖTV ve harçlar hariç; gümrük birliklerinde %0. Kaynak: WITS (Dünya Bankası) / UNCTAD TRAINS.",
+    "unions": {
+      "EU": "AB",
+      "EAEU": "AEB",
+      "GCC": "KİK",
+      "MERCOSUR": "Mercosur"
+    }
   }
 }

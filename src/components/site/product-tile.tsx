@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { LandedLine, LotLine, ShipFrom } from "@/components/site/landed";
 import type { Lot } from "@/lib/lot";
+import type { Duty } from "@/lib/duties";
 import type { Estimate } from "@/lib/delivery";
 import { CapacityLine } from "@/components/site/production";
 import { InDisplay } from "@/components/site/fx";
@@ -15,7 +16,7 @@ type P = Prisma.ProductGetPayload<{ include: { company: true; category: true; pr
 
 /** Product card of the old YMY.ru: name and supplier on top, cart and favorite icons,
  *  picture, service icons, the best tier price, and every tier in a hover popup. */
-export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p: P; lang: Locale; dict: Dictionary; fav?: boolean; to?: string | null; lot?: { l: Lot; e: Estimate | null } | null; query?: string }) {
+export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p: P; lang: Locale; dict: Dictionary; fav?: boolean; to?: string | null; lot?: { l: Lot; e: Estimate | null; duty?: Duty | null } | null; query?: string }) {
   const c = dict.site.card;
   const href = `/${lang}/products/${p.slug}${query ? `?${query}` : ""}`;
   const tiers = [...p.priceTiers].sort((a, b) => Number(a.minQty) - Number(b.minQty));
@@ -71,7 +72,7 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
           <ShipFrom p={p} lang={lang} dict={dict} className="mt-1 leading-4" />
           <CapacityLine p={p} lang={lang} dict={dict} />
           {lot ? (
-            <LotLine p={p} lot={lot.l} e={lot.e} lang={lang} dict={dict} />
+            <LotLine p={p} lot={lot.l} e={lot.e} duty={lot.duty} lang={lang} dict={dict} />
           ) : (
             <Suspense fallback={null}>
               <LandedLine p={p} price={applyPromo(Number(best.price), p)} lang={lang} dict={dict} to={to} />

@@ -8,6 +8,10 @@
     {
       "path": "/api/cron/fx",
       "schedule": "15 6 * * *"
+    },
+    {
+      "path": "/api/cron/tariffs",
+      "schedule": "30 4 * * *"
     }
   ]
 }

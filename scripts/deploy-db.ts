@@ -8,6 +8,7 @@ import { PrismaClient } from "@prisma/client";
 import { applyDemoCapacity, applyDemoCatalog, applyDemoVolumes } from "../prisma/demo-catalog";
 import { applyStatbaseSnapshot } from "../prisma/trade-stats";
 import { refreshFx } from "../src/lib/fx-refresh";
+import { loadDueTariffs } from "../src/lib/wits";
 import { applyDemoContent, applyDemoExtras, applyDemoLots, applyDemoTerms, dictionaryFaq } from "../prisma/demo-extras";
 
 const db = new PrismaClient();
@@ -34,6 +35,9 @@ async function main() {
   if (stats) console.log(`Export statistics snapshot loaded: ${stats} groups`);
   const fx = await refreshFx(db).catch((e) => ({ ok: false, error: String(e) }));
   console.log("Market currency rates:", JSON.stringify(fx));
+  // Import tariffs (WITS): a few territories per deployment, the daily cron loads the rest.
+  const tariffs = await loadDueTariffs(db, 4).catch((e) => [{ error: String(e) }]);
+  console.log("Import tariffs:", JSON.stringify(tariffs));
   const admins = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[,\s]+/).filter(Boolean);
   if (admins.length) {
     const r = await db.user.updateMany({ where: { email: { in: admins } }, data: { isAdmin: true } });

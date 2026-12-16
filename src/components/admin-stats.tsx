@@ -1,11 +1,12 @@
-import { refreshTradeStats } from "@/app/actions/rates";
+import { loadTariffs, refreshTradeStats } from "@/app/actions/rates";
+import { allTerritories } from "@/lib/wits";
 import { db } from "@/lib/db";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 const card = "rounded-lg border border-slate-200 bg-white p-4";
 
 /** Admin → Statistics: where country export numbers come from, when they were loaded, and a refresh button. */
-export async function AdminStats({ lang, dict, done }: { lang: Locale; dict: Dictionary; done?: string }) {
+export async function AdminStats({ lang, dict, done, tariffs }: { lang: Locale; dict: Dictionary; done?: string; tariffs?: string }) {
   const s = dict.admin.tradeStats;
   const groups = await db.tradeStatGroup.groupBy({ by: ["source"], _count: true, _max: { fetchedAt: true } });
   const recent = await db.tradeStatGroup.findMany({ where: { source: "COMTRADE" }, orderBy: { fetchedAt: "desc" }, take: 12 });
@@ -45,6 +46,29 @@ export async function AdminStats({ lang, dict, done }: { lang: Locale; dict: Dic
           </ul>
         )}
       </section>
+      <TariffsBlock lang={lang} dict={dict} result={tariffs} />
     </div>
+  );
+}
+
+async function TariffsBlock({ lang, dict, result }: { lang: Locale; dict: Dictionary; result?: string }) {
+  const s = dict.admin.tariffs;
+  const all = allTerritories();
+  const done = await db.tariffImport.findMany({ orderBy: { territory: "asc" } });
+  const ok = done.filter((d) => d.status === "OK");
+  const missing = all.filter((t) => !ok.some((d) => d.territory === t));
+  return (
+    <section className={card} data-testid="admin-tariffs">
+      <h2 className="mb-2 font-semibold">{s.title}</h2>
+      {result && <p className="mb-2 rounded bg-emerald-50 px-3 py-2 text-sm text-emerald-800" data-testid="tariffs-done">{s.done.replace("{list}", result)}</p>}
+      <p className="text-sm text-slate-700">{s.intro.replace("{n}", String(all.length))}</p>
+      <p className="mt-2 text-sm">{s.loaded.replace("{n}", String(ok.length)).replace("{all}", String(all.length))}</p>
+      <p className="mt-1 text-xs text-muted">{ok.map((d) => `${d.territory} ${d.year ?? ""} (${d.lines})`).join(", ")}</p>
+      {missing.length > 0 && <p className="mt-1 text-xs text-muted">{s.pending.replace("{list}", missing.join(", "))}</p>}
+      <form action={loadTariffs} className="mt-3">
+        <input type="hidden" name="lang" value={lang} />
+        <button className="rounded bg-blue-700 px-4 py-2 text-sm text-white" data-testid="tariffs-load">{s.load}</button>
+      </form>
+    </section>
   );
 }

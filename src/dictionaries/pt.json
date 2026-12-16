@@ -718,6 +718,14 @@
       "saved": "Saved.",
       "loaded": "Rates updated: {n} currencies.",
       "failed": "Could not get rates from any source."
+    },
+    "tariffs": {
+      "title": "Import duties",
+      "intro": "Import duty rates for every HS code for {n} customs territories (countries and the EU) from WITS (World Bank) / UNCTAD TRAINS, no key. Eight territories load per day; rates refresh every six months.",
+      "loaded": "Territories loaded: {n} of {all}",
+      "pending": "Not loaded yet: {list}",
+      "load": "Load 8 more",
+      "done": "Loaded: {list}"
     }
   },
   "crm": {
@@ -1746,5 +1754,28 @@
     "currency": "Moeda",
     "hint": "Preço na sua moeda ao câmbio de mercado mais conversão e transferência ({p}%)",
     "rateLine": "Câmbio 1 {from} = {market} {to} (mercado) + {cost}% conversão e transferência ≈ {eff} {to}"
+  },
+  "duty": {
+    "dutyShort": "Imposto de importação {p}",
+    "vatShort": "IVA {p}",
+    "dutyUnknown": "Imposto a confirmar",
+    "unionShort": "Isento ({u})",
+    "domestic": "Entrega nacional, sem alfândega",
+    "union": "0% — {u}",
+    "rate": "{p}, tarifa {year}",
+    "pending": "carregando alíquotas do país",
+    "noHs": "o produto não tem código SH",
+    "noData": "sem alíquota na base",
+    "specific": "com parte específica",
+    "duty": "Imposto de importação ({country})",
+    "totalWithDuty": "Total com entrega e imposto",
+    "vat": "IVA de importação {p} (geralmente recuperável)",
+    "note": "Estimativa: tarifa NMF do país comprador, sem preferências de acordos de livre comércio, impostos especiais e taxas; 0% dentro de uniões aduaneiras. Fonte: WITS (Banco Mundial) / UNCTAD TRAINS.",
+    "unions": {
+      "EU": "UE",
+      "EAEU": "UEEA",
+      "GCC": "CCG",
+      "MERCOSUR": "Mercosul"
+    }
   }
 }
