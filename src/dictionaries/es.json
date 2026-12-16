@@ -718,6 +718,14 @@
       "saved": "Saved.",
       "loaded": "Rates updated: {n} currencies.",
       "failed": "Could not get rates from any source."
+    },
+    "tariffs": {
+      "title": "Import duties",
+      "intro": "Aranceles de importación para todos los códigos SA de {n} territorios aduaneros (países y la UE) de WITS (Banco Mundial) / UNCTAD TRAINS, sin clave. Todos los territorios se cargan en cada despliegue y con el botón de abajo; una tarea diaria actualiza las tasas cada seis meses.",
+      "loaded": "Territories loaded: {n} of {all}",
+      "pending": "Not loaded yet: {list}",
+      "load": "Cargar todos los restantes",
+      "done": "Loaded: {list}"
     }
   },
   "crm": {
@@ -1746,5 +1754,28 @@
     "currency": "Moneda",
     "hint": "Precio en su moneda al tipo de mercado más conversión y transferencia ({p} %)",
     "rateLine": "Tipo 1 {from} = {market} {to} (mercado) + {cost} % conversión y transferencia ≈ {eff} {to}"
+  },
+  "duty": {
+    "dutyShort": "Arancel {p}",
+    "vatShort": "IVA {p}",
+    "dutyUnknown": "Arancel por confirmar",
+    "unionShort": "Libre de aranceles ({u})",
+    "domestic": "Entrega nacional, sin aduana",
+    "union": "0 % — {u}",
+    "rate": "{p}, arancel {year}",
+    "pending": "cargando tasas del país",
+    "noHs": "el producto no tiene código SA",
+    "noData": "sin tasa en la base",
+    "specific": "tiene parte específica",
+    "duty": "Arancel de importación ({country})",
+    "totalWithDuty": "Total con entrega y arancel",
+    "vat": "IVA de importación {p} (normalmente deducible)",
+    "note": "Estimación: arancel NMF del país comprador, sin preferencias de tratados de libre comercio, impuestos especiales ni tasas; 0 % dentro de uniones aduaneras. Fuente: WITS (Banco Mundial) / UNCTAD TRAINS.",
+    "unions": {
+      "EU": "UE",
+      "EAEU": "UEEA",
+      "GCC": "CCG",
+      "MERCOSUR": "Mercosur"
+    }
   }
 }

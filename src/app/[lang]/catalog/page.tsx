@@ -13,6 +13,8 @@ import { EmptyNote } from "@/components/site/blocks";
 import { CalcTable, CityOptions, QtyFields, unitLabel } from "@/components/site/landed";
 import { deliveryContext, estimateDelivery } from "@/lib/delivery";
 import { lotFor, parseWant, wantQuery } from "@/lib/lot";
+import { getTariffData } from "@/lib/duties-server";
+import { dutyFor, territoryOf } from "@/lib/duties";
 
 type SP = PageProps<"/[lang]/catalog">["searchParams"];
 
@@ -76,11 +78,15 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   // Delivery to the chosen city: the filter's city, otherwise the buyer's saved region — for the buyer's lot when given.
   const ctx = await deliveryContext(toParam ?? null);
   const est = new Map(ctx ? products.map((p) => [p.id, estimateDelivery(p, ctx.to, ctx.rates, ctx.offers, ctx.card, lots.get(p.id)?.qty)] as const) : []);
+  // Import duty into the delivery country (VAT apart: usually recoverable for businesses).
+  const tariff = ctx ? await getTariffData(territoryOf(ctx.to.country)) : null;
+  const duties = new Map(ctx ? products.map((p) => [p.id, dutyFor(ctx.to.country, p.originCountry, p.hsCode, tariff)] as const) : []);
+  const withDuty = (p: (typeof found)[number], v: number) => v * (1 + (duties.get(p.id)?.dutyPct ?? 0) / 100);
   if (ctx && maxDays != null) products = products.filter((p) => (est.get(p.id)?.days ?? Infinity) <= maxDays);
   const landed = (p: (typeof found)[number]) => {
     const e = est.get(p.id);
     const l = lots.get(p.id);
-    const v = l ? (e ? l.goods + e.perUnit * e.lot.qty : Infinity) : e ? bestPrice(p) + e.perUnit : Infinity; // a lot: the whole lot with delivery
+    const v = withDuty(p, l ? (e ? l.goods + e.perUnit * e.lot.qty : Infinity) : e ? bestPrice(p) + e.perUnit : Infinity); // a lot: the whole lot with delivery and duty
     return Number.isFinite(v) ? buyer(v, p.currency) : v;
   };
   const goods = (p: (typeof found)[number]) => buyer(lots.get(p.id)?.goods ?? bestPrice(p), p.currency);
@@ -188,7 +194,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
               rows={products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => ({ id: p.id, slug: p.slug, name: t(p.name, lang), unit: p.unit, currency: p.currency, price: lots.get(p.id)?.unitPrice ?? bestPrice(p), e: est.get(p.id) }))}
             />
           )}
-          <TileGrid>{products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} to={toParam ?? null} lot={want ? { l: lots.get(p.id)!, e: est.get(p.id) ?? null } : null} query={query} />)}</TileGrid>
+          <TileGrid>{products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} to={toParam ?? null} lot={want ? { l: lots.get(p.id)!, e: est.get(p.id) ?? null, duty: duties.get(p.id) ?? null } : null} query={query} />)}</TileGrid>
           {products.length > PER_PAGE && (
             <nav className="mt-8 flex flex-wrap gap-1.5" data-testid="pager">
               {Array.from({ length: Math.ceil(products.length / PER_PAGE) }, (_, i) => i + 1).map((n) => {

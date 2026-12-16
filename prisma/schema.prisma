@@ -922,3 +922,22 @@ model TradeStat {
   @@unique([key, country])
   @@index([key, rank])
 }
+
+// Import duty rates (MFN, ad valorem %) by importing customs territory and HS 6-digit subheading, from the World
+// Bank WITS / UNCTAD TRAINS database. territory = ISO2 country, or "EU" for the EU's common tariff.
+model TariffLine {
+  territory String
+  hs6       String
+  ratePct   Decimal @db.Decimal(8, 3)
+  specific  Boolean @default(false) // the line also has specific duties (per kg, per piece) not counted in ratePct
+
+  @@id([territory, hs6])
+}
+
+model TariffImport {
+  territory String   @id
+  year      Int?
+  lines     Int      @default(0)
+  status    String // OK | NODATA | ERROR
+  fetchedAt DateTime @default(now())
+}

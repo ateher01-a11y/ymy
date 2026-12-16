@@ -718,6 +718,14 @@
       "saved": "Saved.",
       "loaded": "Rates updated: {n} currencies.",
       "failed": "Could not get rates from any source."
+    },
+    "tariffs": {
+      "title": "Import duties",
+      "intro": "Einfuhrzollsätze für alle HS-Codes von {n} Zollgebieten (Länder und EU) aus WITS (Weltbank) / UNCTAD TRAINS, ohne Schlüssel. Alle Gebiete werden bei jedem Deployment und per Schaltfläche unten geladen; ein täglicher Job aktualisiert die Sätze halbjährlich.",
+      "loaded": "Territories loaded: {n} of {all}",
+      "pending": "Not loaded yet: {list}",
+      "load": "Alle restlichen laden",
+      "done": "Loaded: {list}"
     }
   },
   "crm": {
@@ -1746,5 +1754,28 @@
     "currency": "Währung",
     "hint": "Preis in Ihrer Währung zum Marktkurs plus Umtausch und Überweisung ({p} %)",
     "rateLine": "Kurs 1 {from} = {market} {to} (Markt) + {cost} % Umtausch und Überweisung ≈ {eff} {to}"
+  },
+  "duty": {
+    "dutyShort": "Zoll {p}",
+    "vatShort": "MwSt. {p}",
+    "dutyUnknown": "Zoll wird geprüft",
+    "unionShort": "Zollfrei ({u})",
+    "domestic": "Inlandslieferung, kein Zoll",
+    "union": "0 % — {u}",
+    "rate": "{p}, Tarif {year}",
+    "pending": "Länderdaten werden geladen",
+    "noHs": "Produkt ohne HS-Code",
+    "noData": "kein Satz in der Datenbank",
+    "specific": "mit spezifischem Anteil",
+    "duty": "Einfuhrzoll ({country})",
+    "totalWithDuty": "Gesamt mit Lieferung und Zoll",
+    "vat": "Einfuhrumsatzsteuer {p} (meist abziehbar)",
+    "note": "Schätzung: MFN-Einfuhrzoll des Käuferlandes ohne Präferenzen aus Freihandelsabkommen, Verbrauchsteuern und Gebühren; 0 % innerhalb von Zollunionen. Quelle: WITS (Weltbank) / UNCTAD TRAINS.",
+    "unions": {
+      "EU": "EU",
+      "EAEU": "EAWU",
+      "GCC": "GCC",
+      "MERCOSUR": "Mercosur"
+    }
   }
 }

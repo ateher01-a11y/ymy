@@ -16,6 +16,8 @@ import { countryName } from "@/lib/money";
 const TABS = ["overview", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "inquiries", "rates", "stats", "currencies"] as const;
 type Tab = (typeof TABS)[number];
 
+export const maxDuration = 300;
+
 export default async function AdminPage({ params, searchParams }: PageProps<"/[lang]/admin">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
@@ -171,7 +173,7 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
       {tab === "faq" && <AdminFaq lang={lang} dict={dict} />}
       {tab === "inquiries" && <AdminInquiries lang={lang} dict={dict} />}
       {tab === "currencies" && <AdminCurrencies lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
-      {tab === "stats" && <AdminStats lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
+      {tab === "stats" && <AdminStats lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} tariffs={typeof sp.tariffs === "string" ? sp.tariffs : undefined} />}
       {tab === "rates" && <AdminRates lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
     </div>
   );

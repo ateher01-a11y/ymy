@@ -92,3 +92,13 @@ export async function saveSpreads(fd: FormData) {
   revalidatePath(`/${lang}`, "layout");
   redirect(`/${lang}/admin?tab=currencies&done=saved`);
 }
+
+/** Admin → Statistics: load import tariffs for the next 8 customs territories now. */
+export async function loadTariffs(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  const { loadDueTariffs } = await import("@/lib/wits");
+  const r = await loadDueTariffs(db, Infinity, {}, 240_000);
+  revalidatePath(`/${lang}`, "layout");
+  redirect(`/${lang}/admin?tab=stats&tariffs=${encodeURIComponent(r.map((x) => `${x.territory}:${x.status}`).join(",") || "none")}`);
+}

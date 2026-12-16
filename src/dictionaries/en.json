@@ -718,6 +718,14 @@
       "saved": "Saved.",
       "loaded": "Rates updated: {n} currencies.",
       "failed": "Could not get rates from any source."
+    },
+    "tariffs": {
+      "title": "Import duties",
+      "intro": "Import duty rates for every HS code for {n} customs territories (countries and the EU) from WITS (World Bank) / UNCTAD TRAINS, no key. All territories load on each deployment and with the button below; a daily job refreshes rates every six months.",
+      "loaded": "Territories loaded: {n} of {all}",
+      "pending": "Not loaded yet: {list}",
+      "load": "Load all remaining",
+      "done": "Loaded: {list}"
     }
   },
   "crm": {
@@ -1746,5 +1754,28 @@
     "currency": "Currency",
     "hint": "Price in your currency at the market rate plus conversion and transfer ({p}%)",
     "rateLine": "Rate 1 {from} = {market} {to} (market) + {cost}% conversion and transfer ≈ {eff} {to}"
+  },
+  "duty": {
+    "dutyShort": "Duty {p}",
+    "vatShort": "VAT {p}",
+    "dutyUnknown": "Duty to be confirmed",
+    "unionShort": "Duty-free ({u})",
+    "domestic": "Domestic delivery, no customs",
+    "union": "0% — {u}",
+    "rate": "{p}, {year} tariff",
+    "pending": "country rates are loading",
+    "noHs": "the product has no HS code",
+    "noData": "no rate in the database",
+    "specific": "has a specific part",
+    "duty": "Import duty ({country})",
+    "totalWithDuty": "Total with delivery and duty",
+    "vat": "Import VAT {p} (usually recoverable)",
+    "note": "Estimate: the buyer country's MFN import duty, without free-trade-agreement preferences, excises and fees; 0% inside customs unions. Source: WITS (World Bank) / UNCTAD TRAINS.",
+    "unions": {
+      "EU": "EU",
+      "EAEU": "EAEU",
+      "GCC": "GCC",
+      "MERCOSUR": "Mercosur"
+    }
   }
 }

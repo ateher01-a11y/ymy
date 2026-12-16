@@ -718,6 +718,14 @@
       "saved": "Saved.",
       "loaded": "Rates updated: {n} currencies.",
       "failed": "Could not get rates from any source."
+    },
+    "tariffs": {
+      "title": "Import duties",
+      "intro": "来自 WITS（世界银行）/ UNCTAD TRAINS 的 {n} 个关税区（国家和欧盟）所有 HS 编码的进口关税税率，无需密钥。每次部署及点击下方按钮时加载全部关税区；每日任务每半年更新一次税率。",
+      "loaded": "Territories loaded: {n} of {all}",
+      "pending": "Not loaded yet: {list}",
+      "load": "加载全部剩余",
+      "done": "Loaded: {list}"
     }
   },
   "crm": {
@@ -1746,5 +1754,28 @@
     "currency": "币种",
     "hint": "按市场汇率换算为您的币种，含兑换和汇款费用（{p}%）",
     "rateLine": "汇率 1 {from} = {market} {to}（市场）+ {cost}% 兑换及汇款 ≈ {eff} {to}"
+  },
+  "duty": {
+    "dutyShort": "关税 {p}",
+    "vatShort": "增值税 {p}",
+    "dutyUnknown": "关税待确认",
+    "unionShort": "免关税（{u}）",
+    "domestic": "国内交货，无需报关",
+    "union": "0% — {u}",
+    "rate": "{p}，{year} 年税则",
+    "pending": "正在加载该国税率",
+    "noHs": "商品无 HS 编码",
+    "noData": "数据库无税率",
+    "specific": "含从量部分",
+    "duty": "进口关税（{country}）",
+    "totalWithDuty": "含运费和关税合计",
+    "vat": "进口增值税 {p}（通常可抵扣）",
+    "note": "估算：买方国家最惠国进口关税，不含自贸协定优惠、消费税及其他费用；关税同盟内为 0%。来源：WITS（世界银行）/ UNCTAD TRAINS。",
+    "unions": {
+      "EU": "欧盟",
+      "EAEU": "欧亚经济联盟",
+      "GCC": "海合会",
+      "MERCOSUR": "南共市"
+    }
   }
 }

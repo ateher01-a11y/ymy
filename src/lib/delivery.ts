@@ -33,7 +33,7 @@ export type Estimate = {
 };
 type RouteOffer = Awaited<ReturnType<typeof getRouteOffers>>[number];
 type Product = {
-  originCountry: string; unit: string; unitWeightKg?: unknown; unitVolumeM3?: unknown; moq?: unknown; currency: string;
+  originCountry: string; hsCode?: string | null; unit: string; unitWeightKg?: unknown; unitVolumeM3?: unknown; moq?: unknown; currency: string;
   company?: { city?: string | null; country?: string } | null;
 };
 

@@ -718,6 +718,14 @@
       "saved": "Saved.",
       "loaded": "Rates updated: {n} currencies.",
       "failed": "Could not get rates from any source."
+    },
+    "tariffs": {
+      "title": "Import duties",
+      "intro": "Dazi all'importazione per tutti i codici SA di {n} territori doganali (paesi e UE) da WITS (Banca Mondiale) / UNCTAD TRAINS, senza chiave. Tutti i territori si caricano a ogni deploy e con il pulsante sotto; un job giornaliero aggiorna le aliquote ogni sei mesi.",
+      "loaded": "Territories loaded: {n} of {all}",
+      "pending": "Not loaded yet: {list}",
+      "load": "Carica tutti i restanti",
+      "done": "Loaded: {list}"
     }
   },
   "crm": {
@@ -1746,5 +1754,28 @@
     "currency": "Valuta",
     "hint": "Prezzo nella tua valuta al cambio di mercato più conversione e bonifico ({p}%)",
     "rateLine": "Cambio 1 {from} = {market} {to} (mercato) + {cost}% conversione e bonifico ≈ {eff} {to}"
+  },
+  "duty": {
+    "dutyShort": "Dazio {p}",
+    "vatShort": "IVA {p}",
+    "dutyUnknown": "Dazio da verificare",
+    "unionShort": "Esente da dazio ({u})",
+    "domestic": "Consegna nazionale, senza dogana",
+    "union": "0% — {u}",
+    "rate": "{p}, tariffa {year}",
+    "pending": "caricamento aliquote del paese",
+    "noHs": "il prodotto non ha codice SA",
+    "noData": "nessuna aliquota nel database",
+    "specific": "con parte specifica",
+    "duty": "Dazio all'importazione ({country})",
+    "totalWithDuty": "Totale con consegna e dazio",
+    "vat": "IVA all'importazione {p} (di solito detraibile)",
+    "note": "Stima: dazio NPF del paese acquirente, senza preferenze degli accordi di libero scambio, accise e diritti; 0% nelle unioni doganali. Fonte: WITS (Banca Mondiale) / UNCTAD TRAINS.",
+    "unions": {
+      "EU": "UE",
+      "EAEU": "UEEA",
+      "GCC": "CCG",
+      "MERCOSUR": "Mercosur"
+    }
   }
 }
