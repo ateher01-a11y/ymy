@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Geist } from "next/font/google";
 import "../globals.css";
 import { site } from "@/config/site";
+import { Suspense } from "react";
+import { UserMenu } from "@/components/user-menu";
 import { getDictionary, hasLocale, localeNames, locales, rtlLocales } from "@/lib/i18n";
 
 const sans = Geist({ variable: "--font-sans", subsets: ["latin", "cyrillic"] });
@@ -51,8 +53,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
                   ))}
                 </ul>
               </details>
-              <span className="text-slate-600">{dict.nav.signIn}</span>
-              <span className="rounded bg-blue-700 px-3 py-1.5 font-medium text-white">{dict.nav.register}</span>
+              <Suspense fallback={<span className="inline-block h-8 w-40" />}>
+                <UserMenu lang={lang} dict={dict} />
+              </Suspense>
             </div>
           </div>
         </header>

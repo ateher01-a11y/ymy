@@ -29,7 +29,23 @@ export type Dictionary = Awaited<ReturnType<(typeof dictionaries)["en"]>>;
 
 export const hasLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value);
 
-export const getDictionary = (locale: Locale): Promise<Dictionary> => dictionaries[locale]();
+type Json = { [key: string]: unknown };
+
+/** Missing keys fall back to English, so new screens work before every translation is in. */
+function withFallback(base: Json, over: Json): Json {
+  const out: Json = { ...base };
+  for (const [k, v] of Object.entries(over)) {
+    const b = base[k];
+    out[k] = v && typeof v === "object" && !Array.isArray(v) && b && typeof b === "object" ? withFallback(b as Json, v as Json) : v;
+  }
+  return out;
+}
+
+export async function getDictionary(locale: Locale): Promise<Dictionary> {
+  const en = await dictionaries.en();
+  if (locale === "en") return en;
+  return withFallback(en, (await dictionaries[locale]()) as Json) as Dictionary;
+}
 
 /** Pick the text for a locale from a localized JSON field like { en, ru }. */
 export function t(value: unknown, locale: Locale): string {

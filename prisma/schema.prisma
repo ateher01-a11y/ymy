@@ -106,6 +106,19 @@ model User {
   currency     String       @default("USD")
   createdAt    DateTime     @default(now())
   memberships  Membership[]
+  sessions     Session[]
+}
+
+// Database sessions: the browser cookie holds a random token, the database stores only its SHA-256 hash.
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model Membership {

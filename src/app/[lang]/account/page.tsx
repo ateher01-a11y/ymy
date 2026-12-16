@@ -1,0 +1,88 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { notFound, redirect } from "next/navigation";
+import { CompanyForm } from "@/components/auth-forms";
+import { VerifiedBadge } from "@/components/cards";
+import { getCurrentUser } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
+import { countryName } from "@/lib/money";
+
+export default async function AccountPage({ params }: PageProps<"/[lang]/account">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
+
+  return (
+    <div>
+      <h1 className="mb-6 text-2xl font-bold">{dict.account.title}</h1>
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-slate-200" />}>
+        <Account lang={lang} dict={dict} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function Account({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const user = await getCurrentUser();
+  if (!user) redirect(`/${lang}/login`);
+  const membership = user.memberships[0];
+  if (!membership) return null;
+  const c = membership.company;
+  const productCount = await db.product.count({ where: { companyId: c.id } });
+  const a = dict.account;
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-3">
+      <section className="rounded-lg border border-slate-200 bg-white p-5 lg:col-span-2">
+        <h2 className="mb-4 font-semibold">{a.profile}</h2>
+        <CompanyForm
+          lang={lang}
+          t={dict.auth}
+          a={a}
+          company={{
+            id: c.id,
+            name: c.name,
+            city: c.city ?? "",
+            regNumber: c.regNumber ?? "",
+            website: c.website ?? "",
+            description: t(c.description, lang),
+          }}
+        />
+      </section>
+      <aside className="space-y-4">
+        <div className="rounded-lg border border-slate-200 bg-white p-5 text-sm">
+          <div className="text-lg font-semibold">{c.name}</div>
+          <div className="text-slate-600">
+            {dict.auth.types[c.type]} · {countryName(c.country, lang)}
+          </div>
+          <dl className="mt-4 space-y-2">
+            <div className="flex justify-between gap-2">
+              <dt className="text-slate-500">{a.status}</dt>
+              <dd>{c.verified ? <VerifiedBadge label={a.verified} /> : <span className="text-amber-700">{a.pending}</span>}</dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-slate-500">{a.role}</dt>
+              <dd>{a.roles[membership.role as keyof typeof a.roles] ?? membership.role}</dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-slate-500">{a.products}</dt>
+              <dd>{productCount}</dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-slate-500">{a.rating}</dt>
+              <dd>{c.rating ? `${Number(c.rating).toFixed(1)} · ${c.dealsDone} ${a.deals}` : a.noRating}</dd>
+            </div>
+          </dl>
+          {!c.verified && <p className="mt-4 rounded bg-amber-50 p-3 text-xs text-amber-800">{a.pendingHint}</p>}
+          <Link href={`/${lang}/companies/${c.id}`} className="mt-4 inline-block font-medium text-blue-700">
+            {a.publicPage} →
+          </Link>
+        </div>
+        <div className="rounded-lg border border-slate-200 bg-white p-5 text-sm text-slate-600">
+          {user.name} · {user.email}
+        </div>
+      </aside>
+    </div>
+  );
+}
