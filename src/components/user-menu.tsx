@@ -19,6 +19,7 @@ export async function UserMenu({ lang, dict }: { lang: Locale; dict: Dictionary 
   return (
     <>
       {user.isAdmin && <Link href={`/${lang}/admin`} className="text-slate-600 hover:text-blue-700">{dict.nav.admin}</Link>}
+      <Link href={`/${lang}/crm`} className="text-slate-600 hover:text-blue-700">{dict.nav.crm}</Link>
       <Link href={`/${lang}/account/deals`} className="text-slate-600 hover:text-blue-700">{dict.nav.deals}</Link>
       <Link href={`/${lang}/account`} className="font-medium text-slate-700 hover:text-blue-700">
         {company?.name ?? user.name}

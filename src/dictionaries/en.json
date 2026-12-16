@@ -8,7 +8,8 @@
     "account": "My account",
     "rfqs": "My tenders",
     "deals": "Deals",
-    "admin": "Admin"
+    "admin": "Admin",
+    "crm": "CRM"
   },
   "home": {
     "title": "Buy and sell wholesale across borders, delivery included",
@@ -582,5 +583,103 @@
     "decisionNote": "Reason",
     "search": "Search by name",
     "open": "Open"
+  },
+  "crm": {
+    "title": "CRM",
+    "subtitle": "Clients, suppliers and shippers in one pipeline. Tenders, offers, bookings and deals land here automatically.",
+    "stages": {
+      "LEAD": "Lead",
+      "QUALIFIED": "Qualified",
+      "PROPOSAL": "Proposal",
+      "NEGOTIATION": "Negotiation",
+      "CUSTOMER": "Customer",
+      "LOST": "Lost"
+    },
+    "all": "All contacts",
+    "mine": "My contacts",
+    "add": "Add contact",
+    "tasks": "Tasks",
+    "dueToday": "Due today and overdue",
+    "noTasks": "No open tasks.",
+    "empty": "No contacts yet.",
+    "move": "Move to",
+    "manager": "Manager",
+    "noManager": "—",
+    "contactPerson": "Contact person",
+    "email": "Email",
+    "phone": "Phone",
+    "country": "Country",
+    "tags": "Tags (comma separated)",
+    "save": "Save",
+    "name": "Company or person",
+    "onPlatform": "On the platform",
+    "external": "Outside contact",
+    "source": "Source",
+    "sources": {
+      "manual": "Added by hand",
+      "rfq": "Tender",
+      "bid": "Offer",
+      "deal": "Deal",
+      "booking": "Booking",
+      "import": "Import"
+    },
+    "timeline": "Timeline",
+    "kind": {
+      "NOTE": "Note",
+      "CALL": "Call",
+      "EMAIL": "Email",
+      "MEETING": "Meeting",
+      "SYSTEM": "Platform"
+    },
+    "addActivity": "Add",
+    "activityPh": "What happened, what was agreed",
+    "taskTitle": "Task",
+    "taskPh": "e.g. Send the certificate, call back",
+    "due": "Due",
+    "assignee": "Assignee",
+    "addTask": "Add task",
+    "done": "Done",
+    "reopen": "Reopen",
+    "deals": "Deals together",
+    "turnover": "Turnover",
+    "noDeals": "No deals yet.",
+    "openCompany": "Company page",
+    "events": {
+      "bidSent": "Offer sent on tender:",
+      "bidReceived": "Offer received on tender:",
+      "awarded": "Chosen as winner:",
+      "won": "Won the tender:",
+      "lost": "Not chosen on tender:",
+      "dealClosed": "Deal closed",
+      "bookingRequest": "Booking request:",
+      "bookingSent": "Space requested:",
+      "bookingConfirmed": "Booking confirmed:",
+      "stage": "Stage changed:"
+    },
+    "count": "contacts"
+  },
+  "team": {
+    "title": "Team",
+    "subtitle": "Invite colleagues: sales managers, logisticians, accountants. Everyone works in one company account and CRM.",
+    "members": "Members",
+    "invite": "Invite a colleague",
+    "email": "Email",
+    "role": "Role",
+    "send": "Create invitation",
+    "link": "Send this link to your colleague (valid 7 days):",
+    "pending": "Pending invitations",
+    "errors": {
+      "invalid": "Check the email",
+      "notAllowed": "Only the owner or an admin can invite",
+      "exists": "Already a member"
+    },
+    "acceptTitle": "Join the company",
+    "acceptFor": "Invitation for",
+    "accept": "Join",
+    "acceptErrors": {
+      "invalid": "The invitation is not valid or was already used",
+      "expired": "The invitation has expired, ask for a new one",
+      "emailTaken": "This email already has an account; sign in and ask to be added"
+    }
   }
 }
