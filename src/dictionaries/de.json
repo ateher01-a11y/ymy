@@ -582,7 +582,10 @@
       "companies": "Unternehmen",
       "products": "Produkte",
       "disputes": "Streitfälle",
-      "reviews": "Bewertungen"
+      "reviews": "Bewertungen",
+      "posts": "Blog und News",
+      "faq": "Fragen und Antworten",
+      "inquiries": "Anfragen"
     },
     "stats": {
       "companies": "Unternehmen",
@@ -1272,5 +1275,138 @@
     "signInToAsk": "Melden Sie sich an, um eine Frage zu stellen",
     "similar": "Ähnliche Lose",
     "customerAnswer": "Antwort des Auftraggebers"
+  },
+  "content": {
+    "blog": "Blog",
+    "all": "Alle",
+    "kinds": {
+      "BLOG": "Artikel",
+      "NEWS": "Neuigkeiten"
+    },
+    "read": "Lesen",
+    "more": "Weitere Artikel",
+    "writeUs": "Schreiben Sie uns",
+    "askTitle": "Keine Antwort gefunden?",
+    "askText": "Stellen Sie eine Frage: Wir antworten per E-Mail und nehmen häufige Fragen auf diese Seite auf.",
+    "form": {
+      "name": "Ihr Name",
+      "company": "Unternehmen",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "country": "Land",
+      "message": "Nachricht",
+      "question": "Ihre Frage",
+      "aboutGoods": "Was Sie herstellen oder liefern, Mengen, Länder",
+      "submit": {
+        "SUPPLIER": "Antrag senden",
+        "CONTACT": "Senden",
+        "QUESTION": "Fragen"
+      },
+      "sent": {
+        "SUPPLIER": "Danke! Der Antrag ist eingegangen; wir melden uns innerhalb von zwei Wochen.",
+        "CONTACT": "Danke! Die Nachricht ist gesendet; wir antworten per E-Mail.",
+        "QUESTION": "Danke! Die Frage ist gesendet; wir antworten per E-Mail."
+      },
+      "error": "Bitte Felder prüfen: Name, gültige E-Mail und Nachricht sind erforderlich.",
+      "privacy": "Mit dem Absenden stimmen Sie der Verarbeitung der eingegebenen Daten zur Beantwortung zu."
+    },
+    "how": {
+      "heroTitle": "Mehr verkaufen",
+      "heroText": "YMY ist der einfachste Weg, neue Großhandelskunden in verschiedenen Ländern zu finden und den Umsatz zu steigern.",
+      "apply": "Antrag stellen",
+      "applyText": "Erzählen Sie uns von Ihrem Unternehmen; wir prüfen den Antrag und helfen beim Start. Sie können sich auch sofort selbst registrieren.",
+      "stats": {
+        "companies": "Unternehmen auf der Plattform",
+        "products": "Produkte im Katalog",
+        "countries": "Länder der Teilnehmer",
+        "lots": "offene Auktionslose"
+      },
+      "featuresTitle": "Möglichkeiten für Lieferanten",
+      "features": [
+        {
+          "title": "Neue Kunden gewinnen",
+          "text": "Käufer aus verschiedenen Ländern finden Sie im Katalog und in der Auktion. Bringen Sie Ihren Kundenstamm zu Online-Bestellungen."
+        },
+        {
+          "title": "Über Aktionen informieren",
+          "text": "Schneller Start von Neuheiten und Promos für bestehende und neue Zielgruppen."
+        },
+        {
+          "title": "Forderungen reduzieren",
+          "text": "Sicherer Handel, Akkreditiv und Zahlungsaufschub: Das Geld ist für beide Seiten geschützt."
+        },
+        {
+          "title": "Kundenservice optimieren",
+          "text": "Bestellungen, Geschäfte, CRM und Käuferfragen in einem Konto."
+        },
+        {
+          "title": "Effizienz analysieren",
+          "text": "Transparente Verkaufsberichte. Vergleichen Sie Ihre Angebote mit Wettbewerbern und behalten Sie die Preise im Blick."
+        },
+        {
+          "title": "Katalog sofort aktualisieren",
+          "text": "Laden Sie Waren bequem hoch: per API, YML-/CSV-Feed, 1C oder manuell im Konto."
+        }
+      ],
+      "stepsTitle": "So starten Sie",
+      "steps": [
+        "Sie stellen einen Antrag oder registrieren Ihr Unternehmen selbst",
+        "Wir prüfen den Antrag und die Unternehmensdokumente",
+        "Sie hinterlegen Ihre Arbeitsbedingungen und stellen Waren und Aktionen in den Katalog",
+        "Sie erhalten Bestellungen und Auktionslose von Unternehmen aus verschiedenen Ländern"
+      ],
+      "commissionTitle": "Provision",
+      "commissionValue": "2%",
+      "commissionText": "eines abgeschlossenen Auftrags",
+      "conditionsTitle": "Bedingungen der Zusammenarbeit",
+      "conditionsText": "Wir arbeiten mit Herstellern, Distributoren, Händlern und Logistikunternehmen, die folgende Anforderungen erfüllen:",
+      "conditions": [
+        "Einheitliche Preispolitik für die Plattform und Ihr Vertriebsteam",
+        "Aktuelle Preisliste und Lagerbestände",
+        "Eigene Logistik oder ein Partnerspediteur",
+        "Bereitschaft zu Aktionen und Mengenrabatten"
+      ],
+      "inviteTitle": "Wir laden Sie zur Zusammenarbeit ein!",
+      "inviteText": "Wir suchen Hersteller, Distributoren, Importeure und Exporteure von Industriegütern, Rohstoffen und Ausrüstung sowie Spediteure, Häfen, Bahnhöfe und Flughäfen.",
+      "ourSuppliers": "Unsere Lieferanten",
+      "showAll": "Alle anzeigen",
+      "articles": "Artikel"
+    },
+    "admin": {
+      "newPost": "Neuer Artikel",
+      "editPost": "Artikel bearbeiten",
+      "noPosts": "Noch keine Artikel.",
+      "published": "Veröffentlicht",
+      "draft": "Entwurf",
+      "title": "Titel",
+      "kind": "Rubrik",
+      "slug": "Adresse (Slug)",
+      "emoji": "Symbol",
+      "cover": "Titelbild (Link)",
+      "excerpt": "Kurztext",
+      "body": "Text",
+      "bodyHint": "Absätze durch eine Leerzeile trennen.",
+      "publish": "Auf der Website veröffentlicht",
+      "save": "Speichern",
+      "saved": "Gespeichert.",
+      "open": "Auf der Website öffnen",
+      "error": "Felder prüfen: Titel ab 3 Zeichen, Text ab 10, Links beginnen mit https://.",
+      "langHint": "Texte werden für die Sprache {lang} gespeichert; wechseln Sie die Sprache der Website, um eine Übersetzung hinzuzufügen. Ohne Übersetzung wird Englisch angezeigt.",
+      "question": "Frage",
+      "answer": "Antwort",
+      "sort": "Reihenfolge",
+      "add": "Hinzufügen",
+      "hide": "Ausblenden",
+      "show": "Anzeigen",
+      "faqHint": "Einträge der Seite „Fragen und Antworten“. Solange die Liste leer ist, zeigt die Seite die eingebauten Fragen.",
+      "noInquiries": "Noch keine Anfragen.",
+      "kinds": {
+        "SUPPLIER": "Lieferantenantrag",
+        "CONTACT": "Kontaktformular",
+        "QUESTION": "Frage"
+      },
+      "done": "Erledigt",
+      "reopen": "Wieder öffnen"
+    }
   }
 }

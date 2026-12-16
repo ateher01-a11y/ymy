@@ -582,7 +582,10 @@
       "companies": "Empresas",
       "products": "Produtos",
       "disputes": "Disputas",
-      "reviews": "Avaliações"
+      "reviews": "Avaliações",
+      "posts": "Blog e notícias",
+      "faq": "Perguntas e respostas",
+      "inquiries": "Solicitações"
     },
     "stats": {
       "companies": "Empresas",
@@ -1272,5 +1275,138 @@
     "signInToAsk": "Entre para fazer uma pergunta",
     "similar": "Lotes semelhantes",
     "customerAnswer": "Resposta do cliente"
+  },
+  "content": {
+    "blog": "Blog",
+    "all": "Tudo",
+    "kinds": {
+      "BLOG": "Artigos",
+      "NEWS": "Notícias"
+    },
+    "read": "Ler",
+    "more": "Mais artigos",
+    "writeUs": "Escreva para nós",
+    "askTitle": "Não encontrou a resposta?",
+    "askText": "Faça uma pergunta: responderemos por e-mail e adicionaremos as perguntas frequentes a esta página.",
+    "form": {
+      "name": "Seu nome",
+      "company": "Empresa",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "country": "País",
+      "message": "Mensagem",
+      "question": "Sua pergunta",
+      "aboutGoods": "O que você produz ou fornece, volumes, países",
+      "submit": {
+        "SUPPLIER": "Enviar solicitação",
+        "CONTACT": "Enviar",
+        "QUESTION": "Perguntar"
+      },
+      "sent": {
+        "SUPPLIER": "Obrigado! A solicitação foi recebida; entraremos em contato em até duas semanas.",
+        "CONTACT": "Obrigado! A mensagem foi enviada; responderemos por e-mail.",
+        "QUESTION": "Obrigado! A pergunta foi enviada; responderemos por e-mail."
+      },
+      "error": "Verifique os campos: nome, e-mail válido e mensagem são obrigatórios.",
+      "privacy": "Ao enviar o formulário você concorda com o tratamento dos dados informados para lhe responder."
+    },
+    "how": {
+      "heroTitle": "Venda mais",
+      "heroText": "O YMY é a forma mais simples de encontrar novos compradores atacadistas em diferentes países e aumentar as vendas.",
+      "apply": "Enviar solicitação",
+      "applyText": "Conte-nos sobre sua empresa; analisaremos a solicitação e ajudaremos você a começar. Você também pode se cadastrar agora mesmo.",
+      "stats": {
+        "companies": "empresas na plataforma",
+        "products": "produtos no catálogo",
+        "countries": "países dos participantes",
+        "lots": "lotes de leilão abertos"
+      },
+      "featuresTitle": "Oportunidades para fornecedores",
+      "features": [
+        {
+          "title": "Atraia novos clientes",
+          "text": "Compradores de diferentes países encontram você no catálogo e no leilão. Leve sua carteira de clientes para pedidos online."
+        },
+        {
+          "title": "Divulgue promoções",
+          "text": "Lançamento rápido de novidades e promoções para o público atual e novo."
+        },
+        {
+          "title": "Reduza as contas a receber",
+          "text": "Negócio seguro, carta de crédito e pagamento a prazo: o dinheiro fica protegido para ambos os lados."
+        },
+        {
+          "title": "Otimize o atendimento",
+          "text": "Pedidos, negócios, CRM e perguntas dos compradores em uma só conta."
+        },
+        {
+          "title": "Analise a eficiência",
+          "text": "Relatórios de vendas transparentes. Compare suas ofertas com a concorrência e controle os preços."
+        },
+        {
+          "title": "Atualize o catálogo na hora",
+          "text": "Carregue produtos como preferir: API, feed YML / CSV, 1C ou manualmente na conta."
+        }
+      ],
+      "stepsTitle": "Como começar",
+      "steps": [
+        "Você envia uma solicitação ou cadastra a empresa por conta própria",
+        "Analisamos a solicitação e verificamos os documentos da empresa",
+        "Você preenche suas condições de trabalho e publica produtos e promoções no catálogo",
+        "Você recebe pedidos e lotes de leilão de empresas de diferentes países"
+      ],
+      "commissionTitle": "Comissão",
+      "commissionValue": "2%",
+      "commissionText": "de um pedido concluído",
+      "conditionsTitle": "Condições de cooperação",
+      "conditionsText": "Trabalhamos com fabricantes, distribuidores, traders e empresas de logística que atendem aos requisitos:",
+      "conditions": [
+        "Política de preços única para a plataforma e sua equipe comercial",
+        "Lista de preços e estoque atualizados",
+        "Logística própria ou transportadora parceira",
+        "Disposição para oferecer promoções e descontos por volume"
+      ],
+      "inviteTitle": "Convidamos você a cooperar!",
+      "inviteText": "Procuramos fabricantes, distribuidores, importadores e exportadores de bens industriais, matérias-primas e equipamentos, além de transportadoras, portos, estações ferroviárias e aeroportos.",
+      "ourSuppliers": "Nossos fornecedores",
+      "showAll": "Ver todos",
+      "articles": "Artigos"
+    },
+    "admin": {
+      "newPost": "Novo artigo",
+      "editPost": "Editar artigo",
+      "noPosts": "Ainda não há artigos.",
+      "published": "Publicado",
+      "draft": "Rascunho",
+      "title": "Título",
+      "kind": "Seção",
+      "slug": "Endereço (slug)",
+      "emoji": "Ícone",
+      "cover": "Imagem de capa (link)",
+      "excerpt": "Texto curto",
+      "body": "Texto",
+      "bodyHint": "Separe os parágrafos com uma linha vazia.",
+      "publish": "Publicado no site",
+      "save": "Salvar",
+      "saved": "Salvo.",
+      "open": "Abrir no site",
+      "error": "Verifique os campos: título a partir de 3 caracteres, texto a partir de 10, links começam com https://.",
+      "langHint": "Os textos são salvos para o idioma {lang}; troque o idioma do site para adicionar uma tradução. Sem tradução é exibido o inglês.",
+      "question": "Pergunta",
+      "answer": "Resposta",
+      "sort": "Ordem",
+      "add": "Adicionar",
+      "hide": "Ocultar",
+      "show": "Mostrar",
+      "faqHint": "Itens da página de perguntas e respostas. Enquanto a lista estiver vazia, a página mostra as perguntas embutidas.",
+      "noInquiries": "Ainda não há solicitações.",
+      "kinds": {
+        "SUPPLIER": "Solicitação de fornecedor",
+        "CONTACT": "Formulário de contato",
+        "QUESTION": "Pergunta"
+      },
+      "done": "Concluído",
+      "reopen": "Reabrir"
+    }
   }
 }

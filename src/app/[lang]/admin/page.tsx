@@ -4,12 +4,13 @@ import { notFound } from "next/navigation";
 import { decideDispute, decideVerification, hideReview, moderateProduct, setCompanyFlag } from "@/app/actions/trust";
 import { VerifiedBadge } from "@/components/cards";
 import { requireAdmin } from "@/lib/admin";
+import { AdminFaq, AdminInquiries, AdminPosts } from "@/components/admin-content";
 import { db } from "@/lib/db";
 import { FLOW } from "@/lib/deal";
 import { getDictionary, hasLocale, t as tr, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
 
-const TABS = ["overview", "verifications", "companies", "products", "disputes", "reviews"] as const;
+const TABS = ["overview", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "inquiries"] as const;
 type Tab = (typeof TABS)[number];
 
 export default async function AdminPage({ params, searchParams }: PageProps<"/[lang]/admin">) {
@@ -162,6 +163,10 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
           ))}
         </div>
       )}
+
+      {tab === "posts" && <AdminPosts lang={lang} dict={dict} />}
+      {tab === "faq" && <AdminFaq lang={lang} dict={dict} />}
+      {tab === "inquiries" && <AdminInquiries lang={lang} dict={dict} />}
     </div>
   );
 }

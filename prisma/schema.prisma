@@ -812,3 +812,67 @@ model RfqFavorite {
 
   @@id([ownerKey, rfqId])
 }
+
+enum PostKind {
+  BLOG
+  NEWS
+}
+
+/**
+ * Blog articles and platform news (old ymy.ru "blog" and "news" modules). Texts are { lang: text }.
+ */
+model Post {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  kind        PostKind  @default(BLOG)
+  title       Json
+  excerpt     Json?
+  body        Json // paragraphs separated by blank lines
+  cover       String? // image URL
+  emoji       String?
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  authorId    String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([published, publishedAt])
+}
+
+/**
+ * Questions and answers page (old "vopros" module), managed by admins.
+ */
+model FaqItem {
+  id        String   @id @default(cuid())
+  question  Json
+  answer    Json
+  sort      Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+enum InquiryKind {
+  SUPPLIER // "Оставить заявку" on the become-a-supplier page
+  CONTACT // contacts page form
+  QUESTION // question from the Q&A page
+}
+
+/**
+ * Messages from site forms, handled by admins.
+ */
+model Inquiry {
+  id        String      @id @default(cuid())
+  kind      InquiryKind
+  name      String
+  company   String?
+  email     String
+  phone     String?
+  country   String?
+  message   String?
+  lang      String?
+  done      Boolean     @default(false)
+  userId    String?
+  createdAt DateTime    @default(now())
+
+  @@index([done, createdAt])
+}
