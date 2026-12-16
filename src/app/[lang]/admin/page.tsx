@@ -7,12 +7,13 @@ import { requireAdmin } from "@/lib/admin";
 import { AdminFaq, AdminInquiries, AdminPosts } from "@/components/admin-content";
 import { AdminRates } from "@/components/admin-rates";
 import { AdminStats } from "@/components/admin-stats";
+import { AdminCurrencies } from "@/components/admin-currencies";
 import { db } from "@/lib/db";
 import { FLOW } from "@/lib/deal";
 import { getDictionary, hasLocale, t as tr, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
 
-const TABS = ["overview", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "inquiries", "rates", "stats"] as const;
+const TABS = ["overview", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "inquiries", "rates", "stats", "currencies"] as const;
 type Tab = (typeof TABS)[number];
 
 export default async function AdminPage({ params, searchParams }: PageProps<"/[lang]/admin">) {
@@ -169,6 +170,7 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
       {tab === "posts" && <AdminPosts lang={lang} dict={dict} />}
       {tab === "faq" && <AdminFaq lang={lang} dict={dict} />}
       {tab === "inquiries" && <AdminInquiries lang={lang} dict={dict} />}
+      {tab === "currencies" && <AdminCurrencies lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
       {tab === "stats" && <AdminStats lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
       {tab === "rates" && <AdminRates lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
     </div>

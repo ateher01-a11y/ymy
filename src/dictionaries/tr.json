@@ -598,7 +598,8 @@
       "faq": "Soru ve cevaplar",
       "inquiries": "Talepler",
       "rates": "Test tarifeleri",
-      "stats": "İstatistik"
+      "stats": "İstatistik",
+      "currencies": "Para birimleri"
     },
     "stats": {
       "companies": "Şirket",
@@ -702,6 +703,21 @@
       "noKey": "No COMTRADE_API_KEY — nothing was loaded.",
       "empty": "The API answered but returned no data.",
       "failed": "UN Comtrade API error (code {code})."
+    },
+    "currencies": {
+      "intro": "Rates come from the currency market (forex, pairs to USD) daily. On top, each currency has its own conversion cost in %: bank spread, currency control, the real settlement rate of foreign trade (higher than the exchange rate for RUB, KZT, BYN). A payment between currencies A and B costs: % of A + % of B + {t}% transfer.",
+      "refresh": "Refresh rates",
+      "schedule": "Auto refresh: daily at 06:15 UTC",
+      "colCode": "Currency",
+      "colRate": "Per 1 USD",
+      "colSource": "Source",
+      "colUpdated": "Updated",
+      "colSpread": "Conversion, %",
+      "save": "Save",
+      "seed": "starting data",
+      "saved": "Saved.",
+      "loaded": "Rates updated: {n} currencies.",
+      "failed": "Could not get rates from any source."
     }
   },
   "crm": {
@@ -1725,5 +1741,10 @@
       "m": "m",
       "set": "takım"
     }
+  },
+  "fx": {
+    "currency": "Para birimi",
+    "hint": "Piyasa kuruyla sizin para biriminizde fiyat, dönüşüm ve transfer dahil (%{p})",
+    "rateLine": "Kur 1 {from} = {market} {to} (piyasa) + %{cost} dönüşüm ve transfer ≈ {eff} {to}"
   }
 }

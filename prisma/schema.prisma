@@ -444,9 +444,13 @@ model Deal {
 }
 
 // Units of `quote` per 1 USD. Refreshed by a job later; seeded for now.
+// Market rate per 1 USD (forex, refreshed daily) and the cost of converting into or out of the currency for a
+// cross-border payment, in percent (bank spread, controls, transfer; e.g. RUB settlements in foreign trade cost more).
 model CurrencyRate {
   quote     String   @id
   perUsd    Decimal  @db.Decimal(20, 8)
+  spreadPct Decimal  @default(0.5) @db.Decimal(6, 3)
+  source    String?
   updatedAt DateTime @updatedAt
 }
 

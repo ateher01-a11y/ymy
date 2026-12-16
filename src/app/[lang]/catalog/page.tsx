@@ -2,8 +2,10 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
-import { getCategories, getHits, getOriginCountries, getProducts, getRates, getSuppliers } from "@/lib/queries";
-import { convert, countryName } from "@/lib/money";
+import { getCategories, getHits, getOriginCountries, getProducts, getSuppliers } from "@/lib/queries";
+import { getFx } from "@/lib/fx-server";
+import { inDisplay } from "@/lib/fx";
+import { countryName } from "@/lib/money";
 import { getFavoriteIds } from "@/lib/cart";
 import { applyPromo } from "@/lib/pricing";
 import { ProductTile, TileGrid } from "@/components/site/product-tile";
@@ -52,8 +54,9 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   const maxDays = num(sp.days);
   const calc = sp.calc === "1";
   const want = parseWant(sp.qty, sp.qu);
-  const fx = await getRates();
-  const usd = (v: number, cur: string) => convert(v, cur, "USD", fx); // prices of different currencies sort together
+  const fx = await getFx(lang);
+  // Prices of different currencies compare in the buyer's currency, conversion and transfer costs included.
+  const buyer = (v: number, cur: string) => inDisplay(v, cur, fx).value;
   const [categories, found, origins, suppliers, favs, hitList] = await Promise.all([
     getCategories(),
     getProducts({ categorySlug: active, q, hs, origin, incoterm, companyId: supplier, promo, newDays: fresh ? 30 : undefined }),
@@ -64,7 +67,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   ]);
   const bestPrice = (p: (typeof found)[number]) => Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p)));
   const hitIds = new Set(hitList.slice(0, 20).map((h) => h.id));
-  let products = found.filter((p) => (!hits || hitIds.has(p.id)) && (priceMin == null || bestPrice(p) >= priceMin) && (priceMax == null || bestPrice(p) <= priceMax));
+  let products = found.filter((p) => (!hits || hitIds.has(p.id)) && (priceMin == null || buyer(bestPrice(p), p.currency) >= priceMin) && (priceMax == null || buyer(bestPrice(p), p.currency) <= priceMax));
   // The buyer's quantity: every product is priced for that lot (tier price, minimum order, supply time); products
   // whose unit can't be converted (tonnes of goods sold by the piece without a weight) are left out and counted.
   const lots = new Map(want ? products.map((p) => [p.id, lotFor(p, want)] as const) : []);
@@ -78,9 +81,9 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
     const e = est.get(p.id);
     const l = lots.get(p.id);
     const v = l ? (e ? l.goods + e.perUnit * e.lot.qty : Infinity) : e ? bestPrice(p) + e.perUnit : Infinity; // a lot: the whole lot with delivery
-    return Number.isFinite(v) ? usd(v, p.currency) : v;
+    return Number.isFinite(v) ? buyer(v, p.currency) : v;
   };
-  const goods = (p: (typeof found)[number]) => usd(lots.get(p.id)?.goods ?? bestPrice(p), p.currency);
+  const goods = (p: (typeof found)[number]) => buyer(lots.get(p.id)?.goods ?? bestPrice(p), p.currency);
   if (sort === "landed") products = [...products].sort((a, b) => landed(a) - landed(b));
   if (sort === "fast") products = [...products].sort((a, b) => (est.get(a.id)?.days ?? Infinity) - (est.get(b.id)?.days ?? Infinity));
   if (sort === "cheap") products = [...products].sort((a, b) => goods(a) - goods(b));
@@ -120,7 +123,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
             {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         </label>
-        <div className="text-sm font-medium">{f.price}
+        <div className="text-sm font-medium">{f.price}, {fx.display}
           <div className="flex gap-2">
             <input name="priceMin" type="number" min={0} step="any" defaultValue={priceMin} placeholder={f.from} className={field} />
             <input name="priceMax" type="number" min={0} step="any" defaultValue={priceMax} placeholder={f.to} className={field} />

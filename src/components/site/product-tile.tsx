@@ -4,6 +4,7 @@ import { LandedLine, LotLine, ShipFrom } from "@/components/site/landed";
 import type { Lot } from "@/lib/lot";
 import type { Estimate } from "@/lib/delivery";
 import { CapacityLine } from "@/components/site/production";
+import { InDisplay } from "@/components/site/fx";
 import type { Prisma } from "@prisma/client";
 import { t, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatMoney, formatNumber } from "@/lib/money";
@@ -63,6 +64,7 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
             {formatMoney(applyPromo(Number(best.price), p), p.currency, lang)} <span className="text-sm font-normal text-muted">/ {p.unit}</span>
             {promo && <span className="ms-2 text-sm font-normal text-slate-400 line-through">{formatMoney(best.price, p.currency, lang)}</span>}
           </div>
+          <Suspense fallback={null}><InDisplay amount={applyPromo(Number(best.price), p)} currency={p.currency} lang={lang} dict={dict} className="block text-xs" /></Suspense>
           <div className="text-xs text-muted">
             {fromQty(best.minQty)} <span className="ms-1 text-slate-400">{best.incoterm}</span>
           </div>
