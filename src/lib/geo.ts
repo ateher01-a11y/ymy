@@ -220,3 +220,13 @@ export function distanceKm(a: { lat: number; lon: number }, b: { lat: number; lo
 
 /** Countries joined by the Eurasian rail and road network (no sea leg needed between them). */
 export const LAND_NETWORK = new Set(["RU", "BY", "KZ", "UZ", "KG", "CN", "MN", "AZ", "GE", "AM", "TR", "IR", "FI", "EE", "LV", "LT", "PL", "DE", "NL", "BE", "FR", "IT", "ES", "AT", "CZ", "SK", "HU", "RO", "BG", "RS", "GR", "UA", "TJ", "TM", "CH", "PT", "DK", "SE", "NO", "LU"]);
+
+/** Two places joined by land (same country, or both on the Eurasian road and rail network). */
+export const landLinked = (a: City, b: City) => a.country === b.country || (LAND_NETWORK.has(a.country) && LAND_NETWORK.has(b.country));
+
+/** Ports to load or unload: the country's own ports nearest to the city, else the nearest reachable by land. */
+export function portsNear(city: City, n = 2) {
+  const own = CITIES.filter((p) => p.port && p.country === city.country);
+  const pool = own.length ? own : CITIES.filter((p) => p.port && landLinked(p, city) && distanceKm(p, city) < 3500);
+  return [...pool].sort((a, b) => distanceKm(a, city) - distanceKm(b, city)).slice(0, n);
+}

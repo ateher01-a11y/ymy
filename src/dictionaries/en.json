@@ -250,7 +250,9 @@
     "promoPercent": "Discount, %",
     "promoUntil": "Valid until (optional)",
     "unitWeight": "Weight of one unit, kg",
-    "unitWeightHint": "Used to estimate delivery for pcs, m, m², m³ and other units. Tonnes and kg are counted automatically."
+    "unitWeightHint": "Used to estimate delivery for pcs, m, m², m³ and other units. Tonnes and kg are counted automatically.",
+    "unitVolume": "Volume of one unit, m³",
+    "unitVolumeHint": "With packing. For delivery: light bulky goods pay by volume, not weight."
   },
   "myProducts": {
     "title": "My products",
@@ -588,7 +590,8 @@
       "reviews": "Reviews",
       "posts": "Blog and news",
       "faq": "Q&A",
-      "inquiries": "Requests"
+      "inquiries": "Requests",
+      "rates": "Test rates"
     },
     "stats": {
       "companies": "Companies",
@@ -618,7 +621,60 @@
     "decide": "Decide",
     "decisionNote": "Reason",
     "search": "Search by name",
-    "open": "Open"
+    "open": "Open",
+    "rates": {
+      "intro": "Test delivery data: while carriers' APIs are not connected, prices with delivery in the catalog are counted from this rate card and from test carriers' trips. Change the rates or the scenario and see how prices and the order of goods change.",
+      "scenario": "Market scenario",
+      "scenarioHint": "A scenario multiplies the base rates of some modes (e.g. truck shortage: road +40%). The base rates below stay as they are.",
+      "scenarios": {
+        "normal": "Normal market",
+        "truckShortage": "Truck shortage (road +40%)",
+        "highSeason": "High season",
+        "cheapSea": "Cheap sea (−40%)",
+        "fuelUp": "Fuel up",
+        "railDiscount": "Rail discount (−25%)",
+        "portCongestion": "Port congestion (handling +80%)"
+      },
+      "card": "Rate card, roubles",
+      "mode": "Mode",
+      "fields": {
+        "perTonKm": "₽ per t·km",
+        "perM3Km": "₽ per m³·km",
+        "fixedPerTon": "Fixed ₽/t",
+        "minTons": "Min. t",
+        "kmPerDay": "km per day",
+        "extraDays": "+ days",
+        "portPerTon": "Port, ₽ per t (each end)",
+        "portPerTeu": "Port, ₽ per TEU (each end)",
+        "railPerTon": "Rail terminal, ₽ per t",
+        "railPerTeu": "Rail terminal, ₽ per TEU",
+        "airPerTon": "Airport, ₽ per t",
+        "teuTons": "TEU payload, t",
+        "teuM3": "TEU volume, m³",
+        "seaPerTeuKm": "Sea, ₽ per TEU·km",
+        "seaFixedPerTeu": "Sea, fixed ₽/TEU",
+        "railPerTeuKm": "Rail, ₽ per TEU·km",
+        "railFixedPerTeu": "Rail, fixed ₽/TEU",
+        "roadPerTeuKm": "Truck, ₽ per TEU·km",
+        "roadFixedPerTeu": "Truck, fixed ₽/TEU"
+      },
+      "handling": "Transshipment (loading + unloading)",
+      "container": "Containers (20-ft, TEU)",
+      "save": "Save rates",
+      "reset": "Reset to defaults",
+      "updated": "Changed",
+      "trips": "Test trips of carriers",
+      "tripsHint": "Invented routes with free space from producers' cities to buyers' cities, priced from the rate card −20…+15%. The catalog takes them into account next to the rate card.",
+      "tripsNow": "Active test trips:",
+      "generate": "Generate trips",
+      "deleteTrips": "Delete all test trips",
+      "tripsCreated": "Test trips created: {n}",
+      "done": {
+        "saved": "Saved. Prices in the catalog are already recalculated.",
+        "reset": "Rates reset to defaults.",
+        "tripsDeleted": "Test trips deleted."
+      }
+    }
   },
   "crm": {
     "title": "CRM",
@@ -980,13 +1036,48 @@
       "modes": {
         "ROAD": "road",
         "RAIL": "rail",
-        "SEA": "sea"
+        "SEA": "sea",
+        "AIR": "air"
       },
       "cartDelivery": "Delivery to {city} (estimate)",
       "partOnRequest": "Some items: delivery on request (no unit weight given)",
       "supplierLanded": "With delivery",
       "totalLanded": "Total with delivery to {city}",
-      "estimateNote": "Delivery is an estimate; the carrier and the final price are chosen in the deal."
+      "estimateNote": "Delivery is an estimate; the carrier and the final price are chosen in the deal.",
+      "calc": {
+        "how": "How delivery is counted",
+        "lot": "Lot for the calculation: minimum order {qty} {unit} = {t} t",
+        "lotM3": ", {n} m³",
+        "byWeight": "{rate} ₽/t·km × {n} t × {km} km",
+        "byVolume": "{rate} ₽/m³·km × {n} m³ × {km} km (bulky: by volume)",
+        "byContainer": "{rate} ₽/TEU·km × {n} TEU × {km} km (container)",
+        "offer": "carrier's trip {name}: {n} units at its price",
+        "fixed": "fixed",
+        "handling": "transshipment",
+        "total": "Total for the lot",
+        "perUnit": "Per 1 {unit}",
+        "testNote": "Counted by test rates (no carrier APIs yet)",
+        "scenario": "scenario: {name}",
+        "show": "Show delivery calculation",
+        "tableTitle": "Delivery calculation to {city}",
+        "colRank": "#",
+        "colProduct": "Product",
+        "colFrom": "From",
+        "colKm": "km",
+        "colRoute": "Route",
+        "colRate": "Rate of main leg",
+        "colLot": "Lot",
+        "colDelivery": "Delivery / unit",
+        "colPrice": "Producer price",
+        "colLanded": "Price with delivery",
+        "colDays": "Days",
+        "offerShort": "carrier's price",
+        "unitT": "₽/t·km",
+        "unitM3": "₽/m³·km",
+        "unitTeu": "₽/TEU·km",
+        "tons": "{n} t",
+        "noCalc": "No calculation: no weight given for the unit or no route"
+      }
     }
   },
   "pages": {
@@ -1502,7 +1593,8 @@
       "demo-air": "Demo air cargo",
       "lines": "Ocean carrier APIs (spot rates)",
       "rzd": "RZD cargo services",
-      "port-spb": "Partner port, St Petersburg"
+      "port-spb": "Partner port, St Petersburg",
+      "test-rates": "YMY test rate API (rate card, scenarios, test trips)"
     },
     "atiSource": "ATI.su market rate",
     "atiVat": {
@@ -1513,6 +1605,19 @@
     "atiTrucks": "{n} trucks",
     "atiApprox": "rate from similar routes",
     "atiDemo": "ATI test answer",
-    "atiFind": "Find a carrier on ATI.su"
+    "atiFind": "Find a carrier on ATI.su",
+    "ref": {
+      "title": "Reference rates (test data)",
+      "hint": "Approximate cost of moving cargo, roubles. A lot pays the larger of its weight and volume charge; loading and unloading at ports and terminals are extra. Scenario: {name}.",
+      "mode": "Mode",
+      "perTonKm": "₽ per t·km",
+      "perM3Km": "₽ per m³·km",
+      "fixed": "Fixed, ₽/t",
+      "handling": "Transshipment, ₽/t (both ends)",
+      "ex1t": "1 t over 1000 km",
+      "ex1m3": "1 m³ over 1000 km",
+      "teu": "Container 20 ft (TEU): sea {sea} ₽, rail {rail} ₽, truck {road} ₽ per TEU·km; port handling {port} ₽ per TEU at each end.",
+      "speed": "km per day"
+    }
   }
 }

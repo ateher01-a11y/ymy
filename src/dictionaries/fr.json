@@ -250,7 +250,9 @@
     "promoPercent": "Remise, %",
     "promoUntil": "Valable jusqu'au (facultatif)",
     "unitWeight": "Poids d'une unité, kg",
-    "unitWeightHint": "Sert à estimer la livraison des pièces, m, m², m³ et autres unités. Les tonnes et kg sont calculés automatiquement."
+    "unitWeightHint": "Sert à estimer la livraison des pièces, m, m², m³ et autres unités. Les tonnes et kg sont calculés automatiquement.",
+    "unitVolume": "Volume d'une unité, m³",
+    "unitVolumeHint": "Emballage compris. Pour la livraison : une marchandise légère et volumineuse paie au volume, pas au poids."
   },
   "myProducts": {
     "title": "Mes produits",
@@ -588,7 +590,8 @@
       "reviews": "Avis",
       "posts": "Blog et actualités",
       "faq": "Questions et réponses",
-      "inquiries": "Demandes"
+      "inquiries": "Demandes",
+      "rates": "Tarifs de test"
     },
     "stats": {
       "companies": "Entreprises",
@@ -618,7 +621,60 @@
     "decide": "Décider",
     "decisionNote": "Motif",
     "search": "Rechercher par nom",
-    "open": "Ouvrir"
+    "open": "Ouvrir",
+    "rates": {
+      "intro": "Données de test de livraison : tant que les API des transporteurs ne sont pas connectées, les prix livrés du catalogue sont calculés avec cette grille tarifaire et des trajets de test. Modifiez les tarifs ou le scénario et voyez comment les prix et l'ordre des produits changent.",
+      "scenario": "Scénario de marché",
+      "scenarioHint": "Un scénario multiplie les tarifs de base de certains modes (ex. pénurie de camions : route +40 %). Les tarifs de base ci-dessous ne changent pas.",
+      "scenarios": {
+        "normal": "Marché normal",
+        "truckShortage": "Pénurie de camions (route +40 %)",
+        "highSeason": "Haute saison",
+        "cheapSea": "Mer bon marché (−40 %)",
+        "fuelUp": "Hausse du carburant",
+        "railDiscount": "Remise ferroviaire (−25 %)",
+        "portCongestion": "Congestion portuaire (manutention +80 %)"
+      },
+      "card": "Grille tarifaire, roubles",
+      "mode": "Mode",
+      "fields": {
+        "perTonKm": "₽ par t·km",
+        "perM3Km": "₽ par m³·km",
+        "fixedPerTon": "Fixe ₽/t",
+        "minTons": "Min. t",
+        "kmPerDay": "km par jour",
+        "extraDays": "+ jours",
+        "portPerTon": "Port, ₽ par t (chaque extrémité)",
+        "portPerTeu": "Port, ₽ par EVP (chaque extrémité)",
+        "railPerTon": "Terminal ferroviaire, ₽ par t",
+        "railPerTeu": "Terminal ferroviaire, ₽ par EVP",
+        "airPerTon": "Aéroport, ₽ par t",
+        "teuTons": "Charge utile EVP, t",
+        "teuM3": "Volume EVP, m³",
+        "seaPerTeuKm": "Mer, ₽ par EVP·km",
+        "seaFixedPerTeu": "Mer, fixe ₽/EVP",
+        "railPerTeuKm": "Rail, ₽ par EVP·km",
+        "railFixedPerTeu": "Rail, fixe ₽/EVP",
+        "roadPerTeuKm": "Camion, ₽ par EVP·km",
+        "roadFixedPerTeu": "Camion, fixe ₽/EVP"
+      },
+      "handling": "Transbordement (chargement + déchargement)",
+      "container": "Conteneurs (20 pieds, EVP)",
+      "save": "Enregistrer les tarifs",
+      "reset": "Rétablir les valeurs initiales",
+      "updated": "Modifié",
+      "trips": "Trajets de test des transporteurs",
+      "tripsHint": "Itinéraires inventés avec espace libre des villes des producteurs vers celles des acheteurs, prix de la grille −20…+15 %. Le catalogue en tient compte à côté de la grille.",
+      "tripsNow": "Trajets de test actifs :",
+      "generate": "Générer des trajets",
+      "deleteTrips": "Supprimer tous les trajets de test",
+      "tripsCreated": "Trajets de test créés : {n}",
+      "done": {
+        "saved": "Enregistré. Les prix du catalogue sont déjà recalculés.",
+        "reset": "Tarifs rétablis.",
+        "tripsDeleted": "Trajets de test supprimés."
+      }
+    }
   },
   "crm": {
     "title": "CRM",
@@ -980,13 +1036,48 @@
       "modes": {
         "ROAD": "route",
         "RAIL": "rail",
-        "SEA": "mer"
+        "SEA": "mer",
+        "AIR": "air"
       },
       "cartDelivery": "Livraison à {city} (estimation)",
       "partOnRequest": "Certains articles : livraison sur demande (poids unitaire non indiqué)",
       "supplierLanded": "Livré",
       "totalLanded": "Total livré à {city}",
-      "estimateNote": "La livraison est une estimation ; le transporteur et le prix final sont choisis dans la transaction."
+      "estimateNote": "La livraison est une estimation ; le transporteur et le prix final sont choisis dans la transaction.",
+      "calc": {
+        "how": "Comment la livraison est calculée",
+        "lot": "Lot pour le calcul : commande minimale {qty} {unit} = {t} t",
+        "lotM3": ", {n} m³",
+        "byWeight": "{rate} ₽/t·km × {n} t × {km} km",
+        "byVolume": "{rate} ₽/m³·km × {n} m³ × {km} km (volumineux : au volume)",
+        "byContainer": "{rate} ₽/EVP·km × {n} EVP × {km} km (conteneur)",
+        "offer": "trajet du transporteur {name} : {n} unités à son prix",
+        "fixed": "fixe",
+        "handling": "transbordement",
+        "total": "Total du lot",
+        "perUnit": "Pour 1 {unit}",
+        "testNote": "Calculé avec des tarifs de test (pas encore d'API transporteurs)",
+        "scenario": "scénario : {name}",
+        "show": "Afficher le calcul de livraison",
+        "tableTitle": "Calcul de livraison vers {city}",
+        "colRank": "N°",
+        "colProduct": "Produit",
+        "colFrom": "De",
+        "colKm": "km",
+        "colRoute": "Itinéraire",
+        "colRate": "Tarif du trajet principal",
+        "colLot": "Lot",
+        "colDelivery": "Livraison / unité",
+        "colPrice": "Prix producteur",
+        "colLanded": "Prix livré",
+        "colDays": "Jours",
+        "offerShort": "prix du transporteur",
+        "unitT": "₽/t·km",
+        "unitM3": "₽/m³·km",
+        "unitTeu": "₽/EVP·km",
+        "tons": "{n} t",
+        "noCalc": "Pas de calcul : poids de l'unité non indiqué ou pas d'itinéraire"
+      }
     }
   },
   "pages": {
@@ -1502,7 +1593,8 @@
       "demo-air": "Démo : fret aérien",
       "lines": "API des compagnies maritimes (tarifs spot)",
       "rzd": "Services fret RZD",
-      "port-spb": "Port partenaire, Saint-Pétersbourg"
+      "port-spb": "Port partenaire, Saint-Pétersbourg",
+      "test-rates": "API de tarifs de test YMY (grille, scénarios, trajets de test)"
     },
     "atiSource": "tarif du marché ATI.su",
     "atiVat": {
@@ -1513,6 +1605,19 @@
     "atiTrucks": "{n} camions",
     "atiApprox": "tarif d'itinéraires similaires",
     "atiDemo": "réponse de test ATI",
-    "atiFind": "Trouver un transporteur sur ATI.su"
+    "atiFind": "Trouver un transporteur sur ATI.su",
+    "ref": {
+      "title": "Tarifs de référence (données de test)",
+      "hint": "Coût approximatif du transport, roubles. Un lot paie le plus élevé de son poids et de son volume ; chargement et déchargement en ports et terminaux en sus. Scénario : {name}.",
+      "mode": "Mode",
+      "perTonKm": "₽ par t·km",
+      "perM3Km": "₽ par m³·km",
+      "fixed": "Fixe, ₽/t",
+      "handling": "Transbordement, ₽/t (deux extrémités)",
+      "ex1t": "1 t sur 1000 km",
+      "ex1m3": "1 m³ sur 1000 km",
+      "teu": "Conteneur 20 pieds (EVP) : mer {sea} ₽, rail {rail} ₽, camion {road} ₽ par EVP·km ; manutention portuaire {port} ₽ par EVP à chaque extrémité.",
+      "speed": "km par jour"
+    }
   }
 }

@@ -1,0 +1,59 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { db } from "@/lib/db";
+import { requireAdmin } from "@/lib/admin";
+import { hasLocale, type Locale } from "@/lib/i18n";
+import { DEFAULT_RATES, RATE_MODES, SCENARIO_IDS, effectiveRates, normalizeCard } from "@/lib/rates";
+import { getRateCard } from "@/lib/rate-card";
+import { deleteTestTrips, generateTestTrips } from "@/lib/test-trips";
+
+const langOf = (fd: FormData): Locale => (hasLocale(String(fd.get("lang"))) ? (String(fd.get("lang")) as Locale) : "en");
+const back = (lang: Locale, msg: string) => {
+  revalidatePath(`/${lang}`, "layout");
+  redirect(`/${lang}/admin?tab=rates&done=${msg}`);
+};
+
+/** Saves the test rate card and the market scenario (fields named MODE.key, HANDLING.key, CONTAINER.key). */
+export async function saveRateCard(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  const raw: Record<string, Record<string, number>> = {};
+  for (const [k, v] of fd.entries()) {
+    const [group, key] = k.split(".");
+    if (!key || ![...RATE_MODES, "HANDLING", "CONTAINER"].includes(group)) continue;
+    const n = Number(String(v).replace(",", "."));
+    if (String(v).trim() !== "" && Number.isFinite(n)) (raw[group] ??= {})[key] = n;
+  }
+  const scenario = SCENARIO_IDS.includes(String(fd.get("scenario"))) ? String(fd.get("scenario")) : "normal";
+  const rates = fd.get("reset") ? DEFAULT_RATES : normalizeCard(raw);
+  await db.freightRateCard.upsert({ where: { id: "default" }, create: { id: "default", scenario, rates }, update: { scenario, rates } });
+  back(lang, fd.get("reset") ? "reset" : "saved");
+}
+
+/** Only switches the market scenario (quick buttons). */
+export async function setScenario(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  const scenario = SCENARIO_IDS.includes(String(fd.get("scenario"))) ? String(fd.get("scenario")) : "normal";
+  const row = await db.freightRateCard.findUnique({ where: { id: "default" } });
+  await db.freightRateCard.upsert({ where: { id: "default" }, create: { id: "default", scenario, rates: DEFAULT_RATES }, update: { scenario, rates: row?.rates ?? DEFAULT_RATES } });
+  back(lang, "saved");
+}
+
+export async function createTestTrips(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  const count = Math.min(500, Math.max(10, Number(fd.get("count")) || 100));
+  const { base, scenario } = await getRateCard();
+  const n = await generateTestTrips(count, effectiveRates(base, scenario));
+  back(lang, `trips${n}`);
+}
+
+export async function removeTestTrips(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  await deleteTestTrips();
+  back(lang, "tripsDeleted");
+}

@@ -4,7 +4,9 @@ import { connection } from "next/server";
 import { db } from "@/lib/db";
 import { convert, type Rates } from "@/lib/money";
 import { getRates } from "@/lib/queries";
-import { CITIES, LAND_NETWORK, distanceKm, originCity, type City } from "@/lib/geo";
+import { distanceKm, landLinked, originCity, portsNear, type City } from "@/lib/geo";
+import { ROUTE_FACTOR, legCost, type RateCard } from "@/lib/rates";
+import { getRateCard } from "@/lib/rate-card";
 import { seaKm } from "@/lib/sea";
 import { atiMode, atiRoadQuote, type AtiQuote } from "@/lib/ati";
 
@@ -41,6 +43,7 @@ const BASE_SOURCES: { id: string; name: string; modes: FreightMode[]; status: So
   { id: "demo-rail", name: "Demo rail operators", modes: ["RAIL"], status: "demo" },
   { id: "demo-road", name: "Demo road freight exchange", modes: ["ROAD"], status: "demo" },
   { id: "demo-air", name: "Demo air cargo", modes: ["AIR"], status: "demo" },
+  { id: "test-rates", name: "YMY test rate API", modes: ["ROAD", "RAIL", "SEA", "AIR"], status: "test" },
   { id: "freightos", name: "Freightos / WebCargo", modes: ["SEA", "AIR"], status: "planned" },
   { id: "searates", name: "SeaRates", modes: ["SEA", "RAIL", "ROAD"], status: "planned" },
   { id: "cargoone", name: "cargo.one", modes: ["AIR"], status: "planned" },
@@ -56,14 +59,6 @@ export function getSources() {
   return BASE_SOURCES.map((x) => (x.id === "ati" && ati !== "off" ? { ...x, status: (ati === "live" ? "connected" : "test") as SourceStatus } : x));
 }
 
-/** Reference tariffs, USD per chargeable tonne; density is tonnes charged per m³ (volume weight). */
-const TARIFF: Record<FreightMode, { fixed: number; perKm: number; kmPerDay: number; extraDays: number; routeFactor: number; density: number; minT: number }> = {
-  ROAD: { fixed: 15, perKm: 0.09, kmPerDay: 600, extraDays: 1, routeFactor: 1.25, density: 0.333, minT: 1 },
-  RAIL: { fixed: 30, perKm: 0.045, kmPerDay: 450, extraDays: 4, routeFactor: 1.3, density: 0.5, minT: 10 },
-  SEA: { fixed: 60, perKm: 0.012, kmPerDay: 550, extraDays: 4, routeFactor: 1.4, density: 1, minT: 1 },
-  AIR: { fixed: 400, perKm: 0.55, kmPerDay: 6000, extraDays: 2, routeFactor: 1.1, density: 0.167, minT: 0.05 },
-};
-
 /** Demo carriers of each mode: price and speed factors, departures per week. */
 const DEMO_CARRIERS: Record<FreightMode, { name: string; price: number; speed: number; perWeek: number }[]> = {
   SEA: [{ name: "Demo line Alpha", price: 1, speed: 1, perWeek: 2 }, { name: "Demo line Beta", price: 0.9, speed: 0.85, perWeek: 1 }, { name: "Demo line Gamma (express)", price: 1.25, speed: 1.2, perWeek: 3 }],
@@ -72,26 +67,20 @@ const DEMO_CARRIERS: Record<FreightMode, { name: string; price: number; speed: n
   AIR: [{ name: "Demo air Theta", price: 1, speed: 1, perWeek: 7 }, { name: "Demo air Iota (consolidated)", price: 0.8, speed: 0.7, perWeek: 2 }],
 };
 
-const landLinked = (a: City, b: City) => a.country === b.country || (LAND_NETWORK.has(a.country) && LAND_NETWORK.has(b.country));
+/** What a search needs besides the cargo: the test rate card (roubles) and exchange rates. */
+type Ctx = { card: RateCard; rates: Rates };
 
-export function chargeable(mode: FreightMode, c: Cargo) {
-  const t = TARIFF[mode];
-  return Math.max(c.tonnes, (c.m3 ?? 0) * t.density, t.minT);
+/** Chargeable tonnes of a mode: the cargo weight, at least the mode's minimum. */
+export function chargeable(mode: FreightMode, c: Cargo, card: RateCard) {
+  return Math.max(c.tonnes, card[mode].minTons);
 }
 
-function leg(mode: FreightMode, from: City, to: City, c: Cargo, carrier = DEMO_CARRIERS[mode][0]): Leg {
-  const t = TARIFF[mode];
-  const km = (mode === "SEA" ? seaKm(from, to) : null) ?? distanceKm(from, to) * t.routeFactor;
-  const usd = (t.fixed + km * t.perKm) * chargeable(mode, c) * carrier.price * (c.kind === "liquid" && mode !== "SEA" ? 1.15 : 1);
-  const days = Math.ceil(km / (t.kmPerDay * carrier.speed)) + t.extraDays;
-  return { mode, from, to, km: Math.round(km), days, usd: Math.round(usd), carrier: carrier.name };
-}
-
-/** Ports to load or unload: the country's own ports nearest to the city, else the nearest reachable by land. */
-export function portsNear(city: City, n = 2) {
-  const own = CITIES.filter((p) => p.port && p.country === city.country);
-  const pool = own.length ? own : CITIES.filter((p) => p.port && landLinked(p, city) && distanceKm(p, city) < 3500);
-  return [...pool].sort((a, b) => distanceKm(a, city) - distanceKm(b, city)).slice(0, n);
+function leg(mode: FreightMode, from: City, to: City, c: Cargo, x: Ctx, carrier = DEMO_CARRIERS[mode][0]): Leg {
+  const km = Math.round((mode === "SEA" ? seaKm(from, to) : null) ?? distanceKm(from, to) * ROUTE_FACTOR[mode]);
+  const cost = legCost(mode, c.tonnes, c.m3, km, x.card);
+  const rub = cost.rub * carrier.price * (c.kind === "liquid" && mode !== "SEA" ? 1.15 : 1);
+  const days = Math.ceil(km / (x.card[mode].kmPerDay * carrier.speed)) + x.card[mode].extraDays;
+  return { mode, from, to, km, days, usd: Math.round(convert(rub, "RUB", "USD", x.rates)), carrier: carrier.name };
 }
 
 function nextDeparture(perWeek: number, seed: number, today = new Date()) {
@@ -110,15 +99,15 @@ function itinerary(legs: Leg[], source: Itinerary["source"], carrier: string, de
 }
 
 /** Demo sources: every mode and carrier that can serve the route, with ports and road legs added. */
-function demoQuotes(c: Cargo): Itinerary[] {
+function demoQuotes(c: Cargo, x: Ctx): Itinerary[] {
   const out: Itinerary[] = [];
   const direct = distanceKm(c.from, c.to);
   if (c.from.id === c.to.id) return out;
   DEMO_CARRIERS.ROAD.forEach((k, i) => {
-    if (landLinked(c.from, c.to) && direct < 7000) out.push(itinerary([leg("ROAD", c.from, c.to, c, k)], "demo", k.name, nextDeparture(k.perWeek, i)));
+    if (landLinked(c.from, c.to) && direct < 7000) out.push(itinerary([leg("ROAD", c.from, c.to, c, x, k)], "demo", k.name, nextDeparture(k.perWeek, i)));
   });
   DEMO_CARRIERS.RAIL.forEach((k, i) => {
-    if (landLinked(c.from, c.to) && direct > 300 && chargeable("RAIL", c) >= 10) out.push(itinerary([leg("RAIL", c.from, c.to, c, k)], "demo", k.name, nextDeparture(k.perWeek, i + 3)));
+    if (landLinked(c.from, c.to) && direct > 300 && chargeable("RAIL", c, x.card) >= 10) out.push(itinerary([leg("RAIL", c.from, c.to, c, x, k)], "demo", k.name, nextDeparture(k.perWeek, i + 3)));
   });
   // Sea: road to the loading port, ocean leg along shipping lanes, road from the port of discharge.
   // Each line offers its best pair of ports.
@@ -128,17 +117,17 @@ function demoQuotes(c: Cargo): Itinerary[] {
       for (const disch of portsNear(c.to)) {
         if (load.id === disch.id || seaKm(load, disch) == null || (seaKm(load, disch) ?? 0) < 300) continue;
         const legs: Leg[] = [];
-        if (load.id !== c.from.id) legs.push(leg("ROAD", c.from, load, c));
-        legs.push(leg("SEA", load, disch, c, k));
-        if (disch.id !== c.to.id) legs.push(leg("ROAD", disch, c.to, c));
+        if (load.id !== c.from.id) legs.push(leg("ROAD", c.from, load, c, x));
+        legs.push(leg("SEA", load, disch, c, x, k));
+        if (disch.id !== c.to.id) legs.push(leg("ROAD", disch, c.to, c, x));
         const it = itinerary(legs, "demo", k.name, nextDeparture(k.perWeek, i + load.id.length));
         if (!best || it.usd + it.days * 50 < best.usd + best.days * 50) best = it;
       }
     }
     if (best) out.push(best);
   });
-  if (direct > 800 && chargeable("AIR", c) <= 100) {
-    DEMO_CARRIERS.AIR.forEach((k, i) => out.push(itinerary([leg("AIR", c.from, c.to, c, k)], "demo", k.name, nextDeparture(k.perWeek, i))));
+  if (direct > 800 && chargeable("AIR", c, x.card) <= 100) {
+    DEMO_CARRIERS.AIR.forEach((k, i) => out.push(itinerary([leg("AIR", c.from, c.to, c, x, k)], "demo", k.name, nextDeparture(k.perWeek, i))));
   }
   return out;
 }
@@ -152,7 +141,7 @@ const getActiveOffers = cache(async () => {
 });
 
 /** Platform source: carriers' published routes, with road legs to and from their terminals. Bookable. */
-async function platformQuotes(c: Cargo, rates: Rates): Promise<Itinerary[]> {
+async function platformQuotes(c: Cargo, x: Ctx): Promise<Itinerary[]> {
   const offers = await getActiveOffers();
   const out: Itinerary[] = [];
   for (const o of offers) {
@@ -161,36 +150,36 @@ async function platformQuotes(c: Cargo, rates: Rates): Promise<Itinerary[]> {
     const b = originCity(o.destCountry, o.destination);
     if (!a || !b) continue;
     const mode: FreightMode = o.mode === "MULTIMODAL" ? "RAIL" : o.mode;
-    const t = chargeable(mode, c);
-    const unitT = o.capacityUnit === "TEU" ? 20 : o.capacityUnit === "kg" ? 0.001 : o.capacityUnit === "m3" ? 1 / TARIFF[mode].density : o.capacityUnit === "pallet" ? 1 : 1;
-    const units = o.capacityUnit === "TEU" ? Math.ceil(t / 20) : t / unitT;
+    const t = chargeable(mode, c, x.card);
+    const units = o.capacityUnit === "TEU" ? Math.ceil(t / 20) : o.capacityUnit === "kg" ? t * 1000 : o.capacityUnit === "m3" ? c.m3 ?? t * 3 : t;
     if (Number(o.capacity) < units) continue;
-    const main: Leg = { mode, from: a, to: b, km: Math.round(distanceKm(a, b) * TARIFF[mode].routeFactor), days: o.transitDays, usd: Math.round(convert(Number(o.price) * units, o.currency, "USD", rates)), carrier: o.carrier.name };
+    const main: Leg = { mode, from: a, to: b, km: Math.round((mode === "SEA" ? seaKm(a, b) : null) ?? distanceKm(a, b) * ROUTE_FACTOR[mode]), days: o.transitDays, usd: Math.round(convert(Number(o.price) * units, o.currency, "USD", x.rates)), carrier: o.carrier.name };
     const legs: Leg[] = [];
-    if (a.id !== c.from.id) legs.push(leg("ROAD", c.from, a, c));
+    if (a.id !== c.from.id) legs.push(leg("ROAD", c.from, a, c, x));
     legs.push(main);
-    if (b.id !== c.to.id) legs.push(leg("ROAD", b, c.to, c));
+    if (b.id !== c.to.id) legs.push(leg("ROAD", b, c.to, c, x));
     out.push(itinerary(legs, "platform", o.carrier.name, o.departsAt ?? nextDeparture(2, 0), { offerId: o.id }));
   }
   return out;
 }
 
 /** ATI.su: market road rate between the two cities (Russia and neighbours), with our transit time. */
-async function atiQuotes(c: Cargo, rates: Rates): Promise<Itinerary[]> {
+async function atiQuotes(c: Cargo, x: Ctx): Promise<Itinerary[]> {
   if (c.from.id === c.to.id || !landLinked(c.from, c.to)) return [];
-  const road = leg("ROAD", c.from, c.to, c);
+  const road = leg("ROAD", c.from, c.to, c, x);
   const q = await atiRoadQuote(c.from, c.to, { tonnes: c.tonnes, m3: c.m3, km: road.km });
   if (!q) return [];
-  const usd = Math.round(convert(q.rub, "RUB", "USD", rates));
+  const usd = Math.round(convert(q.rub, "RUB", "USD", x.rates));
   const legs: Leg[] = [{ ...road, usd, carrier: "ATI.su" }];
   return [itinerary(legs, "ati", "ATI.su", nextDeparture(7, 0), { ati: { vat: q.vat, approximated: q.approximated, demo: q.demo, trucks: q.trucks } })];
 }
 
 /** All options for a cargo, best first by the chosen order, with cheapest / fastest / optimal marked. */
 export async function searchFreight(c: Cargo, sort: "optimal" | "cheap" | "fast" = "optimal") {
-  const rates = await getRates();
-  const [platform, ati] = await Promise.all([platformQuotes(c, rates), atiQuotes(c, rates)]);
-  const all = [...platform, ...ati, ...demoQuotes(c)];
+  const [rates, rc] = await Promise.all([getRates(), getRateCard()]);
+  const x: Ctx = { card: rc.card, rates };
+  const [platform, ati] = await Promise.all([platformQuotes(c, x), atiQuotes(c, x)]);
+  const all = [...platform, ...ati, ...demoQuotes(c, x)];
   // One option per route and carrier.
   const seen = new Set<string>();
   const list = all.filter((x) => (seen.has(x.id) ? false : (seen.add(x.id), true)));

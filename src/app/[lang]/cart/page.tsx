@@ -45,7 +45,7 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     if (!ctx) return [g.key, null] as const;
     let sum = 0, days = 0, missing = false;
     for (const { l: line } of g.rows) {
-      const e = estimateDelivery(line.product, ctx.to, ctx.rates, ctx.offers);
+      const e = estimateDelivery(line.product, ctx.to, ctx.rates, ctx.offers, ctx.card);
       if (!e) { missing = true; continue; }
       sum += convertTo(e.perUnit * Number(line.quantity), e.currency, g.currency, rates);
       days = Math.max(days, e.days);

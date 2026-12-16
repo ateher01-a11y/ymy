@@ -23,6 +23,7 @@ export type ProductFormValues = {
   promoPercent: string;
   promoUntil: string;
   unitWeightKg?: string;
+  unitVolumeM3?: string;
   incoterms: string[];
   tiers: { minQty: string; price: string }[];
   attributes: { key: string; value: string }[];
@@ -106,6 +107,11 @@ export function ProductForm({
             {t.unitWeight}
             <input name="unitWeightKg" type="number" min="0" step="any" defaultValue={values.unitWeightKg} className={input} />
             <span className="text-xs font-normal text-slate-500">{t.unitWeightHint}</span>
+          </label>
+          <label className={label}>
+            {t.unitVolume}
+            <input name="unitVolumeM3" type="number" min="0" step="any" defaultValue={values.unitVolumeM3} className={input} />
+            <span className="text-xs font-normal text-slate-500">{t.unitVolumeHint}</span>
           </label>
           <label className={label}>
             {t.currency}

@@ -250,7 +250,9 @@
     "promoPercent": "折扣，%",
     "promoUntil": "有效期至（可选）",
     "unitWeight": "单位重量，公斤",
-    "unitWeightHint": "用于估算件、米、平方米、立方米等单位的运费。吨和公斤自动计算。"
+    "unitWeightHint": "用于估算件、米、平方米、立方米等单位的运费。吨和公斤自动计算。",
+    "unitVolume": "单位体积，m³",
+    "unitVolumeHint": "含包装。用于运费计算：轻泡货按体积而非重量计费。"
   },
   "myProducts": {
     "title": "我的产品",
@@ -588,7 +590,8 @@
       "reviews": "评价",
       "posts": "博客与新闻",
       "faq": "问题与解答",
-      "inquiries": "申请"
+      "inquiries": "申请",
+      "rates": "测试运价"
     },
     "stats": {
       "companies": "公司",
@@ -618,7 +621,60 @@
     "decide": "裁决",
     "decisionNote": "理由",
     "search": "按名称搜索",
-    "open": "打开"
+    "open": "打开",
+    "rates": {
+      "intro": "运费测试数据：在承运商 API 接入之前，目录中的含运费价格按此运价表和测试班次计算。修改运价或场景，查看价格和商品排序如何变化。",
+      "scenario": "市场场景",
+      "scenarioHint": "场景会按运输方式放大基础运价（例如卡车短缺：公路 +40%）。下方基础运价保持不变。",
+      "scenarios": {
+        "normal": "正常市场",
+        "truckShortage": "卡车短缺（公路 +40%）",
+        "highSeason": "旺季",
+        "cheapSea": "海运便宜（−40%）",
+        "fuelUp": "燃油上涨",
+        "railDiscount": "铁路折扣（−25%）",
+        "portCongestion": "港口拥堵（装卸 +80%）"
+      },
+      "card": "运价表，卢布",
+      "mode": "方式",
+      "fields": {
+        "perTonKm": "₽/吨·公里",
+        "perM3Km": "₽/立方米·公里",
+        "fixedPerTon": "固定 ₽/吨",
+        "minTons": "最低吨数",
+        "kmPerDay": "每日公里",
+        "extraDays": "+ 天",
+        "portPerTon": "港口，₽/吨（每端）",
+        "portPerTeu": "港口，₽/TEU（每端）",
+        "railPerTon": "铁路场站，₽/吨",
+        "railPerTeu": "铁路场站，₽/TEU",
+        "airPerTon": "机场，₽/吨",
+        "teuTons": "TEU 载重，吨",
+        "teuM3": "TEU 容积，m³",
+        "seaPerTeuKm": "海运，₽/TEU·公里",
+        "seaFixedPerTeu": "海运，固定 ₽/TEU",
+        "railPerTeuKm": "铁路，₽/TEU·公里",
+        "railFixedPerTeu": "铁路，固定 ₽/TEU",
+        "roadPerTeuKm": "拖车，₽/TEU·公里",
+        "roadFixedPerTeu": "拖车，固定 ₽/TEU"
+      },
+      "handling": "中转装卸（装货 + 卸货）",
+      "container": "集装箱（20 英尺，TEU）",
+      "save": "保存运价",
+      "reset": "恢复默认值",
+      "updated": "修改时间",
+      "trips": "承运商测试班次",
+      "tripsHint": "虚构的有空余舱位的线路，从生产商城市到买家城市，价格为运价表 −20…+15%。目录会与运价表一起参考。",
+      "tripsNow": "有效测试班次：",
+      "generate": "生成班次",
+      "deleteTrips": "删除全部测试班次",
+      "tripsCreated": "已创建测试班次：{n}",
+      "done": {
+        "saved": "已保存。目录价格已重新计算。",
+        "reset": "运价已恢复默认。",
+        "tripsDeleted": "测试班次已删除。"
+      }
+    }
   },
   "crm": {
     "title": "CRM",
@@ -980,13 +1036,48 @@
       "modes": {
         "ROAD": "公路",
         "RAIL": "铁路",
-        "SEA": "海运"
+        "SEA": "海运",
+        "AIR": "空运"
       },
       "cartDelivery": "运至{city}的运费（估算）",
       "partOnRequest": "部分商品：运费按询价（未填写单位重量）",
       "supplierLanded": "含运费",
       "totalLanded": "运至{city}含运费合计",
-      "estimateNote": "运费为估算值；承运商和最终价格在交易中选择。"
+      "estimateNote": "运费为估算值；承运商和最终价格在交易中选择。",
+      "calc": {
+        "how": "运费如何计算",
+        "lot": "计算批量：最小起订量 {qty} {unit} = {t} 吨",
+        "lotM3": "，{n} m³",
+        "byWeight": "{rate} ₽/吨·公里 × {n} 吨 × {km} 公里",
+        "byVolume": "{rate} ₽/立方米·公里 × {n} m³ × {km} 公里（轻泡货：按体积）",
+        "byContainer": "{rate} ₽/TEU·公里 × {n} TEU × {km} 公里（集装箱）",
+        "offer": "承运商班次 {name}：按其价格 {n} 个单位",
+        "fixed": "固定",
+        "handling": "中转装卸",
+        "total": "批量合计",
+        "perUnit": "每 1 {unit}",
+        "testNote": "按测试运价计算（尚未接入承运商 API）",
+        "scenario": "场景：{name}",
+        "show": "显示运费计算",
+        "tableTitle": "至 {city} 的运费计算",
+        "colRank": "序号",
+        "colProduct": "商品",
+        "colFrom": "起运地",
+        "colKm": "公里",
+        "colRoute": "路线",
+        "colRate": "主干段运价",
+        "colLot": "批量",
+        "colDelivery": "运费 / 单位",
+        "colPrice": "生产商价格",
+        "colLanded": "含运费价格",
+        "colDays": "天数",
+        "offerShort": "承运商价格",
+        "unitT": "₽/吨·公里",
+        "unitM3": "₽/m³·公里",
+        "unitTeu": "₽/TEU·公里",
+        "tons": "{n} 吨",
+        "noCalc": "无法计算：未填写单位重量或无可用路线"
+      }
     }
   },
   "pages": {
@@ -1502,7 +1593,8 @@
       "demo-air": "演示：空运",
       "lines": "船公司接口（即期运价）",
       "rzd": "俄铁货运服务",
-      "port-spb": "合作港口，圣彼得堡"
+      "port-spb": "合作港口，圣彼得堡",
+      "test-rates": "YMY 测试运价 API（运价表、场景、测试班次）"
     },
     "atiSource": "ATI.su市场运价",
     "atiVat": {
@@ -1513,6 +1605,19 @@
     "atiTrucks": "{n}辆车",
     "atiApprox": "参考相似线路的运价",
     "atiDemo": "ATI测试响应",
-    "atiFind": "在ATI.su上寻找承运商"
+    "atiFind": "在ATI.su上寻找承运商",
+    "ref": {
+      "title": "参考运价（测试数据）",
+      "hint": "运输大致成本，卢布。批量按重量和体积中较高者计费；港口和场站装卸另计。场景：{name}。",
+      "mode": "方式",
+      "perTonKm": "₽/吨·公里",
+      "perM3Km": "₽/立方米·公里",
+      "fixed": "固定，₽/吨",
+      "handling": "中转装卸，₽/吨（两端）",
+      "ex1t": "1 吨 1000 公里",
+      "ex1m3": "1 m³ 1000 公里",
+      "teu": "20 英尺集装箱（TEU）：海运 {sea} ₽、铁路 {rail} ₽、拖车 {road} ₽ 每 TEU·公里；港口装卸每端每 TEU {port} ₽。",
+      "speed": "每日公里"
+    }
   }
 }

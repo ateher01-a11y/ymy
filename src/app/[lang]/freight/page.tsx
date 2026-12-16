@@ -7,6 +7,8 @@ import { cityById, cityName } from "@/lib/geo";
 import { getDestination } from "@/lib/delivery";
 import { getSources, searchFreight, type CargoKind, type FreightMode, type Itinerary } from "@/lib/freight";
 import { CityOptions } from "@/components/site/landed";
+import { getRateCard } from "@/lib/rate-card";
+import { RATE_MODES } from "@/lib/rates";
 import { PageTitle } from "@/components/site/blocks";
 
 const ICON: Record<FreightMode, string> = { ROAD: "🚚", RAIL: "🚆", SEA: "🚢", AIR: "✈️" };
@@ -107,7 +109,48 @@ async function Freight({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
           ))}
         </ul>
       </aside>
+      <RefRates lang={lang} dict={dict} />
     </div>
+  );
+}
+
+/** Reference table: roubles per t·km and m³·km per mode, with examples for 1 t and 1 m³ over 1000 km. */
+async function RefRates({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const r = dict.freight.ref;
+  const { card, scenario } = await getRateCard();
+  const n = (v: number, d = 2) => new Intl.NumberFormat(lang, { maximumFractionDigits: d }).format(v);
+  const handling = (m: FreightMode) => (m === "SEA" ? card.HANDLING.portPerTon : m === "RAIL" ? card.HANDLING.railPerTon : m === "AIR" ? card.HANDLING.airPerTon : 0) * 2;
+  return (
+    <section className="col-span-full mt-4 border border-line p-4" data-testid="ref-rates">
+      <h2 className="text-lg font-semibold text-black">{r.title}</h2>
+      <p className="mb-3 text-xs text-muted">{r.hint.replace("{name}", (dict.admin.rates.scenarios as Record<string, string>)[scenario] ?? scenario)}</p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="text-xs text-muted">
+            <tr>{[r.mode, r.perTonKm, r.perM3Km, r.fixed, r.handling, r.speed, r.ex1t, r.ex1m3].map((h) => <th key={h} className="px-2 py-1 text-start font-normal">{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {RATE_MODES.map((m) => {
+              const c = card[m];
+              const ex = (byT: number) => c.fixedPerTon * byT + 1000 * Math.max(byT * c.perTonKm, 0) + handling(m) * byT;
+              return (
+                <tr key={m} className="border-t border-line" data-testid={`ref-${m}`}>
+                  <td className="px-2 py-1.5">{ICON[m]} {dict.freight.modes[m]}</td>
+                  <td className="px-2 py-1.5 font-semibold">{n(c.perTonKm)}</td>
+                  <td className="px-2 py-1.5">{n(c.perM3Km)}</td>
+                  <td className="px-2 py-1.5">{n(c.fixedPerTon, 0)}</td>
+                  <td className="px-2 py-1.5">{handling(m) ? n(handling(m), 0) : "—"}</td>
+                  <td className="px-2 py-1.5">{n(c.kmPerDay, 0)}</td>
+                  <td className="px-2 py-1.5">{formatMoney(Math.round(ex(1)), "RUB", lang)}</td>
+                  <td className="px-2 py-1.5">{formatMoney(Math.round(1000 * c.perM3Km), "RUB", lang)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-2 text-xs text-muted">{r.teu.replace("{sea}", n(card.CONTAINER.seaPerTeuKm)).replace("{rail}", n(card.CONTAINER.railPerTeuKm)).replace("{road}", n(card.CONTAINER.roadPerTeuKm)).replace("{port}", n(card.HANDLING.portPerTeu, 0))}</p>
+    </section>
   );
 }
 

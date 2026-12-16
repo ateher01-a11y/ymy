@@ -5,12 +5,13 @@ import { decideDispute, decideVerification, hideReview, moderateProduct, setComp
 import { VerifiedBadge } from "@/components/cards";
 import { requireAdmin } from "@/lib/admin";
 import { AdminFaq, AdminInquiries, AdminPosts } from "@/components/admin-content";
+import { AdminRates } from "@/components/admin-rates";
 import { db } from "@/lib/db";
 import { FLOW } from "@/lib/deal";
 import { getDictionary, hasLocale, t as tr, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
 
-const TABS = ["overview", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "inquiries"] as const;
+const TABS = ["overview", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "inquiries", "rates"] as const;
 type Tab = (typeof TABS)[number];
 
 export default async function AdminPage({ params, searchParams }: PageProps<"/[lang]/admin">) {
@@ -167,6 +168,7 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
       {tab === "posts" && <AdminPosts lang={lang} dict={dict} />}
       {tab === "faq" && <AdminFaq lang={lang} dict={dict} />}
       {tab === "inquiries" && <AdminInquiries lang={lang} dict={dict} />}
+      {tab === "rates" && <AdminRates lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
     </div>
   );
 }

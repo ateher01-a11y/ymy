@@ -250,7 +250,9 @@
     "promoPercent": "İndirim, %",
     "promoUntil": "Geçerlilik tarihi (isteğe bağlı)",
     "unitWeight": "Bir birimin ağırlığı, kg",
-    "unitWeightHint": "Adet, m, m², m³ ve diğer birimler için teslimat tahmininde kullanılır. Ton ve kg otomatik hesaplanır."
+    "unitWeightHint": "Adet, m, m², m³ ve diğer birimler için teslimat tahmininde kullanılır. Ton ve kg otomatik hesaplanır.",
+    "unitVolume": "Bir birimin hacmi, m³",
+    "unitVolumeHint": "Ambalaj dahil. Teslimat için: hafif ve hacimli yük ağırlığa göre değil hacme göre ödenir."
   },
   "myProducts": {
     "title": "Ürünlerim",
@@ -588,7 +590,8 @@
       "reviews": "Değerlendirmeler",
       "posts": "Blog ve haberler",
       "faq": "Soru ve cevaplar",
-      "inquiries": "Talepler"
+      "inquiries": "Talepler",
+      "rates": "Test tarifeleri"
     },
     "stats": {
       "companies": "Şirket",
@@ -618,7 +621,60 @@
     "decide": "Karar ver",
     "decisionNote": "Gerekçe",
     "search": "Ada göre ara",
-    "open": "Aç"
+    "open": "Aç",
+    "rates": {
+      "intro": "Teslimat test verileri: Taşıyıcı API'leri bağlanana kadar katalogdaki teslimatlı fiyatlar bu tarife tablosuna ve test seferlerine göre hesaplanır. Tarifeleri veya senaryoyu değiştirin, fiyatların ve ürün sırasının nasıl değiştiğini görün.",
+      "scenario": "Piyasa senaryosu",
+      "scenarioHint": "Senaryo bazı taşıma türlerinin temel tarifelerini çarpar (ör. kamyon sıkıntısı: karayolu +%40). Aşağıdaki temel tarifeler değişmez.",
+      "scenarios": {
+        "normal": "Normal piyasa",
+        "truckShortage": "Kamyon sıkıntısı (karayolu +%40)",
+        "highSeason": "Yüksek sezon",
+        "cheapSea": "Ucuz deniz (−%40)",
+        "fuelUp": "Yakıt zammı",
+        "railDiscount": "Demiryolu indirimi (−%25)",
+        "portCongestion": "Liman yoğunluğu (elleçleme +%80)"
+      },
+      "card": "Tarife tablosu, ruble",
+      "mode": "Tür",
+      "fields": {
+        "perTonKm": "t·km başına ₽",
+        "perM3Km": "m³·km başına ₽",
+        "fixedPerTon": "Sabit ₽/t",
+        "minTons": "Min. t",
+        "kmPerDay": "Günlük km",
+        "extraDays": "+ gün",
+        "portPerTon": "Liman, t başına ₽ (her uç)",
+        "portPerTeu": "Liman, TEU başına ₽ (her uç)",
+        "railPerTon": "Demiryolu terminali, t başına ₽",
+        "railPerTeu": "Demiryolu terminali, TEU başına ₽",
+        "airPerTon": "Havalimanı, t başına ₽",
+        "teuTons": "TEU yükü, t",
+        "teuM3": "TEU hacmi, m³",
+        "seaPerTeuKm": "Deniz, TEU·km başına ₽",
+        "seaFixedPerTeu": "Deniz, sabit ₽/TEU",
+        "railPerTeuKm": "Demiryolu, TEU·km başına ₽",
+        "railFixedPerTeu": "Demiryolu, sabit ₽/TEU",
+        "roadPerTeuKm": "Kamyon, TEU·km başına ₽",
+        "roadFixedPerTeu": "Kamyon, sabit ₽/TEU"
+      },
+      "handling": "Aktarma (yükleme + boşaltma)",
+      "container": "Konteynerler (20 ft, TEU)",
+      "save": "Tarifeleri kaydet",
+      "reset": "Başlangıç değerlerine dön",
+      "updated": "Değiştirildi",
+      "trips": "Taşıyıcıların test seferleri",
+      "tripsHint": "Üretici şehirlerinden alıcı şehirlerine boş yer bulunan uydurma rotalar, fiyatlar tablodan −%20…+%15. Katalog bunları tabloyla birlikte dikkate alır.",
+      "tripsNow": "Aktif test seferleri:",
+      "generate": "Sefer oluştur",
+      "deleteTrips": "Tüm test seferlerini sil",
+      "tripsCreated": "Oluşturulan test seferi: {n}",
+      "done": {
+        "saved": "Kaydedildi. Katalogdaki fiyatlar yeniden hesaplandı.",
+        "reset": "Tarifeler başlangıç değerlerine döndü.",
+        "tripsDeleted": "Test seferleri silindi."
+      }
+    }
   },
   "crm": {
     "title": "CRM",
@@ -980,13 +1036,48 @@
       "modes": {
         "ROAD": "karayolu",
         "RAIL": "demiryolu",
-        "SEA": "deniz"
+        "SEA": "deniz",
+        "AIR": "hava"
       },
       "cartDelivery": "{city} teslimatı (tahmini)",
       "partOnRequest": "Bazı kalemler: teslimat talep üzerine (birim ağırlığı belirtilmemiş)",
       "supplierLanded": "Teslimatlı",
       "totalLanded": "{city} teslim toplam",
-      "estimateNote": "Teslimat tahminidir; taşıyıcı ve nihai fiyat anlaşmada seçilir."
+      "estimateNote": "Teslimat tahminidir; taşıyıcı ve nihai fiyat anlaşmada seçilir.",
+      "calc": {
+        "how": "Teslimat nasıl hesaplandı",
+        "lot": "Hesap için parti: minimum sipariş {qty} {unit} = {t} t",
+        "lotM3": ", {n} m³",
+        "byWeight": "{rate} ₽/t·km × {n} t × {km} km",
+        "byVolume": "{rate} ₽/m³·km × {n} m³ × {km} km (hacimli: hacme göre)",
+        "byContainer": "{rate} ₽/TEU·km × {n} TEU × {km} km (konteyner)",
+        "offer": "taşıyıcı seferi {name}: kendi fiyatıyla {n} birim",
+        "fixed": "sabit",
+        "handling": "aktarma",
+        "total": "Parti toplamı",
+        "perUnit": "1 {unit} başına",
+        "testNote": "Test tarifeleriyle hesaplandı (taşıyıcı API'leri henüz yok)",
+        "scenario": "senaryo: {name}",
+        "show": "Teslimat hesabını göster",
+        "tableTitle": "{city} için teslimat hesabı",
+        "colRank": "No",
+        "colProduct": "Ürün",
+        "colFrom": "Nereden",
+        "colKm": "km",
+        "colRoute": "Rota",
+        "colRate": "Ana hat tarifesi",
+        "colLot": "Parti",
+        "colDelivery": "Teslimat / birim",
+        "colPrice": "Üretici fiyatı",
+        "colLanded": "Teslimatlı fiyat",
+        "colDays": "Gün",
+        "offerShort": "taşıyıcı fiyatı",
+        "unitT": "₽/t·km",
+        "unitM3": "₽/m³·km",
+        "unitTeu": "₽/TEU·km",
+        "tons": "{n} t",
+        "noCalc": "Hesap yok: birim ağırlığı girilmemiş veya rota yok"
+      }
     }
   },
   "pages": {
@@ -1502,7 +1593,8 @@
       "demo-air": "Demo: hava kargo",
       "lines": "Deniz hattı API'leri (spot navlun)",
       "rzd": "RZD yük hizmetleri",
-      "port-spb": "Ortak liman, Sankt-Peterburg"
+      "port-spb": "Ortak liman, Sankt-Peterburg",
+      "test-rates": "YMY test tarife API'si (tablo, senaryolar, test seferleri)"
     },
     "atiSource": "ATI.su piyasa navlunu",
     "atiVat": {
@@ -1513,6 +1605,19 @@
     "atiTrucks": "{n} tır",
     "atiApprox": "benzer güzergâhlardan navlun",
     "atiDemo": "ATI test yanıtı",
-    "atiFind": "ATI.su'da taşıyıcı bul"
+    "atiFind": "ATI.su'da taşıyıcı bul",
+    "ref": {
+      "title": "Referans tarifeler (test verisi)",
+      "hint": "Yaklaşık taşıma maliyeti, ruble. Parti, ağırlık ve hacim bedelinden büyük olanı öder; liman ve terminallerde yükleme-boşaltma ayrıca. Senaryo: {name}.",
+      "mode": "Tür",
+      "perTonKm": "t·km başına ₽",
+      "perM3Km": "m³·km başına ₽",
+      "fixed": "Sabit, ₽/t",
+      "handling": "Aktarma, ₽/t (iki uç)",
+      "ex1t": "1000 km'de 1 t",
+      "ex1m3": "1000 km'de 1 m³",
+      "teu": "20 ft konteyner (TEU): deniz {sea} ₽, demiryolu {rail} ₽, kamyon {road} ₽ / TEU·km; liman elleçleme her uçta TEU başına {port} ₽.",
+      "speed": "Günlük km"
+    }
   }
 }

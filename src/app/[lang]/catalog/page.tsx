@@ -8,7 +8,7 @@ import { getFavoriteIds } from "@/lib/cart";
 import { applyPromo } from "@/lib/pricing";
 import { ProductTile, TileGrid } from "@/components/site/product-tile";
 import { EmptyNote } from "@/components/site/blocks";
-import { CityOptions } from "@/components/site/landed";
+import { CalcTable, CityOptions } from "@/components/site/landed";
 import { deliveryContext, estimateDelivery } from "@/lib/delivery";
 
 type SP = PageProps<"/[lang]/catalog">["searchParams"];
@@ -48,6 +48,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   const toParam = str(sp.to);
   const page = Math.max(1, Math.floor(num(sp.page) ?? 1));
   const maxDays = num(sp.days);
+  const calc = sp.calc === "1";
   const [categories, found, origins, suppliers, favs, hitList] = await Promise.all([
     getCategories(),
     getProducts({ categorySlug: active, q, origin, incoterm, companyId: supplier, promo, newDays: fresh ? 30 : undefined }),
@@ -61,7 +62,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   let products = found.filter((p) => (!hits || hitIds.has(p.id)) && (priceMin == null || bestPrice(p) >= priceMin) && (priceMax == null || bestPrice(p) <= priceMax));
   // Delivery to the chosen city: the filter's city, otherwise the buyer's saved region.
   const ctx = await deliveryContext(toParam ?? null);
-  const est = new Map(ctx ? products.map((p) => [p.id, estimateDelivery(p, ctx.to, ctx.rates, ctx.offers)] as const) : []);
+  const est = new Map(ctx ? products.map((p) => [p.id, estimateDelivery(p, ctx.to, ctx.rates, ctx.offers, ctx.card)] as const) : []);
   if (ctx && maxDays != null) products = products.filter((p) => (est.get(p.id)?.days ?? Infinity) <= maxDays);
   const landed = (p: (typeof found)[number]) => {
     const e = est.get(p.id);
@@ -132,6 +133,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
           {([["promo", promo, f.promo], ["hits", hits, f.hits], ["new", fresh, f.fresh]] as const).map(([name, on, label]) => (
             <label key={name} className="flex items-center gap-2"><input type="checkbox" name={name} value="1" defaultChecked={on} className="h-4 w-4 accent-[#364F9D]" /> {label}</label>
           ))}
+          {ctx && <label className="flex items-center gap-2"><input type="checkbox" name="calc" value="1" defaultChecked={calc} className="h-4 w-4 accent-[#364F9D]" data-testid="calc-toggle" /> {dict.site.landed.calc.show}</label>}
           <label className="flex items-center gap-2">{f.sort}
             <select name="sort" defaultValue={sort} className="border border-blue-300 bg-white px-2 py-1.5">
               <option value="new">{f.sortNew}</option>
@@ -153,6 +155,15 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
         <EmptyNote dict={dict} />
       ) : (
         <>
+          {calc && ctx && (
+            <CalcTable
+              city={ctx.to}
+              offset={(page - 1) * PER_PAGE}
+              lang={lang}
+              dict={dict}
+              rows={products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => ({ id: p.id, slug: p.slug, name: t(p.name, lang), unit: p.unit, currency: p.currency, price: bestPrice(p), e: est.get(p.id) }))}
+            />
+          )}
           <TileGrid>{products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} to={toParam ?? null} />)}</TileGrid>
           {products.length > PER_PAGE && (
             <nav className="mt-8 flex flex-wrap gap-1.5" data-testid="pager">
