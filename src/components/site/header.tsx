@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { UserMenu } from "@/components/user-menu";
 import { Logo } from "@/components/site/logo";
 import { getCategories } from "@/lib/queries";
+import { getCounts } from "@/lib/cart";
 import { localeNames, locales, t, type Dictionary, type Locale } from "@/lib/i18n";
 
 /** Header of the old YMY.ru: dark top bar, logo + search + favorites/cart, dark menu bar with the catalog dropdown. */
@@ -74,12 +75,9 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             </select>
           </form>
           <div className="ms-auto flex items-center gap-5">
-            <Link href={`/${lang}/favorites`} className="relative" title={s.favorites}>
-              <img src="/img/star1.png" alt={s.favorites} className="w-[29px]" />
-            </Link>
-            <Link href={`/${lang}/cart`} className="relative" title={s.cart}>
-              <img src="/img/cart.png" alt={s.cart} className="w-[27px]" />
-            </Link>
+            <Suspense fallback={<CountIcons lang={lang} dict={dict} />}>
+              <HeaderCounts lang={lang} dict={dict} />
+            </Suspense>
             <Link href={`/${lang}/account`} title={s.cabinet}>
               <img src="/img/accaunt.png" alt={s.cabinet} className="w-[27px]" />
             </Link>
@@ -145,5 +143,27 @@ async function CatalogMenu({ lang }: { lang: Locale }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+async function HeaderCounts({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const c = await getCounts();
+  return <CountIcons lang={lang} dict={dict} cart={c.cart} favorites={c.favorites} />;
+}
+
+/** Favorites star with the count inside it and the cart with a blue badge, as on the old site. */
+function CountIcons({ lang, dict, cart = 0, favorites = 0 }: { lang: Locale; dict: Dictionary; cart?: number; favorites?: number }) {
+  const s = dict.site;
+  return (
+    <>
+      <Link href={`/${lang}/favorites`} className="relative" title={s.favorites} data-testid="fav-count">
+        <img src="/img/star1.png" alt={s.favorites} className="w-[29px]" />
+        {favorites > 0 && <span className="absolute inset-x-0 top-[9px] text-center text-[11px] font-bold leading-none text-white">{favorites}</span>}
+      </Link>
+      <Link href={`/${lang}/cart`} className="relative" title={s.cart} data-testid="cart-count">
+        <img src="/img/cart.png" alt={s.cart} className="w-[27px]" />
+        <span className="absolute -end-1.5 -top-1.5 h-[15px] min-w-[15px] rounded-full bg-sky px-1 text-center text-[11px] font-bold leading-[15px] text-white">{cart}</span>
+      </Link>
+    </>
   );
 }

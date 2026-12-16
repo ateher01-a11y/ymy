@@ -247,6 +247,9 @@ model Product {
   sku            String?
   stock          Decimal?   @db.Decimal(18, 3)
   stockUpdatedAt DateTime?
+  // Promotion: a discount in percent off every price tier, optionally until a date.
+  promoPercent   Int?
+  promoUntil     DateTime?
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
 
@@ -254,6 +257,9 @@ model Product {
   category   Category    @relation(fields: [categoryId], references: [id])
   priceTiers PriceTier[]
   rfqs       Rfq[]
+  cartItems  CartItem[]
+  favorites  Favorite[]
+  dealItems  DealItem[]
 
   @@unique([companyId, sku])
   @@index([categoryId])
@@ -374,16 +380,23 @@ model Deal {
   createdAt  DateTime   @default(now())
   updatedAt  DateTime   @updatedAt
 
-  bidId     String?        @unique
-  bookings  SpaceBooking[]
-  rfq       Rfq?           @relation(fields: [rfqId], references: [id])
-  buyer     Company        @relation("DealBuyer", fields: [buyerId], references: [id])
-  seller    Company        @relation("DealSeller", fields: [sellerId], references: [id])
-  events    DealEvent[]
-  messages  DealMessage[]
-  documents DealDocument[]
-  payments  Payment[]
-  reviews   Review[]
+  bidId           String?        @unique
+  // Orders placed from the cart: how the buyer wants to receive and pay.
+  deliveryMethod  String? // SUPPLIER | PICKUP | CARRIER
+  deliveryAddress String?
+  deliveryDate    DateTime?
+  paymentMethod   String? // SAFE_DEAL | BANK_TRANSFER | LC | DEFERRED | CARD_ON_DELIVERY
+  buyerComment    String?
+  items           DealItem[]
+  bookings        SpaceBooking[]
+  rfq             Rfq?           @relation(fields: [rfqId], references: [id])
+  buyer           Company        @relation("DealBuyer", fields: [buyerId], references: [id])
+  seller          Company        @relation("DealSeller", fields: [sellerId], references: [id])
+  events          DealEvent[]
+  messages        DealMessage[]
+  documents       DealDocument[]
+  payments        Payment[]
+  reviews         Review[]
 }
 
 // Units of `quote` per 1 USD. Refreshed by a job later; seeded for now.
@@ -651,4 +664,49 @@ model ImportRun {
   company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
   @@index([companyId, createdAt])
+}
+
+// Cart and favorites belong to an owner key: "u:<userId>" for signed-in users,
+// "g:<random>" for guests (cookie). A guest's cart moves to the user at sign-in.
+model CartItem {
+  id        String    @id @default(cuid())
+  ownerKey  String
+  productId String
+  quantity  Decimal   @db.Decimal(18, 3)
+  incoterm  Incoterm?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerKey, productId])
+}
+
+model Favorite {
+  ownerKey  String
+  productId String
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([ownerKey, productId])
+}
+
+// A line of an order (deal created from the cart). Name and price are copied at order time.
+model DealItem {
+  id        String   @id @default(cuid())
+  dealId    String
+  productId String?
+  name      Json
+  sku       String?
+  quantity  Decimal  @db.Decimal(18, 3)
+  unit      String
+  price     Decimal  @db.Decimal(18, 4)
+  oldPrice  Decimal? @db.Decimal(18, 4)
+
+  deal    Deal     @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([dealId])
+  @@index([productId])
 }

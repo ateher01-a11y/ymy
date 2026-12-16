@@ -243,7 +243,11 @@
     "published": "Im Katalog veröffentlicht",
     "save": "Speichern",
     "sku": "Artikelnummer (SKU)",
-    "stock": "Lagerbestand"
+    "stock": "Lagerbestand",
+    "promo": "Aktion",
+    "promoHint": "Ein Rabatt auf alle Preisstaffeln. Das Produkt erscheint unter Aktionen mit durchgestrichenem alten Preis.",
+    "promoPercent": "Rabatt, %",
+    "promoUntil": "Gültig bis (optional)"
   },
   "myProducts": {
     "title": "Meine Produkte",
@@ -436,7 +440,8 @@
       "disputeResolved": "Streitfall zurückgezogen",
       "adminDecision": "Entscheidung der Plattform:",
       "provider": "Zahlungsanbieter:",
-      "tracking": "Frachtstatus:"
+      "tracking": "Frachtstatus:",
+      "order": "Bestellung aus dem Warenkorb, Positionen:"
     },
     "review": "Bewerten Sie die andere Partei",
     "reviewHint": "Bewertungen gibt es nur für abgeschlossene Geschäfte, daher sind sie schwer zu fälschen.",
@@ -662,7 +667,9 @@
       "bookingRequest": "Buchungsanfrage:",
       "bookingSent": "Platz angefragt:",
       "bookingConfirmed": "Buchung bestätigt:",
-      "stage": "Phase geändert:"
+      "stage": "Phase geändert:",
+      "ordered": "Bestellung aufgegeben:",
+      "order": "Neue Bestellung:"
     },
     "count": "Kontakte"
   },
@@ -980,5 +987,64 @@
         "Hier erscheinen Neuigkeiten des Marktplatzes, Markt- und Logistikroutenübersichten."
       ]
     }
+  },
+  "cart": {
+    "title": "Warenkorb",
+    "empty": "Ihr Warenkorb ist leer.",
+    "toCatalog": "Zum Katalog",
+    "hint": "Waren verschiedener Lieferanten werden zu separaten Bestellungen: Jeder Lieferant hat eigene Liefer- und Zahlungsbedingungen.",
+    "product": "Produkt",
+    "price": "Preis",
+    "quantity": "Menge",
+    "sum": "Betrag",
+    "remove": "Entfernen",
+    "moq": "Mindestmenge",
+    "supplierTotal": "Summe beim Lieferanten",
+    "total": "Gesamt",
+    "orders": "Bestellungen",
+    "clear": "Warenkorb leeren",
+    "recalc": "Neu berechnen",
+    "checkout": "Bestellung aufgeben",
+    "checkoutTitle": "Bestellung aufgeben",
+    "loginToOrder": "Melden Sie sich an oder registrieren Sie Ihr Unternehmen, um zu bestellen. Der Warenkorb bleibt erhalten.",
+    "buyer": "Käufer",
+    "order": "Bestellung",
+    "delivery": "Art des Empfangs",
+    "deliveryMethods": {
+      "SUPPLIER": "Lieferung durch den Lieferanten",
+      "PICKUP": "Abholung im Lager des Lieferanten",
+      "CARRIER": "Spediteur aus dem Logistikbereich"
+    },
+    "date": "Gewünschtes Lieferdatum",
+    "payment": "Zahlungsart",
+    "paymentMethods": {
+      "SAFE_DEAL": "Sicherer Handel (Treuhand)",
+      "BANK_TRANSFER": "Banküberweisung",
+      "LC": "Akkreditiv",
+      "DEFERRED": "Zahlungsaufschub",
+      "CARD_ON_DELIVERY": "Kartenzahlung bei Lieferung"
+    },
+    "comment": "Kommentar für den Lieferanten",
+    "address": "Lieferadresse",
+    "addressHint": "Gilt für alle Bestellungen mit Lieferung.",
+    "confirm": "Bestellung bestätigen",
+    "confirmHint": "Die Lieferanten bestätigen Preise, Bedingungen und Liefertermine in der Bestellung.",
+    "errors": {
+      "address": "Geben Sie die Lieferadresse ein.",
+      "own": "Sie können keine Waren Ihres eigenen Unternehmens bestellen. Entfernen Sie sie aus dem Warenkorb.",
+      "empty": "Der Warenkorb ist leer.",
+      "invalid": "Wählen Sie Lieferung und Zahlung für jede Bestellung."
+    },
+    "inFavorites": "In den Favoriten",
+    "myOrders": "Meine Bestellungen",
+    "tabs": {
+      "all": "Alle",
+      "buy": "Einkäufe",
+      "sell": "Verkäufe"
+    },
+    "ordered": "Aufgegebene Bestellungen: {n}. Die Lieferanten bestätigen sie; den Status sehen Sie hier.",
+    "orderNo": "Bestellung Nr.",
+    "positions": "Pos.",
+    "orderItems": "Bestellinhalt"
   }
 }

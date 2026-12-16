@@ -7,7 +7,7 @@ import { availableProviders } from "@/lib/payments/providers";
 import { leaveReview } from "@/app/actions/trust";
 import { db } from "@/lib/db";
 import { canAdvance, canCancel, canDispute, costsEditable, dealTotal, FLOW, nextStatus } from "@/lib/deal";
-import { getDictionary, hasLocale } from "@/lib/i18n";
+import { getDictionary, hasLocale, t as tr } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { requireCompany } from "@/lib/seller";
 
@@ -39,6 +39,7 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
       messages: { include: { user: true, company: true }, orderBy: { createdAt: "asc" } },
       events: { include: { user: true }, orderBy: { createdAt: "desc" } },
       reviews: true,
+      items: { include: { product: { select: { slug: true } } } },
     },
   });
   if (!d || (d.buyerId !== company.id && d.sellerId !== company.id)) notFound();
@@ -74,7 +75,7 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
           <span className={`rounded px-2 py-0.5 font-medium ${d.status === "DISPUTE" ? "bg-red-100 text-red-700" : "bg-blue-50 text-blue-700"}`}>{t.status[d.status]}</span>
           <span className="text-slate-500">{t.opened} {when(d.createdAt)}</span>
         </div>
-        <h1 className="mt-2 text-2xl font-bold">{d.rfq?.title ?? t.title}</h1>
+        <h1 className="mt-2 text-2xl font-bold">{d.rfq?.title ?? (d.items.length ? `${dict.cart.orderNo} ${d.id.slice(-6).toUpperCase()}` : t.title)}</h1>
         <div className="mt-1 text-sm text-slate-600">
           {t.seller}: <Link className="hover:underline" href={`/${lang}/companies/${d.seller.id}`}>{d.seller.name}</Link> ({countryName(d.seller.country, lang)}) ·{" "}
           {t.buyer}: <Link className="hover:underline" href={`/${lang}/companies/${d.buyer.id}`}>{d.buyer.name}</Link> ({countryName(d.buyer.country, lang)}) · {d.incoterm}
@@ -107,6 +108,45 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
           )}
         </div>
       </header>
+
+      {d.items.length > 0 && (
+        <section className={card} data-testid="order-items">
+          <h2 className="mb-3 font-semibold">{dict.cart.orderItems}</h2>
+          <table className="w-full text-sm">
+            <thead className="text-slate-500">
+              <tr>
+                <th className="py-1 text-start font-medium">{dict.cart.product}</th>
+                <th className="py-1 text-end font-medium">{dict.cart.quantity}</th>
+                <th className="py-1 text-end font-medium">{dict.cart.price}</th>
+                <th className="py-1 text-end font-medium">{dict.cart.sum}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {d.items.map((i) => (
+                <tr key={i.id} className="border-t border-slate-100">
+                  <td className="py-2">
+                    {i.product ? <Link href={`/${lang}/products/${i.product.slug}`} className="hover:underline">{tr(i.name, lang)}</Link> : tr(i.name, lang)}
+                    {i.sku && <span className="ms-2 text-xs text-slate-400">{i.sku}</span>}
+                  </td>
+                  <td className="py-2 text-end">{formatNumber(i.quantity, lang)} {i.unit}</td>
+                  <td className="py-2 text-end">
+                    {i.oldPrice && <span className="me-2 text-slate-400 line-through">{formatMoney(i.oldPrice, d.currency, lang)}</span>}
+                    {formatMoney(i.price, d.currency, lang)}
+                  </td>
+                  <td className="py-2 text-end font-semibold">{formatMoney(Number(i.price) * Number(i.quantity), d.currency, lang)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <dl className="mt-4 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+            {d.deliveryMethod && <div className="flex justify-between gap-3"><dt className="text-slate-500">{dict.cart.delivery}</dt><dd>{dict.cart.deliveryMethods[d.deliveryMethod as keyof typeof dict.cart.deliveryMethods] ?? d.deliveryMethod}</dd></div>}
+            {d.paymentMethod && <div className="flex justify-between gap-3"><dt className="text-slate-500">{dict.cart.payment}</dt><dd>{dict.cart.paymentMethods[d.paymentMethod as keyof typeof dict.cart.paymentMethods] ?? d.paymentMethod}</dd></div>}
+            {d.deliveryDate && <div className="flex justify-between gap-3"><dt className="text-slate-500">{dict.cart.date}</dt><dd>{d.deliveryDate.toLocaleDateString(lang)}</dd></div>}
+            {d.deliveryAddress && <div className="flex justify-between gap-3"><dt className="text-slate-500">{dict.cart.address}</dt><dd className="text-end">{d.deliveryAddress}</dd></div>}
+            {d.buyerComment && <div className="flex justify-between gap-3 sm:col-span-2"><dt className="text-slate-500">{dict.cart.comment}</dt><dd className="text-end whitespace-pre-line">{d.buyerComment}</dd></div>}
+          </dl>
+        </section>
+      )}
 
       {d.status === "CLOSED" && (
         <section className={card}>

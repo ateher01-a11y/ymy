@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { RegisterForm } from "@/components/auth-forms";
 import { countryCodes, regSchemeByCountry } from "@/lib/countries";
@@ -16,7 +17,7 @@ export default async function RegisterPage({ params }: PageProps<"/[lang]/regist
     <div className="mx-auto max-w-xl">
       <h1 className="text-2xl font-bold">{dict.auth.registerTitle}</h1>
       <p className="mb-6 mt-1 text-slate-600">{dict.auth.registerSubtitle}</p>
-      <RegisterForm lang={lang} t={dict.auth} countries={countries} regSchemes={regSchemeByCountry} />
+      <Suspense fallback={<div className="h-80" />}><RegisterForm lang={lang} t={dict.auth} countries={countries} regSchemes={regSchemeByCountry} /></Suspense>
     </div>
   );
 }

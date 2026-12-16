@@ -2,18 +2,27 @@ import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { t, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatMoney, formatNumber } from "@/lib/money";
+import { addToCart, toggleFavorite } from "@/app/actions/cart";
+import { applyPromo, promoActive } from "@/lib/pricing";
 
 type P = Prisma.ProductGetPayload<{ include: { company: true; category: true; priceTiers: true } }>;
 
 /** Product card of the old YMY.ru: name and supplier on top, cart and favorite icons,
  *  picture, service icons, the best tier price, and every tier in a hover popup. */
-export function ProductTile({ p, lang, dict }: { p: P; lang: Locale; dict: Dictionary }) {
+export function ProductTile({ p, lang, dict, fav = false }: { p: P; lang: Locale; dict: Dictionary; fav?: boolean }) {
   const c = dict.site.card;
   const href = `/${lang}/products/${p.slug}`;
   const tiers = [...p.priceTiers].sort((a, b) => Number(a.minQty) - Number(b.minQty));
   const best = tiers.reduce<(typeof tiers)[number] | undefined>((m, x) => (!m || Number(x.price) < Number(m.price) ? x : m), undefined);
   const fromQty = (q: unknown) => c.fromQty.replace("{n}", formatNumber(q as number, lang)).replace("{unit}", p.unit);
   const image = p.images[0];
+  const promo = promoActive(p);
+  const hidden = (
+    <>
+      <input type="hidden" name="productId" value={p.id} />
+      <input type="hidden" name="lang" value={lang} />
+    </>
+  );
 
   return (
     <article className="group relative flex w-[255px] shrink-0 flex-col border border-line bg-white p-4 transition hover:shadow-[0_4px_18px_rgba(53,67,105,0.18)]">
@@ -25,11 +34,12 @@ export function ProductTile({ p, lang, dict }: { p: P; lang: Locale; dict: Dicti
           {c.supplier}: <Link href={`/${lang}/companies/${p.company.id}`} className="hover:text-brand">{p.company.name}</Link>
         </div>
         <div className="absolute end-0 top-0 flex gap-2">
-          <Link href={href} title={c.toCart}><img src="/img/cart2.svg" alt={c.toCart} className="h-6 w-6" /></Link>
-          <Link href={href} title={c.toFavorites}><img src="/img/favorite.svg" alt={c.toFavorites} className="h-6 w-6" /></Link>
+          <form action={addToCart}>{hidden}<button title={c.toCart} aria-label={c.toCart}><img src="/img/cart2.svg" alt="" className="h-6 w-6" /></button></form>
+          <form action={toggleFavorite}>{hidden}<button title={c.toFavorites} aria-label={c.toFavorites} aria-pressed={fav}><img src={fav ? "/img/favoriteActive.svg" : "/img/favorite.svg"} alt="" className="h-6 w-6" /></button></form>
         </div>
       </div>
-      <Link href={href} className="my-3 flex h-[150px] items-center justify-center bg-white">
+      <Link href={href} className="relative my-3 flex h-[150px] items-center justify-center bg-white">
+        {promo && <span className="absolute start-0 top-0 z-[1] bg-ymyred px-2 py-0.5 text-sm font-bold text-white">−{p.promoPercent}%</span>}
         {image ? (
           <img src={image} alt="" className="max-h-full max-w-full object-contain" />
         ) : (
@@ -45,7 +55,8 @@ export function ProductTile({ p, lang, dict }: { p: P; lang: Locale; dict: Dicti
       {best && (
         <div className="relative mt-3">
           <div className="text-[22px] font-bold text-black">
-            {formatMoney(best.price, p.currency, lang)} <span className="text-sm font-normal text-muted">/ {p.unit}</span>
+            {formatMoney(applyPromo(Number(best.price), p), p.currency, lang)} <span className="text-sm font-normal text-muted">/ {p.unit}</span>
+            {promo && <span className="ms-2 text-sm font-normal text-slate-400 line-through">{formatMoney(best.price, p.currency, lang)}</span>}
           </div>
           <div className="text-xs text-muted">
             {fromQty(best.minQty)} <span className="ms-1 text-slate-400">{best.incoterm}</span>
@@ -54,7 +65,7 @@ export function ProductTile({ p, lang, dict }: { p: P; lang: Locale; dict: Dicti
             <div className="pointer-events-none absolute bottom-full start-0 z-10 mb-2 hidden w-full border border-line bg-white p-3 shadow-lg group-hover:block">
               {tiers.map((x) => (
                 <div key={x.id} className="mb-2 last:mb-0">
-                  <div className="font-bold">{formatMoney(x.price, p.currency, lang)} <span className="text-xs font-normal text-muted">/ {p.unit}</span></div>
+                  <div className="font-bold">{formatMoney(applyPromo(Number(x.price), p), p.currency, lang)} <span className="text-xs font-normal text-muted">/ {p.unit}</span></div>
                   <div className="text-[11px] text-muted">{fromQty(x.minQty)} · {x.incoterm}</div>
                 </div>
               ))}

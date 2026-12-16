@@ -243,7 +243,11 @@
     "published": "Katalogda yayında",
     "save": "Kaydet",
     "sku": "SKU (ürün kodunuz)",
-    "stock": "Stok miktarı"
+    "stock": "Stok miktarı",
+    "promo": "Kampanya",
+    "promoHint": "Tüm fiyat kademelerine indirim. Ürün, eski fiyatı üstü çizili olarak Kampanyalar bölümünde görünür.",
+    "promoPercent": "İndirim, %",
+    "promoUntil": "Geçerlilik tarihi (isteğe bağlı)"
   },
   "myProducts": {
     "title": "Ürünlerim",
@@ -436,7 +440,8 @@
       "disputeResolved": "Anlaşmazlık geri çekildi",
       "adminDecision": "Platform kararı:",
       "provider": "Ödeme sağlayıcısı:",
-      "tracking": "Yük durumu:"
+      "tracking": "Yük durumu:",
+      "order": "Sepetten sipariş, kalem:"
     },
     "review": "Karşı tarafı değerlendirin",
     "reviewHint": "Puanlar yalnızca kapanmış anlaşmalardan gelir, bu yüzden sahtesini yapmak zordur.",
@@ -662,7 +667,9 @@
       "bookingRequest": "Rezervasyon talebi:",
       "bookingSent": "Yer talep edildi:",
       "bookingConfirmed": "Rezervasyon onaylandı:",
-      "stage": "Aşama değişti:"
+      "stage": "Aşama değişti:",
+      "ordered": "Sipariş verildi:",
+      "order": "Yeni sipariş:"
     },
     "count": "kişi"
   },
@@ -980,5 +987,64 @@
         "Burada pazar yeri haberleri, pazar ve lojistik rota incelemeleri yer alacak."
       ]
     }
+  },
+  "cart": {
+    "title": "Sepet",
+    "empty": "Sepetiniz boş.",
+    "toCatalog": "Kataloğa git",
+    "hint": "Farklı tedarikçilerin ürünleri ayrı siparişler olur: her tedarikçinin kendi teslimat ve ödeme koşulları vardır.",
+    "product": "Ürün",
+    "price": "Fiyat",
+    "quantity": "Miktar",
+    "sum": "Tutar",
+    "remove": "Kaldır",
+    "moq": "Min. sipariş",
+    "supplierTotal": "Tedarikçi toplamı",
+    "total": "Toplam",
+    "orders": "sipariş",
+    "clear": "Sepeti boşalt",
+    "recalc": "Yeniden hesapla",
+    "checkout": "Sipariş ver",
+    "checkoutTitle": "Siparişi tamamlama",
+    "loginToOrder": "Sipariş vermek için giriş yapın veya şirketinizi kaydedin. Sepet korunur.",
+    "buyer": "Alıcı",
+    "order": "Sipariş",
+    "delivery": "Teslim alma şekli",
+    "deliveryMethods": {
+      "SUPPLIER": "Tedarikçi teslimatı",
+      "PICKUP": "Tedarikçinin deposundan teslim alma",
+      "CARRIER": "Lojistik bölümünden taşıyıcı"
+    },
+    "date": "İstenen teslim tarihi",
+    "payment": "Ödeme yöntemi",
+    "paymentMethods": {
+      "SAFE_DEAL": "Güvenli işlem (emanet)",
+      "BANK_TRANSFER": "Banka havalesi",
+      "LC": "Akreditif",
+      "DEFERRED": "Vadeli ödeme",
+      "CARD_ON_DELIVERY": "Teslimatta kartla"
+    },
+    "comment": "Tedarikçiye not",
+    "address": "Teslimat adresi",
+    "addressHint": "Teslimatlı tüm siparişlerde kullanılır.",
+    "confirm": "Siparişi onayla",
+    "confirmHint": "Tedarikçiler fiyatları, koşulları ve teslim tarihlerini siparişte onaylayacak.",
+    "errors": {
+      "address": "Teslimat adresini girin.",
+      "own": "Kendi şirketinizin ürünlerini sipariş edemezsiniz. Onları sepetten çıkarın.",
+      "empty": "Sepet boş.",
+      "invalid": "Her sipariş için teslimat ve ödeme seçin."
+    },
+    "inFavorites": "Favorilerde",
+    "myOrders": "Siparişlerim",
+    "tabs": {
+      "all": "Tümü",
+      "buy": "Alımlar",
+      "sell": "Satışlar"
+    },
+    "ordered": "Verilen sipariş: {n}. Tedarikçiler onaylayacak; durumu buradan izleyin.",
+    "orderNo": "Sipariş No.",
+    "positions": "kalem",
+    "orderItems": "Sipariş içeriği"
   }
 }

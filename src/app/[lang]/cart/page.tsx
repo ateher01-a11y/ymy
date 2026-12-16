@@ -1,15 +1,120 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale } from "@/lib/i18n";
-import { EmptyNote, PageTitle } from "@/components/site/blocks";
+import { Suspense } from "react";
+import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
+import { getCart, groupLines } from "@/lib/cart";
+import { clearCart, updateCart } from "@/app/actions/cart";
+import { countryName, formatMoney, formatNumber } from "@/lib/money";
+import { PageTitle, flag } from "@/components/site/blocks";
+import { VerifiedBadge } from "@/components/cards";
 
-export default async function Cart({ params }: PageProps<"/[lang]/cart">) {
+export default async function CartPage({ params }: PageProps<"/[lang]/cart">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   return (
     <div>
-      <PageTitle>{dict.site.cart}</PageTitle>
-      <EmptyNote dict={dict} next />
+      <PageTitle>{dict.cart.title}</PageTitle>
+      <Suspense fallback={<div className="h-80" />}><Cart lang={lang} dict={dict} /></Suspense>
     </div>
+  );
+}
+
+async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const c = dict.cart;
+  const lines = await getCart();
+  if (!lines.length) {
+    return (
+      <div className="border border-dashed border-line bg-tile-light p-10 text-center">
+        <p className="text-lg text-muted">{c.empty}</p>
+        <Link href={`/${lang}/catalog`} className="mt-4 inline-block bg-brand px-8 py-3 text-white hover:bg-[#003eff]">{c.toCatalog}</Link>
+      </div>
+    );
+  }
+  const groups = groupLines(lines);
+  const totals = new Map<string, number>();
+  for (const g of groups) totals.set(g.currency, (totals.get(g.currency) ?? 0) + g.total);
+
+  return (
+    <form action={updateCart} className="space-y-8">
+      <input type="hidden" name="lang" value={lang} />
+      <p className="text-sm text-muted">{c.hint}</p>
+      {groups.map((g) => (
+        <section key={g.key} className="border border-line" data-testid="cart-group">
+          <header className="flex flex-wrap items-center gap-3 bg-tile-light px-5 py-3">
+            <span className="text-sm text-muted">{dict.site.card.supplier}:</span>
+            <Link href={`/${lang}/companies/${g.company.id}`} className="font-bold text-navy hover:underline">{g.company.name}</Link>
+            <span className="text-sm text-muted">{flag(g.company.country)} {countryName(g.company.country, lang)}</span>
+            {g.company.verified && <VerifiedBadge label={dict.catalog.verified} />}
+          </header>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[760px] text-sm">
+              <thead className="text-start text-xs text-muted">
+                <tr className="border-b border-line">
+                  <th className="px-5 py-2 text-start font-normal">{c.product}</th>
+                  <th className="px-3 py-2 text-end font-normal">{c.price}</th>
+                  <th className="px-3 py-2 text-start font-normal">{c.quantity}</th>
+                  <th className="px-3 py-2 text-start font-normal">Incoterms</th>
+                  <th className="px-3 py-2 text-end font-normal">{c.sum}</th>
+                  <th className="px-3 py-2" />
+                </tr>
+              </thead>
+              <tbody>
+                {g.rows.map(({ l, u, incoterm, total }) => (
+                  <tr key={l.id} className="border-b border-line last:border-0" data-testid="cart-line">
+                    <td className="px-5 py-3">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-14 w-14 shrink-0 items-center justify-center bg-tile-light text-2xl">
+                          {l.product.images[0] ? <img src={l.product.images[0]} alt="" className="max-h-full max-w-full object-contain" /> : l.product.category.icon}
+                        </span>
+                        <span>
+                          <Link href={`/${lang}/products/${l.product.slug}`} className="font-medium hover:text-brand">{t(l.product.name, lang)}</Link>
+                          <span className="block text-xs text-muted">{c.moq}: {formatNumber(l.product.moq, lang)} {l.product.unit}{l.product.sku ? ` · ${l.product.sku}` : ""}</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3 text-end">
+                      <b>{formatMoney(u.price, g.currency, lang)}</b>
+                      {u.promo && <span className="block text-xs text-slate-400 line-through">{formatMoney(u.base, g.currency, lang)}</span>}
+                    </td>
+                    <td className="px-3 py-3">
+                      <span className="flex items-center gap-2">
+                        <input name={`qty_${l.id}`} type="number" min={Number(l.product.moq)} step="any" defaultValue={Number(l.quantity)} className="w-28 border border-blue-300 px-2 py-1.5" aria-label={c.quantity} />
+                        <span className="text-muted">{l.product.unit}</span>
+                      </span>
+                    </td>
+                    <td className="px-3 py-3">
+                      <select name={`inc_${l.id}`} defaultValue={incoterm} className="border border-blue-300 bg-white px-2 py-1.5">
+                        {l.product.incoterms.map((i) => <option key={i}>{i}</option>)}
+                      </select>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3 text-end font-bold">{formatMoney(total, g.currency, lang)}</td>
+                    <td className="px-3 py-3 text-end">
+                      <button name="remove" value={l.id} className="text-xs text-muted hover:text-ymyred">{c.remove}</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <footer className="flex justify-end gap-3 border-t border-line px-5 py-3 text-sm">
+            {c.supplierTotal}: <b className="text-base">{formatMoney(g.total, g.currency, lang)}</b>
+          </footer>
+        </section>
+      ))}
+      <div className="flex flex-wrap items-center justify-between gap-4 border border-navy bg-tile-light px-6 py-5">
+        <div>
+          <div className="text-sm text-muted">{c.total} ({groups.length} {c.orders})</div>
+          <div className="text-2xl font-bold" data-testid="cart-total">
+            {[...totals.entries()].map(([cur, sum]) => formatMoney(sum, cur, lang)).join(" + ")}
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <button formAction={clearCart} className="px-4 py-3 text-sm text-muted hover:text-ymyred">{c.clear}</button>
+          <button className="border border-brand bg-white px-6 py-3 text-brand hover:bg-brand hover:text-white">{c.recalc}</button>
+          <Link href={`/${lang}/cart/checkout`} className="bg-brand px-8 py-3 text-white hover:bg-[#003eff]">{c.checkout}</Link>
+        </div>
+      </div>
+    </form>
   );
 }

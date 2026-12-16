@@ -243,7 +243,11 @@
     "published": "在目录中发布",
     "save": "保存",
     "sku": "SKU（您的商品编码）",
-    "stock": "库存数量"
+    "stock": "库存数量",
+    "promo": "促销",
+    "promoHint": "对所有价格阶梯打折。商品将出现在“促销”中，原价显示为划线价。",
+    "promoPercent": "折扣，%",
+    "promoUntil": "有效期至（可选）"
   },
   "myProducts": {
     "title": "我的产品",
@@ -436,7 +440,8 @@
       "disputeResolved": "争议已撤回",
       "adminDecision": "平台裁决：",
       "provider": "支付服务商：",
-      "tracking": "货物状态："
+      "tracking": "货物状态：",
+      "order": "购物车订单，商品数："
     },
     "review": "评价对方",
     "reviewHint": "评分只来自已关闭的交易，因此难以作假。",
@@ -662,7 +667,9 @@
       "bookingRequest": "预订申请：",
       "bookingSent": "已申请舱位：",
       "bookingConfirmed": "预订已确认：",
-      "stage": "阶段已变更："
+      "stage": "阶段已变更：",
+      "ordered": "已下单：",
+      "order": "新订单："
     },
     "count": "个联系人"
   },
@@ -980,5 +987,64 @@
         "这里将发布平台新闻以及市场和物流线路评述。"
       ]
     }
+  },
+  "cart": {
+    "title": "购物车",
+    "empty": "购物车是空的。",
+    "toCatalog": "前往目录",
+    "hint": "不同供应商的商品将拆分为独立订单：每个供应商有各自的配送和付款条件。",
+    "product": "商品",
+    "price": "价格",
+    "quantity": "数量",
+    "sum": "金额",
+    "remove": "删除",
+    "moq": "最低起订量",
+    "supplierTotal": "供应商小计",
+    "total": "合计",
+    "orders": "个订单",
+    "clear": "清空购物车",
+    "recalc": "重新计算",
+    "checkout": "下单",
+    "checkoutTitle": "确认订单",
+    "loginToOrder": "请登录或注册企业后下单。购物车将保留。",
+    "buyer": "买家",
+    "order": "订单",
+    "delivery": "收货方式",
+    "deliveryMethods": {
+      "SUPPLIER": "供应商配送",
+      "PICKUP": "到供应商仓库自提",
+      "CARRIER": "物流板块的承运人"
+    },
+    "date": "期望交货日期",
+    "payment": "付款方式",
+    "paymentMethods": {
+      "SAFE_DEAL": "安全交易（托管）",
+      "BANK_TRANSFER": "银行转账",
+      "LC": "信用证",
+      "DEFERRED": "延期付款",
+      "CARD_ON_DELIVERY": "货到刷卡"
+    },
+    "comment": "给供应商的备注",
+    "address": "收货地址",
+    "addressHint": "用于所有需配送的订单。",
+    "confirm": "确认订单",
+    "confirmHint": "供应商将在订单中确认价格、条件和交货日期。",
+    "errors": {
+      "address": "请填写收货地址。",
+      "own": "不能订购本公司的商品，请从购物车中移除。",
+      "empty": "购物车是空的。",
+      "invalid": "请为每个订单选择配送和付款方式。"
+    },
+    "inFavorites": "已收藏",
+    "myOrders": "我的订单",
+    "tabs": {
+      "all": "全部",
+      "buy": "采购",
+      "sell": "销售"
+    },
+    "ordered": "已下单：{n} 个。供应商将确认订单，可在此查看状态。",
+    "orderNo": "订单号",
+    "positions": "项",
+    "orderItems": "订单内容"
   }
 }

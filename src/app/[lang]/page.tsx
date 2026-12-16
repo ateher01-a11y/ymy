@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { getFavoriteIds } from "@/lib/cart";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
 import { getBrands, getCategories, getCoverage, getHits, getLogisticsOffers, getOpenRfqs, getProducts, getSuppliers } from "@/lib/queries";
@@ -147,12 +148,14 @@ async function PopularCategories({ lang }: { lang: Locale }) {
 
 async function NewProducts({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const products = await getProducts({ take: 12 });
-  return <TileRow>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} />)}</TileRow>;
+  const favs = await getFavoriteIds();
+  return <TileRow>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileRow>;
 }
 
 async function Hits({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const products = await getHits(12);
-  return <TileRow>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} />)}</TileRow>;
+  const favs = await getFavoriteIds();
+  return <TileRow>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileRow>;
 }
 
 async function Rfqs({ lang, dict }: { lang: Locale; dict: Dictionary }) {

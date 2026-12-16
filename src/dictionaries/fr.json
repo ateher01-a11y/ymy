@@ -243,7 +243,11 @@
     "published": "Publié dans le catalogue",
     "save": "Enregistrer",
     "sku": "SKU (votre référence article)",
-    "stock": "Stock disponible"
+    "stock": "Stock disponible",
+    "promo": "Promotion",
+    "promoHint": "Une remise sur tous les paliers de prix. Le produit apparaît dans Promotions avec l'ancien prix barré.",
+    "promoPercent": "Remise, %",
+    "promoUntil": "Valable jusqu'au (facultatif)"
   },
   "myProducts": {
     "title": "Mes produits",
@@ -436,7 +440,8 @@
       "disputeResolved": "Litige retiré",
       "adminDecision": "Décision de la plateforme :",
       "provider": "Prestataire de paiement :",
-      "tracking": "Statut de la marchandise :"
+      "tracking": "Statut de la marchandise :",
+      "order": "Commande depuis le panier, articles :"
     },
     "review": "Évaluez l'autre partie",
     "reviewHint": "Les notes ne viennent que de transactions clôturées, elles sont donc difficiles à falsifier.",
@@ -662,7 +667,9 @@
       "bookingRequest": "Demande de réservation :",
       "bookingSent": "Espace demandé :",
       "bookingConfirmed": "Réservation confirmée :",
-      "stage": "Étape modifiée :"
+      "stage": "Étape modifiée :",
+      "ordered": "Commande passée :",
+      "order": "Nouvelle commande :"
     },
     "count": "contacts"
   },
@@ -980,5 +987,64 @@
         "Les actualités de la place de marché et des analyses de marchés et d'itinéraires logistiques apparaîtront ici."
       ]
     }
+  },
+  "cart": {
+    "title": "Panier",
+    "empty": "Votre panier est vide.",
+    "toCatalog": "Aller au catalogue",
+    "hint": "Les produits de fournisseurs différents forment des commandes séparées : chaque fournisseur a ses propres conditions de livraison et de paiement.",
+    "product": "Produit",
+    "price": "Prix",
+    "quantity": "Quantité",
+    "sum": "Montant",
+    "remove": "Supprimer",
+    "moq": "Commande min.",
+    "supplierTotal": "Total fournisseur",
+    "total": "Total",
+    "orders": "commandes",
+    "clear": "Vider le panier",
+    "recalc": "Recalculer",
+    "checkout": "Passer la commande",
+    "checkoutTitle": "Passation de la commande",
+    "loginToOrder": "Connectez-vous ou inscrivez votre entreprise pour passer la commande. Le panier est conservé.",
+    "buyer": "Acheteur",
+    "order": "Commande",
+    "delivery": "Mode de réception",
+    "deliveryMethods": {
+      "SUPPLIER": "Livraison par le fournisseur",
+      "PICKUP": "Retrait à l'entrepôt du fournisseur",
+      "CARRIER": "Transporteur de la rubrique logistique"
+    },
+    "date": "Date de livraison souhaitée",
+    "payment": "Mode de paiement",
+    "paymentMethods": {
+      "SAFE_DEAL": "Transaction sécurisée (séquestre)",
+      "BANK_TRANSFER": "Virement bancaire",
+      "LC": "Lettre de crédit",
+      "DEFERRED": "Paiement différé",
+      "CARD_ON_DELIVERY": "Carte à la livraison"
+    },
+    "comment": "Commentaire pour le fournisseur",
+    "address": "Adresse de livraison",
+    "addressHint": "Utilisée pour toutes les commandes avec livraison.",
+    "confirm": "Confirmer la commande",
+    "confirmHint": "Les fournisseurs confirmeront prix, conditions et dates de livraison dans la commande.",
+    "errors": {
+      "address": "Indiquez l'adresse de livraison.",
+      "own": "Vous ne pouvez pas commander les produits de votre propre entreprise. Retirez-les du panier.",
+      "empty": "Le panier est vide.",
+      "invalid": "Choisissez la livraison et le paiement pour chaque commande."
+    },
+    "inFavorites": "Dans les favoris",
+    "myOrders": "Mes commandes",
+    "tabs": {
+      "all": "Toutes",
+      "buy": "Achats",
+      "sell": "Ventes"
+    },
+    "ordered": "Commandes passées : {n}. Les fournisseurs les confirmeront ; suivez le statut ici.",
+    "orderNo": "Commande n°",
+    "positions": "art.",
+    "orderItems": "Contenu de la commande"
   }
 }

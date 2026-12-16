@@ -174,11 +174,11 @@ export async function getHits(take = 12) {
   await connection();
   const products = await db.product.findMany({
     where: { published: true, company: { blocked: false } },
-    include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } }, _count: { select: { rfqs: true } } },
+    include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } }, _count: { select: { rfqs: true, dealItems: true } } },
     orderBy: { createdAt: "desc" },
   });
   return products
-    .sort((a, b) => b._count.rfqs - a._count.rfqs || b.company.dealsDone - a.company.dealsDone)
+    .sort((a, b) => b._count.dealItems - a._count.dealItems || b._count.rfqs - a._count.rfqs || b.company.dealsDone - a.company.dealsDone)
     .slice(0, take);
 }
 
@@ -191,4 +191,20 @@ export async function getCoverage() {
   ]);
   const countries = new Set([...origins.map((o) => o.originCountry), ...routes.flatMap((r) => [r.originCountry, r.destCountry])]);
   return { countries: [...countries].sort(), routes: routes.length, companies };
+}
+
+/** Products with a running promotion, biggest discount first. */
+export async function getPromos(take?: number) {
+  await connection();
+  return db.product.findMany({
+    where: {
+      published: true,
+      company: { blocked: false },
+      promoPercent: { gt: 0 },
+      OR: [{ promoUntil: null }, { promoUntil: { gt: new Date() } }],
+    },
+    include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } },
+    orderBy: [{ promoPercent: "desc" }, { createdAt: "desc" }],
+    take,
+  });
 }

@@ -243,7 +243,11 @@
     "published": "Published in catalog",
     "save": "Save",
     "sku": "SKU (your article code)",
-    "stock": "Stock on hand"
+    "stock": "Stock on hand",
+    "promo": "Promotion",
+    "promoHint": "A discount off every price tier. The product appears in Promotions with the old price crossed out.",
+    "promoPercent": "Discount, %",
+    "promoUntil": "Valid until (optional)"
   },
   "myProducts": {
     "title": "My products",
@@ -436,7 +440,8 @@
       "disputeResolved": "Dispute withdrawn",
       "adminDecision": "Platform decision:",
       "provider": "Payment provider:",
-      "tracking": "Cargo status:"
+      "tracking": "Cargo status:",
+      "order": "Order from the cart, items:"
     },
     "review": "Rate the other party",
     "reviewHint": "Ratings come only from closed deals, so they are hard to fake.",
@@ -662,7 +667,9 @@
       "bookingRequest": "Booking request:",
       "bookingSent": "Space requested:",
       "bookingConfirmed": "Booking confirmed:",
-      "stage": "Stage changed:"
+      "stage": "Stage changed:",
+      "ordered": "Order placed:",
+      "order": "New order:"
     },
     "count": "contacts"
   },
@@ -980,5 +987,64 @@
         "News of the marketplace, reviews of markets and logistics routes will appear here."
       ]
     }
+  },
+  "cart": {
+    "title": "Shopping cart",
+    "empty": "Your cart is empty.",
+    "toCatalog": "Go to catalog",
+    "hint": "Goods from different suppliers become separate orders: each supplier sets its own delivery and payment terms.",
+    "product": "Product",
+    "price": "Price",
+    "quantity": "Quantity",
+    "sum": "Amount",
+    "remove": "Remove",
+    "moq": "Min. order",
+    "supplierTotal": "Supplier total",
+    "total": "Total",
+    "orders": "orders",
+    "clear": "Clear cart",
+    "recalc": "Recalculate",
+    "checkout": "Place order",
+    "checkoutTitle": "Placing the order",
+    "loginToOrder": "Sign in or register your company to place the order. The cart is kept.",
+    "buyer": "Buyer",
+    "order": "Order",
+    "delivery": "How to receive",
+    "deliveryMethods": {
+      "SUPPLIER": "Delivery by the supplier",
+      "PICKUP": "Pickup from the supplier's warehouse",
+      "CARRIER": "Carrier from the logistics section"
+    },
+    "date": "Desired delivery date",
+    "payment": "Payment method",
+    "paymentMethods": {
+      "SAFE_DEAL": "Safe deal (escrow)",
+      "BANK_TRANSFER": "Bank transfer",
+      "LC": "Letter of credit",
+      "DEFERRED": "Deferred payment",
+      "CARD_ON_DELIVERY": "Card on delivery"
+    },
+    "comment": "Comment for the supplier",
+    "address": "Delivery address",
+    "addressHint": "Used for every order with delivery.",
+    "confirm": "Confirm order",
+    "confirmHint": "Suppliers will confirm prices, terms and delivery dates in the order.",
+    "errors": {
+      "address": "Enter the delivery address.",
+      "own": "You cannot order your own company's goods. Remove them from the cart.",
+      "empty": "The cart is empty.",
+      "invalid": "Choose delivery and payment for every order."
+    },
+    "inFavorites": "In favorites",
+    "myOrders": "My orders",
+    "tabs": {
+      "all": "All",
+      "buy": "Purchases",
+      "sell": "Sales"
+    },
+    "ordered": "Orders placed: {n}. Suppliers will confirm them; track the status here.",
+    "orderNo": "Order No.",
+    "positions": "items",
+    "orderItems": "Order contents"
   }
 }

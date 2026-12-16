@@ -243,7 +243,11 @@
     "published": "Pubblicato nel catalogo",
     "save": "Salva",
     "sku": "SKU (il tuo codice articolo)",
-    "stock": "Giacenza"
+    "stock": "Giacenza",
+    "promo": "Promozione",
+    "promoHint": "Uno sconto su tutti gli scaglioni di prezzo. Il prodotto compare in Promozioni con il vecchio prezzo barrato.",
+    "promoPercent": "Sconto, %",
+    "promoUntil": "Valido fino al (facoltativo)"
   },
   "myProducts": {
     "title": "I miei prodotti",
@@ -436,7 +440,8 @@
       "disputeResolved": "Contestazione ritirata",
       "adminDecision": "Decisione della piattaforma:",
       "provider": "Fornitore di pagamento:",
-      "tracking": "Stato del carico:"
+      "tracking": "Stato del carico:",
+      "order": "Ordine dal carrello, articoli:"
     },
     "review": "Valuta l'altra parte",
     "reviewHint": "Le valutazioni arrivano solo da trattative chiuse, quindi sono difficili da falsificare.",
@@ -662,7 +667,9 @@
       "bookingRequest": "Richiesta di prenotazione:",
       "bookingSent": "Spazio richiesto:",
       "bookingConfirmed": "Prenotazione confermata:",
-      "stage": "Fase cambiata:"
+      "stage": "Fase cambiata:",
+      "ordered": "Ordine effettuato:",
+      "order": "Nuovo ordine:"
     },
     "count": "contatti"
   },
@@ -980,5 +987,64 @@
         "Qui appariranno le notizie del marketplace e analisi di mercati e rotte logistiche."
       ]
     }
+  },
+  "cart": {
+    "title": "Carrello",
+    "empty": "Il carrello è vuoto.",
+    "toCatalog": "Vai al catalogo",
+    "hint": "Le merci di fornitori diversi diventano ordini separati: ogni fornitore ha le proprie condizioni di consegna e pagamento.",
+    "product": "Prodotto",
+    "price": "Prezzo",
+    "quantity": "Quantità",
+    "sum": "Importo",
+    "remove": "Rimuovi",
+    "moq": "Ordine min.",
+    "supplierTotal": "Totale fornitore",
+    "total": "Totale",
+    "orders": "ordini",
+    "clear": "Svuota carrello",
+    "recalc": "Ricalcola",
+    "checkout": "Effettua l'ordine",
+    "checkoutTitle": "Conferma dell'ordine",
+    "loginToOrder": "Accedi o registra la tua azienda per effettuare l'ordine. Il carrello resta salvato.",
+    "buyer": "Acquirente",
+    "order": "Ordine",
+    "delivery": "Modalità di ricevimento",
+    "deliveryMethods": {
+      "SUPPLIER": "Consegna del fornitore",
+      "PICKUP": "Ritiro dal magazzino del fornitore",
+      "CARRIER": "Vettore dalla sezione logistica"
+    },
+    "date": "Data di consegna desiderata",
+    "payment": "Metodo di pagamento",
+    "paymentMethods": {
+      "SAFE_DEAL": "Affare sicuro (escrow)",
+      "BANK_TRANSFER": "Bonifico bancario",
+      "LC": "Lettera di credito",
+      "DEFERRED": "Pagamento dilazionato",
+      "CARD_ON_DELIVERY": "Carta alla consegna"
+    },
+    "comment": "Commento per il fornitore",
+    "address": "Indirizzo di consegna",
+    "addressHint": "Usato per tutti gli ordini con consegna.",
+    "confirm": "Conferma ordine",
+    "confirmHint": "I fornitori confermeranno prezzi, condizioni e date di consegna nell'ordine.",
+    "errors": {
+      "address": "Inserisci l'indirizzo di consegna.",
+      "own": "Non puoi ordinare merci della tua stessa azienda. Rimuovile dal carrello.",
+      "empty": "Il carrello è vuoto.",
+      "invalid": "Scegli consegna e pagamento per ogni ordine."
+    },
+    "inFavorites": "Nei preferiti",
+    "myOrders": "I miei ordini",
+    "tabs": {
+      "all": "Tutti",
+      "buy": "Acquisti",
+      "sell": "Vendite"
+    },
+    "ordered": "Ordini effettuati: {n}. I fornitori li confermeranno; segui lo stato qui.",
+    "orderNo": "Ordine n.",
+    "positions": "art.",
+    "orderItems": "Contenuto dell'ordine"
   }
 }
