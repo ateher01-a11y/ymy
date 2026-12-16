@@ -49,7 +49,7 @@ export function CapacityRows({ p, lang, dict }: { p: Cap; lang: Locale; dict: Di
 /** "Production in the country": world export statistics of the commodity group and the platform's own numbers. */
 export async function CountryProduction({ p, lang, dict }: { p: { hsCode: string | null; originCountry: string; unit: string }; lang: Locale; dict: Dictionary }) {
   const c = dict.production;
-  const stat = countryExport(p.hsCode, p.originCountry);
+  const stat = await countryExport(p.hsCode, p.originCountry);
   const own = await getHsPlatformStats(p.hsCode, p.originCountry);
   if (!stat && !own) return null;
   const country = countryName(p.originCountry, lang);
@@ -82,7 +82,13 @@ export async function CountryProduction({ p, lang, dict }: { p: { hsCode: string
               ))}
             </ol>
             <p className="mt-3 text-[11px] text-muted">
-              {c.source} <a href="https://statbase.ru/datasets/trade/export-goods-sitc4/" target="_blank" rel="noopener noreferrer" className="underline">statbase.ru</a> · UN Comtrade · {c.world}: {usd(stat.worldUsdM, lang)}
+              {c.source}{" "}
+              {stat.source === "COMTRADE" ? (
+                <a href="https://comtradeplus.un.org/" target="_blank" rel="noopener noreferrer" className="underline">UN Comtrade API</a>
+              ) : (
+                <><a href="https://statbase.ru/datasets/trade/export-goods-sitc4/" target="_blank" rel="noopener noreferrer" className="underline">statbase.ru</a> · UN Comtrade</>
+              )}
+              {" "}· {c.world}: {usd(stat.worldUsdM, lang)} · <span data-testid="stats-updated">{c.updated.replace("{date}", new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(stat.fetchedAt))}</span>
             </p>
           </div>
         )}

@@ -1,14 +1,16 @@
-import data from "@/data/sitc-exports.json";
+import "server-only";
+import { cache } from "react";
+import { db } from "@/lib/db";
 
 /**
- * Country export statistics by commodity group (UN Comtrade, SITC rev. 4, via statbase.ru "Экспорт с детализацией по
- * товарам"), latest available year per country, USD millions. HS codes of products map to the nearest SITC group.
+ * Country export statistics by commodity, USD millions, latest available year per country. Two sources, kept in the
+ * TradeStat tables: the UN Comtrade API by HS heading (lib/comtrade, refreshed monthly when COMTRADE_API_KEY is set)
+ * and the statbase.ru snapshot by SITC rev. 4 group (seeded once). A product's HS code uses Comtrade data for its
+ * heading when present, else the nearest SITC group from the snapshot.
  */
-/** group name → [world export USD M, reporting countries, "ISO2usdM/yy/rank,..." (top 5 + producer countries)] */
-const GROUPS = data as unknown as Record<string, [number, number, string]>;
 
 /** HS heading (4 digits) → SITC group name as statbase.ru labels it. */
-const HS_TO_SITC: Record<string, string> = {
+export const HS_TO_SITC: Record<string, string> = {
   "7208": "Плоский прокат из железа без покрытия", "7209": "Плоский прокат из железа без покрытия", "7210": "Плоский прокат из железа с покрытием",
   "7219": "Плоский прокат из легированной стали", "7213": "Железные формы и профили", "7214": "Железные формы и профили", "7216": "Железные формы и профили",
   "7304": "Трубы, трубки и др. из железа", "7601": "Алюминий", "7403": "Медь",
@@ -31,44 +33,38 @@ const HS_TO_SITC: Record<string, string> = {
 };
 
 export type CountryExport = {
-  group: string; // SITC group name (Russian, as in the source)
-  worldUsdM: number; // sum of the latest values of all reporting countries
+  group: string; // commodity label (SITC group name in Russian, or Comtrade's HS description)
+  source: "COMTRADE" | "STATBASE";
+  fetchedAt: Date;
+  worldUsdM: number;
   countries: number;
   country?: { usdM: number; year: number; rank: number; share: number };
   top: { code: string; usdM: number; year: number }[];
 };
 
-type Row = { code: string; usdM: number; year: number; rank: number };
-const parsed = new Map<string, Row[]>();
-function rowsOf(name: string): Row[] {
-  const hit = parsed.get(name);
-  if (hit) return hit;
-  const rows: Row[] = [];
-  for (const r of (GROUPS[name]?.[2] ?? "").split(",")) {
-    const m = /^([A-Z]{2})(\d+)\/(\d+)\/(\d+)$/.exec(r);
-    if (m) rows.push({ code: m[1] === "UK" ? "GB" : m[1], usdM: Number(m[2]), year: 2000 + Number(m[3]), rank: Number(m[4]) });
-  }
-  rows.sort((x, y) => x.rank - y.rank);
-  parsed.set(name, rows);
-  return rows;
-}
-
-/** Export of the product's commodity group from the country, its world rank and the top exporters; null without data. */
-export function countryExport(hsCode: string | null | undefined, country: string): CountryExport | null {
-  const name = hsCode ? HS_TO_SITC[hsCode.slice(0, 4)] : undefined;
-  const g = name ? GROUPS[name] : undefined;
-  if (!name || !g) return null;
-  const rows = rowsOf(name);
-  const world = g[0];
-  const c = rows.find((r) => r.code === country);
+/** Export of the product's commodity from the country, its world rank and the top exporters; null without data. */
+export const countryExport = cache(async (hsCode: string | null | undefined, country: string): Promise<CountryExport | null> => {
+  if (!hsCode) return null;
+  const sitc = HS_TO_SITC[hsCode.slice(0, 4)];
+  const keys = [`HS:${hsCode.slice(0, 4)}`, ...(sitc ? [`SITC:${sitc}`] : [])];
+  const groups = await db.tradeStatGroup.findMany({ where: { key: { in: keys } } });
+  const g = keys.map((k) => groups.find((x) => x.key === k)).find(Boolean);
+  if (!g) return null;
+  const [top, own] = await Promise.all([
+    db.tradeStat.findMany({ where: { key: g.key }, orderBy: { rank: "asc" }, take: 5 }),
+    db.tradeStat.findUnique({ where: { key_country: { key: g.key, country } } }),
+  ]);
+  const world = Number(g.worldUsdM);
   return {
-    group: name,
+    group: g.label,
+    source: g.source === "COMTRADE" ? "COMTRADE" : "STATBASE",
+    fetchedAt: g.fetchedAt,
     worldUsdM: world,
-    countries: g[1],
-    country: c ? { usdM: c.usdM, year: c.year, rank: c.rank, share: world ? c.usdM / world : 0 } : undefined,
-    top: rows.slice(0, 5).map(({ code, usdM, year }) => ({ code, usdM, year })),
+    countries: g.countries,
+    country: own ? { usdM: Number(own.usdM), year: own.year, rank: own.rank, share: world ? Number(own.usdM) / world : 0 } : undefined,
+    top: top.map((r) => ({ code: r.country, usdM: Number(r.usdM), year: r.year })),
   };
-}
+});
 
-/** SITC groups with data, for the product form hint and tests. */
+/** HS headings with a statistics mapping, for the Comtrade loader. */
 export const STAT_HS = Object.keys(HS_TO_SITC);
