@@ -12,7 +12,7 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     [f.partners, [[`/${lang}/info/how`, f.becomeSupplier], [`/${lang}/developers`, f.api], [`/${lang}/faq`, f.help], [`/${lang}/info/legal`, f.legal]]],
   ];
   return (
-    <footer className="mt-16">
+    <footer className="mt-16 print:hidden">
       <div className="bg-brand py-14 text-white">
         <div className="mx-auto flex max-w-[1150px] flex-wrap gap-12 px-4">
           <div className="w-full max-w-[300px] space-y-4">

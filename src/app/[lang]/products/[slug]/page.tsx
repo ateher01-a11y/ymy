@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContactButton } from "@/components/contact-button";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { OfferCard, VerifiedBadge } from "@/components/cards";
@@ -174,6 +175,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
                 </form>
                 <Link href={`/${lang}/rfq/new?product=${p.slug}`} className="border border-brand px-4 py-2 text-sm text-brand hover:bg-brand hover:text-white">{d.requestQuote}</Link>
               </div>
+              <ContactButton lang={lang} dict={dict} to={p.company.id} subject={t(p.name, lang)} contextType="PRODUCT" contextId={p.id} label={dict.bx.chat.writeSupplier} signedIn={!!user} />
               <details className="border border-line px-4 py-3 text-sm" data-testid="request-sample">
                 <summary className="cursor-pointer font-medium text-brand">{x.request}</summary>
                 <form action={requestSample} className="mt-3 space-y-2">

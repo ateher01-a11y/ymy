@@ -5,6 +5,7 @@ import { awardBid, closeRfq, withdrawBid } from "@/app/actions/rfq";
 import { BidForm } from "@/components/rfq-forms";
 import { VerifiedBadge } from "@/components/cards";
 import { getCurrentUser } from "@/lib/auth";
+import { ContactButton } from "@/components/contact-button";
 import { db } from "@/lib/db";
 import { getDictionary, hasLocale, t } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
@@ -157,7 +158,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
             </button>
           </form>
           <a href="#questions" className="block border border-line bg-white px-4 py-2.5 text-center text-sm text-navy hover:border-navy">{l.question}</a>
-          <Link href={`/${lang}/companies/${r.buyer.id}`} className="block border border-line bg-white px-4 py-2.5 text-center text-sm text-navy hover:border-navy">{l.contact}</Link>
+          {!isBuyer ? <ContactButton lang={lang} dict={dict} to={r.buyer.id} subject={r.title} contextType="RFQ" contextId={r.id} label={dict.bx.chat.writeBuyer} signedIn={!!user} compact /> : null}
           <Link href={r.category ? `/${lang}/rfq?cat=${r.category.slug}` : `/${lang}/rfq`} className="dash-link block text-center text-sm text-brand">{l.similarSearch}</Link>
           {isBuyer && r.status === "OPEN" && (
             <form action={closeRfq} className="flex flex-wrap justify-center gap-3 border-t border-line pt-4 text-sm">
