@@ -485,7 +485,7 @@
     "rails": {
       "manual": "Bonifico bancario",
       "escrow": "Transazione sicura (escrow)",
-      "crypto": "Stablecoin (USDT/USDC)",
+      "crypto": "Criptovaluta (USDT, USDC, BTC, ETH, TON)",
       "bank": "API bancaria"
     },
     "railHints": {
@@ -1762,7 +1762,9 @@
   "fx": {
     "currency": "Valuta",
     "hint": "Prezzo nella tua valuta al cambio di mercato più conversione e bonifico ({p}%)",
-    "rateLine": "Cambio 1 {from} = {market} {to} (mercato) + {cost}% conversione e bonifico ≈ {eff} {to}"
+    "rateLine": "Cambio 1 {from} = {market} {to} (mercato) + {cost}% conversione e bonifico ≈ {eff} {to}",
+    "fiat": "Valute",
+    "crypto": "Criptovalute"
   },
   "duty": {
     "dutyShort": "Dazio {p}",

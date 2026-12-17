@@ -8,6 +8,7 @@ import { PrismaClient } from "@prisma/client";
 import { applyDemoCapacity, applyDemoCatalog, applyDemoVolumes } from "../prisma/demo-catalog";
 import { applyStatbaseSnapshot } from "../prisma/trade-stats";
 import { refreshFx } from "../src/lib/fx-refresh";
+import { refreshCrypto, seedStablecoins } from "../src/lib/crypto-rates";
 import { loadDueTariffs } from "../src/lib/wits";
 import { applyPinkSnapshot, refreshPinkSheet } from "../src/lib/pink-sheet";
 import { applyDemoWorldPrices } from "../prisma/world-prices";
@@ -37,6 +38,9 @@ async function main() {
   if (stats) console.log(`Export statistics snapshot loaded: ${stats} groups`);
   const fx = await refreshFx(db).catch((e) => ({ ok: false, error: String(e) }));
   console.log("Market currency rates:", JSON.stringify(fx));
+  const crypto = await refreshCrypto(db).catch((e) => ({ ok: false, error: String(e) }));
+  console.log("Crypto exchange rates:", JSON.stringify(crypto));
+  if (await seedStablecoins(db)) console.log("Stablecoins USDT/USDC set to 1 USD until an exchange answers");
   // World commodity prices (World Bank Pink Sheet); the bundled snapshot when the site can't be reached.
   const world = await refreshPinkSheet(db).catch((e) => ({ ok: false, error: String(e) }));
   console.log("World commodity prices:", JSON.stringify(world));

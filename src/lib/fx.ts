@@ -5,13 +5,17 @@
  * currency; the buyer sees an estimate in theirs.
  */
 import { convert, type Rates } from "@/lib/money";
+import { CRYPTO, CRYPTO_SPREADS } from "@/lib/crypto-assets";
 
 export const FX_COOKIE = "ymy_cur";
-export const DISPLAY_CURRENCIES = ["USD", "EUR", "RUB", "CNY", "TRY", "AED", "INR", "GBP", "JPY", "KRW", "KZT", "BYN", "BRL", "SAR"] as const;
+/** Fiat currencies refreshed daily from forex rates. */
+export const FIAT_CURRENCIES = ["USD", "EUR", "RUB", "CNY", "TRY", "AED", "INR", "GBP", "JPY", "KRW", "KZT", "BYN", "BRL", "SAR"] as const;
+/** Everything a buyer can see prices in: fiat, then cryptocurrencies (rates from a crypto exchange, every 15 minutes). */
+export const DISPLAY_CURRENCIES = [...FIAT_CURRENCIES, ...CRYPTO] as const;
 /** Bank transfer of a cross-border payment, percent, on top of both conversions. */
 export const TRANSFER_PCT = 0.15;
 /** Starting conversion costs for currencies without a stored value, percent. */
-export const DEFAULT_SPREADS: Record<string, number> = { USD: 0.1, EUR: 0.2, GBP: 0.2, JPY: 0.3, AED: 0.3, SAR: 0.3, CNY: 0.6, KRW: 0.6, INR: 0.8, TRY: 1.0, BRL: 1.0, KZT: 1.5, RUB: 3.0, BYN: 3.0 };
+export const DEFAULT_SPREADS: Record<string, number> = { USD: 0.1, EUR: 0.2, GBP: 0.2, JPY: 0.3, AED: 0.3, SAR: 0.3, CNY: 0.6, KRW: 0.6, INR: 0.8, TRY: 1.0, BRL: 1.0, KZT: 1.5, RUB: 3.0, BYN: 3.0, ...CRYPTO_SPREADS };
 
 export type Fx = { rates: Rates; spreads: Record<string, number>; display: string; updatedAt: Date | null };
 

@@ -485,7 +485,7 @@
     "rails": {
       "manual": "银行转账",
       "escrow": "安全交易（资金托管）",
-      "crypto": "稳定币（USDT/USDC）",
+      "crypto": "加密货币（USDT、USDC、BTC、ETH、TON）",
       "bank": "银行 API"
     },
     "railHints": {
@@ -1762,7 +1762,9 @@
   "fx": {
     "currency": "币种",
     "hint": "按市场汇率换算为您的币种，含兑换和汇款费用（{p}%）",
-    "rateLine": "汇率 1 {from} = {market} {to}（市场）+ {cost}% 兑换及汇款 ≈ {eff} {to}"
+    "rateLine": "汇率 1 {from} = {market} {to}（市场）+ {cost}% 兑换及汇款 ≈ {eff} {to}",
+    "fiat": "货币",
+    "crypto": "加密货币"
   },
   "duty": {
     "dutyShort": "关税 {p}",

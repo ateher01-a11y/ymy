@@ -65,25 +65,29 @@ const escrow: PaymentProvider = {
 };
 
 /**
- * Stablecoin invoices (USDT/USDC) through a crypto payment gateway: CRYPTO_GATEWAY_KEY.
+ * Crypto invoices (stablecoins USDT/USDC, BTC, ETH, TON) through a crypto payment gateway: CRYPTO_GATEWAY_KEY.
+ * Any deal currency: the amount is converted into the chosen coin at the exchange rate, fixed for 30 minutes.
  * Only for counterparties and countries where this is legal; the gateway does KYC/AML.
  */
 const crypto: PaymentProvider = {
   id: "crypto",
   kind: "crypto",
-  currencies: ["USD", "EUR"],
+  currencies: "any",
   enabled: () => !!process.env.CRYPTO_GATEWAY_KEY || paymentsSandbox(),
   sandbox: () => !process.env.CRYPTO_GATEWAY_KEY,
   async create(req) {
     const providerRef = ref("cry");
+    const q = req.crypto ?? { asset: "USDT-TRC20", coin: "USDT", network: "TRON (TRC-20)", amount: req.amount, rate: 1, source: "", validUntil: new Date(Date.now() + 30 * 60_000) };
     return {
       providerRef,
       status: "PENDING",
       instructions: {
-        asset: "USDT",
-        network: "TRON (TRC-20)",
+        asset: q.coin,
+        network: q.network,
         address: this.sandbox() ? "SANDBOX-ADDRESS-NOT-FOR-REAL-FUNDS" : "",
-        amount: `${req.amount.toFixed(2)} USDT`,
+        amount: `${q.amount} ${q.coin}`,
+        rate: q.coin === req.currency ? "" : `1 ${q.coin} = ${Number(q.rate.toPrecision(8))} ${req.currency}${q.source ? ` · ${q.source}` : ""}`,
+        validUntil: q.validUntil.toISOString(),
         reference: providerRef,
       },
     };

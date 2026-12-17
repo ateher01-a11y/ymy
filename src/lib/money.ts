@@ -1,3 +1,4 @@
+import { cryptoDecimals, isCrypto } from "@/lib/crypto-assets";
 import type { Prisma } from "@prisma/client";
 
 type Num = number | string | Prisma.Decimal;
@@ -16,6 +17,8 @@ export function convert(amount: Num, from: string, to: string, rates: Rates): nu
 
 export function formatMoney(amount: Num, currency: string, locale: string): string {
   const value = Number(amount);
+  // Crypto codes are not ISO 4217 (USDT has four letters): number, then the code.
+  if (isCrypto(currency)) return `${new Intl.NumberFormat(locale, { maximumFractionDigits: cryptoDecimals(currency, Math.abs(value)) }).format(value)} ${currency}`;
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,

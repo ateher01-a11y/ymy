@@ -513,7 +513,8 @@
       "productionAgreed": "Seller agreed to make the quantity above stock",
       "signed": "Contract signed electronically:",
       "shipped": "Delivery shipped:",
-      "deliveryAccepted": "Delivery accepted:"
+      "deliveryAccepted": "Delivery accepted:",
+      "paymentCancelled": "Payment cancelled (rate expired):"
     },
     "review": "Rate the other party",
     "reviewHint": "Ratings come only from closed deals, so they are hard to fake.",
@@ -529,13 +530,13 @@
     "rails": {
       "manual": "Bank transfer",
       "escrow": "Safe deal (escrow)",
-      "crypto": "Stablecoin (USDT/USDC)",
+      "crypto": "Cryptocurrency (USDT, USDC, BTC, ETH, TON)",
       "bank": "Bank API"
     },
     "railHints": {
       "manual": "Pay by invoice details; the seller confirms receipt.",
       "escrow": "Money is held and goes to the seller only after you accept the goods.",
-      "crypto": "Invoice in USDT/USDC via a licensed gateway, where legal.",
+      "crypto": "Invoice in the coin and network you choose, at the exchange rate fixed for 30 minutes; through a licensed gateway where this is legal.",
       "bank": "Direct payment from your business account."
     }
   },
@@ -764,7 +765,10 @@
       "seed": "starting data",
       "saved": "Saved.",
       "loaded": "Rates updated: {n} currencies.",
-      "failed": "Could not get rates from any source."
+      "failed": "Could not get rates from any source.",
+      "cryptoIntro": "Cryptocurrencies (USDT, USDC, BTC, ETH, TON, SOL, TRX, BNB) take their rates from a crypto exchange: Coinbase, then Binance or Kraken if it doesn't answer. Pages refresh them every {m} minutes; the conversion cost of a coin covers the exchange fee, spread and network fee.",
+      "cryptoLoaded": "Crypto rates updated: {n} coins ({src}).",
+      "cryptoFailed": "No crypto exchange answered; the last known rates stay."
     },
     "tariffs": {
       "title": "Import duties",
@@ -1813,7 +1817,9 @@
   "fx": {
     "currency": "Currency",
     "hint": "Price in your currency at the market rate plus conversion and transfer ({p}%)",
-    "rateLine": "Rate 1 {from} = {market} {to} (market) + {cost}% conversion and transfer ≈ {eff} {to}"
+    "rateLine": "Rate 1 {from} = {market} {to} (market) + {cost}% conversion and transfer ≈ {eff} {to}",
+    "fiat": "Currencies",
+    "crypto": "Cryptocurrencies"
   },
   "duty": {
     "dutyShort": "Duty {p}",
@@ -1919,7 +1925,8 @@
       "changed": "The deal changed meanwhile, try again.",
       "paidUseDispute": "Money was already paid to the seller: open a dispute to return it.",
       "notYourDispute": "Only the side that opened the dispute can withdraw it; otherwise the operator decides.",
-      "overpay": "This amount is above what is still due (payments on their way count)."
+      "overpay": "This amount is above what is still due (payments on their way count).",
+      "noRate": "There is no current exchange rate for this coin right now. Try again in a few minutes or choose another coin."
     },
     "shortage": "{name}: stock {stock} {unit}, the order is {short} {unit} more, this part comes from production.",
     "shortageBuyer": "The seller confirms the contract and the production time for this part.",
@@ -2003,7 +2010,21 @@
     "acceptDelivery": "Accept",
     "repeatOrder": "Repeat order",
     "payTerms": "Paying through the platform, you accept the platform rules: the safe deal, acceptance and the operator's fee.",
-    "repeatRfq": "Repeat the purchase"
+    "repeatRfq": "Repeat the purchase",
+    "payAsset": "Coin and network",
+    "payAssetHint": "The amount is converted into the coin at the exchange rate, which holds for {m} minutes. The network fee is paid by the sender.",
+    "quoteExpired": "The rate of this invoice has expired. Cancel it and create a new payment to get the current rate.",
+    "quoteCancel": "Cancel and get a new rate",
+    "ins": {
+      "asset": "Coin",
+      "network": "Network",
+      "address": "Address",
+      "amount": "Amount to send",
+      "rate": "Rate",
+      "validUntil": "Rate valid until",
+      "reference": "Payment reference",
+      "account": "Account"
+    }
   },
   "notifications": {
     "title": "Notifications",

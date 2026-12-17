@@ -485,7 +485,7 @@
     "rails": {
       "manual": "تحويل بنكي",
       "escrow": "صفقة آمنة (ضمان)",
-      "crypto": "عملة مستقرة (USDT/USDC)",
+      "crypto": "عملة مشفرة (USDT، USDC، BTC، ETH، TON)",
       "bank": "واجهة بنكية API"
     },
     "railHints": {
@@ -1762,7 +1762,9 @@
   "fx": {
     "currency": "العملة",
     "hint": "السعر بعملتك بسعر السوق مع التحويل والإرسال ({p}%)",
-    "rateLine": "السعر 1 {from} = {market} {to} (السوق) + {cost}% تحويل وإرسال ≈ {eff} {to}"
+    "rateLine": "السعر 1 {from} = {market} {to} (السوق) + {cost}% تحويل وإرسال ≈ {eff} {to}",
+    "fiat": "العملات",
+    "crypto": "العملات المشفرة"
   },
   "duty": {
     "dutyShort": "رسوم {p}",

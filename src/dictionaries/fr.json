@@ -485,7 +485,7 @@
     "rails": {
       "manual": "Virement bancaire",
       "escrow": "Transaction sécurisée (séquestre)",
-      "crypto": "Stablecoin (USDT/USDC)",
+      "crypto": "Cryptomonnaie (USDT, USDC, BTC, ETH, TON)",
       "bank": "API bancaire"
     },
     "railHints": {
@@ -1762,7 +1762,9 @@
   "fx": {
     "currency": "Devise",
     "hint": "Prix dans votre devise au cours du marché plus conversion et virement ({p} %)",
-    "rateLine": "Cours 1 {from} = {market} {to} (marché) + {cost} % conversion et virement ≈ {eff} {to}"
+    "rateLine": "Cours 1 {from} = {market} {to} (marché) + {cost} % conversion et virement ≈ {eff} {to}",
+    "fiat": "Devises",
+    "crypto": "Cryptomonnaies"
   },
   "duty": {
     "dutyShort": "Droit {p}",
