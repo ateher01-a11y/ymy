@@ -40,7 +40,7 @@ async function List({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       {items.length === 0 && <p className="text-sm text-muted">{n.empty}</p>}
       {items.map((i) => {
         const data = (i.data ?? {}) as Record<string, unknown>;
-        const text = (n.events[i.event as keyof typeof n.events] ?? i.event).replace("{status}", status(data.status));
+        const text = (n.events[i.event as keyof typeof n.events] ?? i.event).replace("{status}", status(data.status)).replace("{from}", String(data.from ?? ""));
         const body = (
           <div className={`border px-4 py-3 text-sm ${i.readAt ? "border-line bg-white" : "border-brand bg-tile-light"}`}>
             <div className="text-xs text-muted">{when.format(i.createdAt)}</div>
