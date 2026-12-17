@@ -2,8 +2,7 @@ import { z } from "zod";
 import { ApiError, authenticate, handle, invalid, readJson } from "@/lib/api/auth";
 import { db } from "@/lib/db";
 import { emit } from "@/lib/webhooks";
-
-const TRACKING = ["booked", "picked_up", "departed", "in_transit", "transshipment", "customs", "arrived", "delivered", "delayed"] as const;
+import { normRef, placeOf, TRACKING } from "@/lib/tracking";
 
 const trackingIn = z.object({
   status: z.enum(TRACKING),
@@ -28,6 +27,10 @@ export const POST = handle(async (request: Request, ctx: RouteContext<"/api/v1/d
   const t = parsed.data;
   const details = [t.status, t.location, t.container, t.eta ? `ETA ${t.eta.toISOString().slice(0, 10)}` : null, t.note].filter(Boolean).join(" · ");
   const event = await db.dealEvent.create({ data: { dealId: deal.id, note: `tracking|${details}` } });
+  const place = placeOf(t.location);
+  await db.trackingEvent.create({
+    data: { dealId: deal.id, ref: normRef(t.container ?? "") || `DEAL-${deal.id.slice(-6).toUpperCase()}`, status: t.status, location: t.location ?? null, lat: place?.lat ?? null, lon: place?.lon ?? null, eta: t.eta ?? null, note: t.note ?? null, source: carrier ? "carrier" : "api" },
+  });
   await emit([deal.buyerId, deal.sellerId], "tracking.updated", { dealId: deal.id, ...t, eta: t.eta?.toISOString() ?? null, at: event.createdAt });
   return Response.json({ data: { id: event.id, dealId: deal.id, ...t, at: event.createdAt } }, { status: 201 });
 });

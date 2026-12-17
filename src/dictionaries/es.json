@@ -485,7 +485,7 @@
     "rails": {
       "manual": "Transferencia bancaria",
       "escrow": "Operación segura (escrow)",
-      "crypto": "Stablecoin (USDT/USDC)",
+      "crypto": "Criptomoneda (USDT, USDC, BTC, ETH, TON)",
       "bank": "API bancaria"
     },
     "railHints": {
@@ -1762,7 +1762,9 @@
   "fx": {
     "currency": "Moneda",
     "hint": "Precio en su moneda al tipo de mercado más conversión y transferencia ({p} %)",
-    "rateLine": "Tipo 1 {from} = {market} {to} (mercado) + {cost} % conversión y transferencia ≈ {eff} {to}"
+    "rateLine": "Tipo 1 {from} = {market} {to} (mercado) + {cost} % conversión y transferencia ≈ {eff} {to}",
+    "fiat": "Monedas",
+    "crypto": "Criptomonedas"
   },
   "duty": {
     "dutyShort": "Arancel {p}",

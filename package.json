@@ -13,6 +13,7 @@
     "vercel-build": "sh scripts/vercel-build.sh"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "@prisma/client": "^6.19.3",
     "next": "16.5.2",
     "prisma": "^6.19.3",

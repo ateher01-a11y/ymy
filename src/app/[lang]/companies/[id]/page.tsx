@@ -12,6 +12,26 @@ import { ProductTile, TileGrid, Zagolovok } from "@/components/site/product-tile
 import { EmptyNote, Stars, flag } from "@/components/site/blocks";
 import { SupplierTerms, supplierBadges } from "@/components/site/supplier-terms";
 import { VerifiedBadge } from "@/components/cards";
+import { ContactButton } from "@/components/contact-button";
+import { LevelBadge, TrustPanel } from "@/components/site/trust";
+import { responseStats } from "@/lib/trust";
+import { setVerifyLevel } from "@/app/actions/showcase";
+import type { Metadata } from "next";
+import { clip, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbLd, companyLd } from "@/lib/structured-data";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/companies/[id]">): Promise<Metadata> {
+  const { lang, id } = await params;
+  if (!hasLocale(lang)) return {};
+  const [dict, c] = await Promise.all([getDictionary(lang), db.company.findUnique({ where: { id }, include: { _count: { select: { products: { where: { published: true } } } } } })]);
+  if (!c || c.blocked) return { robots: { index: false } };
+  const fill = (s: string) =>
+    s.replaceAll("{name}", c.name).replaceAll("{type}", dict.auth.types[c.type].toLowerCase()).replaceAll("{country}", countryName(c.country, lang)).replaceAll("{city}", c.city ? `, ${c.city}` : "")
+      .replaceAll("{products}", String(c._count.products)).replaceAll("{verified}", c.verified ? dict.seo.verified : "");
+  const own = clip(t(c.description, lang), 90);
+  return pageMeta({ lang, path: `/companies/${c.id}`, title: fill(dict.seo.company.title), description: `${fill(dict.seo.company.description)}${own ? ` ${own}` : ""}`, images: c.logoUrl ? [c.logoUrl] : [] });
+}
 
 // The company id is only known at request time, so the whole page streams inside <Suspense>.
 export default function CompanyPage({ params, searchParams }: PageProps<"/[lang]/companies/[id]">) {
@@ -85,6 +105,7 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
 
   return (
     <div className="space-y-10">
+      <JsonLd data={[companyLd(c, lang, { products: c.products.length, reviewCount: c.reviewsGot.length + productReviews._count, categories: cats.map((k) => k.name) }), breadcrumbLd([{ name: s.home, url: `/${lang}` }, { name: dict.site.suppliersTitle, url: `/${lang}/suppliers` }, { name: c.name, url: `/${lang}/companies/${c.id}` }])]} />
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{s.home}</Link> / <Link href={`/${lang}/suppliers`} className="hover:underline">{dict.site.suppliersTitle}</Link> / {c.name}
       </nav>
@@ -97,6 +118,7 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-[30px] leading-tight text-black">{c.name}</h1>
             {c.verified && <VerifiedBadge label={dict.account.verified} />}
+            <LevelBadge c={c} dict={dict} />
           </div>
           <div className="mt-1 text-muted">
             {dict.auth.types[c.type]} · {flag(c.country)} {[c.city, countryName(c.country, lang)].filter(Boolean).join(", ")}
@@ -111,6 +133,11 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
           {badges.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2" data-testid="supplier-badges">
               {badges.map((b) => <span key={b} className="border border-brand/30 bg-tile-light px-2.5 py-1 text-xs font-medium text-brand">{b}</span>)}
+            </div>
+          )}
+          {!user?.memberships.some((m) => m.companyId === c.id) && (
+            <div className="mt-4 max-w-md">
+              <ContactButton lang={lang} dict={dict} to={c.id} subject={c.name} contextType="COMPANY" contextId={c.id} label={isSeller ? dict.bx.chat.writeSupplier : dict.bx.chat.write} signedIn={!!user} compact />
             </div>
           )}
           {c.awards.length > 0 && (
@@ -130,6 +157,19 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
           {!user && <Link href={`/${lang}/register`} className="bg-brand px-6 py-2.5 text-white">{dict.site.register}</Link>}
         </div>
       )}
+
+      <section>
+        <Zagolovok title={dict.bx.trust.title} />
+        <TrustPanel c={c} lang={lang} dict={dict} stats={await responseStats(c.id)} />
+        {user?.isAdmin && (
+          <form action={setVerifyLevel} className="mt-3 flex items-center gap-2 text-sm" data-testid="admin-level">
+            <input type="hidden" name="lang" value={lang} /><input type="hidden" name="companyId" value={c.id} />
+            <span className="text-muted">{dict.bx.trust.admin.title}</span>
+            <select name="level" defaultValue={String(c.verifyLevel)} className="border border-line px-2 py-1">{[0, 1, 2, 3].map((n) => <option key={n} value={n}>{n}</option>)}</select>
+            <button className="border border-line px-3 py-1">{dict.bx.trust.admin.set}</button>
+          </form>
+        )}
+      </section>
 
       <div className="grid gap-10 lg:grid-cols-3">
         <div className="space-y-10 lg:col-span-2">

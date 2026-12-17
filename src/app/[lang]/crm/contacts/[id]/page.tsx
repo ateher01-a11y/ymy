@@ -41,7 +41,7 @@ async function Contact({ params }: { params: PageProps<"/[lang]/crm/contacts/[id
     db.membership.findMany({ where: { companyId: company.id }, include: { user: true } }),
     x.counterpartyId
       ? db.deal.findMany({
-          where: { OR: [{ buyerId: company.id, sellerId: x.counterpartyId }, { sellerId: company.id, buyerId: x.counterpartyId }] },
+          where: { OR: [{ buyerId: company.id, sellerId: x.counterpartyId }, { sellerId: company.id, buyerId: x.counterpartyId, approval: null }] },
           include: { rfq: true },
           orderBy: { createdAt: "desc" },
         })

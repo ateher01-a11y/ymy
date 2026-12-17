@@ -12,6 +12,15 @@ export const WEBHOOK_EVENTS = [
   "booking.requested", // carrier
   "booking.updated", // shipper: confirmed or declined
   "tracking.updated", // both sides of the deal
+  "message.received", // a new message in the messenger
+  "freight.tender", // carriers: a new transport competition on their lanes
+  "freight.bid", // shipper: a carrier offered a price
+  "freight.awarded", // carrier: your price won
+  "approval.requested", // company managers: an order waits for approval
+  "approval.decided", // the buyer who placed it: approved or rejected
+  "alert.price", // a watched product reached the target price
+  "alert.search", // new goods for a saved search
+  "finance.updated", // a finance application changed status
 ] as const;
 export type WebhookEvent = (typeof WEBHOOK_EVENTS)[number];
 
@@ -71,6 +80,9 @@ async function deliver(deliveryId: string, url: string, secret: string, event: s
 
 /** Where in the portal an event points: the deal, the lot or the transport offer. */
 function linkOf(data: Record<string, unknown>) {
+  if (typeof data.link === "string") return data.link;
+  if (typeof data.conversationId === "string") return `/messages/${data.conversationId}`;
+  if (typeof data.tenderId === "string") return `/freight/tenders/${data.tenderId}`;
   if (typeof data.dealId === "string") return `/deals/${data.dealId}`;
   if (typeof data.rfqId === "string") return `/rfq/${data.rfqId}`;
   if (typeof data.offerId === "string") return `/logistics/${data.offerId}`;
@@ -115,6 +127,15 @@ const MAIL_SUBJECTS: Partial<Record<WebhookEvent, string>> = {
   "booking.requested": "new space request / новая заявка на место",
   "booking.updated": "booking update / изменение по брони",
   "tracking.updated": "shipment tracking / отслеживание груза",
+  "message.received": "new message / новое сообщение",
+  "freight.tender": "new transport competition / новый конкурс на перевозку",
+  "freight.bid": "new transport price / новая цена перевозки",
+  "freight.awarded": "your transport price won / ваша цена перевозки выиграла",
+  "approval.requested": "order waits for approval / заказ ждёт согласования",
+  "approval.decided": "order approval decision / решение по согласованию заказа",
+  "alert.price": "price alert / цена снизилась",
+  "alert.search": "new goods for your search / новые товары по поиску",
+  "finance.updated": "finance application / заявка на финансирование",
 };
 
 /** Sends an event to every active endpoint of these companies that subscribed to it. */

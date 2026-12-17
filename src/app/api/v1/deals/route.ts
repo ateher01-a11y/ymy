@@ -10,7 +10,7 @@ export const GET = handle(async (request: Request) => {
   const { take, skip, limit, offset } = page(url);
   const status = url.searchParams.get("status");
   const where: Prisma.DealWhereInput = {
-    OR: [{ buyerId: me.companyId }, { sellerId: me.companyId }],
+    OR: [{ buyerId: me.companyId }, { sellerId: me.companyId, approval: null }],
     ...(status && status in DealStatus ? { status: status as DealStatus } : {}),
   };
   const [items, total] = await Promise.all([

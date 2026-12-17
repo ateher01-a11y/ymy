@@ -38,6 +38,7 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       <div className="border border-dashed border-line bg-tile-light p-10 text-center">
         <p className="text-lg text-muted">{c.empty}</p>
         <Link href={`/${lang}/catalog`} className="mt-4 inline-block bg-brand px-8 py-3 text-white hover:bg-[#003eff]">{c.toCatalog}</Link>
+        <p className="mt-4 text-sm"><Link href={`/${lang}/cart/quick`} className="text-brand hover:underline" data-testid="quick-link">{dict.bx.quick.link} →</Link></p>
       </div>
     );
   }
@@ -170,7 +171,9 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             </div>
           )}
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href={`/${lang}/cart/quick#lists`} className="px-2 text-sm text-brand hover:underline">{dict.bx.quick.lists}</Link>
+          <Link href={`/${lang}/finance`} className="px-2 text-sm text-brand hover:underline">{dict.bx.finance.cartLink}</Link>
           <button formAction={clearCart} className="px-4 py-3 text-sm text-muted hover:text-ymyred">{c.clear}</button>
           <button className="border border-brand bg-white px-6 py-3 text-brand hover:bg-brand hover:text-white">{c.recalc}</button>
           {blocked ? (

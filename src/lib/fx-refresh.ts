@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@prisma/client";
-import { DEFAULT_SPREADS, DISPLAY_CURRENCIES } from "./fx";
+import { DEFAULT_SPREADS, FIAT_CURRENCIES } from "./fx";
+import { isCrypto } from "./crypto-assets";
 
 type Source = { id: string; url: string; parse: (j: unknown) => Record<string, number> | null };
 /** Free market-rate feeds per 1 USD, tried in order. FX_API_URL overrides the first (tests, a paid feed). */
@@ -10,7 +11,7 @@ const SOURCES: Source[] = [
 
 export type FxRefresh = { ok: boolean; source?: string; updated: number; missing: string[]; error?: string };
 
-/** Pulls today's market rates and stores the display currencies (keeps manual conversion costs). */
+/** Pulls today's market rates and stores the fiat currencies (keeps manual conversion costs). */
 export async function refreshFx(db: PrismaClient, fetchImpl: typeof fetch = fetch): Promise<FxRefresh> {
   const sources = process.env.FX_API_URL ? [{ ...SOURCES[0], id: "custom", url: process.env.FX_API_URL }, ...SOURCES] : SOURCES;
   let lastError = "";
@@ -21,7 +22,8 @@ export async function refreshFx(db: PrismaClient, fetchImpl: typeof fetch = fetc
       const rates = s.parse(await res.json());
       if (!rates || !(rates.EUR > 0)) { lastError = `${s.id}: bad answer`; continue; }
       const existing = await db.currencyRate.findMany({ select: { quote: true } });
-      const wanted = [...new Set([...DISPLAY_CURRENCIES, ...existing.map((e) => e.quote)])];
+      // Coins have their own exchange feed (lib/crypto-rates); forex feeds don't quote them or quote them stale.
+      const wanted = [...new Set([...FIAT_CURRENCIES, ...existing.map((e) => e.quote)])].filter((q) => !isCrypto(q));
       const missing: string[] = [];
       let updated = 0;
       for (const q of wanted) {

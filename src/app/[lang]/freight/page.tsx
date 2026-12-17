@@ -10,6 +10,9 @@ import { CityOptions } from "@/components/site/landed";
 import { getRateCard } from "@/lib/rate-card";
 import { RATE_MODES } from "@/lib/rates";
 import { PageTitle } from "@/components/site/blocks";
+import { sectionMeta } from "@/lib/seo";
+
+export const generateMetadata = sectionMeta("/freight", (d) => d.seo.freight);
 
 const ICON: Record<FreightMode, string> = { ROAD: "🚚", RAIL: "🚆", SEA: "🚢", AIR: "✈️" };
 const MODES: FreightMode[] = ["SEA", "RAIL", "ROAD", "AIR"];
@@ -24,6 +27,13 @@ export default async function FreightPage({ params, searchParams }: PageProps<"/
     <div>
       <PageTitle>{dict.freight.title}</PageTitle>
       <p className="-mt-4 mb-6 max-w-3xl text-muted">{dict.freight.subtitle}</p>
+      <div className="mb-6 flex flex-wrap gap-2 text-sm" data-testid="freight-links">
+        <Link href={`/${lang}/freight/tenders`} className="bg-brand px-4 py-2 text-white">{dict.bx.ft.menu}</Link>
+        <Link href={`/${lang}/schedules`} className="border border-brand px-4 py-2 text-brand">{dict.bx.sched.menu}</Link>
+        <Link href={`/${lang}/freight/index`} className="border border-brand px-4 py-2 text-brand">{dict.bx.index.menu}</Link>
+        <Link href={`/${lang}/track`} className="border border-brand px-4 py-2 text-brand">{dict.bx.track.menu}</Link>
+        <Link href={`/${lang}/tools`} className="border border-brand px-4 py-2 text-brand">{dict.bx.tools.title}</Link>
+      </div>
       <Suspense fallback={<div className="h-96" />}>
         <Freight lang={lang} dict={dict} searchParams={searchParams} />
       </Suspense>

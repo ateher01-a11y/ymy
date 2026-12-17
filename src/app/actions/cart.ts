@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { needsApproval } from "@/lib/approvals";
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
@@ -118,19 +119,25 @@ export async function checkout(_prev: CheckoutState, fd: FormData): Promise<Chec
   }
 
   const created: string[] = [];
+  const member = user.memberships[0];
+  let waiting = 0;
   for (const g of groups) {
     const v = parsed.get(g.key)!;
     // One deal per delivery term: an order mixing FOB and EXW lines is two contracts.
     const byTerm = new Map<string, typeof g.rows>();
     for (const r of g.rows) byTerm.set(String(r.incoterm), [...(byTerm.get(String(r.incoterm)) ?? []), r]);
     for (const [incoterm, rows] of byTerm) {
+      const goods = Math.round(rows.reduce((a, r) => a + r.total, 0) * 100) / 100;
+      // Corporate buying: a member's order over the limit waits for the company's manager before the seller sees it.
+      const approval = needsApproval({ role: member.role, spendLimit: member.spendLimit, approvalLimit: buyer.approvalLimit, budgetCurrency: buyer.budgetCurrency }, goods, g.currency, rates) ? "PENDING" : null;
       const deal = await db.deal.create({
         data: {
           buyer: { connect: { id: buyer.id } },
           seller: { connect: { id: g.company.id } },
           currency: g.currency,
           incoterm: incoterm as Prisma.DealCreateInput["incoterm"],
-          goodsTotal: Math.round(rows.reduce((a, r) => a + r.total, 0) * 100) / 100,
+          goodsTotal: goods,
+          approval,
           deliveryMethod: v.delivery,
           deliveryAddress: v.delivery === "PICKUP" ? null : address,
           deliveryDate: v.date ? new Date(v.date) : null,
@@ -151,6 +158,11 @@ export async function checkout(_prev: CheckoutState, fd: FormData): Promise<Chec
         },
       });
       created.push(deal.id);
+      if (approval) {
+        waiting++;
+        await emit([buyer.id], "approval.requested", { dealId: deal.id, link: "/account/spend#approvals" });
+        continue;
+      }
       await touchCrmSafe(buyer.id, deal.sellerId, "deal", "NEGOTIATION", `ordered|${deal.id.slice(-6)}`);
       await touchCrmSafe(deal.sellerId, buyer.id, "deal", "NEGOTIATION", `order|${deal.id.slice(-6)}`);
       await emit([buyer.id, deal.sellerId], "deal.status_changed", { dealId: deal.id, status: deal.status });
@@ -158,7 +170,7 @@ export async function checkout(_prev: CheckoutState, fd: FormData): Promise<Chec
   }
   await db.cartItem.deleteMany({ where: { id: { in: lines.map((l) => l.id) } } });
   refresh();
-  redirect(created.length === 1 ? `/${lang}/deals/${created[0]}` : `/${lang}/account/deals?ordered=${created.length}`);
+  redirect(created.length === 1 ? `/${lang}/deals/${created[0]}${waiting ? "?approval=1" : ""}` : `/${lang}/account/deals?ordered=${created.length}${waiting ? `&approval=${waiting}` : ""}`);
 }
 
 /** Repeat an order: the deal's catalog positions go back into the buyer's cart with the same quantities and terms. */

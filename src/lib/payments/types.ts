@@ -8,7 +8,11 @@ export type PaymentRequest = {
   currency: string;
   payerCompany: string;
   payeeCompany: string;
+  /** Crypto: the coin and network the payer chose and the amount in that coin at a rate fixed for 30 minutes. */
+  crypto?: CryptoQuote;
 };
+
+export type CryptoQuote = { asset: string; coin: string; network: string; amount: number; rate: number; source: string; validUntil: Date };
 
 /** Shown to the payer: bank details, a crypto address, or a checkout link. */
 export type Instructions = Record<string, string>;

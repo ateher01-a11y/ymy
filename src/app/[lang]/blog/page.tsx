@@ -5,6 +5,9 @@ import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i1
 import { getPosts } from "@/lib/content";
 import { PostCard } from "@/components/site/post-card";
 import { EmptyNote, PageTitle } from "@/components/site/blocks";
+import { sectionMeta } from "@/lib/seo";
+
+export const generateMetadata = sectionMeta("/blog", (d) => d.seo.blog);
 
 export default async function BlogPage({ params, searchParams }: PageProps<"/[lang]/blog">) {
   const { lang } = await params;

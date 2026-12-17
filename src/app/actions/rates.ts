@@ -69,14 +69,14 @@ export async function refreshTradeStats(fd: FormData) {
   redirect(`/${lang}/admin?tab=stats&done=${r.ok ? `ok${r.headings}-${r.rows}` : r.error === "http" ? `http${r.status}` : r.error}`);
 }
 
-/** Admin → Currencies: pull market rates now. */
+/** Admin → Currencies: pull forex and crypto exchange rates now. */
 export async function refreshRates(fd: FormData) {
   const lang = langOf(fd);
   await requireAdmin(lang);
-  const { refreshFx } = await import("@/lib/fx-refresh");
-  const r = await refreshFx(db);
+  const [{ refreshFx }, { refreshCrypto }] = await Promise.all([import("@/lib/fx-refresh"), import("@/lib/crypto-rates")]);
+  const [r, c] = await Promise.all([refreshFx(db), refreshCrypto(db)]);
   revalidatePath(`/${lang}`, "layout");
-  redirect(`/${lang}/admin?tab=currencies&done=${r.ok ? `ok${r.updated}` : "fail"}`);
+  redirect(`/${lang}/admin?tab=currencies&done=${r.ok ? `ok${r.updated}` : "fail"}&crypto=${encodeURIComponent(c.ok ? `ok:${c.updated}:${c.source}` : "fail")}`);
 }
 
 /** Admin → Currencies: conversion and transfer cost per currency, percent (fields spread.<CODE>). */

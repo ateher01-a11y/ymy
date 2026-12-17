@@ -15,5 +15,6 @@ export const site = {
     pt: "Marketplace B2B global para indústria, comércio e logística",
   } as Record<string, string>,
   defaultCurrency: "USD",
-  currencies: ["USD", "EUR", "CNY", "TRY", "AED", "INR", "RUB"],
+  // Prices, lots and bids; USDT and USDC are stablecoins (1 coin ≈ 1 USD), rates from a crypto exchange.
+  currencies: ["USD", "EUR", "CNY", "TRY", "AED", "INR", "RUB", "USDT", "USDC"],
 } as const;

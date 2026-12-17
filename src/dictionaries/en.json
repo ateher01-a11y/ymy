@@ -513,7 +513,13 @@
       "productionAgreed": "Seller agreed to make the quantity above stock",
       "signed": "Contract signed electronically:",
       "shipped": "Delivery shipped:",
-      "deliveryAccepted": "Delivery accepted:"
+      "deliveryAccepted": "Delivery accepted:",
+      "paymentCancelled": "Payment cancelled (rate expired):",
+      "approved": "Order approved by the manager",
+      "approvalRejected": "Order rejected by the manager",
+      "insured": "Cargo insured:",
+      "freightAwarded": "Transport competition winner:",
+      "freightTender": "Transport competition started:"
     },
     "review": "Rate the other party",
     "reviewHint": "Ratings come only from closed deals, so they are hard to fake.",
@@ -529,13 +535,13 @@
     "rails": {
       "manual": "Bank transfer",
       "escrow": "Safe deal (escrow)",
-      "crypto": "Stablecoin (USDT/USDC)",
+      "crypto": "Cryptocurrency (USDT, USDC, BTC, ETH, TON)",
       "bank": "Bank API"
     },
     "railHints": {
       "manual": "Pay by invoice details; the seller confirms receipt.",
       "escrow": "Money is held and goes to the seller only after you accept the goods.",
-      "crypto": "Invoice in USDT/USDC via a licensed gateway, where legal.",
+      "crypto": "Invoice in the coin and network you choose, at the exchange rate fixed for 30 minutes; through a licensed gateway where this is legal.",
       "bank": "Direct payment from your business account."
     }
   },
@@ -764,7 +770,10 @@
       "seed": "starting data",
       "saved": "Saved.",
       "loaded": "Rates updated: {n} currencies.",
-      "failed": "Could not get rates from any source."
+      "failed": "Could not get rates from any source.",
+      "cryptoIntro": "Cryptocurrencies (USDT, USDC, BTC, ETH, TON, SOL, TRX, BNB) take their rates from a crypto exchange: Coinbase, then Binance or Kraken if it doesn't answer. Pages refresh them every {m} minutes; the conversion cost of a coin covers the exchange fee, spread and network fee.",
+      "cryptoLoaded": "Crypto rates updated: {n} coins ({src}).",
+      "cryptoFailed": "No crypto exchange answered; the last known rates stay."
     },
     "tariffs": {
       "title": "Import duties",
@@ -1813,7 +1822,9 @@
   "fx": {
     "currency": "Currency",
     "hint": "Price in your currency at the market rate plus conversion and transfer ({p}%)",
-    "rateLine": "Rate 1 {from} = {market} {to} (market) + {cost}% conversion and transfer ≈ {eff} {to}"
+    "rateLine": "Rate 1 {from} = {market} {to} (market) + {cost}% conversion and transfer ≈ {eff} {to}",
+    "fiat": "Currencies",
+    "crypto": "Cryptocurrencies"
   },
   "duty": {
     "dutyShort": "Duty {p}",
@@ -1919,7 +1930,8 @@
       "changed": "The deal changed meanwhile, try again.",
       "paidUseDispute": "Money was already paid to the seller: open a dispute to return it.",
       "notYourDispute": "Only the side that opened the dispute can withdraw it; otherwise the operator decides.",
-      "overpay": "This amount is above what is still due (payments on their way count)."
+      "overpay": "This amount is above what is still due (payments on their way count).",
+      "noRate": "There is no current exchange rate for this coin right now. Try again in a few minutes or choose another coin."
     },
     "shortage": "{name}: stock {stock} {unit}, the order is {short} {unit} more, this part comes from production.",
     "shortageBuyer": "The seller confirms the contract and the production time for this part.",
@@ -2003,7 +2015,21 @@
     "acceptDelivery": "Accept",
     "repeatOrder": "Repeat order",
     "payTerms": "Paying through the platform, you accept the platform rules: the safe deal, acceptance and the operator's fee.",
-    "repeatRfq": "Repeat the purchase"
+    "repeatRfq": "Repeat the purchase",
+    "payAsset": "Coin and network",
+    "payAssetHint": "The amount is converted into the coin at the exchange rate, which holds for {m} minutes. The network fee is paid by the sender.",
+    "quoteExpired": "The rate of this invoice has expired. Cancel it and create a new payment to get the current rate.",
+    "quoteCancel": "Cancel and get a new rate",
+    "ins": {
+      "asset": "Coin",
+      "network": "Network",
+      "address": "Address",
+      "amount": "Amount to send",
+      "rate": "Rate",
+      "validUntil": "Rate valid until",
+      "reference": "Payment reference",
+      "account": "Account"
+    }
   },
   "notifications": {
     "title": "Notifications",
@@ -2016,7 +2042,16 @@
       "payment.updated": "Payment: {status}",
       "booking.requested": "New request for space on your trip",
       "booking.updated": "Your booking: {status}",
-      "tracking.updated": "Shipment tracking updated"
+      "tracking.updated": "Shipment tracking updated",
+      "message.received": "New message from {from}",
+      "freight.tender": "New transport competition on your lanes",
+      "freight.bid": "New price for your transport competition",
+      "freight.awarded": "Your transport price won",
+      "approval.requested": "An order waits for your approval",
+      "approval.decided": "Your order: {status}",
+      "alert.price": "Price alert: a watched product reached your price",
+      "alert.search": "New goods for your saved search",
+      "finance.updated": "Finance application: {status}"
     }
   },
   "adminFinance": {
@@ -2306,6 +2341,1011 @@
           }
         ]
       }
+    }
+  },
+  "seo": {
+    "home": {
+      "title": "Global B2B wholesale marketplace: industry, trade, logistics",
+      "description": "YMY connects manufacturers, suppliers, buyers and carriers across borders: wholesale prices by volume, the full delivered price to your city with freight and duties, tenders, safe deals and freight search."
+    },
+    "catalog": {
+      "title": "Wholesale catalog: industrial goods from manufacturers",
+      "description": "Wholesale goods from manufacturers and suppliers of many countries: metals, chemicals, machinery, building materials, energy, agro. Prices by volume, minimum order, stock, capacity and delivered price to your city."
+    },
+    "suppliers": {
+      "title": "Manufacturers and suppliers",
+      "description": "Verified manufacturers, distributors and trading companies with ratings from completed deals, terms of work, payment methods and delivery regions."
+    },
+    "brands": {
+      "title": "Brands",
+      "description": "Brands of goods sold wholesale on YMY, with their manufacturers and prices."
+    },
+    "rfq": {
+      "title": "Tenders and purchase requests",
+      "description": "Open purchase tenders and reverse auctions: buyers post volume and destination, suppliers offer price, Incoterms, delivery and payment terms."
+    },
+    "logistics": {
+      "title": "Freight routes and free capacity",
+      "description": "Routes and free space from shipping lines, rail operators, airlines, trucking companies, ports and terminals; hot trips and space booking."
+    },
+    "freight": {
+      "title": "Freight search: compare sea, rail, road and air",
+      "description": "Compare door-to-door delivery options for your cargo by price and transit time: sea, rail, road, air and multimodal routes with transshipment."
+    },
+    "exchanges": {
+      "title": "World commodity prices",
+      "description": "World exchange and benchmark prices of commodities compared with sellers' prices on YMY."
+    },
+    "blog": {
+      "title": "News and articles",
+      "description": "News of the marketplace and articles on wholesale, cross-border trade, logistics, customs and trade finance."
+    },
+    "faq": {
+      "title": "Questions and answers",
+      "description": "Answers about buying and selling on YMY: registration, verification, safe deal, delivery, customs duties, commission and tenders."
+    },
+    "hits": {
+      "title": "Best sellers",
+      "description": "Most ordered wholesale goods on YMY."
+    },
+    "novelties": {
+      "title": "New arrivals",
+      "description": "New wholesale goods from manufacturers and suppliers on YMY."
+    },
+    "promos": {
+      "title": "Promotions and discounts",
+      "description": "Wholesale goods on promotion with discounts from manufacturers and suppliers."
+    },
+    "developers": {
+      "title": "API and MCP for developers and AI agents",
+      "description": "Open REST API, OpenAPI 3.1 description, webhooks and an MCP server for AI agents: search goods, delivered prices, tenders and orders with company keys and limits."
+    },
+    "assistant": {
+      "title": "AI purchasing assistant",
+      "description": "Describe what you need in plain words — product, volume, city, date — and get offers from all suppliers ranked by full delivered price, with a ready tender draft."
+    },
+    "product": {
+      "title": "{name}: wholesale price from {price}",
+      "description": "{name} wholesale from {supplier}, {country}. Price from {price} per {unit}, minimum order {moq} {unit}, {incoterms}. Delivered price to your city with freight and duties."
+    },
+    "company": {
+      "title": "{name}: {type}, {country}",
+      "description": "{name} — {type} from {country}{city}. {products} products wholesale{verified}. Terms of work, prices, delivery and reviews on YMY."
+    },
+    "tender": {
+      "title": "Tender: {title}, {qty} {unit} to {dest}",
+      "description": "Purchase tender: {title}, {qty} {unit}, delivery to {dest}. Open until {closes}. Suppliers send price, Incoterms, delivery and payment terms."
+    },
+    "verified": ", verified by the platform"
+  },
+  "assistant": {
+    "menu": "AI assistant",
+    "title": "AI purchasing assistant",
+    "lead": "Write what you need in your own words: product, volume, city and date. The assistant finds offers from all suppliers, prices each for your volume and delivers it to your city with freight, duties and trade costs, and ranks them by the full price.",
+    "placeholder": "For example: need 500 t of rebar to Kazan by March",
+    "ask": "Find offers",
+    "examples": "Examples",
+    "ex": [
+      "500 t of rebar A500C to Kazan by March",
+      "2 000 pcs of steel pipes to Hamburg in 2 months",
+      "20 000 t of wheat to Novorossiysk by 15.04",
+      "300 t of cement to Moscow"
+    ],
+    "understood": "Understood",
+    "product": "Product",
+    "qty": "Volume",
+    "city": "Delivery to",
+    "deadline": "Needed by",
+    "notGiven": "not given",
+    "noCity": "Name the delivery city to see the full delivered price.",
+    "found": "{n} offers, best full price first",
+    "none": "No matching offers yet. Post a tender: suppliers will send their prices.",
+    "colOffer": "Offer",
+    "colPrice": "Price",
+    "colLot": "Your lot",
+    "colDelivery": "Delivery and costs",
+    "colTotal": "Total delivered",
+    "colReady": "Ready by",
+    "perUnit": "per {unit}",
+    "inDays": "≈ {n} days",
+    "meets": "in time",
+    "late": "later than needed",
+    "belowMoq": "minimum order {moq} {unit}",
+    "toCart": "To cart",
+    "open": "Open",
+    "rfq": "Post a tender with these terms",
+    "rfqHint": "Suppliers who are not in the catalog yet will also be able to offer.",
+    "estimate": "Delivered totals are estimates: freight by reference rates or carrier offers, duties by tariff, port, bank and document costs by the operator's tariffs. Import VAT is shown apart (usually recoverable).",
+    "agentsTitle": "Use your own AI",
+    "agentsText": "Connect Claude, ChatGPT, Cursor or any MCP client to the portal: it will search, compare delivered prices and prepare orders for you.",
+    "mcp": "MCP server address",
+    "more": "How to connect and set limits →",
+    "readBy": {
+      "rules": "read by rules",
+      "model": "read by AI"
+    }
+  },
+  "agents": {
+    "title": "AI agents",
+    "subtitle": "Let AI agents (Claude, ChatGPT, your own bots) work for the company: search, compare, prepare orders and tenders. You set what an agent may do and how much it may spend; above that, a person confirms. Paying and signing are always done by a person.",
+    "connect": "How to connect",
+    "connectText": "Add the MCP server in your AI client. Search and prices work without a key; to order for the company, add the key in the Authorization header.",
+    "newKey": "New agent key",
+    "keyName": "Agent name",
+    "keyNamePh": "Claude for purchasing",
+    "level": "What the agent may do",
+    "levelRead": "Only read: search, prices, delivery, its company's orders",
+    "levelOrder": "Prepare orders and tenders for the company",
+    "maxOrder": "Limit per order or tender, USD",
+    "maxOrderHint": "Empty: every order waits for a person's confirmation.",
+    "daily": "Limit per day, USD",
+    "dailyHint": "Empty: no daily limit.",
+    "create": "Create key",
+    "keyOnce": "Copy the key now, it is shown once:",
+    "keys": "Agent keys",
+    "noKeys": "No agent keys yet.",
+    "perOrder": "per order",
+    "perDay": "per day",
+    "noLimit": "every order is confirmed by a person",
+    "readOnly": "read only",
+    "canOrder": "may prepare orders",
+    "save": "Save limits",
+    "revoke": "Revoke",
+    "revoked": "revoked",
+    "lastUsed": "last used",
+    "pending": "Waiting for your confirmation",
+    "noPending": "Nothing is waiting.",
+    "approve": "Confirm",
+    "reject": "Reject",
+    "journal": "Journal of agent actions",
+    "noJournal": "Agents have not done anything yet.",
+    "when": "When",
+    "agent": "Agent",
+    "action": "Action",
+    "amount": "Amount",
+    "status": "Status",
+    "statuses": {
+      "DONE": "done",
+      "PENDING": "waiting",
+      "APPROVED": "confirmed",
+      "REJECTED": "rejected",
+      "FAILED": "failed",
+      "DENIED": "denied"
+    },
+    "reasons": {
+      "no_limit": "no limit set",
+      "over_order_limit": "above the order limit",
+      "over_daily_limit": "above the daily limit",
+      "scope": "no permission"
+    },
+    "tools": {
+      "create_rfq": "tender",
+      "place_order": "order",
+      "find_best_offers": "offer search",
+      "search_products": "catalog search",
+      "get_product": "product",
+      "get_supplier": "supplier",
+      "list_tenders": "tenders",
+      "list_my_orders": "my orders",
+      "get_account": "account",
+      "get_action_status": "action status",
+      "list_categories": "categories",
+      "list_cities": "cities"
+    },
+    "errors": {
+      "invalid": "Check the fields.",
+      "notAllowed": "Only the company owner or an admin manages agent keys."
+    },
+    "rules": "Rules: an agent never pays and never signs; bids in tenders are sent by people; every call with a key is in the journal; a key can be revoked at once.",
+    "devTitle": "AI agents and MCP",
+    "devText": "The portal is an MCP server (Streamable HTTP). Search, delivered prices, suppliers and tenders need no key. Orders and tenders need a company agent key with the order permission and work within its money limits; above them they wait for a person in Account → AI agents. Agents never pay or sign. The same tools are a REST API: POST /api/v1/agent/tools/{name}.",
+    "devTools": "Tools",
+    "devPublic": "no key",
+    "devKey": "company key",
+    "devOrder": "key with order permission",
+    "devFiles": "For AI search: /llms.txt, /llms-full.txt, Markdown copies of pages (/md/… or Accept: text/markdown), schema.org markup on every product, supplier, tender and FAQ."
+  },
+  "bx": {
+    "compare": {
+      "title": "Compare",
+      "add": "Compare",
+      "inCompare": "In comparison",
+      "empty": "Nothing to compare yet: press “Compare” on up to four products.",
+      "clear": "Clear",
+      "remove": "remove",
+      "price": "Price at minimum order",
+      "tiers": "Volume prices",
+      "supplier": "Supplier",
+      "origin": "Country of origin",
+      "stock": "In stock",
+      "capacity": "Capacity per month",
+      "incoterms": "Incoterms",
+      "hs": "HS code",
+      "rating": "Rating",
+      "certs": "Certificates",
+      "seen": "Recently viewed"
+    },
+    "alerts": {
+      "title": "Saved searches and price alerts",
+      "intro": "YMY checks every day and notifies you (in the account, by email and webhook) about new goods for your searches and prices that reached your target.",
+      "menu": "Saved searches and price alerts",
+      "saveSearch": "Save search",
+      "priceAlert": "Tell me when the price drops",
+      "target": "Target price",
+      "notify": "Notify me",
+      "loginNotify": "Sign in and notify",
+      "alertSaved": "Alert saved. We will notify you when the price is at or below the target.",
+      "alertBad": "Enter a price above zero.",
+      "alertHint": "The price at the minimum order, promotions included, is checked daily.",
+      "searches": "Saved searches",
+      "searchesHint": "Catalog filters; you get a notification when new goods match.",
+      "noSearches": "No saved searches. Set catalog filters and press “Save search”.",
+      "found": "{n} goods now",
+      "prices": "Price alerts",
+      "pricesHint": "Fire once when the price reaches the target; save again on the product to re-arm.",
+      "noPrices": "No price alerts. Open a product and press “Tell me when the price drops”.",
+      "targetLine": "target {target}, now {now}",
+      "fired": "reached",
+      "del": "Delete"
+    },
+    "chat": {
+      "title": "Messages",
+      "write": "Write a message",
+      "writeSupplier": "Write to the supplier",
+      "writeCarrier": "Write to the carrier",
+      "writeBuyer": "Ask the buyer",
+      "placeholder": "Your message…",
+      "hint": "The message goes to the company's messenger; the reply arrives in Messages and by notification.",
+      "send": "Send",
+      "empty": "No conversations yet. Write to a supplier from a product page, a company page or a tender.",
+      "noMessages": "No messages yet.",
+      "translate": "Translate",
+      "translated": "Translation",
+      "translateExternal": "Translate in Google Translate ↗",
+      "autoNote": "Messages in another language can be translated with one click.",
+      "noAutoNote": "Built-in translation turns on when the operator adds a model key (ANTHROPIC_API_KEY); until then the link opens Google Translate.",
+      "about": {
+        "PRODUCT": "Product",
+        "RFQ": "Tender",
+        "OFFER": "Transport offer",
+        "COMPANY": "Company",
+        "DEAL": "Deal",
+        "FREIGHT": "Transport competition"
+      },
+      "menu": "Messages"
+    },
+    "check": {
+      "title": "Counterparty check",
+      "intro": "Dossier of a company before a deal: registration, verification level, deals, disputes and payment discipline on YMY, sanctions screening and links to official registers.",
+      "placeholder": "Company name or registration number (INN, VAT, BIN…)",
+      "go": "Check",
+      "notFound": "No company found on YMY. Check it in the official registers below.",
+      "profile": "Company page",
+      "attention": "Pay attention:",
+      "noFlags": "No warning signs in the platform data.",
+      "flags": {
+        "unverified": "Registration documents are not verified by YMY.",
+        "young": "On the platform for only {d} days.",
+        "disputes": "Disputes in deals: {n}.",
+        "sanctions": "Possible match in sanctions lists: check below.",
+        "demo": "Demo company: test data, not a real business."
+      },
+      "registration": "Registration",
+      "country": "Country, city",
+      "regNumber": "Registration number",
+      "type": "Type",
+      "website": "Website",
+      "since": "On YMY since",
+      "level": "Verification level",
+      "audit": "Factory audit",
+      "report": "report",
+      "activity": "Activity on YMY",
+      "dealsSeller": "Deals as seller",
+      "closed": "completed",
+      "dealsBuyer": "Deals as buyer",
+      "paidShare": "Paid deals as buyer",
+      "disputes": "Deals with a dispute",
+      "cancelled": "Cancelled in 12 months",
+      "reviews": "Reviews",
+      "response": "Answers in messenger (share, median time)",
+      "products": "Products",
+      "loginHint": "to see deals, disputes and payment discipline.",
+      "sanctions": "Sanctions screening",
+      "sanctionsManual": "Automatic screening is not connected yet (needs an OpenSanctions key). Check the name in the lists below.",
+      "sanctionsClear": "No matches in OpenSanctions lists.",
+      "external": "Official registers and lists",
+      "externalHint": "Open in a new tab; the search is done on the register's own site.",
+      "disclaimer": "The dossier shows data from YMY and public sources; it is not a legal opinion. Check contracts and documents yourself before paying.",
+      "menu": "Counterparty check"
+    },
+    "corp": {
+      "waiting": "This order waits for approval by your company's manager; the seller does not see it yet.",
+      "rejectedBanner": "Your company's manager rejected this order; it is cancelled.",
+      "spendTitle": "Spend and approvals",
+      "spendIntro": "What the company buys: by month, by person and by supplier, against the monthly budget; orders waiting for approval.",
+      "thisMonth": "Spent this month",
+      "budget": "Monthly budget",
+      "over": "Over budget by {v}",
+      "left": "{v} left",
+      "noBudget": "No budget set.",
+      "setRules": "Set buying rules",
+      "year": "Last 12 months",
+      "deals": "{n} orders",
+      "approvals": "Waiting for approval",
+      "noApprovals": "Nothing waits for approval.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "waitingShort": "waits for a manager",
+      "byMonth": "Spend by month",
+      "byPerson": "By person",
+      "bySeller": "By supplier",
+      "noData": "No orders yet.",
+      "note": "Amounts are converted to {cur} at today's rate and include agreed delivery, duties and other deal costs. Cancelled and unapproved orders are not counted.",
+      "rulesTitle": "Buying rules",
+      "rulesHint": "Orders by members (not owners or admins) above the limit wait for a manager's approval before the seller sees them. A personal limit replaces the company limit for that person.",
+      "approvalLimit": "Approval needed above",
+      "currency": "Budget currency",
+      "save": "Save",
+      "personalLimit": "Personal limit",
+      "menu": "Spend and approvals"
+    },
+    "docs": {
+      "title": "Trade documents",
+      "hint": "Built from the deal data: open, check and save as PDF (Print → Save as PDF).",
+      "kinds": {
+        "contract": "Sales contract",
+        "proforma": "Proforma invoice",
+        "invoice": "Commercial invoice",
+        "packing": "Packing list",
+        "spec": "Specification"
+      },
+      "prefix": {
+        "contract": "C",
+        "proforma": "PI",
+        "invoice": "INV",
+        "packing": "PL",
+        "spec": "SP"
+      },
+      "print": "Print / save PDF",
+      "printHint": "In the print window choose “Save as PDF”. The header and buttons are not printed.",
+      "platform": "B2B trade platform",
+      "dealRef": "Deal",
+      "shipper": "Shipper / exporter",
+      "consignee": "Consignee / importer",
+      "seller": "Seller",
+      "buyer": "Buyer",
+      "reg": "Reg. No.",
+      "terms": "Delivery terms",
+      "payment": "Payment",
+      "currency": "Currency",
+      "transport": "Transport",
+      "ref": "Container / B/L",
+      "address": "Delivery address",
+      "goods": "Description of goods",
+      "hs": "HS code",
+      "origin": "Origin",
+      "qty": "Quantity",
+      "price": "Unit price",
+      "sum": "Amount",
+      "net": "Net, kg",
+      "gross": "Gross, kg",
+      "volume": "Volume, m³",
+      "goodsTotal": "Total goods",
+      "toPay": "Total to pay",
+      "totalPack": "Total",
+      "grossNote": "Gross weight is net + 5% packing unless the seller enters the actual figure on the deal.",
+      "proformaNote": "The proforma invoice is issued for advance payment and customs pre-clearance; it is not a tax document.",
+      "invoiceNote": "We certify that this invoice is true and correct and that the goods are of {origin} origin unless stated otherwise above.",
+      "byAgreement": "by agreement of the parties",
+      "signHere": "signature / stamp",
+      "eSigned": "Signed electronically on YMY by {name}, {date}",
+      "disclaimer": "Template generated by YMY from the deal data. Check it against the laws that apply to your deal; the operator's lawyer has not yet reviewed these templates.",
+      "c": {
+        "subject": "Subject.",
+        "subjectText": "The Seller sells and the Buyer buys the goods listed in Specification {spec}, which is an integral part of this contract.",
+        "price": "Price and total.",
+        "priceText": "The total contract value is {total} ({currency}) on {incoterm} terms.",
+        "payment": "Payment.",
+        "paymentText": "Payments go through the YMY deal; bank charges are split as agreed in the deal.",
+        "delivery": "Delivery.",
+        "deliveryText": "Delivery on {incoterm} terms by {date} to {address}. Risk passes as defined by the Incoterms rule.",
+        "acceptance": "Acceptance and claims.",
+        "acceptanceText": "The Buyer accepts the goods by quantity and quality on arrival; claims are filed within {days} days with supporting documents.",
+        "force": "Force majeure.",
+        "forceText": "The parties are released from liability for failure caused by circumstances beyond their control, proved by a chamber of commerce certificate.",
+        "disputes": "Disputes.",
+        "disputesText": "Disputes are settled by negotiation, then by {forum}.",
+        "final": "Final provisions.",
+        "finalText": "The contract is concluded electronically on YMY; the electronic signatures of the parties and the terms hash below identify the agreed text."
+      },
+      "block": "Generate documents",
+      "open": "Open"
+    },
+    "finance": {
+      "title": "Trade finance",
+      "intro": "Deferred payment for buyers, early payment for exporters, letters of credit and guarantees. Apply once; the platform passes the application with your YMY deal history to partner banks and factoring companies.",
+      "kinds": {
+        "DEFERRED": {
+          "title": "Deferred payment",
+          "text": "Buy now, pay in 30–90 days. The supplier gets paid on time by the financing partner.",
+          "who": "For buyers"
+        },
+        "FACTORING": {
+          "title": "Export factoring",
+          "text": "Get up to 90% of the invoice right after shipment instead of waiting for the buyer's deferred payment.",
+          "who": "For suppliers and exporters"
+        },
+        "LC": {
+          "title": "Letter of credit",
+          "text": "The bank pays the seller against shipping documents: safe for both sides in a first deal.",
+          "who": "For buyers and sellers"
+        },
+        "GUARANTEE": {
+          "title": "Bank guarantee",
+          "text": "Advance payment, performance or tender guarantee issued online.",
+          "who": "For suppliers and tender participants"
+        },
+        "FREIGHT": {
+          "title": "Freight financing",
+          "text": "Pay the carrier now and settle freight later, together with the goods.",
+          "who": "For shippers and carriers"
+        }
+      },
+      "partners": "Partner banks, factoring companies and insurers are being connected. Until then the platform team reviews every application and answers within two working days.",
+      "apply": "Apply",
+      "kind": "Product",
+      "amount": "Amount",
+      "currency": "Currency",
+      "term": "Term, days",
+      "note": "Comment (goods, buyer, history)",
+      "consent": "By sending you agree that YMY passes this application and your deal history on the platform to its financing partners.",
+      "send": "Send application",
+      "mine": "My applications",
+      "none": "No applications yet.",
+      "sent": "Application sent. Its status will change here and in notifications.",
+      "error": "Check the amount and currency.",
+      "forDeal": "For deal",
+      "loginToApply": "Sign in to apply",
+      "statuses": {
+        "NEW": "New",
+        "IN_REVIEW": "In review",
+        "APPROVED": "Approved",
+        "DECLINED": "Declined"
+      },
+      "adminTitle": "Finance applications",
+      "decision": "Decision / comment",
+      "dealLink": "Deferred payment or financing",
+      "cartLink": "Need deferred payment? Apply for trade finance"
+    },
+    "insurance": {
+      "title": "Cargo insurance",
+      "intro": "All-risks cover (Institute Cargo Clauses A) for 110% of goods and freight, bought in one click for a deal's shipment.",
+      "calc": "Premium calculator",
+      "value": "Value of goods",
+      "currency": "Currency",
+      "freight": "Freight cost",
+      "mode": "Transport",
+      "calcGo": "Calculate",
+      "insured": "Sum insured (110%)",
+      "rate": "Rate",
+      "premium": "Premium",
+      "estimate": "Rates are typical market levels set by the operator, not an insurer's quote.",
+      "howTitle": "How it works",
+      "how": [
+        "Open your deal and press “Insure cargo”.",
+        "The policy is issued for the shipment: sum insured, premium, route, clauses.",
+        "In negotiation the premium is added to the deal's costs; later it is paid to the insurer separately.",
+        "If cargo is lost or damaged, open a dispute on the deal and attach the survey report."
+      ],
+      "sandbox": "Until the operator connects an insurer, policies are issued in sandbox mode and marked as such.",
+      "toDeals": "My deals",
+      "dealTitle": "Cargo insurance",
+      "buy": "Insure cargo",
+      "policy": "Policy",
+      "sandboxBadge": "sandbox",
+      "quoteLine": "All risks ICC(A), sum insured {insured}, premium {premium} ({rate}%)",
+      "issued": "Issued",
+      "inCosts": "The premium is added to the deal costs.",
+      "outside": "The premium is paid to the insurer outside the deal total."
+    },
+    "ft": {
+      "title": "Transport competitions",
+      "one": "Transport competition",
+      "intro": "Post your cargo and route: carriers, forwarders and suppliers with their own transport compete for the job with their prices. You pick the best price or the fastest transit; with a deal attached, the winning price becomes the deal's freight.",
+      "steps": [
+        "Post the cargo, route, date and deadline (or start it from a deal in one click).",
+        "Carriers on these lanes get a notification and offer their total price; they can lower it until the deadline.",
+        "Choose the winner by price, transit time and rating; the price goes into the deal."
+      ],
+      "create": "Start a competition",
+      "createHint": "Carriers who run these countries are invited automatically. Your name is visible; competitors do not see each other's names.",
+      "tabs": {
+        "open": "Open now",
+        "mine": "My competitions",
+        "bids": "My offers"
+      },
+      "route": "Route",
+      "cargo": "Cargo",
+      "mode": "Transport",
+      "offers": "Offers",
+      "best": "Best price",
+      "deadline": "Until",
+      "statusCol": "Status",
+      "empty": "No competitions here yet.",
+      "anyMode": "any",
+      "multimodal": "Multimodal",
+      "statuses": {
+        "OPEN": "Open",
+        "AWARDED": "Winner chosen",
+        "CLOSED": "Closed",
+        "CANCELLED": "Cancelled"
+      },
+      "statusesBid": {
+        "ACTIVE": "active",
+        "WITHDRAWN": "withdrawn",
+        "WON": "won",
+        "LOST": "not chosen"
+      },
+      "fromDeal": "From deal",
+      "from": "From (city / port)",
+      "to": "To (city / port)",
+      "cityHint": "{n} cities, ports and rail hubs; pick the nearest one and add details in the note.",
+      "weight": "Weight, t",
+      "volume": "Volume, m³",
+      "containers": "Containers",
+      "ready": "Cargo ready",
+      "days": "Accept offers, days",
+      "currency": "Currency",
+      "maxPrice": "Maximum price (optional)",
+      "note": "Note",
+      "publish": "Publish",
+      "publishHint": "You can cancel the competition until you choose a winner.",
+      "formError": "Fill in the route and the cargo.",
+      "until": "Offers until",
+      "shipper": "Shipper",
+      "deal": "Deal",
+      "cancel": "Cancel competition",
+      "bidSaved": "Your price is saved. You can lower it until the deadline.",
+      "awarded": "Winner chosen. The carrier got a notification.",
+      "awardedDeal": "Winner chosen. The price was added to the deal's freight (or proposed to the other side if the contract is already signed).",
+      "errors": {
+        "closed": "The competition is closed.",
+        "bid": "Check the price and transit time.",
+        "max": "The price is above the shipper's maximum.",
+        "freight": "Fill in the route and the cargo."
+      },
+      "bestNow": "Best price now",
+      "fastest": "fastest",
+      "noOffers": "No offers yet. Carriers on these lanes have been notified.",
+      "carrier": "Carrier",
+      "price": "Price",
+      "transit": "Transit, days",
+      "valid": "Valid, days",
+      "award": "Choose",
+      "winner": "Winner",
+      "yourOffer": "Your offer",
+      "rank": "place {n} of {of}",
+      "rules": "Open competition: everyone sees the best price but not who offered it. The shipper may choose a higher price for a shorter transit or a better rating.",
+      "lower": "Change or lower your price",
+      "makeOffer": "Offer your price",
+      "priceTotal": "Total price for the job",
+      "send": "Send offer",
+      "withdraw": "Withdraw",
+      "ask": "Ask the shipper",
+      "loginToBid": "Sign in to offer a price",
+      "dealBlock": "Find a carrier by competition",
+      "dealBlockHint": "Carriers compete for this shipment; the winning price becomes the deal's freight.",
+      "dealOpen": "Open competitions",
+      "menu": "Transport competitions"
+    },
+    "index": {
+      "title": "Freight index",
+      "freight": "Freight",
+      "intro": "Weekly freight rates on key lanes: the YMY reference rate for a 20' container door to door, and the market median of carriers' trips and competition offers on the platform.",
+      "week": "Week of {date}",
+      "ref": "YMY reference rates, 20' container",
+      "refHint": "Cheapest option of the YMY freight search for 20 t / 33 m³: platform trips, the rate card and partner quotes. A calculated estimate, not a carrier's offer.",
+      "market": "Platform market",
+      "marketHint": "Median price of carriers' trips (last 4 weeks) and transport competition offers (this week), USD per unit.",
+      "lane": "Lane",
+      "mode": "Main mode",
+      "now": "Rate",
+      "change": "Week",
+      "trend": "26 weeks",
+      "sample": "Quotes",
+      "empty": "No data yet: history builds up week by week.",
+      "public": "Published indices",
+      "publicHint": "Market indices of other providers for comparison (their data is licensed; open on their sites).",
+      "menu": "Freight index"
+    },
+    "pricing": {
+      "title": "Pricing",
+      "intro": "Registration, search and purchase requests are free. Sellers and carriers pay a commission only on safe deals that complete; paid plans add tools for growth.",
+      "free": "Free",
+      "onRequest": "On request",
+      "audiences": {
+        "seller": {
+          "title": "For manufacturers and suppliers",
+          "hint": "Commission {rate} of the accepted goods in a safe deal; nothing for listing."
+        },
+        "carrier": {
+          "title": "For carriers and forwarders",
+          "hint": "Trips, bookings and transport competitions; commission {rate} only on bookings paid through YMY."
+        },
+        "buyer": {
+          "title": "For buyers",
+          "hint": "Buying on YMY is free: you pay only the price agreed with the seller and the deal costs you see in advance."
+        }
+      },
+      "plans": {
+        "seller.start": {
+          "name": "Start",
+          "features": [
+            "Up to 100 products",
+            "Purchase requests and tenders",
+            "Safe deal, commission {rate}",
+            "Messenger with translation",
+            "Verification level 1"
+          ],
+          "cta": "Register"
+        },
+        "seller.pro": {
+          "name": "Pro",
+          "features": [
+            "Unlimited products, feeds and API",
+            "Promotions and hot offers",
+            "Price and demand analytics",
+            "Video and 360° tour on the page",
+            "Visit check: verification level 2",
+            "Priority support"
+          ],
+          "cta": "Contact us"
+        },
+        "seller.enterprise": {
+          "name": "Enterprise",
+          "features": [
+            "Everything in Pro",
+            "Factory audit: verification level 3",
+            "ERP / 1C integration",
+            "Personal manager",
+            "Trade finance for buyers",
+            "Individual commission"
+          ],
+          "cta": "Contact us"
+        },
+        "carrier.start": {
+          "name": "Start",
+          "features": [
+            "Trips and free space",
+            "Offers in transport competitions",
+            "Tracking statuses in deals",
+            "Commission {rate} on paid bookings"
+          ],
+          "cta": "Register"
+        },
+        "carrier.pro": {
+          "name": "Pro",
+          "features": [
+            "Unlimited trips and lanes",
+            "Tracking API and webhooks",
+            "Freight index data",
+            "Hot trips and auctions on top",
+            "Personal manager"
+          ],
+          "cta": "Contact us"
+        },
+        "buyer.free": {
+          "name": "Buyer",
+          "features": [
+            "Search with price including delivery",
+            "Purchase requests and reverse auctions",
+            "Safe deal and trade documents",
+            "Counterparty check",
+            "Freight search and competitions"
+          ],
+          "cta": "Register"
+        },
+        "buyer.corporate": {
+          "name": "Corporate",
+          "features": [
+            "Approvals and spending limits",
+            "Budgets and spend reports",
+            "Quick order from Excel, purchase lists",
+            "API and AI agents with limits",
+            "Deferred payment and finance"
+          ],
+          "cta": "Contact us"
+        }
+      },
+      "faqTitle": "Questions",
+      "faq": [
+        [
+          "When is the commission charged?",
+          "Only when a safe deal is completed: {rate} of the value of goods the buyer accepted. Delivery, duties and insurance are not in the base."
+        ],
+        [
+          "Is there a fee for listing products?",
+          "No. Listing, purchase requests and the messenger are free."
+        ],
+        [
+          "How do I switch plans?",
+          "Write to us from the contacts page; the plan starts the day it is confirmed."
+        ]
+      ],
+      "adminTitle": "Plan prices (admins only)",
+      "adminHint": "Empty = “Free” for free plans and “On request” for others. The commission comes from Admin → Finance.",
+      "menu": "Pricing"
+    },
+    "quick": {
+      "title": "Quick order",
+      "intro": "Paste a list of articles with quantities, or upload a file from your purchasing system: everything goes into the cart in one step.",
+      "paste": "Article and quantity, one per line",
+      "placeholder": "PIPE-219-8   120\nCEM-M500;40\nhttps://ymy.ru/ru/products/…   2",
+      "file": "Or upload a file (.xlsx, .csv)",
+      "format": "Article = the seller's SKU, the product address on YMY or its link; the last number in the line is the quantity. Copy two columns straight from Excel. Quantities below the minimum order are raised to it.",
+      "submit": "Add to cart",
+      "added": "Added to cart: {n} positions.",
+      "toCart": "Go to cart",
+      "missing": "Not found:",
+      "lists": "Purchase lists",
+      "listsHint": "Save the cart as a list for regular purchases and put it back into the cart in one click.",
+      "noLists": "No lists yet.",
+      "positions": "{n} items",
+      "load": "To cart",
+      "del": "Delete list",
+      "listName": "List name",
+      "saveCart": "Save cart",
+      "loginHint": "to save purchase lists.",
+      "menu": "Quick order and purchase lists",
+      "link": "Quick order from Excel"
+    },
+    "ref": {
+      "hsTitle": "HS codes",
+      "hsIntro": "Harmonized System chapters with goods on YMY, import duties by country and world export statistics for each code.",
+      "hsSearch": "HS code, 2–6 digits",
+      "find": "Find",
+      "hsCodeTitle": "HS {code}: {name}",
+      "hsCodeIntro": "Goods under HS {code} ({name}) on YMY: suppliers and countries of origin, import duties and VAT by country, world exporters.",
+      "subcodes": "Codes inside",
+      "onPlatform": "Goods on YMY",
+      "noProducts": "No goods on YMY yet.",
+      "postRfq": "Post a purchase request",
+      "origins": "Countries of origin on YMY",
+      "worldExport": "World exporters",
+      "worldTotal": "world export {v} M$",
+      "duties": "Import duty and VAT",
+      "dutiesHint": "MFN rate from WITS for goods from China (from Germany for China); unions trade duty-free inside. “—” = tariff not loaded yet.",
+      "importer": "Importing country",
+      "duty": "Duty",
+      "vat": "VAT",
+      "portsTitle": "Seaports",
+      "portsIntro": "Ports on YMY routes: carriers' trips, freight search from and to the port, nearby ports and inland cities.",
+      "portTitle": "Port of {name}",
+      "portIntro": "Port of {name} ({country}): trips of carriers on YMY, freight rates from and to the port, nearby ports and inland delivery.",
+      "country": "Country",
+      "coords": "Coordinates",
+      "freightFrom": "Freight from {name}",
+      "freightTo": "Freight to {name}",
+      "trips": "Carriers' trips on YMY",
+      "noTrips": "No trips yet: start a transport competition and carriers will offer prices.",
+      "nearPorts": "Nearby ports",
+      "hinterland": "Inland delivery",
+      "countriesTitle": "Countries",
+      "countriesIntro": "Supplier countries and markets: goods and companies on YMY, VAT and customs unions, export profile, trade routes, ports and cities.",
+      "countryTitle": "{name}: suppliers, export and logistics",
+      "countryIntro": "Goods and suppliers from {name} on YMY, VAT and customs unions, main export groups and trade routes.",
+      "products": "Goods on YMY",
+      "companies": "Companies on YMY",
+      "unions": "Customs union",
+      "topCategories": "Main categories on YMY",
+      "exports": "Largest export groups",
+      "exportsHint": "UN Comtrade / statbase data loaded into YMY: value and world rank.",
+      "routes": "Trade routes",
+      "lanesOnPlatform": "{n} carriers' trips on these lanes now.",
+      "portsCities": "Ports and cities",
+      "routeTitle": "Delivery from {from} to {to}",
+      "routeShort": "{from} → {to}",
+      "routeIntro": "How to ship goods from {from} to {to}: freight options and transit times, carriers' trips on YMY, customs and VAT, goods from {from}.",
+      "productsFrom": "Goods from {from}",
+      "customs": "Customs",
+      "unionFree": "{u}: no import duty inside the union",
+      "dutyApplies": "Import duty by HS code + VAT",
+      "tripsLane": "Trips on this lane",
+      "refQuote": "20' container {from} → {to}",
+      "refQuoteHint": "Options of the YMY freight search for 20 t / 33 m³, door to door. Estimates; book or start a competition for firm prices.",
+      "openSearch": "Open the freight search",
+      "reverse": "Reverse direction",
+      "incotermsTitle": "Incoterms® 2020",
+      "incotermsIntro": "The 11 delivery rules: who arranges and pays export clearance, carriage, insurance and import, and where the risk passes from seller to buyer.",
+      "rule": "Rule",
+      "transport": "Transport",
+      "exportClear": "Export clearance",
+      "carriage": "Main carriage",
+      "insurance": "Insurance",
+      "importClear": "Import clearance",
+      "risk": "Risk passes",
+      "anyMode": "any",
+      "seaOnly": "sea / river",
+      "sellerShort": "seller",
+      "buyerShort": "buyer",
+      "optional": "by agreement",
+      "goodsOn": "Goods offered on {code}",
+      "incotermsNote": "Incoterms® is a trademark of the International Chamber of Commerce. These are short summaries; the full rules are published by ICC.",
+      "menu": "Reference",
+      "services": "Services"
+    },
+    "sched": {
+      "title": "Departure schedules",
+      "intro": "Upcoming departures of carriers on YMY: sea lines, block trains, trucks and flights with free space, dates of departure and arrival.",
+      "from": "From country",
+      "to": "To country",
+      "mode": "Mode",
+      "weeks": "Weeks ahead",
+      "any": "Any",
+      "show": "Show",
+      "empty": "No departures for these filters. Post your cargo and let carriers offer:",
+      "tender": "start a transport competition",
+      "departs": "Departure",
+      "route": "Route",
+      "carrier": "Carrier",
+      "transit": "Transit",
+      "arrives": "Arrival (est.)",
+      "space": "Free space",
+      "price": "Price",
+      "via": "via",
+      "days": "d",
+      "note": "Schedules come from carriers' trips; times are local estimates. After booking, follow the cargo in",
+      "menu": "Schedules"
+    },
+    "tools": {
+      "title": "Calculators",
+      "intro": "Quick calculators for foreign trade and logistics: container loading, chargeable weight, customs payments, demurrage, CO₂ and units.",
+      "freightLink": "Freight search",
+      "landedLink": "Price with delivery in the catalog",
+      "container": "Container loading",
+      "containerHint": "How many boxes or pallets fit into 20', 40' and 40' HC by dimensions and payload (no stacking limits, no mixed orientations).",
+      "lengthCm": "Length, cm",
+      "widthCm": "Width, cm",
+      "heightCm": "Height, cm",
+      "weightKg": "Weight of one, kg",
+      "qty": "Quantity",
+      "box": "Container",
+      "fits": "Fits",
+      "needed": "Containers needed",
+      "containerNote": "Check real loading with the carrier: doors, pallets, bracing and the road weight limits of the country reduce the figures.",
+      "volume": "Chargeable (volumetric) weight",
+      "volumeHint": "Carriers charge by the greater of real and volumetric weight.",
+      "totalVolume": "Volume",
+      "realWeight": "Real weight",
+      "chargeable": "charged",
+      "air": "Air (1:6000)",
+      "express": "Express (1:5000)",
+      "road": "Road (1 m³ = 333 kg)",
+      "seaLcl": "Sea LCL (1 m³ = 1 t)",
+      "co2": "CO₂ emissions",
+      "co2Hint": "Estimate by tonne-kilometres with average factors close to the GLEC Framework; real values depend on the vessel, train or truck.",
+      "tonnes": "Cargo, t",
+      "km": "Distance, km",
+      "demurrage": "Demurrage and detention",
+      "demurrageHint": "Cost of keeping containers at the port beyond the free days: the first week at the first rate, then the second rate.",
+      "daysAtPort": "Days at port",
+      "freeDays": "Free days",
+      "rate1": "Rate days 1–7, $/day",
+      "rate2": "Rate from day 8, $/day",
+      "containers": "Containers",
+      "overDays": "Days over",
+      "cost": "Cost",
+      "customs": "Customs payments",
+      "customsHint": "Customs value = goods + freight to the border + insurance (CIF basis); duty on it, VAT on value + duty. Rates by HS code: see HS codes.",
+      "goodsValue": "Goods value",
+      "freightToBorder": "Freight to border",
+      "insurance": "Insurance",
+      "dutyPct": "Duty, %",
+      "vatPct": "VAT, %",
+      "fee": "Customs fee",
+      "customsValue": "Customs value",
+      "duty": "Duty",
+      "vat": "Import VAT",
+      "totalPay": "Total to pay",
+      "units": "Unit converter",
+      "kinds": {
+        "mass": "Mass",
+        "volume": "Volume",
+        "length": "Distance"
+      },
+      "teuNote": "TEU = one 20' container; FEU = one 40' = 2 TEU.",
+      "disclaimer": "Calculators give estimates for planning; confirm with carriers, brokers and the customs rules that apply to your deal."
+    },
+    "track": {
+      "title": "Track cargo",
+      "intro": "Enter a container, bill of lading, air waybill, wagon number or the deal reference. You see the statuses that carriers and deal sides sent to YMY; for other numbers we recognise the shipping line and give its own tracking link.",
+      "placeholder": "e.g. MSKU1234565 or 555-12345675",
+      "go": "Track",
+      "now": "Now",
+      "map": "Last known position",
+      "container": "Container number",
+      "checkOk": "check digit is correct",
+      "checkBad": "check digit does not match: check the number",
+      "awb": "Air waybill",
+      "wagon": "Rail wagon number",
+      "none": "No events on YMY for this number yet.",
+      "onCarrier": "Track on the {line} website",
+      "how1t": "In the deal",
+      "how1": "The seller, the buyer and the carrier add statuses on the deal page; both sides get a notification.",
+      "how2t": "From carriers' systems",
+      "how2": "Carriers and terminals send statuses by API, with the container number, place and ETA.",
+      "how3t": "Map and ETA",
+      "how3": "Places from the statuses are put on the map; the latest ETA is shown on top.",
+      "dealTitle": "Cargo tracking",
+      "add": "Add status",
+      "ref": "Container / B/L / AWB / wagon",
+      "location": "Place (city, port, station)",
+      "eta": "ETA",
+      "note": "Note",
+      "mode": "Transport",
+      "status": "Status",
+      "empty": "No statuses yet.",
+      "publicLink": "Public tracking page",
+      "statuses": {
+        "booked": "Booked",
+        "picked_up": "Picked up",
+        "departed": "Departed",
+        "in_transit": "In transit",
+        "transshipment": "Transshipment",
+        "customs": "Customs",
+        "arrived": "Arrived",
+        "delivered": "Delivered",
+        "delayed": "Delayed"
+      },
+      "modes": {
+        "SEA": "Sea",
+        "RAIL": "Rail",
+        "AIR": "Air",
+        "ROAD": "Road",
+        "MULTIMODAL": "Multimodal"
+      },
+      "sources": {
+        "manual": "added by a deal side",
+        "api": "via API",
+        "carrier": "carrier"
+      },
+      "menu": "Track cargo"
+    },
+    "trust": {
+      "title": "Verification and trust",
+      "levelShort": "Level {n}",
+      "levels": {
+        "1": "documents checked",
+        "2": "site visited",
+        "3": "factory audited"
+      },
+      "levelHints": {
+        "1": "Registration papers checked by the platform",
+        "2": "The operator or a partner visited the office or the plant",
+        "3": "Independent audit of the factory with a report"
+      },
+      "auditReport": "Factory audit report",
+      "video": "Company video",
+      "tour": "360° tour of the production",
+      "response": "Answers {rate}% of messages, median reply time {hours} h",
+      "noResponseData": "Not enough messages yet to show reply speed",
+      "dossier": "Counterparty dossier",
+      "form": {
+        "title": "Video, 360° tour and audit",
+        "video": "Video link (YouTube, Rutube, VK Video, Vimeo)",
+        "tour": "360° tour link (Kuula, Matterport, Momento360…)",
+        "audit": "Factory audit report link (PDF)",
+        "auditBy": "Who audited (SGS, Bureau Veritas, TÜV…)",
+        "auditNote": "The level is raised by the platform after it checks the report.",
+        "save": "Save"
+      },
+      "admin": {
+        "title": "Verification level",
+        "set": "Set level"
+      },
+      "filter": "Verification",
+      "any": "any",
+      "min": "level {n}+"
     }
   }
 }

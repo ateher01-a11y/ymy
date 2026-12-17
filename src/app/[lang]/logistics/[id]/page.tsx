@@ -5,6 +5,7 @@ import { cancelBooking, decideBooking, toggleOffer } from "@/app/actions/logisti
 import { BookingForm } from "@/components/logistics-forms";
 import { VerifiedBadge } from "@/components/cards";
 import { getCurrentUser } from "@/lib/auth";
+import { ContactButton } from "@/components/contact-button";
 import { db } from "@/lib/db";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
@@ -150,6 +151,7 @@ async function Offer({ params, searchParams }: { params: PageProps<"/[lang]/logi
             <div className="mt-1 font-semibold">{o.carrier.name} {o.carrier.verified && <VerifiedBadge label={dict.catalog.verified} />}</div>
             <div className="text-slate-600">{dict.auth.types[o.carrier.type]} · {countryName(o.carrier.country, lang)}</div>
             <Link href={`/${lang}/companies/${o.carrier.id}`} className="mt-2 inline-block text-blue-700">{dict.account.publicPage} →</Link>
+            {!isCarrier && <div className="mt-3"><ContactButton lang={lang} dict={dict} to={o.carrier.id} subject={`${o.origin} → ${o.destination}`} contextType="OFFER" contextId={o.id} label={dict.bx.chat.writeCarrier} signedIn={!!user} compact /></div>}
           </div>
           {!isCarrier && o.active && (
             <div className="rounded-lg border border-slate-200 bg-white p-5">

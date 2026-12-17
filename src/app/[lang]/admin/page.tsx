@@ -173,7 +173,7 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
       {tab === "posts" && <AdminPosts lang={lang} dict={dict} />}
       {tab === "faq" && <AdminFaq lang={lang} dict={dict} />}
       {tab === "inquiries" && <AdminInquiries lang={lang} dict={dict} />}
-      {tab === "currencies" && <AdminCurrencies lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
+      {tab === "currencies" && <AdminCurrencies lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} crypto={typeof sp.crypto === "string" ? sp.crypto : undefined} />}
       {tab === "stats" && <AdminStats lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} tariffs={typeof sp.tariffs === "string" ? sp.tariffs : undefined} world={typeof sp.world === "string" ? sp.world : undefined} />}
       {tab === "finance" && <AdminFinance lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
       {tab === "rates" && <AdminRates lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}

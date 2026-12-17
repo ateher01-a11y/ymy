@@ -89,7 +89,14 @@ async function Account({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             )}
             <Link href={`/${lang}/crm`} className="font-medium text-blue-700">{dict.crm.title} →</Link>
             <Link href={`/${lang}/account/team`} className="font-medium text-blue-700">{dict.team.title} →</Link>
+            <Link href={`/${lang}/account/spend`} className="font-medium text-blue-700" data-testid="account-spend">{dict.bx.corp.menu} →</Link>
+            <Link href={`/${lang}/messages`} className="font-medium text-blue-700">{dict.bx.chat.menu} →</Link>
+            <Link href={`/${lang}/cart/quick`} className="font-medium text-blue-700">{dict.bx.quick.menu} →</Link>
+            <Link href={`/${lang}/account/alerts`} className="font-medium text-blue-700">{dict.bx.alerts.menu} →</Link>
+            <Link href={`/${lang}/freight/tenders?tab=mine`} className="font-medium text-blue-700">{dict.bx.ft.menu} →</Link>
+            <Link href={`/${lang}/finance`} className="font-medium text-blue-700">{dict.bx.finance.title} →</Link>
             <Link href={`/${lang}/account/integrations`} className="font-medium text-blue-700">{dict.integrations.title} →</Link>
+            <Link href={`/${lang}/account/agents`} className="font-medium text-blue-700" data-testid="account-agents">🤖 {dict.agents.title} →</Link>
             <Link href={`/${lang}/account/rfqs`} className="font-medium text-blue-700">{dict.nav.rfqs} →</Link>
             <Link href={`/${lang}/account/deals`} className="font-medium text-blue-700">{dict.nav.deals} →</Link>
             <Link href={`/${lang}/account/logistics`} className="font-medium text-blue-700">{dict.myLogistics.title} →</Link>

@@ -7,10 +7,25 @@ import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i1
 import { commissionRate } from "@/lib/settings";
 import { connection } from "next/server";
 import { PageTitle } from "@/components/site/blocks";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
 const slugs = ["about", "contacts", "how", "requisites", "legal", "returns", "blog", "terms", "privacy"] as const;
 const LEGAL = ["terms", "privacy"] as const;
 type Slug = (typeof slugs)[number];
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/info/[slug]">): Promise<Metadata> {
+  const { lang, slug } = await params;
+  if (!hasLocale(lang) || !(slugs as readonly string[]).includes(slug) || slug === "blog") return {};
+  const dict = await getDictionary(lang);
+  if ((LEGAL as readonly string[]).includes(slug)) {
+    const doc = dict.legal.docs[slug as (typeof LEGAL)[number]];
+    return pageMeta({ lang, path: `/info/${slug}`, title: doc.title, description: doc.intro });
+  }
+  const page = dict.pages[slug as Exclude<Slug, (typeof LEGAL)[number]>];
+  const body = Array.isArray(page.body) ? page.body.join(" ") : String(page.body ?? "");
+  return pageMeta({ lang, path: `/info/${slug}`, title: page.title, description: body });
+}
 
 export default function InfoPage({ params }: PageProps<"/[lang]/info/[slug]">) {
   return (

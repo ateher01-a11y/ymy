@@ -7,6 +7,9 @@ import { countryName } from "@/lib/money";
 import { db } from "@/lib/db";
 import { getLotCounts, getLotFavoriteIds, getLots, LOT_SORTS, LOT_TABS, type LotSort, type LotTab } from "@/lib/lots";
 import { LotTable } from "@/components/site/lot-table";
+import { sectionMeta } from "@/lib/seo";
+
+export const generateMetadata = sectionMeta("/rfq", (d) => d.seo.rfq);
 
 type SP = PageProps<"/[lang]/rfq">["searchParams"];
 

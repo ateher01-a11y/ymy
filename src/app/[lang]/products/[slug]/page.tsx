@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { ContactButton } from "@/components/contact-button";
+import { SeenTracker } from "@/components/seen-tracker";
+import { CompareButton, PriceAlertBox, RecentlyViewed } from "@/components/site/compare-alerts";
+import { entryPrice } from "@/lib/alerts";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { OfferCard, VerifiedBadge } from "@/components/cards";
@@ -18,6 +22,23 @@ import { LandedBox } from "@/components/site/landed";
 import { WorldPriceBox } from "@/components/site/world-price";
 import { parseWant, toProductUnits } from "@/lib/lot";
 import { CapacityRows, CountryProduction } from "@/components/site/production";
+import type { Metadata } from "next";
+import { clip, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbLd, productLd } from "@/lib/structured-data";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/products/[slug]">): Promise<Metadata> {
+  const { lang, slug } = await params;
+  if (!hasLocale(lang)) return {};
+  const [dict, p] = await Promise.all([getDictionary(lang), getProductBySlug(decodeURIComponent(slug))]);
+  if (!p || !p.published) return { robots: { index: false } };
+  const low = p.priceTiers.length ? Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p))) : null;
+  const fill = (s: string) =>
+    s.replaceAll("{name}", t(p.name, lang)).replaceAll("{price}", low != null ? formatMoney(low, p.currency, lang) : "—").replaceAll("{supplier}", p.company.name)
+      .replaceAll("{country}", countryName(p.originCountry, lang)).replaceAll("{unit}", p.unit).replaceAll("{moq}", formatNumber(p.moq, lang)).replaceAll("{incoterms}", [...new Set(p.priceTiers.map((x) => x.incoterm))].join("/"));
+  const own = clip(t(p.description, lang), 90);
+  return pageMeta({ lang, path: `/products/${p.slug}`, title: fill(dict.seo.product.title), description: `${fill(dict.seo.product.description)}${own ? ` ${own}` : ""}`, images: p.images });
+}
 
 type Params = PageProps<"/[lang]/products/[slug]">["params"];
 type SP = PageProps<"/[lang]/products/[slug]">["searchParams"];
@@ -66,6 +87,9 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
 
   return (
     <div className="space-y-10">
+      {p.published && (
+        <JsonLd data={[productLd(p, lang, reviews), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: dict.catalog.title, url: `/${lang}/catalog` }, { name: t(p.category.name, lang), url: `/${lang}/catalog?category=${p.category.slug}` }, { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` }])]} />
+      )}
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> /{" "}
         <Link href={`/${lang}/catalog`} className="hover:underline">{dict.catalog.title}</Link> /{" "}
@@ -154,6 +178,9 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
                 </form>
                 <Link href={`/${lang}/rfq/new?product=${p.slug}`} className="border border-brand px-4 py-2 text-sm text-brand hover:bg-brand hover:text-white">{d.requestQuote}</Link>
               </div>
+              <div className="flex flex-wrap gap-3"><CompareButton id={p.id} lang={lang} dict={dict} back={`/${lang}/products/${p.slug}`} /></div>
+              <PriceAlertBox productId={p.id} currency={p.currency} price={entryPrice(p)} lang={lang} dict={dict} signedIn={!!user} state={typeof sp.alert === "string" ? sp.alert : undefined} />
+              <ContactButton lang={lang} dict={dict} to={p.company.id} subject={t(p.name, lang)} contextType="PRODUCT" contextId={p.id} label={dict.bx.chat.writeSupplier} signedIn={!!user} />
               <details className="border border-line px-4 py-3 text-sm" data-testid="request-sample">
                 <summary className="cursor-pointer font-medium text-brand">{x.request}</summary>
                 <form action={requestSample} className="mt-3 space-y-2">
@@ -263,6 +290,9 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
           <TileRow>{similar.map((q) => <ProductTile key={q.id} p={q} lang={lang} dict={dict} fav={favs.has(q.id)} />)}</TileRow>
         </section>
       )}
+
+      <RecentlyViewed lang={lang} dict={dict} except={p.id} />
+      <SeenTracker id={p.id} />
 
       <section id="reviews" className="scroll-mt-4">
         <Zagolovok title={x.tabs.reviews} />

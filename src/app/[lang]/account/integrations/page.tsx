@@ -21,6 +21,8 @@ export default async function IntegrationsPage({ params }: PageProps<"/[lang]/ac
         <Link href={`/${lang}/developers`} className="font-medium text-blue-700">{t.docs} →</Link>
         <span className="mx-2 text-slate-300">|</span>
         <a href="/api/v1/openapi.json" className="font-medium text-blue-700">OpenAPI (JSON)</a>
+        <span className="mx-2 text-slate-300">|</span>
+        <Link href={`/${lang}/account/agents`} className="font-medium text-blue-700">🤖 {dict.agents.title} →</Link>
       </p>
       <Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-slate-200" />}>
         <Integrations lang={lang} dict={dict} />

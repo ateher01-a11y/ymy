@@ -34,7 +34,7 @@ export function RfqForm({
   categories: { id: string; name: string }[];
   countries: Opt[];
   currencies: readonly string[];
-  initial: { title: string; categoryId: string; productId?: string; quantity: string; unit: string; destCountry: string; currency: string };
+  initial: { title: string; categoryId: string; productId?: string; quantity: string; unit: string; destCountry: string; currency: string; destination?: string; description?: string };
 }) {
   const [state, action, pending] = useActionState(createRfq, {});
   const [items, setItems] = useState<number[]>([]);
@@ -71,7 +71,7 @@ export function RfqForm({
         </label>
         <label className={label}>
           {t.destination}
-          <input name="destination" required placeholder={t.destinationPh} className={input} />
+          <input name="destination" required defaultValue={initial.destination} placeholder={t.destinationPh} className={input} />
         </label>
         <label className={label}>
           {t.destCountry}
@@ -128,7 +128,7 @@ export function RfqForm({
       </fieldset>
       <label className={label}>
         {t.description}
-        <textarea name="description" rows={4} placeholder={t.descriptionPh} className={input} />
+        <textarea name="description" rows={4} defaultValue={initial.description} placeholder={t.descriptionPh} className={input} />
       </label>
       <fieldset className="space-y-4 border border-line p-4" data-testid="lot-terms">
         <legend className="px-1 text-sm font-medium text-slate-700">{t.lotTerms}</legend>

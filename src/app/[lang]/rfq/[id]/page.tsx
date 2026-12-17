@@ -5,6 +5,7 @@ import { awardBid, closeRfq, withdrawBid } from "@/app/actions/rfq";
 import { BidForm } from "@/components/rfq-forms";
 import { VerifiedBadge } from "@/components/cards";
 import { getCurrentUser } from "@/lib/auth";
+import { ContactButton } from "@/components/contact-button";
 import { db } from "@/lib/db";
 import { getDictionary, hasLocale, t } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
@@ -16,6 +17,22 @@ import { toggleLotFavorite, askLotQuestion, answerLotQuestion } from "@/app/acti
 import { currentPrice, daysLeft, getLotFavoriteIds, getLots, isArchived, parseDocs } from "@/lib/lots";
 import { LotTable } from "@/components/site/lot-table";
 import { flag } from "@/components/site/blocks";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { demandLd } from "@/lib/structured-data";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/rfq/[id]">): Promise<Metadata> {
+  const { lang, id } = await params;
+  if (!hasLocale(lang)) return {};
+  const [dict, r] = await Promise.all([getDictionary(lang), db.rfq.findUnique({ where: { id } })]);
+  if (!r || r.status === "DRAFT") return { robots: { index: false } };
+  const fill = (s: string) =>
+    s.replaceAll("{title}", r.title).replaceAll("{qty}", formatNumber(r.quantity, lang)).replaceAll("{unit}", r.unit).replaceAll("{dest}", `${r.destination}, ${countryName(r.destCountry, lang)}`)
+      .replaceAll("{closes}", new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(r.closesAt));
+  // Closed tenders stay reachable for participants but leave the index.
+  return pageMeta({ lang, path: `/rfq/${r.id}`, title: fill(dict.seo.tender.title), description: fill(dict.seo.tender.description), noindex: r.status !== "OPEN" });
+}
 
 export default function RfqDetailPage({ params, searchParams }: PageProps<"/[lang]/rfq/[id]">) {
   return (
@@ -88,6 +105,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
 
   return (
     <div className="space-y-10">
+      {r.status === "OPEN" && <JsonLd data={demandLd(r, lang, r.buyer.name)} />}
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/rfq`} className="hover:underline">{l.title}</Link> / {r.title}
       </nav>
@@ -140,7 +158,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
             </button>
           </form>
           <a href="#questions" className="block border border-line bg-white px-4 py-2.5 text-center text-sm text-navy hover:border-navy">{l.question}</a>
-          <Link href={`/${lang}/companies/${r.buyer.id}`} className="block border border-line bg-white px-4 py-2.5 text-center text-sm text-navy hover:border-navy">{l.contact}</Link>
+          {!isBuyer ? <ContactButton lang={lang} dict={dict} to={r.buyer.id} subject={r.title} contextType="RFQ" contextId={r.id} label={dict.bx.chat.writeBuyer} signedIn={!!user} compact /> : null}
           <Link href={r.category ? `/${lang}/rfq?cat=${r.category.slug}` : `/${lang}/rfq`} className="dash-link block text-center text-sm text-brand">{l.similarSearch}</Link>
           {isBuyer && r.status === "OPEN" && (
             <form action={closeRfq} className="flex flex-wrap justify-center gap-3 border-t border-line pt-4 text-sm">

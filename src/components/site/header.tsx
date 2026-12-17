@@ -6,6 +6,8 @@ import { RegionPicker } from "@/components/site/landed";
 import { CurrencyPicker } from "@/components/site/fx";
 import { getCategories } from "@/lib/queries";
 import { getCounts } from "@/lib/cart";
+import { getCurrentUser } from "@/lib/auth";
+import { unreadCount } from "@/lib/chat";
 import { localeNames, locales, t, type Dictionary, type Locale } from "@/lib/i18n";
 
 /** Header of the old YMY.ru: dark top bar, logo + search + favorites/cart, dark menu bar with the catalog dropdown. */
@@ -23,11 +25,13 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     [`/${lang}/suppliers`, s.menu.suppliers],
     [`/${lang}/account/deals`, s.menu.orders],
     [`/${lang}/logistics`, s.menu.logistics],
+    [`/${lang}/freight/tenders`, dict.bx.ft.menu],
+    [`/${lang}/track`, dict.bx.track.menu],
     [`/${lang}/exchanges`, s.menu.exchanges],
   ] as const;
 
   return (
-    <header className="relative z-30">
+    <header className="relative z-30 print:hidden">
       {/* Top bar */}
       <div className="bg-navy text-white">
         <div className="mx-auto flex max-w-[1150px] flex-wrap items-center gap-x-8 gap-y-1 px-4">
@@ -106,6 +110,9 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                     [`/${lang}/hits`, "/img/m1.png", s.menu.hits],
                     [`/${lang}/promos`, "/img/m2.png", s.menu.promos],
                     [`/${lang}/novelties`, "/img/m3.png", s.menu.novelties],
+                    [`/${lang}/compare`, "/img/m1.png", dict.bx.compare.title],
+                    [`/${lang}/cart/quick`, "/img/m2.png", dict.bx.quick.title],
+                    [`/${lang}/hs`, "/img/m3.png", dict.bx.ref.hsTitle],
                   ].map(([href, icon, label]) => (
                     <Link key={href} href={href} className="flex items-center gap-3 font-medium hover:text-brand">
                       <img src={icon} alt="" className="h-6 w-6" /> {label}
@@ -129,6 +136,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               {s.menu.auction}
               <img src="/img/star2.png" alt="" className="h-4 w-4" />
             </Link>
+            <Link href={`/${lang}/assistant`} className="shrink-0 py-[15px] hover:text-sky" data-testid="nav-assistant">✨ {dict.assistant.menu}</Link>
           </nav>
         </div>
       </div>
@@ -153,15 +161,21 @@ async function CatalogMenu({ lang }: { lang: Locale }) {
 }
 
 async function HeaderCounts({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const c = await getCounts();
-  return <CountIcons lang={lang} dict={dict} cart={c.cart} favorites={c.favorites} />;
+  const [c, user] = await Promise.all([getCounts(), getCurrentUser()]);
+  const companyId = user?.memberships[0]?.companyId;
+  const messages = companyId ? await unreadCount(companyId).catch(() => 0) : 0;
+  return <CountIcons lang={lang} dict={dict} cart={c.cart} favorites={c.favorites} messages={messages} />;
 }
 
 /** Favorites star with the count inside it and the cart with a blue badge, as on the old site. */
-function CountIcons({ lang, dict, cart = 0, favorites = 0 }: { lang: Locale; dict: Dictionary; cart?: number; favorites?: number }) {
+function CountIcons({ lang, dict, cart = 0, favorites = 0, messages = 0 }: { lang: Locale; dict: Dictionary; cart?: number; favorites?: number; messages?: number }) {
   const s = dict.site;
   return (
     <>
+      <Link href={`/${lang}/messages`} className="relative text-[26px] leading-none text-navy" title={dict.bx.chat.title} data-testid="msg-count">
+        <span aria-hidden>✉</span><span className="sr-only">{dict.bx.chat.title}</span>
+        {messages > 0 && <span className="absolute -end-2 -top-1.5 h-[15px] min-w-[15px] rounded-full bg-ymyred px-1 text-center text-[11px] font-bold leading-[15px] text-white">{messages}</span>}
+      </Link>
       <Link href={`/${lang}/favorites`} className="relative" title={s.favorites} data-testid="fav-count">
         <img src="/img/star1.png" alt={s.favorites} className="w-[29px]" />
         {favorites > 0 && <span className="absolute inset-x-0 top-[9px] text-center text-[11px] font-bold leading-none text-white">{favorites}</span>}
