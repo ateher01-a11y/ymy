@@ -25,6 +25,7 @@ export type ProductFormValues = {
   unitWeightKg?: string;
   unitVolumeM3?: string;
   hsCode?: string;
+  cargoClass?: string;
   capacityMonth?: string;
   capacityMaxMonth?: string;
   capacityRampDays?: string;
@@ -135,6 +136,13 @@ export function ProductForm({
             {t.hsCode}
             <input name="hsCode" inputMode="numeric" pattern="[0-9]{4,10}" maxLength={10} defaultValue={values.hsCode} className={input} />
             <span className="text-xs font-normal text-slate-500">{t.hsCodeHint}</span>
+          </label>
+          <label className={label}>
+            {t.cargoClass}
+            <select name="cargoClass" defaultValue={values.cargoClass ?? ""} className={input} data-testid="cargo-class">
+              <option value="">{t.cargoAuto}</option>
+              {(["GENERAL", "DANGEROUS", "REEFER", "OVERSIZE"] as const).map((c) => <option key={c} value={c}>{t.cargoClasses[c]}</option>)}
+            </select>
           </label>
           <label className={label}>
             {t.capacityMonth}

@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 export const DEFAULTS = {
   commissionRate: "2", // % of the accepted goods; changeable in Admin → Settings
   bankServices: "", // JSON overrides of BANK_SERVICES
+  tradeCosts: "", // JSON overrides of COST_DEFAULTS (customs, certificates, port, money…)
 } as const;
 export type SettingKey = keyof typeof DEFAULTS;
 

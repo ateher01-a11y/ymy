@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { acceptDeal, addDocument, agreeProduction, advanceDeal, cancelDeal, decideChange, disputeDeal, postMessage, proposeCosts, resolveDispute, updateCosts } from "@/app/actions/deal";
+import { acceptDeal, addDocument, agreeProduction, advanceDeal, cancelDeal, decideChange, disputeDeal, postMessage, proposeCosts, resolveDispute, signContract, updateCosts } from "@/app/actions/deal";
+import { contractHash } from "@/lib/contract";
+import { ARBITRATION, COST_DEFAULTS, costSheet, mergeCostParams } from "@/lib/landed-cost";
+import { CostSheetView, lineLabel } from "@/components/site/cost-sheet";
+import { getDuty } from "@/lib/duties-server";
 import { confirmPayment, simulateProvider, startPayment } from "@/app/actions/payments";
 import { availableProviders } from "@/lib/payments/providers";
 import { leaveReview } from "@/app/actions/trust";
@@ -43,11 +47,11 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
       messages: { include: { user: true, company: true }, orderBy: { createdAt: "asc" } },
       events: { include: { user: true }, orderBy: { createdAt: "desc" } },
       reviews: true,
-      items: { include: { product: { select: { slug: true, stock: true, leadTimeDays: true } } } },
+      items: { include: { product: { select: { slug: true, stock: true, leadTimeDays: true, hsCode: true, cargoClass: true } } } },
       changes: { where: { status: "PENDING" }, orderBy: { createdAt: "desc" } },
     },
   });
-  const [rates, bankJson] = await Promise.all([getRates(), getSetting("bankServices")]);
+  const [rates, bankJson, costJson] = await Promise.all([getRates(), getSetting("bankServices"), getSetting("tradeCosts")]);
   if (!d || (d.buyerId !== company.id && d.sellerId !== company.id)) notFound();
   const t = dict.deal;
   const side = d.buyerId === company.id ? "buyer" : "seller";
@@ -71,6 +75,38 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
   const insQuote = insuranceFor({ goods: Number(d.goodsTotal), freight: Number(d.freight ?? 0), currency: d.currency, incoterm: d.incoterm, rates });
   const bankQuote = bankFeesFor({ method: d.paymentMethod, amount: Number(d.goodsTotal) + Number(d.freight ?? 0), currency: d.currency, rates, crossBorder, services: mergeServices(bankJson) });
   const change = d.changes[0];
+  // Estimate of every cost of the deal on its Incoterms rule: the reference for "other costs".
+  const hs = d.items.find((i) => i.product?.hsCode)?.product?.hsCode ?? null;
+  const mainMode = d.bookings[0]?.offer.mode ?? (crossBorder ? "SEA" : "ROAD");
+  const sheet = costSheet({
+    goods: Number(d.goodsTotal), currency: d.currency, rates, incoterm: d.incoterm, origin: d.seller.country, dest: d.buyer.country, hs, qty: 1,
+    freight: d.freight != null ? { total: Number(d.freight), legs: [{ mode: mainMode, rub: 1, days: 0 }], days: 0 } : null,
+    duty: hs ? await getDuty(d.buyer.country, d.seller.country, hs) : null,
+    cargo: d.items.find((i) => i.product?.cargoClass)?.product?.cargoClass ?? null,
+    payment: d.paymentMethod, params: mergeCostParams(costJson), bank: mergeServices(bankJson),
+  });
+  const OTHER_GROUPS = ["special", "export", "certs", "port", "docs", "compliance"];
+  const otherLines = sheet.lines.filter((l) => l.payer === "buyer" && l.amount != null && !l.info && !l.optional && (OTHER_GROUPS.includes(l.group) || (l.group === "import" && l.id !== "import.duty")));
+  const otherQuote = otherLines.reduce((a, l) => a + (l.amount ?? 0), 0);
+  const forum = d.arbitration ?? sheet.arbitration;
+  const claimDays = d.claimDays ?? COST_DEFAULTS.claimDays;
+  // Simple electronic signatures: the latest of each side, valid while the terms keep the same hash.
+  const hash = contractHash(d);
+  const sig = (who: "buyer" | "seller") => {
+    const e = d.events.find((ev) => ev.note?.startsWith(`signed|${who}|`));
+    return e ? { at: e.createdAt, by: e.user?.name ?? "—", valid: e.note!.split("|")[2] === hash } : null;
+  };
+  const sigs = { buyer: sig("buyer"), seller: sig("seller") };
+  const transportDoc = mainMode === "SEA" ? "BILL_OF_LADING" : "OTHER";
+  const needDocs: { kind: (typeof DOC_KINDS)[number]; label: string }[] = [
+    { kind: "CONTRACT", label: t.docKind.CONTRACT },
+    { kind: "INVOICE", label: t.docKind.INVOICE },
+    { kind: "PACKING_LIST", label: t.docKind.PACKING_LIST },
+    { kind: transportDoc, label: x.transportDoc },
+    ...sheet.lines.filter((l) => l.group === "certs").map((l) => ({ kind: "CERTIFICATE" as const, label: lineLabel(l, dict) })),
+    ...(sheet.lines.some((l) => l.id === "import.broker") ? [{ kind: "CUSTOMS" as const, label: x.customsDocs }] : []),
+    ...(sheet.lines.some((l) => l.id === "insurance") ? [{ kind: "OTHER" as const, label: x.insurancePolicy }] : []),
+  ];
   const hidden = (
     <>
       <input type="hidden" name="lang" value={lang} />
@@ -81,6 +117,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
   const noteText = (note: string) => {
     const [key, rest] = note.includes("|") ? note.split("|", 2) : ["", note];
     const label = t.events[key as keyof typeof t.events];
+    if (key === "signed") return `${label} ${rest === "buyer" ? t.buyer : t.seller}`;
     return label ? `${label} ${rest}` : rest;
   };
   const when = (x: Date) => new Intl.DateTimeFormat(lang, { dateStyle: "short", timeStyle: "short" }).format(x);
@@ -255,7 +292,34 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
           </section>
 
           <section className={card}>
-            <h2 className="mb-3 font-semibold">{t.documents}</h2>
+            <h2 id="documents" className="mb-3 font-semibold">{t.documents}</h2>
+            <div className="mb-3 rounded border border-slate-200 p-3 text-sm" data-testid="signatures">
+              <div className="font-medium">{x.signTitle}</div>
+              <p className="text-xs text-slate-500">{x.signHint}</p>
+              <ul className="mt-1 space-y-0.5">
+                {(["buyer", "seller"] as const).map((w) => {
+                  const g = sigs[w];
+                  return (
+                    <li key={w} data-testid={`sig-${w}`} data-valid={g?.valid ? "1" : "0"}>
+                      {w === "buyer" ? t.buyer : t.seller}: {g ? (g.valid ? `✓ ${x.signed.replace("{name}", g.by).replace("{date}", when(g.at))}` : <span className="text-amber-700">{x.signStale}</span>) : <span className="text-slate-500">{x.notSigned}</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="mt-1 break-all font-mono text-[10px] text-slate-400">SHA-256 {hash}</p>
+              {!sigs[side]?.valid && !["CANCELLED", "CLOSED"].includes(d.status) && (
+                <form action={signContract} className="mt-2">{hidden}<button className="rounded-md bg-[#364F9D] px-3 py-1.5 text-sm font-semibold text-white" data-testid="sign-contract">{x.sign}</button></form>
+              )}
+            </div>
+            <div className="mb-3 text-sm" data-testid="doc-checklist">
+              <div className="font-medium">{x.docsNeeded}</div>
+              <ul className="mt-1 grid gap-0.5 sm:grid-cols-2">
+                {needDocs.map((n, k) => {
+                  const has = d.documents.some((doc) => doc.kind === n.kind);
+                  return <li key={k} className={has ? "text-emerald-700" : "text-slate-600"}>{has ? "✓" : "○"} {n.label}</li>;
+                })}
+              </ul>
+            </div>
             {d.documents.length === 0 && <p className="text-sm text-slate-500">{t.noDocuments}</p>}
             <ul className="space-y-1 text-sm">
               {d.documents.map((doc) => (
@@ -294,6 +358,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
               <div className="flex justify-between"><dt>{t.duties}</dt><dd>{d.duties != null ? formatMoney(d.duties, d.currency, lang) : "—"}</dd></div>
               <div className="flex justify-between"><dt>{x.insurance}</dt><dd>{d.insurance != null ? formatMoney(d.insurance, d.currency, lang) : "—"}</dd></div>
               <div className="flex justify-between"><dt>{x.bankFees}</dt><dd>{d.bankFees != null ? formatMoney(d.bankFees, d.currency, lang) : "—"}</dd></div>
+              <div className="flex justify-between"><dt>{x.otherCosts}</dt><dd data-testid="deal-other">{d.otherCosts != null ? formatMoney(d.otherCosts, d.currency, lang) : "—"}</dd></div>
               <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-semibold"><dt>{noFreight ? x.totalIncomplete : t.total}</dt><dd data-testid="deal-total">{formatMoney(total, d.currency, lang)}</dd></div>
               <div className="flex justify-between text-emerald-700"><dt>{t.paid}</dt><dd>{formatMoney(paid, d.currency, lang)}</dd></div>
               <div className="flex justify-between"><dt>{t.due}</dt><dd>{formatMoney(Math.max(total - paid, 0), d.currency, lang)}</dd></div>
@@ -310,7 +375,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
             {change && (
               <div className="mt-3 rounded border border-amber-200 bg-amber-50 p-2 text-xs" data-testid="pending-change">
                 <div className="font-medium">{change.companyId === company.id ? x.yourProposal : x.theirProposal}</div>
-                <div>{t.freight}: {change.freight != null ? formatMoney(change.freight, d.currency, lang) : "—"} · {t.duties}: {change.duties != null ? formatMoney(change.duties, d.currency, lang) : "—"} · {x.insurance}: {change.insurance != null ? formatMoney(change.insurance, d.currency, lang) : "—"} · {x.bankFees}: {change.bankFees != null ? formatMoney(change.bankFees, d.currency, lang) : "—"}</div>
+                <div>{t.freight}: {change.freight != null ? formatMoney(change.freight, d.currency, lang) : "—"} · {t.duties}: {change.duties != null ? formatMoney(change.duties, d.currency, lang) : "—"} · {x.insurance}: {change.insurance != null ? formatMoney(change.insurance, d.currency, lang) : "—"} · {x.bankFees}: {change.bankFees != null ? formatMoney(change.bankFees, d.currency, lang) : "—"} · {x.otherCosts}: {change.otherCosts != null ? formatMoney(change.otherCosts, d.currency, lang) : "—"}</div>
                 <form action={decideChange} className="mt-1 flex gap-2">
                   {hidden}<input type="hidden" name="changeId" value={change.id} />
                   {change.companyId === company.id ? (
@@ -327,7 +392,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
             {(costsEditable(d.status) || costsProposable(d.status)) && (
               <details className="mt-3">
                 <summary className="cursor-pointer text-blue-700">{costsEditable(d.status) ? t.editCosts : x.proposeCosts}</summary>
-                <form key={`costs-${d.freight}-${d.duties}-${d.insurance}-${d.bankFees}`} action={costsEditable(d.status) ? updateCosts : proposeCosts} className="mt-2 space-y-2">
+                <form key={`costs-${d.freight}-${d.duties}-${d.insurance}-${d.bankFees}-${d.otherCosts}`} action={costsEditable(d.status) ? updateCosts : proposeCosts} className="mt-2 space-y-2">
                   {hidden}
                   <label className="block">{t.freight}, {d.currency}<input name="freight" type="number" min="0" step="any" defaultValue={d.freight != null ? String(d.freight) : ""} className={input} /></label>
                   <label className="block">{t.duties}, {d.currency}<input name="duties" type="number" min="0" step="any" defaultValue={d.duties != null ? String(d.duties) : ""} className={input} /></label>
@@ -335,11 +400,21 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
                     <span className="text-xs text-slate-500">{(insQuote.bySeller ? x.insuranceBySeller : x.insuranceHint).replace("{p}", formatNumber(insQuote.ratePct, lang)).replace("{v}", formatMoney(insQuote.premium, d.currency, lang))}</span></label>
                   <label className="block">{x.bankFees}, {d.currency}<input name="bankFees" type="number" min="0" step="any" defaultValue={d.bankFees != null ? String(d.bankFees) : ""} className={input} />
                     <span className="text-xs text-slate-500">{x.bankHint.replace("{v}", formatMoney(bankQuote.total, d.currency, lang))} {bankQuote.fees.map((f) => `${x.bank[f.id as keyof typeof x.bank] ?? f.id} ${formatMoney(f.amount, d.currency, lang)}`).join(" · ")}</span></label>
+                  <label className="block">{x.otherCosts}, {d.currency}<input name="otherCosts" type="number" min="0" step="any" defaultValue={d.otherCosts != null ? String(d.otherCosts) : ""} className={input} data-testid="other-costs" />
+                    <span className="text-xs text-slate-500">{x.otherHint.replace("{v}", formatMoney(otherQuote, d.currency, lang))}</span></label>
+                  {costsEditable(d.status) && (
+                    <>
+                      <label className="block">{x.claimDays}<input name="claimDays" type="number" min="1" max="365" defaultValue={claimDays} className={input} /></label>
+                      <label className="block">{x.arbitration}<select name="arbitration" defaultValue={forum} className={input} data-testid="arbitration">{ARBITRATION.map((a) => <option key={a} value={a}>{dict.costs.forums[a]}</option>)}</select></label>
+                    </>
+                  )}
                   <p className="text-xs text-slate-500">{costsEditable(d.status) ? t.costsHint : x.proposeHint}</p>
                   <button className="rounded-md border border-slate-300 px-3 py-1.5">{costsEditable(d.status) ? t.save : x.propose}</button>
                 </form>
               </details>
             )}
+            <p className="mt-3 text-xs text-slate-600" data-testid="deal-claims">{dict.costs.lines["docs.claims"].replace("{days}", String(claimDays)).replace("{forum}", dict.costs.forums[forum as keyof typeof dict.costs.forums] ?? forum)}</p>
+            <CostSheetView s={sheet} qty={1} unit="—" lang={lang} dict={dict} />
           </section>
 
           <section className={`${card} text-sm`}>

@@ -9,6 +9,8 @@ import { convert as convertTo, countryName, formatMoney, formatNumber } from "@/
 import { PageTitle, flag } from "@/components/site/blocks";
 import { VerifiedBadge } from "@/components/cards";
 import { deliveryContext, estimateDelivery } from "@/lib/delivery";
+import { costContext, productSheet } from "@/lib/landed-cost-server";
+import { getDuty } from "@/lib/duties-server";
 import { cityName } from "@/lib/geo";
 
 export default async function CartPage({ params }: PageProps<"/[lang]/cart">) {
@@ -41,19 +43,26 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   // Delivery to the buyer's region, estimated per supplier order (informative; the deal fixes the real cost).
   const ctx = await deliveryContext();
   const l = dict.site.landed;
+  const cc = await costContext();
+  const duties = new Map(ctx ? await Promise.all(groups.flatMap((g) => g.rows.map(async (r) => [r.l.product.id, await getDuty(ctx.to.country, r.l.product.originCountry, r.l.product.hsCode)] as const))) : []);
   const shipping = new Map(groups.map((g) => {
     if (!ctx) return [g.key, null] as const;
-    let sum = 0, days = 0, missing = false;
-    for (const { l: line } of g.rows) {
-      const e = estimateDelivery(line.product, ctx.to, ctx.rates, ctx.offers, ctx.card);
+    let sum = 0, other = 0, days = 0, missing = false;
+    for (const row of g.rows) {
+      const line = row.l;
+      const e = estimateDelivery(line.product, ctx.to, ctx.rates, ctx.offers, ctx.card, Number(line.quantity));
       if (!e) { missing = true; continue; }
-      sum += convertTo(e.perUnit * Number(line.quantity), e.currency, g.currency, rates);
+      // Full cost of the line on its Incoterms: the buyer's freight, then insurance, customs, bank and documents.
+      const sh = productSheet(line.product, { goods: row.total, incoterm: row.incoterm, e, duty: duties.get(line.product.id) ?? null, rates: ctx.rates, cc });
+      const freight = sh.lines.filter((x) => x.group === "transport" && x.payer === "buyer").reduce((a, x) => a + (x.amount ?? 0), 0);
+      sum += convertTo(freight, e.currency, g.currency, rates);
+      other += convertTo(sh.buyerExtra - freight, e.currency, g.currency, rates);
       days = Math.max(days, e.days);
     }
-    return [g.key, { sum: Math.round(sum * 100) / 100, days, missing }] as const;
+    return [g.key, { sum: Math.round(sum * 100) / 100, other: Math.round(other * 100) / 100, days, missing }] as const;
   }));
   const landedTotals = new Map<string, number>();
-  for (const g of groups) landedTotals.set(g.currency, (landedTotals.get(g.currency) ?? 0) + g.total + (shipping.get(g.key)?.sum ?? 0));
+  for (const g of groups) landedTotals.set(g.currency, (landedTotals.get(g.currency) ?? 0) + g.total + (shipping.get(g.key)?.sum ?? 0) + (shipping.get(g.key)?.other ?? 0));
 
   return (
     <form action={updateCart} className="space-y-8">
@@ -130,7 +139,8 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                 <div className="text-emerald-800" data-testid="cart-delivery">
                   {l.cartDelivery.replace("{city}", cityName(ctx.to, lang))}: +{formatMoney(sh.sum, g.currency, lang)}{sh.days ? ` · ${l.days.replace("{n}", String(sh.days))}` : ""}
                   {sh.missing && <span className="block text-xs text-muted">{l.partOnRequest}</span>}
-                  <div>{l.supplierLanded}: <b className="text-base">{formatMoney(g.total + sh.sum, g.currency, lang)}</b></div>
+                  {sh.other > 0 && <div data-testid="cart-other">{dict.costs.otherShort}: +{formatMoney(sh.other, g.currency, lang)}</div>}
+                  <div>{l.supplierLanded}: <b className="text-base">{formatMoney(g.total + sh.sum + sh.other, g.currency, lang)}</b></div>
                 </div>
               );
             })()}

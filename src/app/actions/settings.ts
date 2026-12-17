@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/admin";
 import { setSetting } from "@/lib/settings";
 import { BANK_SERVICES } from "@/lib/trade-costs";
 import { hasLocale } from "@/lib/i18n";
+import { COST_DEFAULTS } from "@/lib/landed-cost";
 
 const num = (v: FormDataEntryValue | null) => {
   const n = Number(String(v ?? "").replace(",", ".").trim());
@@ -27,5 +28,25 @@ export async function saveFinanceSettings(fd: FormData) {
     over[id] = o;
   }
   await setSetting("bankServices", JSON.stringify(over));
+  redirect(`/${lang}/admin?tab=finance&done=1`);
+}
+
+/** Admin: parameters of the full cost sheet (customs, certificates, inspection, port, special cargo, money). */
+export async function saveTradeCosts(fd: FormData) {
+  const lang = hasLocale(String(fd.get("lang"))) ? String(fd.get("lang")) : "en";
+  await requireAdmin(lang);
+  const over: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(COST_DEFAULTS)) {
+    if (typeof v !== "number") continue;
+    const n = num(fd.get(`tc_${k}`));
+    if (n != null && n !== v) over[k] = n;
+  }
+  const money: Record<string, number> = {};
+  for (const [cur, v] of Object.entries(COST_DEFAULTS.moneyPct)) {
+    const n = num(fd.get(`money_${cur}`));
+    if (n != null && n !== v && n <= 200) money[cur] = n;
+  }
+  if (Object.keys(money).length) over.moneyPct = money;
+  await setSetting("tradeCosts", JSON.stringify(over));
   redirect(`/${lang}/admin?tab=finance&done=1`);
 }

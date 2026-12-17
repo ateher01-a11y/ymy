@@ -253,43 +253,45 @@ model Category {
 }
 
 model Product {
-  id             String     @id @default(cuid())
-  companyId      String
-  categoryId     String
-  slug           String     @unique
-  name           Json // localized
-  description    Json? // localized
-  brand          String?
-  originCountry  String
-  unit           String     @default("pcs") // pcs, t, kg, m3, container...
-  currency       String
-  moq            Decimal    @db.Decimal(18, 3) // minimum order quantity
-  leadTimeDays   Int? // production / dispatch time
-  incoterms      Incoterm[]
+  id               String     @id @default(cuid())
+  companyId        String
+  categoryId       String
+  slug             String     @unique
+  name             Json // localized
+  description      Json? // localized
+  brand            String?
+  originCountry    String
+  unit             String     @default("pcs") // pcs, t, kg, m3, container...
+  currency         String
+  moq              Decimal    @db.Decimal(18, 3) // minimum order quantity
+  leadTimeDays     Int? // production / dispatch time
+  incoterms        Incoterm[]
   // Manufacturer-defined characteristics: [{ "key": "Steel grade", "value": "S355" }]
-  attributes     Json?
-  certificates   String[]
-  images         String[]
-  published      Boolean    @default(true)
+  attributes       Json?
+  certificates     String[]
+  images           String[]
+  published        Boolean    @default(true)
   // Seller's own article number: the key for API and feed updates.
-  sku            String?
-  stock          Decimal?   @db.Decimal(18, 3)
-  stockUpdatedAt DateTime?
+  sku              String?
+  stock            Decimal?   @db.Decimal(18, 3)
+  stockUpdatedAt   DateTime?
   // Promotion: a discount in percent off every price tier, optionally until a date.
-  promoPercent   Int?
-  promoUntil     DateTime?
+  promoPercent     Int?
+  promoUntil       DateTime?
   // Weight of one unit, for delivery estimates when the unit is not t / kg (pcs, m, m3...).
-  unitWeightKg   Decimal?   @db.Decimal(14, 3)
+  unitWeightKg     Decimal?   @db.Decimal(14, 3)
   // Volume of one unit in m³, for volume-based delivery charges (light, bulky goods).
-  unitVolumeM3   Decimal?   @db.Decimal(14, 4)
+  unitVolumeM3     Decimal?   @db.Decimal(14, 4)
   // Customs commodity code (HS / ТН ВЭД): links analogues and country statistics.
-  hsCode         String?
+  hsCode           String?
   // Production capacity in product units per month, how far it can grow and the days needed to get there.
-  capacityMonth    Decimal? @db.Decimal(18, 3)
-  capacityMaxMonth Decimal? @db.Decimal(18, 3)
+  capacityMonth    Decimal?   @db.Decimal(18, 3)
+  capacityMaxMonth Decimal?   @db.Decimal(18, 3)
   capacityRampDays Int?
-  createdAt      DateTime   @default(now())
-  updatedAt      DateTime   @updatedAt
+  // Special cargo: GENERAL | DANGEROUS | REEFER | OVERSIZE; null = guessed from the HS code.
+  cargoClass       String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
 
   company    Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
   category   Category        @relation(fields: [categoryId], references: [id])
@@ -321,36 +323,36 @@ model PriceTier {
 // Request for supply: a buyer posts a volume, suppliers compete with terms.
 // Designed so that standardized lots can later grow into a commodity exchange.
 model Rfq {
-  id              String     @id @default(cuid())
+  id              String       @id @default(cuid())
   buyerId         String
   categoryId      String?
   title           String
   description     String?
-  quantity        Decimal    @db.Decimal(18, 3)
+  quantity        Decimal      @db.Decimal(18, 3)
   unit            String
   destination     String // city / port, free text for now
   destCountry     String
-  targetPrice     Decimal?   @db.Decimal(18, 4)
+  targetPrice     Decimal?     @db.Decimal(18, 4)
   currency        String
-  format          RfqFormat  @default(SEALED)
+  format          RfqFormat    @default(SEALED)
   direction       RfqDirection @default(BUY)
-  status          RfqStatus  @default(OPEN)
+  status          RfqStatus    @default(OPEN)
   closesAt        DateTime
-  verifiedOnly    Boolean    @default(true)
-  depositRequired Decimal?   @db.Decimal(18, 2)
+  verifiedOnly    Boolean      @default(true)
+  depositRequired Decimal?     @db.Decimal(18, 2)
   // Optional link when the request started from a catalog product.
   productId       String?
   // Delivery terms the buyer wants quotes on, e.g. CIF / DAP; empty = any.
   incoterms       Incoterm[]
   // Lot terms in the old ymy.ru auction format.
-  hot             Boolean    @default(false) // "hot" lot: urgent, highlighted
-  oneOff          Boolean    @default(false) // one-off contract (vs. regular supply)
-  priceStep       Decimal?   @db.Decimal(18, 4) // open auction: minimal step down from the best price
+  hot             Boolean      @default(false) // "hot" lot: urgent, highlighted
+  oneOff          Boolean      @default(false) // one-off contract (vs. regular supply)
+  priceStep       Decimal?     @db.Decimal(18, 4) // open auction: minimal step down from the best price
   paymentMethod   String? // one of PAYMENT_METHODS
   deliveryBy      String? // SUPPLIER | BUYER | CARRIER
   requirements    String? // requirements to goods and suppliers
   docs            Json? // [{ title, url }] specification, drawings, contract draft
-  createdAt       DateTime   @default(now())
+  createdAt       DateTime     @default(now())
 
   items     RfqItem[]
   questions RfqQuestion[]
@@ -423,22 +425,27 @@ model LogisticsOffer {
 }
 
 model Deal {
-  id         String     @id @default(cuid())
-  rfqId      String?
-  buyerId    String
-  sellerId   String
-  status     DealStatus @default(NEGOTIATION)
-  goodsTotal Decimal    @db.Decimal(18, 2)
-  freight    Decimal?   @db.Decimal(18, 2)
-  duties     Decimal?   @db.Decimal(18, 2)
+  id          String     @id @default(cuid())
+  rfqId       String?
+  buyerId     String
+  sellerId    String
+  status      DealStatus @default(NEGOTIATION)
+  goodsTotal  Decimal    @db.Decimal(18, 2)
+  freight     Decimal?   @db.Decimal(18, 2)
+  duties      Decimal?   @db.Decimal(18, 2)
   // Cargo insurance premium; null = not arranged through the deal.
-  insurance  Decimal?   @db.Decimal(18, 2)
+  insurance   Decimal?   @db.Decimal(18, 2)
   // Bank charges of the chosen payment method (L/C, guarantee, collection, transfer...).
-  bankFees   Decimal?   @db.Decimal(18, 2)
-  currency   String
-  incoterm   Incoterm
-  createdAt  DateTime   @default(now())
-  updatedAt  DateTime   @updatedAt
+  bankFees    Decimal?   @db.Decimal(18, 2)
+  // Customs fees and broker, certificates, inspection, port storage, documents: everything else agreed.
+  otherCosts  Decimal?   @db.Decimal(18, 2)
+  // Claims period after acceptance (days) and the dispute forum (see ARBITRATION in lib/landed-cost).
+  claimDays   Int?
+  arbitration String?
+  currency    String
+  incoterm    Incoterm
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
 
   bidId           String?        @unique
   // Orders placed from the cart: how the buyer wants to receive and pay.
@@ -997,25 +1004,30 @@ model CommodityImport {
   fetchedAt DateTime @default(now())
 }
 
-/** A change of deal costs after the contract: applies only when the other side accepts it. */
+/**
+ * A change of deal costs after the contract: applies only when the other side accepts it.
+ */
 model DealChange {
-  id        String    @id @default(cuid())
-  dealId    String
-  companyId String
-  freight   Decimal?  @db.Decimal(18, 2)
-  duties    Decimal?  @db.Decimal(18, 2)
-  insurance Decimal?  @db.Decimal(18, 2)
-  bankFees  Decimal?  @db.Decimal(18, 2)
-  status    String    @default("PENDING") // PENDING | ACCEPTED | REJECTED | WITHDRAWN
-  createdAt DateTime  @default(now())
-  decidedAt DateTime?
+  id         String    @id @default(cuid())
+  dealId     String
+  companyId  String
+  freight    Decimal?  @db.Decimal(18, 2)
+  duties     Decimal?  @db.Decimal(18, 2)
+  insurance  Decimal?  @db.Decimal(18, 2)
+  bankFees   Decimal?  @db.Decimal(18, 2)
+  otherCosts Decimal?  @db.Decimal(18, 2)
+  status     String    @default("PENDING") // PENDING | ACCEPTED | REJECTED | WITHDRAWN
+  createdAt  DateTime  @default(now())
+  decidedAt  DateTime?
 
   deal Deal @relation(fields: [dealId], references: [id], onDelete: Cascade)
 
   @@index([dealId])
 }
 
-/** In-app notice for a company: the same events as webhooks, read in the account. */
+/**
+ * In-app notice for a company: the same events as webhooks, read in the account.
+ */
 model Notification {
   id        String    @id @default(cuid())
   companyId String
@@ -1028,7 +1040,9 @@ model Notification {
   @@index([companyId, readAt])
 }
 
-/** Operator settings editable in the admin, e.g. commissionRate. */
+/**
+ * Operator settings editable in the admin, e.g. commissionRate.
+ */
 model PlatformSetting {
   key       String   @id
   value     String

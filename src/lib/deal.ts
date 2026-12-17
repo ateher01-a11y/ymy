@@ -41,6 +41,6 @@ export function freightMissing(d: { freight: unknown; incoterm: string; delivery
   return d.deliveryMethod === "SUPPLIER" || SELLER_CARRIES.includes(d.incoterm);
 }
 
-export function dealTotal(d: { goodsTotal: unknown; freight: unknown; duties: unknown; insurance?: unknown; bankFees?: unknown }) {
-  return Number(d.goodsTotal) + Number(d.freight ?? 0) + Number(d.duties ?? 0) + Number(d.insurance ?? 0) + Number(d.bankFees ?? 0);
+export function dealTotal(d: { goodsTotal: unknown; freight: unknown; duties: unknown; insurance?: unknown; bankFees?: unknown; otherCosts?: unknown }) {
+  return Number(d.goodsTotal) + Number(d.freight ?? 0) + Number(d.duties ?? 0) + Number(d.insurance ?? 0) + Number(d.bankFees ?? 0) + Number(d.otherCosts ?? 0);
 }

@@ -1,4 +1,5 @@
-import { saveFinanceSettings } from "@/app/actions/settings";
+import { saveFinanceSettings, saveTradeCosts } from "@/app/actions/settings";
+import { mergeCostParams } from "@/lib/landed-cost";
 import { db } from "@/lib/db";
 import { commissionRate, getSetting } from "@/lib/settings";
 import { mergeServices } from "@/lib/trade-costs";
@@ -9,12 +10,15 @@ import Link from "next/link";
 /** Admin → Finance: commission rate, commission earned by currency, bank tariffs used in price estimates. */
 export async function AdminFinance({ lang, dict, done }: { lang: Locale; dict: Dictionary; done?: string }) {
   const f = dict.adminFinance;
-  const [rate, bankJson, closed] = await Promise.all([
+  const [rate, bankJson, costJson, closed] = await Promise.all([
     commissionRate(),
     getSetting("bankServices"),
+    getSetting("tradeCosts"),
     db.deal.findMany({ where: { status: "CLOSED", commission: { not: null } }, include: { seller: true }, orderBy: { updatedAt: "desc" }, take: 200 }),
   ]);
   const services = mergeServices(bankJson);
+  const cp = mergeCostParams(costJson);
+  const numeric = Object.entries(cp).filter(([, v]) => typeof v === "number") as [string, number][];
   const byCur = new Map<string, { n: number; accepted: number; commission: number; refunded: number }>();
   for (const d of closed) {
     const x = byCur.get(d.currency) ?? { n: 0, accepted: 0, commission: 0, refunded: 0 };
@@ -52,6 +56,29 @@ export async function AdminFinance({ lang, dict, done }: { lang: Locale; dict: D
             ))}
           </tbody>
         </table>
+        <button className="rounded-md bg-blue-700 px-4 py-2 font-semibold text-white">{f.save}</button>
+      </form>
+
+      <form action={saveTradeCosts} className="space-y-3 rounded-lg border border-slate-200 bg-white p-5 text-sm" data-testid="trade-costs-form">
+        <input type="hidden" name="lang" value={lang} />
+        <h3 className="font-semibold">{f.costsTitle}</h3>
+        <p className="text-xs text-slate-500">{f.costsHint}</p>
+        <div className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+          {numeric.map(([k, v]) => (
+            <label key={k} className="flex items-center justify-between gap-2 border-t border-slate-100 py-1">
+              <span>{f.params[k as keyof typeof f.params] ?? k}</span>
+              <input name={`tc_${k}`} type="number" step="any" min="0" defaultValue={v} className={inp} />
+            </label>
+          ))}
+        </div>
+        <div>
+          <div className="font-medium">{f.moneyTitle}</div>
+          <div className="mt-1 flex flex-wrap gap-3">
+            {Object.entries(cp.moneyPct).map(([cur, v]) => (
+              <label key={cur} className="flex items-center gap-1">{cur}<input name={`money_${cur}`} type="number" step="any" min="0" defaultValue={v} className={inp} />%</label>
+            ))}
+          </div>
+        </div>
         <button className="rounded-md bg-blue-700 px-4 py-2 font-semibold text-white">{f.save}</button>
       </form>
 

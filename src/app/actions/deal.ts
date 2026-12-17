@@ -10,6 +10,8 @@ import { hasLocale } from "@/lib/i18n";
 import { touchCrmSafe } from "@/lib/crm";
 import { canAdvance, canCancel, canDispute, costsEditable, costsProposable, dealTotal, freightMissing, nextStatus, type Side } from "@/lib/deal";
 import { commissionRate } from "@/lib/settings";
+import { contractHash } from "@/lib/contract";
+import { ARBITRATION } from "@/lib/landed-cost";
 import { dealStatusEvent } from "@/lib/webhooks";
 
 /** Loads the deal for the signed-in user and tells which side of it they are on. */
@@ -126,7 +128,7 @@ export async function acceptDeal(fd: FormData) {
   };
   const accepted = items.map((i) => ({ id: i.id, q: qty(i), price: Number(i.price), full: Number(i.quantity) }));
   const goodsAccepted = items.length ? accepted.reduce((a, i) => a + i.q * i.price, 0) : Number(deal.goodsTotal);
-  const others = Number(deal.freight ?? 0) + Number(deal.duties ?? 0) + Number(deal.insurance ?? 0) + Number(deal.bankFees ?? 0);
+  const others = Number(deal.freight ?? 0) + Number(deal.duties ?? 0) + Number(deal.insurance ?? 0) + Number(deal.bankFees ?? 0) + Number(deal.otherCosts ?? 0);
   const acceptedTotal = r2(goodsAccepted + others);
   const rate = deal.commissionRate != null ? Number(deal.commissionRate) : await commissionRate();
   const commission = r2((goodsAccepted * rate) / 100);
@@ -239,18 +241,28 @@ async function reopenLot(tx: Prisma.TransactionClient, rfqId: string, bidId: str
 
 const money = z.union([z.literal("").transform(() => null), z.coerce.number().min(0).max(1e12)]);
 function costsOf(fd: FormData) {
-  const parsed = z.object({ freight: money, duties: money, insurance: money, bankFees: money }).safeParse({
+  const parsed = z.object({ freight: money, duties: money, insurance: money, bankFees: money, otherCosts: money }).safeParse({
     freight: String(fd.get("freight") ?? "").trim(),
     duties: String(fd.get("duties") ?? "").trim(),
     insurance: String(fd.get("insurance") ?? "").trim(),
     bankFees: String(fd.get("bankFees") ?? "").trim(),
+    otherCosts: String(fd.get("otherCosts") ?? "").trim(),
   });
   if (!parsed.success) return null;
   const dec = (v: number | null) => (v == null ? null : new Prisma.Decimal(v));
-  return { freight: dec(parsed.data.freight), duties: dec(parsed.data.duties), insurance: dec(parsed.data.insurance), bankFees: dec(parsed.data.bankFees) };
+  return { freight: dec(parsed.data.freight), duties: dec(parsed.data.duties), insurance: dec(parsed.data.insurance), bankFees: dec(parsed.data.bankFees), otherCosts: dec(parsed.data.otherCosts) };
+}
+/** Claims period and dispute forum, set with the costs before the contract. */
+function disputeTermsOf(fd: FormData) {
+  const days = Number(fd.get("claimDays"));
+  const forum = String(fd.get("arbitration") ?? "");
+  return {
+    ...(Number.isInteger(days) && days >= 1 && days <= 365 ? { claimDays: days } : {}),
+    ...((ARBITRATION as readonly string[]).includes(forum) ? { arbitration: forum } : {}),
+  };
 }
 const costsNote = (c: NonNullable<ReturnType<typeof costsOf>>, cur: string) =>
-  [c.freight, c.duties, c.insurance, c.bankFees].map((v) => (v == null ? "—" : String(v))).join(" / ") + ` ${cur}`;
+  [c.freight, c.duties, c.insurance, c.bankFees, c.otherCosts].map((v) => (v == null ? "—" : String(v))).join(" / ") + ` ${cur}`;
 
 /** Before the contract: either side sets delivery, duties, insurance and bank costs; the other side then agrees. */
 export async function updateCosts(fd: FormData) {
@@ -258,7 +270,7 @@ export async function updateCosts(fd: FormData) {
   const c = costsOf(fd);
   if (!costsEditable(deal.status) || !c) redirect(back);
   await db.$transaction([
-    db.deal.updateMany({ where: { id: deal.id, status: "NEGOTIATION" }, data: { ...c, termsBy: company.id } }),
+    db.deal.updateMany({ where: { id: deal.id, status: "NEGOTIATION" }, data: { ...c, ...disputeTermsOf(fd), termsBy: company.id } }),
     db.dealEvent.create({ data: { dealId: deal.id, userId: user.id, note: `costs|${costsNote(c, deal.currency)}` } }),
   ]);
   await dealStatusEvent(deal, deal.status);
@@ -292,7 +304,7 @@ export async function decideChange(fd: FormData) {
     const set = await tx.dealChange.updateMany({ where: { id: ch.id, status: "PENDING" }, data: { status, decidedAt: new Date() } });
     if (set.count !== 1) return;
     if (status === "ACCEPTED") {
-      await tx.deal.update({ where: { id: deal.id }, data: { freight: ch.freight, duties: ch.duties, insurance: ch.insurance, bankFees: ch.bankFees } });
+      await tx.deal.update({ where: { id: deal.id }, data: { freight: ch.freight, duties: ch.duties, insurance: ch.insurance, bankFees: ch.bankFees, otherCosts: ch.otherCosts } });
     }
     await tx.dealEvent.create({ data: { dealId: deal.id, userId: user.id, note: `change${status}|` } });
   });
@@ -316,4 +328,18 @@ export async function addDocument(fd: FormData) {
     .safeParse({ kind: fd.get("kind"), title: fd.get("title"), url: fd.get("url") });
   if (parsed.success) await db.dealDocument.create({ data: { ...parsed.data, dealId: deal.id, companyId: company.id } });
   redirect(back);
+}
+
+/**
+ * Simple electronic signature of the contract: the signer's account confirms the hash of the current terms
+ * (parties, items, prices, costs, Incoterms, payment, claims and forum). A later change of terms makes the
+ * signature stale, and both sides sign again.
+ */
+export async function signContract(fd: FormData) {
+  const { user, deal, side, back } = await dealFor(fd);
+  if (!side || ["CANCELLED", "CLOSED"].includes(deal.status)) redirect(back);
+  const full = await db.deal.findUnique({ where: { id: deal.id }, include: { items: true } });
+  if (!full) redirect(back);
+  await db.dealEvent.create({ data: { dealId: deal.id, userId: user.id, note: `signed|${side}|${contractHash(full)}` } });
+  redirect(`${back}?signed=1#documents`);
 }
