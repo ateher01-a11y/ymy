@@ -38,6 +38,10 @@ export const rfqSchema = z.object({
   requirements: z.string().trim().max(8000).optional(),
   items: z.array(z.object({ name: z.string().trim().min(2).max(200), quantity: pos, unit: z.string().trim().min(1).max(20), description: z.string().trim().max(2000).optional() })).max(100).default([]),
   docs: z.array(z.object({ title: z.string().trim().max(120), url: z.url({ protocol: /^https?$/ }) })).max(20).default([]),
+  // Long-term contract schedule.
+  deliveries: z.coerce.number().int().min(1).max(120).optional(),
+  deliveryEvery: z.coerce.number().int().min(1).max(365).optional(),
+  firstDelivery: z.iso.date().optional(),
 });
 
 export const bidSchema = z.object({

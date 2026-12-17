@@ -10,6 +10,8 @@ import { hasLocale } from "@/lib/i18n";
 import { touchCrmSafe } from "@/lib/crm";
 import { canAdvance, canCancel, canDispute, costsEditable, costsProposable, dealTotal, freightMissing, nextStatus, type Side } from "@/lib/deal";
 import { commissionRate } from "@/lib/settings";
+import { getRates } from "@/lib/queries";
+import { convert, type Rates } from "@/lib/money";
 import { contractHash } from "@/lib/contract";
 import { ARBITRATION } from "@/lib/landed-cost";
 import { dealStatusEvent } from "@/lib/webhooks";
@@ -240,7 +242,7 @@ async function reopenLot(tx: Prisma.TransactionClient, rfqId: string, bidId: str
 }
 
 const money = z.union([z.literal("").transform(() => null), z.coerce.number().min(0).max(1e12)]);
-function costsOf(fd: FormData) {
+function costsOf(fd: FormData, currency: string, rates: Rates) {
   const parsed = z.object({ freight: money, duties: money, insurance: money, bankFees: money, otherCosts: money }).safeParse({
     freight: String(fd.get("freight") ?? "").trim(),
     duties: String(fd.get("duties") ?? "").trim(),
@@ -250,7 +252,16 @@ function costsOf(fd: FormData) {
   });
   if (!parsed.success) return null;
   const dec = (v: number | null) => (v == null ? null : new Prisma.Decimal(v));
-  return { freight: dec(parsed.data.freight), duties: dec(parsed.data.duties), insurance: dec(parsed.data.insurance), bankFees: dec(parsed.data.bankFees), otherCosts: dec(parsed.data.otherCosts) };
+  // Freight in another currency (a carrier's invoice in roubles for a deal in dollars): converted at today's
+  // rate, and the original amount, rate and date are kept with the deal.
+  const fcur = String(fd.get("freightCurrency") ?? currency);
+  let freightFx: Prisma.InputJsonValue | typeof Prisma.DbNull = Prisma.DbNull;
+  if (parsed.data.freight != null && fcur !== currency && rates[fcur] && rates[currency]) {
+    const amount = parsed.data.freight;
+    parsed.data.freight = Math.round(convert(amount, fcur, currency, rates) * 100) / 100;
+    freightFx = { amount, currency: fcur, rate: Math.round((rates[fcur] / rates[currency]) * 1e6) / 1e6, at: new Date().toISOString() };
+  }
+  return { freightFx, freight: dec(parsed.data.freight), duties: dec(parsed.data.duties), insurance: dec(parsed.data.insurance), bankFees: dec(parsed.data.bankFees), otherCosts: dec(parsed.data.otherCosts) };
 }
 /** Claims period and dispute forum, set with the costs before the contract. */
 function disputeTermsOf(fd: FormData) {
@@ -261,13 +272,15 @@ function disputeTermsOf(fd: FormData) {
     ...((ARBITRATION as readonly string[]).includes(forum) ? { arbitration: forum } : {}),
   };
 }
-const costsNote = (c: NonNullable<ReturnType<typeof costsOf>>, cur: string) =>
-  [c.freight, c.duties, c.insurance, c.bankFees, c.otherCosts].map((v) => (v == null ? "—" : String(v))).join(" / ") + ` ${cur}`;
+const costsNote = (c: NonNullable<ReturnType<typeof costsOf>>, cur: string) => {
+  const fx = c.freightFx !== Prisma.DbNull ? (c.freightFx as { amount: number; currency: string; rate: number }) : null;
+  return [c.freight, c.duties, c.insurance, c.bankFees, c.otherCosts].map((v) => (v == null ? "—" : String(v))).join(" / ") + ` ${cur}` + (fx ? ` (${fx.amount} ${fx.currency} @ ${fx.rate})` : "");
+};
 
 /** Before the contract: either side sets delivery, duties, insurance and bank costs; the other side then agrees. */
 export async function updateCosts(fd: FormData) {
   const { user, company, deal, back } = await dealFor(fd);
-  const c = costsOf(fd);
+  const c = costsOf(fd, deal.currency, await getRates());
   if (!costsEditable(deal.status) || !c) redirect(back);
   await db.$transaction([
     db.deal.updateMany({ where: { id: deal.id, status: "NEGOTIATION" }, data: { ...c, ...disputeTermsOf(fd), termsBy: company.id } }),
@@ -280,7 +293,7 @@ export async function updateCosts(fd: FormData) {
 /** After the contract: a change of costs is a proposal until the other side accepts it. */
 export async function proposeCosts(fd: FormData) {
   const { user, company, deal, back } = await dealFor(fd);
-  const c = costsOf(fd);
+  const c = costsOf(fd, deal.currency, await getRates());
   if (!costsProposable(deal.status) || !c) redirect(back);
   await db.$transaction([
     db.dealChange.updateMany({ where: { dealId: deal.id, status: "PENDING" }, data: { status: "WITHDRAWN", decidedAt: new Date() } }),
@@ -304,7 +317,7 @@ export async function decideChange(fd: FormData) {
     const set = await tx.dealChange.updateMany({ where: { id: ch.id, status: "PENDING" }, data: { status, decidedAt: new Date() } });
     if (set.count !== 1) return;
     if (status === "ACCEPTED") {
-      await tx.deal.update({ where: { id: deal.id }, data: { freight: ch.freight, duties: ch.duties, insurance: ch.insurance, bankFees: ch.bankFees, otherCosts: ch.otherCosts } });
+      await tx.deal.update({ where: { id: deal.id }, data: { freight: ch.freight, duties: ch.duties, insurance: ch.insurance, bankFees: ch.bankFees, otherCosts: ch.otherCosts, freightFx: ch.freightFx ?? Prisma.DbNull } });
     }
     await tx.dealEvent.create({ data: { dealId: deal.id, userId: user.id, note: `change${status}|` } });
   });
@@ -342,4 +355,27 @@ export async function signContract(fd: FormData) {
   if (!full) redirect(back);
   await db.dealEvent.create({ data: { dealId: deal.id, userId: user.id, note: `signed|${side}|${contractHash(full)}` } });
   redirect(`${back}?signed=1#documents`);
+}
+
+/** Long-term contract: the seller marks a delivery shipped; the buyer accepts it with the quantity received. */
+export async function shipDelivery(fd: FormData) {
+  const { user, deal, side, back } = await dealFor(fd);
+  if (side !== "seller" || ["CANCELLED", "CLOSED", "NEGOTIATION"].includes(deal.status)) redirect(back);
+  const s = await db.dealShipment.findFirst({ where: { id: String(fd.get("shipmentId")), dealId: deal.id } });
+  if (!s) redirect(back);
+  const set = await db.dealShipment.updateMany({ where: { id: s.id, status: "PLANNED" }, data: { status: "SHIPPED", shippedAt: new Date() } });
+  if (set.count === 1) await db.dealEvent.create({ data: { dealId: deal.id, userId: user.id, note: `shipped|#${s.seq} ${s.quantity}` } });
+  redirect(`${back}?s=${s.seq}#shipments`);
+}
+
+export async function acceptDelivery(fd: FormData) {
+  const { user, deal, side, back } = await dealFor(fd);
+  if (side !== "buyer") redirect(back);
+  const s = await db.dealShipment.findFirst({ where: { id: String(fd.get("shipmentId")), dealId: deal.id } });
+  if (!s) redirect(back);
+  const v = Number(String(fd.get("accepted") ?? s.quantity).replace(",", "."));
+  const q = Number.isFinite(v) ? Math.min(Math.max(v, 0), Number(s.quantity)) : Number(s.quantity);
+  const set = await db.dealShipment.updateMany({ where: { id: s.id, status: "SHIPPED" }, data: { status: "ACCEPTED", accepted: new Prisma.Decimal(q), acceptedAt: new Date() } });
+  if (set.count === 1) await db.dealEvent.create({ data: { dealId: deal.id, userId: user.id, note: `deliveryAccepted|#${s.seq} ${q} / ${s.quantity}` } });
+  redirect(`${back}?a=${s.seq}#shipments`);
 }

@@ -160,3 +160,26 @@ export async function checkout(_prev: CheckoutState, fd: FormData): Promise<Chec
   refresh();
   redirect(created.length === 1 ? `/${lang}/deals/${created[0]}` : `/${lang}/account/deals?ordered=${created.length}`);
 }
+
+/** Repeat an order: the deal's catalog positions go back into the buyer's cart with the same quantities and terms. */
+export async function repeatOrder(fd: FormData) {
+  const lang = langOf(fd);
+  const user = await getCurrentUser();
+  if (!user) redirect(`/${lang}/login`);
+  const company = user.memberships[0]?.company;
+  const deal = await db.deal.findUnique({ where: { id: String(fd.get("dealId")) }, include: { items: { include: { product: true } } } });
+  if (!deal || !company || deal.buyerId !== company.id) redirect(`/${lang}/account/deals`);
+  const key = await ensureOwnerKey();
+  for (const i of deal.items) {
+    if (!i.product || !i.product.published) continue;
+    const qty = Math.max(Number(i.quantity), Number(i.product.moq));
+    const incoterm = i.product.incoterms.includes(deal.incoterm) ? deal.incoterm : null;
+    await db.cartItem.upsert({
+      where: { ownerKey_productId: { ownerKey: key, productId: i.product.id } },
+      create: { ownerKey: key, productId: i.product.id, quantity: qty, incoterm },
+      update: { quantity: qty, incoterm },
+    });
+  }
+  refresh();
+  redirect(`/${lang}/cart?repeat=${deal.id}`);
+}

@@ -161,7 +161,11 @@
       "unauthorized": "You don't have permission to change this company.",
       "blocked": "This company's access is suspended. Contact the platform support."
     },
-    "logout": "Sign out"
+    "logout": "Sign out",
+    "termsNotice": "By registering, the company accepts the",
+    "termsLink": "user agreement and platform rules",
+    "and": "and the",
+    "privacyLink": "personal data policy"
   },
   "account": {
     "title": "Company account",
@@ -358,7 +362,11 @@
     "itemPricesFull": "Open auction: price every position for its full quantity.",
     "pricePerUnit": "price per {unit}",
     "offerQty": "Offered quantity",
-    "offerQtyHint": "Whole lot: {q}. Offer less if you can supply only part."
+    "offerQtyHint": "Whole lot: {q}. Offer less if you can supply only part.",
+    "scheduleHint": "Delivery schedule: the awarded volume is split into equal deliveries; each one is shipped, accepted and paid separately.",
+    "deliveries": "Number of deliveries",
+    "deliveryEvery": "Every, days",
+    "firstDelivery": "First delivery"
   },
   "rfqPage": {
     "buyer": "Buyer",
@@ -503,7 +511,9 @@
       "accepted": "Delivery accepted for",
       "refunded": "Escrow returned to the buyer",
       "productionAgreed": "Seller agreed to make the quantity above stock",
-      "signed": "Contract signed electronically:"
+      "signed": "Contract signed electronically:",
+      "shipped": "Delivery shipped:",
+      "deliveryAccepted": "Delivery accepted:"
     },
     "review": "Rate the other party",
     "reviewHint": "Ratings come only from closed deals, so they are hard to fake.",
@@ -1217,7 +1227,7 @@
     "legal": {
       "title": "Legal documents",
       "body": [
-        "User agreement, offer for suppliers, privacy policy and personal data processing policy. The documents are being prepared."
+        "Platform rules, user agreement and personal data policy are published below as drafts: a lawyer reviews them before paid deals go live."
       ]
     },
     "returns": {
@@ -1299,7 +1309,8 @@
     "belowMin": "The supplier's minimum order is {min}. Add goods for {left} more.",
     "overStock": "stock {stock} {unit}, {prod} {unit} made to order —",
     "overStockMonths": "about {n} mon., the seller confirms it with the contract.",
-    "overStockAsk": "the seller confirms the time with the contract."
+    "overStockAsk": "the seller confirms the time with the contract.",
+    "repeated": "The order's positions are back in the cart with the same quantities: prices and stock are today's."
   },
   "terms": {
     "title": "Conditions of work",
@@ -1573,7 +1584,7 @@
         },
         {
           "title": "Update the catalog instantly",
-          "text": "Load goods in any convenient way: API, YML / CSV feed, 1C or manually in the personal account."
+          "text": "Load goods in any convenient way: API, YML / CSV feed or manually in the personal account."
         }
       ],
       "stepsTitle": "How to start",
@@ -1972,7 +1983,27 @@
     "signStale": "signed earlier terms: sign again",
     "notSigned": "not signed",
     "sign": "Sign the contract",
-    "docsNeeded": "Documents for this deal"
+    "docsNeeded": "Documents for this deal",
+    "freightCurrency": "Freight currency",
+    "freightFxHint": "Enter it in the carrier's currency: it is converted to {cur} at today's rate, and the rate and date are kept.",
+    "freightFx": "entered as {amount}, rate {rate} on {date}",
+    "scheduleTitle": "Delivery schedule · {n} deliveries",
+    "scheduleSummary": "Accepted {acc} of {total} {unit}",
+    "dueDate": "Date",
+    "qty": "Quantity",
+    "amount": "Value",
+    "shipStatus": "Status",
+    "paidCol": "Paid",
+    "shipStatuses": {
+      "PLANNED": "planned",
+      "SHIPPED": "shipped",
+      "ACCEPTED": "accepted"
+    },
+    "markShipped": "Shipped",
+    "acceptDelivery": "Accept",
+    "repeatOrder": "Repeat order",
+    "payTerms": "Paying through the platform, you accept the platform rules: the safe deal, acceptance and the operator's fee.",
+    "repeatRfq": "Repeat the purchase"
   },
   "notifications": {
     "title": "Notifications",
@@ -2139,5 +2170,142 @@
     },
     "free": "included",
     "withinFree": "0 within the free time"
+  },
+  "legal": {
+    "draft": "Draft. The text is a basis and must be reviewed by a lawyer before paid deals go live; the operator's company details will be added after registration.",
+    "list": "Platform documents",
+    "updated": "Version of {date}",
+    "docs": {
+      "terms": {
+        "title": "User agreement and platform rules",
+        "intro": "Agreement between the operator of the YMY platform and a company registered on it (buyer, supplier, carrier). By registering, the company accepts these terms.",
+        "sections": [
+          {
+            "h": "1. Subject",
+            "p": [
+              "The operator provides an online platform to find goods and counterparties, request quotes and run tenders, conclude and perform deals, estimate delivery, duties and costs, plus safe-deal and logistics services.",
+              "The operator is not a party to supply or carriage contracts unless stated expressly. Contracts are made between the buyer and the supplier (or carrier)."
+            ]
+          },
+          {
+            "h": "2. Registration and checks",
+            "p": [
+              "Legal entities and sole traders register on the platform. The user confirms authority to act for the company.",
+              "The operator may check registration data, documents and sanctions status, award the \"verified\" mark and restrict access for false data."
+            ]
+          },
+          {
+            "h": "3. Catalog and prices",
+            "p": [
+              "The supplier is responsible for accurate product cards, prices, Incoterms, stock and capacity.",
+              "Delivery, duty, insurance, bank and other cost estimates on the platform are based on typical tariffs and are not an offer. Final amounts are fixed in the deal."
+            ]
+          },
+          {
+            "h": "4. Quotes and tenders",
+            "p": [
+              "Reverse (purchase) auction: the first bid is not above the start price, each next one is lower than the best by the step. Selling auction: bids rise from the start price.",
+              "The organiser may award a lot in full or by positions, partly, and, if a deal is cancelled, to the next bidder."
+            ]
+          },
+          {
+            "h": "5. The deal",
+            "p": [
+              "Deal terms (goods, quantity, price, costs, Incoterms, payment, delivery, claims period, dispute forum) are agreed on the deal page. A change of costs after the contract takes effect only when the other side accepts it.",
+              "The parties sign the contract with a simple electronic signature: confirmation from their account of the hash of the current terms. The parties accept it as equivalent to a handwritten signature."
+            ]
+          },
+          {
+            "h": "6. Safe deal and settlements",
+            "p": [
+              "In a safe deal the buyer's money is held by the payment partner until acceptance. Production or shipment starts after the money is received.",
+              "After acceptance the seller receives the value of the accepted goods less the fee; any excess is returned to the buyer. If the deal is cancelled before shipment, the held money is returned to the buyer."
+            ]
+          },
+          {
+            "h": "7. Operator's fee",
+            "p": [
+              "The operator's fee is {rate}% of the value of accepted goods, deducted from the payout to the seller. The rate is fixed in the deal when the contract is agreed; a new rate applies to new contracts."
+            ]
+          },
+          {
+            "h": "8. Acceptance, claims and disputes",
+            "p": [
+              "The buyer accepts goods by position with the actual quantity. Quality and quantity claims are made within the period set in the deal (14 days after acceptance by default).",
+              "A dispute is first handled with the platform (mediation). If unresolved, it goes to the arbitration or court chosen in the deal."
+            ]
+          },
+          {
+            "h": "9. Sanctions and prohibited goods",
+            "p": [
+              "It is prohibited to list or sell goods banned in the seller's or buyer's country and to deal with sanctioned persons. The platform shows country restrictions, but the parties are responsible for export control and sanctions compliance."
+            ]
+          },
+          {
+            "h": "10. Liability",
+            "p": [
+              "The operator is responsible for running the platform and keeping data safe. The operator is not liable for the parties' performance, except its safe-deal obligations.",
+              "The platform may block companies for rule breaches, fraud and false data."
+            ]
+          },
+          {
+            "h": "11. Changes",
+            "p": [
+              "The operator may change the rules by publishing a new version on this page at least 10 days before it takes effect. Terms of concluded deals do not change."
+            ]
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Privacy and personal data policy",
+        "intro": "How the operator of the YMY platform collects, uses and protects user data.",
+        "sections": [
+          {
+            "h": "1. Data we process",
+            "p": [
+              "Company data: name, country, registration numbers, address, bank details, verification documents.",
+              "Representatives' data: name, e-mail, phone, position, sign-in log.",
+              "Deal data: goods, prices, messages, documents, payments, events."
+            ]
+          },
+          {
+            "h": "2. Purposes",
+            "p": [
+              "Registration and counterparty checks, concluding and performing deals, settlements and safe deal, notifications, support, legal duties (accounting and currency control, anti-money laundering, sanctions screening)."
+            ]
+          },
+          {
+            "h": "3. Who receives it",
+            "p": [
+              "The other party of a deal, as far as needed to perform it. Payment, bank, insurance and logistics partners when the user chooses their service. Authorities on lawful request. Data is never sold."
+            ]
+          },
+          {
+            "h": "4. Cross-border transfer",
+            "p": [
+              "The platform is international: in a deal with a company from another country, data is transferred to that country. The user consents to such transfer when registering."
+            ]
+          },
+          {
+            "h": "5. Storage and protection",
+            "p": [
+              "Passwords are stored only as hashes, connections are encrypted, staff access is limited by roles. Deal data is kept for the period the law sets for accounting records, other data until the account is deleted."
+            ]
+          },
+          {
+            "h": "6. User rights",
+            "p": [
+              "Get a copy of your data, correct it, delete the account (except data the law requires to keep), withdraw consent to mailings. Requests via the form on the Contacts page."
+            ]
+          },
+          {
+            "h": "7. Cookies",
+            "p": [
+              "Only necessary cookies: sign-in, cart, chosen language, delivery city and currency. No advertising trackers."
+            ]
+          }
+        ]
+      }
+    }
   }
 }

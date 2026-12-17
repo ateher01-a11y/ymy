@@ -1533,7 +1533,7 @@
         },
         {
           "title": "Atualize o catálogo na hora",
-          "text": "Carregue produtos como preferir: API, feed YML / CSV, 1C ou manualmente na conta."
+          "text": "Carregue produtos como preferir: API, feed YML / CSV ou manualmente na conta."
         }
       ],
       "stepsTitle": "Como começar",

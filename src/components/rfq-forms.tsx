@@ -38,6 +38,7 @@ export function RfqForm({
 }) {
   const [state, action, pending] = useActionState(createRfq, {});
   const [items, setItems] = useState<number[]>([]);
+  const [format, setFormat] = useState("SEALED");
   const [docs, setDocs] = useState<number[]>([0]);
   const [seq, setSeq] = useState(1);
   const next = () => { setSeq(seq + 1); return seq; };
@@ -90,7 +91,7 @@ export function RfqForm({
         </label>
         <label className={label}>
           {t.format}
-          <select name="format" defaultValue="SEALED" className={input}>
+          <select name="format" value={format} onChange={(e) => setFormat(e.target.value)} className={input} data-testid="lot-format">
             {Object.entries(formats).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         </label>
@@ -106,6 +107,14 @@ export function RfqForm({
           <input name="closesInDays" type="number" min="1" max="90" defaultValue="10" className={input} />
         </label>
       </div>
+      {format === "LONG_TERM" && (
+        <div className="grid gap-4 rounded-md border border-blue-200 bg-blue-50/50 p-3 sm:grid-cols-3" data-testid="lt-schedule">
+          <p className="text-xs text-slate-600 sm:col-span-3">{t.scheduleHint}</p>
+          <label className={label}>{t.deliveries}<input name="deliveries" type="number" min="1" max="120" defaultValue="12" className={input} /></label>
+          <label className={label}>{t.deliveryEvery}<input name="deliveryEvery" type="number" min="1" max="365" defaultValue="30" className={input} /></label>
+          <label className={label}>{t.firstDelivery}<input name="firstDelivery" type="date" className={input} /></label>
+        </div>
+      )}
       <fieldset>
         <legend className={label}>{t.incoterms}</legend>
         <div className="mt-2 flex flex-wrap gap-2">

@@ -1533,7 +1533,7 @@
         },
         {
           "title": "Mettez à jour le catalogue instantanément",
-          "text": "Chargez vos produits comme vous le souhaitez : API, flux YML / CSV, 1C ou manuellement dans votre compte."
+          "text": "Chargez vos produits comme vous le souhaitez : API, flux YML / CSV ou manuellement dans votre compte."
         }
       ],
       "stepsTitle": "Comment démarrer",

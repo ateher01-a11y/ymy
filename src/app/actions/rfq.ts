@@ -67,6 +67,9 @@ export async function createRfq(_prev: RfqFormState, formData: FormData): Promis
     requirements: opt(formData, "requirements"),
     items: rows(formData, ["iName", "iQty", "iUnit", "iDesc"]).filter((r) => r.iName).map((r) => ({ name: r.iName, quantity: r.iQty, unit: r.iUnit || String(formData.get("unit")), description: r.iDesc || undefined })),
     docs: rows(formData, ["docTitle", "docUrl"]).filter((r) => r.docUrl).map((r) => ({ title: r.docTitle || r.docUrl, url: r.docUrl })),
+    deliveries: opt(formData, "deliveries"),
+    deliveryEvery: opt(formData, "deliveryEvery"),
+    firstDelivery: opt(formData, "firstDelivery"),
   });
   if (!parsed.success) return { error: "invalid", issues: parsed.error.issues.map((i) => i.path.join(".")) };
   const d = parsed.data;
@@ -93,6 +96,7 @@ export async function createRfq(_prev: RfqFormState, formData: FormData): Promis
       priceStep: d.priceStep ? new Prisma.Decimal(d.priceStep) : null,
       paymentMethod: d.paymentMethod,
       deliveryBy: d.deliveryBy,
+      ...(d.format === "LONG_TERM" ? { deliveries: d.deliveries ?? 12, deliveryEvery: d.deliveryEvery ?? 30, firstDelivery: d.firstDelivery ? new Date(d.firstDelivery) : null } : {}),
       requirements: d.requirements,
       docs: d.docs.length ? d.docs : undefined,
       items: { create: d.items.map((i, n) => ({ sort: n, name: i.name, quantity: new Prisma.Decimal(i.quantity), unit: i.unit, description: i.description })) },
@@ -200,6 +204,24 @@ export async function awardBid(formData: FormData) {
         },
       },
     });
+    // Long-term contract: the awarded volume is split into the lot's delivery schedule.
+    if (rfq.format === "LONG_TERM") {
+      const n = rfq.deliveries ?? 12;
+      const every = rfq.deliveryEvery ?? 30;
+      const first = rfq.firstDelivery ?? new Date(Date.now() + every * 86_400_000);
+      const qty = lines.reduce((a, l) => a + l.quantity, 0);
+      const r = (v: number, k: number) => Math.round(v * 10 ** k) / 10 ** k;
+      await tx.dealShipment.createMany({
+        data: Array.from({ length: n }, (_, k) => ({
+          dealId: d.id,
+          seq: k + 1,
+          dueDate: new Date(first.getTime() + k * every * 86_400_000),
+          // The last delivery takes the rounding rest, so the schedule sums to the contract.
+          quantity: new Prisma.Decimal(k < n - 1 ? r(qty / n, 3) : r(qty - r(qty / n, 3) * (n - 1), 3)),
+          amount: new Prisma.Decimal(k < n - 1 ? r(v.goodsTotal / n, 2) : r(v.goodsTotal - r(v.goodsTotal / n, 2) * (n - 1), 2)),
+        })),
+      });
+    }
     // Is the whole lot awarded now?
     const got = await awardedQty(tx, rfq.id);
     const done = rfq.items.length
@@ -227,4 +249,32 @@ export async function closeRfq(formData: FormData) {
   const status = formData.get("cancel") ? "CANCELLED" : "CLOSED";
   await db.rfq.updateMany({ where: { id, buyerId: company.id, status: "OPEN" }, data: { status } });
   redirect(`/${lang}/rfq/${id}`);
+}
+
+/**
+ * Repeat a purchase: the lot behind a deal is published again with the same goods, positions, terms and
+ * schedule, open for new bids for as long as the original was.
+ */
+export async function repeatRfq(fd: FormData) {
+  const lang = hasLocale(String(fd.get("lang"))) ? String(fd.get("lang")) : "en";
+  const user = await getCurrentUser();
+  if (!user) redirect(`/${lang}/login`);
+  const company = user.memberships[0]?.company;
+  const deal = await db.deal.findUnique({ where: { id: String(fd.get("dealId")) }, include: { rfq: { include: { items: true } } } });
+  const r = deal?.rfq;
+  if (!r || !company || r.buyerId !== company.id) redirect(`/${lang}/account/deals`);
+  const days = Math.max(1, Math.min(90, Math.round((r.closesAt.getTime() - r.createdAt.getTime()) / 86_400_000)));
+  const copy = await db.rfq.create({
+    data: {
+      buyerId: r.buyerId, title: r.title, description: r.description, categoryId: r.categoryId, productId: r.productId,
+      quantity: r.quantity, unit: r.unit, destination: r.destination, destCountry: r.destCountry, targetPrice: r.targetPrice,
+      currency: r.currency, format: r.format, direction: r.direction, incoterms: r.incoterms, verifiedOnly: r.verifiedOnly,
+      closesAt: new Date(Date.now() + days * 86_400_000), hot: r.hot, oneOff: r.oneOff, priceStep: r.priceStep,
+      paymentMethod: r.paymentMethod, deliveryBy: r.deliveryBy, requirements: r.requirements, docs: r.docs ?? Prisma.DbNull,
+      deliveries: r.deliveries, deliveryEvery: r.deliveryEvery, firstDelivery: null,
+      items: { create: r.items.map((i) => ({ sort: i.sort, name: i.name, quantity: i.quantity, unit: i.unit, description: i.description })) },
+    },
+  });
+  revalidatePath(`/${lang}/rfq`);
+  redirect(`/${lang}/rfq/${copy.id}`);
 }

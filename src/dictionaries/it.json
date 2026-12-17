@@ -1533,7 +1533,7 @@
         },
         {
           "title": "Aggiorna il catalogo all'istante",
-          "text": "Carica i prodotti come preferisci: API, feed YML / CSV, 1C o manualmente nell'account."
+          "text": "Carica i prodotti come preferisci: API, feed YML / CSV o manualmente nell'account."
         }
       ],
       "stepsTitle": "Come iniziare",

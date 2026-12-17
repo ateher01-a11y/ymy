@@ -352,6 +352,10 @@ model Rfq {
   deliveryBy      String? // SUPPLIER | BUYER | CARRIER
   requirements    String? // requirements to goods and suppliers
   docs            Json? // [{ title, url }] specification, drawings, contract draft
+  // Long-term contract: number of deliveries, days between them, date of the first one.
+  deliveries      Int?
+  deliveryEvery   Int?
+  firstDelivery   DateTime?
   createdAt       DateTime     @default(now())
 
   items     RfqItem[]
@@ -439,6 +443,8 @@ model Deal {
   bankFees    Decimal?   @db.Decimal(18, 2)
   // Customs fees and broker, certificates, inspection, port storage, documents: everything else agreed.
   otherCosts  Decimal?   @db.Decimal(18, 2)
+  // Freight entered in another currency: { amount, currency, rate, at }, converted at that rate and date.
+  freightFx   Json?
   // Claims period after acceptance (days) and the dispute forum (see ARBITRATION in lib/landed-cost).
   claimDays   Int?
   arbitration String?
@@ -473,6 +479,7 @@ model Deal {
   events          DealEvent[]
   messages        DealMessage[]
   documents       DealDocument[]
+  shipments       DealShipment[]
   payments        Payment[]
   reviews         Review[]
 
@@ -1016,6 +1023,7 @@ model DealChange {
   insurance  Decimal?  @db.Decimal(18, 2)
   bankFees   Decimal?  @db.Decimal(18, 2)
   otherCosts Decimal?  @db.Decimal(18, 2)
+  freightFx  Json?
   status     String    @default("PENDING") // PENDING | ACCEPTED | REJECTED | WITHDRAWN
   createdAt  DateTime  @default(now())
   decidedAt  DateTime?
@@ -1047,4 +1055,24 @@ model PlatformSetting {
   key       String   @id
   value     String
   updatedAt DateTime @default(now()) @updatedAt
+}
+
+/**
+ * One delivery of a long-term contract: planned date and volume, shipment, the buyer's acceptance.
+ */
+model DealShipment {
+  id         String    @id @default(cuid())
+  dealId     String
+  seq        Int
+  dueDate    DateTime
+  quantity   Decimal   @db.Decimal(18, 3)
+  amount     Decimal   @db.Decimal(18, 2)
+  status     String    @default("PLANNED") // PLANNED | SHIPPED | ACCEPTED
+  shippedAt  DateTime?
+  accepted   Decimal?  @db.Decimal(18, 3)
+  acceptedAt DateTime?
+
+  deal Deal @relation(fields: [dealId], references: [id], onDelete: Cascade)
+
+  @@index([dealId])
 }

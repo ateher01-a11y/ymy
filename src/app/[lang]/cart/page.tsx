@@ -13,16 +13,21 @@ import { costContext, productSheet } from "@/lib/landed-cost-server";
 import { getDuty } from "@/lib/duties-server";
 import { cityName } from "@/lib/geo";
 
-export default async function CartPage({ params }: PageProps<"/[lang]/cart">) {
+export default async function CartPage({ params, searchParams }: PageProps<"/[lang]/cart">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   return (
     <div>
       <PageTitle>{dict.cart.title}</PageTitle>
+      <Suspense fallback={null}><Repeated sp={searchParams} text={dict.cart.repeated} /></Suspense>
       <Suspense fallback={<div className="h-80" />}><Cart lang={lang} dict={dict} /></Suspense>
     </div>
   );
+}
+
+async function Repeated({ sp, text }: { sp: Promise<Record<string, string | string[] | undefined>>; text: string }) {
+  return (await sp).repeat ? <p className="mb-4 border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm text-emerald-800" data-testid="repeated">{text}</p> : null;
 }
 
 async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
