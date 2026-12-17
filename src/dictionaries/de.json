@@ -294,7 +294,7 @@
     "destinationPh": "z. B. Hafen Sankt Petersburg",
     "destCountry": "Land",
     "currency": "Währung",
-    "targetPrice": "Zielpreis pro Einheit (optional)",
+    "targetPrice": "Startpreis pro Einheit (optional)",
     "format": "Format",
     "closesIn": "Angebotsfrist, Tage",
     "incoterms": "Bevorzugte Incoterms",

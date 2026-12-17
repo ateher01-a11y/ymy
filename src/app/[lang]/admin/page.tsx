@@ -8,12 +8,13 @@ import { AdminFaq, AdminInquiries, AdminPosts } from "@/components/admin-content
 import { AdminRates } from "@/components/admin-rates";
 import { AdminStats } from "@/components/admin-stats";
 import { AdminCurrencies } from "@/components/admin-currencies";
+import { AdminFinance } from "@/components/admin-finance";
 import { db } from "@/lib/db";
 import { FLOW } from "@/lib/deal";
 import { getDictionary, hasLocale, t as tr, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
 
-const TABS = ["overview", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "inquiries", "rates", "stats", "currencies"] as const;
+const TABS = ["overview", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "inquiries", "rates", "stats", "currencies", "finance"] as const;
 type Tab = (typeof TABS)[number];
 
 export const maxDuration = 300;
@@ -141,7 +142,7 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
                 {hidden}
                 <input type="hidden" name="dealId" value={d.id} />
                 <select name="status" aria-label={a.continueAt} className="rounded border border-slate-300 px-2 py-1">
-                  {FLOW.slice(2).map((s) => <option key={s} value={s}>{a.continueAt}: {dict.deal.status[s]}</option>)}
+                  {FLOW.slice(2).filter((s) => s !== "CLOSED").map((s) => <option key={s} value={s}>{a.continueAt}: {dict.deal.status[s]}</option>)}
                   <option value="CANCELLED">{a.cancelDeal}</option>
                 </select>
                 <input name="note" required placeholder={a.decisionNote} aria-label={a.decisionNote} className="min-w-64 flex-1 rounded border border-slate-300 px-2 py-1" />
@@ -174,6 +175,7 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
       {tab === "inquiries" && <AdminInquiries lang={lang} dict={dict} />}
       {tab === "currencies" && <AdminCurrencies lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
       {tab === "stats" && <AdminStats lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} tariffs={typeof sp.tariffs === "string" ? sp.tariffs : undefined} world={typeof sp.world === "string" ? sp.world : undefined} />}
+      {tab === "finance" && <AdminFinance lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
       {tab === "rates" && <AdminRates lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
     </div>
   );

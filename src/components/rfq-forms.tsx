@@ -95,6 +95,13 @@ export function RfqForm({
           </select>
         </label>
         <label className={label}>
+          {t.direction}
+          <select name="direction" defaultValue="BUY" className={input} data-testid="lot-direction">
+            <option value="BUY">{t.directions.BUY}</option>
+            <option value="SELL">{t.directions.SELL}</option>
+          </select>
+        </label>
+        <label className={label}>
           {t.closesIn}
           <input name="closesInDays" type="number" min="1" max="90" defaultValue="10" className={input} />
         </label>
@@ -179,7 +186,7 @@ export function RfqForm({
 }
 
 export function BidForm({
-  lang, t, modes, rfqId, countries, currencies, initial,
+  lang, t, modes, rfqId, countries, currencies, initial, lot,
 }: {
   lang: string;
   t: R;
@@ -187,7 +194,13 @@ export function BidForm({
   rfqId: string;
   countries: Opt[];
   currencies: readonly string[];
-  initial: { unitPrice: string; currency: string; incoterm: string; leadTimeDays: string; paymentTerms: string; originCountry: string; note: string; options: { mode: string; price: string; days: string; via: string }[] };
+  initial: {
+    unitPrice: string; currency: string; incoterm: string; leadTimeDays: string; paymentTerms: string; originCountry: string; note: string;
+    options: { mode: string; price: string; days: string; via: string }[];
+    quantity: string; items: Record<string, { price: string; quantity: string }>;
+  };
+  // The lot: positions to price one by one, whole quantity, whether part of it may be offered, and if it is a selling lot.
+  lot: { quantity: string; unit: string; items: { id: string; name: string; quantity: string; unit: string }[]; partial: boolean; selling: boolean };
 }) {
   const [state, action, pending] = useActionState(submitBid, {});
   const [opts, setOpts] = useState(initial.options.length ? initial.options : [{ mode: "SEA", price: "", days: "", via: "" }]);
@@ -197,11 +210,34 @@ export function BidForm({
       <input type="hidden" name="rfqId" value={rfqId} />
       <ErrorBox t={t} state={state} />
       {state.saved && <p className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{t.bidSaved}</p>}
+      {lot.items.length > 0 && (
+        <fieldset className="rounded-md border border-slate-200 p-4" data-testid="bid-items">
+          <legend className="px-1 text-sm font-medium text-slate-700">{t.itemPrices}</legend>
+          <p className="mb-2 text-xs text-slate-500">{lot.partial ? t.itemPricesHint : t.itemPricesFull}</p>
+          {lot.items.map((it) => (
+            <div key={it.id} className="mb-2 grid grid-cols-[2fr_1fr_1fr] items-end gap-2 text-sm">
+              <input type="hidden" name="itemId" value={it.id} />
+              <span>{it.name} <span className="text-xs text-slate-500">· {it.quantity} {it.unit}</span></span>
+              <input name={`iPrice_${it.id}`} type="number" min="0" step="any" required={!lot.partial} defaultValue={initial.items[it.id]?.price ?? ""} placeholder={t.pricePerUnit.replace("{unit}", it.unit)} aria-label={`${it.name}: ${t.pricePerUnit.replace("{unit}", it.unit)}`} className={input} />
+              <input name={`iQty_${it.id}`} type="number" min="0" max={it.quantity} step="any" readOnly={!lot.partial} defaultValue={initial.items[it.id]?.quantity ?? it.quantity} aria-label={`${it.name}: ${t.offerQty}`} className={input} />
+            </div>
+          ))}
+        </fieldset>
+      )}
       <div className="grid gap-4 sm:grid-cols-3">
-        <label className={label}>
-          {t.unitPrice}
-          <input name="unitPrice" type="number" min="0" step="any" required defaultValue={initial.unitPrice} className={input} />
-        </label>
+        {lot.items.length === 0 && (
+          <label className={label}>
+            {t.unitPrice}
+            <input name="unitPrice" type="number" min="0" step="any" required defaultValue={initial.unitPrice} className={input} />
+          </label>
+        )}
+        {lot.items.length === 0 && lot.partial && (
+          <label className={label}>
+            {t.offerQty}, {lot.unit}
+            <input name="quantity" type="number" min="0" max={lot.quantity} step="any" defaultValue={initial.quantity || lot.quantity} className={input} data-testid="bid-qty" />
+            <span className="text-xs font-normal text-slate-500">{t.offerQtyHint.replace("{q}", `${lot.quantity} ${lot.unit}`)}</span>
+          </label>
+        )}
         <label className={label}>
           {t.currency}
           <select name="currency" defaultValue={initial.currency} className={input}>
@@ -229,7 +265,7 @@ export function BidForm({
           <input name="paymentTerms" required defaultValue={initial.paymentTerms} placeholder={t.paymentTermsPh} className={input} />
         </label>
       </div>
-      <fieldset className="rounded-md border border-slate-200 p-4">
+      {!lot.selling && <fieldset className="rounded-md border border-slate-200 p-4">
         <legend className="px-1 text-sm font-medium text-slate-700">{t.delivery}</legend>
         <p className="mb-2 text-xs text-slate-500">{t.deliveryHint}</p>
         {opts.map((o, i) => (
@@ -244,7 +280,7 @@ export function BidForm({
           </div>
         ))}
         <button type="button" onClick={() => setOpts([...opts, { mode: "RAIL", price: "", days: "", via: "" }])} className="text-sm font-medium text-blue-700">+ {t.addDelivery}</button>
-      </fieldset>
+      </fieldset>}
       <label className={label}>
         {t.note}
         <textarea name="note" rows={2} defaultValue={initial.note} className={input} />

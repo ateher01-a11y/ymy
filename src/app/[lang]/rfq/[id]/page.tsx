@@ -10,7 +10,7 @@ import { getDictionary, hasLocale, t } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { getRates } from "@/lib/queries";
 import { formOptions, isSeller } from "@/lib/seller";
-import { deliveryOptions, isOpenForBids, landed } from "@/lib/tender";
+import { bidItems, bidValue, deliveryOptions, isOpenForBids, landed, rankBids } from "@/lib/tender";
 import { site } from "@/config/site";
 import { toggleLotFavorite, askLotQuestion, answerLotQuestion } from "@/app/actions/lots";
 import { currentPrice, daysLeft, getLotFavoriteIds, getLots, isArchived, parseDocs } from "@/lib/lots";
@@ -36,7 +36,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
     db.rfq.findUnique({
       where: { id },
       include: {
-        buyer: true, category: true, product: true, deal: true,
+        buyer: true, category: true, product: true, deals: { where: { status: { not: "CANCELLED" } } },
         bids: { include: { supplier: true }, orderBy: { createdAt: "asc" } },
         items: { orderBy: { sort: "asc" } },
         questions: { include: { company: true }, orderBy: { createdAt: "asc" } },
@@ -56,13 +56,15 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
   const open = isOpenForBids(r);
   const cur = r.currency;
   const qty = Number(r.quantity);
-  const ranked = r.bids
-    .filter((b) => b.status !== "WITHDRAWN")
-    .map((b) => ({ b, cost: landed(b, cur, rates) }))
-    .sort((a, b) => a.cost.perUnit - b.cost.perUnit);
+  const selling = r.direction === "SELL";
+  const ranked = rankBids(
+    r.bids.filter((b) => b.status !== "WITHDRAWN").map((b) => ({ b, cost: landed(b, cur, rates), v: bidValue(b, r, rates) })),
+    r.direction,
+  );
   const myBid = company ? r.bids.find((b) => b.supplierId === company.id) : undefined;
   const myRank = myBid ? ranked.findIndex((x) => x.b.id === myBid.id) + 1 : 0;
-  const canBid = !!company && isSeller(company.type) && !isBuyer && open;
+  const canBid = !!company && (selling || isSeller(company.type)) && !isBuyer && open;
+  const myDeals = r.deals.filter((d) => isBuyer || d.sellerId === company?.id || d.buyerId === company?.id);
   const best = ranked[0];
 
   const l = dict.lots;
@@ -99,6 +101,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
           <dl className="text-sm" data-testid="lot-info">
             {row(l.positions, <>{items.length || 1} {items.length > 0 && <a href="#items" className="dash-link ms-2 text-xs text-brand">{l.show}</a>}</>)}
             {row(l.type, types, "lot-type")}
+            {row(f.direction, f.directions[r.direction], "lot-direction")}
             {row(l.status, <span className={open ? "font-medium text-emerald-700" : "text-muted"}>{statusText}</span>)}
             {row(dict.rfq.quantity, <>{formatNumber(r.quantity, lang)} {r.unit}</>)}
             {row(l.startPrice, r.targetPrice ? `${formatMoney(r.targetPrice, cur, lang)} / ${r.unit}` : "—")}
@@ -147,9 +150,9 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
               <button name="cancel" value="1" className="px-3 py-1.5 text-ymyred hover:underline">{p.cancel}</button>
             </form>
           )}
-          {r.deal && (isBuyer || r.deal.sellerId === company?.id) && (
-            <Link href={`/${lang}/deals/${r.deal.id}`} className="block bg-emerald-700 px-4 py-2.5 text-center font-semibold text-white">{p.deal} →</Link>
-          )}
+          {myDeals.map((d) => (
+            <Link key={d.id} href={`/${lang}/deals/${d.id}`} className="block bg-emerald-700 px-4 py-2.5 text-center font-semibold text-white">{p.deal} →</Link>
+          ))}
         </aside>
       </div>
 
@@ -194,7 +197,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
                   </tr>
                 </thead>
                 <tbody>
-                  {ranked.map(({ b, cost }, i) => (
+                  {ranked.map(({ b, cost, v }, i) => (
                     <tr key={b.id} className={`border-t border-slate-100 align-top ${i === 0 ? "bg-emerald-50/50" : ""}`}>
                       <td className="py-3 font-semibold">{i + 1}</td>
                       <td className="py-3">
@@ -219,8 +222,12 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
                           <span className={`text-xs ${cost.complete ? "text-slate-500" : "text-amber-700"}`}>{cost.complete ? p.carriageIncluded : p.notIncluded}</span>
                         )}
                       </td>
-                      <td className="py-3 text-end font-semibold">{formatMoney(cost.perUnit, cur, lang)}</td>
-                      <td className="py-3 text-end">{formatMoney(cost.perUnit * qty, cur, lang)}</td>
+                      <td className="py-3 text-end font-semibold">{formatMoney(selling ? v.goods : v.perUnit, cur, lang)}</td>
+                      <td className="py-3 text-end" data-testid="bid-total">
+                        {formatMoney(v.total, cur, lang)}
+                        {!v.full && <div className="text-xs text-amber-700">{p.partOfLot.replace("{p}", String(Math.round(v.coverage * 100)))}</div>}
+                        {!selling && !v.complete && <div className="text-xs text-amber-700">{p.incomplete}</div>}
+                      </td>
                       <td className="py-3 text-end">{b.leadTimeDays} {dict.catalog.days}</td>
                       <td className="py-3 ps-4 text-xs text-slate-600">
                         {b.paymentTerms}
@@ -255,7 +262,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
             <h2 className="font-semibold">{myBid ? p.yourOffer : p.makeOffer}</h2>
             <div className="text-sm text-slate-600">
               {dict.rfq.bids}: {ranked.length}
-              {r.format === "OPEN_AUCTION" && best && <> · {p.bestNow}: <b>{formatMoney(best.cost.perUnit, cur, lang)}</b></>}
+              {r.format === "OPEN_AUCTION" && best && <> · {p.bestNow}: <b>{formatMoney(selling ? best.v.goods : best.v.perUnit, cur, lang)}</b></>}
               {r.format === "OPEN_AUCTION" && myRank > 0 && <> · {p.yourRank}: <b>{myRank}</b></>}
             </div>
           </div>
@@ -264,7 +271,13 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
           {!open && <p className="text-sm text-slate-500">{p.closedNote}</p>}
           {!company && open && <Link href={`/${lang}/login`} className="text-blue-700">{p.signInToBid}</Link>}
           {canBid && (
-            <BidFormBlock lang={lang} rfqId={r.id} dict={dict} company={company} rfqCurrency={cur} myBid={myBid} />
+            <BidFormBlock
+              lang={lang} rfqId={r.id} dict={dict} company={company} rfqCurrency={cur} myBid={myBid}
+              lot={{
+                quantity: String(r.quantity), unit: r.unit, partial: r.format !== "OPEN_AUCTION", selling,
+                items: items.map((it) => ({ id: it.id, name: it.name, quantity: String(it.quantity), unit: it.unit })),
+              }}
+            />
           )}
           {canBid && myBid?.status === "ACTIVE" && (
             <form action={withdrawBid} className="mt-3">
@@ -331,14 +344,15 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
 }
 
 async function BidFormBlock({
-  lang, rfqId, dict, company, rfqCurrency, myBid,
+  lang, rfqId, dict, company, rfqCurrency, myBid, lot,
 }: {
+  lot: Parameters<typeof BidForm>[0]["lot"];
   lang: Parameters<typeof formOptions>[0];
   rfqId: string;
   dict: Awaited<ReturnType<typeof getDictionary>>;
   company: { country: string };
   rfqCurrency: string;
-  myBid?: { unitPrice: unknown; currency: string; incoterm: string; leadTimeDays: number; paymentTerms: string; originCountry: string | null; note: string | null; deliveryOptions: Parameters<typeof deliveryOptions>[0] };
+  myBid?: { quantity: unknown; items: Parameters<typeof bidItems>[0]; unitPrice: unknown; currency: string; incoterm: string; leadTimeDays: number; paymentTerms: string; originCountry: string | null; note: string | null; deliveryOptions: Parameters<typeof deliveryOptions>[0] };
 }) {
   const { countries } = await formOptions(lang);
   return (
@@ -349,8 +363,11 @@ async function BidFormBlock({
       rfqId={rfqId}
       countries={countries}
       currencies={site.currencies}
+      lot={lot}
       initial={{
         unitPrice: myBid ? String(myBid.unitPrice) : "",
+        quantity: myBid?.quantity != null ? String(myBid.quantity) : "",
+        items: Object.fromEntries(bidItems(myBid?.items ?? null).map((i) => [i.itemId, { price: String(i.price), quantity: String(i.quantity) }])),
         currency: myBid?.currency ?? rfqCurrency,
         incoterm: myBid?.incoterm ?? "FOB",
         leadTimeDays: myBid ? String(myBid.leadTimeDays) : "",

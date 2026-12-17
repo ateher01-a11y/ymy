@@ -294,7 +294,7 @@
     "destinationPh": "es. porto di San Pietroburgo",
     "destCountry": "Paese",
     "currency": "Valuta",
-    "targetPrice": "Prezzo obiettivo per unità (facoltativo)",
+    "targetPrice": "Prezzo iniziale per unità (facoltativo)",
     "format": "Formato",
     "closesIn": "Accetta offerte, giorni",
     "incoterms": "Incoterms preferiti",

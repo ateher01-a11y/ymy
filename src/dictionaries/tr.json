@@ -294,7 +294,7 @@
     "destinationPh": "örn. Sankt Peterburg limanı",
     "destCountry": "Ülke",
     "currency": "Para birimi",
-    "targetPrice": "Birim hedef fiyat (isteğe bağlı)",
+    "targetPrice": "Birim başlangıç fiyatı (isteğe bağlı)",
     "format": "Format",
     "closesIn": "Teklif kabul süresi, gün",
     "incoterms": "Tercih edilen Incoterm'ler",

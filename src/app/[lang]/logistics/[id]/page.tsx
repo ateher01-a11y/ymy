@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { decideBooking, toggleOffer } from "@/app/actions/logistics";
+import { cancelBooking, decideBooking, toggleOffer } from "@/app/actions/logistics";
 import { BookingForm } from "@/components/logistics-forms";
 import { VerifiedBadge } from "@/components/cards";
 import { getCurrentUser } from "@/lib/auth";
@@ -9,18 +9,19 @@ import { db } from "@/lib/db";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 
-export default function OfferPage({ params }: PageProps<"/[lang]/logistics/[id]">) {
+export default function OfferPage({ params, searchParams }: PageProps<"/[lang]/logistics/[id]">) {
   return (
     <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-slate-200" />}>
-      <Offer params={params} />
+      <Offer params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
 const modeIcon: Record<string, string> = { SEA: "🚢", RAIL: "🚆", AIR: "✈️", ROAD: "🚚", MULTIMODAL: "🔀" };
 
-async function Offer({ params }: { params: PageProps<"/[lang]/logistics/[id]">["params"] }) {
+async function Offer({ params, searchParams }: { params: PageProps<"/[lang]/logistics/[id]">["params"]; searchParams: PageProps<"/[lang]/logistics/[id]">["searchParams"] }) {
   const { lang, id } = await params;
+  const err = (await searchParams).err;
   if (!hasLocale(lang)) notFound();
   const [dict, user, o] = await Promise.all([
     getDictionary(lang),
@@ -68,6 +69,9 @@ async function Offer({ params }: { params: PageProps<"/[lang]/logistics/[id]">["
             </dl>
           </header>
 
+          {err === "capacity" && (
+            <p role="alert" className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">{t.noCapacity}</p>
+          )}
           {isCarrier && (
             <section className="rounded-lg border border-slate-200 bg-white p-6">
               <div className="mb-3 flex items-center justify-between">
@@ -98,7 +102,18 @@ async function Offer({ params }: { params: PageProps<"/[lang]/logistics/[id]">["
                               <button name="decision" value="confirm" className="rounded bg-emerald-700 px-2 py-1 text-xs font-semibold text-white">{t.confirm}</button>
                               <button name="decision" value="decline" className="rounded px-2 py-1 text-xs text-red-700 hover:bg-red-50">{t.decline}</button>
                             </form>
-                          ) : <span className="text-xs">{t.status[b.status]}</span>}
+                          ) : (
+                            <span className="inline-flex items-center gap-2 text-xs">
+                              {t.status[b.status]}
+                              {b.status === "CONFIRMED" && (
+                                <form action={cancelBooking}>
+                                  <input type="hidden" name="lang" value={lang} />
+                                  <input type="hidden" name="bookingId" value={b.id} />
+                                  <button className="rounded px-2 py-1 text-red-700 hover:bg-red-50">{t.cancelBooking}</button>
+                                </form>
+                              )}
+                            </span>
+                          )}
                         </td>
                       </tr>
                     ))}
@@ -113,7 +128,16 @@ async function Offer({ params }: { params: PageProps<"/[lang]/logistics/[id]">["
               {mine.map((b) => (
                 <div key={b.id} className="flex justify-between border-t border-slate-100 py-2">
                   <span>{formatNumber(b.quantity, lang)} {o.capacityUnit} · {formatMoney(b.price, o.currency, lang)}</span>
-                  <span className="font-medium">{t.status[b.status]}</span>
+                  <span className="inline-flex items-center gap-2 font-medium">
+                    {t.status[b.status]}
+                    {(b.status === "REQUESTED" || b.status === "CONFIRMED") && (
+                      <form action={cancelBooking}>
+                        <input type="hidden" name="lang" value={lang} />
+                        <input type="hidden" name="bookingId" value={b.id} />
+                        <button className="rounded px-2 py-1 text-xs font-normal text-red-700 hover:bg-red-50">{t.cancelBooking}</button>
+                      </form>
+                    )}
+                  </span>
                 </div>
               ))}
             </section>

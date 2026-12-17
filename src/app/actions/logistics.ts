@@ -107,25 +107,56 @@ export async function requestSpace(_prev: LogisticsFormState, fd: FormData): Pro
   return { saved: true };
 }
 
-/** The carrier confirms or declines a request; confirming takes the space off the offer. */
+/**
+ * The carrier confirms or declines a request. Confirming takes the space off the offer in one
+ * conditional update, so two confirmations at once can never sell more space than there is.
+ */
 export async function decideBooking(fd: FormData) {
   const lang = langOf(fd);
   const company = await companyOf(lang);
   const booking = await db.spaceBooking.findUnique({ where: { id: String(fd.get("bookingId")) }, include: { offer: true } });
   const back = `/${lang}/logistics/${booking?.offerId ?? ""}`;
   if (!booking || booking.offer.carrierId !== company.id || booking.status !== "REQUESTED") redirect(back);
+  let status: "CONFIRMED" | "DECLINED" = "DECLINED";
   if (fd.get("decision") === "confirm") {
-    const left = Number(booking.offer.capacity) - Number(booking.quantity);
-    if (left < 0) redirect(back);
-    await db.$transaction([
-      db.spaceBooking.update({ where: { id: booking.id }, data: { status: "CONFIRMED" } }),
-      db.logisticsOffer.update({ where: { id: booking.offerId }, data: { capacity: new Prisma.Decimal(left), active: left > 0 } }),
-    ]);
+    const ok = await db.$transaction(async (tx) => {
+      const took = await tx.$executeRaw`UPDATE "LogisticsOffer" SET capacity = capacity - ${booking.quantity}, active = (capacity - ${booking.quantity}) > 0 WHERE id = ${booking.offerId} AND capacity >= ${booking.quantity}`;
+      if (took !== 1) return false;
+      const set = await tx.spaceBooking.updateMany({ where: { id: booking.id, status: "REQUESTED" }, data: { status: "CONFIRMED" } });
+      if (set.count !== 1) throw new Error("booking changed");
+      return true;
+    }).catch(() => false);
+    if (!ok) redirect(`${back}?err=capacity`);
+    status = "CONFIRMED";
     await touchCrmSafe(company.id, booking.shipperId, "booking", "CUSTOMER", `bookingConfirmed|${booking.offer.origin} → ${booking.offer.destination}`, true);
   } else {
-    await db.spaceBooking.update({ where: { id: booking.id }, data: { status: "DECLINED" } });
+    await db.spaceBooking.updateMany({ where: { id: booking.id, status: "REQUESTED" }, data: { status: "DECLINED" } });
   }
-  await emit([booking.shipperId], "booking.updated", { bookingId: booking.id, offerId: booking.offerId, status: fd.get("decision") === "confirm" ? "CONFIRMED" : "DECLINED" });
+  await emit([booking.shipperId], "booking.updated", { bookingId: booking.id, offerId: booking.offerId, status });
+  redirect(back);
+}
+
+/**
+ * The shipper withdraws a request or a confirmed booking, or the carrier cancels a confirmed one.
+ * A confirmed booking gives its space back to the offer.
+ */
+export async function cancelBooking(fd: FormData) {
+  const lang = langOf(fd);
+  const company = await companyOf(lang);
+  const booking = await db.spaceBooking.findUnique({ where: { id: String(fd.get("bookingId")) }, include: { offer: true } });
+  const back = `/${lang}/logistics/${booking?.offerId ?? ""}`;
+  if (!booking) redirect(back);
+  const isShipper = booking.shipperId === company.id;
+  const isCarrier = booking.offer.carrierId === company.id;
+  const allowed = (isShipper && ["REQUESTED", "CONFIRMED"].includes(booking.status)) || (isCarrier && booking.status === "CONFIRMED");
+  if (!allowed) redirect(back);
+  await db.$transaction(async (tx) => {
+    const set = await tx.spaceBooking.updateMany({ where: { id: booking.id, status: booking.status }, data: { status: "CANCELLED" } });
+    if (set.count === 1 && booking.status === "CONFIRMED") {
+      await tx.$executeRaw`UPDATE "LogisticsOffer" SET capacity = capacity + ${booking.quantity}, active = true WHERE id = ${booking.offerId}`;
+    }
+  });
+  await emit([isShipper ? booking.offer.carrierId : booking.shipperId], "booking.updated", { bookingId: booking.id, offerId: booking.offerId, status: "CANCELLED" });
   redirect(back);
 }
 

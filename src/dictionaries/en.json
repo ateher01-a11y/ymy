@@ -283,7 +283,12 @@
       "closed": "This tender no longer accepts offers",
       "ownRfq": "You cannot bid on your own tender",
       "notVerified": "The buyer accepts offers from verified companies only",
-      "auctionStep": "In an open auction the landed price must be below the best one by the lot's price step (or by at least 0.5% if no step is set)"
+      "auctionStep": "In an open auction the landed price must be below the best one by the lot's price step (or by at least 0.5% if no step is set)",
+      "aboveStart": "Reverse auction: the first bid may not be above the start price.",
+      "belowStart": "Selling auction: the first bid may not be below the start price.",
+      "auctionFull": "Open auction: bid for the whole lot and every position.",
+      "badItems": "Check the positions: one is unknown or repeated.",
+      "tooMuch": "The offered quantity is above the lot quantity."
     },
     "title": "What do you need",
     "titlePh": "e.g. Rebar A500C 12 mm, 1,000 t, delivery Novorossiysk",
@@ -294,7 +299,7 @@
     "destinationPh": "e.g. Saint Petersburg port",
     "destCountry": "Country",
     "currency": "Currency",
-    "targetPrice": "Target price per unit (optional)",
+    "targetPrice": "Start price per unit (optional): the ceiling of a reverse auction, the floor of a selling one",
     "format": "Format",
     "closesIn": "Accept offers, days",
     "incoterms": "Preferred Incoterms",
@@ -334,7 +339,18 @@
     "posDesc": "Description, standard, comment",
     "docs": "Documentation (links)",
     "docTitle": "Title, e.g. Specification",
-    "addDoc": "Add document"
+    "addDoc": "Add document",
+    "direction": "Lot type",
+    "directions": {
+      "BUY": "Buying: suppliers bid down",
+      "SELL": "Selling: buyers bid up"
+    },
+    "itemPrices": "Prices by position",
+    "itemPricesHint": "Price each position you supply; lower the quantity if you offer only part.",
+    "itemPricesFull": "Open auction: price every position for its full quantity.",
+    "pricePerUnit": "price per {unit}",
+    "offerQty": "Offered quantity",
+    "offerQtyHint": "Whole lot: {q}. Offer less if you can supply only part."
   },
   "rfqPage": {
     "buyer": "Buyer",
@@ -372,7 +388,9 @@
     },
     "deal": "Open deal",
     "fromProduct": "Based on product",
-    "verifiedOnly": "Verified suppliers only"
+    "verifiedOnly": "Verified suppliers only",
+    "partOfLot": "{p}% of the lot",
+    "incomplete": "delivery unknown: incomplete price"
   },
   "myRfqs": {
     "title": "My tenders and offers",
@@ -469,7 +487,14 @@
       "adminDecision": "Platform decision:",
       "provider": "Payment provider:",
       "tracking": "Cargo status:",
-      "order": "Order from the cart, items:"
+      "order": "Order from the cart, items:",
+      "costsProposed": "Change of costs proposed:",
+      "changeACCEPTED": "Change of costs accepted",
+      "changeREJECTED": "Change of costs rejected",
+      "changeWITHDRAWN": "Change of costs withdrawn",
+      "accepted": "Delivery accepted for",
+      "refunded": "Escrow returned to the buyer",
+      "productionAgreed": "Seller agreed to make the quantity above stock"
     },
     "review": "Rate the other party",
     "reviewHint": "Ratings come only from closed deals, so they are hard to fake.",
@@ -554,7 +579,9 @@
     "activate": "Put back on sale",
     "signIn": "Sign in to book space.",
     "endsAt": "Auction ends",
-    "total": "Total"
+    "total": "Total",
+    "noCapacity": "Not enough free space on this offer to confirm the request.",
+    "cancelBooking": "Cancel"
   },
   "myLogistics": {
     "title": "My routes and bookings",
@@ -599,7 +626,8 @@
       "inquiries": "Requests",
       "rates": "Test rates",
       "stats": "Statistics",
-      "currencies": "Currencies"
+      "currencies": "Currencies",
+      "finance": "Commission and bank tariffs"
     },
     "stats": {
       "companies": "Companies",
@@ -1259,7 +1287,10 @@
     "positions": "items",
     "orderItems": "Order contents",
     "supplierDiscount": "Supplier discount {p}%",
-    "belowMin": "The supplier's minimum order is {min}. Add goods for {left} more."
+    "belowMin": "The supplier's minimum order is {min}. Add goods for {left} more.",
+    "overStock": "stock {stock} {unit}, {prod} {unit} made to order —",
+    "overStockMonths": "about {n} mon., the seller confirms it with the contract.",
+    "overStockAsk": "the seller confirms the time with the contract."
   },
   "terms": {
     "title": "Conditions of work",
@@ -1858,5 +1889,98 @@
         "planned": "Direct feed planned"
       }
     }
+  },
+  "dealX": {
+    "errors": {
+      "otherSide": "You changed the terms last: the other side agrees to the contract.",
+      "freight": "Delivery cost is not agreed: enter it in Costs (0 if delivery is free) before the contract.",
+      "notPaid": "Safe deal: production starts only when the full amount is in escrow.",
+      "overStock": "The quantity is above the seller's stock: only the seller can agree to make the rest.",
+      "changed": "The deal changed meanwhile, try again.",
+      "paidUseDispute": "Money was already paid to the seller: open a dispute to return it.",
+      "notYourDispute": "Only the side that opened the dispute can withdraw it; otherwise the operator decides.",
+      "overpay": "This amount is above what is still due (payments on their way count)."
+    },
+    "shortage": "{name}: stock {stock} {unit}, the order is {short} {unit} more, this part comes from production.",
+    "shortageBuyer": "The seller confirms the contract and the production time for this part.",
+    "agreeProduction": "I agree to make the quantity above stock",
+    "freightMissing": "Delivery cost is not agreed yet: the total below is goods only.",
+    "waitOther": "You changed the terms: waiting for the other side to agree.",
+    "otherChanged": "The other side changed the terms: check costs before agreeing.",
+    "acceptTitle": "Accept the delivery",
+    "acceptHint": "Enter what you actually received. The seller is paid for accepted goods; the rest of the escrow returns to you.",
+    "accepted": "accepted",
+    "acceptButton": "Accept and close the deal",
+    "supplyCol": "Stock / accepted",
+    "fromStock": "from stock {n}",
+    "fromProduction": "production {n}",
+    "acceptedQty": "accepted {n}",
+    "notAgreed": "not agreed",
+    "insurance": "Cargo insurance",
+    "bankFees": "Bank charges",
+    "totalIncomplete": "Total without delivery",
+    "acceptedTotal": "Accepted",
+    "commission": "Platform commission {p}%",
+    "payout": "Paid to the seller",
+    "refunded": "Returned to the buyer",
+    "commissionInvoiced": "Paid outside escrow: the commission is invoiced to the seller.",
+    "yourProposal": "Your proposal, waiting for the other side",
+    "theirProposal": "The other side proposes new costs",
+    "withdraw": "Withdraw",
+    "acceptChange": "Accept",
+    "rejectChange": "Reject",
+    "proposeCosts": "Propose a change of costs",
+    "proposeHint": "After the contract the costs change only when the other side accepts.",
+    "propose": "Propose",
+    "insuranceHint": "Estimate: {p}% of 110% of goods and delivery = {v}",
+    "insuranceBySeller": "CIF / CIP: the seller insures, already in the price (estimate {v})",
+    "bankHint": "Estimate for this payment method: {v}.",
+    "bank": {
+      "transfer": "SWIFT transfer",
+      "correspondent": "correspondent bank",
+      "currencyControl": "currency control",
+      "escrow": "escrow",
+      "lcIssuance": "L/C issuance",
+      "lcAdvising": "L/C advising",
+      "lcConfirmation": "L/C confirmation",
+      "lcDocuments": "L/C documents",
+      "collection": "documentary collection",
+      "advanceGuarantee": "advance payment guarantee",
+      "performanceGuarantee": "performance guarantee",
+      "deferredFinance": "deferred payment financing"
+    },
+    "productionAgreed": "The seller agreed to make the quantity above stock."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet.",
+    "markRead": "Mark all as read",
+    "events": {
+      "bid.received": "New offer on your lot",
+      "bid.awarded": "Your offer won: a deal is open",
+      "deal.status_changed": "Deal update: {status}",
+      "payment.updated": "Payment: {status}",
+      "booking.requested": "New request for space on your trip",
+      "booking.updated": "Your booking: {status}",
+      "tracking.updated": "Shipment tracking updated"
+    }
+  },
+  "adminFinance": {
+    "saved": "Saved.",
+    "rate": "Platform commission",
+    "rateHint": "% of the accepted goods. Fixed in each deal when the contract is agreed; a new rate applies to new contracts.",
+    "bank": "Bank tariffs for price estimates",
+    "bankHint": "Starting estimates from published bank trade-finance tariffs; set your partner bank's numbers.",
+    "service": "Service",
+    "perQuarter": "per quarter",
+    "perYear": "per year",
+    "save": "Save",
+    "earned": "Commission earned (closed deals)",
+    "none": "No closed deals yet.",
+    "currency": "Currency",
+    "deals": "Deals",
+    "accepted": "Accepted",
+    "commission": "Commission",
+    "refunded": "Refunded"
   }
 }

@@ -294,7 +294,7 @@
     "destinationPh": "مثال: ميناء سانت بطرسبرغ",
     "destCountry": "الدولة",
     "currency": "العملة",
-    "targetPrice": "السعر المستهدف للوحدة (اختياري)",
+    "targetPrice": "سعر البداية للوحدة (اختياري)",
     "format": "الصيغة",
     "closesIn": "مدة استقبال العروض، بالأيام",
     "incoterms": "شروط Incoterms المفضلة",

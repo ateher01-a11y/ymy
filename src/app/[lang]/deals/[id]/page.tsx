@@ -1,20 +1,23 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { addDocument, advanceDeal, cancelDeal, disputeDeal, postMessage, resolveDispute, updateCosts } from "@/app/actions/deal";
+import { acceptDeal, addDocument, agreeProduction, advanceDeal, cancelDeal, decideChange, disputeDeal, postMessage, proposeCosts, resolveDispute, updateCosts } from "@/app/actions/deal";
 import { confirmPayment, simulateProvider, startPayment } from "@/app/actions/payments";
 import { availableProviders } from "@/lib/payments/providers";
 import { leaveReview } from "@/app/actions/trust";
 import { db } from "@/lib/db";
-import { canAdvance, canCancel, canDispute, costsEditable, dealTotal, FLOW, nextStatus } from "@/lib/deal";
+import { canAdvance, canCancel, canDispute, costsEditable, costsProposable, dealTotal, FLOW, freightMissing, nextStatus } from "@/lib/deal";
+import { bankFeesFor, insuranceFor, mergeServices } from "@/lib/trade-costs";
+import { getSetting } from "@/lib/settings";
+import { getRates } from "@/lib/queries";
 import { getDictionary, hasLocale, t as tr } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { requireCompany } from "@/lib/seller";
 
-export default function DealPage({ params }: PageProps<"/[lang]/deals/[id]">) {
+export default function DealPage({ params, searchParams }: PageProps<"/[lang]/deals/[id]">) {
   return (
     <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-slate-200" />}>
-      <Deal params={params} />
+      <Deal params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
@@ -23,8 +26,9 @@ const card = "rounded-lg border border-slate-200 bg-white p-5";
 const input = "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm";
 const DOC_KINDS = ["CONTRACT", "INVOICE", "PACKING_LIST", "BILL_OF_LADING", "CERTIFICATE", "CUSTOMS", "INSPECTION", "OTHER"] as const;
 
-async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["params"] }) {
+async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals/[id]">["params"]; searchParams: PageProps<"/[lang]/deals/[id]">["searchParams"] }) {
   const { lang, id } = await params;
+  const err = String((await searchParams).err ?? "");
   if (!hasLocale(lang)) notFound();
   const [dict, { company }] = await Promise.all([getDictionary(lang), requireCompany(lang)]);
   const d = await db.deal.findUnique({
@@ -39,9 +43,11 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
       messages: { include: { user: true, company: true }, orderBy: { createdAt: "asc" } },
       events: { include: { user: true }, orderBy: { createdAt: "desc" } },
       reviews: true,
-      items: { include: { product: { select: { slug: true } } } },
+      items: { include: { product: { select: { slug: true, stock: true, leadTimeDays: true } } } },
+      changes: { where: { status: "PENDING" }, orderBy: { createdAt: "desc" } },
     },
   });
+  const [rates, bankJson] = await Promise.all([getRates(), getSetting("bankServices")]);
   if (!d || (d.buyerId !== company.id && d.sellerId !== company.id)) notFound();
   const t = dict.deal;
   const side = d.buyerId === company.id ? "buyer" : "seller";
@@ -54,6 +60,17 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
   const rails = availableProviders(d.currency).map((p) => ({ id: p.id, sandbox: p.sandbox() }));
   const next = nextStatus(d.status);
   const stage = FLOW.indexOf(d.status === "DISPUTE" ? "PAYMENT" : d.status);
+  const x = dict.dealX;
+  const noFreight = freightMissing(d);
+  // Quantities the stock does not cover: only the seller agrees to make them.
+  const shortage = d.status === "NEGOTIATION"
+    ? d.items.filter((i) => i.product?.stock != null && Number(i.quantity) > Number(i.product.stock)).map((i) => ({ i, short: Number(i.quantity) - Number(i.product!.stock) }))
+    : [];
+  const productionAgreed = d.events.some((e) => e.note === "productionAgreed|");
+  const crossBorder = d.buyer.country !== d.seller.country;
+  const insQuote = insuranceFor({ goods: Number(d.goodsTotal), freight: Number(d.freight ?? 0), currency: d.currency, incoterm: d.incoterm, rates });
+  const bankQuote = bankFeesFor({ method: d.paymentMethod, amount: Number(d.goodsTotal) + Number(d.freight ?? 0), currency: d.currency, rates, crossBorder, services: mergeServices(bankJson) });
+  const change = d.changes[0];
   const hidden = (
     <>
       <input type="hidden" name="lang" value={lang} />
@@ -89,12 +106,37 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
             </li>
           ))}
         </ol>
+        {err && x.errors[err as keyof typeof x.errors] && (
+          <p role="alert" data-testid="deal-error" className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">{x.errors[err as keyof typeof x.errors]}</p>
+        )}
+        {shortage.length > 0 && (
+          <div className="mt-4 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" data-testid="deal-shortage">
+            {shortage.map(({ i, short }) => (
+              <div key={i.id}>{x.shortage.replace("{name}", tr(i.name, lang)).replace("{stock}", formatNumber(i.product!.stock!, lang)).replace("{short}", formatNumber(short, lang)).replace(/\{unit\}/g, i.unit)}</div>
+            ))}
+            {productionAgreed ? <div className="mt-1 font-medium">{x.productionAgreed}</div> : side === "buyer" ? <div className="mt-1">{x.shortageBuyer}</div> : (
+              <form action={agreeProduction} className="mt-2">{hidden}<button className="rounded border border-amber-400 bg-white px-2 py-1 text-xs" data-testid="agree-production">{x.agreeProduction}</button></form>
+            )}
+          </div>
+        )}
+        {noFreight && !["CLOSED", "CANCELLED"].includes(d.status) && (
+          <p className="mt-4 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" data-testid="deal-no-freight">{x.freightMissing}</p>
+        )}
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          {next && canAdvance(d.status, side) && (
-            <form action={advanceDeal}>{hidden}<button className="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">{t.next[d.status as keyof typeof t.next]} →</button></form>
+          {next && next !== "CLOSED" && canAdvance(d.status, side) && (
+            <form action={advanceDeal} className="flex flex-wrap items-center gap-3">
+              {hidden}
+              {shortage.length > 0 && side === "seller" && !productionAgreed && (
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="overStock" value="1" required data-testid="over-stock" /> {x.agreeProduction}</label>
+              )}
+              <button className="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">{t.next[d.status as keyof typeof t.next]} →</button>
+            </form>
+          )}
+          {d.status === "NEGOTIATION" && d.termsBy && canAdvance(d.status, side) && (
+            <span className="text-xs text-slate-500">{d.termsBy === company.id ? x.waitOther : x.otherChanged}</span>
           )}
           {next && !canAdvance(d.status, side) && d.status !== "DISPUTE" && <span className="text-sm text-slate-500">{t.waiting}: {t.next[d.status as keyof typeof t.next]}</span>}
-          {d.status === "DISPUTE" && (
+          {d.status === "DISPUTE" && (!d.disputeBy || d.disputeBy === company.id) && (
             <form action={resolveDispute}>{hidden}<button className="rounded-md border border-slate-300 px-3 py-2 text-sm">{t.resolve}</button></form>
           )}
           {canDispute(d.status) && (
@@ -109,6 +151,26 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
         </div>
       </header>
 
+      {d.status === "DELIVERED" && side === "buyer" && (
+        <section id="accept" className={`${card} border-emerald-300`} data-testid="accept-form">
+          <h2 className="mb-2 font-semibold">{x.acceptTitle}</h2>
+          <p className="mb-3 text-sm text-slate-600">{x.acceptHint}</p>
+          <form action={acceptDeal} className="space-y-2 text-sm">
+            {hidden}
+            {d.items.map((i) => (
+              <label key={i.id} className="flex items-center justify-between gap-3">
+                <span>{tr(i.name, lang)} · {formatNumber(i.quantity, lang)} {i.unit}</span>
+                <span className="flex items-center gap-1">{x.accepted}
+                  <input name={`acc_${i.id}`} type="number" min="0" max={String(i.quantity)} step="any" defaultValue={String(i.quantity)} className="w-32 rounded-md border border-slate-300 px-2 py-1 text-end" />
+                  {i.unit}
+                </span>
+              </label>
+            ))}
+            <button className="rounded-md bg-emerald-700 px-4 py-2 font-semibold text-white">{x.acceptButton}</button>
+          </form>
+        </section>
+      )}
+
       {d.items.length > 0 && (
         <section className={card} data-testid="order-items">
           <h2 className="mb-3 font-semibold">{dict.cart.orderItems}</h2>
@@ -119,6 +181,7 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
                 <th className="py-1 text-end font-medium">{dict.cart.quantity}</th>
                 <th className="py-1 text-end font-medium">{dict.cart.price}</th>
                 <th className="py-1 text-end font-medium">{dict.cart.sum}</th>
+                {d.items.some((i) => i.fromStock != null || i.accepted != null) && <th className="py-1 text-end font-medium">{x.supplyCol}</th>}
               </tr>
             </thead>
             <tbody>
@@ -134,6 +197,12 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
                     {formatMoney(i.price, d.currency, lang)}
                   </td>
                   <td className="py-2 text-end font-semibold">{formatMoney(Number(i.price) * Number(i.quantity), d.currency, lang)}</td>
+                  {d.items.some((j) => j.fromStock != null || j.accepted != null) && (
+                    <td className="py-2 text-end text-xs text-slate-600">
+                      {i.fromStock != null && <div>{x.fromStock.replace("{n}", formatNumber(i.fromStock, lang))}{Number(i.quantity) > Number(i.fromStock) && ` · ${x.fromProduction.replace("{n}", formatNumber(Number(i.quantity) - Number(i.fromStock), lang))}`}</div>}
+                      {i.accepted != null && <div className={Number(i.accepted) < Number(i.quantity) ? "text-amber-700" : "text-emerald-700"}>{x.acceptedQty.replace("{n}", formatNumber(i.accepted, lang))}</div>}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -221,21 +290,53 @@ async function Deal({ params }: { params: PageProps<"/[lang]/deals/[id]">["param
             <h2 className="mb-3 font-semibold">{t.costs}</h2>
             <dl className="space-y-2">
               <div className="flex justify-between"><dt>{t.goods}</dt><dd>{formatMoney(d.goodsTotal, d.currency, lang)}</dd></div>
-              <div className="flex justify-between"><dt>{t.freight}</dt><dd>{d.freight ? formatMoney(d.freight, d.currency, lang) : "—"}</dd></div>
-              <div className="flex justify-between"><dt>{t.duties}</dt><dd>{d.duties ? formatMoney(d.duties, d.currency, lang) : "—"}</dd></div>
-              <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-semibold"><dt>{t.total}</dt><dd>{formatMoney(total, d.currency, lang)}</dd></div>
+              <div className="flex justify-between"><dt>{t.freight}</dt><dd data-testid="deal-freight">{d.freight != null ? formatMoney(d.freight, d.currency, lang) : noFreight ? <span className="text-amber-700">{x.notAgreed}</span> : "—"}</dd></div>
+              <div className="flex justify-between"><dt>{t.duties}</dt><dd>{d.duties != null ? formatMoney(d.duties, d.currency, lang) : "—"}</dd></div>
+              <div className="flex justify-between"><dt>{x.insurance}</dt><dd>{d.insurance != null ? formatMoney(d.insurance, d.currency, lang) : "—"}</dd></div>
+              <div className="flex justify-between"><dt>{x.bankFees}</dt><dd>{d.bankFees != null ? formatMoney(d.bankFees, d.currency, lang) : "—"}</dd></div>
+              <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-semibold"><dt>{noFreight ? x.totalIncomplete : t.total}</dt><dd data-testid="deal-total">{formatMoney(total, d.currency, lang)}</dd></div>
               <div className="flex justify-between text-emerald-700"><dt>{t.paid}</dt><dd>{formatMoney(paid, d.currency, lang)}</dd></div>
               <div className="flex justify-between"><dt>{t.due}</dt><dd>{formatMoney(Math.max(total - paid, 0), d.currency, lang)}</dd></div>
             </dl>
-            {costsEditable(d.status) && (
+            {d.status === "CLOSED" && d.acceptedTotal != null && (
+              <dl className="mt-3 space-y-1 rounded bg-slate-50 p-2 text-xs" data-testid="settlement">
+                <div className="flex justify-between"><dt>{x.acceptedTotal}</dt><dd>{formatMoney(d.acceptedTotal, d.currency, lang)}</dd></div>
+                <div className="flex justify-between"><dt>{x.commission.replace("{p}", formatNumber(d.commissionRate ?? 0, lang))}</dt><dd data-testid="commission">{formatMoney(d.commission ?? 0, d.currency, lang)}</dd></div>
+                {d.payout != null && <div className="flex justify-between"><dt>{x.payout}</dt><dd data-testid="payout">{formatMoney(d.payout, d.currency, lang)}</dd></div>}
+                {d.refunded != null && <div className="flex justify-between"><dt>{x.refunded}</dt><dd data-testid="refunded">{formatMoney(d.refunded, d.currency, lang)}</dd></div>}
+                {d.payout == null && <p className="text-slate-500">{x.commissionInvoiced}</p>}
+              </dl>
+            )}
+            {change && (
+              <div className="mt-3 rounded border border-amber-200 bg-amber-50 p-2 text-xs" data-testid="pending-change">
+                <div className="font-medium">{change.companyId === company.id ? x.yourProposal : x.theirProposal}</div>
+                <div>{t.freight}: {change.freight != null ? formatMoney(change.freight, d.currency, lang) : "—"} · {t.duties}: {change.duties != null ? formatMoney(change.duties, d.currency, lang) : "—"} · {x.insurance}: {change.insurance != null ? formatMoney(change.insurance, d.currency, lang) : "—"} · {x.bankFees}: {change.bankFees != null ? formatMoney(change.bankFees, d.currency, lang) : "—"}</div>
+                <form action={decideChange} className="mt-1 flex gap-2">
+                  {hidden}<input type="hidden" name="changeId" value={change.id} />
+                  {change.companyId === company.id ? (
+                    <button name="decision" value="withdraw" className="rounded border border-slate-300 px-2 py-1">{x.withdraw}</button>
+                  ) : (
+                    <>
+                      <button name="decision" value="accept" className="rounded bg-emerald-700 px-2 py-1 font-semibold text-white">{x.acceptChange}</button>
+                      <button name="decision" value="reject" className="rounded px-2 py-1 text-red-700 hover:bg-red-50">{x.rejectChange}</button>
+                    </>
+                  )}
+                </form>
+              </div>
+            )}
+            {(costsEditable(d.status) || costsProposable(d.status)) && (
               <details className="mt-3">
-                <summary className="cursor-pointer text-blue-700">{t.editCosts}</summary>
-                <form key={`costs-${d.freight}-${d.duties}`} action={updateCosts} className="mt-2 space-y-2">
+                <summary className="cursor-pointer text-blue-700">{costsEditable(d.status) ? t.editCosts : x.proposeCosts}</summary>
+                <form key={`costs-${d.freight}-${d.duties}-${d.insurance}-${d.bankFees}`} action={costsEditable(d.status) ? updateCosts : proposeCosts} className="mt-2 space-y-2">
                   {hidden}
-                  <label className="block">{t.freight}, {d.currency}<input name="freight" type="number" min="0" step="any" defaultValue={d.freight ? String(d.freight) : ""} className={input} /></label>
-                  <label className="block">{t.duties}, {d.currency}<input name="duties" type="number" min="0" step="any" defaultValue={d.duties ? String(d.duties) : ""} className={input} /></label>
-                  <p className="text-xs text-slate-500">{t.costsHint}</p>
-                  <button className="rounded-md border border-slate-300 px-3 py-1.5">{t.save}</button>
+                  <label className="block">{t.freight}, {d.currency}<input name="freight" type="number" min="0" step="any" defaultValue={d.freight != null ? String(d.freight) : ""} className={input} /></label>
+                  <label className="block">{t.duties}, {d.currency}<input name="duties" type="number" min="0" step="any" defaultValue={d.duties != null ? String(d.duties) : ""} className={input} /></label>
+                  <label className="block">{x.insurance}, {d.currency}<input name="insurance" type="number" min="0" step="any" defaultValue={d.insurance != null ? String(d.insurance) : ""} className={input} />
+                    <span className="text-xs text-slate-500">{(insQuote.bySeller ? x.insuranceBySeller : x.insuranceHint).replace("{p}", formatNumber(insQuote.ratePct, lang)).replace("{v}", formatMoney(insQuote.premium, d.currency, lang))}</span></label>
+                  <label className="block">{x.bankFees}, {d.currency}<input name="bankFees" type="number" min="0" step="any" defaultValue={d.bankFees != null ? String(d.bankFees) : ""} className={input} />
+                    <span className="text-xs text-slate-500">{x.bankHint.replace("{v}", formatMoney(bankQuote.total, d.currency, lang))} {bankQuote.fees.map((f) => `${x.bank[f.id as keyof typeof x.bank] ?? f.id} ${formatMoney(f.amount, d.currency, lang)}`).join(" · ")}</span></label>
+                  <p className="text-xs text-slate-500">{costsEditable(d.status) ? t.costsHint : x.proposeHint}</p>
+                  <button className="rounded-md border border-slate-300 px-3 py-1.5">{costsEditable(d.status) ? t.save : x.propose}</button>
                 </form>
               </details>
             )}

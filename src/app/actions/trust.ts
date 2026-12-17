@@ -112,10 +112,18 @@ export async function decideDispute(fd: FormData) {
   const admin = await requireAdmin(lang);
   const deal = await db.deal.findUnique({ where: { id: String(fd.get("dealId")) } });
   const status = z.enum(DealStatus).safeParse(fd.get("status"));
-  if (deal && deal.status === "DISPUTE" && status.success && status.data !== "DISPUTE") {
+  // Closing goes through the buyer's acceptance (commission, refunds), so the operator returns the deal to "delivered".
+  if (deal && deal.status === "DISPUTE" && status.success && !["DISPUTE", "CLOSED"].includes(status.data)) {
     const note = `adminDecision|${String(fd.get("note") ?? "").trim().slice(0, 1000)}`;
     await db.$transaction([
-      db.deal.update({ where: { id: deal.id }, data: { status: status.data } }),
+      db.deal.update({ where: { id: deal.id }, data: { status: status.data, disputeBy: null } }),
+      // A cancelled deal gives reserved stock back.
+      ...(status.data === "CANCELLED"
+        ? [
+            db.$executeRaw`UPDATE "Product" p SET stock = COALESCE(p.stock, 0) + i."fromStock" FROM "DealItem" i WHERE i."dealId" = ${deal.id} AND i."productId" = p.id AND i."fromStock" > 0`,
+            db.dealItem.updateMany({ where: { dealId: deal.id }, data: { fromStock: 0 } }),
+          ]
+        : []),
       db.dealEvent.create({ data: { dealId: deal.id, userId: admin.id, status: status.data, note } }),
       // A cancelled deal returns escrowed money to the buyer.
       ...(status.data === "CANCELLED" ? [db.payment.updateMany({ where: { dealId: deal.id, status: "HELD" }, data: { status: "REFUNDED" } })] : []),
