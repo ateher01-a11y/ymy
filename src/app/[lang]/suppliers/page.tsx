@@ -7,6 +7,9 @@ import { EmptyNote, PageTitle, flag } from "@/components/site/blocks";
 import { VerifiedBadge } from "@/components/cards";
 import { countryName } from "@/lib/money";
 import { t } from "@/lib/i18n";
+import { sectionMeta } from "@/lib/seo";
+
+export const generateMetadata = sectionMeta("/suppliers", (d) => d.seo.suppliers);
 
 export default async function Suppliers({ params, searchParams }: PageProps<"/[lang]/suppliers">) {
   const { lang } = await params;

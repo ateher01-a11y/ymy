@@ -5,6 +5,9 @@ import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i1
 import { getProducts } from "@/lib/queries";
 import { ProductTile, TileGrid } from "@/components/site/product-tile";
 import { EmptyNote, PageTitle } from "@/components/site/blocks";
+import { sectionMeta } from "@/lib/seo";
+
+export const generateMetadata = sectionMeta("/novelties", (d) => d.seo.novelties);
 
 export default async function Novelties({ params }: PageProps<"/[lang]/novelties">) {
   const { lang } = await params;

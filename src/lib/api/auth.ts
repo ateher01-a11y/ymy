@@ -11,7 +11,11 @@ export function newApiKey() {
   return { key, prefix: key.slice(0, 12), keyHash: sha256(key) };
 }
 
-export type ApiCaller = { companyId: string; keyId: string; scopes: string[] };
+export type Scope = "read" | "write" | "order";
+export type ApiCaller = { companyId: string; keyId: string; scopes: string[]; agent: boolean; maxOrderUsd: number | null; dailyUsd: number | null };
+
+/** "order" (place orders and tenders) is also granted by the older "write" scope, so existing keys keep working. */
+export const hasScope = (scopes: string[], scope: Scope) => scopes.includes(scope) || (scope === "order" && scopes.includes("write"));
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message?: string) {
@@ -20,15 +24,25 @@ export class ApiError extends Error {
 }
 
 /** Reads "Authorization: Bearer ymy_…", checks the key and scope, notes when it was last used. */
-export async function authenticate(request: Request, scope: "read" | "write"): Promise<ApiCaller> {
+export async function authenticate(request: Request, scope: Scope): Promise<ApiCaller> {
+  const caller = await optionalCaller(request);
+  if (!caller) throw new ApiError(401, "missing_api_key", "Send Authorization: Bearer <api key>");
+  if (!hasScope(caller.scopes, scope)) throw new ApiError(403, "insufficient_scope", `This key has no "${scope}" scope`);
+  return caller;
+}
+
+/** The key's company when a key is sent (public endpoints work without one); throws on a bad key. */
+export async function optionalCaller(request: Request): Promise<ApiCaller | null> {
   const header = request.headers.get("authorization") ?? "";
-  const key = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
-  if (!key) throw new ApiError(401, "missing_api_key", "Send Authorization: Bearer <api key>");
+  const key = header.startsWith("Bearer ") ? header.slice(7).trim() : request.headers.get("x-api-key")?.trim() ?? "";
+  if (!key) return null;
   const row = await db.apiKey.findUnique({ where: { keyHash: sha256(key) }, include: { company: true } });
   if (!row || row.revokedAt || row.company.blocked) throw new ApiError(401, "invalid_api_key");
-  if (!row.scopes.includes(scope)) throw new ApiError(403, "insufficient_scope", `This key has no "${scope}" scope`);
   await db.apiKey.update({ where: { id: row.id }, data: { lastUsedAt: new Date() } });
-  return { companyId: row.companyId, keyId: row.id, scopes: row.scopes };
+  return {
+    companyId: row.companyId, keyId: row.id, scopes: row.scopes, agent: row.agent,
+    maxOrderUsd: row.maxOrderUsd == null ? null : Number(row.maxOrderUsd), dailyUsd: row.dailyUsd == null ? null : Number(row.dailyUsd),
+  };
 }
 
 /** Wraps a route handler: JSON errors with a stable shape { error: { code, message } }. */

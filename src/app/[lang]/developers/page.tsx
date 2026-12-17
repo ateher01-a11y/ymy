@@ -2,6 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { WEBHOOK_EVENTS } from "@/lib/webhooks";
+import { sectionMeta, siteBase } from "@/lib/seo";
+import { TOOLS } from "@/lib/agent/tools";
+
+export const generateMetadata = sectionMeta("/developers", (d) => d.seo.developers);
 
 const pre = "overflow-x-auto rounded-md bg-slate-900 p-4 text-xs leading-relaxed text-slate-100";
 
@@ -27,7 +31,9 @@ export default async function DevelopersPage({ params }: PageProps<"/[lang]/deve
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const t = dict.developers;
-  const base = "https://ymy.ru/api/v1";
+  const site = siteBase();
+  const base = `${site}/api/v1`;
+  const a = dict.agents;
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="text-3xl font-bold">{t.title}</h1>
@@ -37,6 +43,28 @@ export default async function DevelopersPage({ params }: PageProps<"/[lang]/deve
         <span className="mx-2 text-slate-300">|</span>
         <a href="/api/v1/openapi.json" className="font-medium text-blue-700">OpenAPI 3.1 (JSON)</a>
       </p>
+
+      <section id="agents" className="mt-10 border border-line bg-tile-light/40 p-5">
+        <h2 className="mb-2 text-xl font-semibold">🤖 {a.devTitle}</h2>
+        <p className="mb-3 text-sm text-slate-700">{a.devText}</p>
+        <pre className={pre}>{`# Claude Code
+claude mcp add --transport http ymy ${site}/api/mcp --header "Authorization: Bearer ymy_agent_key"
+
+# Any MCP client (JSON config)
+{ "mcpServers": { "ymy": { "type": "http", "url": "${site}/api/mcp",
+    "headers": { "Authorization": "Bearer ymy_agent_key" } } } }
+
+# REST
+curl -X POST ${base}/agent/tools/find_best_offers -H "Content-Type: application/json" \\
+  -d '{"request":"500 t rebar A500C to Kazan by March","lang":"en"}'`}</pre>
+        <h3 className="mb-1 mt-4 font-semibold">{a.devTools}</h3>
+        <ul className="space-y-1 text-sm">
+          {TOOLS.map((x) => (
+            <li key={x.name}><code className="text-xs">{x.name}</code> — {x.title} <span className="text-xs text-muted">({x.access === "public" ? a.devPublic : x.access === "order" ? a.devOrder : a.devKey})</span></li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs text-muted">{a.devFiles} <Link href={`/${lang}/account/agents`} className="text-brand hover:underline">{a.title} →</Link></p>
+      </section>
 
       <h2 className="mb-2 mt-10 text-xl font-semibold">1. {t.authTitle}</h2>
       <p className="mb-3 text-sm text-slate-700">{t.authText}</p>

@@ -12,6 +12,22 @@ import { ProductTile, TileGrid, Zagolovok } from "@/components/site/product-tile
 import { EmptyNote, Stars, flag } from "@/components/site/blocks";
 import { SupplierTerms, supplierBadges } from "@/components/site/supplier-terms";
 import { VerifiedBadge } from "@/components/cards";
+import type { Metadata } from "next";
+import { clip, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbLd, companyLd } from "@/lib/structured-data";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/companies/[id]">): Promise<Metadata> {
+  const { lang, id } = await params;
+  if (!hasLocale(lang)) return {};
+  const [dict, c] = await Promise.all([getDictionary(lang), db.company.findUnique({ where: { id }, include: { _count: { select: { products: { where: { published: true } } } } } })]);
+  if (!c || c.blocked) return { robots: { index: false } };
+  const fill = (s: string) =>
+    s.replaceAll("{name}", c.name).replaceAll("{type}", dict.auth.types[c.type].toLowerCase()).replaceAll("{country}", countryName(c.country, lang)).replaceAll("{city}", c.city ? `, ${c.city}` : "")
+      .replaceAll("{products}", String(c._count.products)).replaceAll("{verified}", c.verified ? dict.seo.verified : "");
+  const own = clip(t(c.description, lang), 90);
+  return pageMeta({ lang, path: `/companies/${c.id}`, title: fill(dict.seo.company.title), description: `${fill(dict.seo.company.description)}${own ? ` ${own}` : ""}`, images: c.logoUrl ? [c.logoUrl] : [] });
+}
 
 // The company id is only known at request time, so the whole page streams inside <Suspense>.
 export default function CompanyPage({ params, searchParams }: PageProps<"/[lang]/companies/[id]">) {
@@ -85,6 +101,7 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
 
   return (
     <div className="space-y-10">
+      <JsonLd data={[companyLd(c, lang, { products: c.products.length, reviewCount: c.reviewsGot.length + productReviews._count, categories: cats.map((k) => k.name) }), breadcrumbLd([{ name: s.home, url: `/${lang}` }, { name: dict.site.suppliersTitle, url: `/${lang}/suppliers` }, { name: c.name, url: `/${lang}/companies/${c.id}` }])]} />
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{s.home}</Link> / <Link href={`/${lang}/suppliers`} className="hover:underline">{dict.site.suppliersTitle}</Link> / {c.name}
       </nav>

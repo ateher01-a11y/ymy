@@ -1,4 +1,5 @@
 import { WEBHOOK_EVENTS } from "@/lib/webhooks";
+import { inputSchema, TOOLS } from "@/lib/agent/tools";
 
 const ref = (name: string) => ({ $ref: `#/components/schemas/${name}` });
 const json = (schema: object) => ({ "application/json": { schema } });
@@ -17,10 +18,41 @@ const errors = {
   "422": { description: "Validation failed", content: json(ref("Error")) },
 };
 const read = [{ apiKey: ["read"] }];
+const order = [{ apiKey: ["order"] }];
 const write = [{ apiKey: ["write"] }];
 
 /** OpenAPI 3.1 description of /api/v1, served at /api/v1/openapi.json. */
 export function openapi(baseUrl: string) {
+  const doc = spec(baseUrl);
+  // Agent tools: one operation each, with the tool's JSON Schema as the body.
+  const paths = doc.paths as Record<string, Record<string, Record<string, unknown>>>;
+  paths["/agent/tools"] = { get: { operationId: "listAgentTools", summary: "Agent tools with their input schemas (same as MCP tools/list). No key", security: [], responses: { "200": ok({ type: "object" }) } } };
+  for (const t of TOOLS) {
+    paths[`/agent/tools/${t.name}`] = {
+      post: {
+        operationId: t.name.replace(/_(\w)/g, (_, c: string) => c.toUpperCase()),
+        summary: t.title,
+        description: t.description,
+        tags: ["AI agents"],
+        security: t.access === "public" ? [{}, ...read] : t.access === "order" ? order : read,
+        "x-agent-annotations": t.annotations,
+        requestBody: { required: true, content: json(inputSchema(t)) },
+        responses: { "200": ok({ type: "object", properties: { data: {} } }), ...errors },
+      },
+    };
+  }
+  // Stable operationIds for every other operation, so agents and code generators can name them.
+  for (const [path, ops] of Object.entries(paths)) {
+    for (const [method, op] of Object.entries(ops)) {
+      if (op.operationId) continue;
+      const words = path.split("/").filter(Boolean).map((w) => (w.startsWith("{") ? "By" + w.slice(1, -1).replace(/^\w/, (c) => c.toUpperCase()) : w.replace(/[-_.](\w)/g, (_, c: string) => c.toUpperCase()).replace(/^\w/, (c) => c.toUpperCase())));
+      op.operationId = method + words.join("");
+    }
+  }
+  return doc;
+}
+
+function spec(baseUrl: string) {
   return {
     openapi: "3.1.0",
     info: {
@@ -30,11 +62,15 @@ export function openapi(baseUrl: string) {
         "Open REST API for manufacturers, suppliers, buyers and carriers: products, stock and prices, tenders and bids, deals, payments status, routes and cargo tracking. " +
         "Connect any ERP, CRM, WMS or TMS (1C, SAP, Odoo, Bitrix24, amoCRM, own systems) without a special connector. " +
         "Authenticate with a company API key: `Authorization: Bearer ymy_…`. Keys are created in Account → Integrations with read and/or write scope. " +
-        "Errors look like `{ error: { code, message } }`. Outgoing webhooks are signed: `x-ymy-signature: sha256=HMAC_SHA256(secret, raw body)`.",
+        "Errors look like `{ error: { code, message } }`. Outgoing webhooks are signed: `x-ymy-signature: sha256=HMAC_SHA256(secret, raw body)`.\n\n" +
+        "**AI agents.** The `/agent/tools/*` operations are the portal's agent tools (the same as the MCP server at `/api/mcp`). Reading tools need no key. " +
+        "Scopes: `read` (your company's data), `write` (catalog, stock, routes), `order` (orders and tenders; `write` also grants it). " +
+        "Agent keys (Account → AI agents) carry money limits in USD per action and per day: above them an order or tender is not executed but returned as `pending_approval` until a person confirms it. " +
+        "Agents never pay or sign contracts. Every call made with an agent key is in the company's agent journal.",
     },
     servers: [{ url: `${baseUrl}/api/v1` }],
     components: {
-      securitySchemes: { apiKey: { type: "http", scheme: "bearer", description: "Company API key (ymy_…)" } },
+      securitySchemes: { apiKey: { type: "http", scheme: "bearer", description: "Company API key (ymy_…). Scopes: read, write, order." } },
       schemas: {
         Error: { type: "object", properties: { error: { type: "object", properties: { code: { type: "string" }, message: { type: "string" } } } } },
         PriceTier: { type: "object", properties: { minQty: { type: "number" }, price: { type: "number" }, incoterm: { type: "string" } } },
@@ -176,11 +212,11 @@ export function openapi(baseUrl: string) {
       },
       "/rfqs": {
         get: { summary: "Open tenders you can bid on, or ?mine=1 for your own", security: read, parameters: [q("mine", "1 = your tenders"), q("category", "Slug"), q("destCountry", "ISO country"), ...paging], responses: { "200": ok(list("Rfq")), ...errors } },
-        post: { summary: "Post a tender (request for quotes / reverse auction)", security: write, requestBody: { required: true, content: json(ref("RfqInput")) }, responses: { "201": ok(one("Rfq")), ...errors } },
+        post: { summary: "Post a tender (request for quotes / reverse auction). Agent keys: within money limits, else pending_approval", security: order, requestBody: { required: true, content: json(ref("RfqInput")) }, responses: { "201": ok(one("Rfq")), ...errors } },
       },
       "/rfqs/{id}": { get: { summary: "Tender with bids (all for the buyer, own for a supplier), sorted by landed cost", security: read, parameters: [idParam], responses: { "200": ok(one("Rfq")), ...errors } } },
       "/rfqs/{id}/bids": {
-        post: { summary: "Send or update your bid", security: write, parameters: [idParam], requestBody: { required: true, content: json(ref("BidInput")) }, responses: { "201": ok(one("Bid")), "409": { description: "Tender closed, own tender or auction step not met" }, ...errors } },
+        post: { summary: "Send or update your bid (not with AI agent keys: bids are binding)", security: order, parameters: [idParam], requestBody: { required: true, content: json(ref("BidInput")) }, responses: { "201": ok(one("Bid")), "409": { description: "Tender closed, own tender or auction step not met" }, ...errors } },
       },
       "/deals": { get: { summary: "Your deals", security: read, parameters: [q("status", "Deal stage"), ...paging], responses: { "200": ok(list("Deal")), ...errors } } },
       "/deals/{id}": { get: { summary: "Deal with payments, timeline and bookings", security: read, parameters: [idParam], responses: { "200": ok(one("Deal")), ...errors } } },

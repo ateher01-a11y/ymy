@@ -1,5 +1,7 @@
 "use server";
 
+import { after } from "next/server";
+import { pingIndexNow } from "@/lib/indexnow";
 import { randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -179,6 +181,7 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
     });
   });
 
+  if (saved.published) after(() => pingIndexNow([`/products/${saved.slug}`, `/companies/${saved.companyId}`]));
   redirect(`/${locale}/products/${saved.slug}`);
 }
 

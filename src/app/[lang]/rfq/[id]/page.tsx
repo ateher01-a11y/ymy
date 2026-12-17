@@ -16,6 +16,22 @@ import { toggleLotFavorite, askLotQuestion, answerLotQuestion } from "@/app/acti
 import { currentPrice, daysLeft, getLotFavoriteIds, getLots, isArchived, parseDocs } from "@/lib/lots";
 import { LotTable } from "@/components/site/lot-table";
 import { flag } from "@/components/site/blocks";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { demandLd } from "@/lib/structured-data";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/rfq/[id]">): Promise<Metadata> {
+  const { lang, id } = await params;
+  if (!hasLocale(lang)) return {};
+  const [dict, r] = await Promise.all([getDictionary(lang), db.rfq.findUnique({ where: { id } })]);
+  if (!r || r.status === "DRAFT") return { robots: { index: false } };
+  const fill = (s: string) =>
+    s.replaceAll("{title}", r.title).replaceAll("{qty}", formatNumber(r.quantity, lang)).replaceAll("{unit}", r.unit).replaceAll("{dest}", `${r.destination}, ${countryName(r.destCountry, lang)}`)
+      .replaceAll("{closes}", new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(r.closesAt));
+  // Closed tenders stay reachable for participants but leave the index.
+  return pageMeta({ lang, path: `/rfq/${r.id}`, title: fill(dict.seo.tender.title), description: fill(dict.seo.tender.description), noindex: r.status !== "OPEN" });
+}
 
 export default function RfqDetailPage({ params, searchParams }: PageProps<"/[lang]/rfq/[id]">) {
   return (
@@ -88,6 +104,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
 
   return (
     <div className="space-y-10">
+      {r.status === "OPEN" && <JsonLd data={demandLd(r, lang, r.buyer.name)} />}
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/rfq`} className="hover:underline">{l.title}</Link> / {r.title}
       </nav>
