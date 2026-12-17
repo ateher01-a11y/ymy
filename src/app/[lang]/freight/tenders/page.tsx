@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -44,6 +45,7 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
   const f = dict.bx.ft;
   const company = user?.memberships[0]?.company;
   const tab = sp.tab === "mine" ? "mine" : sp.tab === "bids" ? "bids" : "open";
+  await connection();
   const where =
     tab === "mine" && company ? { companyId: company.id }
     : tab === "bids" && company ? { bids: { some: { carrierId: company.id } } }

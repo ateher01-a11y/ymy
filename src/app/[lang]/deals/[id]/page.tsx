@@ -140,6 +140,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
     const [key, rest] = note.includes("|") ? note.split("|", 2) : ["", note];
     const label = t.events[key as keyof typeof t.events];
     if (key === "signed") return `${label} ${rest === "buyer" ? t.buyer : t.seller}`;
+    if (key === "tracking") { const [st, ...more] = rest.split(" · "); return `${label} ${[dict.bx.track.statuses[st as keyof typeof dict.bx.track.statuses] ?? st, ...more].join(" · ")}`; }
     return label ? `${label} ${rest}` : rest;
   };
   const when = (x: Date) => new Intl.DateTimeFormat(lang, { dateStyle: "short", timeStyle: "short" }).format(x);

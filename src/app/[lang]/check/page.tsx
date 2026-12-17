@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -71,6 +72,7 @@ async function Check({ lang, dict, sp }: { lang: Locale; dict: Dictionary; sp: P
   const c = await db.company.findUnique({ where: { id }, include: { _count: { select: { products: true } } } });
   if (!c || c.blocked) return <>{form}<p className="mt-4 text-muted">{t.notFound}</p></>;
   const user = await getCurrentUser();
+  await connection();
   const now = new Date();
   const since = new Date(now.getTime() - 365 * 86400_000);
   const [asSeller, asBuyer, disputes, cancelled, reviews, resp, discipline, sanctions] = await Promise.all([

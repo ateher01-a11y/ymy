@@ -31,7 +31,7 @@ async function Form({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
   // From a deal: the route goes from the seller's city to the buyer's, the cargo and its weight from the items.
   const from = deal ? originCity(deal.seller.country, deal.seller.city) : null;
   const to = deal ? originCity(deal.buyer.country, deal.buyer.city) : null;
-  const kg = deal?.items.reduce((a, i) => a + (i.product?.unitWeightKg != null ? Number(i.product.unitWeightKg) * Number(i.quantity) : 0), 0) ?? 0;
+  const kg = deal?.items.reduce((a, i) => a + (i.unit === "t" ? Number(i.quantity) * 1000 : i.unit === "kg" ? Number(i.quantity) : i.product?.unitWeightKg != null ? Number(i.product.unitWeightKg) * Number(i.quantity) : 0), 0) ?? 0;
   const m3 = deal?.items.reduce((a, i) => a + (i.product?.unitVolumeM3 != null ? Number(i.product.unitVolumeM3) * Number(i.quantity) : 0), 0) ?? 0;
   const cargo = deal ? (deal.items.map((i) => tr(i.name, lang)).join(", ").slice(0, 280) || deal.rfq?.title || "") : "";
   const input = "mt-1 w-full border border-blue-300 bg-white px-3 py-2 text-sm";

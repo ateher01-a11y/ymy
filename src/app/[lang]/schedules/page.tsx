@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -40,6 +41,7 @@ async function Schedules({ lang, dict, sp }: { lang: Locale; dict: Dictionary; s
   const s = (k: string) => (typeof q[k] === "string" && q[k] ? String(q[k]) : undefined);
   const from = s("from"), to = s("to"), mode = MODES.find((m) => m === s("mode"));
   const weeks = Math.min(12, Math.max(1, Number(s("weeks") ?? 8) || 8));
+  await connection();
   const now = new Date();
   const [countries, trips] = await Promise.all([
     getRouteCountries(),
