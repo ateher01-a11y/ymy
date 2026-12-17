@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/comtrade",
+      "schedule": "0 3 2 * *"
+    },
+    {
+      "path": "/api/cron/fx",
+      "schedule": "15 6 * * *"
+    },
+    {
+      "path": "/api/cron/tariffs",
+      "schedule": "30 4 * * *"
+    },
+    {
+      "path": "/api/cron/commodities",
+      "schedule": "0 5 5 * *"
+    }
+  ]
+}

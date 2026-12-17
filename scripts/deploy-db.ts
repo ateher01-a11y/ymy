@@ -1,0 +1,57 @@
+/**
+ * Runs on every deployment build (see "vercel-build"): fills an empty database with demo data
+ * and gives admin rights to existing users listed in ADMIN_EMAILS. Never wipes a database
+ * that already has data.
+ */
+import { execSync } from "node:child_process";
+import { PrismaClient } from "@prisma/client";
+import { applyDemoCapacity, applyDemoCatalog, applyDemoVolumes } from "../prisma/demo-catalog";
+import { applyStatbaseSnapshot } from "../prisma/trade-stats";
+import { refreshFx } from "../src/lib/fx-refresh";
+import { loadDueTariffs } from "../src/lib/wits";
+import { applyPinkSnapshot, refreshPinkSheet } from "../src/lib/pink-sheet";
+import { applyDemoWorldPrices } from "../prisma/world-prices";
+import { applyDemoContent, applyDemoExtras, applyDemoLots, applyDemoTerms, dictionaryFaq } from "../prisma/demo-extras";
+
+const db = new PrismaClient();
+
+async function main() {
+  const categories = await db.category.count();
+  if (categories === 0) {
+    console.log("Empty database: loading demo data");
+    execSync("npx tsx prisma/seed.ts", { stdio: "inherit" });
+  } else {
+    console.log("Database already has data: demo seed skipped");
+  }
+  if (await applyDemoExtras(db)) console.log("Demo promotions and brands added");
+  if (await applyDemoTerms(db)) console.log("Demo supplier terms added");
+  if (await applyDemoLots(db)) console.log("Demo auction lots added");
+  if (await applyDemoContent(db, await dictionaryFaq())) console.log("Demo blog posts and Q&A added");
+  const catalog = await applyDemoCatalog(db);
+  if (catalog) console.log(`Demo catalog added: ${catalog.companies} companies, ${catalog.products} products`);
+  const volumes = await applyDemoVolumes(db);
+  if (volumes) console.log(`Unit volumes filled for ${volumes} demo products`);
+  const capacity = await applyDemoCapacity(db);
+  if (capacity) console.log(`HS codes and capacity filled for ${capacity} products`);
+  const stats = await applyStatbaseSnapshot(db);
+  if (stats) console.log(`Export statistics snapshot loaded: ${stats} groups`);
+  const fx = await refreshFx(db).catch((e) => ({ ok: false, error: String(e) }));
+  console.log("Market currency rates:", JSON.stringify(fx));
+  // World commodity prices (World Bank Pink Sheet); the bundled snapshot when the site can't be reached.
+  const world = await refreshPinkSheet(db).catch((e) => ({ ok: false, error: String(e) }));
+  console.log("World commodity prices:", JSON.stringify(world));
+  const snap = await applyPinkSnapshot(db);
+  if (snap) console.log(`World price snapshot loaded: ${snap} commodities`);
+  const aligned = await applyDemoWorldPrices(db);
+  if (aligned) console.log(`Demo prices of ${aligned} exchange-traded products moved to world level`);
+  // Import tariffs (WITS): every missing territory, within 20 minutes of the build; the daily cron refreshes and finishes the rest.
+  const tariffs = await loadDueTariffs(db, Infinity, {}, 20 * 60_000).catch((e) => [{ error: String(e) }]);
+  console.log("Import tariffs:", JSON.stringify(tariffs));
+  const admins = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[,\s]+/).filter(Boolean);
+  if (admins.length) {
+    const r = await db.user.updateMany({ where: { email: { in: admins } }, data: { isAdmin: true } });
+    console.log(`Admin rights: ${r.count} user(s)`);
+  }
+}
+
+main().finally(() => db.$disconnect());
