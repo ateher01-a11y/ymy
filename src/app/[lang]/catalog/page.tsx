@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { saveSearch } from "@/app/actions/alerts";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
@@ -129,7 +130,20 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
       <nav className="mb-4 text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/catalog`} className="hover:underline">{c.title}</Link>{cat && <> / {t(cat.name, lang)}</>}
       </nav>
-      <h1 className="mb-6 text-[30px] leading-tight text-black sm:text-[36px]">{cat ? `${cat.icon ?? ""} ${t(cat.name, lang)}` : c.title}</h1>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{cat ? `${cat.icon ?? ""} ${t(cat.name, lang)}` : c.title}</h1>
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          <Link href={`/${lang}/compare`} className="text-brand hover:underline">⚖ {dict.bx.compare.title}</Link>
+          <Link href={`/${lang}/cart/quick`} className="text-brand hover:underline">{dict.bx.quick.link}</Link>
+          {(active || filtered) && (
+            <form action={saveSearch} className="flex items-center gap-2" data-testid="save-search">
+              <input type="hidden" name="lang" value={lang} />
+              <input type="hidden" name="query" value={new URLSearchParams(Object.entries(sp).filter(([k, v]) => typeof v === "string" && v && !["page", "sort"].includes(k)) as [string, string][]).toString()} />
+              <button className="border border-brand px-3 py-1.5 text-brand hover:bg-brand hover:text-white">🔔 {dict.bx.alerts.saveSearch}</button>
+            </form>
+          )}
+        </div>
+      </div>
       <div className="mb-8 flex flex-wrap gap-2.5">
         <Link href={`/${lang}/catalog`} className={`border px-3 py-2 text-xs ${!active ? "border-sky bg-sky text-white" : "border-line bg-[#F3F4F6] text-black hover:border-sky hover:bg-sky hover:text-white"}`}>{c.all}</Link>
         {categories.map((x) => (

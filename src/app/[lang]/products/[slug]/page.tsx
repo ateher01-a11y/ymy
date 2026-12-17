@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { ContactButton } from "@/components/contact-button";
+import { SeenTracker } from "@/components/seen-tracker";
+import { CompareButton, PriceAlertBox, RecentlyViewed } from "@/components/site/compare-alerts";
+import { entryPrice } from "@/lib/alerts";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { OfferCard, VerifiedBadge } from "@/components/cards";
@@ -175,6 +178,8 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
                 </form>
                 <Link href={`/${lang}/rfq/new?product=${p.slug}`} className="border border-brand px-4 py-2 text-sm text-brand hover:bg-brand hover:text-white">{d.requestQuote}</Link>
               </div>
+              <div className="flex flex-wrap gap-3"><CompareButton id={p.id} lang={lang} dict={dict} back={`/${lang}/products/${p.slug}`} /></div>
+              <PriceAlertBox productId={p.id} currency={p.currency} price={entryPrice(p)} lang={lang} dict={dict} signedIn={!!user} state={typeof sp.alert === "string" ? sp.alert : undefined} />
               <ContactButton lang={lang} dict={dict} to={p.company.id} subject={t(p.name, lang)} contextType="PRODUCT" contextId={p.id} label={dict.bx.chat.writeSupplier} signedIn={!!user} />
               <details className="border border-line px-4 py-3 text-sm" data-testid="request-sample">
                 <summary className="cursor-pointer font-medium text-brand">{x.request}</summary>
@@ -285,6 +290,9 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
           <TileRow>{similar.map((q) => <ProductTile key={q.id} p={q} lang={lang} dict={dict} fav={favs.has(q.id)} />)}</TileRow>
         </section>
       )}
+
+      <RecentlyViewed lang={lang} dict={dict} except={p.id} />
+      <SeenTracker id={p.id} />
 
       <section id="reviews" className="scroll-mt-4">
         <Zagolovok title={x.tabs.reviews} />
