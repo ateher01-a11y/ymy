@@ -486,12 +486,12 @@ model Deal {
   @@index([rfqId])
 }
 
-// Units of `quote` per 1 USD. Refreshed by a job later; seeded for now.
+// Units of `quote` per 1 USD; cryptocurrencies too (1 USD ≈ 0.0000105 BTC, hence 12 decimals).
 // Market rate per 1 USD (forex, refreshed daily) and the cost of converting into or out of the currency for a
 // cross-border payment, in percent (bank spread, controls, transfer; e.g. RUB settlements in foreign trade cost more).
 model CurrencyRate {
   quote     String   @id
-  perUsd    Decimal  @db.Decimal(20, 8)
+  perUsd    Decimal  @db.Decimal(24, 12)
   spreadPct Decimal  @default(0.5) @db.Decimal(6, 3)
   source    String?
   updatedAt DateTime @updatedAt

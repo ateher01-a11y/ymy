@@ -485,7 +485,7 @@
     "rails": {
       "manual": "Banküberweisung",
       "escrow": "Sicheres Geschäft (Treuhand)",
-      "crypto": "Stablecoin (USDT/USDC)",
+      "crypto": "Kryptowährung (USDT, USDC, BTC, ETH, TON)",
       "bank": "Bank-API"
     },
     "railHints": {
@@ -1762,7 +1762,9 @@
   "fx": {
     "currency": "Währung",
     "hint": "Preis in Ihrer Währung zum Marktkurs plus Umtausch und Überweisung ({p} %)",
-    "rateLine": "Kurs 1 {from} = {market} {to} (Markt) + {cost} % Umtausch und Überweisung ≈ {eff} {to}"
+    "rateLine": "Kurs 1 {from} = {market} {to} (Markt) + {cost} % Umtausch und Überweisung ≈ {eff} {to}",
+    "fiat": "Währungen",
+    "crypto": "Kryptowährungen"
   },
   "duty": {
     "dutyShort": "Zoll {p}",

@@ -8,7 +8,8 @@ import { repeatRfq } from "@/app/actions/rfq";
 import { ARBITRATION, COST_DEFAULTS, costSheet, mergeCostParams } from "@/lib/landed-cost";
 import { CostSheetView, lineLabel } from "@/components/site/cost-sheet";
 import { getDuty } from "@/lib/duties-server";
-import { confirmPayment, simulateProvider, startPayment } from "@/app/actions/payments";
+import { cancelPayment, confirmPayment, simulateProvider, startPayment } from "@/app/actions/payments";
+import { PAY_ASSETS, QUOTE_MINUTES } from "@/lib/crypto-assets";
 import { availableProviders } from "@/lib/payments/providers";
 import { leaveReview } from "@/app/actions/trust";
 import { db } from "@/lib/db";
@@ -19,6 +20,10 @@ import { getRates } from "@/lib/queries";
 import { getDictionary, hasLocale, t as tr } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { requireCompany } from "@/lib/seller";
+
+/** Payment instructions in reading order (the database keeps JSON keys in its own order); unknown keys last. */
+const INS_ORDER = ["asset", "network", "amount", "address", "account", "reference", "rate", "validUntil"];
+const insRank = (k: string) => (INS_ORDER.includes(k) ? INS_ORDER.indexOf(k) : INS_ORDER.length);
 
 export default function DealPage({ params, searchParams }: PageProps<"/[lang]/deals/[id]">) {
   return (
@@ -127,6 +132,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
     return label ? `${label} ${rest}` : rest;
   };
   const when = (x: Date) => new Intl.DateTimeFormat(lang, { dateStyle: "short", timeStyle: "short" }).format(x);
+  const now = new Date();
 
   return (
     <div className="space-y-6">
@@ -487,26 +493,39 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
             {d.payments.map((p) => {
               const ins = (p.instructions ?? {}) as Record<string, string>;
               const rail = rails.find((r) => r.id === p.provider);
+              // A crypto invoice's rate holds for 30 minutes; after that the buyer asks for a new one.
+              const expired = p.status === "PENDING" && !!ins.validUntil && new Date(ins.validUntil) < now;
               return (
                 <div key={p.id} className="border-b border-slate-100 py-2">
                   <div className="flex justify-between"><span className="font-medium">{formatMoney(p.amount, p.currency, lang)}</span><span className="text-xs">{t.paymentStatus[p.status]}</span></div>
                   <div className="text-xs text-slate-500">{t.rails[p.provider as keyof typeof t.rails] ?? p.provider}{p.reference ? ` · ${p.reference}` : ""} · {when(p.createdAt)}</div>
                   {p.status === "PENDING" && Object.keys(ins).length > 0 && (
                     <dl className="mt-1 rounded bg-slate-50 p-2 text-xs">
-                      {Object.entries(ins).filter(([, v]) => v).map(([k, v]) => <div key={k} className="flex justify-between gap-2"><dt className="text-slate-500">{k}</dt><dd className="break-all font-mono">{v}</dd></div>)}
+                      {Object.entries(ins).filter(([, v]) => v).sort(([a], [b]) => insRank(a) - insRank(b)).map(([k, v]) => (
+                        <div key={k} className="flex justify-between gap-2" data-testid={`ins-${k}`}>
+                          <dt className="text-slate-500">{x.ins[k as keyof typeof x.ins] ?? k}</dt>
+                          <dd className={`break-all ${k === "validUntil" ? (expired ? "font-semibold text-red-700" : "") : "font-mono"}`}>{k === "validUntil" ? when(new Date(v)) : v}</dd>
+                        </div>
+                      ))}
                     </dl>
+                  )}
+                  {expired && (
+                    <div className="mt-1 rounded bg-amber-50 px-2 py-1 text-xs text-amber-800" data-testid="quote-expired">
+                      {x.quoteExpired}
+                      {side === "buyer" && <form action={cancelPayment} className="mt-1">{hidden}<input type="hidden" name="paymentId" value={p.id} /><button className="rounded border border-amber-700 px-2 py-0.5 text-xs text-amber-800" data-testid="quote-cancel">{x.quoteCancel}</button></form>}
+                    </div>
                   )}
                   {side === "seller" && p.status === "PENDING" && p.provider === "manual" && (
                     <form action={confirmPayment} className="mt-1">{hidden}<input type="hidden" name="paymentId" value={p.id} /><button className="rounded bg-emerald-700 px-2 py-1 text-xs font-semibold text-white">{t.confirmReceipt}</button></form>
                   )}
-                  {side === "buyer" && p.status === "PENDING" && rail?.sandbox && (
+                  {side === "buyer" && p.status === "PENDING" && rail?.sandbox && !expired && (
                     <form action={simulateProvider} className="mt-1">{hidden}<input type="hidden" name="paymentId" value={p.id} /><button className="rounded border border-dashed border-slate-400 px-2 py-1 text-xs">{t.simulate}</button></form>
                   )}
                 </div>
               );
             })}
             {side === "buyer" && !["CLOSED", "CANCELLED"].includes(d.status) && payable > 0.005 && (
-              <form key={`pay-${d.payments.length}-${paid}`} action={startPayment} className="mt-3 space-y-2">
+              <form key={`pay-${d.payments.length}-${paid}`} action={startPayment} className="group mt-3 space-y-2">
                 {hidden}
                 <fieldset className="space-y-1">
                   <legend className="mb-1 text-xs text-slate-500">{t.payWith}</legend>
@@ -518,6 +537,14 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
                     </label>
                   ))}
                 </fieldset>
+                {rails.some((r) => r.id === "crypto") && (
+                  <label className="hidden group-has-[input[value=crypto]:checked]:block" data-testid="pay-asset">{x.payAsset}
+                    <select name="asset" defaultValue={PAY_ASSETS[0].id} className={input}>
+                      {PAY_ASSETS.map((a) => <option key={a.id} value={a.id}>{a.coin} · {a.network}</option>)}
+                    </select>
+                    <span className="mt-0.5 block text-xs text-slate-500">{x.payAssetHint.replace("{m}", String(QUOTE_MINUTES))}</span>
+                  </label>
+                )}
                 <label className="block">{t.amount}, {d.currency}<input name="amount" type="number" min="0" step="any" required max={payable.toFixed(2)} defaultValue={payable.toFixed(2)} className={input} /></label>
                 <input name="reference" placeholder={t.reference} aria-label={t.reference} className={input} />
                 <p className="text-xs text-slate-500" data-testid="pay-terms">{x.payTerms} <Link href={`/${lang}/info/terms`} className="text-blue-700 underline">{dict.legal.docs.terms.title}</Link></p>

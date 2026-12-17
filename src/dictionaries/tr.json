@@ -485,7 +485,7 @@
     "rails": {
       "manual": "Banka havalesi",
       "escrow": "Güvenli anlaşma (emanet)",
-      "crypto": "Stablecoin (USDT/USDC)",
+      "crypto": "Kripto para (USDT, USDC, BTC, ETH, TON)",
       "bank": "Banka API"
     },
     "railHints": {
@@ -1762,7 +1762,9 @@
   "fx": {
     "currency": "Para birimi",
     "hint": "Piyasa kuruyla sizin para biriminizde fiyat, dönüşüm ve transfer dahil (%{p})",
-    "rateLine": "Kur 1 {from} = {market} {to} (piyasa) + %{cost} dönüşüm ve transfer ≈ {eff} {to}"
+    "rateLine": "Kur 1 {from} = {market} {to} (piyasa) + %{cost} dönüşüm ve transfer ≈ {eff} {to}",
+    "fiat": "Para birimleri",
+    "crypto": "Kripto paralar"
   },
   "duty": {
     "dutyShort": "Gümrük vergisi {p}",
