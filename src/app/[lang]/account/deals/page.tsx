@@ -29,7 +29,7 @@ async function Deals({ lang, dict, searchParams }: { lang: Locale; dict: Diction
   const side = sp.side === "buy" || sp.side === "sell" ? sp.side : "all";
   const ordered = Number(sp.ordered ?? 0);
   const deals = await db.deal.findMany({
-    where: side === "buy" ? { buyerId: company.id } : side === "sell" ? { sellerId: company.id } : { OR: [{ buyerId: company.id }, { sellerId: company.id }] },
+    where: side === "buy" ? { buyerId: company.id } : side === "sell" ? { sellerId: company.id, approval: null } : { OR: [{ buyerId: company.id }, { sellerId: company.id, approval: null }] },
     include: { buyer: true, seller: true, rfq: true, _count: { select: { items: true } } },
     orderBy: { updatedAt: "desc" },
   });

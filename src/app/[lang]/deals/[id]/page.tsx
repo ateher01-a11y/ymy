@@ -69,6 +69,8 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
   });
   const [rates, bankJson, costJson] = await Promise.all([getRates(), getSetting("bankServices"), getSetting("tradeCosts")]);
   if (!d || (d.buyerId !== company.id && d.sellerId !== company.id)) notFound();
+  // Waiting for the buyer's manager: the seller does not see the order yet.
+  if (d.approval && d.sellerId === company.id && d.buyerId !== company.id) notFound();
   const t = dict.deal;
   const side = d.buyerId === company.id ? "buyer" : "seller";
   const total = dealTotal(d);
@@ -145,6 +147,12 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
 
   return (
     <div className="space-y-6">
+      {d.approval && (
+        <div className={`rounded-lg border p-4 text-sm ${d.approval === "PENDING" ? "border-amber-300 bg-amber-50" : "border-red-300 bg-red-50"}`} data-testid="approval-banner">
+          {d.approval === "PENDING" ? dict.bx.corp.waiting : dict.bx.corp.rejectedBanner}{" "}
+          <Link href={`/${lang}/account/spend#approvals`} className="text-blue-700 underline">{dict.bx.corp.spendTitle}</Link>
+        </div>
+      )}
       <header className={card}>
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className={`rounded px-2 py-0.5 font-medium ${d.status === "DISPUTE" ? "bg-red-100 text-red-700" : "bg-blue-50 text-blue-700"}`}>{t.status[d.status]}</span>

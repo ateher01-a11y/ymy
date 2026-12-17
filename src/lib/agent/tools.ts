@@ -270,7 +270,7 @@ export const TOOLS: Tool[] = [
     annotations: READ,
     run: async (a: { status?: string; limit?: number }, ctx: AgentContext) => {
       const id = ctx.caller!.companyId;
-      const rows = await db.deal.findMany({ where: { OR: [{ buyerId: id }, { sellerId: id }], ...(a.status ? { status: a.status as never } : {}) }, include: { buyer: true, seller: true }, orderBy: { createdAt: "desc" }, take: a.limit ?? 20 });
+      const rows = await db.deal.findMany({ where: { OR: [{ buyerId: id }, { sellerId: id, approval: null }], ...(a.status ? { status: a.status as never } : {}) }, include: { buyer: true, seller: true }, orderBy: { createdAt: "desc" }, take: a.limit ?? 20 });
       return rows.map((d) => ({ id: d.id, status: d.status, role: d.buyerId === id ? "buyer" : "seller", counterparty: d.buyerId === id ? d.seller.name : d.buyer.name, goodsTotal: Number(d.goodsTotal), currency: d.currency, createdAt: d.createdAt, url: `${siteBase()}/en/deals/${d.id}` }));
     },
   },
