@@ -10,6 +10,9 @@ import { CityOptions } from "@/components/site/landed";
 import { getRateCard } from "@/lib/rate-card";
 import { RATE_MODES } from "@/lib/rates";
 import { PageTitle } from "@/components/site/blocks";
+import { sectionMeta } from "@/lib/seo";
+
+export const generateMetadata = sectionMeta("/freight", (d) => d.seo.freight);
 
 const ICON: Record<FreightMode, string> = { ROAD: "🚚", RAIL: "🚆", SEA: "🚢", AIR: "✈️" };
 const MODES: FreightMode[] = ["SEA", "RAIL", "ROAD", "AIR"];

@@ -129,6 +129,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               {s.menu.auction}
               <img src="/img/star2.png" alt="" className="h-4 w-4" />
             </Link>
+            <Link href={`/${lang}/assistant`} className="shrink-0 py-[15px] hover:text-sky" data-testid="nav-assistant">✨ {dict.assistant.menu}</Link>
           </nav>
         </div>
       </div>

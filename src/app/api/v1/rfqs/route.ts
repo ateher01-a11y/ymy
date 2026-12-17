@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client";
-import { authenticate, handle, invalid, page, readJson } from "@/lib/api/auth";
+import { ApiError, authenticate, handle, invalid, page, readJson } from "@/lib/api/auth";
+import { gated, ToolError } from "@/lib/agent/actions";
 import { rfqOut } from "@/lib/api/serialize";
 import { rfqSchema } from "@/lib/bids";
 import { db } from "@/lib/db";
@@ -32,8 +33,17 @@ export const GET = handle(async (request: Request) => {
 
 /** Post a tender from your ERP/procurement system. Body like the web form; category is a slug. */
 export const POST = handle(async (request: Request) => {
-  const me = await authenticate(request, "write");
+  const me = await authenticate(request, "order");
   const body = await readJson(request);
+  // AI agent keys go through the money limits and the journal, like the MCP tool.
+  if (me.agent) {
+    try {
+      return Response.json({ data: await gated({ caller: me, via: "api", client: request.headers.get("user-agent") }, "create_rfq", body) }, { status: 201 });
+    } catch (e) {
+      if (e instanceof ToolError) throw new ApiError(e.code === "insufficient_scope" ? 403 : 422, e.code, e.message);
+      throw e;
+    }
+  }
   const category = body?.category ? await db.category.findUnique({ where: { slug: String(body.category) } }) : null;
   const parsed = rfqSchema.safeParse({
     ...body,

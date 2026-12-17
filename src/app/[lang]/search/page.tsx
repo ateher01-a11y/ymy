@@ -6,6 +6,9 @@ import { getProducts, getSuppliers } from "@/lib/queries";
 import { ProductTile, TileGrid, Zagolovok } from "@/components/site/product-tile";
 import { EmptyNote, NameTile, PageTitle } from "@/components/site/blocks";
 
+// Search results pages are endless variations: crawl the links, keep them out of the index.
+export const metadata = { robots: { index: false, follow: true } };
+
 export default async function Search({ params, searchParams }: PageProps<"/[lang]/search">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();

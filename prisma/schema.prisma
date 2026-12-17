@@ -190,6 +190,7 @@ model Company {
   crmTasks         CrmTask[]             @relation("CrmTaskOwner")
   invitations      Invitation[]
   apiKeys          ApiKey[]
+  agentActions     AgentAction[]
   webhookEndpoints WebhookEndpoint[]
   importRuns       ImportRun[]
   rfqQuestions     RfqQuestion[]         @relation("RfqQuestionAuthor")
@@ -703,13 +704,45 @@ model ApiKey {
   name        String
   prefix      String // first characters, shown to tell keys apart
   keyHash     String    @unique
-  scopes      String[] // read, write
+  scopes      String[] // read, write, order (agents may prepare orders and tenders)
+  // AI agent key: every call goes to the agent journal; money limits in USD (null = no auto-limit, everything waits for a person).
+  agent       Boolean   @default(false)
+  maxOrderUsd Decimal?  @db.Decimal(18, 2)
+  dailyUsd    Decimal?  @db.Decimal(18, 2)
   createdById String?
   lastUsedAt  DateTime?
   revokedAt   DateTime?
   createdAt   DateTime  @default(now())
 
-  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  company Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  actions AgentAction[]
+}
+
+/**
+ * Journal of what AI agents did for a company (MCP, API, the site assistant), and actions waiting for a person's approval.
+ * Payment and signing are never done by an agent: they stay with a person on the deal page.
+ */
+model AgentAction {
+  id          String    @id @default(cuid())
+  companyId   String?
+  keyId       String?
+  via         String // mcp | api | assistant
+  tool        String
+  input       Json?
+  amountUsd   Decimal?  @db.Decimal(18, 2)
+  status      String    @default("DONE") // DONE | PENDING | APPROVED | REJECTED | FAILED | DENIED
+  reason      String? // why it waits or was denied: over_order_limit, over_daily_limit, no_limit, scope
+  result      Json?
+  client      String? // user agent / MCP client name
+  decidedById String?
+  decidedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  company Company? @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  key     ApiKey?  @relation(fields: [keyId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, createdAt])
+  @@index([status])
 }
 
 model WebhookEndpoint {

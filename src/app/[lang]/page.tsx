@@ -8,6 +8,9 @@ import { OfferCard, RfqCard } from "@/components/cards";
 import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile";
 import { Banner, Faq, NameTile } from "@/components/site/blocks";
 import { Coverage } from "@/components/site/coverage";
+import { sectionMeta } from "@/lib/seo";
+
+export const generateMetadata = sectionMeta("", (d) => d.seo.home);
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;

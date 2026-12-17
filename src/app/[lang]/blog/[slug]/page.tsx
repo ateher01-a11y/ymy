@@ -5,6 +5,18 @@ import { getDictionary, hasLocale, t } from "@/lib/i18n";
 import { getPost, getPosts, paragraphs } from "@/lib/content";
 import { PostCard } from "@/components/site/post-card";
 import { Zagolovok } from "@/components/site/product-tile";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { articleLd, breadcrumbLd } from "@/lib/structured-data";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
+  const { lang, slug } = await params;
+  if (!hasLocale(lang)) return {};
+  const p = await getPost(decodeURIComponent(slug));
+  if (!p) return { robots: { index: false } };
+  return pageMeta({ lang, path: `/blog/${p.slug}`, title: t(p.title, lang), description: t(p.excerpt, lang) || t(p.body, lang), images: p.cover ? [p.cover] : [], type: "article" });
+}
 
 export default function PostPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
   return (
@@ -23,6 +35,7 @@ async function Post({ params }: { params: PageProps<"/[lang]/blog/[slug]">["para
   const c = dict.content;
   return (
     <div className="space-y-12">
+      <JsonLd data={[articleLd({ lang, slug: p.slug, title: t(p.title, lang), excerpt: t(p.excerpt, lang), image: p.cover, published: p.publishedAt, modified: p.updatedAt }), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: c.blog, url: `/${lang}/blog` }, { name: t(p.title, lang), url: `/${lang}/blog/${p.slug}` }])]} />
       <article className="max-w-3xl" data-testid="post">
         <nav className="mb-4 text-sm text-muted">
           <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/blog`} className="hover:underline">{c.blog}</Link> / <Link href={`/${lang}/blog?kind=${p.kind}`} className="hover:underline">{c.kinds[p.kind]}</Link>

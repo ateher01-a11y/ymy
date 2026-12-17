@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { pingIndexNow } from "@/lib/indexnow";
 import { Prisma } from "@prisma/client";
 import { randomBytes } from "node:crypto";
 import { ApiError, authenticate, handle, invalid, page, readJson } from "@/lib/api/auth";
@@ -60,5 +62,6 @@ export const POST = handle(async (request: Request) => {
     const slug = `${d.sku.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 50) || "item"}-${randomBytes(3).toString("hex")}`;
     return tx.product.create({ data: { ...data, sku: d.sku, slug, companyId: me.companyId, priceTiers: { create: tiers } }, include: { priceTiers: true, category: true } });
   });
+  if (saved.published) after(() => pingIndexNow([`/products/${saved.slug}`]));
   return Response.json({ data: productOut(saved) }, { status: existing ? 200 : 201 });
 });

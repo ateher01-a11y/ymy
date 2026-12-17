@@ -2328,5 +2328,207 @@
         ]
       }
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Global B2B wholesale marketplace: industry, trade, logistics",
+      "description": "YMY connects manufacturers, suppliers, buyers and carriers across borders: wholesale prices by volume, the full delivered price to your city with freight and duties, tenders, safe deals and freight search."
+    },
+    "catalog": {
+      "title": "Wholesale catalog: industrial goods from manufacturers",
+      "description": "Wholesale goods from manufacturers and suppliers of many countries: metals, chemicals, machinery, building materials, energy, agro. Prices by volume, minimum order, stock, capacity and delivered price to your city."
+    },
+    "suppliers": {
+      "title": "Manufacturers and suppliers",
+      "description": "Verified manufacturers, distributors and trading companies with ratings from completed deals, terms of work, payment methods and delivery regions."
+    },
+    "brands": {
+      "title": "Brands",
+      "description": "Brands of goods sold wholesale on YMY, with their manufacturers and prices."
+    },
+    "rfq": {
+      "title": "Tenders and purchase requests",
+      "description": "Open purchase tenders and reverse auctions: buyers post volume and destination, suppliers offer price, Incoterms, delivery and payment terms."
+    },
+    "logistics": {
+      "title": "Freight routes and free capacity",
+      "description": "Routes and free space from shipping lines, rail operators, airlines, trucking companies, ports and terminals; hot trips and space booking."
+    },
+    "freight": {
+      "title": "Freight search: compare sea, rail, road and air",
+      "description": "Compare door-to-door delivery options for your cargo by price and transit time: sea, rail, road, air and multimodal routes with transshipment."
+    },
+    "exchanges": {
+      "title": "World commodity prices",
+      "description": "World exchange and benchmark prices of commodities compared with sellers' prices on YMY."
+    },
+    "blog": {
+      "title": "News and articles",
+      "description": "News of the marketplace and articles on wholesale, cross-border trade, logistics, customs and trade finance."
+    },
+    "faq": {
+      "title": "Questions and answers",
+      "description": "Answers about buying and selling on YMY: registration, verification, safe deal, delivery, customs duties, commission and tenders."
+    },
+    "hits": {
+      "title": "Best sellers",
+      "description": "Most ordered wholesale goods on YMY."
+    },
+    "novelties": {
+      "title": "New arrivals",
+      "description": "New wholesale goods from manufacturers and suppliers on YMY."
+    },
+    "promos": {
+      "title": "Promotions and discounts",
+      "description": "Wholesale goods on promotion with discounts from manufacturers and suppliers."
+    },
+    "developers": {
+      "title": "API and MCP for developers and AI agents",
+      "description": "Open REST API, OpenAPI 3.1 description, webhooks and an MCP server for AI agents: search goods, delivered prices, tenders and orders with company keys and limits."
+    },
+    "assistant": {
+      "title": "AI purchasing assistant",
+      "description": "Describe what you need in plain words — product, volume, city, date — and get offers from all suppliers ranked by full delivered price, with a ready tender draft."
+    },
+    "product": {
+      "title": "{name}: wholesale price from {price}",
+      "description": "{name} wholesale from {supplier}, {country}. Price from {price} per {unit}, minimum order {moq} {unit}, {incoterms}. Delivered price to your city with freight and duties."
+    },
+    "company": {
+      "title": "{name}: {type}, {country}",
+      "description": "{name} — {type} from {country}{city}. {products} products wholesale{verified}. Terms of work, prices, delivery and reviews on YMY."
+    },
+    "tender": {
+      "title": "Tender: {title}, {qty} {unit} to {dest}",
+      "description": "Purchase tender: {title}, {qty} {unit}, delivery to {dest}. Open until {closes}. Suppliers send price, Incoterms, delivery and payment terms."
+    },
+    "verified": ", verified by the platform"
+  },
+  "assistant": {
+    "menu": "AI assistant",
+    "title": "AI purchasing assistant",
+    "lead": "Write what you need in your own words: product, volume, city and date. The assistant finds offers from all suppliers, prices each for your volume and delivers it to your city with freight, duties and trade costs, and ranks them by the full price.",
+    "placeholder": "For example: need 500 t of rebar to Kazan by March",
+    "ask": "Find offers",
+    "examples": "Examples",
+    "ex": [
+      "500 t of rebar A500C to Kazan by March",
+      "2 000 pcs of steel pipes to Hamburg in 2 months",
+      "20 000 t of wheat to Novorossiysk by 15.04",
+      "300 t of cement to Moscow"
+    ],
+    "understood": "Understood",
+    "product": "Product",
+    "qty": "Volume",
+    "city": "Delivery to",
+    "deadline": "Needed by",
+    "notGiven": "not given",
+    "noCity": "Name the delivery city to see the full delivered price.",
+    "found": "{n} offers, best full price first",
+    "none": "No matching offers yet. Post a tender: suppliers will send their prices.",
+    "colOffer": "Offer",
+    "colPrice": "Price",
+    "colLot": "Your lot",
+    "colDelivery": "Delivery and costs",
+    "colTotal": "Total delivered",
+    "colReady": "Ready by",
+    "perUnit": "per {unit}",
+    "inDays": "≈ {n} days",
+    "meets": "in time",
+    "late": "later than needed",
+    "belowMoq": "minimum order {moq} {unit}",
+    "toCart": "To cart",
+    "open": "Open",
+    "rfq": "Post a tender with these terms",
+    "rfqHint": "Suppliers who are not in the catalog yet will also be able to offer.",
+    "estimate": "Delivered totals are estimates: freight by reference rates or carrier offers, duties by tariff, port, bank and document costs by the operator's tariffs. Import VAT is shown apart (usually recoverable).",
+    "agentsTitle": "Use your own AI",
+    "agentsText": "Connect Claude, ChatGPT, Cursor or any MCP client to the portal: it will search, compare delivered prices and prepare orders for you.",
+    "mcp": "MCP server address",
+    "more": "How to connect and set limits →",
+    "readBy": {
+      "rules": "read by rules",
+      "model": "read by AI"
+    }
+  },
+  "agents": {
+    "title": "AI agents",
+    "subtitle": "Let AI agents (Claude, ChatGPT, your own bots) work for the company: search, compare, prepare orders and tenders. You set what an agent may do and how much it may spend; above that, a person confirms. Paying and signing are always done by a person.",
+    "connect": "How to connect",
+    "connectText": "Add the MCP server in your AI client. Search and prices work without a key; to order for the company, add the key in the Authorization header.",
+    "newKey": "New agent key",
+    "keyName": "Agent name",
+    "keyNamePh": "Claude for purchasing",
+    "level": "What the agent may do",
+    "levelRead": "Only read: search, prices, delivery, its company's orders",
+    "levelOrder": "Prepare orders and tenders for the company",
+    "maxOrder": "Limit per order or tender, USD",
+    "maxOrderHint": "Empty: every order waits for a person's confirmation.",
+    "daily": "Limit per day, USD",
+    "dailyHint": "Empty: no daily limit.",
+    "create": "Create key",
+    "keyOnce": "Copy the key now, it is shown once:",
+    "keys": "Agent keys",
+    "noKeys": "No agent keys yet.",
+    "perOrder": "per order",
+    "perDay": "per day",
+    "noLimit": "every order is confirmed by a person",
+    "readOnly": "read only",
+    "canOrder": "may prepare orders",
+    "save": "Save limits",
+    "revoke": "Revoke",
+    "revoked": "revoked",
+    "lastUsed": "last used",
+    "pending": "Waiting for your confirmation",
+    "noPending": "Nothing is waiting.",
+    "approve": "Confirm",
+    "reject": "Reject",
+    "journal": "Journal of agent actions",
+    "noJournal": "Agents have not done anything yet.",
+    "when": "When",
+    "agent": "Agent",
+    "action": "Action",
+    "amount": "Amount",
+    "status": "Status",
+    "statuses": {
+      "DONE": "done",
+      "PENDING": "waiting",
+      "APPROVED": "confirmed",
+      "REJECTED": "rejected",
+      "FAILED": "failed",
+      "DENIED": "denied"
+    },
+    "reasons": {
+      "no_limit": "no limit set",
+      "over_order_limit": "above the order limit",
+      "over_daily_limit": "above the daily limit",
+      "scope": "no permission"
+    },
+    "tools": {
+      "create_rfq": "tender",
+      "place_order": "order",
+      "find_best_offers": "offer search",
+      "search_products": "catalog search",
+      "get_product": "product",
+      "get_supplier": "supplier",
+      "list_tenders": "tenders",
+      "list_my_orders": "my orders",
+      "get_account": "account",
+      "get_action_status": "action status",
+      "list_categories": "categories",
+      "list_cities": "cities"
+    },
+    "errors": {
+      "invalid": "Check the fields.",
+      "notAllowed": "Only the company owner or an admin manages agent keys."
+    },
+    "rules": "Rules: an agent never pays and never signs; bids in tenders are sent by people; every call with a key is in the journal; a key can be revoked at once.",
+    "devTitle": "AI agents and MCP",
+    "devText": "The portal is an MCP server (Streamable HTTP). Search, delivered prices, suppliers and tenders need no key. Orders and tenders need a company agent key with the order permission and work within its money limits; above them they wait for a person in Account → AI agents. Agents never pay or sign. The same tools are a REST API: POST /api/v1/agent/tools/{name}.",
+    "devTools": "Tools",
+    "devPublic": "no key",
+    "devKey": "company key",
+    "devOrder": "key with order permission",
+    "devFiles": "For AI search: /llms.txt, /llms-full.txt, Markdown copies of pages (/md/… or Accept: text/markdown), schema.org markup on every product, supplier, tender and FAQ."
   }
 }

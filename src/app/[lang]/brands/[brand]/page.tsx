@@ -5,6 +5,16 @@ import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i1
 import { getProductsByBrand } from "@/lib/queries";
 import { ProductTile, TileGrid } from "@/components/site/product-tile";
 import { EmptyNote, PageTitle } from "@/components/site/blocks";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/brands/[brand]">): Promise<Metadata> {
+  const { lang, brand } = await params;
+  if (!hasLocale(lang)) return {};
+  const dict = await getDictionary(lang);
+  const name = decodeURIComponent(brand);
+  return pageMeta({ lang, path: `/brands/${encodeURIComponent(name)}`, title: `${dict.site.brandsTitle}: ${name}`, description: `${name}: ${dict.seo.brands.description}` });
+}
 
 export default async function BrandPage({ params }: PageProps<"/[lang]/brands/[brand]">) {
   return (

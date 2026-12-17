@@ -5,6 +5,9 @@ import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i1
 import { countryName } from "@/lib/money";
 import { getLogisticsOffers, getRouteCountries } from "@/lib/queries";
 import { GridSkeleton, OfferCard } from "@/components/cards";
+import { sectionMeta } from "@/lib/seo";
+
+export const generateMetadata = sectionMeta("/logistics", (d) => d.seo.logistics);
 
 export default async function LogisticsPage({ params, searchParams }: PageProps<"/[lang]/logistics">) {
   const { lang } = await params;
