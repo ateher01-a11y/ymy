@@ -29,7 +29,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/routes/[pa
   return pageMeta({ lang, path: `/routes/${pair}`, title: v(r.routeTitle), description: v(r.routeIntro) });
 }
 
-export default async function RoutePage({ params }: PageProps<"/[lang]/routes/[pair]">) {
+export default function RoutePage(props: PageProps<"/[lang]/routes/[pair]">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
+      <RoutePageBody {...props} />
+    </Suspense>
+  );
+}
+
+async function RoutePageBody({ params }: PageProps<"/[lang]/routes/[pair]">) {
   const { lang, pair } = await params;
   const p = parse(pair);
   if (!hasLocale(lang) || !p) notFound();

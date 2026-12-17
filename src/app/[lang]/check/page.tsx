@@ -71,7 +71,8 @@ async function Check({ lang, dict, sp }: { lang: Locale; dict: Dictionary; sp: P
   const c = await db.company.findUnique({ where: { id }, include: { _count: { select: { products: true } } } });
   if (!c || c.blocked) return <>{form}<p className="mt-4 text-muted">{t.notFound}</p></>;
   const user = await getCurrentUser();
-  const since = new Date(Date.now() - 365 * 86400_000);
+  const now = new Date();
+  const since = new Date(now.getTime() - 365 * 86400_000);
   const [asSeller, asBuyer, disputes, cancelled, reviews, resp, discipline, sanctions] = await Promise.all([
     db.deal.groupBy({ by: ["status"], where: { sellerId: c.id }, _count: true }),
     db.deal.count({ where: { buyerId: c.id } }),
@@ -85,7 +86,7 @@ async function Check({ lang, dict, sp }: { lang: Locale; dict: Dictionary; sp: P
   const sold = asSeller.reduce((a, r) => a + r._count, 0);
   const closed = asSeller.find((r) => r.status === "CLOSED")?._count ?? 0;
   const level = trustLevel(c);
-  const ageDays = Math.floor((Date.now() - c.createdAt.getTime()) / 86400_000);
+  const ageDays = Math.floor((now.getTime() - c.createdAt.getTime()) / 86400_000);
   const flags: string[] = [];
   if (!c.verified) flags.push(t.flags.unverified);
   if (ageDays < 90) flags.push(t.flags.young.replace("{d}", String(ageDays)));

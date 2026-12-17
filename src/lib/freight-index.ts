@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { db } from "@/lib/db";
 import { searchFreight, type Itinerary } from "@/lib/freight";
 import { cityById } from "@/lib/geo";
@@ -61,6 +62,7 @@ export type IndexLane = { lane: string; kind: "REF" | "MKT"; from: string; to: s
 
 /** The last 26 weeks by lane; takes this week's snapshot first when it is missing. */
 export async function getFreightIndex(): Promise<IndexLane[]> {
+  await connection();
   const week = weekOf();
   if (!(await db.freightIndexPoint.findFirst({ where: { week, lane: { startsWith: "REF:" } }, select: { id: true } }))) await snapshotFreightIndex();
   const pts = await db.freightIndexPoint.findMany({ where: { week: { gte: new Date(week.getTime() - 25 * 7 * 86400_000) } }, orderBy: { week: "asc" } });

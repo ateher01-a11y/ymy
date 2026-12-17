@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
@@ -14,7 +15,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/hs">): Pro
   return pageMeta({ lang, path: "/hs", title: r.hsTitle, description: r.hsIntro });
 }
 
-export default async function HsPage({ params, searchParams }: PageProps<"/[lang]/hs">) {
+export default function HsPage(props: PageProps<"/[lang]/hs">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
+      <HsPageBody {...props} />
+    </Suspense>
+  );
+}
+
+async function HsPageBody({ params, searchParams }: PageProps<"/[lang]/hs">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const code = String((await searchParams).code ?? "").replace(/\D/g, "");

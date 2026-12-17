@@ -15,7 +15,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/messages/[
   return { title: dict.bx.chat.title, robots: { index: false } };
 }
 
-export default async function ThreadPage({ params }: PageProps<"/[lang]/messages/[id]">) {
+export default function ThreadPage(props: PageProps<"/[lang]/messages/[id]">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
+      <ThreadPageBody {...props} />
+    </Suspense>
+  );
+}
+
+async function ThreadPageBody({ params }: PageProps<"/[lang]/messages/[id]">) {
   const { lang, id } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);

@@ -21,7 +21,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/ports/[id]
   return pageMeta({ lang, path: `/ports/${id}`, title: r.portTitle.replace("{name}", name), description: r.portIntro.replace("{name}", name).replace("{country}", countryName(p.country, lang)) });
 }
 
-export default async function PortPage({ params }: PageProps<"/[lang]/ports/[id]">) {
+export default function PortPage(props: PageProps<"/[lang]/ports/[id]">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
+      <PortPageBody {...props} />
+    </Suspense>
+  );
+}
+
+async function PortPageBody({ params }: PageProps<"/[lang]/ports/[id]">) {
   const { lang, id } = await params;
   const p = portOf(id);
   if (!hasLocale(lang) || !p) notFound();

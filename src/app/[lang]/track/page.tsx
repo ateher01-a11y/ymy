@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TrackingView } from "@/components/site/tracking";
@@ -17,7 +18,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/track">) {
  * Public cargo tracking by container, bill of lading, air waybill, wagon or deal reference. Shows events the platform has
  * (carriers' API, deal sides); for other numbers it recognises the carrier and links to its own tracking page.
  */
-export default async function TrackPage({ params, searchParams }: PageProps<"/[lang]/track">) {
+export default function TrackPage(props: PageProps<"/[lang]/track">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
+      <TrackPageBody {...props} />
+    </Suspense>
+  );
+}
+
+async function TrackPageBody({ params, searchParams }: PageProps<"/[lang]/track">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);

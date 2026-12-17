@@ -21,7 +21,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/deals/[id]
 }
 
 /** Print-ready trade documents built from the deal: contract, proforma, commercial invoice, packing list, specification. */
-export default async function DocPage({ params }: PageProps<"/[lang]/deals/[id]/docs/[kind]">) {
+export default function DocPage(props: PageProps<"/[lang]/deals/[id]/docs/[kind]">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
+      <DocPageBody {...props} />
+    </Suspense>
+  );
+}
+
+async function DocPageBody({ params }: PageProps<"/[lang]/deals/[id]/docs/[kind]">) {
   const { lang, id, kind } = await params;
   if (!hasLocale(lang) || !(DOCS as readonly string[]).includes(kind)) notFound();
   const dict = await getDictionary(lang);

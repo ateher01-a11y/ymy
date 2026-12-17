@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -15,7 +16,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/countries"
   return pageMeta({ lang, path: "/countries", title: r.countriesTitle, description: r.countriesIntro });
 }
 
-export default async function CountriesPage({ params }: PageProps<"/[lang]/countries">) {
+export default function CountriesPage(props: PageProps<"/[lang]/countries">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
+      <CountriesPageBody {...props} />
+    </Suspense>
+  );
+}
+
+async function CountriesPageBody({ params }: PageProps<"/[lang]/countries">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);

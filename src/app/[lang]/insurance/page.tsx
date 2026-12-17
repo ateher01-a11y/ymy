@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/i18n";
@@ -14,7 +15,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/insurance"
 }
 
 /** Cargo insurance: premium calculator and how a policy is bought for a deal's shipment. */
-export default async function InsurancePage({ params, searchParams }: PageProps<"/[lang]/insurance">) {
+export default function InsurancePage(props: PageProps<"/[lang]/insurance">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
+      <InsurancePageBody {...props} />
+    </Suspense>
+  );
+}
+
+async function InsurancePageBody({ params, searchParams }: PageProps<"/[lang]/insurance">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const [dict, sp, rates] = await Promise.all([getDictionary(lang), searchParams, getRates()]);

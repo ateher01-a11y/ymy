@@ -25,7 +25,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/hs/[code]"
   return pageMeta({ lang, path: `/hs/${c}`, title: r.hsCodeTitle.replace("{code}", c).replace("{name}", name), description: r.hsCodeIntro.replace("{code}", c).replace("{name}", name) });
 }
 
-export default async function HsCodePage({ params }: PageProps<"/[lang]/hs/[code]">) {
+export default function HsCodePage(props: PageProps<"/[lang]/hs/[code]">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
+      <HsCodePageBody {...props} />
+    </Suspense>
+  );
+}
+
+async function HsCodePageBody({ params }: PageProps<"/[lang]/hs/[code]">) {
   const { lang, code } = await params;
   if (!hasLocale(lang)) notFound();
   const c = norm(code);

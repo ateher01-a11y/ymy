@@ -22,7 +22,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/countries/
   return pageMeta({ lang, path: `/countries/${code}`, title: r.countryTitle.replace("{name}", name), description: r.countryIntro.replace("{name}", name) });
 }
 
-export default async function CountryPage({ params }: PageProps<"/[lang]/countries/[code]">) {
+export default function CountryPage(props: PageProps<"/[lang]/countries/[code]">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
+      <CountryPageBody {...props} />
+    </Suspense>
+  );
+}
+
+async function CountryPageBody({ params }: PageProps<"/[lang]/countries/[code]">) {
   const { lang, code } = await params;
   if (!hasLocale(lang) || !valid(code)) notFound();
   const dict = await getDictionary(lang);

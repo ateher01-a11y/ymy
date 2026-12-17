@@ -18,7 +18,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/freight/te
   return { title: t ? `${dict.bx.ft.one}: ${t.origin} → ${t.destination}` : dict.bx.ft.title };
 }
 
-export default async function TenderPage({ params, searchParams }: PageProps<"/[lang]/freight/tenders/[id]">) {
+export default function TenderPage(props: PageProps<"/[lang]/freight/tenders/[id]">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
+      <TenderPageBody {...props} />
+    </Suspense>
+  );
+}
+
+async function TenderPageBody({ params, searchParams }: PageProps<"/[lang]/freight/tenders/[id]">) {
   const { lang, id } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
