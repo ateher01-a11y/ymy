@@ -294,7 +294,7 @@
     "destinationPh": "例如：圣彼得堡港",
     "destCountry": "国家",
     "currency": "货币",
-    "targetPrice": "目标单价（可选）",
+    "targetPrice": "单位起始价（可选）",
     "format": "形式",
     "closesIn": "报价期限（天）",
     "incoterms": "首选贸易术语",
@@ -1533,7 +1533,7 @@
         },
         {
           "title": "即时更新目录",
-          "text": "以任何方便的方式上传商品：API、YML / CSV 数据源、1C 或在账户中手动添加。"
+          "text": "以任何方便的方式上传商品：API、YML / CSV 数据源 或在账户中手动添加。"
         }
       ],
       "stepsTitle": "如何开始",

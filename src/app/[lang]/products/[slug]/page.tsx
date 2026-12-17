@@ -125,7 +125,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
 
           {p.priceTiers[0] && (
             <Suspense fallback={<div className="h-24 border border-line" />}>
-              <LandedBox p={p} price={applyPromo(Number(p.priceTiers[0].price), p)} incoterm={p.priceTiers[0].incoterm} moq={Number(p.moq)} lang={lang} dict={dict} want={want} self={`/${lang}/products/${p.slug}`} />
+              <LandedBox p={p} price={applyPromo(Number(p.priceTiers[0].price), p)} incoterm={p.priceTiers[0].incoterm} moq={Number(p.moq)} lang={lang} dict={dict} want={want} self={`/${lang}/products/${p.slug}`} pay={typeof sp.pay === "string" ? sp.pay : null} insp={sp.insp === "1"} />
             </Suspense>
           )}
 

@@ -43,6 +43,7 @@ async function EditProduct({ params }: { params: PageProps<"/[lang]/account/prod
           unitWeightKg: p.unitWeightKg?.toString() ?? "",
           unitVolumeM3: p.unitVolumeM3?.toString() ?? "",
           hsCode: p.hsCode ?? "",
+          cargoClass: p.cargoClass ?? "",
           capacityMonth: p.capacityMonth?.toString() ?? "",
           capacityMaxMonth: p.capacityMaxMonth?.toString() ?? "",
           capacityRampDays: p.capacityRampDays == null ? "" : String(p.capacityRampDays),

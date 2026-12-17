@@ -82,6 +82,9 @@ export function RegisterForm({
         </label>
       </fieldset>
 
+      <p className="text-xs text-slate-500" data-testid="terms-notice">
+        {t.termsNotice} <a href={`/${lang}/info/terms`} target="_blank" className="text-blue-700 underline">{t.termsLink}</a> {t.and} <a href={`/${lang}/info/privacy`} target="_blank" className="text-blue-700 underline">{t.privacyLink}</a>.
+      </p>
       <button disabled={pending} className={button}>{t.submitRegister}</button>
       <p className="text-center text-sm text-slate-600">
         {t.haveAccount} <Link href={`/${lang}/login`} className="font-medium text-blue-700">{t.submitLogin}</Link>

@@ -25,9 +25,22 @@ export function canAdvance(status: DealStatus, side: Side) {
 }
 
 export const canDispute = (s: DealStatus) => ["PAYMENT", "PRODUCTION", "IN_TRANSIT", "DELIVERED"].includes(s);
-export const canCancel = (s: DealStatus) => ["NEGOTIATION", "CONTRACT"].includes(s);
-export const costsEditable = (s: DealStatus) => ["NEGOTIATION", "CONTRACT"].includes(s);
+export const canCancel = (s: DealStatus) => ["NEGOTIATION", "CONTRACT", "PAYMENT"].includes(s);
+/** Before the contract either side edits costs directly; the other side then agrees to the contract. */
+export const costsEditable = (s: DealStatus) => s === "NEGOTIATION";
+/** After the contract a cost change is only a proposal the other side accepts or rejects. */
+export const costsProposable = (s: DealStatus) => ["CONTRACT", "PAYMENT", "PRODUCTION", "IN_TRANSIT", "DELIVERED"].includes(s);
 
-export function dealTotal(d: { goodsTotal: unknown; freight: unknown; duties: unknown }) {
-  return Number(d.goodsTotal) + Number(d.freight ?? 0) + Number(d.duties ?? 0);
+/** Terms where the seller carries the goods to the destination, so delivery is part of the deal price. */
+export const SELLER_CARRIES = ["CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"];
+
+/** The seller delivers but no delivery cost is agreed yet: the total is incomplete. */
+export function freightMissing(d: { freight: unknown; incoterm: string; deliveryMethod?: string | null }) {
+  if (d.freight != null) return false;
+  if (d.deliveryMethod === "PICKUP" || d.deliveryMethod === "CARRIER") return false;
+  return d.deliveryMethod === "SUPPLIER" || SELLER_CARRIES.includes(d.incoterm);
+}
+
+export function dealTotal(d: { goodsTotal: unknown; freight: unknown; duties: unknown; insurance?: unknown; bankFees?: unknown; otherCosts?: unknown }) {
+  return Number(d.goodsTotal) + Number(d.freight ?? 0) + Number(d.duties ?? 0) + Number(d.insurance ?? 0) + Number(d.bankFees ?? 0) + Number(d.otherCosts ?? 0);
 }

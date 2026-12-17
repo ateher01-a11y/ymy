@@ -34,12 +34,13 @@ export function daysLeft(closesAt: Date, now = new Date()) {
 }
 
 type BidLike = Parameters<typeof landed>[0] & { status: string };
-/** Current price per unit: the best active landed bid in an open auction, otherwise the start price. */
-export function currentPrice(r: { format: string; targetPrice: unknown; currency: string; bids: BidLike[] }, rates: Rates) {
+/** Current price per unit: the best active bid in an open auction (lowest landed when buying, highest when selling), otherwise the start price. */
+export function currentPrice(r: { format: string; direction?: string; targetPrice: unknown; currency: string; bids: BidLike[] }, rates: Rates) {
   const start = r.targetPrice != null ? Number(r.targetPrice) : null;
   if (r.format !== "OPEN_AUCTION") return { price: start, fromBids: false };
   const active = r.bids.filter((b) => b.status === "ACTIVE" || b.status === "WON");
   if (!active.length) return { price: start, fromBids: false };
+  if (r.direction === "SELL") return { price: Math.max(...active.map((b) => landed(b, r.currency, rates).goods)), fromBids: true };
   return { price: Math.min(...active.map((b) => landed(b, r.currency, rates).perUnit)), fromBids: true };
 }
 

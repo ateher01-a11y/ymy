@@ -1,3 +1,4 @@
+import { supplyFor } from "@/lib/lot";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -48,7 +49,17 @@ async function Checkout({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     total: formatMoney(g.total, g.currency, lang),
     discount: g.discount ? c.supplierDiscount.replace("{p}", String(g.discount)) : "",
     payments: g.payments,
-    items: g.rows.map((r) => `${t(r.l.product.name, lang)} — ${formatNumber(r.l.quantity, lang)} ${r.l.product.unit} × ${formatMoney(r.price, g.currency, lang)} (${r.incoterm})`),
+    items: g.rows.map((r) => {
+      const line = `${t(r.l.product.name, lang)} — ${formatNumber(r.l.quantity, lang)} ${r.l.product.unit} × ${formatMoney(r.price, g.currency, lang)} (${r.incoterm})`;
+      const stock = r.l.product.stock;
+      const q = Number(r.l.quantity);
+      if (stock == null || Number(stock) >= q) return line;
+      // Above stock: the rest is made to order, the seller confirms it with the contract.
+      const sup = supplyFor(r.l.product, q);
+      const when = sup.kind === "months" || sup.kind === "scaleUp" ? c.overStockMonths.replace("{n}", String(sup.months)) : c.overStockAsk;
+      return `${line} ⚠ ${c.overStock.replace("{stock}", formatNumber(stock, lang)).replace("{prod}", formatNumber(q - Number(stock), lang)).replace(/\{unit\}/g, r.l.product.unit)} ${when}`;
+    }),
+    terms: new Set(g.rows.map((r) => String(r.incoterm))).size,
   }));
   const defaultAddress = [company.city, countryName(company.country, lang)].filter(Boolean).join(", ");
   return <CheckoutForm lang={lang} c={c} groups={groups} defaultAddress={defaultAddress} buyer={company.name} />;

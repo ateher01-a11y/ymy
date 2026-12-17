@@ -161,7 +161,11 @@
       "unauthorized": "You don't have permission to change this company.",
       "blocked": "This company's access is suspended. Contact the platform support."
     },
-    "logout": "Sign out"
+    "logout": "Sign out",
+    "termsNotice": "By registering, the company accepts the",
+    "termsLink": "user agreement and platform rules",
+    "and": "and the",
+    "privacyLink": "personal data policy"
   },
   "account": {
     "title": "Company account",
@@ -258,7 +262,15 @@
     "capacityMonth": "Capacity per month",
     "capacityMonthHint": "How much you can produce or ship per month, in product units.",
     "capacityMax": "Can scale up to, per month",
-    "capacityRamp": "Days to scale up"
+    "capacityRamp": "Days to scale up",
+    "cargoClass": "Cargo class",
+    "cargoAuto": "By HS code (automatic)",
+    "cargoClasses": {
+      "GENERAL": "General cargo",
+      "DANGEROUS": "Dangerous goods (IMDG / ADR)",
+      "REEFER": "Temperature-controlled (reefer)",
+      "OVERSIZE": "Oversize / heavy-lift"
+    }
   },
   "myProducts": {
     "title": "My products",
@@ -283,7 +295,12 @@
       "closed": "This tender no longer accepts offers",
       "ownRfq": "You cannot bid on your own tender",
       "notVerified": "The buyer accepts offers from verified companies only",
-      "auctionStep": "In an open auction the landed price must be below the best one by the lot's price step (or by at least 0.5% if no step is set)"
+      "auctionStep": "In an open auction the landed price must be below the best one by the lot's price step (or by at least 0.5% if no step is set)",
+      "aboveStart": "Reverse auction: the first bid may not be above the start price.",
+      "belowStart": "Selling auction: the first bid may not be below the start price.",
+      "auctionFull": "Open auction: bid for the whole lot and every position.",
+      "badItems": "Check the positions: one is unknown or repeated.",
+      "tooMuch": "The offered quantity is above the lot quantity."
     },
     "title": "What do you need",
     "titlePh": "e.g. Rebar A500C 12 mm, 1,000 t, delivery Novorossiysk",
@@ -294,7 +311,7 @@
     "destinationPh": "e.g. Saint Petersburg port",
     "destCountry": "Country",
     "currency": "Currency",
-    "targetPrice": "Target price per unit (optional)",
+    "targetPrice": "Start price per unit (optional): the ceiling of a reverse auction, the floor of a selling one",
     "format": "Format",
     "closesIn": "Accept offers, days",
     "incoterms": "Preferred Incoterms",
@@ -334,7 +351,22 @@
     "posDesc": "Description, standard, comment",
     "docs": "Documentation (links)",
     "docTitle": "Title, e.g. Specification",
-    "addDoc": "Add document"
+    "addDoc": "Add document",
+    "direction": "Lot type",
+    "directions": {
+      "BUY": "Buying: suppliers bid down",
+      "SELL": "Selling: buyers bid up"
+    },
+    "itemPrices": "Prices by position",
+    "itemPricesHint": "Price each position you supply; lower the quantity if you offer only part.",
+    "itemPricesFull": "Open auction: price every position for its full quantity.",
+    "pricePerUnit": "price per {unit}",
+    "offerQty": "Offered quantity",
+    "offerQtyHint": "Whole lot: {q}. Offer less if you can supply only part.",
+    "scheduleHint": "Delivery schedule: the awarded volume is split into equal deliveries; each one is shipped, accepted and paid separately.",
+    "deliveries": "Number of deliveries",
+    "deliveryEvery": "Every, days",
+    "firstDelivery": "First delivery"
   },
   "rfqPage": {
     "buyer": "Buyer",
@@ -372,7 +404,9 @@
     },
     "deal": "Open deal",
     "fromProduct": "Based on product",
-    "verifiedOnly": "Verified suppliers only"
+    "verifiedOnly": "Verified suppliers only",
+    "partOfLot": "{p}% of the lot",
+    "incomplete": "delivery unknown: incomplete price"
   },
   "myRfqs": {
     "title": "My tenders and offers",
@@ -469,7 +503,17 @@
       "adminDecision": "Platform decision:",
       "provider": "Payment provider:",
       "tracking": "Cargo status:",
-      "order": "Order from the cart, items:"
+      "order": "Order from the cart, items:",
+      "costsProposed": "Change of costs proposed:",
+      "changeACCEPTED": "Change of costs accepted",
+      "changeREJECTED": "Change of costs rejected",
+      "changeWITHDRAWN": "Change of costs withdrawn",
+      "accepted": "Delivery accepted for",
+      "refunded": "Escrow returned to the buyer",
+      "productionAgreed": "Seller agreed to make the quantity above stock",
+      "signed": "Contract signed electronically:",
+      "shipped": "Delivery shipped:",
+      "deliveryAccepted": "Delivery accepted:"
     },
     "review": "Rate the other party",
     "reviewHint": "Ratings come only from closed deals, so they are hard to fake.",
@@ -554,7 +598,9 @@
     "activate": "Put back on sale",
     "signIn": "Sign in to book space.",
     "endsAt": "Auction ends",
-    "total": "Total"
+    "total": "Total",
+    "noCapacity": "Not enough free space on this offer to confirm the request.",
+    "cancelBooking": "Cancel"
   },
   "myLogistics": {
     "title": "My routes and bookings",
@@ -599,7 +645,8 @@
       "inquiries": "Requests",
       "rates": "Test rates",
       "stats": "Statistics",
-      "currencies": "Currencies"
+      "currencies": "Currencies",
+      "finance": "Commission and bank tariffs"
     },
     "stats": {
       "companies": "Companies",
@@ -1180,7 +1227,7 @@
     "legal": {
       "title": "Legal documents",
       "body": [
-        "User agreement, offer for suppliers, privacy policy and personal data processing policy. The documents are being prepared."
+        "Platform rules, user agreement and personal data policy are published below as drafts: a lawyer reviews them before paid deals go live."
       ]
     },
     "returns": {
@@ -1259,7 +1306,11 @@
     "positions": "items",
     "orderItems": "Order contents",
     "supplierDiscount": "Supplier discount {p}%",
-    "belowMin": "The supplier's minimum order is {min}. Add goods for {left} more."
+    "belowMin": "The supplier's minimum order is {min}. Add goods for {left} more.",
+    "overStock": "stock {stock} {unit}, {prod} {unit} made to order —",
+    "overStockMonths": "about {n} mon., the seller confirms it with the contract.",
+    "overStockAsk": "the seller confirms the time with the contract.",
+    "repeated": "The order's positions are back in the cart with the same quantities: prices and stock are today's."
   },
   "terms": {
     "title": "Conditions of work",
@@ -1533,7 +1584,7 @@
         },
         {
           "title": "Update the catalog instantly",
-          "text": "Load goods in any convenient way: API, YML / CSV feed, 1C or manually in the personal account."
+          "text": "Load goods in any convenient way: API, YML / CSV feed or manually in the personal account."
         }
       ],
       "stepsTitle": "How to start",
@@ -1856,6 +1907,404 @@
       "status": {
         "benchmark": "Prices already used (via the World Bank)",
         "planned": "Direct feed planned"
+      }
+    }
+  },
+  "dealX": {
+    "errors": {
+      "otherSide": "You changed the terms last: the other side agrees to the contract.",
+      "freight": "Delivery cost is not agreed: enter it in Costs (0 if delivery is free) before the contract.",
+      "notPaid": "Safe deal: production starts only when the full amount is in escrow.",
+      "overStock": "The quantity is above the seller's stock: only the seller can agree to make the rest.",
+      "changed": "The deal changed meanwhile, try again.",
+      "paidUseDispute": "Money was already paid to the seller: open a dispute to return it.",
+      "notYourDispute": "Only the side that opened the dispute can withdraw it; otherwise the operator decides.",
+      "overpay": "This amount is above what is still due (payments on their way count)."
+    },
+    "shortage": "{name}: stock {stock} {unit}, the order is {short} {unit} more, this part comes from production.",
+    "shortageBuyer": "The seller confirms the contract and the production time for this part.",
+    "agreeProduction": "I agree to make the quantity above stock",
+    "freightMissing": "Delivery cost is not agreed yet: the total below is goods only.",
+    "waitOther": "You changed the terms: waiting for the other side to agree.",
+    "otherChanged": "The other side changed the terms: check costs before agreeing.",
+    "acceptTitle": "Accept the delivery",
+    "acceptHint": "Enter what you actually received. The seller is paid for accepted goods; the rest of the escrow returns to you.",
+    "accepted": "accepted",
+    "acceptButton": "Accept and close the deal",
+    "supplyCol": "Stock / accepted",
+    "fromStock": "from stock {n}",
+    "fromProduction": "production {n}",
+    "acceptedQty": "accepted {n}",
+    "notAgreed": "not agreed",
+    "insurance": "Cargo insurance",
+    "bankFees": "Bank charges",
+    "totalIncomplete": "Total without delivery",
+    "acceptedTotal": "Accepted",
+    "commission": "Platform commission {p}%",
+    "payout": "Paid to the seller",
+    "refunded": "Returned to the buyer",
+    "commissionInvoiced": "Paid outside escrow: the commission is invoiced to the seller.",
+    "yourProposal": "Your proposal, waiting for the other side",
+    "theirProposal": "The other side proposes new costs",
+    "withdraw": "Withdraw",
+    "acceptChange": "Accept",
+    "rejectChange": "Reject",
+    "proposeCosts": "Propose a change of costs",
+    "proposeHint": "After the contract the costs change only when the other side accepts.",
+    "propose": "Propose",
+    "insuranceHint": "Estimate: {p}% of 110% of goods and delivery = {v}",
+    "insuranceBySeller": "CIF / CIP: the seller insures, already in the price (estimate {v})",
+    "bankHint": "Estimate for this payment method: {v}.",
+    "bank": {
+      "transfer": "SWIFT transfer",
+      "correspondent": "correspondent bank",
+      "currencyControl": "currency control",
+      "escrow": "escrow",
+      "lcIssuance": "L/C issuance",
+      "lcAdvising": "L/C advising",
+      "lcConfirmation": "L/C confirmation",
+      "lcDocuments": "L/C documents",
+      "collection": "documentary collection",
+      "advanceGuarantee": "advance payment guarantee",
+      "performanceGuarantee": "performance guarantee",
+      "deferredFinance": "deferred payment financing"
+    },
+    "productionAgreed": "The seller agreed to make the quantity above stock.",
+    "otherCosts": "Other costs (customs fees, broker, certificates, port, documents)",
+    "otherHint": "Estimate for this route and Incoterms: {v}. Details in the full cost sheet below.",
+    "claimDays": "Claims period after acceptance, days",
+    "arbitration": "Disputes",
+    "transportDoc": "Transport document (B/L, CMR, rail waybill)",
+    "customsDocs": "Customs declarations",
+    "insurancePolicy": "Insurance policy or certificate",
+    "signTitle": "Contract signature",
+    "signHint": "Simple electronic signature: your account confirms the SHA-256 hash of the current terms. If prices, costs, payment or delivery change, both sides sign again.",
+    "signed": "signed by {name}, {date}",
+    "signStale": "signed earlier terms: sign again",
+    "notSigned": "not signed",
+    "sign": "Sign the contract",
+    "docsNeeded": "Documents for this deal",
+    "freightCurrency": "Freight currency",
+    "freightFxHint": "Enter it in the carrier's currency: it is converted to {cur} at today's rate, and the rate and date are kept.",
+    "freightFx": "entered as {amount}, rate {rate} on {date}",
+    "scheduleTitle": "Delivery schedule · {n} deliveries",
+    "scheduleSummary": "Accepted {acc} of {total} {unit}",
+    "dueDate": "Date",
+    "qty": "Quantity",
+    "amount": "Value",
+    "shipStatus": "Status",
+    "paidCol": "Paid",
+    "shipStatuses": {
+      "PLANNED": "planned",
+      "SHIPPED": "shipped",
+      "ACCEPTED": "accepted"
+    },
+    "markShipped": "Shipped",
+    "acceptDelivery": "Accept",
+    "repeatOrder": "Repeat order",
+    "payTerms": "Paying through the platform, you accept the platform rules: the safe deal, acceptance and the operator's fee.",
+    "repeatRfq": "Repeat the purchase"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet.",
+    "markRead": "Mark all as read",
+    "events": {
+      "bid.received": "New offer on your lot",
+      "bid.awarded": "Your offer won: a deal is open",
+      "deal.status_changed": "Deal update: {status}",
+      "payment.updated": "Payment: {status}",
+      "booking.requested": "New request for space on your trip",
+      "booking.updated": "Your booking: {status}",
+      "tracking.updated": "Shipment tracking updated"
+    }
+  },
+  "adminFinance": {
+    "saved": "Saved.",
+    "rate": "Platform commission",
+    "rateHint": "% of the accepted goods. Fixed in each deal when the contract is agreed; a new rate applies to new contracts.",
+    "bank": "Bank tariffs for price estimates",
+    "bankHint": "Starting estimates from published bank trade-finance tariffs; set your partner bank's numbers.",
+    "service": "Service",
+    "perQuarter": "per quarter",
+    "perYear": "per year",
+    "save": "Save",
+    "earned": "Commission earned (closed deals)",
+    "none": "No closed deals yet.",
+    "currency": "Currency",
+    "deals": "Deals",
+    "accepted": "Accepted",
+    "commission": "Commission",
+    "refunded": "Refunded",
+    "costsTitle": "Full cost sheet: tariffs",
+    "costsHint": "Used for the landed price in the catalog, on product cards and in deals. Amounts in USD unless % or days; starting estimates, replace with your brokers', surveyors' and ports' prices.",
+    "moneyTitle": "Buyer's cost of money, % a year, by currency",
+    "params": {
+      "exportClearanceUsd": "Export declaration, USD",
+      "importBrokerUsd": "Import broker, USD",
+      "importFeeUsd": "Customs fee where no table, USD",
+      "originCertUsd": "Certificate of origin, USD",
+      "phytoUsd": "Phytosanitary certificate, USD",
+      "vetUsd": "Veterinary certificate, USD",
+      "conformityUsd": "Conformity certificate, USD",
+      "inspectionPct": "Pre-shipment inspection, % of goods",
+      "inspectionMinUsd": "Inspection minimum, USD",
+      "freeDays": "Free storage at port, days",
+      "storagePerTeuDayUsd": "Port storage per TEU·day, USD",
+      "storagePerTonDayUsd": "Port storage per t·day, USD",
+      "demurragePerTeuDayUsd": "Demurrage per TEU·day, USD",
+      "dangerousPct": "Dangerous goods surcharge, %",
+      "dangerousDocsUsd": "DG documents, USD",
+      "reeferPct": "Reefer surcharge, %",
+      "oversizePct": "Oversize surcharge, %",
+      "oversizePermitUsd": "Oversize permits, USD",
+      "docsSeaUsd": "Bill of lading, USD",
+      "docsRailUsd": "Rail waybill, USD",
+      "docsRoadUsd": "CMR, USD",
+      "esignUsd": "E-signature, USD",
+      "counterpartyCheckUsd": "Counterparty check, USD",
+      "claimDays": "Claims period, days",
+      "moneyPctDefault": "Cost of money, other currencies, %"
+    }
+  },
+  "costs": {
+    "title": "Full cost of the purchase · price on {term}",
+    "perUnit": "{price} per {unit}",
+    "item": "Item",
+    "payer": "Who pays",
+    "amount": "Amount",
+    "goods": "Goods at the producer's price",
+    "buyer": "buyer",
+    "seller": "seller",
+    "inPrice": "seller, in the price",
+    "optional": "optional",
+    "reference": "for reference",
+    "toCheck": "to be checked",
+    "extra": "Buyer's costs on top of the price",
+    "inside": "Already in the seller's price ({term})",
+    "total": "Total for the buyer",
+    "vat": "Import VAT (usually recoverable, not in the total)",
+    "note": "Estimates from typical tariffs, not quotes: the exact figures are agreed in the deal. Who pays what follows Incoterms 2020 for the term of the price.",
+    "embargo": "Comprehensive embargo on one side: trade and payments are mostly prohibited. Check before going further.",
+    "restricted": "Sanctions between these countries: many goods, banks and payments are restricted. Check the goods and the counterparty.",
+    "bankPrefix": "Bank:",
+    "groups": {
+      "transport": "Transport",
+      "special": "Special cargo",
+      "insurance": "Insurance",
+      "export": "Export",
+      "import": "Import and customs",
+      "certs": "Certificates and permits",
+      "inspection": "Inspection",
+      "port": "Port storage and demurrage",
+      "bank": "Bank services",
+      "money": "Cost of money",
+      "compliance": "Sanctions and counterparty",
+      "docs": "Documents, signature, claims"
+    },
+    "sanctionsLevel": {
+      "none": "no country-level restrictions",
+      "restricted": "country sanctions apply",
+      "embargo": "embargo"
+    },
+    "forums": {
+      "PLATFORM_ICC": "platform mediation, then ICC arbitration",
+      "ICC": "ICC (Paris)",
+      "LCIA": "LCIA (London)",
+      "SIAC": "SIAC (Singapore)",
+      "HKIAC": "HKIAC (Hong Kong)",
+      "ICAC_RF": "ICAC at the RF Chamber of Commerce",
+      "CIETAC": "CIETAC (Beijing)",
+      "ISTAC": "ISTAC (Istanbul)",
+      "DIAC": "DIAC (Dubai)",
+      "COURT_SELLER": "state court of the seller's country",
+      "COURT_BUYER": "state court of the buyer's country"
+    },
+    "lines": {
+      "freight.pre": "Pre-carriage to the main transport · {mode}",
+      "freight.main": "Main carriage · {mode}",
+      "freight.on": "On-carriage to the buyer · {mode}",
+      "special.DANGEROUS": "Dangerous goods surcharge {pct}%",
+      "special.REEFER": "Refrigerated transport surcharge {pct}%",
+      "special.OVERSIZE": "Out-of-gauge surcharge {pct}%",
+      "special.dgDocs": "Dangerous goods declaration and packing certificate",
+      "special.permits": "Road permits and escort for oversize cargo",
+      "insurance": "Cargo insurance, all risks · {pct}% of 110% of goods and freight",
+      "export.clearance": "Export customs declaration (broker and fee)",
+      "export.duty": "Export duty {pct}%",
+      "export.quota": "Export quota or floating duty: check the current rate",
+      "export.licence": "Export licence required",
+      "export.ban": "Export ban for this product",
+      "export.vatRefund": "Export at 0% VAT: the seller reclaims input VAT",
+      "import.duty": "Import duty {pct}%",
+      "import.dutyUnknown": "Import duty: rate unknown",
+      "import.fee": "Customs processing fee",
+      "import.broker": "Customs broker, import declaration",
+      "import.excise": "Excise duty: depends on the product and country",
+      "import.antidumping": "Anti-dumping / countervailing measures possible: duty depends on the producer",
+      "cert.origin": "Certificate of origin (preferential duty with it)",
+      "cert.phyto": "Phytosanitary certificate",
+      "cert.vet": "Veterinary certificate",
+      "cert.conformity": "Conformity certificate / declaration of the importing country",
+      "cert.licence": "Import licence or permit",
+      "inspection": "Pre-shipment inspection (SGS, BV, Intertek) · {pct}%",
+      "port.storage": "Port storage: {free} days free, clearance about {days} days; then ≈ {perDay} per day",
+      "port.demurrage": "Container demurrage if late: ≈ {perDay} per day",
+      "money": "Cost of the prepayment: {pct}% a year for {days} days",
+      "compliance.check": "Counterparty and sanctions lists check · {level}",
+      "docs.transport": "Transport document · {mode}",
+      "docs.esign": "Contract and documents with electronic signature",
+      "docs.claims": "Claims within {days} days of acceptance; disputes: {forum}",
+      "commission": "Platform fee {pct}% (paid by the seller)"
+    },
+    "allIn": "all-in on {term}: freight, insurance, customs, bank, documents",
+    "otherShort": "Insurance, customs fees, certificates, bank, documents",
+    "payment": "Payment",
+    "withInspection": "pre-shipment inspection",
+    "payMethods": {
+      "SAFE_DEAL": "Safe deal (escrow)",
+      "BANK_TRANSFER": "Bank transfer, prepayment",
+      "LC": "Letter of credit",
+      "COLLECTION": "Documentary collection",
+      "DEFERRED": "Deferred payment (financing)"
+    },
+    "free": "included",
+    "withinFree": "0 within the free time"
+  },
+  "legal": {
+    "draft": "Draft. The text is a basis and must be reviewed by a lawyer before paid deals go live; the operator's company details will be added after registration.",
+    "list": "Platform documents",
+    "updated": "Version of {date}",
+    "docs": {
+      "terms": {
+        "title": "User agreement and platform rules",
+        "intro": "Agreement between the operator of the YMY platform and a company registered on it (buyer, supplier, carrier). By registering, the company accepts these terms.",
+        "sections": [
+          {
+            "h": "1. Subject",
+            "p": [
+              "The operator provides an online platform to find goods and counterparties, request quotes and run tenders, conclude and perform deals, estimate delivery, duties and costs, plus safe-deal and logistics services.",
+              "The operator is not a party to supply or carriage contracts unless stated expressly. Contracts are made between the buyer and the supplier (or carrier)."
+            ]
+          },
+          {
+            "h": "2. Registration and checks",
+            "p": [
+              "Legal entities and sole traders register on the platform. The user confirms authority to act for the company.",
+              "The operator may check registration data, documents and sanctions status, award the \"verified\" mark and restrict access for false data."
+            ]
+          },
+          {
+            "h": "3. Catalog and prices",
+            "p": [
+              "The supplier is responsible for accurate product cards, prices, Incoterms, stock and capacity.",
+              "Delivery, duty, insurance, bank and other cost estimates on the platform are based on typical tariffs and are not an offer. Final amounts are fixed in the deal."
+            ]
+          },
+          {
+            "h": "4. Quotes and tenders",
+            "p": [
+              "Reverse (purchase) auction: the first bid is not above the start price, each next one is lower than the best by the step. Selling auction: bids rise from the start price.",
+              "The organiser may award a lot in full or by positions, partly, and, if a deal is cancelled, to the next bidder."
+            ]
+          },
+          {
+            "h": "5. The deal",
+            "p": [
+              "Deal terms (goods, quantity, price, costs, Incoterms, payment, delivery, claims period, dispute forum) are agreed on the deal page. A change of costs after the contract takes effect only when the other side accepts it.",
+              "The parties sign the contract with a simple electronic signature: confirmation from their account of the hash of the current terms. The parties accept it as equivalent to a handwritten signature."
+            ]
+          },
+          {
+            "h": "6. Safe deal and settlements",
+            "p": [
+              "In a safe deal the buyer's money is held by the payment partner until acceptance. Production or shipment starts after the money is received.",
+              "After acceptance the seller receives the value of the accepted goods less the fee; any excess is returned to the buyer. If the deal is cancelled before shipment, the held money is returned to the buyer."
+            ]
+          },
+          {
+            "h": "7. Operator's fee",
+            "p": [
+              "The operator's fee is {rate}% of the value of accepted goods, deducted from the payout to the seller. The rate is fixed in the deal when the contract is agreed; a new rate applies to new contracts."
+            ]
+          },
+          {
+            "h": "8. Acceptance, claims and disputes",
+            "p": [
+              "The buyer accepts goods by position with the actual quantity. Quality and quantity claims are made within the period set in the deal (14 days after acceptance by default).",
+              "A dispute is first handled with the platform (mediation). If unresolved, it goes to the arbitration or court chosen in the deal."
+            ]
+          },
+          {
+            "h": "9. Sanctions and prohibited goods",
+            "p": [
+              "It is prohibited to list or sell goods banned in the seller's or buyer's country and to deal with sanctioned persons. The platform shows country restrictions, but the parties are responsible for export control and sanctions compliance."
+            ]
+          },
+          {
+            "h": "10. Liability",
+            "p": [
+              "The operator is responsible for running the platform and keeping data safe. The operator is not liable for the parties' performance, except its safe-deal obligations.",
+              "The platform may block companies for rule breaches, fraud and false data."
+            ]
+          },
+          {
+            "h": "11. Changes",
+            "p": [
+              "The operator may change the rules by publishing a new version on this page at least 10 days before it takes effect. Terms of concluded deals do not change."
+            ]
+          }
+        ]
+      },
+      "privacy": {
+        "title": "Privacy and personal data policy",
+        "intro": "How the operator of the YMY platform collects, uses and protects user data.",
+        "sections": [
+          {
+            "h": "1. Data we process",
+            "p": [
+              "Company data: name, country, registration numbers, address, bank details, verification documents.",
+              "Representatives' data: name, e-mail, phone, position, sign-in log.",
+              "Deal data: goods, prices, messages, documents, payments, events."
+            ]
+          },
+          {
+            "h": "2. Purposes",
+            "p": [
+              "Registration and counterparty checks, concluding and performing deals, settlements and safe deal, notifications, support, legal duties (accounting and currency control, anti-money laundering, sanctions screening)."
+            ]
+          },
+          {
+            "h": "3. Who receives it",
+            "p": [
+              "The other party of a deal, as far as needed to perform it. Payment, bank, insurance and logistics partners when the user chooses their service. Authorities on lawful request. Data is never sold."
+            ]
+          },
+          {
+            "h": "4. Cross-border transfer",
+            "p": [
+              "The platform is international: in a deal with a company from another country, data is transferred to that country. The user consents to such transfer when registering."
+            ]
+          },
+          {
+            "h": "5. Storage and protection",
+            "p": [
+              "Passwords are stored only as hashes, connections are encrypted, staff access is limited by roles. Deal data is kept for the period the law sets for accounting records, other data until the account is deleted."
+            ]
+          },
+          {
+            "h": "6. User rights",
+            "p": [
+              "Get a copy of your data, correct it, delete the account (except data the law requires to keep), withdraw consent to mailings. Requests via the form on the Contacts page."
+            ]
+          },
+          {
+            "h": "7. Cookies",
+            "p": [
+              "Only necessary cookies: sign-in, cart, chosen language, delivery city and currency. No advertising trackers."
+            ]
+          }
+        ]
       }
     }
   }

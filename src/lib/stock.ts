@@ -42,12 +42,20 @@ export async function applyStock(companyId: string, rows: unknown[], source: str
     const r = p.data;
     const existing = await db.product.findUnique({ where: { companyId_sku: { companyId, sku: r.sku } }, include: { priceTiers: { orderBy: { minQty: "asc" } } } });
     if (existing) {
+      // Strict: a feed never re-labels prices in another currency or quantities in another unit.
+      if (r.currency && r.currency !== existing.currency) {
+        errors.push({ row: i + 1, sku: r.sku, error: `currency mismatch: the product is priced in ${existing.currency}, the feed sends ${r.currency}; send prices in ${existing.currency} or change the product's currency in the account` });
+        continue;
+      }
+      if (r.unit && normUnit(r.unit) !== normUnit(existing.unit)) {
+        errors.push({ row: i + 1, sku: r.sku, error: `unit mismatch: the product is sold in ${existing.unit}, the feed sends ${r.unit}; send stock in ${existing.unit}` });
+        continue;
+      }
       await db.$transaction(async (tx) => {
         await tx.product.update({
           where: { id: existing.id },
           data: {
             ...(r.stock !== undefined ? { stock: new Prisma.Decimal(r.stock), stockUpdatedAt: new Date() } : {}),
-            ...(r.currency ? { currency: r.currency } : {}),
           },
         });
         // The price in a feed is the base (smallest-quantity) tier.
@@ -163,4 +171,11 @@ export async function fetchFeed(url: string) {
 export function parseFeed(text: string, format?: string) {
   const fmt = format ?? (/<yml_catalog|<offers?[\s>]/i.test(text) ? "yml" : "csv");
   return fmt === "yml" || fmt === "xml" ? parseYml(text) : parseCsv(text);
+}
+
+/** Unit spelling in feeds: Russian and English abbreviations of the same unit compare equal. */
+const UNIT_ALIASES: Record<string, string> = { "т": "t", "тн": "t", "tonne": "t", "ton": "t", "кг": "kg", "шт": "pcs", "pc": "pcs", "piece": "pcs", "м3": "m3", "м³": "m3", "m³": "m3", "м2": "m2", "м²": "m2", "м": "m", "компл": "set" };
+function normUnit(u: string) {
+  const k = u.trim().toLowerCase().replace(/\.$/, "");
+  return UNIT_ALIASES[k] ?? k;
 }

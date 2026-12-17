@@ -8,6 +8,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { hasLocale } from "@/lib/i18n";
 import { availableProviders, providers } from "@/lib/payments/providers";
 import { paymentEvent } from "@/lib/webhooks";
+import { dealTotal } from "@/lib/deal";
 
 async function dealFor(fd: FormData) {
   const lang = hasLocale(String(fd.get("lang"))) ? String(fd.get("lang")) : "en";
@@ -27,14 +28,17 @@ export async function startPayment(fd: FormData) {
   const provider = availableProviders(deal.currency).find((p) => p.id === providerId);
   const reference = String(fd.get("reference") ?? "").trim().slice(0, 200) || null;
   if (!isBuyer || !amount.success || !provider || ["CLOSED", "CANCELLED"].includes(deal.status)) redirect(back);
-  // No paying more than what is still due (pending payments count as on their way).
-  const counted = await db.payment.aggregate({ where: { dealId: deal.id, status: { in: ["PENDING", "HELD", "CONFIRMED", "RELEASED"] } }, _sum: { amount: true } });
-  const total = Number(deal.goodsTotal) + Number(deal.freight ?? 0) + Number(deal.duties ?? 0);
-  if (amount.data > total - Number(counted._sum.amount ?? 0) + 0.01) redirect(back);
-
-  const payment = await db.payment.create({
-    data: { dealId: deal.id, amount: new Prisma.Decimal(amount.data), currency: deal.currency, provider: provider.id, reference },
+  // No paying more than what is still due (pending payments count as on their way). The deal row
+  // is locked, so two payments sent at once cannot both pass the check.
+  const payment = await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Deal" WHERE id = ${deal.id} FOR UPDATE`;
+    const counted = await tx.payment.aggregate({ where: { dealId: deal.id, status: { in: ["PENDING", "HELD", "CONFIRMED", "RELEASED"] } }, _sum: { amount: true } });
+    if (amount.data > dealTotal(deal) - Number(counted._sum.amount ?? 0) + 0.01) return null;
+    return tx.payment.create({
+      data: { dealId: deal.id, amount: new Prisma.Decimal(amount.data), currency: deal.currency, provider: provider.id, reference },
+    });
   });
+  if (!payment) redirect(`${back}?err=overpay`);
   const result = await provider.create({
     paymentId: payment.id,
     dealId: deal.id,

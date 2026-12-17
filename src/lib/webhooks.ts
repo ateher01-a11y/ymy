@@ -69,8 +69,57 @@ async function deliver(deliveryId: string, url: string, secret: string, event: s
   await db.webhookDelivery.update({ where: { id: deliveryId }, data: { status: ok ? "sent" : "failed", responseCode: code, attempts: { increment: 1 } } });
 }
 
+/** Where in the portal an event points: the deal, the lot or the transport offer. */
+function linkOf(data: Record<string, unknown>) {
+  if (typeof data.dealId === "string") return `/deals/${data.dealId}`;
+  if (typeof data.rfqId === "string") return `/rfq/${data.rfqId}`;
+  if (typeof data.offerId === "string") return `/logistics/${data.offerId}`;
+  return null;
+}
+
+/**
+ * Every event also lands in the company's notifications in the account, and goes by e-mail to its
+ * members when a mail provider is configured (RESEND_API_KEY + MAIL_FROM).
+ */
+async function notify(companyIds: string[], event: WebhookEvent, data: Record<string, unknown>) {
+  const link = linkOf(data);
+  const ids = [...new Set(companyIds)];
+  await db.notification.createMany({ data: ids.map((companyId) => ({ companyId, event, data: data as object, link })) });
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.MAIL_FROM;
+  if (!key || !from) return;
+  const members = await db.membership.findMany({ where: { companyId: { in: ids } }, include: { user: true } });
+  const base = process.env.SITE_URL ?? "";
+  await Promise.all(
+    members.map((m) =>
+      fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
+        body: JSON.stringify({
+          from,
+          to: m.user.email,
+          subject: `YMY: ${MAIL_SUBJECTS[event] ?? event}`,
+          text: `${MAIL_SUBJECTS[event] ?? event}${data.status ? `: ${data.status}` : ""}\n${link ? base + link : ""}`,
+        }),
+        signal: AbortSignal.timeout(5000),
+      }).catch(() => null),
+    ),
+  );
+}
+
+const MAIL_SUBJECTS: Partial<Record<WebhookEvent, string>> = {
+  "bid.received": "new offer on your lot / новое предложение по лоту",
+  "bid.awarded": "your offer won / ваше предложение выиграло",
+  "deal.status_changed": "deal update / изменение по сделке",
+  "payment.updated": "payment update / изменение по оплате",
+  "booking.requested": "new space request / новая заявка на место",
+  "booking.updated": "booking update / изменение по брони",
+  "tracking.updated": "shipment tracking / отслеживание груза",
+};
+
 /** Sends an event to every active endpoint of these companies that subscribed to it. */
 export async function emit(companyIds: string[], event: WebhookEvent, data: Record<string, unknown>) {
+  await notify(companyIds, event, data).catch((e) => console.error("notify failed", e));
   try {
     const endpoints = await db.webhookEndpoint.findMany({ where: { companyId: { in: companyIds }, active: true, events: { has: event } } });
     await Promise.all(

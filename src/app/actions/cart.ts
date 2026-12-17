@@ -87,7 +87,7 @@ const groupSchema = z.object({
 
 export type CheckoutState = { error?: "address" | "own" | "empty" | "invalid" | "minOrder" | "payment" };
 
-/** One order (deal) per supplier and currency, with the cart lines as its items. */
+/** One order (deal) per supplier, currency and delivery term, with the cart lines as its items. */
 export async function checkout(_prev: CheckoutState, fd: FormData): Promise<CheckoutState> {
   const lang = langOf(fd);
   const user = await getCurrentUser();
@@ -120,39 +120,66 @@ export async function checkout(_prev: CheckoutState, fd: FormData): Promise<Chec
   const created: string[] = [];
   for (const g of groups) {
     const v = parsed.get(g.key)!;
-    const first = g.rows[0];
-    const deal = await db.deal.create({
-      data: {
-        buyer: { connect: { id: buyer.id } },
-        seller: { connect: { id: g.company.id } },
-        currency: g.currency,
-        incoterm: first.incoterm as Prisma.DealCreateInput["incoterm"],
-        goodsTotal: Math.round(g.total * 100) / 100,
-        deliveryMethod: v.delivery,
-        deliveryAddress: v.delivery === "PICKUP" ? null : address,
-        deliveryDate: v.date ? new Date(v.date) : null,
-        paymentMethod: v.payment,
-        buyerComment: v.comment ?? null,
-        items: {
-          create: g.rows.map((r) => ({
-            productId: r.l.productId,
-            name: r.l.product.name as Prisma.InputJsonValue,
-            sku: r.l.product.sku,
-            quantity: r.l.quantity,
-            unit: r.l.product.unit,
-            price: r.price,
-            oldPrice: r.price < r.u.base ? r.u.base : null,
-          })),
+    // One deal per delivery term: an order mixing FOB and EXW lines is two contracts.
+    const byTerm = new Map<string, typeof g.rows>();
+    for (const r of g.rows) byTerm.set(String(r.incoterm), [...(byTerm.get(String(r.incoterm)) ?? []), r]);
+    for (const [incoterm, rows] of byTerm) {
+      const deal = await db.deal.create({
+        data: {
+          buyer: { connect: { id: buyer.id } },
+          seller: { connect: { id: g.company.id } },
+          currency: g.currency,
+          incoterm: incoterm as Prisma.DealCreateInput["incoterm"],
+          goodsTotal: Math.round(rows.reduce((a, r) => a + r.total, 0) * 100) / 100,
+          deliveryMethod: v.delivery,
+          deliveryAddress: v.delivery === "PICKUP" ? null : address,
+          deliveryDate: v.date ? new Date(v.date) : null,
+          paymentMethod: v.payment,
+          buyerComment: v.comment ?? null,
+          items: {
+            create: rows.map((r) => ({
+              productId: r.l.productId,
+              name: r.l.product.name as Prisma.InputJsonValue,
+              sku: r.l.product.sku,
+              quantity: r.l.quantity,
+              unit: r.l.product.unit,
+              price: r.price,
+              oldPrice: r.price < r.u.base ? r.u.base : null,
+            })),
+          },
+          events: { create: { userId: user.id, status: "NEGOTIATION", note: `order|${rows.length}${g.discount ? ` (−${g.discount}%)` : ""}` } },
         },
-        events: { create: { userId: user.id, status: "NEGOTIATION", note: `order|${g.rows.length}${g.discount ? ` (−${g.discount}%)` : ""}` } },
-      },
-    });
-    created.push(deal.id);
-    await touchCrmSafe(buyer.id, deal.sellerId, "deal", "NEGOTIATION", `ordered|${deal.id.slice(-6)}`);
-    await touchCrmSafe(deal.sellerId, buyer.id, "deal", "NEGOTIATION", `order|${deal.id.slice(-6)}`);
-    await emit([buyer.id, deal.sellerId], "deal.status_changed", { dealId: deal.id, status: deal.status });
+      });
+      created.push(deal.id);
+      await touchCrmSafe(buyer.id, deal.sellerId, "deal", "NEGOTIATION", `ordered|${deal.id.slice(-6)}`);
+      await touchCrmSafe(deal.sellerId, buyer.id, "deal", "NEGOTIATION", `order|${deal.id.slice(-6)}`);
+      await emit([buyer.id, deal.sellerId], "deal.status_changed", { dealId: deal.id, status: deal.status });
+    }
   }
   await db.cartItem.deleteMany({ where: { id: { in: lines.map((l) => l.id) } } });
   refresh();
   redirect(created.length === 1 ? `/${lang}/deals/${created[0]}` : `/${lang}/account/deals?ordered=${created.length}`);
+}
+
+/** Repeat an order: the deal's catalog positions go back into the buyer's cart with the same quantities and terms. */
+export async function repeatOrder(fd: FormData) {
+  const lang = langOf(fd);
+  const user = await getCurrentUser();
+  if (!user) redirect(`/${lang}/login`);
+  const company = user.memberships[0]?.company;
+  const deal = await db.deal.findUnique({ where: { id: String(fd.get("dealId")) }, include: { items: { include: { product: true } } } });
+  if (!deal || !company || deal.buyerId !== company.id) redirect(`/${lang}/account/deals`);
+  const key = await ensureOwnerKey();
+  for (const i of deal.items) {
+    if (!i.product || !i.product.published) continue;
+    const qty = Math.max(Number(i.quantity), Number(i.product.moq));
+    const incoterm = i.product.incoterms.includes(deal.incoterm) ? deal.incoterm : null;
+    await db.cartItem.upsert({
+      where: { ownerKey_productId: { ownerKey: key, productId: i.product.id } },
+      create: { ownerKey: key, productId: i.product.id, quantity: qty, incoterm },
+      update: { quantity: qty, incoterm },
+    });
+  }
+  refresh();
+  redirect(`/${lang}/cart?repeat=${deal.id}`);
 }

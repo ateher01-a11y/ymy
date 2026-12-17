@@ -294,7 +294,7 @@
     "destinationPh": "es. porto di San Pietroburgo",
     "destCountry": "Paese",
     "currency": "Valuta",
-    "targetPrice": "Prezzo obiettivo per unità (facoltativo)",
+    "targetPrice": "Prezzo iniziale per unità (facoltativo)",
     "format": "Formato",
     "closesIn": "Accetta offerte, giorni",
     "incoterms": "Incoterms preferiti",
@@ -1533,7 +1533,7 @@
         },
         {
           "title": "Aggiorna il catalogo all'istante",
-          "text": "Carica i prodotti come preferisci: API, feed YML / CSV, 1C o manualmente nell'account."
+          "text": "Carica i prodotti come preferisci: API, feed YML / CSV o manualmente nell'account."
         }
       ],
       "stepsTitle": "Come iniziare",

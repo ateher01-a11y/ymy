@@ -294,7 +294,7 @@
     "destinationPh": "p. ex. port de Saint-Pétersbourg",
     "destCountry": "Pays",
     "currency": "Devise",
-    "targetPrice": "Prix cible par unité (facultatif)",
+    "targetPrice": "Prix de départ par unité (facultatif)",
     "format": "Format",
     "closesIn": "Réception des offres, jours",
     "incoterms": "Incoterms souhaités",
@@ -1533,7 +1533,7 @@
         },
         {
           "title": "Mettez à jour le catalogue instantanément",
-          "text": "Chargez vos produits comme vous le souhaitez : API, flux YML / CSV, 1C ou manuellement dans votre compte."
+          "text": "Chargez vos produits comme vous le souhaitez : API, flux YML / CSV ou manuellement dans votre compte."
         }
       ],
       "stepsTitle": "Comment démarrer",
