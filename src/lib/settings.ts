@@ -6,6 +6,7 @@ export const DEFAULTS = {
   commissionRate: "2", // % of the accepted goods; changeable in Admin → Settings
   bankServices: "", // JSON overrides of BANK_SERVICES
   tradeCosts: "", // JSON overrides of COST_DEFAULTS (customs, certificates, port, money…)
+  planPrices: "", // JSON { "seller.pro": "…", … }: prices shown on /pricing; empty = "on request"
 } as const;
 export type SettingKey = keyof typeof DEFAULTS;
 

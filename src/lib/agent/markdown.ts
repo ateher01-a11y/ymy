@@ -47,6 +47,11 @@ Prices shown are the sellers' prices; delivered totals are the portal's estimate
 - [Tenders](${base}/en/rfq): open purchase tenders and reverse auctions
 - [Freight search](${base}/en/freight): compare sea, rail, road and air delivery
 - [Logistics](${base}/en/logistics): routes and free space of carriers
+- [Transport competitions](${base}/en/freight/tenders): shippers post cargo, carriers compete with prices
+- [Departure schedules](${base}/en/schedules), [freight index](${base}/en/freight/index), [cargo tracking](${base}/en/track)
+- [Counterparty check](${base}/en/check): dossier of a company before a deal
+- [HS codes](${base}/en/hs), [ports](${base}/en/ports), [countries](${base}/en/countries), [Incoterms 2020](${base}/en/incoterms), [calculators](${base}/en/tools)
+- [Pricing](${base}/en/pricing), [trade finance](${base}/en/finance), [cargo insurance](${base}/en/insurance)
 - [World prices](${base}/en/exchanges): exchange prices of commodities vs sellers' prices
 - [FAQ](${base}/en/faq): how buying, selling, safe deal, delivery and commission work
 - [How to sell](${base}/en/info/how): for suppliers

@@ -25,6 +25,8 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     [`/${lang}/suppliers`, s.menu.suppliers],
     [`/${lang}/account/deals`, s.menu.orders],
     [`/${lang}/logistics`, s.menu.logistics],
+    [`/${lang}/freight/tenders`, dict.bx.ft.menu],
+    [`/${lang}/track`, dict.bx.track.menu],
     [`/${lang}/exchanges`, s.menu.exchanges],
   ] as const;
 
@@ -108,6 +110,9 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                     [`/${lang}/hits`, "/img/m1.png", s.menu.hits],
                     [`/${lang}/promos`, "/img/m2.png", s.menu.promos],
                     [`/${lang}/novelties`, "/img/m3.png", s.menu.novelties],
+                    [`/${lang}/compare`, "/img/m1.png", dict.bx.compare.title],
+                    [`/${lang}/cart/quick`, "/img/m2.png", dict.bx.quick.title],
+                    [`/${lang}/hs`, "/img/m3.png", dict.bx.ref.hsTitle],
                   ].map(([href, icon, label]) => (
                     <Link key={href} href={href} className="flex items-center gap-3 font-medium hover:text-brand">
                       <img src={icon} alt="" className="h-6 w-6" /> {label}

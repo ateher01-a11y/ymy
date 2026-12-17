@@ -2958,6 +2958,124 @@
       "publicHint": "Market indices of other providers for comparison (their data is licensed; open on their sites).",
       "menu": "Freight index"
     },
+    "pricing": {
+      "title": "Pricing",
+      "intro": "Registration, search and purchase requests are free. Sellers and carriers pay a commission only on safe deals that complete; paid plans add tools for growth.",
+      "free": "Free",
+      "onRequest": "On request",
+      "audiences": {
+        "seller": {
+          "title": "For manufacturers and suppliers",
+          "hint": "Commission {rate} of the accepted goods in a safe deal; nothing for listing."
+        },
+        "carrier": {
+          "title": "For carriers and forwarders",
+          "hint": "Trips, bookings and transport competitions; commission {rate} only on bookings paid through YMY."
+        },
+        "buyer": {
+          "title": "For buyers",
+          "hint": "Buying on YMY is free: you pay only the price agreed with the seller and the deal costs you see in advance."
+        }
+      },
+      "plans": {
+        "seller.start": {
+          "name": "Start",
+          "features": [
+            "Up to 100 products",
+            "Purchase requests and tenders",
+            "Safe deal, commission {rate}",
+            "Messenger with translation",
+            "Verification level 1"
+          ],
+          "cta": "Register"
+        },
+        "seller.pro": {
+          "name": "Pro",
+          "features": [
+            "Unlimited products, feeds and API",
+            "Promotions and hot offers",
+            "Price and demand analytics",
+            "Video and 360° tour on the page",
+            "Visit check: verification level 2",
+            "Priority support"
+          ],
+          "cta": "Contact us"
+        },
+        "seller.enterprise": {
+          "name": "Enterprise",
+          "features": [
+            "Everything in Pro",
+            "Factory audit: verification level 3",
+            "ERP / 1C integration",
+            "Personal manager",
+            "Trade finance for buyers",
+            "Individual commission"
+          ],
+          "cta": "Contact us"
+        },
+        "carrier.start": {
+          "name": "Start",
+          "features": [
+            "Trips and free space",
+            "Offers in transport competitions",
+            "Tracking statuses in deals",
+            "Commission {rate} on paid bookings"
+          ],
+          "cta": "Register"
+        },
+        "carrier.pro": {
+          "name": "Pro",
+          "features": [
+            "Unlimited trips and lanes",
+            "Tracking API and webhooks",
+            "Freight index data",
+            "Hot trips and auctions on top",
+            "Personal manager"
+          ],
+          "cta": "Contact us"
+        },
+        "buyer.free": {
+          "name": "Buyer",
+          "features": [
+            "Search with price including delivery",
+            "Purchase requests and reverse auctions",
+            "Safe deal and trade documents",
+            "Counterparty check",
+            "Freight search and competitions"
+          ],
+          "cta": "Register"
+        },
+        "buyer.corporate": {
+          "name": "Corporate",
+          "features": [
+            "Approvals and spending limits",
+            "Budgets and spend reports",
+            "Quick order from Excel, purchase lists",
+            "API and AI agents with limits",
+            "Deferred payment and finance"
+          ],
+          "cta": "Contact us"
+        }
+      },
+      "faqTitle": "Questions",
+      "faq": [
+        [
+          "When is the commission charged?",
+          "Only when a safe deal is completed: {rate} of the value of goods the buyer accepted. Delivery, duties and insurance are not in the base."
+        ],
+        [
+          "Is there a fee for listing products?",
+          "No. Listing, purchase requests and the messenger are free."
+        ],
+        [
+          "How do I switch plans?",
+          "Write to us from the contacts page; the plan starts the day it is confirmed."
+        ]
+      ],
+      "adminTitle": "Plan prices (admins only)",
+      "adminHint": "Empty = “Free” for free plans and “On request” for others. The commission comes from Admin → Finance.",
+      "menu": "Pricing"
+    },
     "quick": {
       "title": "Quick order",
       "intro": "Paste a list of articles with quantities, or upload a file from your purchasing system: everything goes into the cart in one step.",
@@ -3053,7 +3171,8 @@
       "optional": "by agreement",
       "goodsOn": "Goods offered on {code}",
       "incotermsNote": "Incoterms® is a trademark of the International Chamber of Commerce. These are short summaries; the full rules are published by ICC.",
-      "menu": "Reference"
+      "menu": "Reference",
+      "services": "Services"
     },
     "sched": {
       "title": "Departure schedules",

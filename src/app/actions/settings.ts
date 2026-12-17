@@ -50,3 +50,13 @@ export async function saveTradeCosts(fd: FormData) {
   await setSetting("tradeCosts", JSON.stringify(over));
   redirect(`/${lang}/admin?tab=finance&done=1`);
 }
+
+/** Admin: prices shown for the plans on /pricing (free text per plan, e.g. "9 900 ₽ / month"). */
+export async function savePlanPrices(fd: FormData) {
+  const lang = hasLocale(String(fd.get("lang"))) ? String(fd.get("lang")) : "en";
+  await requireAdmin(lang);
+  const out: Record<string, string> = {};
+  for (const [k, v] of fd.entries()) if (k.startsWith("plan:")) { const s = String(v).trim().slice(0, 60); if (s) out[k.slice(5)] = s; }
+  await setSetting("planPrices", JSON.stringify(out));
+  redirect(`/${lang}/pricing?saved=1`);
+}
