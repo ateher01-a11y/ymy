@@ -5,6 +5,11 @@ import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib
 import { getFaqItems } from "@/lib/content";
 import { Faq, PageTitle } from "@/components/site/blocks";
 import { InquiryForm } from "@/components/inquiry-form";
+import { JsonLd } from "@/components/site/json-ld";
+import { faqLd } from "@/lib/structured-data";
+import { sectionMeta } from "@/lib/seo";
+
+export const generateMetadata = sectionMeta("/faq", (d) => d.seo.faq);
 
 /** Questions and answers (old "voprosi" page): items managed in the admin, then a form to ask a new one. */
 export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
@@ -28,6 +33,12 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
 }
 
 async function Items({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const items = await getFaqItems();
-  return <Faq items={items.length ? items.map((i) => ({ q: t(i.question, lang), a: t(i.answer, lang) })) : dict.site.faqItems} />;
+  const rows = await getFaqItems();
+  const items = rows.length ? rows.map((i) => ({ q: t(i.question, lang), a: t(i.answer, lang) })) : dict.site.faqItems;
+  return (
+    <>
+      <JsonLd data={faqLd(items)} />
+      <Faq items={items} />
+    </>
+  );
 }

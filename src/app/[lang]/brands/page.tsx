@@ -3,6 +3,9 @@ import { Suspense } from "react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { getBrands } from "@/lib/queries";
 import { EmptyNote, NameTile, PageTitle } from "@/components/site/blocks";
+import { sectionMeta } from "@/lib/seo";
+
+export const generateMetadata = sectionMeta("/brands", (d) => d.seo.brands);
 
 export default async function Brands({ params }: PageProps<"/[lang]/brands">) {
   const { lang } = await params;

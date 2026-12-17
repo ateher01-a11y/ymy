@@ -24,6 +24,7 @@ export default async function NewRfqPage({ params, searchParams }: PageProps<"/[
 async function NewRfq({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/rfq/new">["searchParams"] }) {
   const { company, user } = await requireCompany(lang);
   const sp = await searchParams;
+  const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   const product = typeof sp.product === "string" ? await getProductBySlug(sp.product) : null;
   const { categories, countries } = await formOptions(lang);
   return (
@@ -37,12 +38,15 @@ async function NewRfq({ lang, dict, searchParams }: { lang: Locale; dict: Dictio
       countries={countries}
       currencies={site.currencies}
       initial={{
-        title: product ? t(product.name, lang) : "",
+        title: product ? t(product.name, lang) : str(sp.title).slice(0, 200),
         categoryId: product?.categoryId ?? "",
         productId: product?.id,
-        quantity: product ? String(product.moq) : "",
-        unit: product?.unit ?? "t",
-        destCountry: company.country,
+        // Prefill from the AI assistant: /rfq/new?title=&quantity=&unit=&destination=&destCountry=&deliverBy=
+        quantity: product ? String(product.moq) : str(sp.quantity),
+        unit: product?.unit ?? (str(sp.unit) || "t"),
+        destCountry: /^[A-Z]{2}$/.test(str(sp.destCountry)) ? str(sp.destCountry) : company.country,
+        destination: str(sp.destination).slice(0, 120),
+        description: str(sp.deliverBy) ? `${dict.assistant.deadline}: ${str(sp.deliverBy)}` : "",
         currency: user.currency ?? site.defaultCurrency,
       }}
     />

@@ -7,6 +7,9 @@ import { BENCHMARKS, EXCHANGES, EXCHANGE, type Benchmark, type Exchange } from "
 import { getWorldStats } from "@/lib/commodities-server";
 import { benchName, monthLabel, pct } from "@/components/site/world-price";
 import { PageTitle, flag } from "@/components/site/blocks";
+import { sectionMeta } from "@/lib/seo";
+
+export const generateMetadata = sectionMeta("/exchanges", (d) => d.seo.exchanges);
 
 const GROUPS: Benchmark["group"][] = ["energy", "metals", "agri", "fertilizers", "wood"];
 const REGIONS: Exchange["region"][] = ["europe", "americas", "asia", "cis", "mena", "africa"];

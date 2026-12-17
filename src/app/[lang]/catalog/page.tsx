@@ -19,6 +19,9 @@ import { dutyFor, territoryOf } from "@/lib/duties";
 import { BENCH, benchmarkFor, compareWorld, type Verdict } from "@/lib/commodities";
 import { getWorldStats } from "@/lib/commodities-server";
 import { benchName } from "@/components/site/world-price";
+import { sectionMeta } from "@/lib/seo";
+
+export const generateMetadata = sectionMeta("/catalog", (d) => d.seo.catalog);
 
 type SP = PageProps<"/[lang]/catalog">["searchParams"];
 

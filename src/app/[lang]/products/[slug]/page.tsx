@@ -18,6 +18,23 @@ import { LandedBox } from "@/components/site/landed";
 import { WorldPriceBox } from "@/components/site/world-price";
 import { parseWant, toProductUnits } from "@/lib/lot";
 import { CapacityRows, CountryProduction } from "@/components/site/production";
+import type { Metadata } from "next";
+import { clip, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbLd, productLd } from "@/lib/structured-data";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/products/[slug]">): Promise<Metadata> {
+  const { lang, slug } = await params;
+  if (!hasLocale(lang)) return {};
+  const [dict, p] = await Promise.all([getDictionary(lang), getProductBySlug(decodeURIComponent(slug))]);
+  if (!p || !p.published) return { robots: { index: false } };
+  const low = p.priceTiers.length ? Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p))) : null;
+  const fill = (s: string) =>
+    s.replaceAll("{name}", t(p.name, lang)).replaceAll("{price}", low != null ? formatMoney(low, p.currency, lang) : "—").replaceAll("{supplier}", p.company.name)
+      .replaceAll("{country}", countryName(p.originCountry, lang)).replaceAll("{unit}", p.unit).replaceAll("{moq}", formatNumber(p.moq, lang)).replaceAll("{incoterms}", [...new Set(p.priceTiers.map((x) => x.incoterm))].join("/"));
+  const own = clip(t(p.description, lang), 90);
+  return pageMeta({ lang, path: `/products/${p.slug}`, title: fill(dict.seo.product.title), description: `${fill(dict.seo.product.description)}${own ? ` ${own}` : ""}`, images: p.images });
+}
 
 type Params = PageProps<"/[lang]/products/[slug]">["params"];
 type SP = PageProps<"/[lang]/products/[slug]">["searchParams"];
@@ -66,6 +83,9 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
 
   return (
     <div className="space-y-10">
+      {p.published && (
+        <JsonLd data={[productLd(p, lang, reviews), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: dict.catalog.title, url: `/${lang}/catalog` }, { name: t(p.category.name, lang), url: `/${lang}/catalog?category=${p.category.slug}` }, { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` }])]} />
+      )}
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> /{" "}
         <Link href={`/${lang}/catalog`} className="hover:underline">{dict.catalog.title}</Link> /{" "}

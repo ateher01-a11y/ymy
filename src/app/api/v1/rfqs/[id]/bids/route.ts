@@ -16,7 +16,8 @@ const BID_ERRORS: Record<string, string> = {
 
 /** Send or update your offer on a tender (one live bid per supplier). Same rules as the web form. */
 export const POST = handle(async (request: Request, ctx: RouteContext<"/api/v1/rfqs/[id]/bids">) => {
-  const me = await authenticate(request, "write");
+  const me = await authenticate(request, "order");
+  if (me.agent) throw new ApiError(403, "agent_not_allowed", "Bids are binding offers: an AI agent key cannot send them, a person does it on the tender page.");
   const { id } = await ctx.params;
   const company = await db.company.findUniqueOrThrow({ where: { id: me.companyId } });
   const rfq = await db.rfq.findUnique({ where: { id }, include: { bids: true, items: true } });
