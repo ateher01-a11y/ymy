@@ -3301,7 +3301,8 @@
         "SEA": "Sea",
         "RAIL": "Rail",
         "AIR": "Air",
-        "ROAD": "Road"
+        "ROAD": "Road",
+        "MULTIMODAL": "Multimodal"
       },
       "sources": {
         "manual": "added by a deal side",
