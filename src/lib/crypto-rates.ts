@@ -56,34 +56,40 @@ const SOURCES: Source[] = [
 
 export type CryptoRefresh = { ok: boolean; source?: string; updated: number; missing: string[]; error?: string };
 
-/** Pulls coin rates from the first exchange that answers and stores them (keeps the admin's conversion costs). */
+/**
+ * Pulls coin rates and stores them (keeps the admin's conversion costs). The first exchange that answers gives
+ * most coins; a coin it doesn't list (Coinbase has no TRX, for one) is taken from the next exchange.
+ */
 export async function refreshCrypto(db: PrismaClient, fetchImpl: typeof fetch = fetch): Promise<CryptoRefresh> {
   const sources = process.env.CRYPTO_API_URL ? [{ id: "custom", url: process.env.CRYPTO_API_URL, parse: coinbase }, ...SOURCES] : SOURCES;
-  let lastError = "";
+  const got: Partial<Record<Crypto, { v: number; src: string }>> = {};
+  const errors: string[] = [];
   for (const s of sources) {
+    if (CRYPTO.every((c) => got[c])) break;
     try {
       const res = await fetchImpl(s.url, { cache: "no-store", signal: AbortSignal.timeout(8000) });
-      if (!res.ok) { lastError = `${s.id}: HTTP ${res.status}`; continue; }
+      if (!res.ok) { errors.push(`${s.id}: HTTP ${res.status}`); continue; }
       const rates = s.parse(await res.json());
-      if (!rates || !(Number(rates.BTC) > 0)) { lastError = `${s.id}: bad answer`; continue; }
-      const missing: string[] = [];
-      let updated = 0;
-      for (const c of CRYPTO) {
-        const v = Number(rates[c]);
-        if (!(v > 0)) { missing.push(c); continue; }
-        await db.currencyRate.upsert({
-          where: { quote: c },
-          create: { quote: c, perUsd: v, spreadPct: CRYPTO_SPREADS[c], source: s.id },
-          update: { perUsd: v, source: s.id },
-        });
-        updated++;
-      }
-      return { ok: true, source: s.id, updated, missing };
+      if (!rates) { errors.push(`${s.id}: bad answer`); continue; }
+      for (const c of CRYPTO) if (!got[c] && Number(rates[c]) > 0) got[c] = { v: Number(rates[c]), src: s.id };
     } catch (e) {
-      lastError = `${s.id}: ${(e as Error).message}`;
+      errors.push(`${s.id}: ${(e as Error).message}`);
     }
   }
-  return { ok: false, updated: 0, missing: [], error: lastError };
+  if (!got.BTC) return { ok: false, updated: 0, missing: [...CRYPTO], error: errors.join("; ") };
+  const missing: string[] = [];
+  let updated = 0;
+  for (const c of CRYPTO) {
+    const r = got[c];
+    if (!r) { missing.push(c); continue; }
+    await db.currencyRate.upsert({
+      where: { quote: c },
+      create: { quote: c, perUsd: r.v, spreadPct: CRYPTO_SPREADS[c], source: r.src },
+      update: { perUsd: r.v, source: r.src },
+    });
+    updated++;
+  }
+  return { ok: true, source: [...new Set(Object.values(got).map((r) => r!.src))].join(", "), updated, missing };
 }
 
 /** Crypto moves by the minute: rates older than this are refreshed after the page is sent. */
