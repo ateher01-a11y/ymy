@@ -35,7 +35,7 @@ DOMAIN=ymy.ru LE_EMAIL=ваша@почта ADMIN_EMAILS=ваша@почта BRAN
 - `DOMAIN` — домен сайта.
 - `LE_EMAIL` — почта для писем Let's Encrypt о сроке сертификата.
 - `ADMIN_EMAILS` — кому дать права администратора портала (через запятую). Права выдаются, когда пользователь с такой почтой зарегистрировался, и при каждом обновлении.
-- `BRANCH` — ветка с кодом. Пока PR 1–28 не влиты в `main`, укажите `BRANCH=audit-fixes` (там весь последний код). После слияния переключитесь на `main` (см. «Частые вопросы»).
+- `BRANCH` — ветка с кодом. Пока PR не влиты в `main`, укажите `BRANCH=demo` (там весь последний код). После слияния переключитесь на `main` (см. «Частые вопросы»).
 - `NEON_URL='postgresql://…'` (необязательно) — перенести данные с демо-сайта на Vercel, вместо того чтобы залить чистые демо-данные. Адрес взять в Vercel → проект → Settings → Environment Variables → `DATABASE_URL_UNPOOLED`.
 
 В середине скрипт покажет ключ `ssh-ed25519 …` и остановится. Это ключ только на чтение репозитория:
@@ -87,6 +87,10 @@ sudo -u ymy /opt/ymy/app/deploy/update.sh
 | `RESEND_API_KEY`, `MAIL_FROM` | письма-уведомления (resend.com) |
 | `COMTRADE_API_KEY` | ежемесячная статистика экспорта UN Comtrade |
 | `ATI_API_TOKEN`, `ATI_DEMO`, `ATI_CAR_TYPE` | ставки автоперевозок ATI.su |
+| `ANTHROPIC_API_KEY` (+ `ASSISTANT_MODEL`, `TRANSLATE_MODEL`) | ИИ-помощник и перевод сообщений в чате |
+| `INSURANCE_API_KEY`, `INSURER_NAME` | страхование грузов (без ключа — тестовые полисы) |
+| `OPENSANCTIONS_API_KEY` | проверка компаний по санкционным спискам |
+| `GOOGLE_SITE_VERIFICATION`, `YANDEX_VERIFICATION`, `BING_SITE_VERIFICATION`, `INDEXNOW_KEY` | подтверждение сайта в поисковиках и быстрая индексация |
 | `NEXT_PUBLIC_BRAND`, `NEXT_PUBLIC_BRAND_TLD` | название бренда и домен в логотипе (меняются только с пересборкой) |
 
 После правки: `sudo -u ymy /opt/ymy/app/deploy/update.sh`.
@@ -103,6 +107,8 @@ sudo -u ymy /opt/ymy/app/deploy/update.sh
 | ежедневно 04:30 | таможенные тарифы (WITS) |
 | 2-го числа 03:00 | статистика экспорта (UN Comtrade) |
 | 5-го числа 05:00 | мировые цены на сырьё (World Bank) |
+| ежедневно 07:00 | уведомления подписчикам о ценах и тендерах |
+| по понедельникам 08:00 | индекс фрахта |
 | ежедневно 02:40 | бэкап базы в `/var/backups/ymy`, хранится 14 дней |
 
 Запустить вручную: `sudo -u ymy /opt/ymy/app/deploy/cron-call.sh fx`. Журнал: `/var/log/ymy/cron.log`. Снаружи адреса `/api/cron/*` закрыты в nginx.
@@ -117,9 +123,14 @@ sudo -u ymy pg_restore --clean --if-exists --no-owner -d ymy /var/backups/ymy/ym
 
 ## Частые вопросы
 
-**Переключиться на ветку `main` после слияния PR:**
+**Обновить расписание задач после обновления кода** (если в `deploy/ymy.cron` появились новые задачи):
 ```bash
-cd /opt/ymy/app && sudo -u ymy git fetch origin main && sudo -u ymy git checkout main && sudo -u ymy deploy/update.sh
+sed "s|__APP__|/opt/ymy/app|g" /opt/ymy/app/deploy/ymy.cron > /etc/cron.d/ymy
+```
+
+**Переключиться на другую ветку (например, `demo` или `main`):**
+```bash
+cd /opt/ymy/app && sudo -u ymy git fetch origin demo && sudo -u ymy git checkout -B demo origin/demo && sudo -u ymy deploy/update.sh
 ```
 
 **Перенести данные с Vercel позже:**
