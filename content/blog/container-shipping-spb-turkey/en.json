@@ -1,0 +1,36 @@
+{
+  "title": "Container Shipping St Petersburg to Turkey: Routes, Transit Times, Costs",
+  "description": "Container shipping St Petersburg to Turkey: sea routes to Istanbul (Ambarli) and Mersin, typical transit times, what makes up the freight rate and which documents you need.",
+  "keywords": ["container shipping St Petersburg Turkey", "St Petersburg to Istanbul container shipping", "sea freight Russia to Turkey", "container to Mersin", "shipping container to Ambarli", "Russia Turkey container freight rates"],
+  "body": "Container shipping St Petersburg to Turkey links Russia's largest Baltic container port with the ports of the Sea of Marmara and the Eastern Mediterranean. Southbound boxes carry steel products, paper and pulp, polymers, chemicals and food; northbound they bring fruit and vegetables, textiles, building materials and home appliances. This guide covers the routes, typical transit times, what goes into the freight rate and how to avoid paying for idle containers.\n\n## Container shipping routes from St Petersburg to Turkey\n\nA sea container leaving St Petersburg (the Big Port terminals or Bronka) or nearby Ust-Luga sails through the Gulf of Finland and the Baltic, the Danish straits, the North Sea and the English Channel, then around Western Europe and through Gibraltar into the Mediterranean. From there the vessel calls at Mersin on Turkey's south coast or passes the Dardanelles into the Sea of Marmara to the Istanbul terminals at Ambarli, as well as Gemlik and Izmit.\n\nServices are either direct or routed via a transshipment hub. A direct service is faster and more predictable; transshipment offers more sailing dates but adds one to two weeks and the risk of a delay at the hub. Schedules and operators on this trade change regularly, so check current options in our [routes](/routes) section and on the [port pages](/ports).\n\n[[fig:1]]\n\n## Transit times and alternatives to an all-water route\n\nTypical time on the way (vessel departure to arrival, without customs and pickup):\n\n- **direct sea service** to Ambarli or Mersin — usually 14–22 days;\n- **sea with transshipment** at a European or Mediterranean hub — 25–40 days;\n- **rail to Novorossiysk plus a feeder** through the Bosphorus to Istanbul — about 12–20 days in total;\n- **road haulage** for urgent and groupage cargo — about 7–12 days.\n\nAdd 2–5 days for empty container release, stuffing and delivery to the port, plus 2–7 days for discharge and customs clearance in Turkey.\n\n[[fig:2]]\n\n## What makes up the container freight rate\n\nRates are usually quoted per box (20' or 40'), but the total cost has several parts:\n\n| Component | What it covers |\n|---|---|\n| Ocean freight | The carrier's base port-to-port rate |\n| BAF and surcharges | Bunker, seasonal and other carrier charges |\n| THC | Terminal handling at origin and destination |\n| Documentation | Bill of lading issue, customs and admin fees |\n| Inland haulage | Truck or rail to the warehouse, empty positioning |\n| Cargo insurance | Typically 0.1–0.3% of the cargo value |\n\nThe container type matters too: a 20' box (about 33 m³, 21–28 t payload) suits heavy cargo such as steel, while a 40' High Cube (about 76 m³) suits light, bulky goods. Perishables need a reefer; oversized cargo needs a flat rack or open top. Compare door-to-door quotes with our [delivered-cost calculator](/tools).\n\n> Ask the carrier or forwarder how many free days of demurrage and detention you get (usually 7–14). A container stuck in port because of missing documents can wipe out everything you saved on freight.\n\n## Documents and customs\n\nA shipment to Turkey normally needs a sales contract, commercial invoice, packing list, bill of lading (B/L), certificate of origin and a Russian export declaration. Some goods need conformity certificates or permits in Turkey, so confirm the HS code and import requirements in advance with a Turkish customs broker. Fix the delivery terms under Incoterms 2020: under FCA or FOB St Petersburg the buyer pays the freight, under CFR or CIF Mersin the seller does. Also check with a lawyer whether your goods fall under any export restrictions.\n\n[[fig:3]]\n\n## How to book container shipping on the portal\n\nPost a request in the [freight](/freight) section: origin port, destination port, container type, weight and ready date. Forwarders and carriers send quotes you can compare by transit time, service and free days. Arrange inland delivery, storage and customs clearance in [logistics](/logistics), and pay through an escrow deal so the money reaches the provider only after the shipment is confirmed.",
+  "faq": [
+    {"q": "How long does a container take from St Petersburg to Istanbul?", "a": "A direct sea service usually takes 14–22 days from departure; with transshipment it is 25–40 days. Add a few days for stuffing, port delivery and customs."},
+    {"q": "Which container is best for steel or other heavy cargo?", "a": "Usually a 20' box: its payload is close to a 40' container but the rate is lower. For light, bulky cargo a 40' High Cube is more economical."},
+    {"q": "Is sea or rail via Novorossiysk cheaper?", "a": "An all-water route from St Petersburg is usually cheaper per box, while rail to Novorossiysk plus a feeder can be faster. Compare the full cost to your warehouse and the transit for your exact dates."},
+    {"q": "What documents are needed to import cargo into Turkey?", "a": "Typically a commercial invoice, packing list, bill of lading and certificate of origin, plus conformity certificates for some goods. Confirm the exact list for your HS code with a Turkish customs broker."}
+  ],
+  "figures": [
+    {"type": "route", "title": "Sea route St Petersburg to Turkey", "mode": "sea", "points": [
+      {"name": "St Petersburg", "note": "Port of loading, Baltic"},
+      {"name": "Danish straits", "note": "Exit to the North Sea"},
+      {"name": "Gibraltar", "note": "Entry to the Mediterranean"},
+      {"name": "Mersin", "note": "Southern Turkey"},
+      {"name": "Dardanelles", "note": "Entry to the Sea of Marmara"},
+      {"name": "Istanbul (Ambarli)", "note": "Main container hub"}
+    ]},
+    {"type": "compare", "title": "Ways to ship a container to Turkey", "columns": ["Option", "Transit", "When to choose"], "rows": [
+      {"label": "Direct sea service", "values": ["14–22 days", "Regular shipments, best rate"]},
+      {"label": "Sea with transshipment", "values": ["25–40 days", "No direct sailing on your dates"]},
+      {"label": "Rail + sea via Novorossiysk", "values": ["12–20 days", "Speed at a reasonable cost"]},
+      {"label": "Road", "values": ["7–12 days", "Urgent and groupage cargo"]}
+    ]},
+    {"type": "steps", "title": "How to ship a container to Turkey", "steps": [
+      {"title": "Request", "text": "Ports, container type, weight, dates"},
+      {"title": "Booking", "text": "Choose a rate and confirm space"},
+      {"title": "Stuffing", "text": "Empty release, loading, seal"},
+      {"title": "Export", "text": "Declaration and release at origin"},
+      {"title": "Ocean transit", "text": "Bill of lading and vessel tracking"},
+      {"title": "Delivery in Turkey", "text": "Customs, pickup, empty return"}
+    ]}
+  ]
+}
