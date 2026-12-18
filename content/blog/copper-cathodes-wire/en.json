@@ -1,0 +1,36 @@
+{
+  "title": "Copper Cathodes and Wire Rod: Grades, LME Pricing and Cargo Checks",
+  "description": "Buying copper cathodes and wire rod in bulk: Grade A and Cu-ETP specs, LME plus premium pricing, packing, HS codes and how to protect yourself from fake cargo.",
+  "keywords": ["copper cathodes wire rod", "copper cathode Grade A", "8 mm copper wire rod", "copper cathodes for sale bulk", "Cu-ETP wire rod price", "LME copper premium"],
+  "body": "Copper cathodes and wire rod are the two core products of the refined copper trade: cathodes come out of the electrolytic tankhouse and are remelted, while wire rod is cast and rolled from them and feeds cable and wire mills. Both are priced off the LME plus a premium, so a buyer needs to understand not only the grade but also the price formula, the packing and how to verify a cargo. Here is how the two products differ, which documents to ask for and where copper deals most often go wrong.\n\n## Copper cathodes: grades and standards\n\nA cathode is a sheet of refined copper of about 1 m² weighing typically 50–150 kg, produced by electrorefining or electrowinning. The international benchmark is **Grade A** under BS EN 1978 (Cu-CATH-1) and ASTM B115, with about 99.99% copper; Grade A cathodes from registered brands are deliverable to LME warehouses. In Russia and the CIS the equivalent grades are set by GOST 859-2014 and GOST 546-2001: **M00k** (at least 99.99% Cu), with M0k and M1k allowing more impurities.\n\nCathodes ship in bundles of 2–3 t strapped with steel bands, without pallets. An LME lot is 25 t, roughly what fits into one 20-foot container.\n\n## Copper wire rod: Cu-ETP and Cu-OF\n\nWire rod is a round bar, most often 8 mm in diameter (12.5–20 mm also exist), wound into coils of 3–5 t. It is made to EN 1977 and ASTM B49 internationally and to GOST R 53803-2010 in Russia. Two technologies dominate:\n\n- **continuous casting and rolling (Cu-ETP, CW004A)** — electrolytic tough pitch copper with controlled oxygen; the bulk of the market, used for power cable and winding wire;\n- **upcast (Cu-OF, CW008A)** — oxygen-free copper for fine wire, enamelled wire and demanding electronics.\n\nKey parameters for the buyer: conductivity of at least 100–101% IACS, electrical resistivity, elongation and surface quality (no scale, no cavities).\n\n[[fig:1]]\n\n## How copper prices are set\n\nContracts are almost always formula-priced: **LME quotation + premium**. For cathodes the premium reflects region and brand (Europe, Asia, Rotterdam or Shanghai delivery); for wire rod a conversion premium is added for turning cathode into rod. Agree the quotational period clearly: the average of the month of shipment, the month after shipment, or a fixed date. For more on the quotes themselves, see our guide to [LME metal prices explained](/blog/metal-pricing-lme).\n\nPayment usually comes in two steps: a provisional invoice for 90–95% of value at shipment and a final invoice after weighing, assay and the close of the quotational period.\n\n[[fig:2]]\n\n## HS codes and documents\n\n| Product | HS code | Main standard |\n|---|---|---|\n| Cathodes and sections of cathodes | 7403 11 | BS EN 1978, ASTM B115 |\n| Wire rod (cross-section over 6 mm) | 7408 11 | EN 1977, ASTM B49 |\n\nFor every lot ask for a quality certificate with chemical analysis (for rod, an EN 10204 type 3.1 certificate), weight list and packing list, certificate of origin, and the bill of lading or rail waybill. For LME-brand cathodes, ask for proof of brand registration. Confirm the exact code and duties with your customs broker.\n\n> Copper is one of the most counterfeited metals. Painted sheets, bundles with lead inside and certificates without independent inspection are typical schemes. If the price is well below the LME and the seller wants full prepayment, walk away.\n\n## How to verify a cargo\n\nFor large shipments hire an independent surveyor: they weigh the bundles or coils, check the markings and lot numbers, take samples and seal the container. Check the seller too — company history, court cases and a real warehouse — with a [counterparty check](/check). Copper scrap and secondary copper trade under different rules and prices and must never be passed off as cathode.\n\n[[fig:3]]\n\n## How to buy copper on the portal\n\nIn the [copper catalog](/catalog?q=copper+cathode+wire+rod) compare offers by grade, delivery basis and delivered price. For regular volumes post a [tender](/rfq): suppliers quote an LME plus premium formula, and payment through an escrow deal is released to the seller only after inspection and acceptance.",
+  "faq": [
+    {"q": "What is the difference between copper cathode and wire rod?", "a": "Cathode is a refined copper sheet from electrolysis that is remelted. Wire rod is a bar, usually 8 mm, cast and rolled from cathode and then drawn into wire and cable."},
+    {"q": "What does Grade A copper mean?", "a": "It is top-quality cathode under BS EN 1978 (Cu-CATH-1) and ASTM B115 with about 99.99% copper. The Russian equivalent is grade M00k under GOST 546-2001."},
+    {"q": "How is copper wire rod priced?", "a": "Usually as the LME quotation for the agreed period plus a regional cathode premium and a rod conversion premium. Delivery basis and payment terms change the final premium."},
+    {"q": "What is a typical minimum order for copper?", "a": "Often one container or one LME lot, about 25 t. Small lots of wire rod can start from one or two coils, but the premium is higher."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Copper cathode vs wire rod", "columns": ["", "Cathode", "Wire rod"], "rows": [
+      {"label": "Form", "values": ["Sheet of about 1 m²", "8 mm rod in coils"]},
+      {"label": "Standards", "values": ["EN 1978, ASTM B115", "EN 1977, ASTM B49"]},
+      {"label": "Grades", "values": ["Grade A, M00k", "Cu-ETP, Cu-OF"]},
+      {"label": "Packing", "values": ["Bundles 2–3 t", "Coils 3–5 t"]},
+      {"label": "HS code", "values": ["7403 11", "7408 11"]},
+      {"label": "Price", "values": ["LME + premium", "LME + premium + conversion"]}
+    ]},
+    {"type": "steps", "title": "How a copper deal works", "steps": [
+      {"title": "Contract", "text": "Grade, brand, LME + premium formula, quotational period"},
+      {"title": "Payment security", "text": "Letter of credit or escrow deal"},
+      {"title": "Loading and inspection", "text": "Weighing, sampling, surveyor seals"},
+      {"title": "Provisional invoice", "text": "90–95% of value against documents"},
+      {"title": "Final invoice", "text": "After assay and close of the quote"}
+    ]},
+    {"type": "facts", "title": "Copper in numbers", "items": [
+      {"value": "≥ 99.99%", "label": "Copper in Grade A cathode"},
+      {"value": "8 mm", "label": "Standard wire rod diameter"},
+      {"value": "≥ 100% IACS", "label": "Conductivity"},
+      {"value": "25 t", "label": "LME lot"},
+      {"value": "8.96 g/cm³", "label": "Copper density"}
+    ]}
+  ]
+}
