@@ -25,9 +25,13 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     [`/${lang}/suppliers`, s.menu.suppliers],
     [`/${lang}/account/deals`, s.menu.orders],
     [`/${lang}/logistics`, s.menu.logistics],
+  ] as const;
+  /** Shown in the "More" drop-down on desktop, inline in the scrolling bar on phones. */
+  const more = [
     [`/${lang}/freight/tenders`, dict.bx.ft.menu],
     [`/${lang}/track`, dict.bx.track.menu],
     [`/${lang}/exchanges`, s.menu.exchanges],
+    [`/${lang}/assistant`, `✨ ${dict.assistant.menu}`],
   ] as const;
 
   return (
@@ -128,7 +132,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               </div>
             </div>
           </details>
-          <nav className="flex flex-1 items-center gap-7 overflow-x-auto text-[15px] font-medium">
+          <nav className="flex flex-1 items-center gap-7 overflow-x-auto text-[15px] font-medium [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {menu.map(([href, label]) => (
               <Link key={href} href={href} className="shrink-0 py-[15px] hover:text-sky">{label}</Link>
             ))}
@@ -136,8 +140,21 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               {s.menu.auction}
               <img src="/img/star2.png" alt="" className="h-4 w-4" />
             </Link>
-            <Link href={`/${lang}/assistant`} className="shrink-0 py-[15px] hover:text-sky" data-testid="nav-assistant">✨ {dict.assistant.menu}</Link>
+            {more.map(([href, label]) => (
+              <Link key={href} href={href} className="shrink-0 py-[15px] hover:text-sky md:hidden">{label}</Link>
+            ))}
           </nav>
+          <details className="group/more relative hidden shrink-0 md:block">
+            <summary className="flex cursor-pointer list-none items-center gap-1.5 py-[15px] text-[15px] font-medium hover:text-sky">
+              {s.more}
+              <span className="text-[10px] transition group-open/more:rotate-180">▼</span>
+            </summary>
+            <div className="absolute right-0 top-full z-40 min-w-[240px] border border-line bg-white py-2 text-slate-900 shadow-xl">
+              {more.map(([href, label]) => (
+                <Link key={href} href={href} className="block px-4 py-2 text-[15px] hover:bg-tile-light hover:text-brand" {...(href.endsWith("/assistant") ? { "data-testid": "nav-assistant" } : {})}>{label}</Link>
+              ))}
+            </div>
+          </details>
         </div>
       </div>
     </header>
