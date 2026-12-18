@@ -1621,7 +1621,22 @@
       },
       "done": "Tamamlandı",
       "reopen": "Yeniden aç"
-    }
+    },
+    "topics": {
+      "oil": "Petrol ürünleri",
+      "industry": "Endüstriyel ürünler",
+      "trade": "Ticaret ve lojistik"
+    },
+    "toc": "İçindekiler",
+    "faq": "Sık sorulan sorular",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "page": "Sayfa",
+    "scheduled": "Bu makale {date} tarihinde yayınlanacak; şimdilik yalnızca yöneticiler görebilir.",
+    "related": "Bunları da okuyun",
+    "cta": "Tedarikçileri ve şehrinize teslim fiyatlarını bulun",
+    "ctaButton": "Kataloğu aç",
+    "rfqButton": "İhale başlat"
   },
   "freight": {
     "title": "Taşıma bul",

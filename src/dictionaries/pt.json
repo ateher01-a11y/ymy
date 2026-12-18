@@ -1621,7 +1621,22 @@
       },
       "done": "Concluído",
       "reopen": "Reabrir"
-    }
+    },
+    "topics": {
+      "oil": "Derivados de petróleo",
+      "industry": "Bens industriais",
+      "trade": "Comércio e logística"
+    },
+    "toc": "Índice",
+    "faq": "Perguntas frequentes",
+    "prev": "Anterior",
+    "next": "Próxima",
+    "page": "Página",
+    "scheduled": "Este artigo será publicado em {date}; por enquanto só os administradores o veem.",
+    "related": "Leia também",
+    "cta": "Encontre fornecedores e preços entregues na sua cidade",
+    "ctaButton": "Abrir o catálogo",
+    "rfqButton": "Criar uma licitação"
   },
   "freight": {
     "title": "Encontrar transporte",

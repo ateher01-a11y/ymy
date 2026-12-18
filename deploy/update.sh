@@ -25,6 +25,7 @@ echo "== Database: client, migrations, demo data on an empty base, admins"
 npx prisma generate
 npx prisma migrate deploy
 npx tsx scripts/deploy-db.ts
+npx tsx scripts/blog-build.ts
 
 echo "== Building"
 # The live site keeps running on the previous build until the restart below.

@@ -1621,7 +1621,22 @@
       },
       "done": "Traité",
       "reopen": "Rouvrir"
-    }
+    },
+    "topics": {
+      "oil": "Produits pétroliers",
+      "industry": "Biens industriels",
+      "trade": "Commerce et logistique"
+    },
+    "toc": "Sommaire",
+    "faq": "Questions fréquentes",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "page": "Page",
+    "scheduled": "Cet article paraîtra le {date} ; pour l'instant seuls les administrateurs le voient.",
+    "related": "À lire aussi",
+    "cta": "Trouvez des fournisseurs et des prix rendus dans votre ville",
+    "ctaButton": "Ouvrir le catalogue",
+    "rfqButton": "Lancer un appel d'offres"
   },
   "freight": {
     "title": "Trouver un transport",

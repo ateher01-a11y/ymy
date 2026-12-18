@@ -1681,7 +1681,22 @@
       },
       "done": "Done",
       "reopen": "Reopen"
-    }
+    },
+    "topics": {
+      "oil": "Petroleum products",
+      "industry": "Industrial goods",
+      "trade": "Trade and logistics"
+    },
+    "toc": "Contents",
+    "faq": "Frequently asked questions",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "scheduled": "This article is scheduled for {date} and is visible only to admins for now.",
+    "related": "Read also",
+    "cta": "Find suppliers and delivered prices to your city",
+    "ctaButton": "Open the catalog",
+    "rfqButton": "Start a tender"
   },
   "freight": {
     "title": "Find delivery",

@@ -37,7 +37,7 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
   if (page > 1) return products.map((p) => ({ path: `/products/${p.slug}`, lastmod: p.updatedAt, priority: 0.8, changefreq: "daily", images: p.images }));
   const [companies, posts, rfqs, cats, brands, lanes, hs4] = await Promise.all([
     db.company.findMany({ where: { blocked: false, OR: [{ products: { some: { published: true } } }, { type: { in: ["CARRIER", "TERMINAL"] } }] }, select: { id: true, updatedAt: true } }),
-    db.post.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }),
+    db.post.findMany({ where: { published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] }, select: { slug: true, updatedAt: true } }),
     db.rfq.findMany({ where: { status: "OPEN", closesAt: { gt: new Date() } }, select: { id: true, createdAt: true } }),
     db.category.findMany({ select: { slug: true } }),
     db.product.findMany({ where: { published: true, brand: { not: null } }, select: { brand: true }, distinct: ["brand"] }),

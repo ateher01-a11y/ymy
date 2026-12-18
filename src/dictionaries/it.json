@@ -1621,7 +1621,22 @@
       },
       "done": "Fatto",
       "reopen": "Riapri"
-    }
+    },
+    "topics": {
+      "oil": "Prodotti petroliferi",
+      "industry": "Beni industriali",
+      "trade": "Commercio e logistica"
+    },
+    "toc": "Indice",
+    "faq": "Domande frequenti",
+    "prev": "Indietro",
+    "next": "Avanti",
+    "page": "Pagina",
+    "scheduled": "Questo articolo uscirà il {date}; per ora lo vedono solo gli amministratori.",
+    "related": "Leggi anche",
+    "cta": "Trova fornitori e prezzi resi nella tua città",
+    "ctaButton": "Apri il catalogo",
+    "rfqButton": "Avvia una gara"
   },
   "freight": {
     "title": "Trova spedizione",
