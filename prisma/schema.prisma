@@ -953,6 +953,8 @@ model Post {
   body        Json // paragraphs separated by blank lines
   cover       String? // image URL
   emoji       String?
+  topic       String? // SEO article group: oil, industry, trade (articles from content/blog)
+  faq         Json? // { lang: [{ q, a }] } — shown under the article and as FAQPage markup
   published   Boolean   @default(false)
   publishedAt DateTime?
   authorId    String?
@@ -960,6 +962,7 @@ model Post {
   updatedAt   DateTime  @updatedAt
 
   @@index([published, publishedAt])
+  @@index([topic])
 }
 
 /**

@@ -3,19 +3,25 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t } from "@/lib/i18n";
 import { getPost, getPosts, paragraphs } from "@/lib/content";
+import { getCurrentUser } from "@/lib/auth";
 import { PostCard } from "@/components/site/post-card";
 import { Zagolovok } from "@/components/site/product-tile";
+import { Markdown, headings, isMarkdown } from "@/components/site/markdown";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
-import { articleLd, breadcrumbLd } from "@/lib/structured-data";
+import { articleLd, breadcrumbLd, faqLd } from "@/lib/structured-data";
+import { coverFor } from "@/lib/post-cover";
+
+type Faq = { q: string; a: string }[];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) return {};
   const p = await getPost(decodeURIComponent(slug));
   if (!p) return { robots: { index: false } };
-  return pageMeta({ lang, path: `/blog/${p.slug}`, title: t(p.title, lang), description: t(p.excerpt, lang) || t(p.body, lang), images: p.cover ? [p.cover] : [], type: "article" });
+  const cover = coverFor(p.cover, lang);
+  return pageMeta({ lang, path: `/blog/${p.slug}`, title: t(p.title, lang), description: t(p.excerpt, lang) || t(p.body, lang), images: cover ? [cover] : [], type: "article" });
 }
 
 export default function PostPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
@@ -29,28 +35,81 @@ export default function PostPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
 async function Post({ params }: { params: PageProps<"/[lang]/blog/[slug]">["params"] }) {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
-  const [dict, p] = await Promise.all([getDictionary(lang), getPost(decodeURIComponent(slug))]);
+  const user = await getCurrentUser();
+  const [dict, p] = await Promise.all([getDictionary(lang), getPost(decodeURIComponent(slug), { preview: !!user?.isAdmin })]);
   if (!p) notFound();
-  const more = await getPosts({ excludeId: p.id, take: 3 });
   const c = dict.content;
+  const body = t(p.body, lang);
+  const md = isMarkdown(body);
+  const toc = md ? headings(body).filter((h) => h.level === 2) : [];
+  const faq = ((p.faq as Record<string, Faq> | null)?.[lang] ?? []) as Faq;
+  const more = await getPosts({ excludeId: p.id, take: 3, ...(p.topic ? { topic: p.topic } : {}) });
+  const cover = coverFor(p.cover, lang);
+  const scheduled = p.publishedAt && p.publishedAt > new Date();
+  const topicLabel = p.topic ? (c.topics as Record<string, string>)[p.topic] : null;
   return (
     <div className="space-y-12">
-      <JsonLd data={[articleLd({ lang, slug: p.slug, title: t(p.title, lang), excerpt: t(p.excerpt, lang), image: p.cover, published: p.publishedAt, modified: p.updatedAt }), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: c.blog, url: `/${lang}/blog` }, { name: t(p.title, lang), url: `/${lang}/blog/${p.slug}` }])]} />
-      <article className="max-w-3xl" data-testid="post">
-        <nav className="mb-4 text-sm text-muted">
-          <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/blog`} className="hover:underline">{c.blog}</Link> / <Link href={`/${lang}/blog?kind=${p.kind}`} className="hover:underline">{c.kinds[p.kind]}</Link>
-        </nav>
-        <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{t(p.title, lang)}</h1>
-        {p.publishedAt && <div className="mt-3 text-sm text-muted">{new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(p.publishedAt)}</div>}
-        {p.cover && <img src={p.cover} alt="" className="mt-6 max-h-96 w-full object-cover" />}
-        {p.excerpt && <p className="mt-6 text-[19px] leading-8 text-navy">{t(p.excerpt, lang)}</p>}
-        <div className="mt-6 space-y-4 text-[17px] leading-7 text-slate-700">
-          {paragraphs(t(p.body, lang)).map((x, i) => <p key={i} className="whitespace-pre-line">{x}</p>)}
-        </div>
-      </article>
+      <JsonLd data={[
+        articleLd({ lang, slug: p.slug, title: t(p.title, lang), excerpt: t(p.excerpt, lang), image: cover, published: p.publishedAt, modified: p.updatedAt }),
+        breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: c.blog, url: `/${lang}/blog` }, { name: t(p.title, lang), url: `/${lang}/blog/${p.slug}` }]),
+        ...(faq.length ? [faqLd(faq)] : []),
+      ]} />
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <article className="min-w-0 max-w-3xl" data-testid="post">
+          {scheduled && <div className="mb-4 border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">{c.scheduled.replace("{date}", new Intl.DateTimeFormat(lang, { dateStyle: "long", timeStyle: "short" }).format(p.publishedAt!))}</div>}
+          <nav className="mb-4 text-sm text-muted">
+            <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/blog`} className="hover:underline">{c.blog}</Link> / {topicLabel
+              ? <Link href={`/${lang}/blog?topic=${p.topic}`} className="hover:underline">{topicLabel}</Link>
+              : <Link href={`/${lang}/blog?kind=${p.kind}`} className="hover:underline">{c.kinds[p.kind]}</Link>}
+          </nav>
+          <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{t(p.title, lang)}</h1>
+          {p.publishedAt && <div className="mt-3 text-sm text-muted">{new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(p.publishedAt)}</div>}
+          {cover && <img src={cover} alt={t(p.title, lang)} className="mt-6 w-full border border-line object-cover" />}
+          {p.excerpt && <p className="mt-6 text-[19px] leading-8 text-navy">{t(p.excerpt, lang)}</p>}
+          {toc.length > 2 && (
+            <nav className="mt-6 border border-line bg-tile-light p-5 lg:hidden" aria-label={c.toc}>
+              <div className="mb-2 font-semibold text-navy">{c.toc}</div>
+              <ol className="list-decimal space-y-1 ps-5 text-[15px]">{toc.map((h) => <li key={h.id}><a href={`#${h.id}`} className="text-brand hover:underline">{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+          <div className="mt-6 space-y-5 text-[17px] leading-7 text-slate-700">
+            {md ? <Markdown md={body} lang={lang} /> : paragraphs(body).map((x, i) => <p key={i} className="whitespace-pre-line">{x}</p>)}
+          </div>
+          {faq.length > 0 && (
+            <section className="mt-10" aria-labelledby="faq">
+              <h2 id="faq" className="text-[24px] font-semibold text-navy">{c.faq}</h2>
+              <div className="mt-4 divide-y divide-line border border-line bg-white">
+                {faq.map((f, i) => (
+                  <details key={i} className="group p-5" open={i === 0}>
+                    <summary className="cursor-pointer list-none font-medium text-navy marker:hidden">{f.q}</summary>
+                    <p className="mt-3 text-[16px] leading-7 text-slate-700">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+          {p.topic && (
+            <div className="mt-10 flex flex-col gap-4 bg-navy p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+              <div className="text-[18px] font-medium">{c.cta}</div>
+              <div className="flex shrink-0 gap-2">
+                <Link href={`/${lang}/catalog`} className="bg-white px-4 py-2.5 text-sm font-medium text-navy hover:bg-tile">{c.ctaButton}</Link>
+                <Link href={`/${lang}/rfq/new`} className="border border-white px-4 py-2.5 text-sm text-white hover:bg-white/10">{c.rfqButton}</Link>
+              </div>
+            </div>
+          )}
+        </article>
+        {toc.length > 2 && (
+          <aside className="hidden lg:block">
+            <nav className="sticky top-24 border border-line bg-white p-5" aria-label={c.toc}>
+              <div className="mb-3 font-semibold text-navy">{c.toc}</div>
+              <ol className="space-y-2 text-sm">{toc.map((h) => <li key={h.id}><a href={`#${h.id}`} className="text-muted hover:text-brand">{h.text}</a></li>)}</ol>
+            </nav>
+          </aside>
+        )}
+      </div>
       {more.length > 0 && (
         <section>
-          <Zagolovok title={c.more} href={`/${lang}/blog`} linkLabel={c.all} />
+          <Zagolovok title={p.topic ? c.related : c.more} href={`/${lang}/blog${p.topic ? `?topic=${p.topic}` : ""}`} linkLabel={c.all} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{more.map((x) => <PostCard key={x.id} p={x} lang={lang} dict={dict} />)}</div>
         </section>
       )}

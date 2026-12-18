@@ -1621,7 +1621,22 @@
       },
       "done": "Erledigt",
       "reopen": "Wieder öffnen"
-    }
+    },
+    "topics": {
+      "oil": "Mineralölprodukte",
+      "industry": "Industriegüter",
+      "trade": "Handel und Logistik"
+    },
+    "toc": "Inhalt",
+    "faq": "Häufige Fragen",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "page": "Seite",
+    "scheduled": "Dieser Artikel erscheint am {date} und ist bis dahin nur für Admins sichtbar.",
+    "related": "Lesen Sie auch",
+    "cta": "Lieferanten und Lieferpreise bis in Ihre Stadt finden",
+    "ctaButton": "Katalog öffnen",
+    "rfqButton": "Ausschreibung starten"
   },
   "freight": {
     "title": "Lieferung finden",

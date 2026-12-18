@@ -3,19 +3,37 @@ import { connection } from "next/server";
 import type { PostKind } from "@prisma/client";
 import { db } from "@/lib/db";
 
-export async function getPosts(opts: { kind?: PostKind; take?: number; excludeId?: string } = {}) {
+/** Published posts whose date has come (SEO articles are scheduled ahead, see scripts/blog-build.ts). */
+const live = () => ({ published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] });
+
+export async function getPosts(opts: { kind?: PostKind; topic?: string; take?: number; skip?: number; excludeId?: string } = {}) {
   await connection();
   return db.post.findMany({
-    where: { published: true, ...(opts.kind ? { kind: opts.kind } : {}), ...(opts.excludeId ? { id: { not: opts.excludeId } } : {}) },
+    where: { ...live(), ...(opts.kind ? { kind: opts.kind } : {}), ...(opts.topic ? { topic: opts.topic } : {}), ...(opts.excludeId ? { id: { not: opts.excludeId } } : {}) },
     orderBy: { publishedAt: "desc" },
     take: opts.take,
+    skip: opts.skip,
   });
+}
+
+export async function countPosts(opts: { kind?: PostKind; topic?: string } = {}) {
+  await connection();
+  return db.post.count({ where: { ...live(), ...(opts.kind ? { kind: opts.kind } : {}), ...(opts.topic ? { topic: opts.topic } : {}) } });
+}
+
+/** Articles that are scheduled but not out yet: how many and when the last one goes out. */
+export async function scheduledPosts() {
+  await connection();
+  const where = { published: true, publishedAt: { gt: new Date() } };
+  const [count, last] = await Promise.all([db.post.count({ where }), db.post.findFirst({ where, orderBy: { publishedAt: "desc" }, select: { publishedAt: true } })]);
+  return { count, last: last?.publishedAt ?? null };
 }
 export type PostRow = Awaited<ReturnType<typeof getPosts>>[number];
 
-export async function getPost(slug: string) {
+/** A live post; with preview (platform admins) also one that is scheduled for later. */
+export async function getPost(slug: string, opts: { preview?: boolean } = {}) {
   await connection();
-  return db.post.findFirst({ where: { slug, published: true } });
+  return db.post.findFirst({ where: opts.preview ? { slug, published: true } : { slug, ...live() } });
 }
 
 export async function getFaqItems() {

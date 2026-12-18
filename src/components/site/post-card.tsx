@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { t, type Dictionary, type Locale } from "@/lib/i18n";
 import type { PostRow } from "@/lib/content";
+import { coverFor } from "@/lib/post-cover";
 
 /** Article tile of the old blog: picture, date, title, short text. */
 export function PostCard({ p, lang, dict }: { p: PostRow; lang: Locale; dict: Dictionary }) {
   return (
     <Link href={`/${lang}/blog/${p.slug}`} className="group flex flex-col border border-line bg-white transition hover:border-brand hover:shadow-md" data-testid="post-card">
       <div className="flex h-44 items-center justify-center overflow-hidden bg-tile-light text-6xl">
-        {p.cover ? <img src={p.cover} alt="" className="h-full w-full object-cover" /> : <span aria-hidden="true">{p.emoji ?? "📰"}</span>}
+        {p.cover ? <img src={coverFor(p.cover, lang)!} alt="" loading="lazy" className="h-full w-full object-cover" /> : <span aria-hidden="true">{p.emoji ?? "📰"}</span>}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-2 flex items-center gap-2 text-xs text-muted">
