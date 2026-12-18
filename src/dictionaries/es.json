@@ -1142,6 +1142,31 @@
         "bulk": "tarifa a granel",
         "lotAsked": "Lote del cálculo: su cantidad {qty} {unit} = {t} t"
       }
+    },
+    "fleet": {
+      "title": "Buques en el mar",
+      "text": "Buques mercantes en las rutas marítimas del mundo: portacontenedores, petroleros, graneleros, metaneros. Pulse un buque para ver su ruta, carga y tiempo hasta puerto.",
+      "demo": "Demo: buques y rutas ilustrativos, movimiento acelerado. Los datos AIS en vivo se conectan con una clave API.",
+      "atSea": "buques en el mapa",
+      "pick": "Pulse un buque",
+      "speed": "Velocidad",
+      "knots": "nudos",
+      "route": "Ruta",
+      "cargo": "Carga",
+      "eta": "Hasta puerto",
+      "hours": "h",
+      "days": "días",
+      "flag": "Bandera",
+      "homePort": "Puerto de matrícula",
+      "toFreight": "Calcular flete",
+      "types": {
+        "container": "Portacontenedores",
+        "tanker": "Petrolero",
+        "bulk": "Granelero",
+        "roro": "Ro-ro / portavehículos",
+        "lng": "Metanero GNL",
+        "general": "Carga general"
+      }
     }
   },
   "pages": {

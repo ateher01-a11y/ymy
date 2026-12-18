@@ -1142,6 +1142,31 @@
         "bulk": "Großmengentarif",
         "lotAsked": "Partie für die Berechnung: Ihre Menge {qty} {unit} = {t} t"
       }
+    },
+    "fleet": {
+      "title": "Schiffe auf See",
+      "text": "Handelsschiffe auf den Seewegen der Welt: Containerschiffe, Tanker, Massengutfrachter, LNG-Tanker. Klicken Sie auf ein Schiff für Route, Ladung und Zeit bis zum Hafen.",
+      "demo": "Demo: Schiffe und Routen sind beispielhaft, die Bewegung ist beschleunigt. Live-AIS-Daten per API-Schlüssel.",
+      "atSea": "Schiffe auf der Karte",
+      "pick": "Schiff anklicken",
+      "speed": "Geschwindigkeit",
+      "knots": "kn",
+      "route": "Route",
+      "cargo": "Ladung",
+      "eta": "Bis zum Hafen",
+      "hours": "h",
+      "days": "Tage",
+      "flag": "Flagge",
+      "homePort": "Heimathafen",
+      "toFreight": "Fracht berechnen",
+      "types": {
+        "container": "Containerschiff",
+        "tanker": "Tanker",
+        "bulk": "Massengutfrachter",
+        "roro": "Ro-Ro / Autotransporter",
+        "lng": "LNG-Tanker",
+        "general": "Stückgut"
+      }
     }
   },
   "pages": {

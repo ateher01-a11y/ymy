@@ -1142,6 +1142,31 @@
         "bulk": "tarif vrac",
         "lotAsked": "Lot du calcul : votre quantité {qty} {unit} = {t} t"
       }
+    },
+    "fleet": {
+      "title": "Navires en mer",
+      "text": "Navires marchands sur les routes maritimes mondiales : porte-conteneurs, pétroliers, vraquiers, méthaniers. Cliquez sur un navire pour voir sa route, sa cargaison et le temps jusqu'au port.",
+      "demo": "Démo : navires et routes illustratifs, mouvement accéléré. Les données AIS en direct se connectent avec une clé API.",
+      "atSea": "navires sur la carte",
+      "pick": "Cliquez sur un navire",
+      "speed": "Vitesse",
+      "knots": "nœuds",
+      "route": "Route",
+      "cargo": "Cargaison",
+      "eta": "Jusqu'au port",
+      "hours": "h",
+      "days": "jours",
+      "flag": "Pavillon",
+      "homePort": "Port d'attache",
+      "toFreight": "Calculer le fret",
+      "types": {
+        "container": "Porte-conteneurs",
+        "tanker": "Pétrolier",
+        "bulk": "Vraquier",
+        "roro": "Ro-ro / transporteur de voitures",
+        "lng": "Méthanier GNL",
+        "general": "Marchandises diverses"
+      }
     }
   },
   "pages": {
