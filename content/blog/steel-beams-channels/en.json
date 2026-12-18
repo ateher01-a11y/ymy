@@ -1,0 +1,38 @@
+{
+  "title": "Steel Beams and Channels: Wholesale Buyer's Guide to Sizes and Grades",
+  "description": "Steel beams and channels in bulk: how to read 20B1 and 16P sizes, GOST vs IPE/HEA/UPN equivalents, steel grades, weight per metre and delivered cost.",
+  "keywords": ["steel beams and channels", "wholesale steel I-beams", "steel channel suppliers", "IPE HEA beams bulk", "UPN channel wholesale", "GOST I-beam equivalent"],
+  "body": "Steel beams and channels are the backbone of industrial buildings, pipe racks, bridges, equipment frames and floor structures. Unlike rebar, a wrong section or steel grade here does not just waste metal — it breaks the structural calculation. This guide explains how Russian and CIS section designations work, how they map to IPE, HEA and UPN, how to count weight and how to compare bulk offers for structural sections.\n\n## Types of I-beams and channels\n\nAn I-beam (H-beam for the wide-flange types) has a web and two flanges; a channel is a U-shaped section with both flanges on one side. The main CIS standards are:\n\n- **GOST R 57837-2017** — hot-rolled I-beams with parallel flange faces (replaced GOST 26020-83); series B (normal), Sh (wide flange), K (column) and D (additional);\n- **GOST 8239-89** — I-beams with tapered inner flange faces, sizes 10 to 60;\n- **GOST 8240-97** — hot-rolled channels: U (tapered flanges), P (parallel flanges), E (economy), L (light), S (special);\n- **GOST 8278-83** — cold-formed equal-flange channels bent from plate: lighter and cheaper, but for other loads.\n\nThe number is the section height in centimetres: 20B1 is a normal I-beam about 200 mm deep, first size; 16P is a 160 mm channel with parallel flanges. B beams suit floor beams, K sections columns, and Sh beams cases where more lateral stiffness is needed.\n\n[[fig:1]]\n\n## Steel grade: St3, S255 or 09G2S\n\nThe same section is rolled from different steels, and that drives both price and use.\n\n| Grade | Standard | Closest equivalent | Typical use |\n|---|---|---|---|\n| St3sp / St3ps | GOST 380-2005, GOST 535-2005 | S235JR, Q235B, A36 (approx.) | General construction, frames, platforms |\n| S245 / S255 | GOST 27772-2015 | S235–S275 | Building steelwork |\n| 09G2S / S345 | GOST 19281-2014, GOST 27772 | S355J2, Q355B | Cold climates, heavy loads |\n\nFor unheated structures in cold regions, designers usually require low-alloy steel with guaranteed impact toughness at sub-zero temperatures. If the drawings call for S345 or S355, substituting a mild grade \"at the same price\" is not acceptable without the engineer's approval.\n\n## How to calculate weight and price\n\nStructural sections are sold by the tonne but designed in metres. Convert using the theoretical mass per metre from the standard: a 20U channel weighs about 18.4 kg/m, a 20B1 I-beam about 22.4 kg/m. Actual batch weight can differ from theoretical by a few percent because of flange and web thickness tolerances, so the contract should say whether you pay by weighbridge or by theoretical weight.\n\n[[fig:2]]\n\nThe price per tonne usually includes:\n\n1. the base price for the section and steel grade;\n2. an extra for fixed lengths or cutting to size;\n3. an extra for small lots or incomplete size ranges;\n4. delivery by flatbed truck or rail gondola, plus unloading.\n\nCompare the delivered cost to your site, not the warehouse price list: the [delivered-price calculator](/tools) shows price, freight and fees in one figure.\n\n> The standard beam length is 12 m, while the inside length of a 40-ft container is only slightly more than 12 m. For container imports, order fixed lengths of 11.7–11.8 m, or the steel will have to be cut.\n\n## Documents and inspection\n\nEach batch comes with a mill certificate (under GOST 7566-2018 in Russia, or an EN 10204 type 3.1 inspection certificate in international trade) showing heat number, grade, mechanical properties and chemistry. The heat number on the bundle tag must match the certificate. On receipt, check section height, web and flange thickness with a caliper, straightness, laminations and laps, and weigh the truck. Hot-rolled I-beams and channels fall under HS heading 7216. For export paperwork, see our guide to [steel export documentation](/blog/metals-export-documents).\n\n[[fig:3]]\n\n## How to buy beams and channels on the portal\n\nFind the section in the [structural steel catalog](/catalog?q=steel+beams+channels), compare offers from stockists and mills with delivery to your city, and check the seller before paying. If you have a project schedule with dozens of sizes, post a [tender](/rfq): suppliers quote the whole list and a reverse auction pushes the total down. Payment through an escrow deal reaches the seller only after you accept the steel.",
+  "faq": [
+    {"q": "What is the difference between a 20B1, 20Sh1 and 20K1 I-beam?", "a": "All are about 200 mm deep but have different flange widths and thicknesses. B is a normal floor beam, Sh is wide-flange, and K is a column section with the widest, thickest flanges and the highest weight per metre."},
+    {"q": "Is a GOST I-beam the same as an IPE or HEA?", "a": "They are close but not identical: dimensions and section properties differ slightly. Use the European section only after the structural engineer has checked it."},
+    {"q": "What is the difference between U and P channels?", "a": "U-series channels have tapered inner flange faces, P-series have parallel faces. Weight is similar for the same size, but P is easier for bolted and welded connections."},
+    {"q": "What lengths are beams and channels supplied in?", "a": "Most often 12 m fixed length; 6, 9 and 11.7 m are also common, as are random lengths of 4–12 m. Cutting to size usually costs extra."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Sections and close EN equivalents", "columns": ["Section", "Standard", "Flanges", "EN equivalent"], "rows": [
+      {"label": "I-beam B", "values": ["GOST R 57837", "Parallel", "IPE"]},
+      {"label": "I-beam Sh", "values": ["GOST R 57837", "Parallel", "HEA"]},
+      {"label": "I-beam K", "values": ["GOST R 57837", "Parallel", "HEB / HEM"]},
+      {"label": "Standard I-beam", "values": ["GOST 8239-89", "Tapered", "IPN"]},
+      {"label": "Channel U", "values": ["GOST 8240-97", "Tapered", "UPN"]},
+      {"label": "Channel P", "values": ["GOST 8240-97", "Parallel", "UPE"]}
+    ]},
+    {"type": "bars", "title": "Weight per metre, U-series channel", "unit": "kg/m", "note": "Theoretical mass per GOST 8240-97, approximate", "bars": [
+      {"label": "10U", "value": 8.59, "display": "8.6"},
+      {"label": "12U", "value": 10.4, "display": "10.4"},
+      {"label": "16U", "value": 14.2, "display": "14.2"},
+      {"label": "20U", "value": 18.4, "display": "18.4"},
+      {"label": "24U", "value": 24.0, "display": "24.0"},
+      {"label": "30U", "value": 31.8, "display": "31.8"},
+      {"label": "40U", "value": 48.3, "display": "48.3"}
+    ]},
+    {"type": "facts", "title": "Logistics figures for structural sections", "items": [
+      {"value": "12 m", "label": "Typical fixed length"},
+      {"value": "11.7–11.8 m", "label": "Length for a 40-ft container"},
+      {"value": "up to 20 t", "label": "Flatbed truck, approx."},
+      {"value": "up to 69–70 t", "label": "Rail gondola car"},
+      {"value": "7216", "label": "HS heading"}
+    ]}
+  ]
+}
