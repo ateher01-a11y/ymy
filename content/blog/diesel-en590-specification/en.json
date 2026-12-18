@@ -1,0 +1,37 @@
+{
+  "title": "EN 590 Diesel Specification: Limits, Grades and How to Read a CoQ",
+  "description": "EN 590 diesel specification explained: sulphur, cetane number, density, flash point, FAME and cold-flow grades, plus how EN 590 compares with GOST 32511 and ASTM D975.",
+  "keywords": ["EN 590 diesel specification", "EN 590 diesel", "EN 590 10 ppm specs", "EN 590 standard parameters", "EN 590 vs ASTM D975", "diesel certificate of quality"],
+  "body": "The EN 590 diesel specification is the European standard for road diesel, and almost every export and international diesel contract refers to it. A buyer needs to know the EN 590 limits line by line: which properties are mandatory, what the acceptable ranges are and where off-spec fuel usually hides in a certificate of quality. This guide walks through the specification, compares it with the Russian GOST and the US ASTM standard and shows how to check a cargo.\n\n## What EN 590 is and where it applies\n\nEN 590 is issued by the European Committee for Standardization (CEN) and sets the requirements for automotive diesel in the EU and in many other markets. The standard is revised from time to time, so the contract should name the edition, for example EN 590:2022 or EN 590:2013+A1:2017. Sellers quote EN 590 for cargoes from Russia, India and the Gulf, and buyers in Turkey, the Mediterranean and Africa use it as the reference grade.\n\nThe Russian standard GOST 32511-2013 (class K5, \"Euro-5\") was developed from EN 590, so the key limits are the same. For the Russian side of the story, see our article on [Euro 5 diesel under GOST 32511](/blog/diesel-euro-5-gost-32511).\n\n## Key EN 590 diesel specification limits\n\nThe specification lists about twenty properties. These are the ones that matter most in procurement:\n\n| Property | EN 590 limit | Test method |\n|---|---|---|\n| Cetane number | min 51.0 | EN ISO 5165 |\n| Cetane index | min 46.0 | EN ISO 4264 |\n| Density at 15 °C | 820–845 kg/m³ | EN ISO 12185 |\n| Sulphur content | max 10 mg/kg | EN ISO 20846 |\n| Flash point | above 55 °C | EN ISO 2719 |\n| Polycyclic aromatic hydrocarbons | max 8 % m/m | EN 12916 |\n| Water content | max 200 mg/kg | EN ISO 12937 |\n| Total contamination | max 24 mg/kg | EN 12662 |\n| Lubricity (WSD at 60 °C) | max 460 µm | EN ISO 12156-1 |\n| Viscosity at 40 °C | 2.0–4.5 mm²/s | EN ISO 3104 |\n| FAME (biodiesel) content | max 7 % v/v | EN 14078 |\n\nThe standard also limits distillation (at least 85 % recovered at 350 °C, 95 % at or below 360 °C), carbon residue, ash, copper strip corrosion (class 1) and oxidation stability.\n\n[[fig:1]]\n\n## Cold-flow grades: A–F and arctic classes 0–4\n\nFor temperate climates EN 590 defines six grades by cold filter plugging point (CFPP): from grade A (+5 °C) to grade F (−20 °C) in 5 °C steps. For cold climates there are arctic classes 0–4 with CFPP from −20 to −44 °C; they allow a lower density (from 800 kg/m³) and a slightly lower cetane number. The destination country and season decide the grade, so a contract should say \"EN 590, grade C\" or \"class 2\", not just \"EN 590\". Cold-weather fuel is covered in our guide to [winter and arctic diesel grades](/blog/winter-diesel-arctic-grades).\n\n## EN 590 vs GOST 32511 vs ASTM D975\n\nEN 590 and GOST 32511 are almost identical on sulphur, cetane, density and lubricity. The US ASTM D975 works differently: grade S15 allows up to 15 ppm sulphur, the minimum cetane number is 40 and density is not specified at all. Fuel sold \"to ASTM\" cannot be assumed to meet EN 590 without a full analysis.\n\n[[fig:2]]\n\n> Offers for \"EN 590 type\", \"similar to EN 590\" or \"EN 590 10 ppm\" with no edition or grade are a reason to ask for the full certificate of quality. Such wording often hides high density, low cetane or too much water.\n\n## How to check a cargo against EN 590\n\nCompliance is proven by a certificate of quality (CoQ) for the specific shore tank or batch, not by a generic refinery certificate. A practical check:\n\n1. Match the standard edition and the grade or class on the CoQ with the contract.\n2. Go through the key lines: sulphur, cetane number, density, flash point, CFPP, water.\n3. Make sure the test methods are EN ISO methods, not unnamed ones.\n4. Draw and seal retained samples at loading and at discharge.\n5. For large parcels appoint an [independent surveyor](/blog/fuel-sampling-surveyor) to record quantity and quality.\n\nQuality also depends on storage: water and sediment build up in tanks, so a fresh analysis after long storage is worth paying for.\n\n[[fig:3]]\n\n## How to buy EN 590 diesel on the portal\n\nEach offer in the [catalog](/catalog?q=EN+590+diesel) shows the standard, grade and delivery basis. For regular volumes or an export cargo, post a [tender](/rfq): suppliers send prices together with their CoQs, and a reverse auction pushes the price down. You can pay through an escrow deal, so the seller is paid only after delivery and document checks. General rules for bulk purchasing are in our [wholesale diesel buyer guide](/blog/diesel-fuel-wholesale-buyer-guide).",
+  "faq": [
+    {"q": "What is the sulphur limit in EN 590?", "a": "Maximum 10 mg/kg (10 ppm). The limit is the same for all temperate grades and arctic classes."},
+    {"q": "Is EN 590 the same as GOST 32511-2013?", "a": "GOST 32511 was developed from EN 590, so the key limits match: sulphur up to 10 mg/kg, cetane number from 51, density 820–845 kg/m³. The differences are mostly in paperwork and national test methods."},
+    {"q": "Can EN 590 diesel contain biodiesel?", "a": "Yes, up to 7 % v/v of fatty acid methyl esters (FAME) meeting EN 14214. If you need diesel without bio content, state it separately in the contract."},
+    {"q": "What does 'EN 590 10 ppm' mean?", "a": "It is trade shorthand for EN 590 diesel with sulphur of 10 mg/kg or less. It says nothing about grade or edition, so ask for the full CoQ."}
+  ],
+  "figures": [
+    {"type": "facts", "title": "Key EN 590 limits", "items": [
+      {"value": "≤10 mg/kg", "label": "Sulphur"},
+      {"value": "≥51", "label": "Cetane number"},
+      {"value": "820–845", "label": "Density at 15 °C, kg/m³"},
+      {"value": ">55 °C", "label": "Flash point"},
+      {"value": "≤7 % v/v", "label": "FAME content"},
+      {"value": "≤460 µm", "label": "Lubricity (WSD)"}
+    ]},
+    {"type": "compare", "title": "EN 590 vs GOST 32511 vs ASTM D975", "columns": ["", "EN 590", "GOST 32511 (K5)", "ASTM D975 (S15)"], "rows": [
+      {"label": "Sulphur", "values": ["≤10 mg/kg", "≤10 mg/kg", "≤15 ppm"]},
+      {"label": "Cetane number", "values": ["≥51", "≥51", "≥40"]},
+      {"label": "Density at 15 °C", "values": ["820–845 kg/m³", "820–845 kg/m³", "not specified"]},
+      {"label": "Lubricity", "values": ["≤460 µm", "≤460 µm", "≤520 µm"]},
+      {"label": "FAME", "values": ["≤7 %", "≤7 %", "≤5 %"]},
+      {"label": "Used in", "values": ["EU, export", "Russia, EAEU", "USA"]}
+    ]},
+    {"type": "steps", "title": "Checking a cargo against EN 590", "steps": [
+      {"title": "Certificate of quality", "text": "For the specific tank or batch"},
+      {"title": "Edition and grade", "text": "Must match the contract"},
+      {"title": "Key lines", "text": "Sulphur, cetane, density, flash, CFPP"},
+      {"title": "Retained samples", "text": "Drawn and sealed at loading"},
+      {"title": "Surveyor", "text": "Independent control of large parcels"}
+    ]}
+  ]
+}

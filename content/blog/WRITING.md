@@ -56,3 +56,7 @@ Reference example: `diesel-fuel-wholesale-buyer-guide/ru.json`.
 
 ## Check
 `npx tsx scripts/blog-build.ts --check --only=<slug>` — fix every line it prints until the topic shows as ready.
+
+## Do not duplicate other topics
+`plan.tsv` has close topics (e.g. several about diesel). Keep your article on its own angle and search intent, and link to
+the neighbouring topic (`/blog/<slug>`) instead of repeating it. Titles and first paragraphs must not look like another topic's.
