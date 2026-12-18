@@ -36,6 +36,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
+  --font-hull: var(--font-hull-src), Impact, "Arial Narrow", sans-serif;
 }
 
 body {

@@ -1142,6 +1142,31 @@
         "bulk": "大宗费率",
         "lotAsked": "计算批量：您的数量 {qty} {unit} = {t} 吨"
       }
+    },
+    "fleet": {
+      "title": "海上船舶",
+      "text": "全球航线上的商船动态：集装箱船、油轮、散货船、LNG运输船。点击船舶查看航线、货物和到港时间。",
+      "demo": "演示：船舶和航线为示意，运动已加速。实时AIS数据可通过API密钥接入。",
+      "atSea": "艘船在地图上",
+      "pick": "点击船舶",
+      "speed": "航速",
+      "knots": "节",
+      "route": "航线",
+      "cargo": "货物",
+      "eta": "距到港",
+      "hours": "小时",
+      "days": "天",
+      "flag": "船旗",
+      "homePort": "船籍港",
+      "toFreight": "计算运费",
+      "types": {
+        "container": "集装箱船",
+        "tanker": "油轮",
+        "bulk": "散货船",
+        "roro": "滚装船",
+        "lng": "LNG运输船",
+        "general": "杂货船"
+      }
     }
   },
   "pages": {

@@ -1142,6 +1142,31 @@
         "bulk": "tariffa all'ingrosso",
         "lotAsked": "Lotto del calcolo: la tua quantità {qty} {unit} = {t} t"
       }
+    },
+    "fleet": {
+      "title": "Navi in mare",
+      "text": "Navi mercantili sulle rotte marittime mondiali: portacontainer, petroliere, bulk carrier, metaniere. Clicca una nave per vedere rotta, carico e tempo all'arrivo.",
+      "demo": "Demo: navi e rotte illustrative, movimento accelerato. I dati AIS in tempo reale si collegano con una chiave API.",
+      "atSea": "navi sulla mappa",
+      "pick": "Clicca una nave",
+      "speed": "Velocità",
+      "knots": "nodi",
+      "route": "Rotta",
+      "cargo": "Carico",
+      "eta": "All'arrivo",
+      "hours": "h",
+      "days": "giorni",
+      "flag": "Bandiera",
+      "homePort": "Porto di registro",
+      "toFreight": "Calcola il nolo",
+      "types": {
+        "container": "Portacontainer",
+        "tanker": "Petroliera",
+        "bulk": "Bulk carrier",
+        "roro": "Ro-ro / car carrier",
+        "lng": "Metaniera GNL",
+        "general": "Carico generale"
+      }
     }
   },
   "pages": {

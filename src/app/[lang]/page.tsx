@@ -8,6 +8,7 @@ import { OfferCard, RfqCard } from "@/components/cards";
 import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile";
 import { Banner, Faq, NameTile } from "@/components/site/blocks";
 import { Coverage } from "@/components/site/coverage";
+import { VesselMap } from "@/components/site/vessel-map";
 import { sectionMeta } from "@/lib/seo";
 
 export const generateMetadata = sectionMeta("", (d) => d.seo.home);
@@ -25,6 +26,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </Suspense>
 
       <Tiles lang={lang} dict={dict} />
+
+      <VesselMap lang={lang} tx={s.fleet} />
 
       <section className="mt-20">
         <Zagolovok title={s.popularCategories} href={`/${lang}/catalog`} linkLabel={s.showAll} />
@@ -123,10 +126,15 @@ function Tiles({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:auto-rows-[185px] md:grid-cols-12">
       {items.map(([key, href, span]) => (
-        <Link key={key} href={href} className={`flex min-h-[160px] items-center justify-center border border-black bg-tile px-10 text-center text-[18px] leading-6 text-navy transition duration-300 hover:bg-tile-light ${span}`}>
-          <span>
-            <span className="block text-[30px] font-bold leading-[60px] sm:text-[36px] sm:leading-[73px]">{tl[key].name}</span>
-            {tl[key].text}
+        <Link key={key} href={href} className={`group relative flex min-h-[160px] items-center justify-center overflow-hidden border border-black bg-navy px-8 text-center text-white ${span}`}>
+          {/* picture behind the lettering: ship hulls, containers, port cranes (public/img/tiles, swap for photos any time) */}
+          <span aria-hidden className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-105" style={{ backgroundImage: `url(/img/tiles/${key}.svg)` }} />
+          <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,21,52,0.15)_0%,rgba(8,21,52,0.55)_100%)] transition group-hover:bg-[linear-gradient(180deg,rgba(8,21,52,0.05)_0%,rgba(8,21,52,0.45)_100%)]" />
+          <span className="relative">
+            {/* the section name painted like a ship's name on the hull */}
+            <span className="block font-hull text-[40px] font-bold uppercase leading-none tracking-[0.1em] [text-shadow:0_2px_0_rgba(0,0,0,0.35),0_0_18px_rgba(0,0,0,0.45)] sm:text-[54px]">{tl[key].name}</span>
+            <span className="mt-1 block font-hull text-[11px] font-medium uppercase tracking-[0.45em] text-white/85">YMY.RU</span>
+            <span className="mt-3 block text-[15px] leading-5 text-white/90 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">{tl[key].text}</span>
           </span>
         </Link>
       ))}

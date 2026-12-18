@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Roboto } from "next/font/google";
+import { Oswald, Roboto } from "next/font/google";
 import "../globals.css";
 import { site } from "@/config/site";
 import { SiteHeader } from "@/components/site/header";
@@ -11,6 +11,8 @@ import { JsonLd } from "@/components/site/json-ld";
 import { organizationLd, websiteLd } from "@/lib/structured-data";
 
 const sans = Roboto({ variable: "--font-sans", subsets: ["latin", "cyrillic"], weight: ["300", "400", "500", "700", "900"] });
+/** Condensed caps for ship-name lettering (home tiles, vessel map). */
+const hull = Oswald({ variable: "--font-hull-src", subsets: ["latin", "cyrillic"], weight: ["500", "700"] });
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -46,7 +48,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const dict = await getDictionary(lang);
 
   return (
-    <html lang={lang} dir={rtlLocales.has(lang) ? "rtl" : "ltr"} className={`${sans.variable} h-full antialiased`}>
+    <html lang={lang} dir={rtlLocales.has(lang) ? "rtl" : "ltr"} className={`${sans.variable} ${hull.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-white text-slate-900">
         <JsonLd data={[organizationLd(), websiteLd(lang)]} />
         <SiteHeader lang={lang} dict={dict} />

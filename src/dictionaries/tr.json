@@ -1142,6 +1142,31 @@
         "bulk": "toplu tarife",
         "lotAsked": "Hesap partisi: miktarınız {qty} {unit} = {t} t"
       }
+    },
+    "fleet": {
+      "title": "Denizdeki gemiler",
+      "text": "Dünya deniz yollarındaki ticari gemiler: konteyner gemileri, tankerler, dökme yük gemileri, LNG tankerleri. Rota, yük ve limana kalan süreyi görmek için bir gemiye tıklayın.",
+      "demo": "Demo: gemiler ve rotalar temsilidir, hareket hızlandırılmıştır. Canlı AIS verileri API anahtarıyla bağlanır.",
+      "atSea": "gemi haritada",
+      "pick": "Bir gemiye tıklayın",
+      "speed": "Hız",
+      "knots": "knot",
+      "route": "Rota",
+      "cargo": "Yük",
+      "eta": "Limana",
+      "hours": "sa",
+      "days": "gün",
+      "flag": "Bayrak",
+      "homePort": "Bağlama limanı",
+      "toFreight": "Navlun hesapla",
+      "types": {
+        "container": "Konteyner gemisi",
+        "tanker": "Tanker",
+        "bulk": "Dökme yük gemisi",
+        "roro": "Ro-ro / araç taşıyıcı",
+        "lng": "LNG tankeri",
+        "general": "Genel kargo"
+      }
     }
   },
   "pages": {

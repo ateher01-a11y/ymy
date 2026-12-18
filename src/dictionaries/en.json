@@ -1198,6 +1198,31 @@
         "bulk": "bulk rate",
         "lotAsked": "Lot for the calculation: your quantity {qty} {unit} = {t} t"
       }
+    },
+    "fleet": {
+      "title": "Ships at sea",
+      "text": "Merchant ships moving along the world's shipping lanes: container ships, tankers, bulk carriers, LNG carriers. Click a ship to see its route, cargo and time to port.",
+      "demo": "Demo: ships and routes are illustrative, motion is sped up. Live AIS data connects with an API key.",
+      "atSea": "ships on the map",
+      "pick": "Click a ship",
+      "speed": "Speed",
+      "knots": "kn",
+      "route": "Route",
+      "cargo": "Cargo",
+      "eta": "To port",
+      "hours": "h",
+      "days": "days",
+      "flag": "Flag",
+      "homePort": "Home port",
+      "toFreight": "Get a freight quote",
+      "types": {
+        "container": "Container ship",
+        "tanker": "Tanker",
+        "bulk": "Bulk carrier",
+        "roro": "Ro-ro / car carrier",
+        "lng": "LNG carrier",
+        "general": "General cargo"
+      }
     }
   },
   "pages": {
