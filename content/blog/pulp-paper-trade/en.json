@@ -1,0 +1,34 @@
+{
+  "title": "Pulp and Paper Trade: Grades, Quality Specs, Logistics and Deals",
+  "description": "Pulp and paper trade explained for buyers: market pulp and paper grades, how lots are accepted on quality, ADt weight, index pricing, shipping and documents.",
+  "keywords": ["pulp and paper trade", "market pulp suppliers", "NBSK pulp buyers", "bleached hardwood kraft pulp", "kraftliner wholesale", "paper reels bulk", "wood pulp export"],
+  "body": "In the pulp and paper trade, a wrong grade or a moisture dispute costs more than an extra percent of discount. Buyers are paper and board mills, packaging converters, tissue makers and printers; sellers are integrated pulp and paper mills and traders. This guide covers what is traded in bulk, how lots are accepted on quality, how the cargo travels and how to close a deal safely, including cross-border ones.\n\n## What is traded in pulp and paper markets\n\nMarket pulp is a semi-finished product for mills without their own pulping line. The main grades:\n\n- **NBSK (northern bleached softwood kraft)** — long fibre that gives strength; used in printing, tissue and packaging papers;\n- **BHKP / BEK (bleached hardwood kraft)** — short fibre from birch or eucalyptus that gives smoothness and opacity;\n- **UKP (unbleached kraft)** — for sack paper, kraftliner and technical grades;\n- **fluff pulp** — for diapers and absorbent hygiene products;\n- **dissolving pulp** — feedstock for viscose and chemicals, a separate niche market.\n\nOn the paper side, the most common bulk grades are kraftliner and testliner, fluting (corrugating medium), sack kraft, newsprint, uncoated and coated woodfree paper and tissue parent reels. Recovered paper is also traded in bulk, but it has its own specifications.\n\n[[fig:1]]\n\n## Quality specs used to accept a lot\n\nPulp is sold in air-dry metric tonnes (ADt), meaning weight at a nominal 90% dryness. If actual moisture is higher, the weight is recalculated, so moisture must be written into the contract. For bleached pulp the key parameters are brightness (% ISO, typically 88–92), dirt count, tensile strength and freeness. For paper and board: grammage (g/m²), moisture, burst strength, ring crush (RCT) for corrugated grades, Cobb water absorption, reel width and diameter.\n\nTest methods are usually ISO-based (ISO 536 grammage, ISO 287 moisture, ISO 2470 brightness, ISO 2758/2759 burst) or follow Russian GOST and mill specifications. Every lot should come with a mill certificate showing the lot number.\n\n> Compare offers only on the same weight basis: a price per physical tonne and a price per ADt at 10% or 15% moisture are different money.\n\n[[fig:2]]\n\n## How prices are set\n\nGlobal benchmarks are the FOEX PIX indices and Fastmarkets RISI assessments for major grades (NBSK, BHKP, kraftliner, testliner, newsprint). Contract prices are usually linked to an index with a discount or premium. The buyer's final cost depends on the Incoterms basis (FCA, CPT, CIF, DAP), freight, insurance, import duties and payment terms. Pulp prices move in cycles, so for regular supply an index-linked formula usually works better than a fixed annual price.\n\n## Packing, logistics and documents\n\nPulp ships in bales of 200–250 kg wired into units of about 2 t. Paper and board ship as reels or as sheets on pallets. The main risks are moisture and handling damage: reel edges get crushed during transshipment and wet bales lose value. Use dry containers, covered rail wagons or curtain-side trucks; reels stand on end and are secured. Routes are covered in our article on [container shipping St Petersburg – Turkey](/blog/container-shipping-spb-turkey).\n\nAn export set includes the contract, commercial invoice, packing list, mill certificate, bill of lading or rail waybill, certificate of origin and, where required, phytosanitary papers and proof of legal wood origin. HS codes: pulp is chapter 47 (sulphate pulp — 4703), paper and board chapter 48; find the exact code in the [HS code lookup](/hs) and confirm it with your customs broker.\n\n[[fig:3]]\n\n## How to buy pulp and paper on the portal\n\nFind sellers in the [pulp and paper catalog](/catalog?q=pulp+paper), compare delivered prices to your warehouse and check the counterparty. For regular volumes, post a [tender](/rfq) stating grade, Incoterms basis, dryness and test methods, so offers arrive in a comparable form. Payment can go through an escrow safe deal: the seller is paid after the lot is accepted.",
+  "faq": [
+    {"q": "What is an ADt in pulp trading?", "a": "An air-dry metric tonne is pulp weight at a nominal 90% dryness. The physical weight of a lot is converted to this basis using measured moisture."},
+    {"q": "What is the difference between NBSK and BHKP?", "a": "NBSK is softwood pulp with long fibres that give paper strength. BHKP is hardwood pulp with short fibres that give smoothness and a good printing surface; mills usually blend both."},
+    {"q": "What is the minimum wholesale volume for pulp?", "a": "Bulk deals usually start from one container or rail wagon, roughly 20–25 t. Large contracts cover thousands of tonnes delivered in instalments."},
+    {"q": "Which documents are needed to export wood pulp?", "a": "Contract, invoice, packing list, mill certificate, bill of lading or waybill and certificate of origin. Check phytosanitary and legal-timber requirements of the destination country with your broker."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Main market pulp grades", "columns": ["Grade", "Raw material", "End use"], "rows": [
+      {"label": "NBSK", "values": ["Softwood", "Strong papers, tissue"]},
+      {"label": "BHKP / BEK", "values": ["Birch, eucalyptus", "Printing paper, tissue"]},
+      {"label": "UKP", "values": ["Softwood, unbleached", "Sacks, kraftliner"]},
+      {"label": "Fluff", "values": ["Softwood", "Diapers, absorbent products"]},
+      {"label": "Dissolving", "values": ["Softwood and hardwood", "Viscose, chemicals"]}
+    ]},
+    {"type": "facts", "title": "Key numbers when accepting pulp", "items": [
+      {"value": "90%", "label": "Nominal dryness for one ADt"},
+      {"value": "88–92% ISO", "label": "Brightness of bleached pulp"},
+      {"value": "200–250 kg", "label": "Weight of one bale"},
+      {"value": "≈2 t", "label": "Unit of 8 bales"}
+    ]},
+    {"type": "steps", "title": "How a bulk pulp deal runs", "steps": [
+      {"title": "Specification", "text": "Grade, dryness, brightness, test methods"},
+      {"title": "Price and basis", "text": "Index link, Incoterms, payment"},
+      {"title": "Shipment", "text": "Dry container or wagon, securing"},
+      {"title": "Documents", "text": "Mill certificate, invoice, B/L"},
+      {"title": "Acceptance", "text": "Weight, moisture, bale condition, payment"}
+    ]}
+  ]
+}
