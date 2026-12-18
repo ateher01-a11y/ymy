@@ -955,6 +955,7 @@ model Post {
   emoji       String?
   topic       String? // SEO article group: oil, industry, trade (articles from content/blog)
   faq         Json? // { lang: [{ q, a }] } — shown under the article and as FAQPage markup
+  keywords    Json? // { lang: ["key phrase", …] } — meta keywords and JSON-LD
   published   Boolean   @default(false)
   publishedAt DateTime?
   authorId    String?

@@ -12,6 +12,7 @@ import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { articleLd, breadcrumbLd, faqLd } from "@/lib/structured-data";
 import { coverFor } from "@/lib/post-cover";
+import { site } from "@/config/site";
 
 type Faq = { q: string; a: string }[];
 
@@ -20,8 +21,18 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
   if (!hasLocale(lang)) return {};
   const p = await getPost(decodeURIComponent(slug));
   if (!p) return { robots: { index: false } };
-  const cover = coverFor(p.cover, lang);
-  return pageMeta({ lang, path: `/blog/${p.slug}`, title: t(p.title, lang), description: t(p.excerpt, lang) || t(p.body, lang), images: cover ? [cover] : [], type: "article" });
+  const keywords = ((p.keywords as Record<string, string[]> | null)?.[lang] ?? []) as string[];
+  // Share picture: PNG drawn by ./opengraph-image (social networks don't show SVG); the SVG cover is for the page.
+  const og = p.topic ? `/${lang}/blog/${p.slug}/opengraph-image` : coverFor(p.cover, lang);
+  const m = pageMeta({ lang, path: `/blog/${p.slug}`, title: t(p.title, lang), description: t(p.excerpt, lang) || t(p.body, lang), images: og ? [og] : [], type: "article" });
+  const topic = p.topic ? (await getDictionary(lang)).content.topics[p.topic as "oil"] : undefined;
+  return {
+    ...m,
+    keywords: keywords.length ? keywords : undefined,
+    authors: [{ name: site.brand, url: `/${lang}` }],
+    category: topic,
+    openGraph: { ...m.openGraph, type: "article", publishedTime: p.publishedAt?.toISOString(), modifiedTime: p.updatedAt.toISOString(), section: topic, tags: keywords, authors: [site.brand] },
+  };
 }
 
 export default function PostPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
@@ -50,7 +61,7 @@ async function Post({ params }: { params: PageProps<"/[lang]/blog/[slug]">["para
   return (
     <div className="space-y-12">
       <JsonLd data={[
-        articleLd({ lang, slug: p.slug, title: t(p.title, lang), excerpt: t(p.excerpt, lang), image: cover, published: p.publishedAt, modified: p.updatedAt }),
+        articleLd({ lang, slug: p.slug, title: t(p.title, lang), excerpt: t(p.excerpt, lang), image: p.topic ? `/${lang}/blog/${p.slug}/opengraph-image` : cover, images: [...(cover && p.topic ? [cover] : []), ...[...body.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map((x) => x[1])], published: p.publishedAt, modified: p.updatedAt, keywords: ((p.keywords as Record<string, string[]> | null)?.[lang] ?? []) as string[], section: topicLabel, wordCount: body.split(/\s+/).length }),
         breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: c.blog, url: `/${lang}/blog` }, { name: t(p.title, lang), url: `/${lang}/blog/${p.slug}` }]),
         ...(faq.length ? [faqLd(faq)] : []),
       ]} />
@@ -64,7 +75,7 @@ async function Post({ params }: { params: PageProps<"/[lang]/blog/[slug]">["para
           </nav>
           <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{t(p.title, lang)}</h1>
           {p.publishedAt && <div className="mt-3 text-sm text-muted">{new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(p.publishedAt)}</div>}
-          {cover && <img src={cover} alt={t(p.title, lang)} className="mt-6 w-full border border-line object-cover" />}
+          {cover && <img src={cover} alt={t(p.title, lang)} width={1200} height={630} fetchPriority="high" className="mt-6 h-auto w-full border border-line object-cover" />}
           {p.excerpt && <p className="mt-6 text-[19px] leading-8 text-navy">{t(p.excerpt, lang)}</p>}
           {toc.length > 2 && (
             <nav className="mt-6 border border-line bg-tile-light p-5 lg:hidden" aria-label={c.toc}>

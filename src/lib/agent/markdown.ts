@@ -56,6 +56,10 @@ Prices shown are the sellers' prices; delivered totals are the portal's estimate
 - [FAQ](${base}/en/faq): how buying, selling, safe deal, delivery and commission work
 - [How to sell](${base}/en/info/how): for suppliers
 
+## Guides and articles
+Buyer and seller guides on petroleum products, industrial goods, trade and logistics; every article exists in ${locales.length} languages (/{lang}/blog/{slug}, Markdown at /md/{lang}/blog/{slug}).
+${(await blogIndexMd()) || "- [Blog](" + base + "/en/blog)"}
+
 ## Catalog categories
 ${cats.map((c) => `- [${t(c.name, "en")}](${base}/md/en/catalog?category=${c.slug}): ${c._count.products} products (${t(c.name, "ru")})`).join("\n")}
 
@@ -171,4 +175,30 @@ export async function catalogMd(lang: Locale, category?: string | null) {
     return `| [${t(p.name, lang).replace(/\|/g, "/")}](${base}/md/${lang}/products/${p.slug}) | ${low != null ? `${money(low, p.currency, lang)}/${p.unit}` : "—"} | ${n(p.moq, lang)} ${p.unit} | ${countryName(p.originCountry, lang)} | ${p.company.name.replace(/\|/g, "/")}${p.company.verified ? " ✓" : ""} |`;
   }).join("\n");
   return `${md}\n\nFor the delivered price to a city use the MCP server ${base}/api/mcp (tool find_best_offers).\n`;
+}
+
+/** An article in Markdown: title, summary, body (pictures with absolute URLs), FAQ and its HTML address. */
+export async function blogMd(slug: string, lang: Locale) {
+  const p = await db.post.findFirst({ where: { slug, published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] } });
+  if (!p) return null;
+  const base = siteBase();
+  // Pictures are files (/blog/{slug}/….svg); other links are portal pages written without a language.
+  const body = t(p.body, lang).replace(/\]\((\/[^)\s]*)\)/g, (_, u: string) => `](${base}${/\.svg$/.test(u) ? u : `/${lang}${u}`})`);
+  const faq = ((p.faq as Record<string, { q: string; a: string }[]> | null)?.[lang] ?? []);
+  return `# ${t(p.title, lang)}
+
+> ${t(p.excerpt, lang)}
+
+URL: ${base}/${lang}/blog/${p.slug}
+Published: ${(p.publishedAt ?? p.createdAt).toISOString().slice(0, 10)} · Updated: ${p.updatedAt.toISOString().slice(0, 10)} · Publisher: ${site.brand}
+
+${body}
+${faq.length ? `\n## FAQ\n\n${faq.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}\n` : ""}`;
+}
+
+/** Live SEO articles for llms.txt: English titles with links to their Markdown copies. */
+export async function blogIndexMd() {
+  const base = siteBase();
+  const posts = await db.post.findMany({ where: { published: true, topic: { not: null }, publishedAt: { lte: new Date() } }, orderBy: { publishedAt: "desc" }, select: { slug: true, title: true, excerpt: true } });
+  return posts.map((p) => `- [${t(p.title, "en")}](${base}/md/en/blog/${p.slug}): ${t(p.excerpt, "en")}`).join("\n");
 }

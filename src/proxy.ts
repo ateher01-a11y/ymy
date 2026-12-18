@@ -12,7 +12,7 @@ function pickLocale(request: NextRequest): string {
 }
 
 // AI agents that ask for Markdown get the plain copy of product, supplier, tender and catalog pages.
-const MARKDOWN_PAGE = /^\/[a-z]{2}\/(?:(?:products|companies|rfq)\/[^/]+|catalog)\/?$/;
+const MARKDOWN_PAGE = /^\/[a-z]{2}\/(?:(?:products|companies|rfq|blog)\/[^/]+|catalog)\/?$/;
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;

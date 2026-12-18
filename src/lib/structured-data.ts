@@ -164,7 +164,7 @@ export function faqLd(items: { q: string; a: string }[]) {
   };
 }
 
-export function articleLd(o: { lang: Locale; slug: string; title: string; excerpt?: string; image?: string | null; published?: Date | null; modified: Date }) {
+export function articleLd(o: { lang: Locale; slug: string; title: string; excerpt?: string; image?: string | null; images?: string[]; published?: Date | null; modified: Date; keywords?: string[]; section?: string | null; wordCount?: number }) {
   const url = abs(`/${o.lang}/blog/${o.slug}`);
   return {
     "@context": "https://schema.org",
@@ -172,7 +172,11 @@ export function articleLd(o: { lang: Locale; slug: string; title: string; excerp
     "@id": `${url}#article`,
     headline: o.title.slice(0, 110),
     description: o.excerpt || undefined,
-    image: o.image ? [abs(o.image)] : undefined,
+    image: o.image || o.images?.length ? [...(o.image ? [abs(o.image)] : []), ...(o.images ?? []).map(abs)] : undefined,
+    keywords: o.keywords?.length ? o.keywords.join(", ") : undefined,
+    articleSection: o.section || undefined,
+    wordCount: o.wordCount || undefined,
+    isAccessibleForFree: true,
     datePublished: (o.published ?? o.modified).toISOString(),
     dateModified: o.modified.toISOString(),
     inLanguage: o.lang,
