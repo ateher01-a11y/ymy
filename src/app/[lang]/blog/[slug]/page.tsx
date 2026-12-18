@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t } from "@/lib/i18n";
-import { getPost, getPosts, paragraphs } from "@/lib/content";
+import { getPost, getPosts, liveSlugs, paragraphs } from "@/lib/content";
 import { getCurrentUser } from "@/lib/auth";
 import { PostCard } from "@/components/site/post-card";
 import { Zagolovok } from "@/components/site/product-tile";
@@ -43,7 +43,7 @@ async function Post({ params }: { params: PageProps<"/[lang]/blog/[slug]">["para
   const md = isMarkdown(body);
   const toc = md ? headings(body).filter((h) => h.level === 2) : [];
   const faq = ((p.faq as Record<string, Faq> | null)?.[lang] ?? []) as Faq;
-  const more = await getPosts({ excludeId: p.id, take: 3, ...(p.topic ? { topic: p.topic } : {}) });
+  const [more, slugs] = await Promise.all([getPosts({ excludeId: p.id, take: 3, ...(p.topic ? { topic: p.topic } : {}) }), liveSlugs()]);
   const cover = coverFor(p.cover, lang);
   const scheduled = p.publishedAt && p.publishedAt > new Date();
   const topicLabel = p.topic ? (c.topics as Record<string, string>)[p.topic] : null;
@@ -73,7 +73,7 @@ async function Post({ params }: { params: PageProps<"/[lang]/blog/[slug]">["para
             </nav>
           )}
           <div className="mt-6 space-y-5 text-[17px] leading-7 text-slate-700">
-            {md ? <Markdown md={body} lang={lang} /> : paragraphs(body).map((x, i) => <p key={i} className="whitespace-pre-line">{x}</p>)}
+            {md ? <Markdown md={body} lang={lang} liveSlugs={slugs} /> : paragraphs(body).map((x, i) => <p key={i} className="whitespace-pre-line">{x}</p>)}
           </div>
           {faq.length > 0 && (
             <section className="mt-10" aria-labelledby="faq">

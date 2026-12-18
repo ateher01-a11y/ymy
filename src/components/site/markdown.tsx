@@ -38,6 +38,8 @@ function href(url: string, lang: string) {
 }
 
 /** Inline markup: links, bold, italic. */
+let liveBlog: Set<string> | null = null;
+
 function inline(s: string, lang: string, key = "i"): ReactNode[] {
   const out: ReactNode[] = [];
   const re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
@@ -45,7 +47,11 @@ function inline(s: string, lang: string, key = "i"): ReactNode[] {
   while ((m = re.exec(s))) {
     if (m.index > last) out.push(s.slice(last, m.index));
     const k = `${key}-${n++}`;
-    if (m[1] !== undefined) {
+    const blogSlug = m[1] !== undefined ? /^\/blog\/([^/?#]+)/.exec(m[2])?.[1] : undefined;
+    if (blogSlug && liveBlog && !liveBlog.has(blogSlug)) {
+      // An article that is not out yet: keep the words, drop the link (no 404s while articles are scheduled).
+      out.push(m[1]);
+    } else if (m[1] !== undefined) {
       const h = href(m[2], lang);
       out.push(h.external
         ? <a key={k} href={h.url} rel="noopener nofollow" target="_blank" className="text-brand underline underline-offset-2 hover:text-brand-dark">{m[1]}</a>
@@ -60,7 +66,8 @@ function inline(s: string, lang: string, key = "i"): ReactNode[] {
 
 const cells = (row: string) => row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
 
-export function Markdown({ md, lang }: { md: string; lang: string }) {
+export function Markdown({ md, lang, liveSlugs }: { md: string; lang: string; liveSlugs?: string[] }) {
+  liveBlog = liveSlugs ? new Set(liveSlugs) : null;
   const lines = md.replace(/\r/g, "").split("\n");
   const blocks: ReactNode[] = [];
   const ids = headings(md);
