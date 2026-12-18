@@ -124,6 +124,7 @@ async function main() {
         excerpt: json((a) => a.description),
         body: json((a, l) => bodyWithFigures(a, topic.slug, l)),
         faq: json((a) => a.faq),
+        keywords: json((a) => a.keywords),
         cover: `/blog/${topic.slug}/cover-{lang}.svg`,
         published: true,
       };
