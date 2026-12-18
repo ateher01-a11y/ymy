@@ -8,9 +8,12 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx prisma/seed.ts",
-    "db:migrate": "prisma migrate dev"
+    "db:migrate": "prisma migrate dev",
+    "make-admin": "tsx scripts/make-admin.ts",
+    "vercel-build": "sh scripts/vercel-build.sh"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "@prisma/client": "^6.19.3",
     "next": "16.5.2",
     "prisma": "^6.19.3",

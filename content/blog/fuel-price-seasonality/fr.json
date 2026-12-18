@@ -1,0 +1,128 @@
+{
+  "title": "Saisonnalité du prix du gazole : quand acheter du gazole en gros",
+  "description": "Saisonnalité du prix du gazole : comment semis, récoltes, arrêts de raffineries et gazole grand froid font varier les prix de gros, et comment planifier vos achats.",
+  "keywords": [
+    "saisonnalité du prix du gazole",
+    "quand acheter du gazole moins cher",
+    "prix du gazole par mois",
+    "arrêts de raffineries prix du gazole",
+    "prix du gazole grand froid",
+    "gazole en gros"
+  ],
+  "body": "La saisonnalité du prix du gazole désigne les variations d'offre et de demande qui se répètent chaque année et poussent le prix de gros à la hausse ou à la baisse à certains mois. Pour un acheteur dont le volume annuel atteint des centaines ou des milliers de tonnes, ce calendrier compte autant que la formule de prix : il indique quand figer un contrat, quand remplir les cuves et quand il est inutile de se presser. Voici les facteurs saisonniers, leurs limites et un plan d'achats.\n\n## Pourquoi le prix du gazole est saisonnier\n\nLe prix rendu du gazole se compose de la cotation de référence, des taxes, de la marge du fournisseur et de la logistique ; voir notre guide sur [la formation du prix de gros du diesel](/blog/diesel-price-formation-wholesale). La saisonnalité agit surtout sur la composante bourse et raffinerie et, par elle, sur toute la chaîne. Quatre groupes de facteurs la créent :\n\n- **la demande des utilisateurs** — semis et récoltes, saison du BTP, approvisionnement saisonnier des régions isolées et, dans de nombreux pays, chauffage au fioul ;\n- **l'offre des raffineries** — arrêts programmés pour maintenance, le plus souvent au printemps et à l'automne ;\n- **la qualité du carburant** — gazole été, intersaison, hiver et grand froid n'ont pas le même coût de production ;\n- **la logistique** — crues de printemps, fin de la navigation fluviale et arctique, gel et saturation du rail.\n\nSur le marché mondial s'y ajoutent la demande hivernale de gasoil de chauffage dans l'hémisphère Nord et la saison des ouragans dans l'Atlantique, qui arrête parfois des raffineries sur la côte du golfe du Mexique. En Russie, l'approvisionnement du Nord (severny zavoz), qui livre les localités arctiques avant la fermeture de la navigation, crée son propre pic de demande.\n\n[[fig:1]]\n\n## Calendrier saisonnier du marché du gazole\n\nLe tableau présente le schéma typique pour la Russie et la CEI. Ce sont des tendances, pas une prévision : une année donnée, elles peuvent être faibles ou absentes.\n\n| Période | Ce qui se passe | Pression sur le prix |\n|---|---|---|\n| Janvier–février | Faible demande du BTP et de l'agriculture, gazole hiver en vente | Le plus souvent modérée |\n| Mars–mai | Arrêts de printemps, semis, passage au gazole intersaison et été | Souvent à la hausse |\n| Juin–août | BTP, approvisionnement du Nord, début des récoltes | Forte demande |\n| Septembre–octobre | Récoltes, arrêts d'automne, passage aux qualités hiver | Souvent à la hausse |\n| Novembre–décembre | La demande baisse, les contrats annuels se signent | Contrastée |\n\n## Arrêts de raffineries et passage au gazole hiver\n\nLes grandes raffineries arrêtent leurs unités pour maintenance généralement au printemps et à l'automne, quand la demande de chauffage est déjà ou encore faible. Si plusieurs sites s'arrêtent en même temps, moins de gazole arrive sur le marché et les cotations (par exemple sur la bourse de Saint-Pétersbourg SPIMEX ou dans les évaluations Platts et Argus) montent plus vite que d'habitude.\n\nLe second facteur d'automne est le changement de qualité. Le gazole hiver et grand froid exige un déparaffinage, des fractions plus légères ou des additifs de tenue au froid pour atteindre une température limite de filtrabilité (TLF/CFPP) basse ; il coûte donc plus cher à produire. À l'automne le marché passe aux qualités intersaison et hiver, et cet écart de coût se retrouve dans le prix. Au printemps c'est l'inverse, mais la détente est souvent plus douce car la demande des semis augmente en même temps.\n\n[[fig:2]]\n\n## Quand la saisonnalité ne joue pas\n\nLes variations saisonnières ne sont qu'une couche du prix. Elles peuvent être effacées par :\n\n1. Les mouvements du brut et du taux de change.\n2. Les changements fiscaux : en Russie, l'accise et le mécanisme compensateur appelé « damper » sont fixés par la loi, et leurs modifications entrent souvent en vigueur en début d'année.\n3. Les interdictions d'exporter des produits pétroliers ou leur levée.\n4. Les pannes de raffineries et les incidents logistiques.\n\nAcheter à l'aveugle « selon le calendrier » est donc une erreur : la saisonnalité indique seulement les mois où le risque de hausse est plus élevé.\n\n> Ne constituez pas à l'automne un gros stock de gazole été simplement parce que le marché semble calme : par grand froid il est inutilisable sans additifs, et le stockage, les pertes naturelles et la trésorerie immobilisée peuvent effacer le gain.\n\n## Planifier ses achats selon la saison\n\n- **Contractualisez tôt les mois de pointe.** Fixez les volumes des semis et des récoltes 1 à 2 mois avant, quand la demande n'a pas encore monté.\n- **Utilisez vos cuves.** Si vous avez du stockage, remplissez-le en période de demande modérée, en tenant compte de la qualité et de la durée de conservation.\n- **Achetez le gazole hiver à temps.** Commandez le gazole intersaison et hiver avant les premières gelées, pas au pic de la demande.\n- **Fractionnez le volume.** Une partie à prix fixe dans un contrat à long terme, une partie au prix du marché ou en bourse pour lisser les variations.\n- **Couvrez le prix.** Les gros consommateurs ont intérêt à étudier la [couverture du prix du carburant](/blog/fuel-hedging-for-companies) via des instruments de bourse ou de gré à gré.\n\n[[fig:3]]\n\n## Achats saisonniers de gazole sur le portail\n\nLe [catalogue](/catalog?q=gazole+en+gros) montre quels fournisseurs proposent du gazole été, intersaison et hiver, et permet de comparer les prix rendus jusqu'à votre site. Pour les volumes de la saison, publiez tôt un [appel d'offres](/rfq) : indiquez la qualité, le calendrier mensuel de livraison et la base Incoterms, et les fournisseurs se départageront en enchère inversée. Le paiement par séquestre (escrow) vous protège d'une livraison incomplète en pleine saison, quand un lot manqué est le plus difficile à remplacer.",
+  "faq": [
+    {
+      "q": "À quels mois le gazole devient-il généralement plus cher ?",
+      "a": "La pression à la hausse apparaît le plus souvent au printemps (arrêts de raffineries et semis) et au début de l'automne (récoltes et passage aux qualités hiver). Le brut, le change et la fiscalité peuvent toutefois effacer entièrement l'effet saisonnier."
+    },
+    {
+      "q": "Quel est le meilleur moment pour acheter du gazole en gros ?",
+      "a": "En général 1 à 2 mois avant les pics saisonniers, en période de demande modérée, par exemple en hiver pour la campagne de printemps. Rien n'est garanti, il est donc prudent de fixer une partie du volume par contrat."
+    },
+    {
+      "q": "Pourquoi le gazole hiver coûte-t-il plus cher que le gazole été ?",
+      "a": "Pour éviter la cristallisation des paraffines par grand froid, il faut un déparaffinage, des fractions légères ou des additifs. Cela augmente le coût de production, répercuté dans le prix."
+    },
+    {
+      "q": "Peut-on économiser en stockant avant la saison ?",
+      "a": "Seulement avec des cuves propres et en tenant compte de la qualité, de la durée de conservation, des pertes naturelles et du coût de l'argent. Fixer le prix par contrat ou le couvrir est souvent plus sûr."
+    }
+  ],
+  "figures": [
+    {
+      "type": "facts",
+      "title": "Facteurs saisonniers du marché du gazole",
+      "items": [
+        {
+          "value": "Mars–mai",
+          "label": "Arrêts de printemps"
+        },
+        {
+          "value": "Avr.–mai",
+          "label": "Semis"
+        },
+        {
+          "value": "Juin–oct.",
+          "label": "Approvisionnement du Nord"
+        },
+        {
+          "value": "Juil.–oct.",
+          "label": "Récoltes"
+        },
+        {
+          "value": "Sept.–oct.",
+          "label": "Arrêts d'automne"
+        },
+        {
+          "value": "Oct.–nov.",
+          "label": "Passage au gazole hiver"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Gazole été et hiver : l'écart saisonnier",
+      "columns": [
+        "",
+        "Gazole été",
+        "Gazole hiver"
+      ],
+      "rows": [
+        {
+          "label": "Coût de production",
+          "values": [
+            "Plus bas",
+            "Plus élevé"
+          ]
+        },
+        {
+          "label": "Quand acheter",
+          "values": [
+            "Printemps–été",
+            "Avant les gelées"
+          ]
+        },
+        {
+          "label": "Usage par grand froid",
+          "values": [
+            "Non",
+            "Oui, selon la classe"
+          ]
+        },
+        {
+          "label": "Risque principal",
+          "values": [
+            "Restes à l'automne",
+            "Été vendu comme hiver"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Calendrier des achats saisonniers de gazole",
+      "steps": [
+        {
+          "title": "Janvier–février",
+          "text": "Appel d'offres et contrats pour le printemps"
+        },
+        {
+          "title": "Mars",
+          "text": "Remplir les cuves avant les arrêts"
+        },
+        {
+          "title": "Juin",
+          "text": "Fixer les volumes des récoltes"
+        },
+        {
+          "title": "Août–septembre",
+          "text": "Acheter le gazole intersaison et hiver"
+        },
+        {
+          "title": "Novembre–décembre",
+          "text": "Bilan de l'année et nouveau contrat annuel"
+        }
+      ]
+    }
+  ]
+}

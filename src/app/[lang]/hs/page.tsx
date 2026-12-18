@@ -1,0 +1,56 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { notFound, redirect } from "next/navigation";
+import { RefNav } from "@/components/site/ref-nav";
+import { HS_CHAPTERS } from "@/data/hs-chapters";
+import { getDictionary, hasLocale } from "@/lib/i18n";
+import { productsByChapter } from "@/lib/reference";
+import { pageMeta } from "@/lib/seo";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/hs">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const r = (await getDictionary(lang)).bx.ref;
+  return pageMeta({ lang, path: "/hs", title: r.hsTitle, description: r.hsIntro });
+}
+
+export default function HsPage(props: PageProps<"/[lang]/hs">) {
+  return (
+    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
+      <HsPageBody {...props} />
+    </Suspense>
+  );
+}
+
+async function HsPageBody({ params, searchParams }: PageProps<"/[lang]/hs">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const code = String((await searchParams).code ?? "").replace(/\D/g, "");
+  if (code.length >= 2) redirect(`/${lang}/hs/${code.slice(0, 6)}`);
+  const dict = await getDictionary(lang);
+  const r = dict.bx.ref;
+  const counts = await productsByChapter();
+  return (
+    <div className="space-y-6">
+      <RefNav lang={lang} dict={dict} trail={[{ label: r.hsTitle }]} />
+      <div>
+        <h1 className="text-2xl font-bold text-navy">{r.hsTitle}</h1>
+        <p className="mt-1 max-w-3xl text-slate-600">{r.hsIntro}</p>
+      </div>
+      <form className="flex max-w-md gap-2" role="search">
+        <input name="code" inputMode="numeric" placeholder={r.hsSearch} aria-label={r.hsSearch} className="w-full border border-line px-3 py-2" />
+        <button className="bg-brand px-5 py-2 text-white">{r.find}</button>
+      </form>
+      <ul className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3" data-testid="hs-chapters">
+        {Object.entries(HS_CHAPTERS).map(([ch, n]) => (
+          <li key={ch} className="flex gap-2 border-b border-line py-1.5">
+            <span className="w-7 font-mono text-muted">{ch}</span>
+            <Link href={`/${lang}/hs/${ch}`} className="flex-1 hover:text-brand">{lang === "ru" ? n[1] : n[0]}</Link>
+            {counts.get(ch) ? <span className="text-xs text-muted">{counts.get(ch)}</span> : null}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

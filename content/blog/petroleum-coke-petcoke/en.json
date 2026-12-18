@@ -1,0 +1,34 @@
+{
+  "title": "Petroleum Coke (Petcoke) Trade: Grades, Sulphur, Pricing, Shipping",
+  "description": "Petroleum coke petcoke trade explained: fuel-grade vs anode-grade vs calcined coke, the specs to check, how prices are set and how to ship petcoke in bulk.",
+  "keywords": ["petroleum coke petcoke trade", "petcoke suppliers", "fuel grade petcoke", "anode grade petroleum coke", "calcined petroleum coke CPC", "petcoke price per ton"],
+  "body": "The petroleum coke petcoke trade serves three very different buyers: cement plants and power stations that burn it as a cheap, high-energy fuel; aluminium smelters and electrode makers that need it as a carbon raw material; and foundries and steel mills that use it as a recarburiser. The end use drives everything — allowed sulphur, metals, size, price and even how the cargo travels. This guide shows how to match the petcoke grade to the job and avoid paying for quality you do not need.\n\n## What petroleum coke is and the main grades\n\nPetroleum coke is the solid residue of deep oil refining, mostly from delayed coking units, which crack heavy residues (vacuum residue, cracked residue) into light products and coke. The unit produces **green (raw) coke** with about 8–14% volatile matter. From there the market splits:\n\n- **fuel-grade coke** — high sulphur (typically 4–7%) and metals; burned in cement kilns and boilers, competes with thermal coal;\n- **anode-grade green coke** — sulphur roughly up to 1.5–3%, limits on vanadium and nickel; feedstock for calcining;\n- **calcined petroleum coke (CPC)** — green coke calcined at 1,200–1,350 °C, volatiles below 0.5%; used for smelter anodes and recarburisers;\n- **needle coke** — a premium grade for [graphite electrodes](/blog/graphite-electrodes).\n\nRussian refineries make low-sulphur coke under GOST 22898-78 and their own specifications; international contracts set limits in the buyer's spec with ASTM test methods. Do not confuse petcoke with coal-based blast-furnace coke — see our article on [metallurgical coke](/blog/coke-metallurgical).\n\n[[fig:1]]\n\n## Which specs to check\n\nIn the certificate of quality and the contract, look first at:\n\n1. **Sulphur content** — the strongest driver of use and price.\n2. **Volatile matter and ash** — for CPC volatiles not above 0.5%, ash usually up to 0.5%.\n3. **Moisture** — green coke after hydraulic cutting holds 6–12%; agree whether the price is on a dry or wet basis.\n4. **Metals (V, Ni, Fe, Si)** — critical for anode grade.\n5. **Calorific value and HGI** (Hardgrove grindability index) — for fuel grade.\n6. **Size distribution** — typical fractions are 0–8, 8–25 and 25–250 mm; fines sell cheaper.\n\n[[fig:2]]\n\n> Do not buy anode grade where fuel grade will do: for a cement kiln the low-sulphur premium never pays back. Conversely, one cargo with high vanadium can spoil anodes, so smelters need a lab analysis of every lot.\n\n## How petcoke prices are set\n\nFuel-grade petcoke is priced against thermal coal: the buyer compares the delivered cost per unit of energy and adjusts for sulphur and the cost of flue-gas cleaning. Price reporting agencies (Argus, Platts) publish benchmarks such as US Gulf FOB and CFR India or China. Anode-grade and calcined coke trade on separate, often quarterly contracts linked to the aluminium market and cost clearly more than fuel grade. For a bulk cargo, freight and port handling can be a large share of the CFR price, so compare delivered cost — the portal's [delivered-price calculator](/tools) does this.\n\n## Logistics and documents\n\nInside Russia and the CIS, coke moves in open gondola wagons (about 60–70 t) and hopper cars; exports go as dry bulk on bulk carriers through sea terminals. At sea the cargo is covered by the IMSBC Code: freshly produced hot coke can self-heat, so loading temperature, dust control and clean holds matter. More on freight in our guide to [dry bulk shipping](/blog/bulk-cargo-shipping).\n\nHS codes: 2713 11 — petroleum coke, not calcined; 2713 12 — calcined (confirm with the [HS code finder](/hs)). Typical documents: contract, certificate of quality, independent surveyor's quality and weight certificate (draft survey), bill of lading or rail waybill, certificate of origin.\n\n[[fig:3]]\n\n## How to buy petroleum coke on the portal\n\nFind refinery and trader offers in the [catalog](/catalog?q=petroleum+coke), compare delivered prices to your plant or port and screen the seller with the [counterparty check](/check). For regular volumes, post a [tender](/rfq) stating sulphur, size and the Incoterms basis — suppliers send their prices, and an escrow safe deal protects your prepayment until the lot is accepted.",
+  "faq": [
+    {"q": "What is the difference between fuel-grade and anode-grade petcoke?", "a": "Fuel-grade coke usually has 4–7% sulphur and high metals and is burned in cement kilns and boilers. Anode-grade coke is low in sulphur, vanadium and nickel; it is calcined and used to make anodes for aluminium smelters."},
+    {"q": "What is the calorific value of petcoke?", "a": "Fuel-grade petcoke typically has a gross calorific value of about 7,800–8,300 kcal/kg, higher than most thermal coals. The exact figure is stated in each lot's certificate."},
+    {"q": "What is the HS code for petroleum coke?", "a": "Non-calcined (green) petroleum coke falls under 2713 11 and calcined coke under 2713 12. Confirm the final national code with your customs broker."},
+    {"q": "What is a typical minimum order for petcoke?", "a": "On the domestic market it is usually one or two rail wagons, about 60–140 t. Export cargoes of fuel-grade petcoke ship in vessel lots of several thousand tonnes."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Types of petroleum coke", "columns": ["Type", "Sulphur", "Main use"], "rows": [
+      {"label": "Fuel grade", "values": ["4–7%", "Cement kilns, power plants"]},
+      {"label": "Anode-grade green", "values": ["up to 1.5–3%", "Feedstock for calcining"]},
+      {"label": "Calcined (CPC)", "values": ["up to 1.5–3%", "Anodes, recarburiser"]},
+      {"label": "Needle coke", "values": ["below 1%", "Graphite electrodes"]}
+    ]},
+    {"type": "facts", "title": "Typical fuel-grade petcoke", "items": [
+      {"value": "4–7%", "label": "Sulphur"},
+      {"value": "8–14%", "label": "Volatile matter"},
+      {"value": "≤ 1%", "label": "Ash"},
+      {"value": "6–12%", "label": "Moisture (green)"},
+      {"value": "7800–8300", "label": "kcal/kg, gross CV"}
+    ]},
+    {"type": "route", "title": "Petcoke export chain", "mode": "sea", "points": [
+      {"name": "Refinery", "note": "Delayed coking unit"},
+      {"name": "Rail", "note": "Gondola wagons 60–70 t"},
+      {"name": "Sea terminal", "note": "Bulk handling, survey"},
+      {"name": "Bulk carrier", "note": "IMSBC Code, temperature check"},
+      {"name": "Buyer", "note": "Cement plant, power plant or calciner"}
+    ]}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Scrap Metal Trade: How to Buy and Sell Scrap in Bulk Legally",
+  "description": "Scrap metal trade explained for B2B buyers and sellers: ferrous and non-ferrous grades, ISRI specs, contamination, radiation checks, VAT and export documents.",
+  "keywords": ["scrap metal trade", "bulk scrap metal", "ferrous scrap", "non-ferrous scrap", "HMS 1&2 scrap", "scrap metal export", "scrap metal license"],
+  "body": "The scrap metal trade feeds electric arc furnace steel mills, foundries and copper and aluminium remelters. For factories with production waste, demolition contractors and recyclers, selling scrap in bulk is a steady revenue stream, but in most countries it is a licensed activity with strict rules on acceptance, record-keeping and tax. This guide explains how the legal scrap metal trade works, what drives the price and which documents each side needs, with a focus on Russia and cross-border deals.\n\n## Who can buy and sell scrap metal\n\nIn Russia, collecting, storing, processing and selling ferrous and non-ferrous scrap requires a licence, issued for specific yards. A plant selling its own production waste usually does not need one, but may only sell to a licensed buyer. Other markets have their own rules, such as dealer registration, ID checks and EU end-of-waste criteria. Before the first deal, check:\n\n- the licence and the yard addresses it covers;\n- certified scales and a radiation detector at every yard;\n- company registration, court cases and tax history through the [counterparty check](/check).\n\n> Buying scrap without proof of origin, or selling to an unlicensed yard, can end with the cargo seized and tax claims. Avoid \"cash, no paperwork\" offers even when the price looks better.\n\n## Ferrous and non-ferrous scrap grades\n\nRussian ferrous scrap is classified under GOST 2787: grade 3A is heavy steel scrap at least 4 mm thick, 5A is oversized scrap that needs cutting, 17A is cast iron, and turnings and light scrap are separate types. Non-ferrous scrap (copper, brass, aluminium, stainless steel, lead) is graded under GOST 1639 by chemistry. Internationally, the trade uses ISRI (now ReMA) specifications: HMS 1&2, shredded, Zorba, Berry/Candy and others.\n\n[[fig:1]]\n\n## How scrap metal prices are set\n\nPrice depends on grade, contamination, volume and delivery basis. Ferrous scrap follows domestic mill prices and export benchmarks such as HMS 1&2 80:20 CFR Turkey. Non-ferrous scrap is usually traded as a percentage of the LME price for the metal; see our guide to [LME metal prices](/blog/metal-pricing-lme).\n\nThe final amount depends on:\n\n1. **Contamination** - dirt, oil, plastic and wood; the agreed percentage is deducted from the weight.\n2. **Size** - oversized pieces need cutting and earn less.\n3. **Freight** - delivery to the mill can take a large share of the value, especially for light scrap.\n4. **Volume and regularity** - mills pay more for steady wagon or truckload lots.\n\n## Acceptance: weight, contamination and safety\n\nEvery load passes a radiation check, and ferrous scrap is also inspected for explosive hazards: sealed containers, gas cylinders and ordnance are not accepted. Gross and tare weight are recorded on certified scales, and contamination is assessed visually and by sample sorting. The result is an acceptance certificate listing grade, weight, deduction and seller details.\n\n[[fig:2]]\n\n## Documents, VAT and export\n\nA B2B scrap deal in Russia typically includes a supply contract, acceptance certificate, explosion-safety certificate (for ferrous scrap), radiation control report and invoice. Since 2018, a VAT-registered buyer of scrap generally acts as the tax agent and pays the VAT itself (reverse charge); confirm the details with your accountant.\n\nScrap exports are regulated separately: some grades face export duties or temporary restrictions. HS codes are heading 7204 for ferrous scrap and 7404 and 7602 for copper and aluminium. Check the current regime with your customs broker before signing an export contract.\n\n[[fig:3]]\n\n## How to trade scrap on the B2B marketplace\n\nIn the [catalog](/catalog?q=scrap+metal) you can find licensed recyclers and mills that buy scrap, compare delivered prices and verify each counterparty. For regular waste collection or a large purchase, post a [tender](/rfq): bidders quote and a reverse auction drives the price down. An escrow deal protects both sides, as the seller is paid after acceptance and a signed certificate.",
+  "faq": [
+    {"q": "Do I need a licence to sell scrap metal in bulk?", "a": "In Russia, a company selling its own production waste usually does not, but the buyer must hold a scrap licence. Anyone accepting scrap from third parties needs one; other countries have their own registration rules."},
+    {"q": "What is contamination in scrap metal?", "a": "It is the share of foreign material such as dirt, plastic, oil or wood. It is assessed at acceptance and deducted from the weight, so clean scrap earns more."},
+    {"q": "Who pays VAT on scrap metal sales in Russia?", "a": "If the buyer is VAT-registered, it usually acts as tax agent and pays the VAT under a reverse charge. Confirm the details with your accountant."},
+    {"q": "What is HMS 1&2 80:20?", "a": "It is a common export grade of heavy melting steel scrap: a mix of about 80% HMS 1 and 20% HMS 2. Its CFR Turkey price is a widely watched benchmark."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Main types of scrap metal", "columns": ["Scrap type", "Examples", "International grade"], "rows": [
+      {"label": "Steel 3A / 5A", "values": ["Beams, plate, pipe", "HMS 1&2"]},
+      {"label": "Cast iron 17A", "values": ["Radiators, machine beds", "Cast iron scrap"]},
+      {"label": "Steel turnings", "values": ["Machining waste", "Turnings"]},
+      {"label": "Stainless steel", "values": ["Tanks, pipes", "Stainless scrap"]},
+      {"label": "Copper and brass", "values": ["Wire, fittings", "Berry/Candy, Honey"]},
+      {"label": "Aluminium", "values": ["Profiles, cans", "Taint/Tabor, Zorba"]}
+    ]},
+    {"type": "steps", "title": "How scrap metal acceptance works", "steps": [
+      {"title": "Licence check", "text": "Buyer's licence covers this yard"},
+      {"title": "Radiation check", "text": "Detector at the gate, written report"},
+      {"title": "Explosion safety", "text": "Inspection, certificate for ferrous"},
+      {"title": "Weight and deduction", "text": "Certified scales, contamination off"},
+      {"title": "Certificate and payment", "text": "Acceptance act, invoice, reverse VAT"}
+    ]},
+    {"type": "facts", "title": "HS codes for scrap metal", "items": [
+      {"value": "7204", "label": "Ferrous scrap and turnings"},
+      {"value": "7404", "label": "Copper scrap"},
+      {"value": "7602", "label": "Aluminium scrap"},
+      {"value": "7503", "label": "Nickel scrap"},
+      {"value": "7802", "label": "Lead scrap"}
+    ]}
+  ]
+}

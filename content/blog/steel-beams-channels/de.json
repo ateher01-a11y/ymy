@@ -1,0 +1,38 @@
+{
+  "title": "Stahlträger und U-Profile im Großhandel: Profile, Normen, Stahlgüten",
+  "description": "Stahlträger und U-Profile im Großhandel: GOST-Bezeichnungen und IPE/HEA/UPN-Pendants, Stahlgüten, Metergewicht und Lieferpreis richtig vergleichen.",
+  "keywords": ["Stahlträger Großhandel", "U-Profile Großhandel", "Doppel-T-Träger kaufen", "IPE HEA Träger", "UPN U-Stahl", "Stahlträger GOST Äquivalent"],
+  "body": "Stahlträger und U-Profile im Großhandel bilden das Tragwerk von Industriehallen, Rohrbrücken, Bühnen, Maschinenrahmen und Decken. Anders als bei Betonstahl führt ein falsches Profil oder eine falsche Stahlgüte hier nicht nur zu Mehrverbrauch, sondern hebelt die Statik aus. Dieser Leitfaden zeigt, wie russische und GUS-Profilbezeichnungen aufgebaut sind, wie sie zu IPE, HEA und UPN passen und wie Sie Angebote für Formstahl vergleichen.\n\n## Welche Doppel-T-Träger und U-Profile es gibt\n\nDer Doppel-T-Träger hat einen Steg und zwei Flansche, das U-Profil (U-Stahl) hat beide Flansche auf einer Seite. Die wichtigsten GUS-Normen:\n\n- **GOST R 57837-2017** — warmgewalzte I-Träger mit parallelen Flanschflächen (ersetzt GOST 26020-83); Reihen B (normal), Sch (breitflanschig), K (Stützenprofil) und D (Zusatzreihe);\n- **GOST 8239-89** — I-Träger mit geneigten Flanschinnenflächen, Größen 10 bis 60;\n- **GOST 8240-97** — warmgewalzte U-Profile: U (geneigte Flansche), P (parallele Flansche), E (wirtschaftlich), L (leicht), S (Sonderprofile);\n- **GOST 8278-83** — kaltgeformte gleichschenklige U-Profile aus Blech, leichter und günstiger, aber für andere Lasten.\n\nDie Zahl ist die Profilhöhe in Zentimetern: 20B1 ist ein Normalträger mit rund 200 mm Höhe, erste Größe; 16P ein U-Profil mit 160 mm Höhe und parallelen Flanschen. B-Träger eignen sich für Deckenträger, K-Profile für Stützen, Sch-Träger für höhere Steifigkeit quer zur Hauptachse.\n\n[[fig:1]]\n\n## Stahlgüte: St3, S255 oder 09G2S\n\nDasselbe Profil wird aus verschiedenen Stählen gewalzt – das bestimmt Preis und Einsatzbereich.\n\n| Güte | Norm | Nächstes Pendant | Einsatz |\n|---|---|---|---|\n| St3sp / St3ps | GOST 380-2005, GOST 535-2005 | S235JR, Q235B | Allgemeiner Stahlbau, Rahmen, Bühnen |\n| S245 / S255 | GOST 27772-2015 | S235–S275 | Hochbau-Stahlkonstruktionen |\n| 09G2S / S345 | GOST 19281-2014, GOST 27772 | S355J2, Q355B | Kaltes Klima, hohe Lasten |\n\nFür unbeheizte Bauwerke in kalten Regionen verlangen Tragwerksplaner meist niedriglegierten Stahl mit garantierter Kerbschlagarbeit bei Minustemperaturen. Steht im Plan S345 oder S355, ist ein Tausch gegen Baustahl „zum gleichen Preis“ ohne Freigabe des Statikers nicht zulässig.\n\n## Gewicht und Preis berechnen\n\nFormstahl wird pro Tonne verkauft, aber in Metern geplant. Umgerechnet wird mit dem theoretischen Metergewicht aus der Norm: Ein U-Profil 20U wiegt etwa 18,4 kg/m, ein Träger 20B1 etwa 22,4 kg/m. Das tatsächliche Gewicht einer Charge kann wegen Toleranzen bei Steg- und Flanschdicke um einige Prozent abweichen. Legen Sie im Vertrag fest, ob nach Verwiegung oder nach theoretischem Gewicht abgerechnet wird.\n\n[[fig:2]]\n\nIm Tonnenpreis stecken meist:\n\n1. der Grundpreis für Profil und Stahlgüte;\n2. ein Aufpreis für Festlängen oder Zuschnitt;\n3. ein Mindermengenzuschlag oder Aufpreis für unvollständige Sortimente;\n4. Transport per Langmaterial-Lkw oder offenem Bahnwagen plus Entladung.\n\nVergleichen Sie den Lieferpreis frei Baustelle, nicht die Lagerpreisliste: Der [Lieferpreis-Rechner](/tools) zeigt Preis, Fracht und Gebühren in einer Zahl.\n\n> Die Standardlänge eines Trägers beträgt 12 m, die Innenlänge eines 40-Fuß-Containers ist nur knapp größer. Für Containerimporte bestellen Sie Festlängen von 11,7–11,8 m, sonst muss der Stahl gekürzt werden.\n\n## Dokumente und Wareneingangsprüfung\n\nZu jeder Charge gehört ein Werkszeugnis (in Russland nach GOST 7566-2018, international ein Abnahmeprüfzeugnis 3.1 nach EN 10204) mit Schmelzennummer, Güte, mechanischen Werten und Analyse. Die Schmelzennummer auf dem Bundanhänger muss mit dem Zeugnis übereinstimmen. Beim Eingang prüfen Sie Profilhöhe, Steg- und Flanschdicke mit dem Messschieber, Geradheit, Dopplungen und Überwalzungen und verwiegen den Lkw. Warmgewalzte I- und U-Profile fallen unter die HS-Position 7216. Mehr zu Exportpapieren lesen Sie im Beitrag über [Exportdokumente für Walzstahl](/blog/metals-export-documents).\n\n[[fig:3]]\n\n## Stahlträger und U-Profile über das Portal kaufen\n\nSuchen Sie das Profil im [Katalog für Formstahl](/catalog?q=Stahlträger+U-Profil), vergleichen Sie Angebote von Händlern und Werken mit Lieferung an Ihren Standort und prüfen Sie den Verkäufer vor der Zahlung. Bei einer Stückliste mit Dutzenden Positionen veröffentlichen Sie eine [Ausschreibung](/rfq): Lieferanten bieten die gesamte Liste an, eine Rückwärtsauktion senkt den Gesamtpreis. Über ein Treuhandgeschäft erhält der Verkäufer das Geld erst nach Ihrer Abnahme.",
+  "faq": [
+    {"q": "Ist ein GOST-Träger dasselbe wie ein IPE oder HEA?", "a": "Sie sind ähnlich, aber nicht identisch: Abmessungen und Querschnittswerte weichen leicht ab. Ein Ersatz durch europäische Profile sollte vom Tragwerksplaner geprüft werden."},
+    {"q": "Was unterscheidet 20B1, 20Sch1 und 20K1?", "a": "Alle sind rund 200 mm hoch, haben aber unterschiedliche Flanschbreiten und -dicken. B ist ein Normalträger, Sch breitflanschig, K ein Stützenprofil mit dem höchsten Metergewicht."},
+    {"q": "Worin unterscheiden sich U-Profile der Reihen U und P?", "a": "Bei der Reihe U sind die Flanschinnenflächen geneigt, bei P parallel. Das Gewicht ist ähnlich, P lässt sich aber leichter verschrauben und schweißen."},
+    {"q": "In welchen Längen werden Träger geliefert?", "a": "Meist in Festlänge 12 m, häufig auch 6, 9 und 11,7 m oder in Herstelllängen von 4–12 m. Zuschnitt kostet in der Regel einen Aufpreis."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Profile und nahe EN-Pendants", "columns": ["Profil", "Norm", "Flansche", "EN-Pendant"], "rows": [
+      {"label": "I-Träger B", "values": ["GOST R 57837", "Parallel", "IPE"]},
+      {"label": "I-Träger Sch", "values": ["GOST R 57837", "Parallel", "HEA"]},
+      {"label": "I-Träger K", "values": ["GOST R 57837", "Parallel", "HEB / HEM"]},
+      {"label": "I-Träger normal", "values": ["GOST 8239-89", "Geneigt", "IPN"]},
+      {"label": "U-Profil U", "values": ["GOST 8240-97", "Geneigt", "UPN"]},
+      {"label": "U-Profil P", "values": ["GOST 8240-97", "Parallel", "UPE"]}
+    ]},
+    {"type": "bars", "title": "Metergewicht U-Profil, Reihe U", "unit": "kg/m", "note": "Theoretisches Gewicht nach GOST 8240-97, Richtwerte", "bars": [
+      {"label": "10U", "value": 8.59, "display": "8,6"},
+      {"label": "12U", "value": 10.4, "display": "10,4"},
+      {"label": "16U", "value": 14.2, "display": "14,2"},
+      {"label": "20U", "value": 18.4, "display": "18,4"},
+      {"label": "24U", "value": 24.0, "display": "24,0"},
+      {"label": "30U", "value": 31.8, "display": "31,8"},
+      {"label": "40U", "value": 48.3, "display": "48,3"}
+    ]},
+    {"type": "facts", "title": "Logistikzahlen für Formstahl", "items": [
+      {"value": "12 m", "label": "Übliche Festlänge"},
+      {"value": "11,7–11,8 m", "label": "Länge für 40-Fuß-Container"},
+      {"value": "bis 20 t", "label": "Langmaterial-Lkw, ca."},
+      {"value": "bis 69–70 t", "label": "Offener Bahnwagen"},
+      {"value": "7216", "label": "HS-Position"}
+    ]}
+  ]
+}

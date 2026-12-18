@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Geist } from "next/font/google";
+import { Oswald, Roboto } from "next/font/google";
 import "../globals.css";
 import { site } from "@/config/site";
-import { getDictionary, hasLocale, locales } from "@/lib/i18n";
+import { SiteHeader } from "@/components/site/header";
+import { SiteFooter } from "@/components/site/footer";
+import { getDictionary, hasLocale, locales, rtlLocales } from "@/lib/i18n";
+import { siteBase } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { organizationLd, websiteLd } from "@/lib/structured-data";
 
-const sans = Geist({ variable: "--font-sans", subsets: ["latin", "cyrillic"] });
+const sans = Roboto({ variable: "--font-sans", subsets: ["latin", "cyrillic"], weight: ["300", "400", "500", "700", "900"] });
+/** Condensed caps for ship-name lettering (home tiles, vessel map). */
+const hull = Oswald({ variable: "--font-hull-src", subsets: ["latin", "cyrillic"], weight: ["500", "700"] });
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -14,44 +20,40 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
-  const tagline = hasLocale(lang) ? site.tagline[lang] : site.tagline.en;
-  return { title: { default: `${site.brand} — ${tagline}`, template: `%s · ${site.brand}` }, description: tagline };
+  if (!hasLocale(lang)) return {};
+  const tagline = site.tagline[lang] ?? site.tagline.en;
+  const dict = await getDictionary(lang);
+  // No canonical here: each page sets its own (a layout-level canonical would point every page at the home page).
+  return {
+    description: dict.seo.home.description,
+    openGraph: { siteName: site.brand, type: "website", locale: lang },
+    metadataBase: new URL(siteBase()),
+    title: { default: `${site.brand} — ${tagline}`, template: `%s · ${site.brand}` },
+    applicationName: site.brand,
+    category: "business",
+    formatDetection: { telephone: false },
+    // Search console ownership checks, set in the environment: Google, Yandex Webmaster, Bing.
+    verification: {
+      google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+      yandex: process.env.YANDEX_VERIFICATION || undefined,
+      other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+    },
+    other: { "llms-txt": `${siteBase()}/llms.txt`, "mcp-server": `${siteBase()}/api/mcp` },
+  };
 }
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
-  const other = lang === "en" ? "ru" : "en";
 
   return (
-    <html lang={lang} className={`${sans.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
-        <header className="border-b border-slate-200 bg-white">
-          <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
-            <Link href={`/${lang}`} className="text-xl font-bold tracking-tight text-blue-700">
-              {site.brand}
-            </Link>
-            <nav className="flex gap-5 text-sm font-medium text-slate-700">
-              <Link href={`/${lang}/catalog`} className="hover:text-blue-700">{dict.nav.catalog}</Link>
-              <Link href={`/${lang}/rfq`} className="hover:text-blue-700">{dict.nav.rfq}</Link>
-              <Link href={`/${lang}/logistics`} className="hover:text-blue-700">{dict.nav.logistics}</Link>
-            </nav>
-            <div className="ml-auto flex items-center gap-3 text-sm">
-              <Link href={`/${other}`} className="rounded border border-slate-300 px-2 py-1 uppercase text-slate-600 hover:bg-slate-100">
-                {other}
-              </Link>
-              <span className="text-slate-600">{dict.nav.signIn}</span>
-              <span className="rounded bg-blue-700 px-3 py-1.5 font-medium text-white">{dict.nav.register}</span>
-            </div>
-          </div>
-        </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
-        <footer className="border-t border-slate-200 bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-slate-500">
-            © {site.brand} · {site.tagline[lang]} · {dict.footer.demo}
-          </div>
-        </footer>
+    <html lang={lang} dir={rtlLocales.has(lang) ? "rtl" : "ltr"} className={`${sans.variable} ${hull.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-white text-slate-900">
+        <JsonLd data={[organizationLd(), websiteLd(lang)]} />
+        <SiteHeader lang={lang} dict={dict} />
+        <main className="mx-auto w-full max-w-[1150px] flex-1 px-4 py-8">{children}</main>
+        <SiteFooter lang={lang} dict={dict} />
       </body>
     </html>
   );
