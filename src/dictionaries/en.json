@@ -652,7 +652,8 @@
       "rates": "Test rates",
       "stats": "Statistics",
       "currencies": "Currencies",
-      "finance": "Commission and bank tariffs"
+      "finance": "Commission and bank tariffs",
+      "chats": "Chats"
     },
     "stats": {
       "companies": "Companies",
@@ -1677,10 +1678,39 @@
       "kinds": {
         "SUPPLIER": "Supplier application",
         "CONTACT": "Contacts form",
-        "QUESTION": "Question"
+        "QUESTION": "Question",
+        "CALLBACK": "Call-back request",
+        "CHAT": "From the site chat"
       },
       "done": "Done",
-      "reopen": "Reopen"
+      "reopen": "Reopen",
+      "chats": {
+        "tab": "Chats",
+        "contactsTitle": "Contacts shown to clients",
+        "contactsHint": "Shown in the chat widget on every page and on the Contacts page. Leave empty to hide.",
+        "phone": "Phone",
+        "email": "E-mail",
+        "telegram": "Telegram (@username or link)",
+        "whatsapp": "WhatsApp (number)",
+        "hours": "Working hours",
+        "save": "Save",
+        "saved": "Saved.",
+        "noChats": "No chats yet.",
+        "reply": "Reply to the client",
+        "send": "Send",
+        "aiOff": "AI consultant is off: add ANTHROPIC_API_KEY. Until then visitors get catalog matches and a request to leave a contact.",
+        "tgOff": "Telegram alerts are off: add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.",
+        "tgOn": "Telegram alerts are on. Reply to the bot's message in Telegram and the answer goes to the client's chat.",
+        "open": "Open",
+        "lead": "Lead",
+        "done": "Close",
+        "reopen": "Reopen",
+        "messages": "messages",
+        "user": "Client",
+        "assistant": "AI",
+        "operator": "Manager",
+        "quiet": "After your reply the AI keeps quiet in this chat for 30 minutes."
+      }
     },
     "topics": {
       "oil": "Petroleum products",
@@ -3388,5 +3418,32 @@
       "any": "any",
       "min": "level {n}+"
     }
+  },
+  "support": {
+    "open": "Ask a question",
+    "title": "YMY online consultant",
+    "subtitle": "AI assistant answers right away, a manager joins when needed",
+    "subtitleNoAi": "A manager will answer here",
+    "hello": "Hello! I'll help you find goods and suppliers, count the price with delivery to your city, or explain how buying and selling works here. What are you looking for?",
+    "placeholder": "Your question or what you need: product, volume, city…",
+    "send": "Send",
+    "typing": "Typing…",
+    "manager": "Manager",
+    "you": "You",
+    "callback": "Leave a request / call me back",
+    "callbackTitle": "We'll call or write back",
+    "name": "Your name",
+    "contact": "Phone, e-mail or Telegram",
+    "contactHint": "+7 900 000-00-00 or name@company.com",
+    "need": "What do you need?",
+    "submit": "Send request",
+    "sent": "Thank you! The request is with the manager, we'll get in touch soon.",
+    "error": "Couldn't send. Check the fields or try again.",
+    "rate": "Too many chats from your network. Please leave a request instead.",
+    "back": "Back to chat",
+    "close": "Close",
+    "call": "Call",
+    "write": "Write",
+    "privacy": "By sending, you agree that we process these details to answer you."
   }
 }

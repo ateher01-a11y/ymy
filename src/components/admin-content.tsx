@@ -75,7 +75,7 @@ export async function AdminInquiries({ lang, dict }: { lang: Locale; dict: Dicti
           <div>
             <div className="text-xs text-muted">{a.kinds[i.kind]} · {date.format(i.createdAt)}{i.lang ? ` · ${i.lang}` : ""}</div>
             <div className="font-medium">{i.name}{i.company ? `, ${i.company}` : ""}{i.country ? ` · ${countryName(i.country, lang)}` : ""}</div>
-            <div><a href={`mailto:${i.email}`} className="text-brand">{i.email}</a>{i.phone ? ` · ${i.phone}` : ""}</div>
+            <div>{i.email && <a href={`mailto:${i.email}`} className="text-brand">{i.email}</a>}{i.email && i.phone ? " · " : ""}{i.phone}{i.chatId && <> · <Link href={`/${lang}/admin?tab=chats&chat=${i.chatId}`} className="text-brand">💬</Link></>}</div>
             {i.message && <p className="mt-1 whitespace-pre-line text-slate-700">{i.message}</p>}
           </div>
           <form action={markInquiry}>

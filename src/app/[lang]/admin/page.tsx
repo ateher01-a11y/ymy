@@ -6,6 +6,7 @@ import { VerifiedBadge } from "@/components/cards";
 import { requireAdmin } from "@/lib/admin";
 import { AdminFaq, AdminInquiries, AdminPosts } from "@/components/admin-content";
 import { AdminRates } from "@/components/admin-rates";
+import { AdminChats } from "@/components/admin-chats";
 import { AdminStats } from "@/components/admin-stats";
 import { AdminCurrencies } from "@/components/admin-currencies";
 import { AdminFinance } from "@/components/admin-finance";
@@ -14,7 +15,7 @@ import { FLOW } from "@/lib/deal";
 import { getDictionary, hasLocale, t as tr, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
 
-const TABS = ["overview", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "inquiries", "rates", "stats", "currencies", "finance"] as const;
+const TABS = ["overview", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "chats", "inquiries", "rates", "stats", "currencies", "finance"] as const;
 type Tab = (typeof TABS)[number];
 
 export const maxDuration = 300;
@@ -172,6 +173,7 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
 
       {tab === "posts" && <AdminPosts lang={lang} dict={dict} />}
       {tab === "faq" && <AdminFaq lang={lang} dict={dict} />}
+      {tab === "chats" && <AdminChats lang={lang} dict={dict} chatId={typeof sp.chat === "string" ? sp.chat : undefined} done={typeof sp.done === "string" ? sp.done : undefined} />}
       {tab === "inquiries" && <AdminInquiries lang={lang} dict={dict} />}
       {tab === "currencies" && <AdminCurrencies lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} crypto={typeof sp.crypto === "string" ? sp.crypto : undefined} />}
       {tab === "stats" && <AdminStats lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} tariffs={typeof sp.tariffs === "string" ? sp.tariffs : undefined} world={typeof sp.world === "string" ? sp.world : undefined} />}

@@ -7,6 +7,7 @@ export const DEFAULTS = {
   bankServices: "", // JSON overrides of BANK_SERVICES
   tradeCosts: "", // JSON overrides of COST_DEFAULTS (customs, certificates, port, money…)
   planPrices: "", // JSON { "seller.pro": "…", … }: prices shown on /pricing; empty = "on request"
+  contacts: "", // JSON { phone, email, telegram, whatsapp, hours }: shown in the chat widget and on /info/contacts
 } as const;
 export type SettingKey = keyof typeof DEFAULTS;
 

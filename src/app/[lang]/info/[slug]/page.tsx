@@ -9,6 +9,7 @@ import { connection } from "next/server";
 import { PageTitle } from "@/components/site/blocks";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
+import { getContacts, telegramLink, whatsappLink } from "@/lib/support";
 
 const slugs = ["about", "contacts", "how", "requisites", "legal", "returns", "blog", "terms", "privacy"] as const;
 const LEGAL = ["terms", "privacy"] as const;
@@ -60,6 +61,9 @@ async function Info({ params }: { params: PageProps<"/[lang]/info/[slug]">["para
         </section>
       )}
       {slug === "contacts" && (
+        <Suspense fallback={null}><ContactList t={dict.content.admin.chats} /></Suspense>
+      )}
+      {slug === "contacts" && (
         <section className="mt-10 border border-line bg-tile-light/50 p-6">
           <h2 className="mb-4 text-[24px] text-navy">{dict.content.writeUs}</h2>
           <InquiryForm kind="CONTACT" lang={lang} t={dict.content.form} />
@@ -87,5 +91,27 @@ async function LegalDoc({ lang, dict, id }: { lang: Locale; dict: Dictionary; id
         </section>
       ))}
     </article>
+  );
+}
+
+/** Operator's contacts from Admin → Chats (live setting). */
+async function ContactList({ t }: { t: Dictionary["content"]["admin"]["chats"] }) {
+  await connection();
+  const c = await getContacts();
+  const rows: [string, string, string | undefined][] = [
+    [t.phone, c.phone ?? "", c.phone ? `tel:${c.phone.replace(/[^\d+]/g, "")}` : undefined],
+    [t.email, c.email ?? "", c.email ? `mailto:${c.email}` : undefined],
+    ["Telegram", c.telegram ?? "", telegramLink(c.telegram)],
+    ["WhatsApp", c.whatsapp ?? "", whatsappLink(c.whatsapp)],
+    [t.hours, c.hours ?? "", undefined],
+  ];
+  const shown = rows.filter((r) => r[1]);
+  if (!shown.length) return null;
+  return (
+    <dl className="mt-8 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-[17px]" data-testid="contact-list">
+      {shown.map(([k, v, href]) => (
+        <div key={k} className="contents"><dt className="text-muted">{k}</dt><dd>{href ? <a href={href} className="text-brand hover:underline">{v}</a> : v}</dd></div>
+      ))}
+    </dl>
   );
 }

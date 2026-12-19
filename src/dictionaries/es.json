@@ -1901,5 +1901,32 @@
         "planned": "Conexión directa prevista"
       }
     }
+  },
+  "support": {
+    "open": "Hacer una pregunta",
+    "title": "Asesor en línea YMY",
+    "subtitle": "El asistente de IA responde al instante; un gestor se une si hace falta",
+    "subtitleNoAi": "Un gestor responderá aquí",
+    "hello": "¡Hola! Le ayudo a encontrar productos y proveedores, calcular el precio con entrega a su ciudad o le explico cómo comprar y vender aquí. ¿Qué busca?",
+    "placeholder": "Su pregunta o necesidad: producto, volumen, ciudad…",
+    "send": "Enviar",
+    "typing": "Escribiendo…",
+    "manager": "Gestor",
+    "you": "Usted",
+    "callback": "Dejar una solicitud / llámenme",
+    "callbackTitle": "Le llamaremos o escribiremos",
+    "name": "Su nombre",
+    "contact": "Teléfono, e-mail o Telegram",
+    "contactHint": "+34 600 000 000 o nombre@empresa.com",
+    "need": "¿Qué necesita?",
+    "submit": "Enviar solicitud",
+    "sent": "¡Gracias! La solicitud está con el gestor, le contactaremos pronto.",
+    "error": "No se pudo enviar. Revise los campos o inténtelo de nuevo.",
+    "rate": "Demasiados chats desde su red. Deje una solicitud, por favor.",
+    "back": "Volver al chat",
+    "close": "Cerrar",
+    "call": "Llamar",
+    "write": "Escribir",
+    "privacy": "Al enviar, acepta que tratemos estos datos para responderle."
   }
 }

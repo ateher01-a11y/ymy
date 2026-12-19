@@ -1901,5 +1901,32 @@
         "planned": "Connessione diretta prevista"
       }
     }
+  },
+  "support": {
+    "open": "Fai una domanda",
+    "title": "Consulente online YMY",
+    "subtitle": "L'assistente IA risponde subito, un manager interviene se serve",
+    "subtitleNoAi": "Un manager risponderà qui",
+    "hello": "Salve! La aiuto a trovare merci e fornitori, calcolare il prezzo con consegna nella sua città o le spiego come comprare e vendere qui. Cosa cerca?",
+    "placeholder": "La sua domanda o esigenza: merce, volume, città…",
+    "send": "Invia",
+    "typing": "Sta scrivendo…",
+    "manager": "Manager",
+    "you": "Lei",
+    "callback": "Lascia una richiesta / richiamatemi",
+    "callbackTitle": "La richiameremo o le scriveremo",
+    "name": "Il suo nome",
+    "contact": "Telefono, e-mail o Telegram",
+    "contactHint": "+39 320 000 0000 o nome@azienda.it",
+    "need": "Di cosa ha bisogno?",
+    "submit": "Invia richiesta",
+    "sent": "Grazie! La richiesta è al manager, la contatteremo presto.",
+    "error": "Invio non riuscito. Controlli i campi o riprovi.",
+    "rate": "Troppe chat dalla sua rete. Lasci una richiesta, per favore.",
+    "back": "Torna alla chat",
+    "close": "Chiudi",
+    "call": "Chiama",
+    "write": "Scrivi",
+    "privacy": "Inviando accetta il trattamento di questi dati per risponderle."
   }
 }

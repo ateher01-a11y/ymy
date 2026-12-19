@@ -1901,5 +1901,32 @@
         "planned": "Direkte Anbindung geplant"
       }
     }
+  },
+  "support": {
+    "open": "Frage stellen",
+    "title": "YMY Online-Berater",
+    "subtitle": "Der KI-Assistent antwortet sofort, bei Bedarf übernimmt ein Manager",
+    "subtitleNoAi": "Ein Manager antwortet hier",
+    "hello": "Hallo! Ich helfe Ihnen, Waren und Lieferanten zu finden, den Preis mit Lieferung in Ihre Stadt zu berechnen, oder erkläre, wie Kauf und Verkauf hier funktionieren. Was suchen Sie?",
+    "placeholder": "Ihre Frage oder Ihr Bedarf: Ware, Menge, Stadt…",
+    "send": "Senden",
+    "typing": "Schreibt…",
+    "manager": "Manager",
+    "you": "Sie",
+    "callback": "Anfrage senden / Rückruf",
+    "callbackTitle": "Wir rufen an oder schreiben zurück",
+    "name": "Ihr Name",
+    "contact": "Telefon, E-Mail oder Telegram",
+    "contactHint": "+49 151 0000000 oder name@firma.de",
+    "need": "Was brauchen Sie?",
+    "submit": "Anfrage senden",
+    "sent": "Danke! Die Anfrage liegt beim Manager, wir melden uns bald.",
+    "error": "Senden fehlgeschlagen. Prüfen Sie die Felder oder versuchen Sie es erneut.",
+    "rate": "Zu viele Chats aus Ihrem Netz. Bitte senden Sie eine Anfrage.",
+    "back": "Zurück zum Chat",
+    "close": "Schließen",
+    "call": "Anrufen",
+    "write": "Schreiben",
+    "privacy": "Mit dem Senden stimmen Sie der Verarbeitung dieser Daten zur Beantwortung zu."
   }
 }

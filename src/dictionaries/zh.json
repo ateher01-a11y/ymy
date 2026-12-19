@@ -1901,5 +1901,32 @@
         "planned": "计划直接接入"
       }
     }
+  },
+  "support": {
+    "open": "咨询",
+    "title": "YMY 在线顾问",
+    "subtitle": "AI 助手即时回答，需要时由经理接手",
+    "subtitleNoAi": "经理将在此回复",
+    "hello": "您好！我可以帮您寻找商品和供应商、计算送到您城市的价格，或说明在这里如何采购和销售。您在找什么？",
+    "placeholder": "您的问题或需求：商品、数量、城市…",
+    "send": "发送",
+    "typing": "正在输入…",
+    "manager": "经理",
+    "you": "您",
+    "callback": "留言 / 请给我回电",
+    "callbackTitle": "我们会致电或回信",
+    "name": "您的姓名",
+    "contact": "电话、邮箱或 Telegram",
+    "contactHint": "+86 138 0000 0000 或 name@company.com",
+    "need": "您需要什么？",
+    "submit": "提交需求",
+    "sent": "谢谢！需求已转给经理，我们会尽快联系您。",
+    "error": "发送失败，请检查字段或重试。",
+    "rate": "来自您网络的对话过多，请改为留言。",
+    "back": "返回对话",
+    "close": "关闭",
+    "call": "致电",
+    "write": "写信",
+    "privacy": "提交即表示您同意我们为答复您而处理这些信息。"
   }
 }
