@@ -1,0 +1,137 @@
+{
+  "title": "Transporte marítimo de granéis sólidos: navios, afretamento, estadia",
+  "description": "Transporte marítimo de granéis sólidos para embarcadores: qual graneleiro escolher, afretamento por viagem ou por tempo, estadia, demurrage, draft survey e documentos.",
+  "keywords": [
+    "transporte marítimo de granéis sólidos",
+    "transporte de carga a granel",
+    "frete de graneleiro",
+    "afretamento por viagem",
+    "estadia e demurrage",
+    "draft survey",
+    "Código IMSBC"
+  ],
+  "body": "O transporte marítimo de granéis sólidos é o envio de carvão, grãos, fertilizantes, minério, cimento, enxofre ou agregados soltos nos porões de um navio graneleiro (bulk carrier), sem embalagem nem contêiner. Para lotes de alguns milhares de toneladas é a opção mais barata por tonelada, mas também a mais negociada: custo e risco dependem menos de uma tarifa e mais das condições do afretamento — porte do navio, prancha de carregamento, estadia e forma de pesagem. Veja como funciona e onde compradores e exportadores mais perdem dinheiro.\n\n## Quais cargas viajam a granel e o que exige o Código IMSBC\n\nHá os granéis principais (minério de ferro, carvão, grãos) e os secundários (fertilizantes, cimento, enxofre, sucata, agregados, sal, açúcar bruto). O transporte por mar segue o Código Marítimo Internacional de Cargas Sólidas a Granel (Código IMSBC), com três grupos:\n\n- **Grupo A** — podem se liquefazer com umidade excessiva (concentrados de minério, alguns carvões); exige certificado de umidade e de TML (limite de umidade transportável);\n- **Grupo B** — risco químico (nitrato de amônio, enxofre, alguns fertilizantes);\n- **Grupo C** — não se liquefazem nem são perigosos (a maioria dos grãos, brita, muitos minérios).\n\nO embarcador entrega ao comandante uma declaração da carga antes do embarque. Grãos seguem regras próprias de estabilidade e muitas vezes passam por expurgo no porão. Detalhes por produto em [carvão térmico e metalúrgico](/blog/coal-thermal-coking) e [logística de exportação de fertilizantes](/blog/fertilizer-export-logistics).\n\n## Qual porte de graneleiro escolher\n\nQuanto maior o navio, menor o frete por tonelada, mas maiores as exigências de calado do porto e de tamanho do lote. Classes típicas:\n\n| Classe | Porte bruto, mil t (aprox.) | Uso |\n|---|---|---|\n| Cabotagem / fluvial-marítimo | 3–7 | Báltico, mar Negro e de Azov, hidrovias |\n| Handysize | 25–40 | Portos pequenos, fertilizantes e aço |\n| Supramax / Ultramax | 50–66 | Versátil: carvão, grãos, guindastes próprios |\n| Panamax / Kamsarmax | 65–85 | Carvão e grãos em rotas longas |\n| Capesize | 150–210 | Minério e carvão, só portos de águas profundas |\n\n[[fig:1]]\n\nNavios Supramax e Handysize costumam ter guindastes próprios com caçambas. A quantidade quase sempre vem com opção, por exemplo «50.000 t 10% a mais ou a menos a critério do armador» (MOLOO) — reflita essa tolerância no seu contrato de venda.\n\n## Afretamento por viagem, por tempo ou COA\n\nQuem tem um lote avulso afreta o navio por viagem: paga frete por tonelada e o armador arca com combustível e despesas portuárias. Para embarques regulares, vale um contrato de afretamento por volume (COA), uma série de viagens com fórmula acordada. No afretamento por tempo, aluga-se navio e tripulação por um período e o afretador paga combustível e portos; é usado por traders e operadores.\n\n[[fig:2]]\n\nNo afretamento por viagem (formulário típico GENCON 94), deixe claro quem paga a movimentação. As cláusulas FIO, FIOS e FIOT indicam que carregamento, descarga, estiva e rechego ficam por conta da carga, não do armador. A relação com o Incoterm está em [FOB, CFR e CIF](/blog/fob-cif-cfr-difference).\n\n## Estadia, demurrage e despatch\n\nA estadia (laytime) é o tempo em que o navio pode ficar no berço sem custo extra, por exemplo «10.000 t por dia SHINC» (domingos e feriados incluídos) ou SHEX (excluídos). A contagem costuma começar após a entrega da Notice of Readiness (NOR) e de um período de tolerância.\n\n- **Demurrage (sobre-estadia)** — pago por dia além da estadia; conforme o mercado e o porte do navio, de alguns milhares a dezenas de milhares de dólares por dia.\n- **Despatch (prêmio de despacho)** — prêmio por terminar antes, tradicionalmente metade do demurrage.\n\n> Nunca prometa ao armador ou ao comprador uma prancha que o terminal não garantiu a você por escrito. Fila, chuva (para grãos e fertilizantes) ou falta de vagões recaem sobre quem assinou essa prancha.\n\n## Pesagem da carga e documentos\n\nA quantidade a bordo geralmente é apurada por draft survey (arqueação por calado): lê-se o calado antes e depois do carregamento, com correção de lastro, combustível e água doce. A precisão é de cerca de ±0,3–0,5%; defina no contrato qual vistoriador e qual método (draft survey ou balança em terra) valem como final.\n\nDocumentos típicos: carta-partida e recap, declaração de carga IMSBC, certificados de qualidade e origem, certificado de umidade/TML para o grupo A, certificado fitossanitário para grãos, mate's receipt, conhecimento de embarque, laudo de draft survey, certificado de peso e laudo de limpeza de porões. Peso e descrição no conhecimento devem coincidir com a carta de crédito.\n\n[[fig:3]]\n\n## Como organizar o transporte a granel no portal\n\nCompare fretes e rotas em [frete marítimo](/freight), escolha um porto de embarque com calado e equipamentos adequados em [portos](/ports) e, para um lote com datas em aberto, publique uma [licitação de transporte](/rfq): armadores e corretores oferecem navio e frete, e um leilão reverso reduz o preço. O que forma o frete em si é explicado no artigo sobre [tarifas de frete marítimo](/blog/sea-freight-rates). A mercadoria — carvão, fertilizantes, agregados — está no [catálogo](/catalog?q=carvão+fertilizantes+granel).",
+  "faq": [
+    {
+      "q": "A partir de que volume o granel sai mais barato que o contêiner?",
+      "a": "Geralmente a partir de alguns milhares de toneladas de carga homogênea. Lotes de 3 a 5 mil t viajam em navios de cabotagem e fluvial-marítimos; volumes menores costumam ser mais vantajosos em contêiner ou big bag."
+    },
+    {
+      "q": "O que é demurrage no transporte de granéis?",
+      "a": "É o valor pago ao armador por cada dia em que o navio fica retido além da estadia acordada na carta-partida. A taxa e a forma de cálculo são definidas antecipadamente no afretamento."
+    },
+    {
+      "q": "Como se mede o peso da carga em um graneleiro?",
+      "a": "Quase sempre por draft survey: um vistoriador independente lê o calado antes e depois do carregamento e converte em toneladas. A precisão fica em torno de ±0,3–0,5%."
+    },
+    {
+      "q": "O que significa FIOS na carta-partida?",
+      "a": "Free In and Out, Stowed: carregamento, descarga e estiva são pagos pela carga, não pelo armador. Se quem paga é o vendedor ou o comprador depende do Incoterm do contrato de venda."
+    }
+  ],
+  "figures": [
+    {
+      "type": "bars",
+      "title": "Classes de graneleiros por porte bruto",
+      "unit": "mil t",
+      "note": "Valores aproximados",
+      "bars": [
+        {
+          "label": "Fluvial-marítimo",
+          "value": 5,
+          "display": "3–7"
+        },
+        {
+          "label": "Handysize",
+          "value": 33,
+          "display": "25–40"
+        },
+        {
+          "label": "Supramax",
+          "value": 58,
+          "display": "50–66"
+        },
+        {
+          "label": "Panamax",
+          "value": 78,
+          "display": "65–85"
+        },
+        {
+          "label": "Capesize",
+          "value": 180,
+          "display": "150–210"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Formas de afretar um graneleiro",
+      "columns": [
+        "",
+        "Por viagem",
+        "Por tempo",
+        "COA"
+      ],
+      "rows": [
+        {
+          "label": "Pagamento",
+          "values": [
+            "Frete por tonelada",
+            "Diária",
+            "Frete por tonelada"
+          ]
+        },
+        {
+          "label": "Combustível e portos",
+          "values": [
+            "Armador",
+            "Afretador",
+            "Armador"
+          ]
+        },
+        {
+          "label": "Risco de espera",
+          "values": [
+            "Demurrage",
+            "Afretador",
+            "Demurrage"
+          ]
+        },
+        {
+          "label": "Indicado para",
+          "values": [
+            "Lote avulso",
+            "Trader, operador",
+            "Exportação regular"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Como corre uma viagem a granel",
+      "steps": [
+        {
+          "title": "Afretamento",
+          "text": "Consulta, oferta, recap e carta-partida"
+        },
+        {
+          "title": "Notice of Readiness",
+          "text": "O navio chega e a estadia começa a contar"
+        },
+        {
+          "title": "Carregamento e draft survey",
+          "text": "Calado antes e depois, peso a bordo"
+        },
+        {
+          "title": "Conhecimento de embarque",
+          "text": "Emissão do B/L e dos documentos da carga"
+        },
+        {
+          "title": "Descarga e acerto",
+          "text": "Time sheet, demurrage ou despatch, frete"
+        }
+      ]
+    }
+  ]
+}

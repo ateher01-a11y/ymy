@@ -1,0 +1,137 @@
+{
+  "title": "Dry Bulk Shipping: Vessel Sizes, Charter Types, Laytime and Demurrage",
+  "description": "Dry bulk shipping explained for cargo owners: which bulk carrier fits your parcel, voyage vs time charter, laytime, demurrage, draft survey and the documents you need.",
+  "keywords": [
+    "dry bulk shipping",
+    "bulk carrier freight",
+    "voyage charter",
+    "laytime and demurrage",
+    "draft survey",
+    "IMSBC Code",
+    "bulk cargo shipping"
+  ],
+  "body": "Dry bulk shipping means moving coal, grain, fertilizers, ore, cement, sulphur or aggregates loose in the holds of a bulk carrier, with no packaging or containers. For parcels of several thousand tonnes it is the cheapest way per tonne, but also the most negotiated one: your cost and risk depend less on a tariff than on the charter terms — vessel size, load rates, laytime and how the cargo is weighed. Here is how seaborne bulk transport works and where buyers and exporters most often lose money.\n\n## Which cargoes move in bulk and what the rules say\n\nDry bulk is usually split into major bulks (iron ore, coal, grain) and minor bulks (fertilizers, cement, sulphur, scrap, aggregates, salt, raw sugar). Carriage by sea is governed by the International Maritime Solid Bulk Cargoes Code (IMSBC Code), which sorts cargoes into three groups:\n\n- **Group A** — may liquefy when too wet (ore concentrates, some coals); a moisture content and TML (transportable moisture limit) certificate is required;\n- **Group B** — chemical hazards (ammonium nitrate, sulphur, some fertilizers);\n- **Group C** — neither liquefy nor are hazardous (most grains, crushed stone, many ores).\n\nThe shipper must hand the master a cargo declaration before loading. Grain follows separate stability rules and is often fumigated in the hold. For cargo-specific details see our guides to [thermal and coking coal](/blog/coal-thermal-coking) and [fertilizer export logistics](/blog/fertilizer-export-logistics).\n\n## Choosing the right bulk carrier size\n\nVessel size drives the cost per tonne: the bigger the ship, the cheaper the freight per tonne, but the higher the demands on port draft and parcel size. Typical classes:\n\n| Class | Deadweight, '000 t (approx.) | Typical use |\n|---|---|---|\n| Coaster / river-sea | 3–7 | Baltic, Black and Azov Seas, inland waterways |\n| Handysize | 25–40 | Small ports, fertilizer and steel parcels |\n| Supramax / Ultramax | 50–66 | All-rounder: coal, grain, own cranes |\n| Panamax / Kamsarmax | 65–85 | Coal and grain on long hauls |\n| Capesize | 150–210 | Ore and coal, deep-water ports only |\n\n[[fig:1]]\n\nSupramax and Handysize ships usually carry their own cranes with grabs and can work in ports without shore gear. The contract quantity almost always comes with an option, e.g. \"50,000 t 10% more or less in owner's option\" (MOLOO) — mirror that tolerance in your sales contract.\n\n## Voyage charter, time charter or COA\n\nA cargo owner with a one-off parcel fixes a ship for a voyage: it pays a rate per tonne, and the owner covers bunkers and port costs. Regular shippers are better served by a contract of affreightment (COA) — a series of voyages on an agreed formula. A time charter hires the ship and crew for a period, with the charterer paying bunkers and port costs; traders and operators with their own flows use it.\n\n[[fig:2]]\n\nIn a voyage charter (the standard form is GENCON 94) check who pays for cargo handling. FIO, FIOS and FIOT terms mean loading, discharging, stowing and trimming are paid by the cargo side, not the shipowner. How this fits your delivery basis is covered in [FOB vs CFR vs CIF](/blog/fob-cif-cfr-difference).\n\n## Laytime, demurrage and despatch\n\nLaytime is the time the ship may stay at berth for loading or discharge without extra pay. It is set as a rate, e.g. \"10,000 t per day SHINC\" (Sundays and holidays included) or SHEX (excluded). The clock usually starts after the Notice of Readiness (NOR) is tendered and a turn time has passed.\n\n- **Demurrage** — paid for every day beyond laytime; the rate is fixed in the charter and, depending on the market and vessel size, can run from thousands to tens of thousands of dollars per day.\n- **Despatch** — a reward for finishing early, traditionally half the demurrage rate.\n\n> Never promise a shipowner or buyer a load rate that the terminal has not guaranteed to you in writing. Delays caused by queues, rain (for grain and fertilizers) or a shortage of rail wagons fall on whoever signed the rate.\n\n## Weighing the cargo and the paperwork\n\nOn-board quantity is normally determined by a draft survey: the ship's draft is read before and after loading and corrected for ballast, bunkers and fresh water. Its accuracy is around ±0.3–0.5%, so agree in the sales contract whose surveyor and which method (draft survey or shore scale) is final.\n\nA typical document set: charter party and fixture recap, IMSBC cargo declaration, quality and origin certificates, moisture/TML certificate for Group A, phytosanitary certificate for grain, mate's receipt, bill of lading, draft survey report, certificate of weight and hold cleanliness report. Make sure the weight and description on the bill of lading match the letter of credit.\n\n[[fig:3]]\n\n## How to arrange bulk shipping on the portal\n\nCompare rates and lanes in the [sea freight](/freight) section, pick a loading port with the right draft and handling in [ports](/ports), and for a parcel with open dates post a [freight tender](/rfq): shipowners and brokers offer a vessel and a rate, and a reverse auction pushes the price down. What drives the rate itself is explained in our article on [sea freight rates](/blog/sea-freight-rates). The cargo itself — coal, fertilizers, aggregates — is in the [catalog](/catalog?q=coal+fertilizer+bulk).",
+  "faq": [
+    {
+      "q": "From what volume is bulk shipping cheaper than containers?",
+      "a": "Bulk usually becomes cheaper from a few thousand tonnes of a uniform cargo. Parcels from 3–5 thousand tonnes go on coasters and river-sea ships; smaller volumes are often cheaper in containers or big bags."
+    },
+    {
+      "q": "What is demurrage in dry bulk shipping?",
+      "a": "It is a payment to the shipowner for each day the ship is held beyond the laytime agreed in the charter. The rate and calculation rules are fixed in the charter in advance."
+    },
+    {
+      "q": "How is cargo weight measured on a bulk carrier?",
+      "a": "Most often by draft survey: an independent surveyor reads the ship's draft before and after loading and converts it into tonnes. The method is accurate to about ±0.3–0.5%."
+    },
+    {
+      "q": "What does FIOS mean in a charter party?",
+      "a": "Free In and Out, Stowed: loading, discharging and stowing are paid by the cargo side, not the shipowner. Whether the seller or the buyer pays depends on the delivery basis in the sales contract."
+    }
+  ],
+  "figures": [
+    {
+      "type": "bars",
+      "title": "Bulk carrier classes by deadweight",
+      "unit": "'000 t",
+      "note": "Approximate values",
+      "bars": [
+        {
+          "label": "River-sea",
+          "value": 5,
+          "display": "3–7"
+        },
+        {
+          "label": "Handysize",
+          "value": 33,
+          "display": "25–40"
+        },
+        {
+          "label": "Supramax",
+          "value": 58,
+          "display": "50–66"
+        },
+        {
+          "label": "Panamax",
+          "value": 78,
+          "display": "65–85"
+        },
+        {
+          "label": "Capesize",
+          "value": 180,
+          "display": "150–210"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Ways to charter a bulk carrier",
+      "columns": [
+        "",
+        "Voyage charter",
+        "Time charter",
+        "COA"
+      ],
+      "rows": [
+        {
+          "label": "Payment",
+          "values": [
+            "Rate per tonne",
+            "Rate per day",
+            "Rate per tonne"
+          ]
+        },
+        {
+          "label": "Bunkers and ports",
+          "values": [
+            "Shipowner",
+            "Charterer",
+            "Shipowner"
+          ]
+        },
+        {
+          "label": "Delay risk",
+          "values": [
+            "Demurrage",
+            "Charterer",
+            "Demurrage"
+          ]
+        },
+        {
+          "label": "Best for",
+          "values": [
+            "One-off parcel",
+            "Trader, operator",
+            "Regular exports"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How a dry bulk voyage runs",
+      "steps": [
+        {
+          "title": "Fixing the ship",
+          "text": "Enquiry, offer, recap and charter party"
+        },
+        {
+          "title": "Notice of Readiness",
+          "text": "Ship arrives, laytime starts to count"
+        },
+        {
+          "title": "Loading and draft survey",
+          "text": "Draft read before and after, weight on board"
+        },
+        {
+          "title": "Bill of lading",
+          "text": "B/L and cargo documents issued"
+        },
+        {
+          "title": "Discharge and settlement",
+          "text": "Time sheet, demurrage or despatch, freight"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "title": "Conformité aux sanctions dans le commerce : contrôler une opération",
+  "description": "Conformité aux sanctions dans le commerce, étape par étape : listes de sanctions à filtrer, règle des 50 %, biens à double usage, signaux d'alerte et preuves.",
+  "keywords": [
+    "conformité aux sanctions dans le commerce",
+    "filtrage des listes de sanctions",
+    "contrôle sanctions contrepartie",
+    "contrôle des exportations double usage",
+    "clause de sanctions contrat",
+    "sanctions internationales commerce"
+  ],
+  "body": "La conformité aux sanctions dans le commerce regroupe les contrôles qui confirment que la contrepartie, la marchandise, l'itinéraire et le paiement ne violent pas les restrictions applicables à une opération. Pour un grossiste ou un exportateur, une erreur coûte cher : la banque bloque ou rejette le paiement, la cargaison est retenue en douane ou au port, et les partenaires de pays tiers résilient leurs contrats. Voici les listes à filtrer et ce qu'il faut documenter.\n\n## Ce que couvre la conformité aux sanctions\n\nLe contrôle ne vise pas seulement l'acheteur ou le vendeur, mais toute la chaîne :\n\n- **les parties** — la société, ses actionnaires, bénéficiaires effectifs et dirigeants ;\n- **la marchandise** — bien à double usage ou soumis à des interdictions sectorielles (selon le code SH) ;\n- **la destination et l'utilisateur final** — où va réellement le produit et qui l'utilisera ;\n- **la logistique** — transporteur, navire, armateur, ports de transbordement, assureur ;\n- **le paiement** — banque de l'acheteur, banques correspondantes, devise.\n\nLa vérification générale d'une entreprise — registres, contentieux, dettes, pouvoirs du signataire — est détaillée dans notre guide sur la [vérification de la contrepartie](/blog/counterparty-due-diligence). Ici, nous traitons uniquement le volet sanctions.\n\n## Quelles listes de sanctions filtrer\n\nLe choix dépend du lieu d'immatriculation des parties, de la devise de paiement et des pays de transit. En pratique, on filtre plusieurs listes à la fois :\n\n| Liste | Tenue par | Point clé |\n|---|---|---|\n| SDN List | OFAC, Trésor américain | règle des 50 %, risque de sanctions secondaires |\n| Liste consolidée de l'UE | Conseil de l'UE | détention de plus de 50 % ou contrôle, interdictions sectorielles |\n| UK Sanctions List | OFSI, Royaume-Uni | détention de plus de 50 % ou contrôle |\n| Liste du Conseil de sécurité | ONU | obligatoire pour tous les États membres |\n| Mesures nationales | Russie, Chine et autres | contre-mesures, autorisation pour certaines opérations |\n\nLa Russie applique des mesures économiques spéciales instaurées par décrets présidentiels : certaines opérations avec des personnes d'États dits inamicaux exigent l'autorisation d'une commission gouvernementale. Vérifiez avec un avocat si votre opération est concernée.\n\n[[fig:1]]\n\n## La règle des 50 % et les propriétaires cachés\n\nUne société absente des listes n'est pas automatiquement sûre. Selon la règle des 50 % de l'OFAC, une entité est considérée comme bloquée si des personnes inscrites sur la liste SDN en détiennent ensemble, directement ou indirectement, 50 % ou plus. L'UE et le Royaume-Uni examinent la détention de plus de 50 % et le contrôle — le pouvoir de nommer la direction ou d'orienter les décisions.\n\nC'est pourquoi on demande au nouveau partenaire sa structure de détention jusqu'au bénéficiaire effectif, un extrait du registre de son pays et la liste de ses dirigeants. Prête-noms et intermédiaire récemment créé justifient un examen approfondi.\n\n## Marchandise, code douanier et utilisateur final\n\nMême avec une contrepartie irréprochable, la marchandise elle-même peut être restreinte. Dans l'UE, les biens à double usage sont définis par le règlement (UE) 2021/821 ; aux États-Unis, par la Commerce Control List des EAR. Pour les mesures sectorielles visant la Russie, l'acte européen clé est le règlement 833/2014 ; plusieurs positions sont regroupées par code SH dans la liste des articles communs hautement prioritaires (Common High Priority Items). Le code douanier doit donc être déterminé avec précision et identique sur tous les documents.\n\nLes exportateurs de l'UE qui vendent certains biens à des pays tiers doivent inscrire au contrat une interdiction de réexportation vers la Russie (article 12 octies du règlement 833/2014). Pour les biens sensibles, le vendeur et la banque demandent en général une déclaration d'utilisation finale.\n\n## Signaux d'alerte dans une opération\n\n- l'itinéraire n'a pas de logique commerciale ou change après la signature ;\n- l'acheteur ne révèle ni le destinataire ni l'utilisation finale ;\n- le paiement vient d'un tiers ou d'un pays étranger à l'opération ;\n- demande de modifier la désignation, le code douanier ou le destinataire ;\n- le navire change souvent de nom et de pavillon ou coupe son AIS ;\n- prix ou commission nettement au-dessus du marché sans raison claire.\n\n> Si la contrepartie vous demande de « réécrire » la désignation de la marchandise ou d'indiquer un autre destinataire, arrêtez l'opération. C'est le signe d'une tentative de contournement des restrictions, et votre responsabilité peut aussi être engagée.\n\n## Organiser le filtrage des sanctions dans l'entreprise\n\nUne procédure claire suffit : qui contrôle, sur quelles listes, à quel moment et où sont archivés les résultats. Le filtrage se répète non seulement à chaque nouvelle opération, mais aussi après chaque mise à jour des listes. Le contrat comporte une clause de sanctions : déclaration de non-inscription et droit de suspendre ou résilier sans pénalité. Les preuves de contrôle se conservent plusieurs années — de 5 à 10 ans selon la juridiction ; confirmez le délai avec votre avocat.\n\n[[fig:2]]\n\n## Contrôle sanctions d'une opération sur le portail\n\nAvant la première opération, vérifiez la société avec le [service de vérification des contreparties](/check) : coordonnées, statut et signaux de risque. Cherchez la marchandise dans le [catalogue](/catalog?q=produits+pétroliers) auprès de fournisseurs aux documents vérifiés et, pour de gros volumes, publiez un [appel d'offres](/rfq) en précisant le pays de destination et les documents exigés. Le paiement par séquestre avec un dossier complet facilite l'examen bancaire. Prenez les décisions finales en matière de sanctions avec un avocat ou un spécialiste conformité.",
+  "faq": [
+    {
+      "q": "Qu'est-ce que la conformité aux sanctions, en bref ?",
+      "a": "C'est vérifier que la contrepartie, ses propriétaires, la marchandise, l'itinéraire et le paiement ne relèvent pas de sanctions applicables. Les contrôles sont documentés pour prouver à la banque ou à la douane que l'entreprise a fait preuve de diligence."
+    },
+    {
+      "q": "Sur quelles listes de sanctions filtrer une contrepartie ?",
+      "a": "En général la liste SDN de l'OFAC, la liste consolidée de l'UE, la liste britannique et celle du Conseil de sécurité de l'ONU, plus les mesures nationales des pays concernés. Le choix dépend de la devise, de l'itinéraire et de l'immatriculation des parties."
+    },
+    {
+      "q": "Une société absente des listes est-elle forcément sûre ?",
+      "a": "Pas toujours. Selon l'OFAC, une entité est bloquée si des personnes inscrites en détiennent ensemble 50 % ou plus ; l'UE et le Royaume-Uni tiennent aussi compte du contrôle. Vérifiez la structure jusqu'au bénéficiaire effectif."
+    },
+    {
+      "q": "À quelle fréquence refaire le filtrage des sanctions ?",
+      "a": "À chaque nouvelle opération, en cas de changement de propriétaires ou de coordonnées bancaires de la contrepartie, et après les mises à jour des listes. Pour les partenaires réguliers, un filtrage automatique est pratique."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Principales listes de sanctions",
+      "columns": [
+        "",
+        "Tenue par",
+        "Seuil de détention"
+      ],
+      "rows": [
+        {
+          "label": "SDN List",
+          "values": [
+            "OFAC, États-Unis",
+            "50 % ou plus"
+          ]
+        },
+        {
+          "label": "Liste consolidée UE",
+          "values": [
+            "Conseil de l'UE",
+            "plus de 50 % ou contrôle"
+          ]
+        },
+        {
+          "label": "UK Sanctions List",
+          "values": [
+            "OFSI, Royaume-Uni",
+            "plus de 50 % ou contrôle"
+          ]
+        },
+        {
+          "label": "Liste CS de l'ONU",
+          "values": [
+            "Conseil de sécurité",
+            "selon ses comités"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Contrôle sanctions étape par étape",
+      "steps": [
+        {
+          "title": "Données des parties",
+          "text": "Coordonnées, actionnaires, bénéficiaires, dirigeants"
+        },
+        {
+          "title": "Filtrage des listes",
+          "text": "SDN, UE, Royaume-Uni, ONU, mesures nationales"
+        },
+        {
+          "title": "Contrôle produit",
+          "text": "Code SH, double usage, interdictions sectorielles"
+        },
+        {
+          "title": "Itinéraire et paiement",
+          "text": "Navire, ports, banques, utilisateur final"
+        },
+        {
+          "title": "Décision et archives",
+          "text": "Consigner le résultat et le conserver"
+        },
+        {
+          "title": "Nouveau filtrage",
+          "text": "Après mise à jour des listes ou des données"
+        }
+      ]
+    }
+  ]
+}

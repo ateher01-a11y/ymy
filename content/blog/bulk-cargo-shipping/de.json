@@ -1,0 +1,137 @@
+{
+  "title": "Schüttgut-Seetransport: Massengutfrachter, Charter, Liegezeit",
+  "description": "Schüttgut-Seetransport für Verlader: welcher Massengutfrachter zur Partie passt, Reise- oder Zeitcharter, Liegezeit, Liegegeld, Draft Survey und die nötigen Dokumente.",
+  "keywords": [
+    "Schüttgut-Seetransport",
+    "Massengutfrachter chartern",
+    "Reisecharter",
+    "Liegezeit und Liegegeld",
+    "Draft Survey",
+    "IMSBC-Code",
+    "Massengut Seefracht"
+  ],
+  "body": "Schüttgut-Seetransport bedeutet: Kohle, Getreide, Düngemittel, Erz, Zement, Schwefel oder Schotter werden lose im Laderaum eines Massengutfrachters befördert, ohne Verpackung und Container. Ab einigen tausend Tonnen ist das die günstigste Variante pro Tonne, aber auch die am stärksten verhandelte: Kosten und Risiko hängen weniger von einem Tarif ab als von den Charterbedingungen — Schiffsgröße, Laderaten, Liegezeit und Verwiegung. So funktioniert der Massenguttransport auf See, und hier verlieren Käufer und Exporteure am häufigsten Geld.\n\n## Welche Güter als Schüttgut fahren und was der IMSBC-Code verlangt\n\nMan unterscheidet Hauptmassengüter (Eisenerz, Kohle, Getreide) und Nebenmassengüter (Dünger, Zement, Schwefel, Schrott, Schotter, Salz, Rohzucker). Für die Seebeförderung gilt der International Maritime Solid Bulk Cargoes Code (IMSBC-Code) mit drei Gruppen:\n\n- **Gruppe A** — kann sich bei Nässe verflüssigen (Erzkonzentrate, manche Kohlen); Zertifikat über Feuchte und TML (transportable Feuchtigkeitsgrenze) nötig;\n- **Gruppe B** — chemisch gefährlich (Ammoniumnitrat, Schwefel, manche Dünger);\n- **Gruppe C** — weder verflüssigend noch gefährlich (meist Getreide, Schotter, viele Erze).\n\nDer Verlader übergibt dem Kapitän vor dem Laden eine Ladungserklärung. Getreide unterliegt eigenen Stabilitätsregeln und wird oft im Laderaum begast. Details zu einzelnen Gütern: [Kraftwerks- und Kokskohle](/blog/coal-thermal-coking) und [Logistik im Düngemittelexport](/blog/fertilizer-export-logistics).\n\n## Welcher Massengutfrachter zur Partie passt\n\nJe größer das Schiff, desto billiger die Fracht pro Tonne — aber desto höher die Anforderungen an Hafentiefgang und Partiegröße. Typische Klassen:\n\n| Klasse | Tragfähigkeit, Tsd. t (ca.) | Einsatz |\n|---|---|---|\n| Küstenmotorschiff / Fluss-See | 3–7 | Ostsee, Schwarzes und Asowsches Meer, Binnenwege |\n| Handysize | 25–40 | Kleine Häfen, Dünger- und Stahlpartien |\n| Supramax / Ultramax | 50–66 | Allrounder: Kohle, Getreide, eigene Kräne |\n| Panamax / Kamsarmax | 65–85 | Kohle und Getreide auf langen Routen |\n| Capesize | 150–210 | Erz und Kohle, nur Tiefwasserhäfen |\n\n[[fig:1]]\n\nSupramax- und Handysize-Schiffe haben meist eigene Kräne mit Greifern. Die Menge wird fast immer mit Option vereinbart, etwa „50.000 t ±10 % nach Wahl des Reeders“ (MOLOO) — diese Toleranz gehört auch in den Kaufvertrag.\n\n## Reisecharter, Zeitcharter oder Mengenkontrakt\n\nWer eine einzelne Partie hat, chartert ein Schiff für eine Reise: Er zahlt eine Rate pro Tonne, der Reeder trägt Bunker und Hafenkosten. Für regelmäßige Verlader passt ein Mengenkontrakt (COA) über mehrere Reisen nach fester Formel. Bei der Zeitcharter mietet man Schiff und Crew für eine Periode und zahlt Bunker und Häfen selbst — typisch für Händler und Operatoren.\n\n[[fig:2]]\n\nIn der Reisecharter (Standardform GENCON 94) ist zu klären, wer Laden und Löschen zahlt. FIO, FIOS und FIOT heißen: Umschlag, Stauen und Trimmen trägt die Ladungsseite, nicht der Reeder. Wie das zur Lieferklausel passt, steht in [FOB, CFR und CIF](/blog/fob-cif-cfr-difference).\n\n## Liegezeit, Liegegeld und Eilgeld\n\nDie Liegezeit (Laytime) ist die Zeit, die das Schiff ohne Aufpreis am Liegeplatz bleiben darf, z. B. „10.000 t pro Tag SHINC“ (inkl. Sonn- und Feiertage) oder SHEX (ohne). Sie beginnt meist nach Abgabe der Bereitschaftsmeldung (NOR) und einer Wartefrist.\n\n- **Liegegeld (Demurrage)** — für jeden Tag über der Liegezeit; je nach Markt und Schiffsgröße von einigen tausend bis zu zehntausenden Dollar pro Tag.\n- **Eilgeld (Despatch)** — Prämie für schnelleres Arbeiten, traditionell die Hälfte des Liegegelds.\n\n> Versprechen Sie keine Laderate, die Ihnen das Terminal nicht schriftlich garantiert. Wartezeiten, Regen (bei Getreide und Dünger) oder fehlende Waggons gehen zulasten dessen, der die Rate unterschrieben hat.\n\n## Verwiegung und Dokumente\n\nDie Menge an Bord wird meist per Draft Survey ermittelt: Tiefgang vor und nach dem Laden, korrigiert um Ballast, Bunker und Frischwasser. Die Genauigkeit liegt bei etwa ±0,3–0,5 %; legen Sie im Kaufvertrag fest, welcher Surveyor und welche Methode maßgeblich sind.\n\nTypische Unterlagen: Chartervertrag und Recap, Ladungserklärung nach IMSBC, Qualitäts- und Ursprungszeugnis, Feuchte-/TML-Zertifikat für Gruppe A, Pflanzengesundheitszeugnis für Getreide, Steuermannsquittung, Konnossement, Draft-Survey-Bericht, Gewichtszertifikat und Laderaumreinheit. Gewicht und Warenbeschreibung im Konnossement müssen zum Akkreditiv passen.\n\n[[fig:3]]\n\n## Schüttguttransport über das Portal organisieren\n\nVergleichen Sie Raten und Routen unter [Seefracht](/freight), wählen Sie einen Ladehafen mit passendem Tiefgang unter [Häfen](/ports) und stellen Sie für eine Partie mit offenen Daten eine [Frachtausschreibung](/rfq) ein: Reeder und Makler bieten Schiff und Rate, eine Rückwärtsauktion senkt den Preis. Was die Rate selbst bestimmt, erklärt der Beitrag zu [Seefrachtraten](/blog/sea-freight-rates). Die Ware selbst — Kohle, Dünger, Schotter — finden Sie im [Katalog](/catalog?q=Kohle+Dünger+Schüttgut).",
+  "faq": [
+    {
+      "q": "Ab welcher Menge ist Schüttgut günstiger als Container?",
+      "a": "Meist ab einigen tausend Tonnen einheitlicher Ware. Partien ab 3–5 Tsd. t fahren auf Küsten- und Fluss-See-Schiffen; kleinere Mengen sind oft im Container oder Big Bag günstiger."
+    },
+    {
+      "q": "Was ist Liegegeld im Massenguttransport?",
+      "a": "Eine Zahlung an den Reeder für jeden Tag, den das Schiff über die vereinbarte Liegezeit hinaus festliegt. Rate und Berechnung stehen vorab im Chartervertrag."
+    },
+    {
+      "q": "Wie wird das Gewicht auf einem Massengutfrachter bestimmt?",
+      "a": "Meist per Draft Survey: Ein unabhängiger Surveyor liest den Tiefgang vor und nach dem Laden ab und rechnet ihn in Tonnen um. Genauigkeit etwa ±0,3–0,5 %."
+    },
+    {
+      "q": "Was bedeutet FIOS in der Charter?",
+      "a": "Free In and Out, Stowed: Laden, Löschen und Stauen zahlt die Ladungsseite, nicht der Reeder. Ob Verkäufer oder Käufer zahlt, hängt von der Lieferklausel im Kaufvertrag ab."
+    }
+  ],
+  "figures": [
+    {
+      "type": "bars",
+      "title": "Massengutfrachter nach Tragfähigkeit",
+      "unit": "Tsd. t",
+      "note": "Ungefähre Werte",
+      "bars": [
+        {
+          "label": "Fluss-See",
+          "value": 5,
+          "display": "3–7"
+        },
+        {
+          "label": "Handysize",
+          "value": 33,
+          "display": "25–40"
+        },
+        {
+          "label": "Supramax",
+          "value": 58,
+          "display": "50–66"
+        },
+        {
+          "label": "Panamax",
+          "value": 78,
+          "display": "65–85"
+        },
+        {
+          "label": "Capesize",
+          "value": 180,
+          "display": "150–210"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Arten der Charter",
+      "columns": [
+        "",
+        "Reisecharter",
+        "Zeitcharter",
+        "Mengenkontrakt"
+      ],
+      "rows": [
+        {
+          "label": "Zahlung",
+          "values": [
+            "Rate pro Tonne",
+            "Rate pro Tag",
+            "Rate pro Tonne"
+          ]
+        },
+        {
+          "label": "Bunker und Häfen",
+          "values": [
+            "Reeder",
+            "Charterer",
+            "Reeder"
+          ]
+        },
+        {
+          "label": "Wartezeitrisiko",
+          "values": [
+            "Liegegeld",
+            "Charterer",
+            "Liegegeld"
+          ]
+        },
+        {
+          "label": "Passt für",
+          "values": [
+            "Einzelpartie",
+            "Händler, Operator",
+            "Regelmäßigen Export"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Ablauf einer Schüttgutreise",
+      "steps": [
+        {
+          "title": "Befrachtung",
+          "text": "Anfrage, Angebot, Recap und Chartervertrag"
+        },
+        {
+          "title": "Bereitschaftsmeldung",
+          "text": "Schiff ist da, die Liegezeit läuft"
+        },
+        {
+          "title": "Laden und Draft Survey",
+          "text": "Tiefgang vorher und nachher, Gewicht an Bord"
+        },
+        {
+          "title": "Konnossement",
+          "text": "B/L und Ladungspapiere werden ausgestellt"
+        },
+        {
+          "title": "Löschen und Abrechnung",
+          "text": "Time Sheet, Liegegeld oder Eilgeld, Fracht"
+        }
+      ]
+    }
+  ]
+}

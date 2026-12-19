@@ -1,0 +1,120 @@
+{
+  "title": "Certificate of Origin: Types, Issuers and How to Get One",
+  "description": "Certificate of origin explained: preferential vs non-preferential, ST-1, Form A and general forms, who issues them, required documents and common mistakes.",
+  "keywords": [
+    "certificate of origin",
+    "certificate of origin form",
+    "preferential certificate of origin",
+    "non-preferential certificate of origin",
+    "chamber of commerce certificate of origin",
+    "rules of origin"
+  ],
+  "body": "A certificate of origin is a document that states in which country goods were produced or sufficiently processed. It decides the duty rate the buyer pays, access to public tenders and sometimes whether a shipment can be cleared at all. Here is how the forms differ, who issues them and where mistakes usually happen.\n\n## Why a certificate of origin matters\n\nThe country of origin is not the country of dispatch. Diesel refined in Russia and shipped through a Turkish port remains Russian. A certificate is needed in three situations:\n\n- **tariff preferences** — under a free trade agreement the buyer pays a reduced or zero duty only with a certificate of the right form;\n- **non-tariff requirements** — some countries require a general certificate for any clearance, and letters of credit often list it among the documents;\n- **public procurement and trade remedies** — origin affects national treatment in tenders and the application of anti-dumping duties.\n\n## Preferential and non-preferential forms: ST-1, Form A, general\n\nThe form depends on the destination country and the trade regime. The main options when trading with Russia and the Eurasian Economic Union (EAEU):\n\n| Form | Purpose | Where it applies |\n|---|---|---|\n| ST-1 | Preferences under the CIS free trade agreement | Parties to the CIS FTA |\n| Form A | Preferences for goods from developing countries | Imports into the EAEU under its GSP scheme |\n| EAV etc. | EAEU free trade agreements with third countries | For example, Vietnam |\n| General form | Proof of origin without preferences | Any country, L/C, tender |\n\nThere is no customs border inside the EAEU, so ordinary movement of goods between Russia, Kazakhstan or Belarus needs no certificate. It may still be requested for public tenders or by contract. See our guide to [trade within the EAEU](/blog/eaeu-trade-rules).\n\n[[fig:1]]\n\n## Rules of origin: when goods are \"yours\"\n\nGoods originate in a country if they are **wholly obtained** there (mined, grown, caught) or have undergone **sufficient processing**. Sufficiency is usually tested by one of these criteria:\n\n1. **Change in tariff heading** — the HS code of the finished product at the 4-digit level differs from the codes of the foreign inputs.\n2. **Value-added rule** — the value of foreign materials stays below the threshold set by the agreement (around 50% of the product price in many agreements).\n\nMinimal operations do not confer origin: packing, sorting, filling into containers, simple mixing, labelling. A trader who buys fuel or chemicals and repacks them cannot obtain a certificate of its own country. The correct code is the starting point — check it in the [HS code lookup](/hs).\n\n## How to get a certificate of origin from the chamber of commerce\n\nIn Russia certificates of origin are issued by the chamber of commerce system — the Chamber of Commerce and Industry of the Russian Federation and regional chambers. A typical procedure:\n\n1. Application with documents: contract, commercial invoice, transport document, production details.\n2. Origin examination — an expert checks the cost breakdown, process and codes and issues an examination report.\n3. Filling in the form strictly from the invoice: description, quantity, weight, invoice number and date.\n4. Issue — usually 1–3 working days after the examination; express service is often available for an extra fee.\n\nA certificate can also be issued after shipment, marked \"issued retrospectively\", but not every country accepts it without questions.\n\n> Match the certificate against the invoice and bill of lading before sending originals: a mismatch in weight, description or invoice number is the most common reason for losing a preference and for L/C discrepancies.\n\n[[fig:2]]\n\n## Common mistakes and customs verification\n\nThe importing customs may send a verification request to the issuing authority. While it is pending, goods are usually released against payment or a guarantee of the full duty. Problems typically come from:\n\n- the wrong form for the destination country;\n- an HS code that differs from the customs declaration;\n- an expired certificate — for many forms validity is about 12 months from issue;\n- breaking the direct transport rule: goods went through a third country without proof that they were not processed there;\n- missing legalization where the destination requires it (common in parts of the Middle East and Africa).\n\nHow origin changes the final amount of payments is covered in our article on [import duty calculation](/blog/import-duties-calculation). Ask the buyer's customs broker about country-specific rules in advance.\n\n[[fig:3]]\n\n## Certificate of origin in a deal on the marketplace\n\nIn the [catalog](/catalog?q=certificate+of+origin) supplier profiles show which export documents they can provide. If you need goods with a specific certificate form, state it in your [request for quotation](/rfq) so suppliers include the cost and time of issuing it in the price. In an escrow deal the certificate can be added to the list of documents that must be checked before the seller is paid.",
+  "faq": [
+    {
+      "q": "Who issues a certificate of origin?",
+      "a": "In most countries, including Russia, chambers of commerce issue certificates of origin. Some preferential forms are issued by customs or a ministry, so check the rules of the exporting country."
+    },
+    {
+      "q": "What is the difference between preferential and non-preferential certificates?",
+      "a": "A preferential certificate lets the buyer claim a reduced duty under a trade agreement. A non-preferential (general) certificate only proves the country of origin, for customs, banks or tenders."
+    },
+    {
+      "q": "How long is a certificate of origin valid?",
+      "a": "It depends on the form and agreement; many preferential certificates are valid for about 12 months from issue. Check the destination country's rules for the exact period."
+    },
+    {
+      "q": "Can a trader get a certificate of origin for resold goods?",
+      "a": "Not of its own country unless the goods were sufficiently processed. The trader passes on the producer country's certificate obtained from the manufacturer."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Main certificate of origin forms",
+      "columns": [
+        "",
+        "Duty preference",
+        "Used for"
+      ],
+      "rows": [
+        {
+          "label": "ST-1",
+          "values": [
+            "Yes",
+            "CIS free trade area"
+          ]
+        },
+        {
+          "label": "Form A",
+          "values": [
+            "Yes",
+            "Imports from developing countries"
+          ]
+        },
+        {
+          "label": "EAV",
+          "values": [
+            "Yes",
+            "EAEU–Vietnam FTA"
+          ]
+        },
+        {
+          "label": "General form",
+          "values": [
+            "No",
+            "Clearance, L/C, tender"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to get a certificate at the chamber",
+      "steps": [
+        {
+          "title": "Application",
+          "text": "Contract, invoice, transport document"
+        },
+        {
+          "title": "Examination",
+          "text": "Cost breakdown, process and HS code check"
+        },
+        {
+          "title": "Form",
+          "text": "Data exactly as in the invoice"
+        },
+        {
+          "title": "Issue",
+          "text": "Usually 1–3 working days"
+        },
+        {
+          "title": "Cross-check",
+          "text": "Certificate, invoice and B/L match"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Certificate of origin in numbers",
+      "items": [
+        {
+          "value": "1–3 days",
+          "label": "Typical issue time"
+        },
+        {
+          "value": "~12 months",
+          "label": "Validity of many forms"
+        },
+        {
+          "value": "4 digits",
+          "label": "Change in HS heading"
+        },
+        {
+          "value": "~50%",
+          "label": "Common foreign content threshold"
+        }
+      ]
+    }
+  ]
+}
