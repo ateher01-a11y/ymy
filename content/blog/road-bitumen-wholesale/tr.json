@@ -1,35 +1,129 @@
 {
   "title": "Yol bitümü toptan: sınıflar, teslim fiyatı ve kabul kontrolü",
   "description": "Yol bitümü toptan alırken bilmeniz gerekenler: TS EN 12591 ve GOST 33133 sınıfları, plent teslim fiyatı nasıl oluşur, sıcak bitüm taşımacılığı ve teslimatta kontroller.",
-  "keywords": ["yol bitümü toptan", "toptan bitüm", "asfalt bitümü fiyatları", "50/70 bitüm", "polimer modifiye bitüm", "bitüm tedarikçisi"],
-  "body": "Yol bitümü toptan olarak en çok asfalt plentleri, yol yapım şirketleri ve karayolu bakım yüklenicileri tarafından alınır. Bitüm, asfalt karışımının kütlece yalnızca yaklaşık %4,5–6,5'ini oluşturur ama karışımın en büyük maliyet kalemlerinden biridir; yanlış sınıf ya da düşük kalite bir iki sezonda tekerlek izi ve çatlak olarak geri döner. Bu rehberde bitüm sınıflarını, fiyatın nasıl oluştuğunu, sıcak bitüm taşımacılığını ve teslimatta nelerin kontrol edileceğini anlatıyoruz.\n\n## Yol bitümü sınıfları: GOST 33133 ve TS EN 12591 karşılıkları\n\nRusya ve Avrasya Ekonomik Birliği'nde (AEB) yol bitümü, GOST 22245-90'ın yerini alan GOST 33133-2014 standardına göre üretilir. BND sınıfı (Rusça \"petrol yol bitümü\") penetrasyon aralığını gösterir: standart bir iğnenin 25 °C'de bitüme batma derinliği, 0,1 mm cinsinden. Rakamlar küçüldükçe bitüm sertleşir ve sıcağa dayanıklılığı artar:\n\n- **BND 100/130** — yumuşak, kuzey bölgeler ve soğuk iklim için;\n- **BND 70/100** — ılıman iklimde en yaygın sınıf;\n- **BND 50/70** — sıcak bölgeler ve yoğun trafikli yollar için;\n- **BND 35/50** — sıcak iklim ve ağır yükler için.\n\nOtoyol, köprü ve havalimanlarında giderek daha çok polimer modifiye bitüm (PMB, Rusça PBV) kullanılıyor; Rusya'da GOST R 52056-2003'e göre, çoğunlukla SBS ile modifiye edilir. Daha pahalıdır ama tekerlek izine ve dona daha dayanıklıdır. Türkiye'de ve Avrupa'da TS EN 12591 (35/50, 50/70, 70/100, 160/220) ve PMB için EN 14023 geçerlidir; uluslararası sözleşmelerde ASTM D946 (ör. 60/70) ve AASHTO M 320'ye göre Superpave PG sınıfları da kullanılır. Ayrıntılar için [BND ve PMB bitüm sınıfları](/blog/bitumen-grades-bnd-pmb) yazımıza bakın.\n\n[[fig:1]]\n\n## Toptan bitüm fiyatı nasıl oluşur\n\nBitüm fiyatı, akaryakıta göre çok daha mevsimseldir. Talep yaklaşık nisan–ekim arasındaki yol yapım sezonunda zirve yapar ve yaz fiyatları genellikle en yüksek seviyededir. Kışın rafineriler stok biriktirir, birçok alıcı da hacimleri önceden sözleşmeye bağlar. Teslim fiyatı şunlardan oluşur:\n\n1. **Rafineri fiyatı veya borsa kotasyonu** — bitüm St. Petersburg Uluslararası Emtia Borsası'nda (SPIMEX) ve doğrudan rafineri sözleşmeleriyle satılır.\n2. **Tüccar marjı** — aracı sayısına ve ödeme vadesine bağlıdır.\n3. **Navlun** — bitüm tankeri (kamyon) veya demiryolu vagonu; mesafe ve sezon tarifeyi çok etkiler.\n4. **Yeniden ısıtma ve boşaltma** — bitüm yolda soğursa tekrar ısıtılması gerekir.\n5. **KDV ve gümrük vergileri** — fiyatın vergi dahil olup olmadığını teyit edin.\n\nBu nedenle rafineri çıkış fiyatını değil, plentinize teslim fiyatı karşılaştırın. [Teslim fiyatı hesaplayıcı](/tools) bunu saniyeler içinde yapar.\n\n## Lojistik: yol bitümü nasıl taşınır\n\nBitüm sıcak yüklenir ve taşınır, genellikle 140–170 °C'de; aksi halde boşaltılamaz:\n\n| Taşıma şekli | Parti | Uygun olduğu durum |\n|---|---|---|\n| Isı yalıtımlı bitüm tankeri | 20–30 t | Birkaç yüz km'ye kadar, acil teslimat |\n| Demiryolu bitüm vagonu | 50–60 t | Uzun mesafe, düzenli sevkiyat |\n| Bitutainer, varil, big bag | 0,2–1 t | İhracat, uzak şantiyeler, soğuk depolama |\n| Bitüm tankeri (gemi) | binlerce t | Deniz yoluyla ihracat |\n\nDemiryoluyla gelen bitüm çoğu zaman katılaşmış olarak ulaşır; alıcı tarafta buharlı veya elektrikli ısıtma tesisi gerekir.\n\n> Sözleşmede yükleme ve teslimdeki bitüm sıcaklığını, yeniden ısıtma ve araç bekleme masraflarını kimin ödeyeceğini mutlaka yazın. Aksi halde \"soğuk tanker\" anlaşmazlıkları neredeyse kaçınılmazdır.\n\n[[fig:2]]\n\n## Belgeler ve kalite kontrol\n\nHer partiyle birlikte parti numarası ve test sonuçlarını içeren bir kalite sertifikası gelmelidir: 25 °C'de penetrasyon, halka-bilye yumuşama noktası, düktilite, Fraass kırılma noktası ve kısa süreli yaşlandırma (RTFOT) sonrası değişim. AEB'de yol bitümü için TR CU 014/2011 \"Karayolu güvenliği\" teknik düzenlemesine göre uygunluk beyanı gerekir. İhracatta ticari fatura, menşe şahadetnamesi ve gümrük beyannamesi eklenir; petrol bitümü genellikle GTİP 2713 20 altında sınıflandırılır, ancak kodu gümrük müşavirinizle teyit edin.\n\nTeslimatta hakem numunesi alıp mühürleyin, sıcaklığı ölçün ve aracı tartın. Sık görülen sorunlar: sipariş edilenden farklı sınıf, depoda aşırı ısınıp elastikiyetini kaybetmiş bitüm ve eksik tartı.\n\n## Bitüm tedarikçisi nasıl seçilir\n\nPiyasada rafineriler ve satış şirketleri, kendi bitüm depoları olan bölgesel tüccarlar ile PMB ve emülsiyon üreticileri yer alır. Günde bir ile üç tanker kullanan bir plent için yakın deposu olan tüccar genellikle daha uygundur; yılda binlerce ton alan bir yüklenici doğrudan rafineriyle veya borsa üzerinden çalışmalıdır. Kontrol edin:\n\n- bitümün hangi rafineriden geldiği ve partiye ait rafineri sertifikası olup olmadığı;\n- kendi veya kiralık tanker filosu;\n- yoğun sezon için hacim rezervasyonu imkânı;\n- ödeme koşulları: peşin, vadeli, akreditif veya escrow.\n\n## Portalda yol bitümü toptan nasıl alınır\n\n[Bitüm kataloğunda](/catalog?q=yol+bitümü) teklifleri bulun ve yalnızca rafineri fiyatlarını değil, plentinize teslim fiyatları karşılaştırın. Ödeme escrow işlemiyle yapılabilir: satıcı parayı parti kabul edildikten sonra alır. Bütün sezonun hacmi veya düzenli sevkiyat gerekiyorsa bir [ihale](/rfq) açın: tedarikçiler fiyat verir, ters açık artırma fiyatları rekabetle düşürür.\n\n[[fig:3]]",
+  "keywords": [
+    "yol bitümü toptan",
+    "toptan bitüm",
+    "asfalt bitümü fiyatları",
+    "50/70 bitüm",
+    "polimer modifiye bitüm",
+    "bitüm tedarikçisi"
+  ],
+  "body": "Yol bitümü toptan olarak en çok asfalt plentleri, yol yapım şirketleri ve karayolu bakım yüklenicileri tarafından alınır. Bitüm, asfalt karışımının kütlece yalnızca yaklaşık %4,5–6,5'ini oluşturur ama karışımın en büyük maliyet kalemlerinden biridir; yanlış sınıf ya da düşük kalite bir iki sezonda tekerlek izi ve çatlak olarak geri döner. Bu rehberde bitüm sınıflarını, fiyatın nasıl oluştuğunu, sıcak bitüm taşımacılığını ve teslimatta nelerin kontrol edileceğini anlatıyoruz.\n\n## Yol bitümü sınıfları: GOST 33133 ve TS EN 12591 karşılıkları\n\nRusya ve Avrasya Ekonomik Birliği'nde (AEB) yol bitümü, GOST 22245-90'ın yerini alan GOST 33133-2014 standardına göre üretilir. BND sınıfı (Rusça \"petrol yol bitümü\") penetrasyon aralığını gösterir: standart bir iğnenin 25 °C'de bitüme batma derinliği, 0,1 mm cinsinden. Rakamlar küçüldükçe bitüm sertleşir ve sıcağa dayanıklılığı artar:\n\n- **BND 100/130** — yumuşak, kuzey bölgeler ve soğuk iklim için;\n- **BND 70/100** — ılıman iklimde en yaygın sınıf;\n- **BND 50/70** — sıcak bölgeler ve yoğun trafikli yollar için;\n\nOtoyol, köprü ve havalimanlarında giderek daha çok polimer modifiye bitüm (PMB, Rusça PBV) kullanılıyor; Rusya'da GOST R 52056-2003'e göre, çoğunlukla SBS ile modifiye edilir. Daha pahalıdır ama tekerlek izine ve dona daha dayanıklıdır. Türkiye'de ve Avrupa'da TS EN 12591 (35/50, 50/70, 70/100, 160/220) ve PMB için EN 14023 geçerlidir; uluslararası sözleşmelerde ASTM D946 (ör. 60/70) ve AASHTO M 320'ye göre Superpave PG sınıfları da kullanılır. Ayrıntılar için [BND ve PMB bitüm sınıfları](/blog/bitumen-grades-bnd-pmb) yazımıza bakın.\n\n[[fig:1]]\n\n## Toptan bitüm fiyatı nasıl oluşur\n\nBitüm fiyatı, akaryakıta göre çok daha mevsimseldir. Talep yaklaşık nisan–ekim arasındaki yol yapım sezonunda zirve yapar ve yaz fiyatları genellikle en yüksek seviyededir. Kışın rafineriler stok biriktirir, birçok alıcı da hacimleri önceden sözleşmeye bağlar. Teslim fiyatı şunlardan oluşur:\n\n1. **Rafineri fiyatı veya borsa kotasyonu** — bitüm St. Petersburg Uluslararası Emtia Borsası'nda (SPIMEX) ve doğrudan rafineri sözleşmeleriyle satılır.\n2. **Tüccar marjı** — aracı sayısına ve ödeme vadesine bağlıdır.\n3. **Navlun** — bitüm tankeri (kamyon) veya demiryolu vagonu; mesafe ve sezon tarifeyi çok etkiler.\n4. **Yeniden ısıtma ve boşaltma** — bitüm yolda soğursa tekrar ısıtılması gerekir.\n5. **KDV ve gümrük vergileri** — fiyatın vergi dahil olup olmadığını teyit edin.\n\nBu nedenle rafineri çıkış fiyatını değil, plentinize teslim fiyatı karşılaştırın. [Teslim fiyatı hesaplayıcı](/tools) bunu saniyeler içinde yapar.\n\n## Lojistik: yol bitümü nasıl taşınır\n\nBitüm sıcak yüklenir ve taşınır, genellikle 140–170 °C'de; aksi halde boşaltılamaz:\n\n| Taşıma şekli | Parti | Uygun olduğu durum |\n|---|---|---|\n| Isı yalıtımlı bitüm tankeri | 20–30 t | Birkaç yüz km'ye kadar, acil teslimat |\n| Demiryolu bitüm vagonu | 50–60 t | Uzun mesafe, düzenli sevkiyat |\n| Bitutainer, varil, big bag | 0,2–1 t | İhracat, uzak şantiyeler, soğuk depolama |\n| Bitüm tankeri (gemi) | binlerce t | Deniz yoluyla ihracat |\n\nDemiryoluyla gelen bitüm çoğu zaman katılaşmış olarak ulaşır; alıcı tarafta buharlı veya elektrikli ısıtma tesisi gerekir.\n\n> Sözleşmede yükleme ve teslimdeki bitüm sıcaklığını, yeniden ısıtma ve araç bekleme masraflarını kimin ödeyeceğini mutlaka yazın. Aksi halde \"soğuk tanker\" anlaşmazlıkları neredeyse kaçınılmazdır.\n\n[[fig:2]]\n\n## Belgeler ve kalite kontrol\n\nHer partiyle birlikte parti numarası ve test sonuçlarını içeren bir kalite sertifikası gelmelidir: 25 °C'de penetrasyon, halka-bilye yumuşama noktası, düktilite, Fraass kırılma noktası ve kısa süreli yaşlandırma (RTFOT) sonrası değişim. AEB'de yol bitümü için TR CU 014/2011 \"Karayolu güvenliği\" teknik düzenlemesine göre uygunluk beyanı gerekir. İhracatta ticari fatura, menşe şahadetnamesi ve gümrük beyannamesi eklenir; petrol bitümü genellikle GTİP 2713 20 altında sınıflandırılır, ancak kodu gümrük müşavirinizle teyit edin.\n\nTeslimatta hakem numunesi alıp mühürleyin, sıcaklığı ölçün ve aracı tartın. Sık görülen sorunlar: sipariş edilenden farklı sınıf, depoda aşırı ısınıp elastikiyetini kaybetmiş bitüm ve eksik tartı.\n\n## Bitüm tedarikçisi nasıl seçilir\n\nPiyasada rafineriler ve satış şirketleri, kendi bitüm depoları olan bölgesel tüccarlar ile PMB ve emülsiyon üreticileri yer alır. Günde bir ile üç tanker kullanan bir plent için yakın deposu olan tüccar genellikle daha uygundur; yılda binlerce ton alan bir yüklenici doğrudan rafineriyle veya borsa üzerinden çalışmalıdır. Kontrol edin:\n\n- bitümün hangi rafineriden geldiği ve partiye ait rafineri sertifikası olup olmadığı;\n- kendi veya kiralık tanker filosu;\n- yoğun sezon için hacim rezervasyonu imkânı;\n- ödeme koşulları: peşin, vadeli, akreditif veya escrow.\n\n## Portalda yol bitümü toptan nasıl alınır\n\n[Bitüm kataloğunda](/catalog?q=yol+bitümü) teklifleri bulun ve yalnızca rafineri fiyatlarını değil, plentinize teslim fiyatları karşılaştırın. Ödeme escrow işlemiyle yapılabilir: satıcı parayı parti kabul edildikten sonra alır. Bütün sezonun hacmi veya düzenli sevkiyat gerekiyorsa bir [ihale](/rfq) açın: tedarikçiler fiyat verir, ters açık artırma fiyatları rekabetle düşürür.\n\n[[fig:3]]",
   "faq": [
-    {"q": "Yol bitümünde toptan alım hangi miktardan başlar?", "a": "Genellikle bir tanker, yani yaklaşık 20–30 ton ile başlar. Büyük alımlar 50–60 ton ve üzeri demiryolu partileri ile binlerce tonluk yıllık sözleşmelerdir."},
-    {"q": "Hangi sınıfı seçmeliyim: 70/100 mü 50/70 mi?", "a": "70/100 ılıman iklim için ana sınıftır; 50/70 sıcak bölgeler ve ağır trafik için tercih edilir. Nihai sınıfı yol projesi ve iklim bölgesi belirler."},
-    {"q": "Bitüm almak için en uygun zaman ne zaman?", "a": "Genellikle sezon dışı: kışın ve ilkbahar başında fiyatlar çoğunlukla yaza göre daha düşüktür. Hacmi önceden tedarikçide depolama şartıyla bağlamak çoğu zaman avantajlıdır."},
-    {"q": "GOST 33133 ile EN 12591 arasındaki fark nedir?", "a": "İkisi de bitümü 25 °C'deki penetrasyona göre sınıflandırır ve sınıflar benzerdir: BND 50/70, EN 12591'deki 50/70'e karşılık gelir. Deneyler ve sınır değerler farklıdır; sözleşmede standardı açıkça belirtin."}
+    {
+      "q": "Yol bitümünde toptan alım hangi miktardan başlar?",
+      "a": "Genellikle bir tanker, yani yaklaşık 20–30 ton ile başlar. Büyük alımlar 50–60 ton ve üzeri demiryolu partileri ile binlerce tonluk yıllık sözleşmelerdir."
+    },
+    {
+      "q": "Hangi sınıfı seçmeliyim: 70/100 mü 50/70 mi?",
+      "a": "70/100 ılıman iklim için ana sınıftır; 50/70 sıcak bölgeler ve ağır trafik için tercih edilir. Nihai sınıfı yol projesi ve iklim bölgesi belirler."
+    },
+    {
+      "q": "Bitüm almak için en uygun zaman ne zaman?",
+      "a": "Genellikle sezon dışı: kışın ve ilkbahar başında fiyatlar çoğunlukla yaza göre daha düşüktür. Hacmi önceden tedarikçide depolama şartıyla bağlamak çoğu zaman avantajlıdır."
+    },
+    {
+      "q": "GOST 33133 ile EN 12591 arasındaki fark nedir?",
+      "a": "İkisi de bitümü 25 °C'deki penetrasyona göre sınıflandırır ve sınıflar benzerdir: BND 50/70, EN 12591'deki 50/70'e karşılık gelir. Deneyler ve sınır değerler farklıdır; sözleşmede standardı açıkça belirtin."
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Yol bitümü sınıfları ve karşılıkları", "columns": ["Sınıf", "Penetrasyon, 0,1 mm", "EN 12591 karşılığı", "Kullanım"], "rows": [
-      {"label": "BND 100/130", "values": ["100–130", "≈ 100/150", "Kuzey, soğuk iklim"]},
-      {"label": "BND 70/100", "values": ["70–100", "70/100", "Ilıman iklim"]},
-      {"label": "BND 50/70", "values": ["50–70", "50/70", "Güney, yoğun trafik"]},
-      {"label": "BND 35/50", "values": ["35–50", "35/50", "Sıcak, ağır yük"]},
-      {"label": "PMB (PBV)", "values": ["sınıfa göre", "PMB, EN 14023", "Otoyol, köprü"]}
-    ]},
-    {"type": "facts", "title": "Rakamlarla yol bitümü", "items": [
-      {"value": "%4,5–6,5", "label": "Asfalttaki bitüm oranı"},
-      {"value": "140–170 °C", "label": "Taşıma sıcaklığı"},
-      {"value": "20–30 t", "label": "Bir bitüm tankeri"},
-      {"value": "50–60 t", "label": "Demiryolu vagonu"},
-      {"value": "2713 20", "label": "GTİP kodu"}
-    ]},
-    {"type": "steps", "title": "Sezonluk bitüm alımı adımları", "steps": [
-      {"title": "Sınıf ve hacim", "text": "Proje, iklim ve plent planına göre"},
-      {"title": "Teslim fiyatları", "text": "Teklifleri şantiyenize kadar karşılaştırın"},
-      {"title": "Tedarikçi kontrolü", "text": "Rafineri, sertifika, beyan, filo"},
-      {"title": "Sözleşme", "text": "Sıcaklık, ısıtma, bekleme, ödeme"},
-      {"title": "Kabul", "text": "Numune, sıcaklık, tartı, sertifika"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Yol bitümü sınıfları ve karşılıkları",
+      "columns": [
+        "Sınıf",
+        "Penetrasyon, 0,1 mm",
+        "EN 12591 karşılığı",
+        "Kullanım"
+      ],
+      "rows": [
+        {
+          "label": "BND 100/130",
+          "values": [
+            "100–130",
+            "≈ 100/150",
+            "Kuzey, soğuk iklim"
+          ]
+        },
+        {
+          "label": "BND 70/100",
+          "values": [
+            "70–100",
+            "70/100",
+            "Ilıman iklim"
+          ]
+        },
+        {
+          "label": "BND 50/70",
+          "values": [
+            "50–70",
+            "50/70",
+            "Güney, yoğun trafik"
+          ]
+        },
+        {
+          "label": "PMB (PBV)",
+          "values": [
+            "sınıfa göre",
+            "PMB, EN 14023",
+            "Otoyol, köprü"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Rakamlarla yol bitümü",
+      "items": [
+        {
+          "value": "%4,5–6,5",
+          "label": "Asfalttaki bitüm oranı"
+        },
+        {
+          "value": "140–170 °C",
+          "label": "Taşıma sıcaklığı"
+        },
+        {
+          "value": "20–30 t",
+          "label": "Bir bitüm tankeri"
+        },
+        {
+          "value": "50–60 t",
+          "label": "Demiryolu vagonu"
+        },
+        {
+          "value": "2713 20",
+          "label": "GTİP kodu"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Sezonluk bitüm alımı adımları",
+      "steps": [
+        {
+          "title": "Sınıf ve hacim",
+          "text": "Proje, iklim ve plent planına göre"
+        },
+        {
+          "title": "Teslim fiyatları",
+          "text": "Teklifleri şantiyenize kadar karşılaştırın"
+        },
+        {
+          "title": "Tedarikçi kontrolü",
+          "text": "Rafineri, sertifika, beyan, filo"
+        },
+        {
+          "title": "Sözleşme",
+          "text": "Sıcaklık, ısıtma, bekleme, ödeme"
+        },
+        {
+          "title": "Kabul",
+          "text": "Numune, sıcaklık, tartı, sertifika"
+        }
+      ]
+    }
   ]
 }
