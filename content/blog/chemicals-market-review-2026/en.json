@@ -1,0 +1,35 @@
+{
+  "title": "Chemicals and Polymers Market 2026: A Guide for Wholesale Buyers",
+  "description": "Chemicals and polymers market 2026: what drives polyethylene, PP, PVC, methanol and commodity chemical prices, where supply risks are and how to plan buying.",
+  "keywords": ["chemicals and polymers market 2026", "polymer market outlook 2026", "chemical market trends", "polymer prices drivers", "bulk chemicals procurement", "polymer imports from China"],
+  "body": "For a procurement team, the chemicals and polymers market 2026 is not one price but several segments with their own logic: polyolefins follow feedstock and new Asian capacity, PVC and caustic soda follow construction and the chlor-alkali balance, methanol and fertilizers follow natural gas. This review looks at the forces that move prices and lead times rather than price forecasts: quotes change weekly, market structure changes over years. It is written for buyers of granules, resins and commodity chemicals for production or resale.\n\n## Chemicals and polymers market 2026: segments and drivers\n\nSplit your purchasing into groups and know the main price driver for each:\n\n[[fig:1]]\n\nFeedstock matters most. Polymers made from ethane (US, Middle East) are usually cheaper to produce than those made from naphtha (Europe and much of Asia), so the gap between regions widens when oil rises. In Europe, several producers have announced capacity cuts or closures in recent years, while China keeps adding polyolefin capacity and relies less and less on imports. For buyers in Russia, the CIS, Turkey and the Middle East this means more Asian offers and tougher price competition, but also a wider spread in quality.\n\n## Supply: new capacity and turnarounds\n\nStart-ups of large complexes in Russia and Asia often slip, so planning around a plant that is \"about to start\" is risky. Keep an eye on:\n\n- planned turnarounds of crackers and polymerisation units, usually in spring and autumn;\n- unplanned outages that can take specific grades off the market within weeks;\n- export flows of Russian producers: when exports pay better, the domestic market gets tighter;\n- distributor stocks ahead of the high season.\n\nFor specific grades (film PE, injection PP, suspension PVC) switching to an \"equivalent\" needs trials on your own lines, so keep at least one approved alternative. Grades are covered in our articles on [polyethylene granules](/blog/polyethylene-granules) and [PVC resin](/blog/pvc-resin).\n\n## Demand by industry\n\nDemand comes from a few sectors: packaging (PE, PP), construction (PVC, plasticisers, caustic soda via alumina and aluminium), agriculture (fertilizers, planting season), automotive and pipe making. If your industry is at its peak while a neighbouring one slows down, prices may move differently from what you expect. Match your production calendar with the seasons of these sectors.\n\n## Regulation and documents\n\nChemicals face more checks than ordinary goods. Every lot needs a safety data sheet (SDS under GHS; in Russia GOST 30333-2007), a certificate of analysis and the right HS code: plastics in primary forms are chapter 39, organic chemicals 29, inorganic 28, fertilizers 31. Dangerous goods follow ADR, RID and IMDG rules. The EAEU has adopted technical regulation TR EAEU 041/2017 on the safety of chemical products, comparable in purpose to EU REACH, but its entry into force has been postponed; check the current status and import requirements with your customs broker.\n\n> Do not accept imported granules without a certificate of analysis for the specific lot and grade: a generic producer certificate will not protect you in a quality dispute.\n\n## Logistics, currency and payments\n\nGranules usually ship in 25 kg bags on pallets or in big bags, about 25 tonnes in a 40-foot container. Methanol, caustic soda and solvents move in rail tank cars, ISO tanks and flexitanks. The delivered price depends on freight, container and tank car availability, border times with China and settlement in roubles, yuan or lira. Fix the price currency, the Incoterms 2020 basis and the conversion rule in the contract.\n\n[[fig:2]]\n\n## How to buy chemicals and polymers on the portal\n\nFind suppliers in the [chemicals and polymers catalog](/catalog?q=polymers+chemicals), compare delivered prices to your warehouse and check the seller. For regular volumes, post a [tender](/rfq): suppliers bid and a reverse auction pushes prices down. Payment can go through a safe escrow deal, so the seller is paid only after the lot is accepted.\n\n[[fig:3]]",
+  "faq": [
+    {"q": "Will polymer prices fall in 2026?", "a": "Nobody can give an exact forecast: prices depend on oil and gas, Asian capacity additions and demand from packaging and construction. It is more practical to buy in tranches and keep 2–3 vetted suppliers."},
+    {"q": "Is it worth buying polymers from China?", "a": "Often yes, but compare delivered, duty-paid prices rather than FOB. Always ask for a lot-specific certificate of analysis and a trial lot before a large contract."},
+    {"q": "Which documents are needed to import chemicals?", "a": "Usually a contract, invoice, packing list, certificate of analysis, SDS, certificate of origin and transport documents. Check the requirements for your HS code with a customs broker."},
+    {"q": "How is buying a polymer grade different from commodity chemicals?", "a": "A polymer grade is matched to your equipment and product, so switching needs trials. Commodity chemicals such as caustic soda or methanol are standardised, so purity, logistics and price matter more."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Chemicals and polymers market segments", "columns": ["Segment", "Main price driver", "What to watch"], "rows": [
+      {"label": "PE and PP", "values": ["Feedstock, Asian capacity", "Turnarounds, China imports"]},
+      {"label": "PVC", "values": ["Construction, ethylene, chlorine", "Building season"]},
+      {"label": "Methanol", "values": ["Gas price", "Chinese demand"]},
+      {"label": "Caustic soda", "values": ["Chlorine balance", "Alumina, pulp"]},
+      {"label": "Fertilizers", "values": ["Gas, season", "Planting, exports"]},
+      {"label": "Solvents", "values": ["Oil, aromatics", "Refinery runs"]}
+    ]},
+    {"type": "facts", "title": "Benchmarks for polymer imports", "items": [
+      {"value": "39", "label": "HS chapter for plastics"},
+      {"value": "16 sections", "label": "Safety data sheet (SDS)"},
+      {"value": "25 kg", "label": "Typical bag of granules"},
+      {"value": "≈25 t", "label": "Granules in a 40-ft container"}
+    ]},
+    {"type": "steps", "title": "Chemicals buying plan for 2026", "steps": [
+      {"title": "Segments", "text": "Split purchases into grades and commodities"},
+      {"title": "Calendar", "text": "Mark turnarounds and your demand peaks"},
+      {"title": "Suppliers", "text": "Vet 2–3 alternatives and equivalent grades"},
+      {"title": "Contract", "text": "Currency, Incoterms, lot certificate"},
+      {"title": "Buy in tranches", "text": "Spread volume across quarters"}
+    ]}
+  ]
+}
