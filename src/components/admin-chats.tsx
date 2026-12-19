@@ -2,13 +2,14 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { connectBot, markChat, replyToChat, saveContacts } from "@/app/actions/support";
 import { aiOn, getContacts } from "@/lib/support";
+import { AdminBot } from "@/components/admin-bot";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 const card = "rounded-lg border border-slate-200 bg-white";
 const field = "mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-sm";
 
 /** Admin → Chats: the operator's contacts, visitors' chats with the AI consultant, the manager's replies. */
-export async function AdminChats({ lang, dict, chatId, done, tgResult }: { lang: Locale; dict: Dictionary; chatId?: string; done?: string; tgResult?: string }) {
+export async function AdminChats({ lang, dict, chatId, done, tgResult, limitsSaved }: { lang: Locale; dict: Dictionary; chatId?: string; done?: string; tgResult?: string; limitsSaved?: boolean }) {
   const a = dict.content.admin.chats;
   const c = await getContacts();
   const chats = await db.supportChat.findMany({ orderBy: [{ done: "asc" }, { updatedAt: "desc" }], take: 100, include: { _count: { select: { messages: true } } } });
@@ -85,6 +86,7 @@ export async function AdminChats({ lang, dict, chatId, done, tgResult }: { lang:
         <label className="text-sm sm:col-span-2">{a.hours}<input name="hours" defaultValue={c.hours} className={field} /></label>
         <div className="flex items-center gap-3"><button className="bg-brand px-5 py-2 text-white">{a.save}</button>{done && <span className="text-sm text-emerald-700">{a.saved}</span>}</div>
       </form>
+      <AdminBot lang={lang} dict={dict} saved={limitsSaved} />
     </div>
   );
 }

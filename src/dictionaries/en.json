@@ -1709,10 +1709,56 @@
         "user": "Client",
         "assistant": "AI",
         "operator": "Manager",
-        "quiet": "After your reply the AI keeps quiet in this chat for 30 minutes.",
+        "quiet": "After your reply the AI keeps quiet in this chat for a while (set below).",
         "connect": "Connect the bot / send a test",
         "connected": "Done: the bot is connected and sent a test message to Telegram.",
-        "connectFailed": "Couldn't connect the bot"
+        "connectFailed": "Couldn't connect the bot",
+        "bot": {
+          "title": "AI consultant limits",
+          "spend": "Spent on AI: today {today} of {day}, this month {month} of {mon}.",
+          "consoleHint": "Also set a hard monthly limit at console.anthropic.com → Settings → Limits: it works even if the site's own counter is wrong.",
+          "enabled": "AI answers clients (off: catalog matches and a request to leave a contact)",
+          "model": "Model",
+          "models": {
+            "claude-haiku-5-5": "Claude Haiku 5.5: cheapest, fast (≈ $0.002 per answer)",
+            "claude-sonnet-5-5": "Claude Sonnet 5.5: smarter, ≈ 20× dearer",
+            "claude-opus-5-5": "Claude Opus 5.5: smartest, ≈ 40× dearer",
+            "": "From server settings (SUPPORT_MODEL)"
+          },
+          "dailyUsd": "Budget per day, $ (0 = no limit)",
+          "monthlyUsd": "Budget per month, $ (0 = no limit)",
+          "perChat": "AI answers in one chat",
+          "perIpDay": "Client messages from one address per 24 h",
+          "chatsPerHour": "New chats from one address per hour",
+          "quietMin": "AI is silent after a manager's reply, minutes",
+          "topicsOnly": "Only questions about purchases, supplies and logistics (politely declines anything else)",
+          "rules": "Your own rules for the bot",
+          "rulesHint": "For example: “Don't name delivery dates. Minimum order 1 t. Reply in the client's language.” The bot never makes deals, never promises discounts or dates and never takes payment, whatever is written here.",
+          "useBase": "Answer repeat questions from the answer base without AI (free and instant)",
+          "learn": "Remember new AI answers in the base",
+          "autoApprove": "Use remembered answers at once (off: only after you approve them below)",
+          "budgetNote": "When a budget runs out the bot answers without AI until the next day / month and you get one Telegram alert.",
+          "save": "Save limits",
+          "saved": "Limits saved.",
+          "answersTitle": "Answer base",
+          "answersHint": "Repeat questions get these answers at once, without AI. Answers with live prices and stock are not remembered. Your Telegram replies to clients appear here as drafts: approve them if they suit everyone.",
+          "pending": "Waiting for approval",
+          "approved": "In use",
+          "none": "Empty for now: it fills as clients ask questions.",
+          "question": "Question",
+          "answer": "Answer",
+          "asked": "asked",
+          "approve": "Approve",
+          "saveA": "Save",
+          "hide": "Stop using",
+          "delete": "Delete",
+          "add": "Add an answer",
+          "src": {
+            "ai": "AI",
+            "operator": "you",
+            "manual": "by hand"
+          }
+        }
       }
     },
     "topics": {
