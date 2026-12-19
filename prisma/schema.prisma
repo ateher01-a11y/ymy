@@ -1404,7 +1404,24 @@ model SupportMessage {
   chat      SupportChat @relation(fields: [chatId], references: [id], onDelete: Cascade)
   role      String // user | assistant | operator
   text      String
+  costUsd   Float? // what the AI reply cost (Claude API), for the bot's daily / monthly budget
   createdAt DateTime    @default(now())
 
   @@index([chatId, createdAt])
+  @@index([createdAt])
+}
+
+/// Site chat's answer base: approved answers go to visitors without calling the AI; new AI and manager answers wait for approval.
+model SupportAnswer {
+  id        String   @id @default(cuid())
+  lang      String
+  question  String
+  answer    String
+  source    String   @default("ai") // ai | operator | manual
+  approved  Boolean  @default(false)
+  hits      Int      @default(1) // how often this question was asked (candidates) or answered (approved)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([lang, approved])
 }

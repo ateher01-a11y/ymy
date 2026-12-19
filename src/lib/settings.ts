@@ -8,6 +8,8 @@ export const DEFAULTS = {
   tradeCosts: "", // JSON overrides of COST_DEFAULTS (customs, certificates, port, money…)
   planPrices: "", // JSON { "seller.pro": "…", … }: prices shown on /pricing; empty = "on request"
   contacts: "", // JSON { phone, email, telegram, whatsapp, hours }: shown in the chat widget and on /info/contacts
+  botLimits: "", // JSON BotLimits (src/lib/support.ts): AI consultant's budget, message limits, rules; Admin → Chats
+  botAlert: "", // last budget alert sent to Telegram ("day:2026-12-19" / "month:2026-12"), so it goes once
 } as const;
 export type SettingKey = keyof typeof DEFAULTS;
 
