@@ -10,6 +10,7 @@ import { requireAdmin } from "@/lib/admin";
 import { hasLocale, type Locale } from "@/lib/i18n";
 import { countryCodes } from "@/lib/countries";
 import { slugify } from "@/lib/content";
+import { notifyInquiry } from "@/lib/support";
 
 const langOf = (fd: FormData): Locale => (hasLocale(String(fd.get("lang"))) ? (String(fd.get("lang")) as Locale) : "en");
 const opt = (fd: FormData, k: string) => {
@@ -39,7 +40,8 @@ export async function sendInquiry(_prev: InquiryState, fd: FormData): Promise<In
   });
   if (!d.success || (d.data.kind !== "SUPPLIER" && !d.data.message)) return { error: "invalid" };
   const user = await getCurrentUser();
-  await db.inquiry.create({ data: { ...d.data, lang: langOf(fd), userId: user?.id } });
+  const lead = await db.inquiry.create({ data: { ...d.data, lang: langOf(fd), userId: user?.id } });
+  await notifyInquiry(lead);
   return { ok: true };
 }
 

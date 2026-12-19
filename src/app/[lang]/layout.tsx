@@ -5,6 +5,7 @@ import "../globals.css";
 import { site } from "@/config/site";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
+import { SupportWidget } from "@/components/site/support-widget";
 import { getDictionary, hasLocale, locales, rtlLocales } from "@/lib/i18n";
 import { siteBase } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
@@ -54,6 +55,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <SiteHeader lang={lang} dict={dict} />
         <main className="mx-auto w-full max-w-[1150px] flex-1 px-4 py-8">{children}</main>
         <SiteFooter lang={lang} dict={dict} />
+        <SupportWidget lang={lang} t={dict.support} />
       </body>
     </html>
   );

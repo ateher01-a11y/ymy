@@ -1901,5 +1901,32 @@
         "planned": "Ligação direta prevista"
       }
     }
+  },
+  "support": {
+    "open": "Fazer uma pergunta",
+    "title": "Consultor online YMY",
+    "subtitle": "O assistente de IA responde na hora; um gestor entra quando preciso",
+    "subtitleNoAi": "Um gestor responderá aqui",
+    "hello": "Olá! Ajudo a encontrar produtos e fornecedores, calcular o preço com entrega na sua cidade ou explico como comprar e vender aqui. O que procura?",
+    "placeholder": "Sua pergunta ou necessidade: produto, volume, cidade…",
+    "send": "Enviar",
+    "typing": "Digitando…",
+    "manager": "Gestor",
+    "you": "Você",
+    "callback": "Deixar um pedido / ligue-me",
+    "callbackTitle": "Vamos ligar ou responder por escrito",
+    "name": "Seu nome",
+    "contact": "Telefone, e-mail ou Telegram",
+    "contactHint": "+55 11 90000-0000 ou nome@empresa.com",
+    "need": "Do que precisa?",
+    "submit": "Enviar pedido",
+    "sent": "Obrigado! O pedido está com o gestor, entraremos em contato em breve.",
+    "error": "Não foi possível enviar. Verifique os campos ou tente novamente.",
+    "rate": "Muitos chats da sua rede. Deixe um pedido, por favor.",
+    "back": "Voltar ao chat",
+    "close": "Fechar",
+    "call": "Ligar",
+    "write": "Escrever",
+    "privacy": "Ao enviar, você concorda com o tratamento destes dados para lhe responder."
   }
 }

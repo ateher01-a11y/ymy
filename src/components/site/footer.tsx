@@ -23,7 +23,7 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               <div className="text-sm text-white/80">{f.phoneNote}</div>
             </div>
           </div>
-          <div className="grid flex-1 grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid min-w-0 flex-1 basis-[260px] grid-cols-1 gap-8 [overflow-wrap:anywhere] sm:grid-cols-2 lg:grid-cols-4">
             {cols.map(([title, links]) => (
               <ul key={title} className="space-y-3 text-[15px]">
                 <li className="font-bold">{title}</li>

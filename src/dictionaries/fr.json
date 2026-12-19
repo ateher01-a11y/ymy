@@ -1901,5 +1901,32 @@
         "planned": "Connexion directe prévue"
       }
     }
+  },
+  "support": {
+    "open": "Poser une question",
+    "title": "Conseiller en ligne YMY",
+    "subtitle": "L'assistant IA répond tout de suite, un responsable prend le relais si besoin",
+    "subtitleNoAi": "Un responsable répondra ici",
+    "hello": "Bonjour ! Je vous aide à trouver des produits et des fournisseurs, à calculer le prix livré dans votre ville, ou je vous explique comment acheter et vendre ici. Que cherchez-vous ?",
+    "placeholder": "Votre question ou besoin : produit, volume, ville…",
+    "send": "Envoyer",
+    "typing": "En train d'écrire…",
+    "manager": "Responsable",
+    "you": "Vous",
+    "callback": "Laisser une demande / être rappelé",
+    "callbackTitle": "Nous vous rappellerons ou écrirons",
+    "name": "Votre nom",
+    "contact": "Téléphone, e-mail ou Telegram",
+    "contactHint": "+33 6 00 00 00 00 ou nom@societe.fr",
+    "need": "De quoi avez-vous besoin ?",
+    "submit": "Envoyer la demande",
+    "sent": "Merci ! La demande est chez le responsable, nous vous contacterons bientôt.",
+    "error": "Échec de l'envoi. Vérifiez les champs ou réessayez.",
+    "rate": "Trop de discussions depuis votre réseau. Laissez plutôt une demande.",
+    "back": "Retour au chat",
+    "close": "Fermer",
+    "call": "Appeler",
+    "write": "Écrire",
+    "privacy": "En envoyant, vous acceptez le traitement de ces données pour vous répondre."
   }
 }

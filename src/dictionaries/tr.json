@@ -1901,5 +1901,32 @@
         "planned": "Doğrudan bağlantı planlanıyor"
       }
     }
+  },
+  "support": {
+    "open": "Soru sorun",
+    "title": "YMY çevrimiçi danışman",
+    "subtitle": "Yapay zekâ asistanı hemen yanıtlar, gerekirse bir yönetici devralır",
+    "subtitleNoAi": "Bir yönetici burada yanıtlayacak",
+    "hello": "Merhaba! Ürün ve tedarikçi bulmanıza, şehrinize teslimli fiyatı hesaplamanıza yardım ederim ya da burada nasıl alım satım yapılacağını anlatırım. Ne arıyorsunuz?",
+    "placeholder": "Sorunuz veya ihtiyacınız: ürün, miktar, şehir…",
+    "send": "Gönder",
+    "typing": "Yazıyor…",
+    "manager": "Yönetici",
+    "you": "Siz",
+    "callback": "Talep bırakın / beni arayın",
+    "callbackTitle": "Sizi arayacağız veya yazacağız",
+    "name": "Adınız",
+    "contact": "Telefon, e-posta veya Telegram",
+    "contactHint": "+90 532 000 00 00 veya ad@sirket.com",
+    "need": "Neye ihtiyacınız var?",
+    "submit": "Talebi gönder",
+    "sent": "Teşekkürler! Talep yöneticide, yakında iletişime geçeceğiz.",
+    "error": "Gönderilemedi. Alanları kontrol edin veya tekrar deneyin.",
+    "rate": "Ağınızdan çok fazla sohbet var. Lütfen bir talep bırakın.",
+    "back": "Sohbete dön",
+    "close": "Kapat",
+    "call": "Ara",
+    "write": "Yaz",
+    "privacy": "Göndererek, size yanıt vermek için bu bilgilerin işlenmesini kabul edersiniz."
   }
 }

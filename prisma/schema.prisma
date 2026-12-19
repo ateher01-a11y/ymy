@@ -982,6 +982,8 @@ enum InquiryKind {
   SUPPLIER // "Оставить заявку" on the become-a-supplier page
   CONTACT // contacts page form
   QUESTION // question from the Q&A page
+  CALLBACK // "call me back" from the site chat widget
+  CHAT // site chat: the AI handed the client over to a manager
 }
 
 /**
@@ -992,13 +994,14 @@ model Inquiry {
   kind      InquiryKind
   name      String
   company   String?
-  email     String
+  email     String? // a callback request may leave only a phone
   phone     String?
   country   String?
   message   String?
   lang      String?
   done      Boolean     @default(false)
   userId    String?
+  chatId    String? // SupportChat it came from
   createdAt DateTime    @default(now())
 
   @@index([done, createdAt])
@@ -1371,4 +1374,37 @@ model FreightIndexPoint {
   sample Int
 
   @@unique([lane, week])
+}
+
+/**
+ * Site chat widget: a visitor talks to the AI consultant; a manager can step in from the admin or by replying
+ * to the bot's message in Telegram. The visitor is known by an httpOnly cookie, not an account.
+ */
+model SupportChat {
+  id        String           @id @default(cuid())
+  lang      String
+  page      String? // page where the chat started
+  ipHash    String?
+  userId    String?
+  name      String?
+  contact   String? // phone / e-mail / messenger the visitor left
+  humanAt   DateTime? // last manager reply: the AI stays quiet for a while after it
+  done      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  messages  SupportMessage[]
+
+  @@index([done, updatedAt])
+  @@index([ipHash, createdAt])
+}
+
+model SupportMessage {
+  id        String      @id @default(cuid())
+  chatId    String
+  chat      SupportChat @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  role      String // user | assistant | operator
+  text      String
+  createdAt DateTime    @default(now())
+
+  @@index([chatId, createdAt])
 }
