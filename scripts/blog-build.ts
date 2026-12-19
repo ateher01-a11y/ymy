@@ -2,9 +2,10 @@
  * Publishes the SEO articles from content/blog: checks every language file, draws the covers and figures
  * into public/blog/{slug}/ and creates or updates the blog posts in the database.
  *
- * Publication is spread out: a new post (one topic in all languages) gets the next free slot, at most
- * BLOG_POSTS_PER_DAY posts a day (default 10, i.e. 100 language pages a day). Already scheduled or published
- * posts keep their date. A topic is published only when all 10 languages pass the checks.
+ * Publication is spread out: at most BLOG_POSTS_PER_DAY posts a day (one post = one topic in all 10 languages;
+ * default 1, i.e. 10 language pages a day). Published posts keep their date; every post not yet live is
+ * re-spread on each run, so changing the rate re-plans the queue. A topic is published only when all 10
+ * languages pass the checks.
  *
  *   npx tsx scripts/blog-build.ts            # draw pictures and write posts
  *   npx tsx scripts/blog-build.ts --check    # only check the files (no database)
@@ -18,7 +19,7 @@ import { renderCover, renderFigure } from "../src/lib/blog-figures";
 import type { Prisma } from "@prisma/client";
 
 const BRAND = process.env.BLOG_IMAGE_BRAND ?? "ymy.ru";
-const PER_DAY = Math.max(1, Number(process.env.BLOG_POSTS_PER_DAY ?? 10));
+const PER_DAY = Math.max(1, Number(process.env.BLOG_POSTS_PER_DAY ?? 1));
 const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 const mode = process.argv.includes("--check") ? "check" : process.argv.includes("--images") ? "images" : "full";
 
@@ -95,27 +96,31 @@ async function main() {
   const { PrismaClient } = await import("@prisma/client");
   const db = new PrismaClient();
   try {
-    const existing = new Map((await db.post.findMany({ where: { slug: { in: ready.map((r) => r.topic.slug) } }, select: { slug: true, publishedAt: true } })).map((p) => [p.slug, p.publishedAt]));
-    const last = await db.post.findFirst({ where: { topic: { not: null }, publishedAt: { not: null } }, orderBy: { publishedAt: "desc" }, select: { publishedAt: true } });
-    // Slots: PER_DAY a day, evenly from 06:00 to 20:00 UTC; the first new post goes out now when nothing is scheduled ahead.
-    let cursor = Math.max(Date.now(), (last?.publishedAt?.getTime() ?? 0) + 1);
+    const now = Date.now();
+    const topicPosts = await db.post.findMany({ where: { topic: { not: null } }, select: { slug: true, publishedAt: true } });
+    const existing = new Map(topicPosts.map((p) => [p.slug, p.publishedAt]));
+    const isLive = (d: Date | null | undefined) => !!d && d.getTime() <= now;
+    // Everything not yet live is (re)scheduled, so changing BLOG_POSTS_PER_DAY re-spreads the queue.
+    // Order: posts already in the queue keep their order, new topics follow in interleaved order.
+    const ordered = interleave(ready.map((r) => ({ ...r, cluster: r.topic.cluster })));
+    const queued = ordered.filter((r) => !isLive(existing.get(r.topic.slug)));
+    const rank = (slug: string) => existing.get(slug)?.getTime() ?? Number.MAX_SAFE_INTEGER;
+    queued.sort((a, b) => rank(a.topic.slug) - rank(b.topic.slug));
+    // Slots: PER_DAY a day, evenly from 06:00 to 20:00 UTC. Today's slots already used by live posts are skipped.
+    const day0 = new Date(now);
+    day0.setUTCHours(0, 0, 0, 0);
+    const liveToday = topicPosts.filter((p) => isLive(p.publishedAt) && p.publishedAt!.getTime() >= day0.getTime()).length;
     const step = (14 * 3_600_000) / PER_DAY;
-    const nextSlot = (first: boolean) => {
-      if (first && cursor <= Date.now()) return new Date(cursor);
-      let t = cursor + step;
-      const d = new Date(t);
-      const h = d.getUTCHours() + d.getUTCMinutes() / 60;
-      if (h >= 20 || h < 6) {
-        const n = new Date(d);
-        if (h >= 20) n.setUTCDate(n.getUTCDate() + 1);
-        n.setUTCHours(6, 0, 0, 0);
-        t = n.getTime();
+    const slots: Date[] = [];
+    for (let d = 0, used = liveToday; slots.length < queued.length; d++, used = 0) {
+      for (let k = used; k < PER_DAY && slots.length < queued.length; k++) {
+        const t = day0.getTime() + d * 86_400_000 + 6 * 3_600_000 + k * step;
+        if (t > now) slots.push(new Date(t));
       }
-      cursor = t;
-      return new Date(t);
-    };
-    let created = 0, updated = 0, first = true;
-    for (const { topic, arts } of interleave(ready.map((r) => ({ ...r, cluster: r.topic.cluster })))) {
+    }
+    const slotOf = new Map(queued.map((r, i) => [r.topic.slug, slots[i]]));
+    let created = 0, updated = 0;
+    for (const { topic, arts } of ordered) {
       const json = (pick: (a: Article, l: Lang) => unknown) => Object.fromEntries(LANGS.map((l) => [l, pick(arts[l], l)])) as Prisma.InputJsonObject;
       const data = {
         kind: "BLOG" as const,
@@ -129,13 +134,13 @@ async function main() {
         published: true,
       };
       if (existing.has(topic.slug)) {
-        await db.post.update({ where: { slug: topic.slug }, data: { ...data, ...(existing.get(topic.slug) ? {} : { publishedAt: nextSlot(first) }) } });
+        const slot = slotOf.get(topic.slug);
+        await db.post.update({ where: { slug: topic.slug }, data: { ...data, ...(slot ? { publishedAt: slot } : {}) } });
         updated++;
       } else {
-        await db.post.create({ data: { slug: topic.slug, ...data, publishedAt: nextSlot(first) } });
+        await db.post.create({ data: { slug: topic.slug, ...data, publishedAt: slotOf.get(topic.slug) } });
         created++;
       }
-      first = false;
     }
     const lastSlot = await db.post.findFirst({ where: { topic: { not: null } }, orderBy: { publishedAt: "desc" }, select: { publishedAt: true } });
     console.log(`Blog posts: ${created} new, ${updated} updated; ${PER_DAY} a day, last goes out ${lastSlot?.publishedAt?.toISOString() ?? "—"}`);
