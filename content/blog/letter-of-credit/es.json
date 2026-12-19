@@ -1,0 +1,137 @@
+{
+  "title": "Carta de crédito en comercio exterior: cómo funciona, tipos y costos",
+  "description": "Carta de crédito en comercio exterior explicada: tipos según UCP 600, flujo de pago, documentos, discrepancias frecuentes y comisiones bancarias para asegurar operaciones internacionales.",
+  "keywords": [
+    "carta de crédito en comercio exterior",
+    "crédito documentario",
+    "carta de crédito UCP 600",
+    "carta de crédito confirmada",
+    "pago con carta de crédito",
+    "costo de una carta de crédito"
+  ],
+  "body": "La carta de crédito en comercio exterior es un medio de pago en el que el banco del comprador se compromete a pagar al vendedor en cuanto este presente documentos que cumplan exactamente las condiciones del crédito. El vendedor obtiene el compromiso de un banco en lugar de la promesa de un comprador poco conocido, y el comprador sabe que el dinero solo sale contra documentos de embarque. Veamos cómo funciona un crédito documentario, qué tipo conviene para envíos de combustibles y productos industriales y dónde suelen fallar las presentaciones.\n\n## Qué es una carta de crédito y qué reglas la rigen\n\nEn una carta de crédito suelen intervenir cuatro partes: el comprador (ordenante), el banco emisor que abre el crédito, el banco del vendedor (avisador y, a veces, confirmador) y el vendedor (beneficiario). El principio clave: los bancos trabajan con documentos, no con mercancías. Si los papeles cumplen, el banco debe pagar aunque la carga resulte defectuosa. Por eso la calidad se protege con una inspección independiente y con el contrato, no con el crédito.\n\nLos créditos internacionales se emiten casi siempre sujetos a las Reglas y Usos Uniformes de la CCI, UCP 600, y los bancos examinan los documentos según la Práctica Bancaria Internacional Estándar (ISBP). Las cartas de crédito standby suelen seguir las ISP98 y la presentación electrónica, las eUCP. En Rusia, los créditos internos se rigen por el Código Civil (arts. 867–873), por lo que un contrato con una parte rusa debe indicar expresamente que el crédito está sujeto a UCP 600.\n\n## Cómo funciona un crédito documentario paso a paso\n\n1. Las partes fijan en el contrato el tipo de crédito, el importe, los bancos, el vencimiento, la fecha límite de embarque y la lista de documentos.\n2. El comprador lo solicita a su banco, que emite el crédito, normalmente con un mensaje SWIFT MT700.\n3. El banco del vendedor verifica su autenticidad y lo notifica al beneficiario.\n4. El vendedor embarca la mercancía y reúne el juego de documentos.\n5. El banco examina los documentos: UCP 600 concede un máximo de cinco días hábiles bancarios.\n6. Si no hay discrepancias, el banco paga a la vista o en la fecha diferida pactada.\n\n[[fig:1]]\n\n## Tipos de carta de crédito\n\n| Tipo | Qué significa | Cuándo usarlo |\n|---|---|---|\n| Irrevocable | No se modifica sin acuerdo de las partes; según UCP 600 todo crédito es irrevocable | Opción básica |\n| Confirmada | Un segundo banco, normalmente en el país del vendedor, añade su compromiso | Riesgo alto del banco o del país del comprador |\n| De pago diferido | Se paga tras un plazo pactado, a menudo 30–180 días | El comprador necesita financiación |\n| Transferible | El beneficiario cede parte del crédito a su proveedor | Intermediarios y trading |\n| Rotativa (revolving) | El importe se restablece tras cada embarque | Entregas periódicas programadas |\n| Standby | Paga solo si el comprador no paga | Comercio en cuenta abierta |\n\n## Documentos del crédito y discrepancias frecuentes\n\nPara un cargamento de combustible o acero, el banco suele exigir:\n\n- factura comercial dentro del importe del crédito;\n- juego completo de conocimientos de embarque originales (ver nuestra guía del [conocimiento de embarque](/blog/bill-of-lading)), o carta de porte ferroviaria o CMR;\n- certificado de calidad y cantidad de un inspector independiente;\n- certificado de origen, lista de empaque y, en CIF o CIP, póliza de seguro.\n\nEn el comercio petrolero los originales del conocimiento de embarque suelen llegar después de la carga, por eso muchos créditos permiten pagar contra una carta de indemnidad del vendedor (LOI) en lugar de los originales.\n\nLas discrepancias más comunes son nombres y direcciones que no coinciden, cantidad fuera de tolerancia, embarque o presentación tardíos, número incorrecto de originales y firmas ausentes. El banco puede rechazar el pago y cobrar una comisión por discrepancias. El comprador puede aceptarlas, pero entonces el vendedor vuelve a depender de su buena voluntad, justo el riesgo que la carta de crédito debía eliminar.\n\n> Acuerde el borrador del crédito antes de firmar el contrato y revise cada condición: ¿puede cumplirla el vendedor por sí solo? Exigir un documento firmado por el comprador convierte el crédito, en la práctica, en un simple pago aplazado.\n\n[[fig:2]]\n\n## Cuánto cuesta una carta de crédito y con qué compararla\n\nLas comisiones dependen del banco, el país y el importe. Como referencia: la emisión suele costar una fracción de punto porcentual del importe por trimestre de vigencia, con un mínimo; la notificación y las enmiendas son tarifas fijas; la confirmación va de fracciones de punto a varios puntos anuales según el riesgo del banco emisor; y se suman el examen de documentos y las discrepancias. Normalmente cada parte paga a su banco, pero conviene escribirlo en el contrato. Consulte las tarifas exactas de su banco.\n\nEl comprador tiene además un costo oculto: el banco bloquea fondos como cobertura o consume una línea de crédito. En Rusia y otros países con control de cambios, las fechas de pago deben coincidir con las del contrato registrado en el banco.\n\nPara operaciones locales e importes menores, una [operación segura con escrow](/blog/escrow-safe-deal-b2b) suele ser más simple y barata; la carta de crédito compensa en grandes envíos internacionales con un socio nuevo.\n\n[[fig:3]]\n\n## Cómo hacer una operación con carta de crédito en el portal\n\nBusque proveedor en el [catálogo](/catalog?q=gasóleo+al+por+mayor) y acuerde la base de entrega, el volumen y el calendario. En la sección de [financiación comercial](/finance) puede elegir el instrumento de pago —carta de crédito, escrow o factoring— y acordar de antemano la lista de documentos con el vendedor. Así las condiciones de pago estarán listas al firmar el contrato, no después del embarque.",
+  "faq": [
+    {
+      "q": "¿Qué diferencia hay entre una carta de crédito y una garantía bancaria?",
+      "a": "Con la carta de crédito el banco paga en el curso normal de la operación contra documentos de embarque. La garantía o el standby solo pagan si una parte incumple."
+    },
+    {
+      "q": "¿Quién paga las comisiones de la carta de crédito?",
+      "a": "Normalmente cada parte paga a su banco: el comprador la emisión y el vendedor la notificación y la confirmación. Puede pactarse otro reparto, pero debe figurar en el contrato."
+    },
+    {
+      "q": "¿Qué pasa si el banco encuentra una discrepancia?",
+      "a": "El banco puede negarse a pagar. El vendedor puede corregir y volver a presentar los documentos antes del vencimiento, o el comprador puede aceptar las discrepancias, y entonces el pago depende de su conformidad."
+    },
+    {
+      "q": "¿La carta de crédito protege contra mercancía de mala calidad?",
+      "a": "No, el banco solo revisa documentos. Para proteger la calidad, incluya el certificado de un inspector independiente entre los documentos exigidos."
+    }
+  ],
+  "figures": [
+    {
+      "type": "steps",
+      "title": "Cómo funciona un crédito documentario",
+      "steps": [
+        {
+          "title": "Contrato",
+          "text": "Tipo, importe, plazos y documentos"
+        },
+        {
+          "title": "Emisión",
+          "text": "El banco del comprador abre el crédito"
+        },
+        {
+          "title": "Notificación",
+          "text": "El banco del vendedor verifica y avisa"
+        },
+        {
+          "title": "Embarque",
+          "text": "El vendedor reúne los documentos"
+        },
+        {
+          "title": "Examen",
+          "text": "Hasta 5 días hábiles bancarios"
+        },
+        {
+          "title": "Pago",
+          "text": "A la vista o en fecha diferida"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Plazos y tolerancias clave de UCP 600",
+      "items": [
+        {
+          "value": "5 días",
+          "label": "Días hábiles para examinar documentos"
+        },
+        {
+          "value": "21 días",
+          "label": "Para presentar tras el embarque si no se indica"
+        },
+        {
+          "value": "±10%",
+          "label": "Tolerancia en importe o cantidad con «aproximadamente»"
+        },
+        {
+          "value": "±5%",
+          "label": "Tolerancia de cantidad en carga a granel y líquida"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Carta de crédito, escrow y prepago",
+      "columns": [
+        "",
+        "Carta de crédito",
+        "Escrow",
+        "Prepago"
+      ],
+      "rows": [
+        {
+          "label": "Riesgo del vendedor",
+          "values": [
+            "Bajo",
+            "Bajo",
+            "Ninguno"
+          ]
+        },
+        {
+          "label": "Riesgo del comprador",
+          "values": [
+            "Bajo",
+            "Bajo",
+            "Alto"
+          ]
+        },
+        {
+          "label": "Activa el pago",
+          "values": [
+            "Documentos",
+            "Recepción",
+            "Contrato"
+          ]
+        },
+        {
+          "label": "Costo",
+          "values": [
+            "Comisiones bancarias",
+            "Tarifa del servicio",
+            "Mínimo"
+          ]
+        },
+        {
+          "label": "Ideal para",
+          "values": [
+            "Grandes exportaciones",
+            "Operaciones en el portal",
+            "Socios de confianza"
+          ]
+        }
+      ]
+    }
+  ]
+}

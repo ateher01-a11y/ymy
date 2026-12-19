@@ -1,0 +1,137 @@
+{
+  "title": "Contrat d'approvisionnement à long terme : volumes, formule de prix, risques",
+  "description": "Contrat d'approvisionnement à long terme sur 1 à 5 ans : volumes engagés, formule de prix indexée, take-or-pay, clause de révision et sortie du contrat.",
+  "keywords": [
+    "contrat d'approvisionnement à long terme",
+    "contrat de fourniture longue durée",
+    "contrat-cadre d'approvisionnement",
+    "clause take-or-pay",
+    "formule de prix indexée",
+    "clause de révision de prix"
+  ],
+  "body": "Un contrat d'approvisionnement à long terme est un accord d'un an ou plus par lequel le fournisseur vous réserve un volume et vous vous engagez à l'enlever. Il se justifie lorsqu'une matière première ou un carburant est critique pour votre activité et qu'acheter au comptant (spot) signifie à chaque fois un nouveau prix et un nouveau risque de rupture. Voyons comment structurer volumes, prix et clauses de protection sur plusieurs années.\n\n## Quand choisir un contrat d'approvisionnement à long terme\n\nUn contrat pluriannuel est rentable quand la consommation est prévisible et que les interruptions coûtent cher : une usine a besoin de métaux ou de produits chimiques chaque semaine, un transporteur de gazole chaque jour, une centrale d'enrobage de bitume toute la saison. Le fournisseur obtient des ventes garanties et peut planifier production et logistique ; l'acheteur obtient une priorité en cas de pénurie et, en général, une prime plus faible par rapport au marché. La contrepartie, c'est l'engagement : si votre demande baisse, il faut tout de même enlever le volume.\n\n[[fig:1]]\n\nLes conditions générales d'un contrat de fourniture (qualité, réception, base de livraison, responsabilité) sont détaillées dans notre article sur le [contrat de fourniture de produits pétroliers](/blog/fuel-supply-contract).\n\n## Volumes : cadre, nominations et tolérance\n\nLa plupart des contrats longs prennent la forme d'un contrat-cadre : quantité annuelle et calendrier par période, chaque lot étant fixé par des nominations mensuelles. Le droit russe parle de livraison par périodes (art. 508 du Code civil), le commerce international de term contract. Précisez :\n\n- **la quantité annuelle et mensuelle** avec une tolérance, généralement ±5–10 % au choix de l'acheteur ou du vendeur ;\n- **les délais de nomination**, par exemple avant le 20 pour le mois suivant ;\n- **l'enlèvement minimum (take-or-pay)** : si l'acheteur enlève moins que le seuil, il paie une compensation sur le manque, souvent fixé à 70–90 % de la quantité contractuelle ;\n- **l'obligation du fournisseur (deliver-or-pay)** : la pénalité symétrique si le volume confirmé n'est pas livré ;\n- **les règles de rattrapage** du manque sur la période suivante et leur plafond.\n\n> Ne signez jamais un take-or-pay sur un volume que votre budget commercial ne peut pas absorber avec marge. Il est plus prudent d'engager 70–80 % de votre prévision réaliste et de couvrir le reste par une option ou des achats spot.\n\n## Une formule de prix plutôt qu'un chiffre fixe\n\nFiger un prix sur plusieurs années est risqué pour les deux parties ; les contrats longs utilisent donc une formule : **indice + prime (ou décote) + logistique**. L'indice est une cotation publiée : indices boursiers SPIMEX pour les carburants russes, Platts ou Argus pour les produits pétroliers, LME pour les métaux. Définissez :\n\n1. la cotation et la période de prix (moyenne du mois de livraison, du mois précédent ou fenêtre de cinq jours autour de la date du connaissement) ;\n2. la devise et le taux de change de conversion ;\n3. ce qui se passe si l'indice n'est plus publié : il faut un indice de repli ;\n4. la fréquence de révision de la prime, en général tous les 6 à 12 mois.\n\nSi votre budget exige un coût fixe, associez le contrat indexé à une couverture financière plutôt qu'à un prix figé ; voir notre guide sur la [couverture du prix du carburant](/blog/fuel-hedging-for-companies).\n\n[[fig:2]]\n\n## Révision de prix, force majeure et sortie\n\nSur plusieurs années, tout évolue : tarifs, taxes, change, réglementation. Un contrat d'approvisionnement à long terme prévoit donc :\n\n- **une clause de révision de prix (reopener)** : le droit de renégocier si la formule s'écarte du marché au-delà d'un seuil convenu ;\n- **une clause de hardship (imprévision)** : la procédure en cas de changement fondamental des circonstances (art. 451 du Code civil russe, art. 1195 du Code civil en France ; à l'international, souvent la ICC Hardship Clause 2020) ;\n- **la force majeure** avec une liste fermée d'événements, un délai de notification et un droit de résiliation si l'événement dure plus de, par exemple, 60 à 90 jours ;\n- **les motifs de résiliation anticipée** : livraisons incomplètes répétées, impayés, changement de contrôle du cocontractant ;\n- **le droit applicable et l'arbitrage** : pour les opérations internationales, souvent l'ICAC auprès de la Chambre de commerce russe, l'arbitrage CCI ou une autre institution ; la Convention de Vienne (CVIM) s'applique sauf exclusion par les parties.\n\nFaites relire la rédaction par un avocat.\n\n## Garanties et suivi de l'exécution\n\nPlus le contrat est long, plus la solidité financière du partenaire compte. Vérifiez le fournisseur avant la signature puis chaque année via la [vérification de contrepartie](/check). Les garanties usuelles sont une garantie bancaire ou un crédit documentaire revolving de l'acheteur couvrant 1 à 2 mois de livraisons, et une garantie de bonne exécution du fournisseur. Tenez un registre des nominations, expéditions et calculs de formule pour que toute révision repose sur des chiffres.\n\n[[fig:3]]\n\n## Conclure un contrat à long terme sur le portail\n\nCommencez par un [appel d'offres](/rfq/new) : indiquez le volume annuel, le calendrier, la base Incoterms et la formule de prix acceptée. Les fournisseurs proposent une prime sur l'indice et une enchère inversée les compare à conditions égales. Consultez offres et fournisseurs dans le [catalogue](/catalog?q=approvisionnement+long+terme), calculez le prix rendu sur site avec le [calculateur](/tools) et réglez les premiers lots par une transaction sous séquestre (escrow) tant que le partenaire n'a pas fait ses preuves.",
+  "faq": [
+    {
+      "q": "Quelle durée pour un contrat d'approvisionnement à long terme ?",
+      "a": "Dans le négoce de matières premières, on parle de long terme à partir d'un an. Les durées typiques sont de 1 à 3 ans ; les grands projets signent pour 5 ans ou plus avec reconduction tacite."
+    },
+    {
+      "q": "Que signifie take-or-pay dans un contrat d'approvisionnement ?",
+      "a": "L'acheteur doit payer une part minimale convenue du volume même s'il ne l'a pas enlevée. Le seuil est souvent de 70 à 90 % de la quantité contractuelle, et le manque peut parfois être rattrapé la période suivante."
+    },
+    {
+      "q": "Peut-on fixer le prix dans un contrat à long terme ?",
+      "a": "Oui, mais pour les matières premières c'est risqué pour les deux parties. On utilise plutôt une formule indice plus prime, révisée tous les 6 à 12 mois, et on fige le budget par une couverture."
+    },
+    {
+      "q": "Quelle différence entre contrat-cadre et contrat à terme ?",
+      "a": "Le contrat-cadre fixe des conditions générales et les quantités n'apparaissent que dans les commandes. Le contrat à long terme comporte en général des engagements fermes de volume et un calendrier, même s'il est rédigé comme un cadre."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Spot, contrat-cadre et contrat à long terme",
+      "columns": [
+        "",
+        "Spot",
+        "Contrat-cadre",
+        "Long terme"
+      ],
+      "rows": [
+        {
+          "label": "Durée",
+          "values": [
+            "Un lot",
+            "En général un an",
+            "1–5 ans"
+          ]
+        },
+        {
+          "label": "Volume",
+          "values": [
+            "Fixé par opération",
+            "Sur commande",
+            "Annuel ±5–10 %"
+          ]
+        },
+        {
+          "label": "Prix",
+          "values": [
+            "Marché du jour",
+            "Barème ou formule",
+            "Indice + prime"
+          ]
+        },
+        {
+          "label": "Sécurité d'approvisionnement",
+          "values": [
+            "Aucune",
+            "Faible",
+            "Prioritaire"
+          ]
+        },
+        {
+          "label": "Engagement de l'acheteur",
+          "values": [
+            "Le lot seulement",
+            "Minimal",
+            "Take-or-pay"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Comment se construit la formule de prix",
+      "steps": [
+        {
+          "title": "Indice",
+          "text": "SPIMEX, Platts, Argus ou LME"
+        },
+        {
+          "title": "Période de prix",
+          "text": "Moyenne du mois ou fenêtre de dates"
+        },
+        {
+          "title": "Prime ou décote",
+          "text": "Révision tous les 6 à 12 mois"
+        },
+        {
+          "title": "Logistique et base",
+          "text": "Fret et frais selon Incoterms 2020"
+        },
+        {
+          "title": "Prix du lot",
+          "text": "Devise, change et indice de repli"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Paramètres typiques d'un contrat à long terme",
+      "items": [
+        {
+          "value": "1–5 ans",
+          "label": "Durée du contrat"
+        },
+        {
+          "value": "±5–10 %",
+          "label": "Tolérance de volume"
+        },
+        {
+          "value": "70–90 %",
+          "label": "Seuil take-or-pay"
+        },
+        {
+          "value": "6–12 mois",
+          "label": "Révision de la prime"
+        },
+        {
+          "value": "60–90 jours",
+          "label": "Force majeure avant sortie"
+        }
+      ]
+    }
+  ]
+}
