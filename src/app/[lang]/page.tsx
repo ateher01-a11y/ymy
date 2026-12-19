@@ -134,7 +134,7 @@ function Tiles({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             {/* the section name painted like a ship's name on the hull */}
             <span className="block font-hull text-[40px] font-bold uppercase leading-none tracking-[0.1em] [text-shadow:0_2px_0_rgba(0,0,0,0.35),0_0_18px_rgba(0,0,0,0.45)] sm:text-[54px]">{tl[key].name}</span>
             <span className="mt-1 block font-hull text-[11px] font-medium uppercase tracking-[0.45em] text-white/85">YMY.RU</span>
-            <span className="mt-3 block text-[15px] leading-5 text-white/90 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">{tl[key].text}</span>
+            <span className="mt-3 block px-4 text-[15px] leading-5 text-white/90 sm:px-0 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">{tl[key].text}</span>
           </span>
         </Link>
       ))}

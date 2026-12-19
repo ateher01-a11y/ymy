@@ -54,7 +54,7 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
   const day = new Intl.DateTimeFormat(lang, { dateStyle: "short", timeStyle: "short" });
   return (
     <div className="space-y-3">
-      <nav className="flex gap-2 text-sm">
+      <nav className="flex flex-wrap gap-2 text-sm">
         {(["open", "mine", "bids"] as const).map((k) => (
           <Link key={k} href={`/${lang}/freight/tenders${k === "open" ? "" : `?tab=${k}`}`} className={`border px-3 py-1.5 ${tab === k ? "border-brand bg-brand text-white" : "border-line"}`}>{f.tabs[k]}</Link>
         ))}

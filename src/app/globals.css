@@ -62,3 +62,23 @@ body {
 details > summary::-webkit-details-marker {
   display: none;
 }
+
+/* Mobile guards. Grid and flex children default to min-width:auto, so one long
+   <select> option, URL or table pushes the whole column wider than the phone
+   screen and the page starts to scroll sideways. Letting them shrink keeps
+   every column inside the viewport; wide tables scroll inside their own
+   overflow-x-auto box instead of the page. */
+.grid > *,
+input,
+select,
+textarea {
+  min-width: 0;
+}
+select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+h1,
+h2 {
+  overflow-wrap: anywhere;
+}

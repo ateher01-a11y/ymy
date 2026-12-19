@@ -38,7 +38,7 @@ async function Deals({ lang, dict, searchParams }: { lang: Locale; dict: Diction
   return (
     <div className="space-y-4">
       {ordered > 0 && <p className="border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{c.ordered.replace("{n}", String(ordered))}</p>}
-      <nav className="flex gap-2 text-sm">
+      <nav className="flex flex-wrap gap-2 text-sm">
         {tabs.map(([k, label]) => (
           <Link key={k} href={`/${lang}/account/deals${k === "all" ? "" : `?side=${k}`}`} className={`border px-4 py-2 ${side === k ? "border-brand bg-brand text-white" : "border-line hover:border-brand"}`}>{label}</Link>
         ))}

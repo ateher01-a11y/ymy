@@ -2,7 +2,8 @@ import Link from "next/link";
 import { site } from "@/config/site";
 
 /** The YMY.ru mark: a 3×3 grid of red crosses, the "YMY" wordmark and the red ".ru" badge. */
-export function Logo({ href, tagline, dark = false }: { href: string; tagline: string; dark?: boolean }) {
+/** `compact`: hide the tagline on narrow phones so the header icons fit on the logo row. */
+export function Logo({ href, tagline, dark = false, compact = false }: { href: string; tagline: string; dark?: boolean; compact?: boolean }) {
   const tld = process.env.NEXT_PUBLIC_BRAND_TLD ?? ".ru";
   return (
     <Link href={href} className="flex shrink-0 items-center gap-3" aria-label={site.brand}>
@@ -19,7 +20,7 @@ export function Logo({ href, tagline, dark = false }: { href: string; tagline: s
           <span className={`text-[34px] font-bold tracking-tight ${dark ? "text-white" : "text-black"}`}>{site.brand}</span>
           {tld && <span className="ms-0.5 mt-0.5 bg-ymyred px-1.5 py-0.5 text-[18px] font-medium text-white">{tld}</span>}
         </span>
-        <span className={`mt-1 block max-w-[190px] text-[12px] leading-tight ${dark ? "text-white/90" : "text-slate-800"}`}>{tagline}</span>
+        <span className={`mt-1 max-w-[190px] ${compact ? "hidden min-[440px]:block" : "block"} text-[12px] leading-tight ${dark ? "text-white/90" : "text-slate-800"}`}>{tagline}</span>
       </span>
     </Link>
   );

@@ -97,7 +97,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
   const types = [dict.rfq.format[r.format], r.oneOff && l.oneOff, r.hot && l.hot, archived && l.archived].filter(Boolean).join(", ");
   const statusText = open ? l.accepting : dict.rfq.status[r.status === "OPEN" ? "CLOSED" : r.status];
   const row = (k: string, v: React.ReactNode, testid?: string) => (
-    <div className="grid grid-cols-[180px_1fr] gap-4 border-b border-line py-2.5 last:border-0" data-testid={testid}>
+    <div className="grid grid-cols-[40%_minmax(0,1fr)] gap-3 border-b sm:grid-cols-[180px_1fr] sm:gap-4 border-line py-2.5 last:border-0" data-testid={testid}>
       <dt className="text-muted">{k}</dt>
       <dd>{v}</dd>
     </div>

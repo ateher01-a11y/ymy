@@ -29,7 +29,7 @@ export async function UserMenu({ lang, dict }: { lang: Locale; dict: Dictionary 
       {user.isAdmin && <Link href={`/${lang}/admin`} className={link}>{dict.nav.admin}</Link>}
       <Link href={`/${lang}/crm`} className={link}>{dict.nav.crm}</Link>
       <Link href={`/${lang}/account/deals`} className={link}>{dict.nav.deals}</Link>
-      <Link href={`/${lang}/account`} className={`${link} max-w-48 truncate text-white`}>{company?.name ?? user.name}</Link>
+      <Link href={`/${lang}/account`} className={`${link} max-w-28 truncate text-white sm:max-w-48`}>{company?.name ?? user.name}</Link>
       <form action={logout}>
         <input type="hidden" name="lang" value={lang} />
         <button className={link}>{dict.site.logout}</button>
