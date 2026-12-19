@@ -1,0 +1,36 @@
+{
+  "title": "Pallets and Packaging in Bulk: Pallet Types, ISPM 15 and Inspection",
+  "description": "Buying pallets and packaging in bulk for warehouse and export: EUR and FIN pallets, ISPM 15 marking, stretch film and strapping, how to compare prices and accept a lot.",
+  "keywords": ["pallets and packaging bulk", "wholesale pallets", "buy euro pallets in bulk", "stretch film wholesale", "bulk packaging supplies", "ISPM 15 pallets for export"],
+  "body": "Pallets and packaging in bulk are the consumables nobody thinks about until the cargo is already at the loading dock. For a manufacturer, distributor or exporter, pallets, stretch film, strapping and corrugated boxes are a constant cost line, and their quality decides whether goods arrive intact and pass phytosanitary control at the border. This guide covers which pallets and materials are bought in bulk, which standards matter and how to accept a lot without defects.\n\n## Which pallets are bought in bulk\n\nThe choice of pallet depends on the cargo, the warehouse and the destination country:\n\n- **EUR (EPAL) pallet** — 1200×800×144 mm, the most common format in Europe and the CIS; built to EN 13698-1 (in Russia, GOST 33757-2016);\n- **FIN pallet** — 1200×1000 mm, for bags, drums, chemicals and building materials;\n- **North American GMA pallet** — 48×40 inches (1219×1016 mm), for the US and parts of Asia;\n- **light one-way pallets** — non-standard sizes for single-trip exports;\n- **plastic pallets** — for food, pharmaceuticals and closed-loop returnable packaging;\n- **presswood pallets** — moulded from wood chips, nestable, saving space on the return trip.\n\nWooden pallets are sold new or used. Used pallets come in grades: grade A is light-coloured with no repairs or chips; grade B is darker or has replaced boards. Automated warehouses and exporters usually require new or grade A pallets.\n\n[[fig:1]]\n\n## Key specifications of a euro pallet\n\nA standard EUR pallet carries a dynamic load (moved by forklift) of about 1500 kg and a static load (stacked on the floor) of up to 4000 kg, and weighs roughly 20–25 kg. Wood moisture for new pallets is typically capped at 22%: wet boards cause mould and shrinkage. A 13.6 m curtain-side trailer takes 33 EUR or 26 FIN pallets, a 20-foot container about 11 EUR pallets and a 40-foot container 23–24. For choosing the box itself, see our guide to [buying or leasing shipping containers](/blog/containers-sale-lease).\n\n[[fig:2]]\n\n## ISPM 15: pallets for export\n\nWood packaging in international trade must be treated under the ISPM 15 standard. The usual method is heat treatment (HT): the wood core is heated to 56 °C for at least 30 minutes. Each pallet is stamped with the IPPC mark — the wheat-ear logo, country code, producer number and treatment code. Without the mark, cargo can be held, treated or sent back at the shipper's cost. Plastic and presswood pallets are outside ISPM 15. In customs classification, wooden pallets usually fall under HS heading 4415 and plastic pallets under 3923; confirm the exact code with your customs broker.\n\n> Spot-check the stamps at receipt and ask the supplier for the treatment record for the lot: counterfeit EPAL and IPPC marks do appear on the market.\n\n## Packaging materials: film, strapping, boxes\n\n| Material | What to check | Typical parameters |\n|---|---|---|\n| Hand stretch film | thickness, roll weight | 17–23 µm, 500 mm wide |\n| Machine stretch film | pre-stretch | 17–35 µm, stretch up to 200–300% |\n| PP strapping | break strength | 12–16 mm wide |\n| PET strapping | replaces steel strap | 12–19 mm wide |\n| Corrugated boxes | board grade and flute | single and double wall |\n\nStretch film prices follow polyethylene prices, so it pays to fix the price in a quarterly contract. Compare film by the price per metre of wrap, not per roll: a cheap roll is often lighter and thinner than stated. For bulk solids, bags and FIBCs may replace boxes on pallets — see our article on [big bags and FIBC wholesale](/blog/packaging-big-bags).\n\n## How to compare prices and accept a lot\n\nThe price depends on new or used, wood species and moisture, HT treatment, lot size and delivery — one truck carries several hundred empty pallets, so freight noticeably affects the price per piece. At receipt, inspect a sample: dimensions, stamp, cracks and rot, protruding nails, and moisture with a meter. For film, weigh the rolls and measure thickness with a micrometer.\n\n[[fig:3]]\n\n## How to buy pallets and packaging on the portal\n\nFind manufacturers and dealers in the [pallets and packaging catalog](/catalog?q=pallets), compare the delivered price to your warehouse and pay through escrow — the money reaches the seller only after you accept the lot. For regular supply, post a [tender](/rfq) with sizes, grade and delivery schedule: suppliers send offers and a reverse auction brings the price down.",
+  "faq": [
+    {"q": "What is the difference between a EUR pallet and a FIN pallet?", "a": "A EUR pallet measures 1200×800 mm and a FIN pallet 1200×1000 mm. The FIN pallet is wider and better for bags, drums and bulky goods; the EUR pallet is the standard for retail chains and European road freight."},
+    {"q": "Do domestic shipments need ISPM 15 treatment?", "a": "Usually not. ISPM 15 applies to wood packaging in international shipments; check the destination country's rules in advance."},
+    {"q": "How many euro pallets fit in a truck?", "a": "A standard 13.6 m trailer takes 33 loaded EUR pallets in one tier. Empty pallets in stacks fit several hundred, depending on body height and weight limits."},
+    {"q": "Are new or used pallets better value?", "a": "Used pallets are cheaper and fine for in-house storage. Exports, automated warehouses and retail chains usually require new or grade A pallets with a legible stamp."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Wooden, plastic and presswood pallets", "columns": ["", "Wooden", "Plastic", "Presswood"], "rows": [
+      {"label": "Price", "values": ["Low", "High", "Medium"]},
+      {"label": "Repair", "values": ["Possible", "No", "No"]},
+      {"label": "ISPM 15", "values": ["Treatment needed", "Not needed", "Not needed"]},
+      {"label": "Hygiene", "values": ["Medium", "High", "Medium"]},
+      {"label": "Typical use", "values": ["Storage, export", "Food, pharma", "One-way export"]}
+    ]},
+    {"type": "facts", "title": "EUR pallet in figures", "items": [
+      {"value": "1200×800", "label": "Size, mm"},
+      {"value": "≈1500 kg", "label": "Dynamic load"},
+      {"value": "≤4000 kg", "label": "Static load"},
+      {"value": "20–25 kg", "label": "Pallet weight"},
+      {"value": "33 pcs", "label": "Per 13.6 m trailer"},
+      {"value": "≤22%", "label": "Wood moisture"}
+    ]},
+    {"type": "steps", "title": "Buying pallets and packaging in bulk", "steps": [
+      {"title": "Specification", "text": "Type, size, grade, load, HT required or not"},
+      {"title": "Samples", "text": "Check stamp, wood and film"},
+      {"title": "Contract", "text": "Delivered price, schedule, defect tolerance"},
+      {"title": "Receipt", "text": "Sample check, moisture, roll weight"},
+      {"title": "Pallet loop", "text": "Return or exchange of used pallets"}
+    ]}
+  ]
+}
