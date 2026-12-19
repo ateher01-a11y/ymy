@@ -1699,8 +1699,8 @@
         "reply": "Reply to the client",
         "send": "Send",
         "aiOff": "AI consultant is off: add ANTHROPIC_API_KEY. Until then visitors get catalog matches and a request to leave a contact.",
-        "tgOff": "Telegram alerts are off: add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.",
-        "tgOn": "Telegram alerts are on. Reply to the bot's message in Telegram and the answer goes to the client's chat.",
+        "tgOff": "Telegram alerts are off: add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID to the server settings.",
+        "tgOn": "Telegram alerts are on. Press “Connect the bot” once after setting the token; then reply to the bot's messages and the answer goes to the client's chat.",
         "open": "Open",
         "lead": "Lead",
         "done": "Close",
@@ -1709,7 +1709,10 @@
         "user": "Client",
         "assistant": "AI",
         "operator": "Manager",
-        "quiet": "After your reply the AI keeps quiet in this chat for 30 minutes."
+        "quiet": "After your reply the AI keeps quiet in this chat for 30 minutes.",
+        "connect": "Connect the bot / send a test",
+        "connected": "Done: the bot is connected and sent a test message to Telegram.",
+        "connectFailed": "Couldn't connect the bot"
       }
     },
     "topics": {

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { markChat, replyToChat, saveContacts } from "@/app/actions/support";
+import { connectBot, markChat, replyToChat, saveContacts } from "@/app/actions/support";
 import { aiOn, getContacts } from "@/lib/support";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
@@ -8,7 +8,7 @@ const card = "rounded-lg border border-slate-200 bg-white";
 const field = "mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-sm";
 
 /** Admin → Chats: the operator's contacts, visitors' chats with the AI consultant, the manager's replies. */
-export async function AdminChats({ lang, dict, chatId, done }: { lang: Locale; dict: Dictionary; chatId?: string; done?: string }) {
+export async function AdminChats({ lang, dict, chatId, done, tgResult }: { lang: Locale; dict: Dictionary; chatId?: string; done?: string; tgResult?: string }) {
   const a = dict.content.admin.chats;
   const c = await getContacts();
   const chats = await db.supportChat.findMany({ orderBy: [{ done: "asc" }, { updatedAt: "desc" }], take: 100, include: { _count: { select: { messages: true } } } });
@@ -20,7 +20,16 @@ export async function AdminChats({ lang, dict, chatId, done }: { lang: Locale; d
     <div className="space-y-6" data-testid="admin-chats">
       <div className="space-y-1 text-sm">
         {!aiOn() && <p className="bg-amber-50 px-3 py-2 text-amber-900">{a.aiOff}</p>}
-        <p className={tg ? "bg-emerald-50 px-3 py-2 text-emerald-800" : "bg-amber-50 px-3 py-2 text-amber-900"}>{tg ? a.tgOn : a.tgOff}</p>
+        <div className={`flex flex-wrap items-center justify-between gap-2 px-3 py-2 ${tg ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900"}`}>
+          <span>{tg ? a.tgOn : a.tgOff}</span>
+          {tg && (
+            <form action={connectBot}>
+              <input type="hidden" name="lang" value={lang} />
+              <button className="border border-emerald-600 bg-white px-3 py-1 text-xs text-emerald-800 hover:bg-emerald-600 hover:text-white" data-testid="tg-connect">{a.connect}</button>
+            </form>
+          )}
+        </div>
+        {tgResult && <p className={tgResult === "ok" ? "bg-emerald-50 px-3 py-2 text-emerald-800" : "bg-red-50 px-3 py-2 text-ymyred"} role="status">{tgResult === "ok" ? a.connected : `${a.connectFailed}: ${tgResult}`}</p>}
       </div>
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
         <div className={`${card} max-h-[640px] overflow-y-auto`}>

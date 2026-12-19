@@ -54,6 +54,30 @@ export async function chatTooMany(ipHash: string | null) {
 const tgChats = () => (process.env.TELEGRAM_CHAT_ID ?? "").split(/[,\s]+/).filter(Boolean);
 const adminLink = (chatId?: string | null) => `${siteBase()}/ru/admin?tab=chats${chatId ? `&chat=${chatId}` : ""}`;
 
+/** Secret Telegram puts in every webhook call: TELEGRAM_WEBHOOK_SECRET, or derived from the bot token. */
+export function telegramSecret() {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  if (process.env.TELEGRAM_WEBHOOK_SECRET) return process.env.TELEGRAM_WEBHOOK_SECRET;
+  return token ? createHash("sha256").update(`ymy-tg-webhook|${token}`).digest("hex").slice(0, 48) : null;
+}
+
+/** Admin button: points the bot's webhook at this site and sends a test message. */
+export async function connectTelegram(): Promise<{ ok: boolean; error?: string }> {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  if (!token || !tgChats().length) return { ok: false, error: "TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID" };
+  const url = `${siteBase()}/api/telegram`;
+  if (!url.startsWith("https://")) return { ok: false, error: `${url}: нужен https (PUBLIC_URL)` };
+  const r = await fetch(`https://api.telegram.org/bot${token}/setWebhook`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ url, secret_token: telegramSecret(), allowed_updates: ["message"] }),
+    signal: AbortSignal.timeout(8000),
+  }).then((x) => x.json() as Promise<{ ok: boolean; description?: string }>).catch((e) => ({ ok: false, description: String(e) }));
+  if (!r.ok) return { ok: false, error: r.description ?? "Telegram error" };
+  await telegram(`✅ YMY: бот подключён к ${siteBase()}. Сюда будут приходить заявки и чаты с сайта; ответ на сообщение (Reply) уйдёт клиенту.`);
+  return { ok: true };
+}
+
 /** Sends a text to the operator's Telegram chats. The "#c_<id>" tag lets a reply in Telegram find the chat. */
 export async function telegram(text: string) {
   const token = process.env.TELEGRAM_BOT_TOKEN;

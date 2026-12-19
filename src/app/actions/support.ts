@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/admin";
 import { db } from "@/lib/db";
 import { hasLocale } from "@/lib/i18n";
 import { setSetting } from "@/lib/settings";
-import { operatorReply } from "@/lib/support";
+import { connectTelegram, operatorReply } from "@/lib/support";
 
 const langOf = (fd: FormData) => (hasLocale(String(fd.get("lang"))) ? String(fd.get("lang")) : "en");
 const s = (fd: FormData, k: string, max = 120) => String(fd.get(k) ?? "").trim().slice(0, max);
@@ -34,4 +34,12 @@ export async function markChat(fd: FormData) {
   const id = s(fd, "id", 40);
   await db.supportChat.update({ where: { id }, data: { done: fd.get("done") === "1" } });
   redirect(`/${lang}/admin?tab=chats`);
+}
+
+/** Admin: point the Telegram bot at this site and send a test message. */
+export async function connectBot(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  const r = await connectTelegram();
+  redirect(`/${lang}/admin?tab=chats&tg=${r.ok ? "ok" : encodeURIComponent(r.error ?? "error")}`);
 }

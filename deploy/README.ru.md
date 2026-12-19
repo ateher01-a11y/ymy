@@ -85,7 +85,7 @@ sudo -u ymy /opt/ymy/app/deploy/update.sh
 | `CRYPTO_GATEWAY_KEY`, `CRYPTO_WEBHOOK_SECRET` | шлюз стейблкоинов |
 | `BANK_API_KEY`, `BANK_WEBHOOK_SECRET` | API банка для платежей |
 | `RESEND_API_KEY`, `MAIL_FROM` | письма-уведомления (resend.com) |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET` | заявки и чаты с сайта в Telegram, ответ клиенту прямо из Telegram (см. «Чат на сайте») |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (`TELEGRAM_WEBHOOK_SECRET` по желанию) | заявки и чаты с сайта в Telegram, ответ клиенту прямо из Telegram (см. «Чат на сайте») |
 | `LEADS_EMAIL`, `SUPPORT_MODEL` | куда слать заявки письмом (иначе админам); модель ИИ-консультанта |
 | `COMTRADE_API_KEY` | ежемесячная статистика экспорта UN Comtrade |
 | `ATI_API_TOKEN`, `ATI_DEMO`, `ATI_CAR_TYPE` | ставки автоперевозок ATI.su |
@@ -165,8 +165,7 @@ sudo -u ymy /opt/ymy/app/deploy/update.sh
 На каждой странице справа внизу кнопка «Задать вопрос»: ИИ-консультант (нужен `ANTHROPIC_API_KEY`) отвечает клиенту, ищет товары, считает цену с доставкой и, когда нужен человек, берёт имя и телефон и передаёт заявку менеджеру. Там же кнопка «Оставить заявку / перезвоните мне». Все чаты и ответы: Админка → Чаты; там же контакты (телефон, почта, Telegram, WhatsApp), которые видит клиент.
 
 Подключить Telegram:
-1. В Telegram откройте @BotFather → `/newbot` → получите токен, впишите в `TELEGRAM_BOT_TOKEN`.
-2. Напишите своему боту любое сообщение, затем откройте `https://api.telegram.org/bot<ТОКЕН>/getUpdates` и возьмите `chat.id` → `TELEGRAM_CHAT_ID` (можно несколько через запятую, например общий чат с коллегами).
-3. Придумайте `TELEGRAM_WEBHOOK_SECRET` (любая строка из букв и цифр) и один раз откройте:
-   `https://api.telegram.org/bot<ТОКЕН>/setWebhook?url=https://<ваш-домен>/api/telegram&secret_token=<СЕКРЕТ>`
-4. Перезапустите портал. Новые чаты и заявки приходят боту; ответ на сообщение бота (Reply) уходит клиенту в окно чата. После ответа менеджера ИИ молчит в этом чате 30 минут.
+1. В Telegram откройте @BotFather → `/newbot` → получите токен. Напишите своему боту любое сообщение (или нажмите «Старт»).
+2. Узнайте ID своего чата: откройте web.telegram.org → «Избранное» (Saved Messages), число в адресе после `#` и есть ID.
+3. Добавьте в `/opt/ymy/app/.env` строки `TELEGRAM_BOT_TOKEN=…` и `TELEGRAM_CHAT_ID=…` (можно несколько ID через запятую) и выполните `sudo -u ymy /opt/ymy/app/deploy/update.sh`.
+4. Админка → Чаты → «Подключить бота». Бот пришлёт тестовое сообщение. Дальше новые чаты и заявки приходят боту, а ответ на его сообщение (Reply) уходит клиенту в окно чата. После ответа менеджера ИИ молчит в этом чате 30 минут.

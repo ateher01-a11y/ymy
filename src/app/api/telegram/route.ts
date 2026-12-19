@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
-import { operatorReply, telegram } from "@/lib/support";
+import { operatorReply, telegram, telegramSecret } from "@/lib/support";
 
 /**
  * Telegram bot webhook: a manager replies to the bot's "new chat" message → the answer goes to the visitor's chat.
- * Set once: https://api.telegram.org/bot<TOKEN>/setWebhook?url=<site>/api/telegram&secret_token=<TELEGRAM_WEBHOOK_SECRET>
+ * Connected by the "Подключить бота" button in Admin → Chats (setWebhook with a secret derived from the token).
  * Only the operator chats listed in TELEGRAM_CHAT_ID are heard.
  */
 export async function POST(req: Request) {
-  const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
+  const secret = telegramSecret();
   if (!secret || req.headers.get("x-telegram-bot-api-secret-token") !== secret) return NextResponse.json({ ok: false }, { status: 401 });
   const u = (await req.json().catch(() => null)) as { message?: { chat?: { id?: number }; text?: string; reply_to_message?: { text?: string } } } | null;
   const msg = u?.message;
