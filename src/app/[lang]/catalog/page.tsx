@@ -209,7 +209,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
             <label key={name} className="flex items-center gap-2"><input type="checkbox" name={name} value="1" defaultChecked={on} className="h-4 w-4 accent-[#364F9D]" /> {label}</label>
           ))}
           {ctx && <label className="flex items-center gap-2"><input type="checkbox" name="calc" value="1" defaultChecked={calc} className="h-4 w-4 accent-[#364F9D]" data-testid="calc-toggle" /> {dict.site.landed.calc.show}</label>}
-          <label className="flex items-center gap-2">{f.sort}
+          <label className="flex min-w-0 max-w-full items-center gap-2">{f.sort}
             <select name="sort" defaultValue={sort} className="border border-blue-300 bg-white px-2 py-1.5">
               <option value="new">{f.sortNew}</option>
               <option value="cheap">{f.sortCheap}</option>

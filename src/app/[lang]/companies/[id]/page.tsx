@@ -110,13 +110,13 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
         <Link href={`/${lang}`} className="hover:underline">{s.home}</Link> / <Link href={`/${lang}/suppliers`} className="hover:underline">{dict.site.suppliersTitle}</Link> / {c.name}
       </nav>
 
-      <header className="flex flex-wrap items-start gap-6 border border-line p-6">
-        <div className="flex h-28 w-40 shrink-0 items-center justify-center border border-line bg-white p-3 text-center text-lg font-bold text-navy">
+      <header className="flex flex-wrap items-start gap-4 border border-line p-4 sm:gap-6 sm:p-6">
+        <div className="flex h-20 w-32 shrink-0 items-center sm:h-28 sm:w-40 justify-center border border-line bg-white p-3 text-center text-lg font-bold text-navy">
           {c.logoUrl ? <img src={c.logoUrl} alt={c.name} className="max-h-full max-w-full object-contain" /> : c.name}
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-[1_1_16rem]">
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-[30px] leading-tight text-black">{c.name}</h1>
+            <h1 className="text-[26px] sm:text-[30px] leading-tight text-black">{c.name}</h1>
             {c.verified && <VerifiedBadge label={dict.account.verified} />}
             <LevelBadge c={c} dict={dict} />
           </div>
@@ -202,9 +202,9 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
               {c.products.length > 0 && (
                 <>
                   <form action={`/${lang}/companies/${c.id}#goods`} className="mb-3 flex flex-wrap items-center gap-3 text-sm" data-testid="goods-filter">
-                    <input type="search" name="q" defaultValue={q} placeholder={L.search} className="min-w-52 flex-1 border border-line px-3 py-1.5" />
+                    <input type="search" name="q" defaultValue={q} placeholder={L.search} className="min-w-0 flex-[1_1_13rem] border border-line px-3 py-1.5" />
                     {cat && <input type="hidden" name="cat" value={cat} />}
-                    <label className="flex items-center gap-2">{dict.catalogPage.sort}
+                    <label className="flex min-w-0 max-w-full items-center gap-2">{dict.catalogPage.sort}
                       <select name="sort" defaultValue={sort} className="border border-line bg-white px-2 py-1.5" data-testid="goods-sort">
                         <option value="new">{dict.catalogPage.sortNew}</option>
                         <option value="cheap">{dict.catalogPage.sortCheap}</option>

@@ -110,17 +110,19 @@ $ok = hash_equals('sha256=' . hash_hmac('sha256', $rawBody, $secret), $_SERVER['
   -d '{"status":"departed","location":"Saint Petersburg","container":"MSKU1234567","eta":"2027-01-20"}'`}</pre>
 
       <h2 className="mb-2 mt-10 text-xl font-semibold">6. {t.methods}</h2>
-      <table className="w-full text-sm">
-        <tbody>
-          {ENDPOINTS.map(([m, path, key]) => (
-            <tr key={path} className="border-t border-slate-200">
-              <td className="whitespace-nowrap py-2 pr-3 font-mono text-xs text-blue-800">{m}</td>
-              <td className="whitespace-nowrap pr-3 font-mono text-xs">{path}</td>
-              <td className="text-slate-600">{t.endpoints[key as keyof typeof t.endpoints]}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <tbody>
+            {ENDPOINTS.map(([m, path, key]) => (
+              <tr key={path} className="border-t border-slate-200">
+                <td className="whitespace-nowrap py-2 pr-3 font-mono text-xs text-blue-800">{m}</td>
+                <td className="whitespace-nowrap pr-3 font-mono text-xs">{path}</td>
+                <td className="text-slate-600">{t.endpoints[key as keyof typeof t.endpoints]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p className="mt-6 text-sm text-slate-600">{t.errorsText}</p>
     </div>
   );

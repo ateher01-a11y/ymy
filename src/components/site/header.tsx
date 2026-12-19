@@ -38,7 +38,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     <header className="relative z-30 print:hidden">
       {/* Top bar */}
       <div className="bg-navy text-white">
-        <div className="mx-auto flex max-w-[1150px] flex-wrap items-center gap-x-8 gap-y-1 px-4">
+        <div className="mx-auto flex max-w-[1150px] flex-wrap items-center gap-x-4 gap-y-0 px-4 md:gap-x-8">
           <Suspense fallback={<span className="py-2 text-[12px]">{s.region}: <span className="border-b border-dashed">{s.worldwide}</span></span>}>
             <RegionPicker lang={lang} dict={dict} />
           </Suspense>
@@ -50,7 +50,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               <Link key={href} href={href} className="py-2 text-[12px] font-medium hover:underline">{label}</Link>
             ))}
           </nav>
-          <div className="ms-auto flex items-center gap-6">
+          <div className="ms-auto flex min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-0 md:gap-x-6">
             <Suspense fallback={<span className="inline-block h-8 w-32" />}>
               <UserMenu lang={lang} dict={dict} />
             </Suspense>
@@ -72,8 +72,8 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
       {/* Logo, search, favorites, cart */}
       <div className="bg-white">
-        <div className="mx-auto flex max-w-[1150px] flex-wrap items-center gap-6 px-4 py-5">
-          <Logo href={`/${lang}`} tagline={s.brandTagline} />
+        <div className="mx-auto flex max-w-[1150px] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 md:gap-6 md:py-5">
+          <Logo href={`/${lang}`} tagline={s.brandTagline} compact />
           <form action={`/${lang}/search`} className="relative order-3 flex w-full md:order-none md:w-auto md:flex-1 md:max-w-[520px]">
             <img src="/img/lupa.png" alt="" className="pointer-events-none absolute start-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2" />
             <input
@@ -88,7 +88,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               ))}
             </select>
           </form>
-          <div className="ms-auto flex items-center gap-5">
+          <div className="ms-auto flex items-center gap-4 md:gap-5">
             <Suspense fallback={<CountIcons lang={lang} dict={dict} />}>
               <HeaderCounts lang={lang} dict={dict} />
             </Suspense>
@@ -101,15 +101,15 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
       {/* Menu bar */}
       <div className="border-y border-[#c3cadb] bg-navy text-white">
-        <div className="mx-auto flex max-w-[1150px] items-center gap-8 px-4">
-          <details className="group">
-            <summary className="flex w-[200px] cursor-pointer list-none items-center gap-3 py-[15px] text-[18px] font-bold">
+        <div className="mx-auto flex max-w-[1150px] items-center gap-5 px-4 md:gap-8">
+          <details className="group shrink-0">
+            <summary className="flex cursor-pointer list-none items-center gap-3 py-[15px] text-[18px] font-bold md:w-[200px]">
               <img src="/img/bars.png" alt="" className="w-[22px]" />
               {s.catalogButton}
             </summary>
-            <div className="absolute inset-x-0 top-full z-40 border-b border-line bg-white text-slate-900 shadow-xl">
-              <div className="mx-auto flex max-w-[1150px] gap-10 px-4 py-6">
-                <div className="flex w-[200px] shrink-0 flex-col gap-3">
+            <div className="absolute inset-x-0 top-full z-40 max-h-[75vh] overflow-y-auto border-b border-line bg-white text-slate-900 shadow-xl md:max-h-none md:overflow-visible">
+              <div className="mx-auto flex max-w-[1150px] flex-col gap-6 px-4 py-5 md:flex-row md:gap-10 md:py-6">
+                <div className="grid shrink-0 grid-cols-2 gap-3 md:flex md:w-[200px] md:flex-col">
                   {[
                     [`/${lang}/hits`, "/img/m1.png", s.menu.hits],
                     [`/${lang}/promos`, "/img/m2.png", s.menu.promos],
@@ -123,7 +123,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                     </Link>
                   ))}
                 </div>
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                   <div className="mb-3 text-xs font-bold tracking-wider text-muted">{s.categoriesTitle}</div>
                   <Suspense fallback={<div className="h-24" />}>
                     <CatalogMenu lang={lang} />
@@ -164,12 +164,14 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 async function CatalogMenu({ lang }: { lang: Locale }) {
   const cats = await getCategories();
   return (
-    <ul className="grid grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-x-8 gap-y-2 min-[420px]:grid-cols-2 sm:grid-cols-3">
       {cats.map((c) => (
         <li key={c.id}>
           <Link href={`/${lang}/catalog?category=${c.slug}`} className="flex items-center gap-2 text-sm hover:text-brand">
-            <span>{c.icon}</span> {t(c.name, lang)}
-            <span className="text-xs text-slate-400">{c._count.products}</span>
+            <span>{c.icon}</span>
+            <span>
+              {t(c.name, lang)} <span className="text-xs text-slate-400">{c._count.products}</span>
+            </span>
           </Link>
         </li>
       ))}

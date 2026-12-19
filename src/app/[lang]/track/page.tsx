@@ -42,8 +42,8 @@ async function TrackPageBody({ params, searchParams }: PageProps<"/[lang]/track"
       <h1 className="text-[30px] leading-tight text-black">{x.title}</h1>
       <p className="max-w-3xl text-sm text-muted">{x.intro}</p>
       <form className="flex max-w-2xl gap-2" action={`/${lang}/track`}>
-        <input name="ref" defaultValue={raw} required placeholder={x.placeholder} aria-label={x.placeholder} className="flex-1 border border-blue-300 bg-[#EDEFF4] px-4 py-3 font-mono uppercase" data-testid="track-input" />
-        <button className="bg-brand px-6 py-3 text-white" data-testid="track-go">{x.go}</button>
+        <input name="ref" defaultValue={raw} required placeholder={x.placeholder} aria-label={x.placeholder} className="min-w-0 flex-1 border border-blue-300 bg-[#EDEFF4] px-4 py-3 font-mono uppercase" data-testid="track-input" />
+        <button className="shrink-0 bg-brand px-4 py-3 text-white sm:px-6" data-testid="track-go">{x.go}</button>
       </form>
       {ref && (
         <section className="border border-line p-5" data-testid="track-result">
