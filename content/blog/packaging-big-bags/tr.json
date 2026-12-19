@@ -1,0 +1,34 @@
+{
+  "title": "Toptan big bag: FIBC çuval nasıl seçilir ve satın alınır",
+  "description": "Toptan big bag rehberi: SWL ve emniyet katsayısı, çuval tipleri, tozlar için Tip A–D, iç torba, belgeler ve tedarikçiye doğru teklif talebi nasıl yazılır.",
+  "keywords": ["toptan big bag", "big bag çuval", "FIBC çuval", "1 tonluk big bag", "polipropilen çuval toptan", "Tip C big bag"],
+  "body": "Toptan big bag almak, kuru dökme yük gönderen herkes için olağandır: gübre, çimento, plastik granül, kimyasallar, tahıl ve mineraller. Yanlış bir şartname pahalıya patlar: depoda ya da limanda yırtılan bir FIBC çuval, kaybolan yük, duran ekipman ve iş güvenliği riski demektir. Bu rehber, big bag ve polipropilen dokuma çuval türlerini, talepte hangi parametrelerin yer alması gerektiğini ve teklifleri nasıl karşılaştıracağınızı anlatıyor.\n\n## FIBC nedir, çuvaldan farkı ne\n\nBig bag, jumbo çuval ya da FIBC (Flexible Intermediate Bulk Container), genellikle 140–240 g/m² polipropilen dokuma kumaştan dikilir. 0,5–2 ton alır ve askılarından forklift veya vinçle kaldırılır. Tehlikesiz yükler için temel standart ISO 21898'dir; tehlikeli yükler yalnızca UN sertifikalı FIBC ile taşınır. Rusya ve BDT'de aynı ürüne МКР denir.\n\nPolipropilen dokuma çuvallar 25–50 kg taşır ve elle elleçlemeye uygundur. Çimento ve kuru harçlar çoğunlukla valfli kâğıt torbalarla gider. Yük paletle gönderiliyorsa [palet ve ambalaj](/blog/pallets-packaging) maliyetini de hesaba katın.\n\n## Toptan siparişte big bag'in temel parametreleri\n\nTedarikçiye yalnızca \"1 tonluk çuval\" değil, eksiksiz bir şartname verin:\n\n- **SWL** — güvenli çalışma yükü, örneğin 1.000 veya 1.500 kg;\n- **emniyet katsayısı (SF)** — tek kullanımlıkta 5:1, çok kullanımlıkta 6:1;\n- **ölçüler** — genellikle 90×90 veya 95×95 cm taban, yığın yoğunluğuna göre 100–200 cm yükseklik;\n- **yapı** — dairesel, U panel, dört panel ya da kare formu koruyan iç bölmeli (baffle);\n- **üst ve alt** — açık üst, etekli üst veya dolum ağzı; düz taban veya boşaltma ağzı;\n- **askılar** — 1, 2 veya 4, forklift çatalına uygun boyda;\n- **iç torba (liner)** — nem çeken veya tozuyan ürünler için polietilen;\n- **UV katkısı** — açık alanda depolanacaksa.\n\n[[fig:1]]\n\n> Big bag'i yalnızca taşıma kapasitesine göre sipariş etmeyin. Hacim yığın yoğunluğuna bağlıdır: bir ton granül ile bir ton kum farklı yükseklikte çuval ister ve aşırı doldurulmuş FIBC istifte dengesiz durur.\n\n## Tip A, B, C ve D: statik elektriğe karşı koruma\n\nİnce tozlar doldurulup boşaltılırken kumaş elektriklenir. Yanıcı toz ya da patlayıcı ortamda bu kritiktir; bu yüzden tip, ürüne ve sahaya göre seçilir. Test gereklilikleri IEC 61340-4-4 standardındadır.\n\n| Tip | Özellik | Kullanım alanı |\n|---|---|---|\n| A | Korumasız standart kumaş | Yanmaz ürünler, yanıcı ortam yok |\n| B | Düşük delinme gerilimli kumaş | Yanıcı gaz olmadan kuru yanıcı tozlar |\n| C | İletken iplikler, topraklama şart | Yanıcı tozlar, patlayıcı ortam |\n| D | Topraklamasız antistatik kumaş | C ile aynı, topraklama zorsa |\n\n[[fig:2]]\n\n## Gıda, tehlikeli yük ve belgeler\n\nŞeker, un, tahıl ve gıda katkıları için temiz alanda saf hammaddeden üretilmiş, gıdayla temasa uygunluk belgeli gıda sınıfı FIBC gerekir. Tehlikeli yükler için düşme, kaldırma ve devrilme test raporlu UN işaretli FIBC (13H… kodu) şarttır.\n\nHer durumda parti sertifikası, emniyet katsayısı test raporu ve her çuvalda SWL, SF ve üretim tarihini gösteren etiket isteyin. İthalatta GTİP kodunu kontrol edin: polipropilen FIBC genellikle 6305 pozisyonuna girer; alt pozisyonu gümrük müşavirinizle veya [HS kod sorgusunda](/hs) teyit edin.\n\n## Big bag fiyatları nasıl karşılaştırılır\n\nFiyat; kumaş gramajı, yapı, iç torba, baskı ve sipariş miktarına bağlıdır. Alıcılar en çok üç şekilde para kaybeder:\n\n1. farklı gramaj ve emniyet katsayısındaki çuvalları karşılaştırmak;\n2. navlunu unutmak: binlerce katlanmış çuval bir tır ya da konteyneri doldurur;\n3. test raporu olmayan ucuz bir parti alıp elleçlemede yırtılmalar yaşamak.\n\nHammadde polipropilen olduğundan fiyatlar [polipropilen piyasasını](/blog/polypropylene-granules) izler. Gübre veya hasat sezonu siparişlerini erken verin.\n\n[[fig:3]]\n\n## Portalda toptan big bag nasıl alınır\n\nÜretici ve bayileri [big bag kataloğunda](/catalog?q=big+bag+çuval) bulun, deponuza teslim fiyatını karşılaştırın ve [karşı taraf kontrolü](/check) yapın. Düzenli tedarik için eksiksiz FIBC şartnamesiyle bir [ihale](/rfq) açın: tedarikçiler teklif verir, ters açık artırma fiyatı düşürür. Ödeme emanet (escrow) işlemiyle yapılabilir: satıcı, parti kabul edildikten sonra parasını alır.",
+  "faq": [
+    {"q": "Big bag üzerindeki 5:1 ne anlama gelir?", "a": "Emniyet katsayısıdır: testte çuval güvenli çalışma yükünün beş katını taşır. Tek kullanımlık FIBC için 5:1, çok kullanımlık için 6:1 standarttır."},
+    {"q": "Big bag çuval tekrar kullanılabilir mi?", "a": "Yalnızca 6:1 katsayılı çok kullanımlık olarak üretilmişse ve her döngüden sonra kontrol ediliyorsa. Tek kullanımlık 5:1 çuvallar yeniden yüklenmemelidir."},
+    {"q": "Tozlar için hangi FIBC tipi gerekir?", "a": "Yanmaz tozlarda toz geçirmez iç torbalı Tip A yeterlidir. Yanıcı tozlarda sahadaki ortama ve topraklama imkânına göre Tip B, C veya D seçilir."},
+    {"q": "Fabrikadan minimum big bag siparişi ne kadar?", "a": "Genellikle birkaç yüz adet; özel ölçü, baskı veya iç torba çoğu zaman 1.000 adetten başlar. Bayiler standart çuvalları stoktan küçük partilerle satar."}
+  ],
+  "figures": [
+    {"type": "facts", "title": "Big bag'in temel parametreleri", "items": [
+      {"value": "500–2000 kg", "label": "Güvenli çalışma yükü (SWL)"},
+      {"value": "5:1 / 6:1", "label": "Katsayı: tek / çok kullanımlık"},
+      {"value": "140–240 g/m²", "label": "PP kumaş gramajı"},
+      {"value": "ISO 21898", "label": "Tehlikesiz yük standardı"},
+      {"value": "1, 2 veya 4", "label": "Askı sayısı"}
+    ]},
+    {"type": "compare", "title": "FIBC elektrostatik tipleri", "columns": ["Tip", "Koruma", "Kullanım"], "rows": [
+      {"label": "A", "values": ["Yok", "Yanmaz ürünler"]},
+      {"label": "B", "values": ["Düşük delinme gerilimi", "Gazsız yanıcı tozlar"]},
+      {"label": "C", "values": ["İletken iplik, topraklı", "Patlayıcı ortam"]},
+      {"label": "D", "values": ["Antistatik kumaş", "Topraklamasız patlayıcı ortam"]}
+    ]},
+    {"type": "steps", "title": "FIBC talebi nasıl yazılır", "steps": [
+      {"title": "Ürün", "text": "Yığın yoğunluğu, tane boyutu, yanıcılık"},
+      {"title": "Yük", "text": "SWL ve emniyet katsayısı 5:1 veya 6:1"},
+      {"title": "Tasarım", "text": "Ölçü, üst, alt, askılar, iç torba"},
+      {"title": "Belgeler", "text": "Test raporları, etiket, uygunluklar"},
+      {"title": "Karşılaştırma", "text": "Deponuza teslim fiyatı"}
+    ]}
+  ]
+}
