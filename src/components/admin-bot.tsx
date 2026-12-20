@@ -1,6 +1,6 @@
 import { saveAnswer, saveBotLimits } from "@/app/actions/support";
 import { db } from "@/lib/db";
-import { BOT_MODELS, botSpend, getBotLimits } from "@/lib/support";
+import { BOT_MODELS, botModel, botSpend, getBotLimits } from "@/lib/support";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 const card = "rounded-lg border border-slate-200 bg-white";
@@ -12,6 +12,7 @@ export async function AdminBot({ lang, dict, saved }: { lang: Locale; dict: Dict
   const b = dict.content.admin.chats.bot;
   const l = await getBotLimits();
   const spend = await botSpend();
+  const model = botModel(l);
   const answers = await db.supportAnswer.findMany({ orderBy: [{ approved: "asc" }, { hits: "desc" }, { updatedAt: "desc" }], take: 300 });
   const pending = answers.filter((a) => !a.approved);
   const used = answers.filter((a) => a.approved);
@@ -47,12 +48,13 @@ export async function AdminBot({ lang, dict, saved }: { lang: Locale; dict: Dict
         <div className="sm:col-span-2">
           <h2 className="text-lg font-semibold">{b.title}</h2>
           <p className="text-sm" data-testid="bot-spend">{spendText}</p>
+          <p className="text-sm" data-testid="bot-model">{model ? b.active.replace("{model}", model) : b.noModel}</p>
           <p className="text-xs text-muted">{b.budgetNote} {b.consoleHint}</p>
         </div>
         {check("enabled", b.enabled)}
         <label className="text-sm sm:col-span-2">{b.model}
           <select name="model" defaultValue={l.model} className={field}>
-            {[...BOT_MODELS].reverse().map((m) => <option key={m} value={m}>{b.models[m]}</option>)}
+            {BOT_MODELS.map((m) => <option key={m} value={m}>{b.models[m]}</option>)}
             <option value="">{b.models[""]}</option>
           </select>
         </label>
