@@ -11,6 +11,8 @@ import "server-only";
  */
 import { createHash } from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
+import OpenAI from "openai";
+import type { ChatCompletionMessageParam, ChatCompletionTool } from "openai/resources/chat/completions";
 import type { BetaContentBlockParam, BetaMessageParam, BetaTool, BetaToolResultBlockParam } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -35,7 +37,20 @@ export async function getContacts(): Promise<Contacts> {
 export const telegramLink = (v?: string) => (v ? (/^https?:\/\//.test(v) ? v : `https://t.me/${v.replace(/^@/, "")}`) : undefined);
 export const whatsappLink = (v?: string) => (v ? (/^https?:\/\//.test(v) ? v : `https://wa.me/${v.replace(/\D/g, "")}`) : undefined);
 
-export const aiOn = () => !!process.env.ANTHROPIC_API_KEY;
+export const aiOn = () => !!(process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY);
+const isOpenAI = (model: string) => /^(gpt|o\d|chatgpt)/i.test(model);
+const OPENAI_DEFAULT = () => process.env.OPENAI_MODEL || "gpt-6-luna";
+
+/** The model that answers: the admin's choice if its provider has a key, else whichever provider has one. */
+export function botModel(l: BotLimits): string | null {
+  const a = !!process.env.ANTHROPIC_API_KEY;
+  const o = !!process.env.OPENAI_API_KEY;
+  const chosen = l.model || process.env.SUPPORT_MODEL || "";
+  if (chosen && (isOpenAI(chosen) ? o : a)) return chosen;
+  if (o && (!a || !chosen)) return OPENAI_DEFAULT();
+  if (a) return "claude-haiku-5-5";
+  return null;
+}
 
 // ---------- bot limits (Admin → Chats) ----------
 
@@ -48,15 +63,15 @@ export type BotLimits = {
   chatsPerHour: number; // new chats from one IP per hour
   quietMin: number; // after a manager's reply the AI keeps quiet in that chat
   topicsOnly: boolean; // refuse questions unrelated to the platform, trade and logistics
-  model: string; // default Claude Haiku 5.5 (cheap); "" = SUPPORT_MODEL / ASSISTANT_MODEL / Claude Opus 5.5
+  model: string; // "" = auto: SUPPORT_MODEL, else OpenAI (OPENAI_MODEL) when OPENAI_API_KEY is set, else Claude Haiku 5.5
   rules: string; // owner's own rules added to the AI's instructions
   useBase: boolean; // answer from approved answers (SupportAnswer) without calling the AI
   learn: boolean; // remember new AI and manager answers
   autoApprove: boolean; // remembered answers go to visitors at once (off = only after approval in Admin → Chats)
 };
 
-export const BOT_DEFAULTS: BotLimits = { enabled: true, dailyUsd: 3, monthlyUsd: 50, perChat: 30, perIpDay: 60, chatsPerHour: 5, quietMin: 30, topicsOnly: true, model: "claude-haiku-5-5", rules: "", useBase: true, learn: true, autoApprove: true };
-export const BOT_MODELS = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"] as const;
+export const BOT_DEFAULTS: BotLimits = { enabled: true, dailyUsd: 3, monthlyUsd: 50, perChat: 30, perIpDay: 60, chatsPerHour: 5, quietMin: 30, topicsOnly: true, model: "", rules: "", useBase: true, learn: true, autoApprove: true };
+export const BOT_MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5", "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"] as const;
 
 export async function getBotLimits(): Promise<BotLimits> {
   try {
@@ -74,6 +89,14 @@ const PRICES: [string, number, number, number, number][] = [
   ["claude-opus-5-5", 4, 20, 0.2, 5],
   ["claude-opus", 5, 25, 0.5, 6.25],
   ["claude-fable", 10, 50, 1, 12.5],
+  // OpenAI: input, output, cached input (no separate cache-write price)
+  ["gpt-6-luna", 0.1, 0.5, 0.01, 0.1],
+  ["gpt-6.1-terra", 1, 5, 0.05, 1],
+  ["gpt-6.2-sol", 2, 10, 0.1, 2],
+  ["gpt-6.3-astra", 8, 40, 0.4, 8],
+  ["gpt-5.4-nano", 0.2, 1.25, 0.02, 0.2],
+  ["gpt-5.4-mini", 0.75, 4.5, 0.075, 0.75],
+  ["gpt", 2, 10, 0.2, 2],
 ];
 type Usage = { input_tokens?: number | null; output_tokens?: number | null; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null };
 export function costOf(model: string, u: Usage) {
@@ -306,8 +329,10 @@ export async function visitorMessage(chatId: string, text: string) {
     return;
   }
   let reply: { text: string; cost: number; tools: boolean } | null = null;
-  if (aiOn() && limits.enabled && !(await budgetOut(limits))) {
-    reply = await aiReply(chat.id, chat.lang as Locale, limits).catch((e) => { console.error("support ai", e); return null; });
+  const model = botModel(limits);
+  if (model && limits.enabled && !(await budgetOut(limits))) {
+    const run = isOpenAI(model) ? openaiReply : aiReply;
+    reply = await run(chat.id, chat.lang as Locale, limits, model).catch((e) => { console.error("support ai", model, e); return null; });
   }
   // Only general answers are remembered: ones built from live catalog data (prices, stock) or a hand-off are not.
   if (reply && !reply.tools && limits.learn) await learnAnswer(chat.lang, text, reply.text, "ai", limits.autoApprove).catch(() => null);
@@ -407,28 +432,80 @@ async function runTool(chatId: string, lang: Locale, t: ToolUse): Promise<BetaTo
   }
 }
 
-async function aiReply(chatId: string, lang: Locale, limits: BotLimits): Promise<{ text: string; cost: number; tools: boolean } | null> {
-  client ??= new Anthropic({ timeout: 45_000, maxRetries: 1 });
+type Reply = { text: string; cost: number; tools: boolean } | null;
+
+/** Chat history as plain user/assistant turns (manager messages marked), starting with the visitor. */
+async function historyOf(chatId: string) {
   const history = await db.supportMessage.findMany({ where: { chatId }, orderBy: { createdAt: "desc" }, take: 30 });
-  const messages: BetaMessageParam[] = [];
+  const turns: { role: "user" | "assistant"; content: string }[] = [];
   for (const m of history.reverse()) {
     const role = m.role === "user" ? "user" : "assistant";
     const text = m.role === "operator" ? `[manager] ${m.text}` : m.text;
-    const last = messages[messages.length - 1];
-    if (last && last.role === role) last.content = `${last.content as string}\n\n${text}`;
-    else messages.push({ role, content: text });
+    const last = turns[turns.length - 1];
+    if (last && last.role === role) last.content = `${last.content}\n\n${text}`;
+    else turns.push({ role, content: text });
   }
-  while (messages.length && messages[0].role !== "user") messages.shift();
-  if (!messages.length) return null;
-  const tools: BetaTool[] = [
+  while (turns.length && turns[0].role !== "user") turns.shift();
+  return turns;
+}
+
+function toolDefs() {
+  return [
     ...CHAT_TOOLS.map((name) => {
       const tool = toolByName.get(name)!;
       return { name, description: tool.description, input_schema: inputSchema(tool) as BetaTool["input_schema"] };
     }),
     HANDOFF,
   ];
+}
+
+let openai: OpenAI | null = null;
+
+/** The same consultant on OpenAI (ChatGPT) models: Chat Completions with function calling. */
+async function openaiReply(chatId: string, lang: Locale, limits: BotLimits, model: string): Promise<Reply> {
+  openai ??= new OpenAI({ timeout: 45_000, maxRetries: 1 });
+  const turns = await historyOf(chatId);
+  if (!turns.length) return null;
+  const tools: ChatCompletionTool[] = toolDefs().map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema as Record<string, unknown> } }));
+  const messages: ChatCompletionMessageParam[] = [{ role: "system", content: await systemPrompt(lang, limits) }, ...turns];
+  let cost = 0;
+  let usedTools = false;
+  for (let turn = 0; turn < 6; turn++) {
+    const res = await openai.chat.completions.create({ model, messages, tools, max_completion_tokens: 4000 });
+    const u = res.usage;
+    if (u) {
+      const cached = u.prompt_tokens_details?.cached_tokens ?? 0;
+      cost += costOf(model, { input_tokens: u.prompt_tokens - cached, cache_read_input_tokens: cached, output_tokens: u.completion_tokens });
+    }
+    const msg = res.choices[0]?.message;
+    if (!msg) return null;
+    const calls = (msg.tool_calls ?? []).filter((c) => c.type === "function");
+    if (!calls.length) {
+      const text = (msg.content ?? "").trim();
+      return text ? { text, cost, tools: usedTools } : null;
+    }
+    usedTools = true;
+    messages.push({ role: "assistant", content: msg.content ?? null, tool_calls: calls });
+    for (const c of calls) {
+      let input: unknown = {};
+      try {
+        input = JSON.parse(c.function.arguments || "{}");
+      } catch {
+        input = {};
+      }
+      const r = await runTool(chatId, lang, { id: c.id, name: c.function.name, input });
+      messages.push({ role: "tool", tool_call_id: c.id, content: typeof r.content === "string" ? r.content : JSON.stringify(r.content) });
+    }
+  }
+  return null;
+}
+
+async function aiReply(chatId: string, lang: Locale, limits: BotLimits, model: string): Promise<Reply> {
+  client ??= new Anthropic({ timeout: 45_000, maxRetries: 1 });
+  const messages: BetaMessageParam[] = await historyOf(chatId);
+  if (!messages.length) return null;
+  const tools: BetaTool[] = toolDefs();
   const system = await systemPrompt(lang, limits);
-  const model = limits.model || process.env.SUPPORT_MODEL || process.env.ASSISTANT_MODEL || "claude-opus-5-5";
   let cost = 0;
   let usedTools = false;
   // Server-side fallback on refusals exists for Opus / Sonnet 5.5 / Fable, not for Haiku.

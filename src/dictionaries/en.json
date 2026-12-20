@@ -1698,7 +1698,7 @@
         "noChats": "No chats yet.",
         "reply": "Reply to the client",
         "send": "Send",
-        "aiOff": "AI consultant is off: add ANTHROPIC_API_KEY. Until then visitors get catalog matches and a request to leave a contact.",
+        "aiOff": "AI consultant is off: add OPENAI_API_KEY (ChatGPT) or ANTHROPIC_API_KEY (Claude). Until then visitors get catalog matches and a request to leave a contact.",
         "tgOff": "Telegram alerts are off: add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID to the server settings.",
         "tgOn": "Telegram alerts are on. Press “Connect the bot” once after setting the token; then reply to the bot's messages and the answer goes to the client's chat.",
         "open": "Open",
@@ -1723,7 +1723,10 @@
             "claude-haiku-5-5": "Claude Haiku 5.5: cheapest, fast (≈ $0.002 per answer)",
             "claude-sonnet-5-5": "Claude Sonnet 5.5: smarter, ≈ 20× dearer",
             "claude-opus-5-5": "Claude Opus 5.5: smartest, ≈ 40× dearer",
-            "": "From server settings (SUPPORT_MODEL)"
+            "gpt-6-luna": "ChatGPT GPT-6 Luna: cheap (≈ $0.002 per answer), needs an OpenAI key",
+            "gpt-6.1-terra": "ChatGPT GPT-6.1 Terra: smarter, ≈ 10× dearer",
+            "gpt-6.2-sol": "ChatGPT GPT-6.2 Sol: smarter still, ≈ 20× dearer",
+            "": "Automatic: ChatGPT if there is an OpenAI key, else Claude Haiku"
           },
           "dailyUsd": "Budget per day, $ (0 = no limit)",
           "monthlyUsd": "Budget per month, $ (0 = no limit)",
@@ -1757,7 +1760,9 @@
             "ai": "AI",
             "operator": "you",
             "manual": "by hand"
-          }
+          },
+          "active": "Now answering: {model}.",
+          "noModel": "The AI is not answering now: no Anthropic or OpenAI key."
         }
       }
     },
