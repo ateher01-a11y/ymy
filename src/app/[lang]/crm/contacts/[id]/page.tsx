@@ -1,3 +1,5 @@
+import { urlKey } from "@/lib/slug";
+import { privateMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -11,6 +13,8 @@ import { getDictionary, hasLocale } from "@/lib/i18n";
 import { convert, countryName, formatMoney } from "@/lib/money";
 import { getRates } from "@/lib/queries";
 import { requireCompany } from "@/lib/seller";
+
+export const generateMetadata = privateMeta((d) => d.crm.title);
 
 export default function ContactPage({ params }: PageProps<"/[lang]/crm/contacts/[id]">) {
   return (
@@ -71,7 +75,7 @@ async function Contact({ params }: { params: PageProps<"/[lang]/crm/contacts/[id
             </div>
             <div className="mt-1 text-sm text-slate-600">
               {x.country && countryName(x.country, lang)} · {x.counterparty ? `${c.onPlatform}: ${dict.auth.types[x.counterparty.type]}` : c.external} · {c.source}: {c.sources[x.source as keyof typeof c.sources] ?? x.source}
-              {x.counterparty && <> · <Link href={`/${lang}/companies/${x.counterparty.id}`} className="text-blue-700">{c.openCompany} →</Link></>}
+              {x.counterparty && <> · <Link href={`/${lang}/companies/${urlKey(x.counterparty)}`} className="text-blue-700">{c.openCompany} →</Link></>}
             </div>
           </header>
 

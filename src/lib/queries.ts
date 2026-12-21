@@ -1,4 +1,5 @@
 import "server-only";
+import { slugBase } from "@/lib/slug";
 import { connection } from "next/server";
 import type { Incoterm, TransportMode } from "@prisma/client";
 import { db } from "@/lib/db";
@@ -157,6 +158,12 @@ export async function getBrands() {
     map.set(name, e);
   }
   return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+/** The brand behind a readable URL slug (/brands/anatolia-steel), with its product count; null when there is none. */
+export async function getBrandBySlug(slug: string) {
+  const brands = await getBrands();
+  return brands.find((b) => slugBase(b.name) === slug) ?? null;
 }
 
 /** Products of one brand (same rule as getBrands). */

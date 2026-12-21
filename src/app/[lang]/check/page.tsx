@@ -1,3 +1,4 @@
+import { urlKey } from "@/lib/slug";
 import { connection } from "next/server";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -102,7 +103,7 @@ async function Check({ lang, dict, sp }: { lang: Locale; dict: Dictionary; sp: P
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-xl font-bold text-navy">{c.name}</h2>
         <LevelBadge c={c} dict={dict} />
-        <Link href={`/${lang}/companies/${c.id}`} className="text-sm text-brand hover:underline">{t.profile} →</Link>
+        <Link href={`/${lang}/companies/${urlKey(c)}`} className="text-sm text-brand hover:underline">{t.profile} →</Link>
       </div>
       <div className={`p-4 text-sm ${flags.length ? "border border-amber-300 bg-amber-50" : "border border-emerald-300 bg-emerald-50"}`} data-testid="dossier-flags">
         <b>{flags.length ? t.attention : t.noFlags}</b>

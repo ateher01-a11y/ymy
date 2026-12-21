@@ -1,3 +1,5 @@
+import { urlKey } from "@/lib/slug";
+import { isCuid } from "@/lib/slug";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -25,13 +27,13 @@ import { demandLd } from "@/lib/structured-data";
 export async function generateMetadata({ params }: PageProps<"/[lang]/rfq/[id]">): Promise<Metadata> {
   const { lang, id } = await params;
   if (!hasLocale(lang)) return {};
-  const [dict, r] = await Promise.all([getDictionary(lang), db.rfq.findUnique({ where: { id } })]);
+  const [dict, r] = await Promise.all([getDictionary(lang), db.rfq.findUnique({ where: isCuid(id) ? { id } : { slug: id } })]);
   if (!r || r.status === "DRAFT") return { robots: { index: false } };
   const fill = (s: string) =>
-    s.replaceAll("{title}", r.title).replaceAll("{qty}", formatNumber(r.quantity, lang)).replaceAll("{unit}", r.unit).replaceAll("{dest}", `${r.destination}, ${countryName(r.destCountry, lang)}`)
+    s.replaceAll("{title}", r.title).replaceAll("{qty}", formatNumber(r.quantity, lang)).replaceAll("{unit}", (dict.lot.units as Record<string, string>)[r.unit] ?? r.unit).replaceAll("{dest}", `${r.destination}, ${countryName(r.destCountry, lang)}`)
       .replaceAll("{closes}", new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(r.closesAt));
   // Closed tenders stay reachable for participants but leave the index.
-  return pageMeta({ lang, path: `/rfq/${r.id}`, title: fill(dict.seo.tender.title), description: fill(dict.seo.tender.description), noindex: r.status !== "OPEN" });
+  return pageMeta({ lang, path: `/rfq/${urlKey(r)}`, title: fill(dict.seo.tender.title), description: fill(dict.seo.tender.description), noindex: r.status !== "OPEN" });
 }
 
 export default function RfqDetailPage({ params, searchParams }: PageProps<"/[lang]/rfq/[id]">) {
@@ -51,7 +53,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
     getCurrentUser(),
     getRates(),
     db.rfq.findUnique({
-      where: { id },
+      where: isCuid(id) ? { id } : { slug: id },
       include: {
         buyer: true, category: true, product: true, deals: { where: { status: { not: "CANCELLED" } } },
         bids: { include: { supplier: true }, orderBy: { createdAt: "asc" } },
@@ -91,7 +93,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
   const cp = currentPrice(r, rates);
   const docs = parseDocs(r.docs);
   const items = r.items;
-  const back = `/${lang}/rfq/${r.id}`;
+  const back = `/${lang}/rfq/${urlKey(r)}`;
   const dt = new Intl.DateTimeFormat(lang, { dateStyle: "medium" });
   const dtt = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" });
   const types = [dict.rfq.format[r.format], r.oneOff && l.oneOff, r.hot && l.hot, archived && l.archived].filter(Boolean).join(", ");
@@ -132,7 +134,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
             {r.deliveryBy && row(l.delivery, l.deliveryBy[r.deliveryBy as keyof typeof l.deliveryBy] ?? r.deliveryBy)}
             {row(l.published, dt.format(r.createdAt))}
             {row(l.ends, <>{dtt.format(r.closesAt)}{!archived && <span className="ms-2 text-muted">({l.leftDays.replace("{n}", String(left))})</span>}</>)}
-            {row(l.customer, <><Link href={`/${lang}/companies/${r.buyer.id}`} className="text-brand hover:underline">{r.buyer.name}</Link> {r.buyer.verified && <VerifiedBadge label={dict.catalog.verified} />}{r.verifiedOnly && <span className="ms-2 text-xs text-muted">· {p.verifiedOnly}</span>}</>)}
+            {row(l.customer, <><Link href={`/${lang}/companies/${urlKey(r.buyer)}`} className="text-brand hover:underline">{r.buyer.name}</Link> {r.buyer.verified && <VerifiedBadge label={dict.catalog.verified} />}{r.verifiedOnly && <span className="ms-2 text-xs text-muted">· {p.verifiedOnly}</span>}</>)}
             {r.category && row(f.category, <Link href={`/${lang}/rfq?cat=${r.category.slug}`} className="text-brand hover:underline">{t(r.category.name, lang)}</Link>)}
             {r.product && row(p.fromProduct, <Link className="text-brand hover:underline" href={`/${lang}/products/${r.product.slug}`}>{t(r.product.name, lang)}</Link>)}
             {docs.length > 0 && row(l.docs, <ul className="space-y-1" data-testid="lot-docs">{docs.map((d) => <li key={d.url}><a href={d.url} target="_blank" rel="noopener noreferrer nofollow" className="text-brand underline">📄 {d.title}</a></li>)}</ul>)}
@@ -219,7 +221,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
                     <tr key={b.id} className={`border-t border-slate-100 align-top ${i === 0 ? "bg-emerald-50/50" : ""}`}>
                       <td className="py-3 font-semibold">{i + 1}</td>
                       <td className="py-3">
-                        <Link href={`/${lang}/companies/${b.supplier.id}`} className="font-medium hover:underline">{b.supplier.name}</Link>
+                        <Link href={`/${lang}/companies/${urlKey(b.supplier)}`} className="font-medium hover:underline">{b.supplier.name}</Link>
                         {b.supplier.verified && <> <VerifiedBadge label={dict.catalog.verified} /></>}
                         <div className="text-xs text-slate-500">
                           {b.originCountry && countryName(b.originCountry, lang)} · {b.incoterm} · ★ {b.supplier.rating ? Number(b.supplier.rating).toFixed(1) : "—"}

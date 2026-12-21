@@ -1,3 +1,4 @@
+import { privateMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -8,6 +9,8 @@ import { getDictionary, hasLocale, t as tr, type Dictionary, type Locale } from 
 import { countryName } from "@/lib/money";
 import { getRates } from "@/lib/queries";
 import { requireCompany, formOptions } from "@/lib/seller";
+
+export const generateMetadata = privateMeta((d) => d.bx.ft.create);
 
 export default async function NewTenderPage({ params, searchParams }: PageProps<"/[lang]/freight/tenders/new">) {
   const { lang } = await params;

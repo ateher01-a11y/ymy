@@ -2,7 +2,7 @@ import { getFavoriteIds } from "@/lib/cart";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
-import { getProductsByBrand } from "@/lib/queries";
+import { getBrandBySlug, getProductsByBrand } from "@/lib/queries";
 import { ProductTile, TileGrid } from "@/components/site/product-tile";
 import { EmptyNote, PageTitle } from "@/components/site/blocks";
 import type { Metadata } from "next";
@@ -11,9 +11,10 @@ import { pageMeta } from "@/lib/seo";
 export async function generateMetadata({ params }: PageProps<"/[lang]/brands/[brand]">): Promise<Metadata> {
   const { lang, brand } = await params;
   if (!hasLocale(lang)) return {};
-  const dict = await getDictionary(lang);
-  const name = decodeURIComponent(brand);
-  return pageMeta({ lang, path: `/brands/${encodeURIComponent(name)}`, title: `${dict.site.brandsTitle}: ${name}`, description: `${name}: ${dict.seo.brands.description}` });
+  const [dict, b] = await Promise.all([getDictionary(lang), getBrandBySlug(brand)]);
+  if (!b) return { robots: { index: false } };
+  const fill = (x: string) => x.replaceAll("{name}", b.name).replaceAll("{count}", String(b.count));
+  return pageMeta({ lang, path: `/brands/${brand}`, title: fill(dict.seo.brand.title), description: fill(dict.seo.brand.description) });
 }
 
 export default async function BrandPage({ params }: PageProps<"/[lang]/brands/[brand]">) {
@@ -27,8 +28,9 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/brands/[b
 async function Brand({ params }: { params: PageProps<"/[lang]/brands/[brand]">["params"] }) {
   const { lang, brand } = await params;
   if (!hasLocale(lang)) notFound();
-  const dict = await getDictionary(lang);
-  const name = decodeURIComponent(brand);
+  const [dict, b] = await Promise.all([getDictionary(lang), getBrandBySlug(brand)]);
+  if (!b) notFound();
+  const name = b.name;
   return (
     <div>
       <PageTitle>{dict.site.brandsTitle}: {name}</PageTitle>

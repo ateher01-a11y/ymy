@@ -1,3 +1,4 @@
+import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { db } from "@/lib/db";
@@ -95,7 +96,7 @@ export async function SupplierLanding({ lang, dict }: { lang: Locale; dict: Dict
         <section>
           <Zagolovok title={h.ourSuppliers} href={`/${lang}/suppliers`} linkLabel={h.showAll} />
           <div className="flex gap-4 overflow-x-auto pb-2">
-            {suppliers.map((c) => <NameTile key={c.id} href={`/${lang}/companies/${c.id}`} name={c.name} logoUrl={c.logoUrl} country={c.country} lang={lang} sub={`${c._count.products} ${dict.site.productsCount}`} />)}
+            {suppliers.map((c) => <NameTile key={c.id} href={`/${lang}/companies/${urlKey(c)}`} name={c.name} logoUrl={c.logoUrl} country={c.country} lang={lang} sub={`${c._count.products} ${dict.site.productsCount}`} />)}
           </div>
         </section>
       )}

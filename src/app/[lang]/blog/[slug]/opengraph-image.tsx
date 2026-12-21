@@ -2,24 +2,12 @@ import { ImageResponse } from "next/og";
 import { site } from "@/config/site";
 import { getDictionary, hasLocale, t } from "@/lib/i18n";
 import { getPost } from "@/lib/content";
+import { OG_FONT as FONT, ogFont as font } from "@/lib/og-font";
 
 // Share picture of an article (PNG: messengers and social networks don't show the SVG cover).
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = `${site.brand} blog`;
-
-const FONT: Record<string, string> = { zh: "Noto Sans SC", ar: "Noto Sans Arabic" };
-
-/** A font cut down to the characters of the text (Google Fonts serves TTF to server requests). */
-async function font(family: string, text: string) {
-  try {
-    const css = await (await fetch(`https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:wght@700&text=${encodeURIComponent(text)}`)).text();
-    const url = /src: url\((.+?)\) format\('(opentype|truetype)'\)/.exec(css)?.[1];
-    return url ? await (await fetch(url)).arrayBuffer() : null;
-  } catch {
-    return null;
-  }
-}
 
 export default async function Image({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { lang, slug } = await params;

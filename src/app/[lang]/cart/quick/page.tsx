@@ -1,3 +1,4 @@
+import { privateMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -6,6 +7,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { getCart } from "@/lib/cart";
 import { db } from "@/lib/db";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+
+export const generateMetadata = privateMeta((d) => d.bx.quick.title);
 
 export default async function QuickOrderPage({ params, searchParams }: PageProps<"/[lang]/cart/quick">) {
   const { lang } = await params;

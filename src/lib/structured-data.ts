@@ -1,4 +1,5 @@
 import "server-only";
+import { urlKey } from "@/lib/slug";
 /**
  * schema.org JSON-LD for Google rich results, Yandex, Bing and AI answers (ChatGPT, Perplexity, Alice AI, Gemini):
  * products with wholesale tiered prices, suppliers as organizations, tenders as Demand, FAQ, articles, breadcrumbs.
@@ -56,20 +57,21 @@ type P = {
   moq: unknown; stock: unknown; leadTimeDays: number | null; hsCode: string | null; attributes: unknown; certificates: string[]; capacityMonth?: unknown; updatedAt: Date;
   promoPercent: number | null; promoUntil: Date | null;
   category: { name: unknown };
-  company: { id: string; name: string; country: string; city: string | null; verified: boolean; rating: unknown };
+  company: { id: string; slug: string | null; name: string; country: string; city: string | null; verified: boolean; rating: unknown };
   priceTiers: { minQty: unknown; price: unknown; incoterm: string }[];
 };
 
 export function productLd(p: P, lang: Locale, reviews: { score: number; text: string | null; createdAt: Date; company: { name: string } }[] = []) {
   const url = abs(`/${lang}/products/${p.slug}`);
   const prices = p.priceTiers.map((x) => ({ min: Number(x.minQty), price: applyPromo(Number(x.price), p), incoterm: x.incoterm }));
-  const low = prices.length ? Math.min(...prices.map((x) => x.price)) : null;
-  const first = prices[0];
+  const first = [...prices].sort((a, b) => a.min - b.min)[0];
+  // The price of the smallest order: the first price on the page and in the title (Google checks they match).
+  const low = first ? first.price : null;
   const stock = p.stock == null ? null : Number(p.stock);
   const availability = stock != null && stock > 0 ? "https://schema.org/InStock" : p.capacityMonth != null && Number(p.capacityMonth) > 0 ? "https://schema.org/PreOrder" : "https://schema.org/BackOrder";
   const validUntil = promoActive(p) && p.promoUntil ? p.promoUntil : new Date(Date.now() + 30 * 86_400_000);
   const attrs = Array.isArray(p.attributes) ? (p.attributes as { key: string; value: string }[]) : [];
-  const seller = { "@type": "Organization", "@id": abs(`/${lang}/companies/${p.company.id}#org`), name: p.company.name, url: abs(`/${lang}/companies/${p.company.id}`) };
+  const seller = { "@type": "Organization", "@id": abs(`/${lang}/companies/${urlKey(p.company)}#org`), name: p.company.name, url: abs(`/${lang}/companies/${urlKey(p.company)}`) };
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.score, 0) / reviews.length : 0;
   return {
     "@context": "https://schema.org",
@@ -128,10 +130,10 @@ export function productLd(p: P, lang: Locale, reviews: { score: number; text: st
   };
 }
 
-type C = { id: string; name: string; type: string; country: string; city: string | null; website: string | null; description: unknown; logoUrl: string | null; verified: boolean; rating: unknown; dealsDone: number; createdAt: Date; awards: string[]; paymentMethods: string[]; deliveryRegions: string[] };
+type C = { id: string; slug: string | null; name: string; type: string; country: string; city: string | null; website: string | null; description: unknown; logoUrl: string | null; verified: boolean; rating: unknown; dealsDone: number; createdAt: Date; awards: string[]; paymentMethods: string[]; deliveryRegions: string[] };
 
 export function companyLd(c: C, lang: Locale, o: { products: number; reviewCount: number; categories: string[] }) {
-  const url = abs(`/${lang}/companies/${c.id}`);
+  const url = abs(`/${lang}/companies/${urlKey(c)}`);
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -187,8 +189,8 @@ export function articleLd(o: { lang: Locale; slug: string; title: string; excerp
 }
 
 /** A purchase tender: schema.org Demand (what a buyer wants to buy, how much, where, until when). */
-export function demandLd(r: { id: string; title: string; description: string | null; quantity: unknown; unit: string; destination: string; destCountry: string; targetPrice: unknown; currency: string; closesAt: Date; createdAt: Date }, lang: Locale, buyer?: string) {
-  const url = abs(`/${lang}/rfq/${r.id}`);
+export function demandLd(r: { id: string; slug: string | null; title: string; description: string | null; quantity: unknown; unit: string; destination: string; destCountry: string; targetPrice: unknown; currency: string; closesAt: Date; createdAt: Date }, lang: Locale, buyer?: string) {
+  const url = abs(`/${lang}/rfq/${urlKey(r)}`);
   return {
     "@context": "https://schema.org",
     "@type": "Demand",

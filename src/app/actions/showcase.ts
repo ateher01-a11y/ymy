@@ -1,4 +1,5 @@
 "use server";
+import { urlKey } from "@/lib/slug";
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -34,7 +35,7 @@ export async function saveShowcase(fd: FormData) {
       ...(audit !== c.auditReportUrl ? { auditAt: null, verifyLevel: Math.min(c.verifyLevel, 2) } : {}),
     },
   });
-  revalidatePath(`/${lang}/companies/${c.id}`);
+  revalidatePath(`/${lang}/companies/${urlKey(c)}`);
   revalidatePath(`/${lang}/account/verification`);
 }
 

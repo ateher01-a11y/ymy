@@ -1,3 +1,4 @@
+import { entitySlug } from "@/lib/slug";
 import { Prisma } from "@prisma/client";
 import { ApiError, authenticate, handle, invalid, page, readJson } from "@/lib/api/auth";
 import { gated, ToolError } from "@/lib/agent/actions";
@@ -59,6 +60,7 @@ export const POST = handle(async (request: Request) => {
   const rfq = await db.rfq.create({
     data: {
       buyerId: me.companyId,
+      slug: entitySlug(d.title),
       title: d.title,
       description: d.description,
       categoryId: d.categoryId,

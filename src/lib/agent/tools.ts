@@ -1,4 +1,5 @@
 import "server-only";
+import { urlKey } from "@/lib/slug";
 /**
  * The tools AI agents get: one list served over MCP (/api/mcp), as REST (/api/v1/agent/tools/{name})
  * and described in OpenAPI. Reading tools are public; ordering tools need a company key.
@@ -201,7 +202,7 @@ export const TOOLS: Tool[] = [
         id: c.id, name: c.name, type: c.type, country: countryName(c.country, l), city: c.city, verified: c.verified, rating: c.rating == null ? null : Number(c.rating), dealsDone: c.dealsDone,
         description: t(c.description, l), website: c.website, products: c._count.products,
         terms: { payments: acceptedPayments(c.paymentMethods), deferDays: c.deferDays, minOrder: c.minOrder == null ? null : Number(c.minOrder), currency: c.termsCurrency, deliveryRegions: c.deliveryRegions, returnPolicy: c.returnPolicy },
-        url: `${siteBase()}/${l}/companies/${c.id}`,
+        url: `${siteBase()}/${l}/companies/${urlKey(c)}`,
       };
     },
   },
@@ -219,7 +220,7 @@ export const TOOLS: Tool[] = [
         orderBy: { closesAt: "asc" },
         take: a.limit ?? 20,
       });
-      return rows.map((r) => ({ id: r.id, title: r.title, quantity: Number(r.quantity), unit: r.unit, destination: r.destination, destCountry: r.destCountry, format: r.format, closesAt: r.closesAt, bids: r._count.bids, url: `${siteBase()}/${langOf(a.lang)}/rfq/${r.id}` }));
+      return rows.map((r) => ({ id: r.id, title: r.title, quantity: Number(r.quantity), unit: r.unit, destination: r.destination, destCountry: r.destCountry, format: r.format, closesAt: r.closesAt, bids: r._count.bids, url: `${siteBase()}/${langOf(a.lang)}/rfq/${urlKey(r)}` }));
     },
   },
   {

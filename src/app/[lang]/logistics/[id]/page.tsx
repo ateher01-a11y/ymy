@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { pageMeta, sentences } from "@/lib/seo";
+import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -9,6 +12,35 @@ import { ContactButton } from "@/components/contact-button";
 import { db } from "@/lib/db";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/logistics/[id]">): Promise<Metadata> {
+  const { lang, id } = await params;
+  if (!hasLocale(lang)) return {};
+  const [dict, o] = await Promise.all([getDictionary(lang), db.logisticsOffer.findUnique({ where: { id }, include: { carrier: true } })]);
+  if (!o || o.carrier.blocked) return { robots: { index: false } };
+  const m = dict.seo.offer;
+  const unit = (dict.lot.units as Record<string, string>)[o.capacityUnit] ?? o.capacityUnit;
+  const v: Record<string, string> = {
+    from: `${o.origin}, ${countryName(o.originCountry, lang)}`,
+    to: `${o.destination}, ${countryName(o.destCountry, lang)}`,
+    mode: (dict.logistics.mode as Record<string, string>)[o.mode]?.toLowerCase() ?? o.mode,
+    price: formatMoney(o.price, o.currency, lang),
+    unit,
+    carrier: o.carrier.name,
+    cap: formatNumber(o.capacity, lang),
+    days: String(o.transitDays),
+    date: o.departsAt ? new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(o.departsAt) : "",
+  };
+  const fill = (x: string) => x.replace(/\{(\w+)\}/g, (k, n: string) => v[n] ?? k);
+  return pageMeta({
+    lang,
+    path: `/logistics/${o.id}`,
+    title: fill(m.title),
+    description: sentences([fill(m.lead), o.departsAt && fill(m.departs), m.tail]),
+    noindex: !o.active,
+    absoluteTitle: fill(m.title).length > 60,
+  });
+}
 
 export default function OfferPage({ params, searchParams }: PageProps<"/[lang]/logistics/[id]">) {
   return (
@@ -150,7 +182,7 @@ async function Offer({ params, searchParams }: { params: PageProps<"/[lang]/logi
             <div className="text-xs uppercase text-slate-500">{t.carrier}</div>
             <div className="mt-1 font-semibold">{o.carrier.name} {o.carrier.verified && <VerifiedBadge label={dict.catalog.verified} />}</div>
             <div className="text-slate-600">{dict.auth.types[o.carrier.type]} · {countryName(o.carrier.country, lang)}</div>
-            <Link href={`/${lang}/companies/${o.carrier.id}`} className="mt-2 inline-block text-blue-700">{dict.account.publicPage} →</Link>
+            <Link href={`/${lang}/companies/${urlKey(o.carrier)}`} className="mt-2 inline-block text-blue-700">{dict.account.publicPage} →</Link>
             {!isCarrier && <div className="mt-3"><ContactButton lang={lang} dict={dict} to={o.carrier.id} subject={`${o.origin} → ${o.destination}`} contextType="OFFER" contextId={o.id} label={dict.bx.chat.writeCarrier} signedIn={!!user} compact /></div>}
           </div>
           {!isCarrier && o.active && (

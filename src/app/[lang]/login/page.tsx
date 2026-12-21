@@ -1,7 +1,10 @@
+import { privateMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { LoginForm } from "@/components/auth-forms";
 import { getDictionary, hasLocale } from "@/lib/i18n";
+
+export const generateMetadata = privateMeta((d) => d.auth.loginTitle);
 
 export default async function LoginPage({ params }: PageProps<"/[lang]/login">) {
   const { lang } = await params;

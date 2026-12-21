@@ -167,7 +167,7 @@ async function CatalogMenu({ lang }: { lang: Locale }) {
     <ul className="grid grid-cols-1 gap-x-8 gap-y-2 min-[420px]:grid-cols-2 sm:grid-cols-3">
       {cats.map((c) => (
         <li key={c.id}>
-          <Link href={`/${lang}/catalog?category=${c.slug}`} className="flex items-center gap-2 text-sm hover:text-brand">
+          <Link href={`/${lang}/catalog/${c.slug}`} className="flex items-center gap-2 text-sm hover:text-brand">
             <span>{c.icon}</span>
             <span>
               {t(c.name, lang)} <span className="text-xs text-slate-400">{c._count.products}</span>

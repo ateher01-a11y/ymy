@@ -1,3 +1,4 @@
+import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -37,7 +38,7 @@ async function MyRfqs({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <h2 className="border-b border-slate-100 p-3 font-semibold">{m.mine}</h2>
         {rfqs.length === 0 && <p className="p-3 text-sm text-slate-500">{m.empty}</p>}
         {rfqs.map((r) => (
-          <Link key={r.id} href={`/${lang}/rfq/${r.id}`} className={`${row} hover:bg-slate-50`}>
+          <Link key={r.id} href={`/${lang}/rfq/${urlKey(r)}`} className={`${row} hover:bg-slate-50`}>
             <div>
               <div className="font-medium">{r.title}</div>
               <div className="text-xs text-slate-500">{formatNumber(r.quantity, lang)} {r.unit} · {r._count.bids} {m.offers}</div>

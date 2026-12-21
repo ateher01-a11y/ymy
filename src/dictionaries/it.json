@@ -1951,5 +1951,100 @@
     "call": "Chiama",
     "write": "Scrivi",
     "privacy": "Inviando accetta il trattamento di questi dati per risponderle."
+  },
+  "seo": {
+    "home": {
+      "title": "Marketplace B2B all'ingrosso: industria, commercio, logistica",
+      "h1": "Marketplace B2B all'ingrosso di beni industriali e trasporti",
+      "description": "Produttori, fornitori, acquirenti e vettori di molti paesi. Prezzi per volume, prezzo reso con trasporto e dazi fino alla vostra città, gare e pagamento sicuro."
+    },
+    "catalog": {
+      "title": "Catalogo all'ingrosso di beni industriali dai produttori",
+      "description": "Metalli, chimica, macchinari, materiali edili, energia e agro all'ingrosso. Prezzi per volume, ordine minimo, disponibilità e prezzo reso alla vostra città."
+    },
+    "category": {
+      "title": "{name} all'ingrosso: prezzi di produttori e fornitori",
+      "description": "{count} offerte in {name} da fornitori di {countries} paesi. Prezzi per volume, ordine minimo e costo di consegna alla vostra città."
+    },
+    "suppliers": {
+      "title": "Produttori e fornitori per acquisti all'ingrosso",
+      "description": "Produttori, distributori e società commerciali verificati con valutazione da affari conclusi, condizioni, metodi di pagamento e aree di consegna."
+    },
+    "brands": {
+      "title": "Marchi di beni industriali all'ingrosso",
+      "description": "Marchi venduti all'ingrosso su YMY: produttori, assortimento e prezzi per volume con costo di consegna."
+    },
+    "brand": {
+      "title": "{name}: prodotti del marchio all'ingrosso",
+      "description": "{count} prodotti {name} all'ingrosso da fornitori su YMY. Prezzi per volume, ordine minimo e prezzo reso alla vostra città."
+    },
+    "rfq": {
+      "title": "Gare d'acquisto e richieste all'ingrosso",
+      "description": "Gare d'acquisto e aste inverse aperte: l'acquirente indica volume e destinazione, i fornitori offrono prezzo, Incoterms, consegna e pagamento."
+    },
+    "logistics": {
+      "title": "Rotte merci e spazio libero dei vettori",
+      "description": "Rotte e spazio libero di compagnie marittime, operatori ferroviari, aerei, autotrasportatori, porti e terminal: viaggi last minute e prenotazione."
+    },
+    "offer": {
+      "title": "Trasporto {from} — {to}: {mode}, {price} per {unit}",
+      "lead": "{carrier}: {mode}, {cap} {unit} liberi, {days} giorni di transito.",
+      "departs": "Partenza {date}.",
+      "tail": "Prenotate lo spazio online, pagamento tramite la piattaforma."
+    },
+    "freight": {
+      "title": "Ricerca trasporti: mare, treno, strada e aereo",
+      "description": "Confrontate le consegne porta a porta per prezzo e tempi: mare, ferrovia, strada, aereo e percorsi multimodali con trasbordo."
+    },
+    "exchanges": {
+      "title": "Prezzi mondiali delle materie prime",
+      "description": "Prezzi di borsa e di riferimento delle materie prime confrontati con i prezzi dei venditori su YMY: metalli, energia, fertilizzanti e agro."
+    },
+    "blog": {
+      "title": "Articoli su acquisti all'ingrosso, commercio estero e logistica",
+      "description": "Articoli su commercio all'ingrosso, import ed export, logistica, dogane e finanza commerciale, e notizie del marketplace YMY."
+    },
+    "faq": {
+      "title": "Domande e risposte su acquisti e vendite all'ingrosso",
+      "description": "Risposte su YMY: registrazione, verifica dell'azienda, transazione sicura, consegna, dazi, commissione e gare."
+    },
+    "hits": {
+      "title": "Più venduti: i prodotti all'ingrosso più ordinati",
+      "description": "I prodotti all'ingrosso più ordinati su YMY: prezzi per volume, ordine minimo e prezzo reso alla vostra città."
+    },
+    "novelties": {
+      "title": "Novità del catalogo all'ingrosso",
+      "description": "Nuovi prodotti di produttori e fornitori su YMY: prezzi per volume, ordine minimo, disponibilità e costo di consegna alla vostra città."
+    },
+    "promos": {
+      "title": "Promozioni e sconti all'ingrosso",
+      "description": "Prodotti all'ingrosso scontati da produttori e fornitori: durata della promozione, prezzi per volume e prezzo reso alla vostra città."
+    },
+    "developers": {
+      "title": "API e MCP per sviluppatori e agenti IA",
+      "description": "API REST aperta, OpenAPI 3.1, webhook e server MCP per agenti IA: ricerca prodotti, prezzi resi, gare e ordini con chiavi e limiti."
+    },
+    "assistant": {
+      "title": "Assistente acquisti con IA",
+      "description": "Descrivete l'acquisto a parole: prodotto, volume, città, data. Ricevete le offerte di tutti i fornitori per prezzo reso e una bozza di gara."
+    },
+    "company": {
+      "title": "{name}: {type}, {country}",
+      "description": "{Type} da {country}{city}: {products} prodotti all'ingrosso{verified}. Condizioni, metodi di pagamento, consegna e recensioni degli acquirenti."
+    },
+    "tender": {
+      "title": "Gara: {title}, {qty} {unit} a {dest}",
+      "description": "Acquisto di {qty} {unit} con consegna a {dest}, offerte fino al {closes}. I fornitori indicano prezzo, Incoterms, tempi di consegna e pagamento."
+    },
+    "verified": ", verificata dalla piattaforma",
+    "product": {
+      "title": "{name} all'ingrosso — {price} per {unit}",
+      "supplier": "Fornitore {supplier}, {country}, {incoterms}.",
+      "range": "Ordini da {moq} {unit}, {low}–{high} per {unit} in base al volume.",
+      "single": "Ordini da {moq} {unit} a {price} per {unit}.",
+      "lead": "Spedizione in {days} giorni.",
+      "certs": "Certificati: {certs}.",
+      "tail": "Calcolate il prezzo reso con trasporto e dazi fino alla vostra città."
+    }
   }
 }

@@ -1,3 +1,4 @@
+import { urlKey } from "@/lib/slug";
 import type { Prisma } from "@prisma/client";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
@@ -24,7 +25,7 @@ export function ProductCard({ p, lang, dict }: { p: ProductWithRelations; lang: 
       <div className="text-xs text-slate-500">{t(p.category.name, lang)}</div>
       <h3 className="mt-1 font-semibold leading-snug"><a href={`/${lang}/products/${p.slug}`} className="hover:text-blue-700 hover:underline">{t(p.name, lang)}</a></h3>
       <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-600">
-        <a href={`/${lang}/companies/${p.company.id}`} className="hover:text-blue-700 hover:underline">{p.company.name}</a>
+        <a href={`/${lang}/companies/${urlKey(p.company)}`} className="hover:text-blue-700 hover:underline">{p.company.name}</a>
         {p.company.verified && <VerifiedBadge label={dict.catalog.verified} />}
       </div>
       {lowest && (
@@ -69,7 +70,7 @@ export function RfqCard({ r, lang, dict }: { r: RfqWithRelations; lang: Locale; 
         <span className="rounded bg-blue-50 px-1.5 py-0.5 font-medium text-blue-700">{dict.rfq.format[r.format]}</span>
         <span className="text-slate-500">{dict.rfq.closes}: {dateFmt(r.closesAt, lang)}</span>
       </div>
-      <h3 className="mt-2 font-semibold leading-snug"><a href={`/${lang}/rfq/${r.id}`} className="hover:text-blue-700 hover:underline">{r.title}</a></h3>
+      <h3 className="mt-2 font-semibold leading-snug"><a href={`/${lang}/rfq/${urlKey(r)}`} className="hover:text-blue-700 hover:underline">{r.title}</a></h3>
       <div className="mt-1 text-xs text-slate-600">
         {r.buyer.name} · {countryName(r.buyer.country, lang)}
       </div>

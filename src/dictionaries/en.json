@@ -2493,28 +2493,43 @@
   },
   "seo": {
     "home": {
-      "title": "Global B2B wholesale marketplace: industry, trade, logistics",
-      "description": "YMY connects manufacturers, suppliers, buyers and carriers across borders: wholesale prices by volume, the full delivered price to your city with freight and duties, tenders, safe deals and freight search."
+      "title": "B2B wholesale marketplace: industry, trade, logistics",
+      "h1": "B2B wholesale marketplace for industrial goods and freight",
+      "description": "Manufacturers, suppliers, buyers and carriers from many countries. Volume prices, delivered price with freight and duties, tenders and safe deals."
     },
     "catalog": {
-      "title": "Wholesale catalog: industrial goods from manufacturers",
-      "description": "Wholesale goods from manufacturers and suppliers of many countries: metals, chemicals, machinery, building materials, energy, agro. Prices by volume, minimum order, stock, capacity and delivered price to your city."
+      "title": "Wholesale catalog of industrial goods from manufacturers",
+      "description": "Metals, chemicals, machinery, building materials, energy and agro wholesale. Prices by volume, minimum order, stock and delivered price to your city."
+    },
+    "category": {
+      "title": "{name} wholesale: prices from manufacturers and suppliers",
+      "description": "{count} offers in {name} from suppliers in {countries} countries. Prices by volume, minimum order and delivery cost to your city."
     },
     "suppliers": {
-      "title": "Manufacturers and suppliers",
+      "title": "Manufacturers and suppliers for wholesale buying",
       "description": "Verified manufacturers, distributors and trading companies with ratings from completed deals, terms of work, payment methods and delivery regions."
     },
     "brands": {
-      "title": "Brands",
-      "description": "Brands of goods sold wholesale on YMY, with their manufacturers and prices."
+      "title": "Brands of industrial goods wholesale",
+      "description": "Brands sold wholesale on YMY: manufacturers, range and wholesale prices by volume with delivery cost."
+    },
+    "brand": {
+      "title": "{name}: brand products wholesale",
+      "description": "{count} {name} products wholesale from suppliers on YMY. Prices by volume, minimum order and delivered price to your city."
     },
     "rfq": {
-      "title": "Tenders and purchase requests",
+      "title": "Purchase tenders and wholesale requests",
       "description": "Open purchase tenders and reverse auctions: buyers post volume and destination, suppliers offer price, Incoterms, delivery and payment terms."
     },
     "logistics": {
-      "title": "Freight routes and free capacity",
-      "description": "Routes and free space from shipping lines, rail operators, airlines, trucking companies, ports and terminals; hot trips and space booking."
+      "title": "Freight routes and free capacity from carriers",
+      "description": "Routes and free space from shipping lines, rail operators, airlines, trucking companies, ports and terminals: hot trips and space booking."
+    },
+    "offer": {
+      "title": "Freight {from} — {to}: {mode}, {price} per {unit}",
+      "lead": "{carrier}: {mode}, {cap} {unit} free, {days} days in transit.",
+      "departs": "Departs {date}.",
+      "tail": "Book the space online and pay through the platform."
     },
     "freight": {
       "title": "Freight search: compare sea, rail, road and air",
@@ -2522,49 +2537,54 @@
     },
     "exchanges": {
       "title": "World commodity prices",
-      "description": "World exchange and benchmark prices of commodities compared with sellers' prices on YMY."
+      "description": "World exchange and benchmark commodity prices compared with sellers' prices on YMY: metals, energy, fertilizers and agro."
     },
     "blog": {
-      "title": "News and articles",
-      "description": "News of the marketplace and articles on wholesale, cross-border trade, logistics, customs and trade finance."
+      "title": "Articles on wholesale buying, foreign trade and logistics",
+      "description": "Articles on wholesale trade, import and export, logistics, customs and trade finance, and news of the YMY marketplace."
     },
     "faq": {
-      "title": "Questions and answers",
-      "description": "Answers about buying and selling on YMY: registration, verification, safe deal, delivery, customs duties, commission and tenders."
+      "title": "Questions and answers on buying and selling wholesale",
+      "description": "Answers about YMY: registration, company verification, safe deal, delivery, customs duties, commission and tenders."
     },
     "hits": {
-      "title": "Best sellers",
-      "description": "Most ordered wholesale goods on YMY."
+      "title": "Best sellers: most ordered wholesale goods",
+      "description": "Wholesale goods ordered most often on YMY: prices by volume, minimum order and delivered price to your city."
     },
     "novelties": {
-      "title": "New arrivals",
-      "description": "New wholesale goods from manufacturers and suppliers on YMY."
+      "title": "New in the wholesale catalog",
+      "description": "New goods from manufacturers and suppliers on YMY: prices by volume, minimum order, stock and delivery cost to your city."
     },
     "promos": {
-      "title": "Promotions and discounts",
-      "description": "Wholesale goods on promotion with discounts from manufacturers and suppliers."
+      "title": "Wholesale promotions and discounts",
+      "description": "Wholesale goods on discount from manufacturers and suppliers: promotion dates, prices by volume and delivered price to your city."
     },
     "developers": {
       "title": "API and MCP for developers and AI agents",
-      "description": "Open REST API, OpenAPI 3.1 description, webhooks and an MCP server for AI agents: search goods, delivered prices, tenders and orders with company keys and limits."
+      "description": "Open REST API, OpenAPI 3.1, webhooks and an MCP server for AI agents: search goods, delivered prices, tenders and orders with company keys and limits."
     },
     "assistant": {
       "title": "AI purchasing assistant",
-      "description": "Describe what you need in plain words — product, volume, city, date — and get offers from all suppliers ranked by full delivered price, with a ready tender draft."
-    },
-    "product": {
-      "title": "{name}: wholesale price from {price}",
-      "description": "{name} wholesale from {supplier}, {country}. Price from {price} per {unit}, minimum order {moq} {unit}, {incoterms}. Delivered price to your city with freight and duties."
+      "description": "Describe what you need in plain words: product, volume, city, date. Get offers from all suppliers ranked by delivered price and a ready tender draft."
     },
     "company": {
       "title": "{name}: {type}, {country}",
-      "description": "{name} — {type} from {country}{city}. {products} products wholesale{verified}. Terms of work, prices, delivery and reviews on YMY."
+      "description": "{Type} from {country}{city}: {products} products wholesale{verified}. Terms of work, payment methods, delivery and buyer reviews."
     },
     "tender": {
       "title": "Tender: {title}, {qty} {unit} to {dest}",
-      "description": "Purchase tender: {title}, {qty} {unit}, delivery to {dest}. Open until {closes}. Suppliers send price, Incoterms, delivery and payment terms."
+      "description": "Purchase of {qty} {unit} delivered to {dest}, offers until {closes}. Suppliers send price, Incoterms, delivery and payment terms."
     },
-    "verified": ", verified by the platform"
+    "verified": ", verified by the platform",
+    "product": {
+      "title": "{name} wholesale — {price} per {unit}",
+      "supplier": "Supplier {supplier}, {country}, {incoterms}.",
+      "range": "Orders from {moq} {unit}, {low}–{high} per {unit} depending on volume.",
+      "single": "Orders from {moq} {unit} at {price} per {unit}.",
+      "lead": "Ships in {days} days.",
+      "certs": "Certificates: {certs}.",
+      "tail": "Get the delivered price with freight and duties to your city."
+    }
   },
   "assistant": {
     "menu": "AI assistant",

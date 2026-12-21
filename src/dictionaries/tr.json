@@ -1951,5 +1951,100 @@
     "call": "Ara",
     "write": "Yaz",
     "privacy": "Göndererek, size yanıt vermek için bu bilgilerin işlenmesini kabul edersiniz."
+  },
+  "seo": {
+    "home": {
+      "title": "B2B toptan pazaryeri: sanayi, ticaret, lojistik",
+      "h1": "Sanayi ürünleri ve navlun için B2B toptan pazaryeri",
+      "description": "Birçok ülkeden üreticiler, tedarikçiler, alıcılar ve taşıyıcılar. Miktara göre fiyat, şehrinize navlun ve gümrük dahil teslim fiyatı, ihaleler ve güvenli ödeme."
+    },
+    "catalog": {
+      "title": "Üreticilerden sanayi ürünleri toptan kataloğu",
+      "description": "Metal, kimya, makine, yapı malzemesi, enerji ve tarım ürünleri toptan. Miktara göre fiyat, minimum sipariş, stok ve şehrinize teslim fiyatı."
+    },
+    "category": {
+      "title": "{name} toptan: üretici ve tedarikçi fiyatları",
+      "description": "{countries} ülkeden tedarikçilerin {name} kategorisinde {count} teklifi. Miktara göre fiyat, minimum sipariş ve şehrinize teslimat maliyeti."
+    },
+    "suppliers": {
+      "title": "Toptan alım için üreticiler ve tedarikçiler",
+      "description": "Tamamlanan işlemlere göre puanlanan doğrulanmış üreticiler, distribütörler ve ticaret şirketleri: çalışma koşulları, ödeme yöntemleri ve teslimat bölgeleri."
+    },
+    "brands": {
+      "title": "Toptan sanayi ürünü markaları",
+      "description": "YMY'de toptan satılan markalar: üreticiler, ürün yelpazesi ve teslimat maliyetiyle miktara göre fiyatlar."
+    },
+    "brand": {
+      "title": "{name}: marka ürünleri toptan",
+      "description": "YMY tedarikçilerinden toptan {count} {name} ürünü. Miktara göre fiyat, minimum sipariş ve şehrinize teslim fiyatı."
+    },
+    "rfq": {
+      "title": "Satın alma ihaleleri ve toptan talepler",
+      "description": "Açık satın alma ihaleleri ve ters açık artırmalar: alıcı miktar ve varış yerini yazar, tedarikçiler fiyat, Incoterms, teslimat ve ödeme koşullarını sunar."
+    },
+    "logistics": {
+      "title": "Navlun rotaları ve taşıyıcıların boş kapasitesi",
+      "description": "Deniz hatları, demiryolu operatörleri, havayolları, kara taşıyıcıları, limanlar ve terminallerin rotaları ve boş yerleri: son dakika seferleri ve rezervasyon."
+    },
+    "offer": {
+      "title": "{from} — {to} taşıma: {mode}, {unit} başına {price}",
+      "lead": "{carrier}: {mode}, {cap} {unit} boş, {days} gün yolda.",
+      "departs": "Kalkış {date}.",
+      "tail": "Yeri çevrimiçi ayırtın, ödeme platform üzerinden."
+    },
+    "freight": {
+      "title": "Navlun arama: deniz, demiryolu, kara ve hava",
+      "description": "Kapıdan kapıya teslimat seçeneklerini fiyat ve süreye göre karşılaştırın: deniz, demiryolu, kara, hava ve aktarmalı çok modlu rotalar."
+    },
+    "exchanges": {
+      "title": "Dünya emtia fiyatları",
+      "description": "Dünya borsa ve referans emtia fiyatları ile YMY satıcı fiyatlarının karşılaştırması: metaller, enerji, gübre ve tarım."
+    },
+    "blog": {
+      "title": "Toptan alım, dış ticaret ve lojistik üzerine makaleler",
+      "description": "Toptan ticaret, ithalat ve ihracat, lojistik, gümrük ve ticaret finansmanı üzerine makaleler ve YMY pazaryeri haberleri."
+    },
+    "faq": {
+      "title": "Toptan alım ve satım hakkında sorular ve cevaplar",
+      "description": "YMY hakkında cevaplar: kayıt, şirket doğrulama, güvenli işlem, teslimat, gümrük vergileri, komisyon ve ihaleler."
+    },
+    "hits": {
+      "title": "Çok satanlar: en çok sipariş edilen toptan ürünler",
+      "description": "YMY'de en sık sipariş edilen toptan ürünler: miktara göre fiyat, minimum sipariş ve şehrinize teslim fiyatı."
+    },
+    "novelties": {
+      "title": "Toptan katalogda yeni ürünler",
+      "description": "YMY'de üretici ve tedarikçilerin yeni ürünleri: miktara göre fiyat, minimum sipariş, stok ve teslimat maliyeti."
+    },
+    "promos": {
+      "title": "Toptan kampanyalar ve indirimler",
+      "description": "Üretici ve tedarikçilerden indirimli toptan ürünler: kampanya süresi, miktara göre fiyat ve şehrinize teslim fiyatı."
+    },
+    "developers": {
+      "title": "Geliştiriciler ve yapay zekâ ajanları için API ve MCP",
+      "description": "Açık REST API, OpenAPI 3.1, webhook'lar ve yapay zekâ ajanları için MCP sunucusu: ürün arama, teslim fiyatları, ihaleler ve siparişler, anahtar ve limitlerle."
+    },
+    "assistant": {
+      "title": "Yapay zekâ satın alma asistanı",
+      "description": "İhtiyacınızı kendi sözlerinizle yazın: ürün, miktar, şehir, tarih. Tüm tedarikçilerin tekliflerini teslim fiyatına göre ve hazır bir ihale taslağını alın."
+    },
+    "company": {
+      "title": "{name}: {type}, {country}",
+      "description": "{country}{city} merkezli {type}: toptan {products} ürün{verified}. Çalışma koşulları, ödeme yöntemleri, teslimat ve alıcı yorumları."
+    },
+    "tender": {
+      "title": "İhale: {title}, {qty} {unit}, {dest}",
+      "description": "{dest} teslimli {qty} {unit} alımı, teklifler {closes} tarihine kadar. Tedarikçiler fiyat, Incoterms, teslimat ve ödeme koşullarını sunar."
+    },
+    "verified": ", platform tarafından doğrulandı",
+    "product": {
+      "title": "{name} toptan — {unit} başına {price}",
+      "supplier": "Tedarikçi {supplier}, {country}, {incoterms}.",
+      "range": "En az {moq} {unit}, miktara göre {unit} başına {low}–{high}.",
+      "single": "En az {moq} {unit}, {unit} başına {price}.",
+      "lead": "{days} günde sevkiyat.",
+      "certs": "Sertifikalar: {certs}.",
+      "tail": "Şehrinize navlun ve gümrük dahil teslim fiyatını hesaplayın."
+    }
   }
 }

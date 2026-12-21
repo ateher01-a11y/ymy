@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { pingIndexNow } from "@/lib/indexnow";
 import { Prisma } from "@prisma/client";
-import { randomBytes } from "node:crypto";
+import { productSlug } from "@/lib/slug";
 import { ApiError, authenticate, handle, invalid, page, readJson } from "@/lib/api/auth";
 import { productOut } from "@/lib/api/serialize";
 import { db } from "@/lib/db";
@@ -59,7 +59,7 @@ export const POST = handle(async (request: Request) => {
       await tx.priceTier.deleteMany({ where: { productId: existing.id } });
       return tx.product.update({ where: { id: existing.id }, data: { ...data, priceTiers: { create: tiers } }, include: { priceTiers: true, category: true } });
     }
-    const slug = `${d.sku.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 50) || "item"}-${randomBytes(3).toString("hex")}`;
+    const slug = productSlug(data.name);
     return tx.product.create({ data: { ...data, sku: d.sku, slug, companyId: me.companyId, priceTiers: { create: tiers } }, include: { priceTiers: true, category: true } });
   });
   if (saved.published) after(() => pingIndexNow([`/products/${saved.slug}`]));

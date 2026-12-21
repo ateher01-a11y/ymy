@@ -1,3 +1,4 @@
+import { privateMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -6,6 +7,8 @@ import { CrmNav } from "@/components/crm-ui";
 import { db } from "@/lib/db";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { requireCompany } from "@/lib/seller";
+
+export const generateMetadata = privateMeta((d) => d.crm.tasks);
 
 export default async function TasksPage({ params }: PageProps<"/[lang]/crm/tasks">) {
   const { lang } = await params;

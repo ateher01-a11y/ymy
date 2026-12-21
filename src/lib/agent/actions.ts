@@ -1,3 +1,5 @@
+import { urlKey } from "@/lib/slug";
+import { entitySlug } from "@/lib/slug";
 import "server-only";
 /**
  * What an AI agent may do with money on behalf of a company, and the journal of what it did.
@@ -98,6 +100,7 @@ async function runCreateRfq(companyId: string, i: z.infer<typeof rfqInput>) {
   const rfq = await db.rfq.create({
     data: {
       buyerId: companyId,
+      slug: entitySlug(i.title),
       title: i.title,
       description: [i.description, i.deliverBy ? `Delivery by ${i.deliverBy}` : null].filter(Boolean).join("\n\n") || null,
       categoryId: category?.id,
@@ -114,7 +117,7 @@ async function runCreateRfq(companyId: string, i: z.infer<typeof rfqInput>) {
     },
     include: { category: true },
   });
-  return { rfq: rfqOut(rfq as Parameters<typeof rfqOut>[0]), url: `${siteBase()}/en/rfq/${rfq.id}` };
+  return { rfq: rfqOut(rfq as Parameters<typeof rfqOut>[0]), url: `${siteBase()}/en/rfq/${urlKey(rfq)}` };
 }
 
 // ---------- place_order ----------

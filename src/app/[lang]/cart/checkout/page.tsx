@@ -1,3 +1,4 @@
+import { privateMeta } from "@/lib/seo";
 import { supplyFor } from "@/lib/lot";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -9,6 +10,8 @@ import { getRates } from "@/lib/queries";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { PageTitle } from "@/components/site/blocks";
 import { CheckoutForm } from "@/components/checkout-form";
+
+export const generateMetadata = privateMeta((d) => d.cart.checkoutTitle);
 
 export default async function CheckoutPage({ params }: PageProps<"/[lang]/cart/checkout">) {
   const { lang } = await params;

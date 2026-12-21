@@ -1,9 +1,12 @@
+import { privateMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { RegisterForm } from "@/components/auth-forms";
 import { countryCodes, regSchemeByCountry } from "@/lib/countries";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
+
+export const generateMetadata = privateMeta((d) => d.auth.registerTitle);
 
 export default async function RegisterPage({ params }: PageProps<"/[lang]/register">) {
   const { lang } = await params;

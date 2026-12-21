@@ -1951,5 +1951,100 @@
     "call": "致电",
     "write": "写信",
     "privacy": "提交即表示您同意我们为答复您而处理这些信息。"
+  },
+  "seo": {
+    "home": {
+      "title": "B2B批发平台：工业、贸易、物流",
+      "h1": "工业品与货运B2B批发平台",
+      "description": "汇聚多国制造商、供应商、采购商和承运商。按量阶梯价，含运费和关税的到岸价，招标采购与安全交易。"
+    },
+    "catalog": {
+      "title": "工业品批发目录：直接对接制造商",
+      "description": "金属、化工、机械、建材、能源和农产品批发。按量阶梯价、起订量、库存及到您所在城市的到岸价。"
+    },
+    "category": {
+      "title": "{name}批发：制造商和供应商价格",
+      "description": "来自{countries}个国家供应商的{count}个{name}报价。按量阶梯价、起订量及到您所在城市的运费。"
+    },
+    "suppliers": {
+      "title": "批发采购的制造商和供应商",
+      "description": "经过验证的制造商、经销商和贸易公司，按成交评级，展示合作条件、付款方式和供货地区。"
+    },
+    "brands": {
+      "title": "工业品品牌批发",
+      "description": "在YMY批发销售的品牌：制造商、产品范围以及含运费的按量价格。"
+    },
+    "brand": {
+      "title": "{name}：品牌产品批发",
+      "description": "YMY供应商提供的{count}个{name}批发产品。按量阶梯价、起订量及到您所在城市的到岸价。"
+    },
+    "rfq": {
+      "title": "采购招标与批发询价",
+      "description": "公开采购招标和反向拍卖：采购商发布数量和目的地，供应商报出价格、贸易术语、交货和付款条件。"
+    },
+    "logistics": {
+      "title": "货运线路与承运商空余舱位",
+      "description": "船公司、铁路运营商、航空公司、卡车运输商、港口和码头的线路与空余舱位：特价班次和舱位预订。"
+    },
+    "offer": {
+      "title": "{from} — {to}运输：{mode}，每{unit} {price}",
+      "lead": "{carrier}：{mode}，空余{cap} {unit}，运输{days}天。",
+      "departs": "{date}出发。",
+      "tail": "在线预订舱位，通过平台付款。"
+    },
+    "freight": {
+      "title": "货运搜索：海运、铁路、公路和空运",
+      "description": "按价格和时效比较门到门运输方案：海运、铁路、公路、空运及含中转的多式联运。"
+    },
+    "exchanges": {
+      "title": "全球大宗商品价格",
+      "description": "全球交易所和基准大宗商品价格与YMY卖家价格对比：金属、能源、化肥和农产品。"
+    },
+    "blog": {
+      "title": "批发采购、外贸和物流文章",
+      "description": "关于批发贸易、进出口、物流、海关和贸易融资的文章，以及YMY平台新闻。"
+    },
+    "faq": {
+      "title": "批发买卖常见问题",
+      "description": "关于YMY的解答：注册、企业认证、安全交易、交货、关税、佣金和招标。"
+    },
+    "hits": {
+      "title": "热销：订购最多的批发商品",
+      "description": "YMY上订购最多的批发商品：按量价格、起订量及到您所在城市的到岸价。"
+    },
+    "novelties": {
+      "title": "批发目录新品",
+      "description": "YMY上制造商和供应商的新品：按量价格、起订量、库存及运费。"
+    },
+    "promos": {
+      "title": "批发促销与折扣",
+      "description": "制造商和供应商的折扣批发商品：促销期限、按量价格及到您所在城市的到岸价。"
+    },
+    "developers": {
+      "title": "面向开发者和AI代理的API与MCP",
+      "description": "开放REST API、OpenAPI 3.1、Webhook和面向AI代理的MCP服务器：商品搜索、到岸价、招标和订单，支持密钥和限额。"
+    },
+    "assistant": {
+      "title": "AI采购助手",
+      "description": "用自己的话描述需求：商品、数量、城市、日期。获取所有供应商按到岸价排序的报价和招标草稿。"
+    },
+    "company": {
+      "title": "{name}：{type}，{country}",
+      "description": "{country}{city}的{type}：{products}种批发商品{verified}。合作条件、付款方式、交货和买家评价。"
+    },
+    "tender": {
+      "title": "招标：{title}，{qty} {unit}，{dest}",
+      "description": "采购{qty} {unit}，交货至{dest}，报价截止{closes}。供应商报出价格、贸易术语、交货和付款条件。"
+    },
+    "verified": "，已通过平台认证",
+    "product": {
+      "title": "{name} 批发 — 每{unit} {price}",
+      "supplier": "供应商 {supplier}，{country}，{incoterms}。",
+      "range": "起订量 {moq} {unit}，按数量每{unit} {low}–{high}。",
+      "single": "起订量 {moq} {unit}，每{unit} {price}。",
+      "lead": "{days} 天内发货。",
+      "certs": "证书：{certs}。",
+      "tail": "计算含运费和关税到您所在城市的到岸价。"
+    }
   }
 }

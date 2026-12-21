@@ -17,23 +17,43 @@ export function languageAlternates(path: string) {
   return { ...Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])), "x-default": `/en${path}` };
 }
 
-/** Plain text for meta descriptions: no line breaks, at most ~160 characters, cut on a word. */
+/**
+ * Plain text for meta descriptions: no line breaks, at most ~160 characters. A long text ends on its last whole sentence
+ * (or on a whole word when the first sentence is already too long), never with "…": search engines show a cut snippet as broken.
+ */
 export function clip(text: string | null | undefined, max = 160) {
   const s = (text ?? "").replace(/\s+/g, " ").trim();
   if (s.length <= max) return s;
-  return `${s.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
+  const head = s.slice(0, max + 1);
+  const end = Math.max(...[". ", "! ", "? ", "。", "؟ "].map((m) => head.lastIndexOf(m)));
+  if (end >= max * 0.5) return head.slice(0, end + 1).trim();
+  return head.slice(0, max).replace(/\s+\S*$/, "").replace(/[\s,;:(–—-]+$/, "");
 }
 
-export function pageMeta(o: { lang: Locale; path: string; title: string; description?: string; images?: string[]; type?: "website" | "article"; noindex?: boolean; absoluteTitle?: boolean }): Metadata {
+/** A description from sentences: adds them in order while the text stays within `max`, skipping one that doesn't fit. */
+export function sentences(parts: (string | null | undefined | false)[], max = 160) {
+  let out = "";
+  for (const part of parts) {
+    if (!part) continue;
+    const next = out ? `${out} ${part}` : part;
+    if (next.length <= max) out = next;
+  }
+  return out;
+}
+
+export function pageMeta(o: { lang: Locale; path: string; title: string; description?: string; images?: string[]; type?: "website" | "article" | "product"; noindex?: boolean; absoluteTitle?: boolean }): Metadata {
   const url = `/${o.lang}${o.path}`;
   const description = clip(o.description);
-  const images = (o.images ?? []).filter(Boolean).slice(0, 4);
+  // Every page gets a share picture: its own, else the site card drawn by app/[lang]/opengraph-image.
+  const own = (o.images ?? []).filter(Boolean).slice(0, 4);
+  const images = own.length ? own : [`/${o.lang}/opengraph-image`];
   return {
     title: o.absoluteTitle ? { absolute: o.title } : o.title,
     description: description || undefined,
     alternates: { canonical: url, languages: languageAlternates(o.path), types: { "text/markdown": `/md${url}` } },
     openGraph: {
-      type: o.type ?? "website",
+      // Next.js has no og:type "product": product pages add it in products/[slug]/layout.tsx.
+      ...(o.type === "product" ? {} : { type: o.type ?? "website" }),
       siteName: site.brand,
       title: o.title,
       description: description || undefined,
@@ -54,5 +74,14 @@ export function sectionMeta(path: string, pick: (d: Dictionary) => { title: stri
     if (!hasLocale(lang)) return {};
     const m = pick(await getDictionary(lang));
     return pageMeta({ lang, path, ...m });
+  };
+}
+
+/** generateMetadata for a private or service page (cart, sign-in, forms, chats): its own title, kept out of search results. */
+export function privateMeta(pick: (d: Dictionary) => string) {
+  return async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+    const { lang } = await params;
+    if (!hasLocale(lang)) return {};
+    return { title: pick(await getDictionary(lang)), robots: { index: false, follow: true } };
   };
 }

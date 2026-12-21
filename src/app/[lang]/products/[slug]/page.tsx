@@ -1,3 +1,5 @@
+import { slugBase } from "@/lib/slug";
+import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import { ContactButton } from "@/components/contact-button";
 import { SeenTracker } from "@/components/seen-tracker";
@@ -23,7 +25,8 @@ import { WorldPriceBox } from "@/components/site/world-price";
 import { parseWant, toProductUnits } from "@/lib/lot";
 import { CapacityRows, CountryProduction } from "@/components/site/production";
 import type { Metadata } from "next";
-import { clip, pageMeta } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import { productImages, productSeo } from "@/lib/product-seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, productLd } from "@/lib/structured-data";
 
@@ -32,12 +35,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/products/[
   if (!hasLocale(lang)) return {};
   const [dict, p] = await Promise.all([getDictionary(lang), getProductBySlug(decodeURIComponent(slug))]);
   if (!p || !p.published) return { robots: { index: false } };
-  const low = p.priceTiers.length ? Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p))) : null;
-  const fill = (s: string) =>
-    s.replaceAll("{name}", t(p.name, lang)).replaceAll("{price}", low != null ? formatMoney(low, p.currency, lang) : "—").replaceAll("{supplier}", p.company.name)
-      .replaceAll("{country}", countryName(p.originCountry, lang)).replaceAll("{unit}", unitLabel(p.unit, dict)).replaceAll("{moq}", formatNumber(p.moq, lang)).replaceAll("{incoterms}", [...new Set(p.priceTiers.map((x) => x.incoterm))].join("/"));
-  const own = clip(t(p.description, lang), 90);
-  return pageMeta({ lang, path: `/products/${p.slug}`, title: fill(dict.seo.product.title), description: `${fill(dict.seo.product.description)}${own ? ` ${own}` : ""}`, images: p.images });
+  const m = productSeo(p, lang, dict);
+  return pageMeta({ lang, path: `/products/${p.slug}`, title: m.title, absoluteTitle: m.title.length > 60, description: m.description, images: productImages(p, lang), type: "product" });
 }
 
 type Params = PageProps<"/[lang]/products/[slug]">["params"];
@@ -88,12 +87,20 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
   return (
     <div className="space-y-10">
       {p.published && (
-        <JsonLd data={[productLd(p, lang, reviews), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: dict.catalog.title, url: `/${lang}/catalog` }, { name: t(p.category.name, lang), url: `/${lang}/catalog?category=${p.category.slug}` }, { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` }])]} />
+        <>
+          {/* og:type "product" as property= (the browser moves it into <head>); ./layout.tsx puts a name= copy into the first HTML. */}
+          <meta property="og:type" content="product" />
+          {p.priceTiers[0] && <meta property="product:price:amount" content={String(applyPromo(Number(p.priceTiers[0].price), p))} />}
+          {p.priceTiers[0] && <meta property="product:price:currency" content={p.currency} />}
+        </>
+      )}
+      {p.published && (
+        <JsonLd data={[productLd({ ...p, images: productImages(p, lang, true) }, lang, reviews), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: dict.catalog.title, url: `/${lang}/catalog` }, { name: t(p.category.name, lang), url: `/${lang}/catalog/${p.category.slug}` }, { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` }])]} />
       )}
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> /{" "}
         <Link href={`/${lang}/catalog`} className="hover:underline">{dict.catalog.title}</Link> /{" "}
-        <Link href={`/${lang}/catalog?category=${p.category.slug}`} className="hover:underline">{t(p.category.name, lang)}</Link>
+        <Link href={`/${lang}/catalog/${p.category.slug}`} className="hover:underline">{t(p.category.name, lang)}</Link>
       </nav>
       {!p.published && <p className="bg-amber-50 px-3 py-2 text-sm text-amber-800">{d.draft}</p>}
       {sp.request === "ok" && <p className="border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{x.requestSent}</p>}
@@ -103,7 +110,8 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
         <div>
           <div className="relative flex aspect-square items-center justify-center border border-line bg-white p-6">
             {promo && <span className="absolute start-0 top-0 bg-ymyred px-3 py-1 text-lg font-bold text-white" data-testid="promo-badge">−{p.promoPercent}%</span>}
-            {p.images[0] ? <img src={p.images[0]} alt={t(p.name, lang)} className="max-h-full max-w-full object-contain" /> : <span className="text-[120px]">{p.category.icon ?? "📦"}</span>}
+            {/* No photo yet: the generated product card (name, price, supplier) instead of a category emoji. */}
+            <img src={p.images[0] ?? `/${lang}/products/${p.slug}/card?f=sq`} alt={t(p.name, lang)} className="max-h-full max-w-full object-contain" />
           </div>
           {p.images.length > 1 && (
             <div className="mt-3 flex gap-2">
@@ -118,7 +126,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
             {best && <span className="mb-2 inline-flex items-center gap-1.5 bg-emerald-600 px-2.5 py-1 text-xs font-bold tracking-wide text-white" data-testid="best-price"><img src="/img/bestprice.png" alt="" className="h-4 w-4" />{x.bestPrice}</span>}
             <h1 className="text-[30px] leading-tight text-black">{t(p.name, lang)}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted">
-              {p.brand && <Link href={`/${lang}/brands/${encodeURIComponent(p.brand)}`} className="hover:text-brand">{p.brand}</Link>}
+              {p.brand && <Link href={`/${lang}/brands/${slugBase(p.brand)}`} className="hover:text-brand">{p.brand}</Link>}
               <span>{flag(p.originCountry)} {countryName(p.originCountry, lang)}</span>
               {p.sku && <span>{x.sku}: {p.sku}</span>}
               <a href="#reviews" className="hover:text-brand"><Stars value={avg} /> {x.reviewsCount.replace("{n}", String(reviews.length))}</a>
@@ -127,7 +135,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
 
           <div className="flex flex-wrap items-center gap-3 border border-line bg-tile-light px-4 py-3 text-sm">
             <span className="text-muted">{dict.site.card.supplier}:</span>
-            <Link href={`/${lang}/companies/${p.company.id}`} className="font-bold text-navy hover:underline">{p.company.name}</Link>
+            <Link href={`/${lang}/companies/${urlKey(p.company)}`} className="font-bold text-navy hover:underline">{p.company.name}</Link>
             {p.company.verified && <VerifiedBadge label={dict.catalog.verified} />}
             <span className="text-muted">{flag(p.company.country)} {countryName(p.company.country, lang)}</span>
             {p.company.rating && <span><Stars value={Number(p.company.rating)} size="text-sm" /></span>}
@@ -253,7 +261,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
       </Suspense>
 
       <section id="supplier" className="scroll-mt-4">
-        <Zagolovok title={x.tabs.supplier} href={`/${lang}/companies/${p.company.id}`} linkLabel={x.supplierPage} />
+        <Zagolovok title={x.tabs.supplier} href={`/${lang}/companies/${urlKey(p.company)}`} linkLabel={x.supplierPage} />
         <div className="grid gap-6 border border-line p-5 md:grid-cols-[1fr_2fr]">
           <div className="text-sm">
             <div className="text-lg font-bold text-navy">{p.company.name}</div>
@@ -286,7 +294,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
 
       {similar.length > 0 && (
         <section data-testid="similar">
-          <Zagolovok title={dict.production.analogs} href={p.hsCode ? `/${lang}/catalog?hs=${p.hsCode}` : `/${lang}/catalog?category=${p.category.slug}`} linkLabel={dict.site.showAll} />
+          <Zagolovok title={dict.production.analogs} href={p.hsCode ? `/${lang}/catalog?hs=${p.hsCode}` : `/${lang}/catalog/${p.category.slug}`} linkLabel={dict.site.showAll} />
           <TileRow>{similar.map((q) => <ProductTile key={q.id} p={q} lang={lang} dict={dict} fav={favs.has(q.id)} />)}</TileRow>
         </section>
       )}

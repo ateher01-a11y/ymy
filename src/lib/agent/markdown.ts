@@ -1,4 +1,5 @@
 import "server-only";
+import { urlKey } from "@/lib/slug";
 /**
  * Plain Markdown versions of the portal for AI: llms.txt (map of the site), llms-full.txt (catalog digest)
  * and /md/{lang}/… copies of product, supplier, tender and catalog pages — no menus or scripts, facts first,
@@ -61,10 +62,10 @@ Buyer and seller guides on petroleum products, industrial goods, trade and logis
 ${(await blogIndexMd()) || "- [Blog](" + base + "/en/blog)"}
 
 ## Catalog categories
-${cats.map((c) => `- [${t(c.name, "en")}](${base}/md/en/catalog?category=${c.slug}): ${c._count.products} products (${t(c.name, "ru")})`).join("\n")}
+${cats.map((c) => `- [${t(c.name, "en")}](${base}/md/en/catalog/${c.slug}): ${c._count.products} products (${t(c.name, "ru")})`).join("\n")}
 
 ## Suppliers
-${suppliers.map((c) => `- [${c.name}](${base}/md/en/companies/${c.id}): ${c.type.toLowerCase()}, ${countryName(c.country, "en")}${c.verified ? ", verified" : ""}`).join("\n")}
+${suppliers.map((c) => `- [${c.name}](${base}/md/en/companies/${urlKey(c)}): ${c.type.toLowerCase()}, ${countryName(c.country, "en")}${c.verified ? ", verified" : ""}`).join("\n")}
 
 ## Optional
 - Pages in Markdown: add /md before any product, supplier, tender or catalog URL, e.g. ${base}/md/en/catalog, or send "Accept: text/markdown".
@@ -102,7 +103,7 @@ export async function productMd(slug: string, lang: Locale, o: { city?: string |
   const attrs = Array.isArray(p.attributes) ? (p.attributes as { key: string; value: string }[]) : [];
   let md = `# ${t(p.name, lang)}\n\n`;
   md += `${t(p.description, lang) || ""}\n\n`;
-  md += line("Supplier", `[${p.company.name}](${base}/md/${lang}/companies/${p.company.id}) — ${countryName(p.company.country, lang)}${p.company.city ? `, ${p.company.city}` : ""}${p.company.verified ? " (verified)" : ""}${p.company.rating ? `, rating ${Number(p.company.rating)}/5` : ""}`);
+  md += line("Supplier", `[${p.company.name}](${base}/md/${lang}/companies/${urlKey(p.company)}) — ${countryName(p.company.country, lang)}${p.company.city ? `, ${p.company.city}` : ""}${p.company.verified ? " (verified)" : ""}${p.company.rating ? `, rating ${Number(p.company.rating)}/5` : ""}`);
   md += line("Category", t(p.category.name, lang));
   md += line("Brand", p.brand);
   md += line("Country of origin", countryName(p.originCountry, lang));
@@ -130,7 +131,7 @@ export async function productMd(slug: string, lang: Locale, o: { city?: string |
 }
 
 export async function companyMd(id: string, lang: Locale) {
-  const c = await db.company.findFirst({ where: { id, blocked: false }, include: { products: { where: { published: true }, include: { priceTiers: { orderBy: { minQty: "asc" } } }, take: 200, orderBy: { updatedAt: "desc" } }, _count: { select: { products: { where: { published: true } } } } } });
+  const c = await db.company.findFirst({ where: { OR: [{ id }, { slug: id }], blocked: false }, include: { products: { where: { published: true }, include: { priceTiers: { orderBy: { minQty: "asc" } } }, take: 200, orderBy: { updatedAt: "desc" } }, _count: { select: { products: { where: { published: true } } } } } });
   if (!c) return null;
   const base = siteBase();
   let md = `# ${c.name}\n\n${t(c.description, lang) || ""}\n\n`;
@@ -143,18 +144,18 @@ export async function companyMd(id: string, lang: Locale) {
       return `- [${t(p.name, lang)}](${base}/md/${lang}/products/${p.slug}): ${low != null ? `from ${money(low, p.currency, lang)}/${p.unit}` : "price on request"}, MOQ ${n(p.moq, lang)} ${p.unit}`;
     }).join("\n")}`;
   }
-  return `${md}\n\nPage: ${base}/${lang}/companies/${c.id}\n`;
+  return `${md}\n\nPage: ${base}/${lang}/companies/${urlKey(c)}\n`;
 }
 
 export async function rfqMd(id: string, lang: Locale) {
-  const r = await db.rfq.findFirst({ where: { id, status: { not: "DRAFT" } }, include: { buyer: true, category: true, items: { orderBy: { sort: "asc" } }, _count: { select: { bids: true } } } });
+  const r = await db.rfq.findFirst({ where: { OR: [{ id }, { slug: id }], status: { not: "DRAFT" } }, include: { buyer: true, category: true, items: { orderBy: { sort: "asc" } }, _count: { select: { bids: true } } } });
   if (!r) return null;
   let md = `# Tender: ${r.title}\n\n${r.description ?? ""}\n\n`;
   md += line("Status", r.status) + line("Quantity", `${n(r.quantity, lang)} ${r.unit}`) + line("Delivery to", `${r.destination}, ${countryName(r.destCountry, lang)}`);
   md += line("Target price", r.targetPrice == null ? null : `${money(r.targetPrice, r.currency, lang)} per ${r.unit}`) + line("Format", r.format) + line("Incoterms", r.incoterms.join(", "));
   md += line("Closes", r.closesAt.toISOString().slice(0, 10)) + line("Offers so far", r._count.bids) + line("Only verified suppliers", r.verifiedOnly ? "yes" : "no") + line("Category", r.category ? t(r.category.name, lang) : null);
   if (r.items.length) md += `\n## Positions\n\n${r.items.map((i) => `- ${i.name}: ${n(i.quantity, lang)} ${i.unit}${i.description ? ` — ${i.description}` : ""}`).join("\n")}`;
-  return `${md}\n\nTo bid, a supplier signs in: ${siteBase()}/${lang}/rfq/${r.id}\n`;
+  return `${md}\n\nTo bid, a supplier signs in: ${siteBase()}/${lang}/rfq/${urlKey(r)}\n`;
 }
 
 export async function catalogMd(lang: Locale, category?: string | null) {
@@ -168,7 +169,7 @@ export async function catalogMd(lang: Locale, category?: string | null) {
     take: 300,
   });
   let md = `# ${cat ? t(cat.name, lang) : "Catalog"} — ${site.brand}\n\n`;
-  md += `Categories: ${cats.map((c) => `[${t(c.name, lang)}](${base}/md/${lang}/catalog?category=${c.slug})`).join(" · ")}\n\n`;
+  md += `Categories: ${cats.map((c) => `[${t(c.name, lang)}](${base}/md/${lang}/catalog/${c.slug})`).join(" · ")}\n\n`;
   md += `| Product | Price from | MOQ | Origin | Supplier |\n|---|---|---|---|---|\n`;
   md += rows.map((p) => {
     const low = p.priceTiers.length ? Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p))) : null;

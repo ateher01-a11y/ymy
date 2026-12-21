@@ -1,9 +1,12 @@
+import { privateMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { getFavorites } from "@/lib/cart";
 import { ProductTile, TileGrid } from "@/components/site/product-tile";
 import { EmptyNote, PageTitle } from "@/components/site/blocks";
+
+export const generateMetadata = privateMeta((d) => d.site.favorites);
 
 export default async function Favorites({ params }: PageProps<"/[lang]/favorites">) {
   const { lang } = await params;

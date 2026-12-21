@@ -1951,5 +1951,100 @@
     "call": "Llamar",
     "write": "Escribir",
     "privacy": "Al enviar, acepta que tratemos estos datos para responderle."
+  },
+  "seo": {
+    "home": {
+      "title": "Marketplace B2B mayorista: industria, comercio, logística",
+      "h1": "Marketplace B2B mayorista de bienes industriales y transporte",
+      "description": "Fabricantes, proveedores, compradores y transportistas de muchos países. Precios por volumen, precio con flete y aranceles, licitaciones y pago seguro."
+    },
+    "catalog": {
+      "title": "Catálogo mayorista de bienes industriales de fabricantes",
+      "description": "Metales, química, maquinaria, materiales de construcción, energía y agro al por mayor. Precios por volumen, pedido mínimo, stock y precio con entrega."
+    },
+    "category": {
+      "title": "{name} al por mayor: precios de fabricantes y proveedores",
+      "description": "{count} ofertas de {name} de proveedores de {countries} países. Precios por volumen, pedido mínimo y coste de entrega a su ciudad."
+    },
+    "suppliers": {
+      "title": "Fabricantes y proveedores para compras al por mayor",
+      "description": "Fabricantes, distribuidores y comercializadoras verificados con valoración por operaciones cerradas, condiciones, formas de pago y regiones de entrega."
+    },
+    "brands": {
+      "title": "Marcas de bienes industriales al por mayor",
+      "description": "Marcas que se venden al por mayor en YMY: fabricantes, surtido y precios por volumen con coste de entrega."
+    },
+    "brand": {
+      "title": "{name}: productos de la marca al por mayor",
+      "description": "{count} productos de {name} al por mayor de proveedores en YMY. Precios por volumen, pedido mínimo y precio con entrega a su ciudad."
+    },
+    "rfq": {
+      "title": "Licitaciones de compra y solicitudes mayoristas",
+      "description": "Licitaciones de compra y subastas inversas abiertas: el comprador indica volumen y destino, los proveedores ofrecen precio, Incoterms, plazos y pago."
+    },
+    "logistics": {
+      "title": "Rutas de carga y espacio libre de transportistas",
+      "description": "Rutas y espacio libre de navieras, operadores ferroviarios, aerolíneas, camiones, puertos y terminales: viajes de última hora y reserva de espacio."
+    },
+    "offer": {
+      "title": "Transporte {from} — {to}: {mode}, {price} por {unit}",
+      "lead": "{carrier}: {mode}, {cap} {unit} libres, {days} días de tránsito.",
+      "departs": "Salida {date}.",
+      "tail": "Reserve el espacio en línea y pague a través de la plataforma."
+    },
+    "freight": {
+      "title": "Búsqueda de transporte: mar, tren, camión y avión",
+      "description": "Compare opciones de entrega puerta a puerta por precio y plazo: marítimo, ferroviario, carretera, aéreo y rutas multimodales con transbordo."
+    },
+    "exchanges": {
+      "title": "Precios mundiales de materias primas",
+      "description": "Precios bursátiles y de referencia de materias primas frente a los precios de los vendedores en YMY: metales, energía, fertilizantes y agro."
+    },
+    "blog": {
+      "title": "Artículos sobre compras mayoristas, comercio exterior y logística",
+      "description": "Artículos sobre comercio mayorista, importación y exportación, logística, aduanas y financiación, y noticias del marketplace YMY."
+    },
+    "faq": {
+      "title": "Preguntas y respuestas sobre compra y venta al por mayor",
+      "description": "Respuestas sobre YMY: registro, verificación de empresa, operación segura, entrega, aranceles, comisión y licitaciones."
+    },
+    "hits": {
+      "title": "Más vendidos: los productos mayoristas más pedidos",
+      "description": "Productos mayoristas que más se piden en YMY: precios por volumen, pedido mínimo y precio con entrega a su ciudad."
+    },
+    "novelties": {
+      "title": "Novedades del catálogo mayorista",
+      "description": "Nuevos productos de fabricantes y proveedores en YMY: precios por volumen, pedido mínimo, stock y coste de entrega a su ciudad."
+    },
+    "promos": {
+      "title": "Ofertas y descuentos al por mayor",
+      "description": "Productos mayoristas con descuento de fabricantes y proveedores: plazo de la oferta, precios por volumen y precio con entrega a su ciudad."
+    },
+    "developers": {
+      "title": "API y MCP para desarrolladores y agentes de IA",
+      "description": "API REST abierta, OpenAPI 3.1, webhooks y servidor MCP para agentes de IA: búsqueda, precios con entrega, licitaciones y pedidos con claves y límites."
+    },
+    "assistant": {
+      "title": "Asistente de compras con IA",
+      "description": "Describa su compra con sus palabras: producto, volumen, ciudad, fecha. Reciba ofertas de todos los proveedores por precio con entrega."
+    },
+    "company": {
+      "title": "{name}: {type}, {country}",
+      "description": "{Type} de {country}{city}: {products} productos al por mayor{verified}. Condiciones, formas de pago, entrega y opiniones de compradores."
+    },
+    "tender": {
+      "title": "Licitación: {title}, {qty} {unit} a {dest}",
+      "description": "Compra de {qty} {unit} con entrega en {dest}, ofertas hasta {closes}. Los proveedores indican precio, Incoterms, plazos de entrega y pago."
+    },
+    "verified": ", verificada por la plataforma",
+    "product": {
+      "title": "{name} al por mayor — {price} por {unit}",
+      "supplier": "Proveedor {supplier}, {country}, {incoterms}.",
+      "range": "Pedidos desde {moq} {unit}, {low}–{high} por {unit} según volumen.",
+      "single": "Pedidos desde {moq} {unit} a {price} por {unit}.",
+      "lead": "Envío en {days} días.",
+      "certs": "Certificados: {certs}.",
+      "tail": "Calcule el precio con flete y aranceles hasta su ciudad."
+    }
   }
 }

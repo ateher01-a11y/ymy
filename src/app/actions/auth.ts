@@ -1,4 +1,5 @@
 "use server";
+import { entitySlug } from "@/lib/slug";
 
 import { redirect } from "next/navigation";
 import { adoptGuest } from "@/lib/cart";
@@ -45,7 +46,7 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
 
   const user = await db.$transaction(async (tx) => {
     const company = await tx.company.create({
-      data: { type: d.companyType, name: d.companyName, country: d.country, city: d.city || null, regNumber: d.regNumber || null },
+      data: { slug: entitySlug(d.companyName), type: d.companyType, name: d.companyName, country: d.country, city: d.city || null, regNumber: d.regNumber || null },
     });
     return tx.user.create({
       data: {

@@ -1,3 +1,4 @@
+import { privateMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CARRIER_TYPES } from "@/lib/roles";
@@ -5,6 +6,8 @@ import { OfferForm } from "@/components/logistics-forms";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { formOptions, requireCompany } from "@/lib/seller";
 import { site } from "@/config/site";
+
+export const generateMetadata = privateMeta((d) => d.logisticsForm.title);
 
 export default async function NewOfferPage({ params }: PageProps<"/[lang]/logistics/new">) {
   const { lang } = await params;

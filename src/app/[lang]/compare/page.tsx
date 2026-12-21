@@ -1,3 +1,4 @@
+import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Fragment, Suspense } from "react";
@@ -66,7 +67,7 @@ async function Compare({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           {row(t.price, (p, i) => prices[i] != null ? <b>{formatMoney(prices[i]!, p.currency, lang)} / {p.unit}</b> : null)}
           {row(pc.moq, (p) => `${formatNumber(p.moq, lang)} ${p.unit}`)}
           {row(t.tiers, (p) => p.priceTiers.length > 1 ? p.priceTiers.map((x) => `≥${formatNumber(x.minQty, lang)}: ${formatMoney(x.price, p.currency, lang)}`).join(" · ") : null)}
-          {row(t.supplier, (p) => <span className="flex flex-wrap items-center gap-1"><Link href={`/${lang}/companies/${p.company.id}`} className="hover:underline">{p.company.name}</Link><LevelBadge c={p.company} dict={dict} /></span>)}
+          {row(t.supplier, (p) => <span className="flex flex-wrap items-center gap-1"><Link href={`/${lang}/companies/${urlKey(p.company)}`} className="hover:underline">{p.company.name}</Link><LevelBadge c={p.company} dict={dict} /></span>)}
           {row(t.origin, (p) => countryName(p.originCountry, lang))}
           {row(pc.lead, (p) => p.leadTimeDays != null ? `${p.leadTimeDays} ${pc.days}` : null)}
           {row(t.stock, (p) => p.stock != null ? `${formatNumber(p.stock, lang)} ${p.unit}` : null)}
