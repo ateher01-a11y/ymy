@@ -151,6 +151,8 @@ model Company {
   dealsDone   Int         @default(0)
   // Set by platform staff: hides the company and signs its users out.
   blocked     Boolean     @default(false)
+  // Invented demo company (seed data): hidden from visitors when Admin → Settings → "Demo data" is off.
+  demo        Boolean     @default(false)
 
   // Supplier's conditions of work, shown on its page (the old site's supplier card).
   paymentMethods   String[] // SAFE_DEAL, BANK_TRANSFER, LC, DEFERRED, CARD_ON_DELIVERY, CASH
@@ -232,11 +234,25 @@ model User {
   createdAt     DateTime      @default(now())
   memberships   Membership[]
   sessions      Session[]
+  passwordResets PasswordReset[]
   dealEvents    DealEvent[]
   dealMessages  DealMessage[]
   crmManaged    CrmContact[]  @relation("CrmManager")
   crmActivities CrmActivity[] @relation("CrmActivityUser")
   crmTasks      CrmTask[]     @relation("CrmTaskAssignee")
+}
+
+// "Forgot password": a one-time link by e-mail; the database stores only the token's SHA-256 hash.
+model PasswordReset {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 // Database sessions: the browser cookie holds a random token, the database stores only its SHA-256 hash.

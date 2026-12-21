@@ -14,7 +14,7 @@ const s = (fd: FormData, k: string, max = 120) => String(fd.get(k) ?? "").trim()
 export async function saveContacts(fd: FormData) {
   const lang = langOf(fd);
   await requireAdmin(lang);
-  const v = { phone: s(fd, "phone", 40), email: s(fd, "email"), telegram: s(fd, "telegram"), whatsapp: s(fd, "whatsapp", 40), hours: s(fd, "hours") };
+  const v = { phone: s(fd, "phone", 40), email: s(fd, "email"), telegram: s(fd, "telegram"), whatsapp: s(fd, "whatsapp", 40), hours: s(fd, "hours"), requisites: s(fd, "requisites", 2000) };
   await setSetting("contacts", JSON.stringify(Object.fromEntries(Object.entries(v).filter(([, x]) => x))));
   redirect(`/${lang}/admin?tab=chats&done=1`);
 }

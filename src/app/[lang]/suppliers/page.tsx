@@ -28,7 +28,7 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q : undefined;
   const list = await getSuppliers({ q });
-  if (!list.length) return <EmptyNote dict={dict} />;
+  if (!list.length) return <EmptyNote dict={dict} invite={lang} />;
   return (
     <div className="divide-y divide-line border-y border-line">
       {list.map((c) => (

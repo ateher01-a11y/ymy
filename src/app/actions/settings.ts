@@ -3,6 +3,8 @@
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import { setSetting } from "@/lib/settings";
+import { resetDemoMode } from "@/lib/db";
+import { revalidatePath } from "next/cache";
 import { BANK_SERVICES } from "@/lib/trade-costs";
 import { hasLocale } from "@/lib/i18n";
 import { COST_DEFAULTS } from "@/lib/landed-cost";
@@ -59,4 +61,14 @@ export async function savePlanPrices(fd: FormData) {
   for (const [k, v] of fd.entries()) if (k.startsWith("plan:")) { const s = String(v).trim().slice(0, 60); if (s) out[k.slice(5)] = s; }
   await setSetting("planPrices", JSON.stringify(out));
   redirect(`/${lang}/pricing?saved=1`);
+}
+
+/** Admin: show or hide the invented demo companies and everything they publish. */
+export async function setDemoMode(fd: FormData) {
+  const lang = hasLocale(String(fd.get("lang"))) ? String(fd.get("lang")) : "en";
+  await requireAdmin(lang);
+  await setSetting("demoMode", fd.get("mode") === "hide" ? "hide" : "show");
+  resetDemoMode();
+  revalidatePath("/", "layout");
+  redirect(`/${lang}/admin?tab=overview&done=demo`);
 }

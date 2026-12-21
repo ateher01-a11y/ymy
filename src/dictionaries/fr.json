@@ -124,7 +124,8 @@
   },
   "footer": {
     "demo": "Aperçu avec des données de démonstration. Toutes les entreprises sont fictives.",
-    "api": "API pour développeurs"
+    "api": "API pour développeurs",
+    "earlyNote": "Les fournisseurs nous rejoignent en ce moment. Soyez parmi les premiers : la publication est gratuite."
   },
   "auth": {
     "registerTitle": "Inscrire votre entreprise",
@@ -161,7 +162,28 @@
       "unauthorized": "Vous n'avez pas le droit de modifier cette entreprise.",
       "blocked": "L'accès de cette entreprise est suspendu. Contactez le support de la plateforme."
     },
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "reset": {
+      "forgot": "Mot de passe oublié ?",
+      "title": "Récupération du mot de passe",
+      "intro": "Indiquez l'e-mail utilisé lors de l'inscription. Nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+      "send": "Envoyer le lien",
+      "back": "Retour à la connexion",
+      "sent": "Si {email} est inscrit, un lien pour un nouveau mot de passe est en route. Il est valable une heure. Vérifiez aussi vos spams.",
+      "noMail": "La récupération par e-mail n'est pas encore activée. Écrivez-nous et nous rétablirons l'accès :",
+      "contacts": "Contacts",
+      "newTitle": "Nouveau mot de passe",
+      "newPassword": "Nouveau mot de passe",
+      "repeat": "Répétez le mot de passe",
+      "save": "Enregistrer et se connecter",
+      "expired": "Le lien est invalide ou a expiré.",
+      "again": "Demander un nouveau lien",
+      "mismatch": "Les mots de passe ne correspondent pas.",
+      "mailSubject": "YMY : nouveau mot de passe",
+      "mailHello": "Bonjour {name},",
+      "mailBody": "Quelqu'un (vous, nous l'espérons) a demandé la réinitialisation du mot de passe de votre compte YMY. Ouvrez le lien pour en choisir un nouveau. Il fonctionne une fois, pendant une heure :",
+      "mailIgnore": "Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : votre mot de passe reste inchangé."
+    }
   },
   "account": {
     "title": "Compte entreprise",

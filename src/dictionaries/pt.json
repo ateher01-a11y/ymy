@@ -124,7 +124,8 @@
   },
   "footer": {
     "demo": "Prévia com dados de demonstração. Todas as empresas exibidas são fictícias.",
-    "api": "API para desenvolvedores"
+    "api": "API para desenvolvedores",
+    "earlyNote": "Os fornecedores estão entrando agora. Seja um dos primeiros: anunciar é grátis."
   },
   "auth": {
     "registerTitle": "Cadastre sua empresa",
@@ -161,7 +162,28 @@
       "unauthorized": "Você não tem permissão para alterar esta empresa.",
       "blocked": "O acesso desta empresa está suspenso. Fale com o suporte da plataforma."
     },
-    "logout": "Sair"
+    "logout": "Sair",
+    "reset": {
+      "forgot": "Esqueceu a senha?",
+      "title": "Recuperação de senha",
+      "intro": "Informe o e-mail usado no cadastro. Enviaremos um link para definir uma nova senha.",
+      "send": "Enviar link",
+      "back": "Voltar ao login",
+      "sent": "Se {email} estiver cadastrado, um link para nova senha já foi enviado. Ele vale por uma hora. Verifique também a pasta de spam.",
+      "noMail": "A recuperação por e-mail ainda não está ativa. Escreva para nós e restauraremos o acesso:",
+      "contacts": "Contatos",
+      "newTitle": "Nova senha",
+      "newPassword": "Nova senha",
+      "repeat": "Repita a senha",
+      "save": "Salvar e entrar",
+      "expired": "O link é inválido ou expirou.",
+      "again": "Pedir um novo link",
+      "mismatch": "As senhas não coincidem.",
+      "mailSubject": "YMY: defina uma nova senha",
+      "mailHello": "Olá, {name},",
+      "mailBody": "Alguém (esperamos que você) pediu para redefinir a senha da sua conta YMY. Abra o link para definir uma nova. Ele funciona uma vez, por uma hora:",
+      "mailIgnore": "Se você não pediu isso, ignore este e-mail: sua senha continua a mesma."
+    }
   },
   "account": {
     "title": "Conta da empresa",

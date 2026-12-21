@@ -124,7 +124,8 @@
   },
   "footer": {
     "demo": "Vorschau mit Demodaten. Alle gezeigten Unternehmen sind fiktiv.",
-    "api": "API für Entwickler"
+    "api": "API für Entwickler",
+    "earlyNote": "Lieferanten kommen gerade hinzu. Seien Sie unter den Ersten: Die Platzierung ist kostenlos."
   },
   "auth": {
     "registerTitle": "Unternehmen registrieren",
@@ -161,7 +162,28 @@
       "unauthorized": "Sie dürfen dieses Unternehmen nicht ändern.",
       "blocked": "Der Zugang dieses Unternehmens ist gesperrt. Wenden Sie sich an den Support der Plattform."
     },
-    "logout": "Abmelden"
+    "logout": "Abmelden",
+    "reset": {
+      "forgot": "Passwort vergessen?",
+      "title": "Passwort wiederherstellen",
+      "intro": "Geben Sie die E-Mail-Adresse Ihrer Registrierung ein. Wir senden Ihnen einen Link für ein neues Passwort.",
+      "send": "Link senden",
+      "back": "Zurück zur Anmeldung",
+      "sent": "Wenn {email} registriert ist, ist ein Link für ein neues Passwort unterwegs. Er gilt eine Stunde. Prüfen Sie auch den Spam-Ordner.",
+      "noMail": "Die Wiederherstellung per E-Mail ist noch nicht eingerichtet. Schreiben Sie uns, wir stellen den Zugang wieder her:",
+      "contacts": "Kontakt",
+      "newTitle": "Neues Passwort",
+      "newPassword": "Neues Passwort",
+      "repeat": "Passwort wiederholen",
+      "save": "Speichern und anmelden",
+      "expired": "Der Link ist ungültig oder abgelaufen.",
+      "again": "Neuen Link anfordern",
+      "mismatch": "Die Passwörter stimmen nicht überein.",
+      "mailSubject": "YMY: neues Passwort festlegen",
+      "mailHello": "Guten Tag {name},",
+      "mailBody": "Jemand (hoffentlich Sie) hat das Zurücksetzen des Passworts für Ihr YMY-Konto angefordert. Öffnen Sie den Link, um ein neues Passwort festzulegen. Er funktioniert einmal und eine Stunde lang:",
+      "mailIgnore": "Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail einfach: Ihr Passwort bleibt unverändert."
+    }
   },
   "account": {
     "title": "Unternehmenskonto",

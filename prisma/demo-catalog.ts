@@ -340,6 +340,7 @@ export async function applyDemoCatalog(db: PrismaClient, perCompany = 10) {
           country: country.code,
           city,
           regScheme: "DEMO",
+          demo: true,
           regNumber: `DEMO-${country.code}-${String(i + 1).padStart(3, "0")}`,
           description: {
             en: `Demo company (test data). ${nounEn} producer and exporter from ${city}: ${own.map((g) => TEMPLATES[g].en.toLowerCase()).join(", ")}.`,

@@ -124,7 +124,8 @@
   },
   "footer": {
     "demo": "Preview with demo data. All companies shown are fictional.",
-    "api": "API for developers"
+    "api": "API for developers",
+    "earlyNote": "Suppliers are joining now. Be among the first: listing is free."
   },
   "auth": {
     "registerTitle": "Register your company",
@@ -165,7 +166,28 @@
     "termsNotice": "By registering, the company accepts the",
     "termsLink": "user agreement and platform rules",
     "and": "and the",
-    "privacyLink": "personal data policy"
+    "privacyLink": "personal data policy",
+    "reset": {
+      "forgot": "Forgot your password?",
+      "title": "Password recovery",
+      "intro": "Enter the e-mail you registered with. We will send a link to set a new password.",
+      "send": "Send link",
+      "back": "Back to sign in",
+      "sent": "If {email} is registered, a link to set a new password is on its way. It is valid for one hour. Check your spam folder too.",
+      "noMail": "Password recovery by e-mail is not connected yet. Write to us and we will restore access:",
+      "contacts": "Contacts",
+      "newTitle": "New password",
+      "newPassword": "New password",
+      "repeat": "Repeat the password",
+      "save": "Save and sign in",
+      "expired": "The link is invalid or has expired.",
+      "again": "Request a new link",
+      "mismatch": "The passwords do not match.",
+      "mailSubject": "YMY: set a new password",
+      "mailHello": "Hello {name},",
+      "mailBody": "Someone (hopefully you) asked to reset the password for your YMY account. Open the link to set a new password. It works once, for one hour:",
+      "mailIgnore": "If you did not ask for this, just ignore this e-mail: your password stays the same."
+    }
   },
   "account": {
     "title": "Company account",
@@ -796,6 +818,14 @@
       "refresh": "Refresh now",
       "done": "Commodities loaded: {n}, last month {month}",
       "failed": "Refresh failed: {error}"
+    },
+    "demo": {
+      "title": "Demo data",
+      "shown": "Visitors see the invented demo companies and their goods ({n} companies).",
+      "hidden": "Demo companies are hidden: visitors see only real suppliers ({n} demo companies stay in the database).",
+      "hide": "Hide demo data",
+      "show": "Show demo data",
+      "real": "Real companies: {n}"
     }
   },
   "crm": {
@@ -1783,7 +1813,9 @@
           },
           "active": "Now answering: {model}.",
           "noModel": "The AI is not answering now: no Anthropic or OpenAI key."
-        }
+        },
+        "requisites": "Company details (shown on the Company details page and in the footer)",
+        "requisitesHint": "Legal name, registration and tax numbers, legal address, bank details: one per line"
       }
     },
     "topics": {

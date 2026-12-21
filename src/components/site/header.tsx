@@ -170,7 +170,7 @@ async function CatalogMenu({ lang }: { lang: Locale }) {
           <Link href={`/${lang}/catalog/${c.slug}`} className="flex items-center gap-2 text-sm hover:text-brand">
             <span>{c.icon}</span>
             <span>
-              {t(c.name, lang)} <span className="text-xs text-slate-400">{c._count.products}</span>
+              {t(c.name, lang)} {c._count.products > 0 && <span className="text-xs text-slate-400">{c._count.products}</span>}
             </span>
           </Link>
         </li>

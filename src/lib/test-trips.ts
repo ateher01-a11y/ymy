@@ -1,6 +1,6 @@
 import "server-only";
 import { Prisma, type TransportMode } from "@prisma/client";
-import { db } from "@/lib/db";
+import { dbAll as db } from "@/lib/db";
 import { CITIES, distanceKm, landLinked, originCity, type City } from "@/lib/geo";
 import { seaKm } from "@/lib/sea";
 import { ROUTE_FACTOR, type RateCard, type RateMode } from "@/lib/rates";
@@ -36,7 +36,7 @@ async function ensureCarriers() {
     const found = await db.company.findFirst({ where: { regScheme: TEST_SCHEME, regNumber }, select: { id: true } });
     const id = found?.id ?? (await db.company.create({
       data: {
-        type: "CARRIER", name: c.name, country: c.country, city: c.city, regScheme: TEST_SCHEME, regNumber,
+        type: "CARRIER", name: c.name, country: c.country, city: c.city, regScheme: TEST_SCHEME, regNumber, demo: true,
         description: { en: "Test carrier: invented routes and prices for trying delivery calculations.", ru: "Тестовый перевозчик: придуманные маршруты и цены для проверки расчёта доставки." },
       },
       select: { id: true },

@@ -124,7 +124,8 @@
   },
   "footer": {
     "demo": "Vista previa con datos de demostración. Todas las empresas son ficticias.",
-    "api": "API para desarrolladores"
+    "api": "API para desarrolladores",
+    "earlyNote": "Los proveedores se están uniendo ahora. Sea de los primeros: publicar es gratis."
   },
   "auth": {
     "registerTitle": "Registre su empresa",
@@ -161,7 +162,28 @@
       "unauthorized": "No tiene permiso para modificar esta empresa.",
       "blocked": "El acceso de esta empresa está suspendido. Contacte con el soporte de la plataforma."
     },
-    "logout": "Cerrar sesión"
+    "logout": "Cerrar sesión",
+    "reset": {
+      "forgot": "¿Olvidó su contraseña?",
+      "title": "Recuperar contraseña",
+      "intro": "Indique el correo con el que se registró. Le enviaremos un enlace para crear una nueva contraseña.",
+      "send": "Enviar enlace",
+      "back": "Volver a iniciar sesión",
+      "sent": "Si {email} está registrado, ya le hemos enviado un enlace para una nueva contraseña. Es válido una hora. Revise también la carpeta de spam.",
+      "noMail": "La recuperación por correo aún no está conectada. Escríbanos y restableceremos el acceso:",
+      "contacts": "Contactos",
+      "newTitle": "Nueva contraseña",
+      "newPassword": "Nueva contraseña",
+      "repeat": "Repita la contraseña",
+      "save": "Guardar e iniciar sesión",
+      "expired": "El enlace no es válido o ha caducado.",
+      "again": "Solicitar un nuevo enlace",
+      "mismatch": "Las contraseñas no coinciden.",
+      "mailSubject": "YMY: nueva contraseña",
+      "mailHello": "Hola, {name}:",
+      "mailBody": "Alguien (esperamos que usted) pidió restablecer la contraseña de su cuenta YMY. Abra el enlace para crear una nueva. Funciona una sola vez y durante una hora:",
+      "mailIgnore": "Si no lo solicitó, ignore este correo: su contraseña no cambia."
+    }
   },
   "account": {
     "title": "Cuenta de empresa",
