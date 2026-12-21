@@ -13,7 +13,7 @@ import { HS_CHAPTERS } from "@/data/hs-chapters";
 import { CITIES } from "@/lib/geo";
 
 export const PER_FILE = 5000;
-const SECTIONS = ["", "/catalog", "/suppliers", "/brands", "/rfq", "/logistics", "/freight", "/exchanges", "/blog", "/faq", "/hits", "/novelties", "/promos", "/developers", "/assistant", "/info/about", "/info/contacts", "/info/how", "/info/terms", "/info/privacy", "/info/returns", "/pricing", "/check", "/tools", "/schedules", "/track", "/freight/index", "/freight/tenders", "/insurance", "/finance", "/hs", "/ports", "/countries", "/incoterms"];
+const SECTIONS = ["", "/catalog", "/suppliers", "/producers", "/brands", "/rfq", "/logistics", "/freight", "/exchanges", "/blog", "/faq", "/hits", "/novelties", "/promos", "/developers", "/assistant", "/info/about", "/info/contacts", "/info/how", "/info/terms", "/info/privacy", "/info/returns", "/pricing", "/check", "/tools", "/schedules", "/track", "/freight/index", "/freight/tenders", "/insurance", "/finance", "/hs", "/ports", "/countries", "/incoterms"];
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -37,7 +37,7 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
     take: PER_FILE,
   });
   if (page > 1) return products.map((p) => ({ path: `/products/${p.slug}`, lastmod: p.updatedAt, priority: 0.8, changefreq: "daily", images: p.images }));
-  const [companies, posts, rfqs, cats, brands, lanes, hs4] = await Promise.all([
+  const [companies, posts, rfqs, cats, brands, lanes, hs4, producerCountries] = await Promise.all([
     db.company.findMany({ where: { blocked: false, OR: [{ products: { some: { published: true } } }, { type: { in: ["CARRIER", "TERMINAL"] } }] }, select: { id: true, slug: true, updatedAt: true } }),
     db.post.findMany({ where: { published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] }, select: { slug: true, updatedAt: true, cover: true, topic: true } }),
     db.rfq.findMany({ where: { status: "OPEN", closesAt: { gt: new Date() } }, select: { id: true, slug: true, createdAt: true } }),
@@ -45,6 +45,8 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
     db.product.findMany({ where: { published: true, brand: { not: null } }, select: { brand: true }, distinct: ["brand"] }),
     db.logisticsOffer.groupBy({ by: ["originCountry", "destCountry"], where: { active: true } }),
     db.$queryRaw<{ code: string }[]>`SELECT DISTINCT substr("hsCode", 1, 4) AS code FROM "Product" WHERE published AND length("hsCode") >= 4`,
+    // Producer directory: the list per country is indexed; unclaimed company pages are noindex and stay out.
+    db.producer.groupBy({ by: ["country"], where: { hidden: false, companyId: null } }),
   ]);
   const countries = [...new Set(CITIES.map((c) => c.country))];
   return [
@@ -59,6 +61,7 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
     ...Object.keys(HS_CHAPTERS).map((c) => ({ path: `/hs/${c}`, priority: 0.5, changefreq: "weekly" })),
     ...hs4.map((h) => ({ path: `/hs/${h.code}`, priority: 0.5, changefreq: "weekly" })),
     ...CITIES.filter((c) => c.port).map((c) => ({ path: `/ports/${c.id}`, priority: 0.4, changefreq: "weekly" })),
+    ...producerCountries.map((c) => ({ path: `/producers?country=${c.country.toLowerCase()}`, priority: 0.5, changefreq: "weekly" })),
     ...countries.map((c) => ({ path: `/countries/${c.toLowerCase()}`, priority: 0.5, changefreq: "weekly" })),
     ...lanes.filter((l) => l.originCountry !== l.destCountry).map((l) => ({ path: `/routes/${l.originCountry.toLowerCase()}-${l.destCountry.toLowerCase()}`, priority: 0.5, changefreq: "weekly" })),
   ];

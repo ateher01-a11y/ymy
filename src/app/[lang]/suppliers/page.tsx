@@ -9,6 +9,9 @@ import { VerifiedBadge } from "@/components/cards";
 import { countryName } from "@/lib/money";
 import { t } from "@/lib/i18n";
 import { sectionMeta } from "@/lib/seo";
+import { db } from "@/lib/db";
+import { connection } from "next/server";
+import { formatNumber } from "@/lib/money";
 
 export const generateMetadata = sectionMeta("/suppliers", (d) => d.seo.suppliers);
 
@@ -19,6 +22,7 @@ export default async function Suppliers({ params, searchParams }: PageProps<"/[l
   return (
     <div>
       <PageTitle>{dict.site.suppliersTitle}</PageTitle>
+      <Suspense fallback={null}><ProducersLink lang={lang} dict={dict} /></Suspense>
       <Suspense fallback={<div className="h-40" />}><List lang={lang} dict={dict} searchParams={searchParams} /></Suspense>
     </div>
   );
@@ -52,5 +56,18 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
         </Link>
       ))}
     </div>
+  );
+}
+
+/** The directory of manufacturers that have not joined yet: a way to find a producer and send it a request. */
+async function ProducersLink({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  await connection();
+  const n = await db.producer.count({ where: { hidden: false, companyId: null } });
+  if (!n) return null;
+  return (
+    <Link href={`/${lang}/producers`} className="mb-6 flex flex-wrap items-center justify-between gap-3 border border-line bg-tile-light px-5 py-4 hover:border-brand" data-testid="producers-link">
+      <span><strong className="text-black">{dict.producers.title}</strong> <span className="text-muted">· {dict.producers.found.replace("{n}", formatNumber(n, lang))}</span></span>
+      <span className="text-brand">→</span>
+    </Link>
   );
 }

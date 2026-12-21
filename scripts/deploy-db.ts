@@ -13,6 +13,7 @@ import { loadDueTariffs } from "../src/lib/wits";
 import { applyPinkSnapshot, refreshPinkSheet } from "../src/lib/pink-sheet";
 import { applyDemoWorldPrices } from "../prisma/world-prices";
 import { applyEntitySlugs, applyReadableSlugs } from "../prisma/readable-slugs";
+import { applyProducers } from "../prisma/producers";
 import { applyDemoContent, applyDemoExtras, applyDemoLots, applyDemoTerms, dictionaryFaq } from "../prisma/demo-extras";
 
 const db = new PrismaClient();
@@ -39,6 +40,9 @@ async function main() {
   if (slugs) console.log(`Readable URLs (transliterated Russian names) for ${slugs} products, old URLs redirect with 301`);
   const entities = await applyEntitySlugs(db);
   if (entities) console.log(`Readable URLs for ${entities} suppliers and tenders`);
+  // Producer directory (unclaimed company pages from public data): only when prisma/data/producers.jsonl.gz changed.
+  const producers = await applyProducers(db);
+  if (producers) console.log(`Producer directory: ${producers.added} added, ${producers.updated} refreshed`);
   const stats = await applyStatbaseSnapshot(db);
   if (stats) console.log(`Export statistics snapshot loaded: ${stats} groups`);
   const fx = await refreshFx(db).catch((e) => ({ ok: false, error: String(e) }));

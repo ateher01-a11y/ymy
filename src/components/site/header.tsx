@@ -28,6 +28,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   ] as const;
   /** Shown in the "More" drop-down on desktop, inline in the scrolling bar on phones. */
   const more = [
+    [`/${lang}/producers`, dict.producers.title],
     [`/${lang}/freight/tenders`, dict.bx.ft.menu],
     [`/${lang}/track`, dict.bx.track.menu],
     [`/${lang}/exchanges`, s.menu.exchanges],
