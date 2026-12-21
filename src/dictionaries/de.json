@@ -207,7 +207,8 @@
       "owner": "Inhaber",
       "admin": "Administrator",
       "member": "Mitglied"
-    }
+    },
+    "manager": "KI-Manager"
   },
   "product": {
     "supplier": "Lieferant",

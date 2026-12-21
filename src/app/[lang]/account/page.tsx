@@ -98,6 +98,7 @@ async function Account({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             <Link href={`/${lang}/freight/tenders?tab=mine`} className="font-medium text-blue-700">{dict.bx.ft.menu} →</Link>
             <Link href={`/${lang}/finance`} className="font-medium text-blue-700">{dict.bx.finance.title} →</Link>
             <Link href={`/${lang}/account/integrations`} className="font-medium text-blue-700">{dict.integrations.title} →</Link>
+            <Link href={`/${lang}/account/manager`} className="font-medium text-blue-700" data-testid="account-manager">💬 {a.manager} →</Link>
             <Link href={`/${lang}/account/agents`} className="font-medium text-blue-700" data-testid="account-agents">🤖 {dict.agents.title} →</Link>
             <Link href={`/${lang}/account/rfqs`} className="font-medium text-blue-700">{dict.nav.rfqs} →</Link>
             <Link href={`/${lang}/account/deals`} className="font-medium text-blue-700">{dict.nav.deals} →</Link>

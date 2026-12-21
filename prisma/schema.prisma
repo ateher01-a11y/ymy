@@ -220,6 +220,8 @@ model Company {
   purchaseLists   PurchaseList[]
   // Set when the company came from claiming an unclaimed producer page (/producers/...).
   producer        Producer?
+  // YMY's AI account manager for this company (src/lib/manager).
+  managed         ManagedAccount?
 
   @@index([type, country])
 }
@@ -1508,6 +1510,7 @@ model Producer {
 
   company Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
   claims  ProducerClaim[]
+  managed ManagedAccount?
 
   @@index([country, hidden])
   @@index([stage])
@@ -1538,4 +1541,93 @@ model ProducerClaim {
 
   @@index([status])
   @@index([producerId])
+}
+
+// ---- AI account manager: one per company (registered or an unclaimed producer page) ----
+
+// Operator's funnel as the bot sees it; moves forward on its own from what the company does.
+enum ManagerStage {
+  NEW // page or account exists, no contact yet
+  CONTACTED // first letter sent
+  REPLIED // the company answered
+  CLAIMED // has an account on YMY
+  PROFILE // company card filled
+  PRODUCTS // goods added
+  ACTIVE // cards in good shape (score >= 80)
+  DEAL // first deal
+  LOST // said no / stopped answering
+}
+
+// The company's personal AI manager: who it is, how to reach it, what the bot remembers, what it waits for.
+model ManagedAccount {
+  id             String       @id @default(cuid())
+  companyId      String?      @unique
+  producerId     String?      @unique
+  name           String
+  lang           String       @default("en")
+  country        String?
+  // Main address the bot writes to, and every address known to belong to the company (to match replies).
+  email          String?
+  emails         String[]     @default([])
+  // Company's own Telegram chat with the YMY bot (linked from Account → AI manager).
+  telegramChatId String?      @unique
+  // Secret for links: Telegram linking, one-click unsubscribe.
+  key            String       @unique
+  stage          ManagerStage @default(NEW)
+  stageAt        DateTime?
+  // Bot's notes about the company: who is who, what they make, what was promised, preferences.
+  memory         String       @default("")
+  // Card completeness 0..100 (src/lib/manager/audit.ts), refreshed on every turn and by the cron.
+  score          Int?
+  // The company asked not to be written to: no letters or follow-ups at all, replies only when they write first.
+  optOut         Boolean      @default(false)
+  optOutAt       DateTime?
+  // Operator took over: the bot stays silent until then. paused = silent until switched back on.
+  humanUntil     DateTime?
+  paused         Boolean      @default(false)
+  // Waiting for the owner (deal terms, dispute, complaint, legal): shown first in Admin → AI managers.
+  escalated      Boolean      @default(false)
+  escalation     String?
+  escalatedAt    DateTime?
+  // Next proactive step (follow-up / reminder) and how many follow-ups went unanswered in a row.
+  nextAt         DateTime?
+  nextNote       String?
+  followups      Int          @default(0)
+  lastInAt       DateTime?
+  lastOutAt      DateTime?
+  // New message from the company not yet seen by the operator.
+  unread         Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  company  Company?         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  producer Producer?        @relation(fields: [producerId], references: [id], onDelete: SetNull)
+  messages ManagerMessage[]
+
+  @@index([nextAt])
+  @@index([escalated, updatedAt])
+  @@index([stage])
+}
+
+// One message in the company's history, on any channel.
+model ManagerMessage {
+  id         String         @id @default(cuid())
+  accountId  String
+  channel    String // email | site | telegram | note | system
+  direction  String // in | out | internal
+  author     String // company | bot | operator | system
+  subject    String?
+  text       String
+  // sent | draft (waits for the operator in draft mode) | failed | skipped (channel not set up)
+  status     String         @default("sent")
+  // E-mail Message-ID / provider id, to match replies and drop duplicates.
+  externalId String?
+  costUsd    Float?
+  createdAt  DateTime       @default(now())
+
+  account ManagedAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId, createdAt])
+  @@index([createdAt])
+  @@index([externalId])
 }

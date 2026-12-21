@@ -207,7 +207,8 @@
       "owner": "所有者",
       "admin": "管理员",
       "member": "成员"
-    }
+    },
+    "manager": "人工智能经理"
   },
   "product": {
     "supplier": "供应商",
