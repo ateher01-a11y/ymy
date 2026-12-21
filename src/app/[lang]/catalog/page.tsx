@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DestinationSelect } from "@/components/destination-select";
 import { saveSearch } from "@/app/actions/alerts";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -187,10 +188,10 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
           </select>
         </label>
         <label className="text-sm font-medium md:col-span-2">{f.deliverTo}
-          <select name="to" defaultValue={ctx?.to.id ?? ""} className={field} data-testid="filter-to">
+          <DestinationSelect key={ctx?.to.id ?? ""} lang={lang} name="to" defaultValue={ctx?.to.id ?? ""} className={field} data-testid="filter-to">
             <option value="">{f.noDelivery}</option>
             <CityOptions lang={lang} />
-          </select>
+          </DestinationSelect>
         </label>
         <label className="text-sm font-medium">{dict.world.filter}
           <select name="world" defaultValue={world ?? ""} className={field} data-testid="filter-world">

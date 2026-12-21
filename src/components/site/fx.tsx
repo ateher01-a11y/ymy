@@ -13,7 +13,7 @@ export async function CurrencyPicker({ lang, dict }: { lang: Locale; dict: Dicti
     <form action={setCurrency} className="flex items-center gap-1.5 py-1.5 text-[12px]" data-testid="currency-picker">
       <input type="hidden" name="lang" value={lang} />
       <label htmlFor="cur">{dict.fx.currency}:</label>
-      <AutoSubmitSelect id="cur" name="cur" defaultValue={fx.display} className="cursor-pointer border-0 border-b border-dashed border-white bg-transparent py-0.5 text-[12px] text-white outline-none [&>*]:text-slate-800">
+      <AutoSubmitSelect key={fx.display} id="cur" name="cur" defaultValue={fx.display} className="cursor-pointer border-0 border-b border-dashed border-white bg-transparent py-0.5 text-[12px] text-white outline-none [&>*]:text-slate-800">
         <optgroup label={dict.fx.fiat}>{FIAT_CURRENCIES.filter((c) => fx.rates[c]).map((c) => <option key={c} value={c}>{c}</option>)}</optgroup>
         {CRYPTO.some((c) => fx.rates[c]) && <optgroup label={dict.fx.crypto}>{CRYPTO.filter((c) => fx.rates[c]).map((c) => <option key={c} value={c}>{c}</option>)}</optgroup>}
       </AutoSubmitSelect>

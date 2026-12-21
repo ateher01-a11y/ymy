@@ -9,6 +9,8 @@ import { getRates } from "@/lib/queries";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { PageTitle } from "@/components/site/blocks";
 import { CheckoutForm } from "@/components/checkout-form";
+import { cartShipping } from "@/lib/cart-landed";
+import { cityName } from "@/lib/geo";
 
 export default async function CheckoutPage({ params }: PageProps<"/[lang]/cart/checkout">) {
   const { lang } = await params;
@@ -41,6 +43,9 @@ async function Checkout({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const company = user.memberships[0].company;
   const all = groupLines(lines, rates);
   if (all.some((g) => g.belowMin)) redirect(`/${lang}/cart`);
+  // The same delivery estimate as in the cart, to the city chosen in the header.
+  const { ctx, shipping } = await cartShipping(all, rates);
+  const l = dict.site.landed;
   const groups = all.map((g) => ({
     key: g.key,
     supplier: g.company.name,
@@ -60,7 +65,20 @@ async function Checkout({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       return `${line} ⚠ ${c.overStock.replace("{stock}", formatNumber(stock, lang)).replace("{prod}", formatNumber(q - Number(stock), lang)).replace(/\{unit\}/g, r.l.product.unit)} ${when}`;
     }),
     terms: new Set(g.rows.map((r) => String(r.incoterm))).size,
+    landed: (() => {
+      const sh = ctx ? shipping.get(g.key) : null;
+      if (!ctx || !sh) return null;
+      return {
+        delivery: `${l.cartDelivery.replace("{city}", cityName(ctx.to, lang))}: +${formatMoney(sh.sum, g.currency, lang)}${sh.days ? ` · ${l.days.replace("{n}", String(sh.days))}` : ""}`,
+        other: sh.other > 0 ? `${dict.costs.otherShort}: +${formatMoney(sh.other, g.currency, lang)}` : "",
+        total: `${l.supplierLanded}: ${formatMoney(g.total + sh.sum + sh.other, g.currency, lang)}`,
+        partial: sh.missing ? l.partOnRequest : "",
+      };
+    })(),
   }));
-  const defaultAddress = [company.city, countryName(company.country, lang)].filter(Boolean).join(", ");
-  return <CheckoutForm lang={lang} c={c} groups={groups} defaultAddress={defaultAddress} buyer={company.name} />;
+  // Ship to the city the buyer chose for the prices; the company's own city only when none is chosen.
+  const defaultAddress = ctx
+    ? [cityName(ctx.to, lang), countryName(ctx.to.country, lang)].join(", ")
+    : [company.city, countryName(company.country, lang)].filter(Boolean).join(", ");
+  return <CheckoutForm lang={lang} c={c} groups={groups} defaultAddress={defaultAddress} buyer={company.name} note={ctx ? l.estimateNote : ""} />;
 }
