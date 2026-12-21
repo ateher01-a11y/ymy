@@ -44,7 +44,7 @@ async function main() {
   }
 
   const company = (type: Prisma.CompanyCreateInput["type"], name: string, country: string, city: string, verified = true, rating?: number, dealsDone = 0) =>
-    db.company.create({ data: { type, name, country, city, verified, rating: rating ? D(rating) : undefined, dealsDone } });
+    db.company.create({ data: { type, name, country, city, verified, demo: true, rating: rating ? D(rating) : undefined, dealsDone } });
 
   const anatolia = await company("MANUFACTURER", "Anatolia Steel Works (demo)", "TR", "Iskenderun", true, 4.8, 42);
   const yangtze = await company("MANUFACTURER", "Yangtze Polymer Co. (demo)", "CN", "Ningbo", true, 4.6, 31);

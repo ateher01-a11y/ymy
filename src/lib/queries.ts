@@ -2,7 +2,7 @@ import "server-only";
 import { slugBase } from "@/lib/slug";
 import { connection } from "next/server";
 import type { Incoterm, TransportMode } from "@prisma/client";
-import { db } from "@/lib/db";
+import { db, demoHidden } from "@/lib/db";
 import type { Rates } from "@/lib/money";
 
 // All reads here are fresh per request (marketplace data changes constantly).
@@ -16,10 +16,12 @@ export async function getRates(): Promise<Rates> {
 
 export async function getCategories() {
   await connection();
+  // Nested counts don't pass through the demo filter of lib/db, so it is applied here.
+  const products = (await demoHidden()) ? { where: { company: { demo: false } } } : true;
   return db.category.findMany({
     where: { parentId: null },
     orderBy: { sort: "asc" },
-    include: { _count: { select: { products: true } } },
+    include: { _count: { select: { products } } },
   });
 }
 

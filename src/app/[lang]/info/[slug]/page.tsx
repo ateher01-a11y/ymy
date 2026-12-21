@@ -49,7 +49,7 @@ async function Info({ params }: { params: PageProps<"/[lang]/info/[slug]">["para
       <nav className="mb-4 text-sm text-muted"><Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {page.title}</nav>
       <PageTitle>{page.title}</PageTitle>
       <div className="space-y-4 text-[17px] leading-7 text-slate-700">
-        {page.body.map((p) => <p key={p}>{p}</p>)}
+        {slug === "requisites" ? <Suspense fallback={null}><Requisites body={page.body} /></Suspense> : page.body.map((p) => <p key={p}>{p}</p>)}
       </div>
       {slug === "legal" && (
         <section className="mt-6" data-testid="legal-list">
@@ -92,6 +92,14 @@ async function LegalDoc({ lang, dict, id }: { lang: Locale; dict: Dictionary; id
       ))}
     </article>
   );
+}
+
+/** Operator's legal details from Admin → Chats; the placeholder text until they are filled in. */
+async function Requisites({ body }: { body: string[] }) {
+  await connection();
+  const lines = ((await getContacts()).requisites ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
+  if (!lines.length) return <>{body.map((p) => <p key={p}>{p}</p>)}</>;
+  return <div data-testid="requisites">{lines.map((x, i) => <p key={i} className="mb-1">{x}</p>)}</div>;
 }
 
 /** Operator's contacts from Admin → Chats (live setting). */

@@ -1,7 +1,7 @@
 import { slugBase } from "@/lib/slug";
 import { urlKey } from "@/lib/slug";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { getFavoriteIds } from "@/lib/cart";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
@@ -43,46 +43,40 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Banner title={s.banner.title} text={s.banner.text} cta={s.banner.cta} href={`/${lang}/info/how`} />
 
       <section>
-        <Zagolovok title={s.mayLike} href={`/${lang}/novelties`} linkLabel={s.showAll} />
-        <Suspense fallback={<div className="h-80" />}>
-          <NewProducts lang={lang} dict={dict} />
+        <Suspense fallback={null}>
+          <NewProducts lang={lang} dict={dict} head={<Zagolovok title={s.mayLike} href={`/${lang}/novelties`} linkLabel={s.showAll} />} />
         </Suspense>
       </section>
 
       <Banner title={s.banner2.title} text={s.banner2.text} cta={s.banner2.cta} href={`/${lang}/rfq/new`} />
 
       <section>
-        <Zagolovok title={s.recommended} href={`/${lang}/hits`} linkLabel={s.showAll} />
-        <Suspense fallback={<div className="h-80" />}>
-          <Hits lang={lang} dict={dict} />
+        <Suspense fallback={null}>
+          <Hits lang={lang} dict={dict} head={<Zagolovok title={s.recommended} href={`/${lang}/hits`} linkLabel={s.showAll} />} />
         </Suspense>
       </section>
 
       <section className="mt-14">
-        <Zagolovok title={s.auctionTitle} href={`/${lang}/rfq`} linkLabel={s.showAll} />
-        <Suspense fallback={<div className="h-40" />}>
-          <Rfqs lang={lang} dict={dict} />
+        <Suspense fallback={null}>
+          <Rfqs lang={lang} dict={dict} head={<Zagolovok title={s.auctionTitle} href={`/${lang}/rfq`} linkLabel={s.showAll} />} />
         </Suspense>
       </section>
 
       <section className="mt-14">
-        <Zagolovok title={s.hotTripsTitle} href={`/${lang}/logistics`} linkLabel={s.showAll} />
-        <Suspense fallback={<div className="h-40" />}>
-          <HotTrips lang={lang} dict={dict} />
+        <Suspense fallback={null}>
+          <HotTrips lang={lang} dict={dict} head={<Zagolovok title={s.hotTripsTitle} href={`/${lang}/logistics`} linkLabel={s.showAll} />} />
         </Suspense>
       </section>
 
       <section className="mt-14">
-        <Zagolovok title={s.suppliersTitle} href={`/${lang}/suppliers`} linkLabel={s.showAll} />
-        <Suspense fallback={<div className="h-28" />}>
-          <Suppliers lang={lang} dict={dict} />
+        <Suspense fallback={null}>
+          <Suppliers lang={lang} dict={dict} head={<Zagolovok title={s.suppliersTitle} href={`/${lang}/suppliers`} linkLabel={s.showAll} />} />
         </Suspense>
       </section>
 
       <section className="mt-14">
-        <Zagolovok title={s.brandsTitle} href={`/${lang}/brands`} linkLabel={s.showAll} />
-        <Suspense fallback={<div className="h-28" />}>
-          <Brands lang={lang} dict={dict} />
+        <Suspense fallback={null}>
+          <Brands lang={lang} dict={dict} head={<Zagolovok title={s.brandsTitle} href={`/${lang}/brands`} linkLabel={s.showAll} />} />
         </Suspense>
       </section>
 
@@ -154,62 +148,80 @@ async function PopularCategories({ lang }: { lang: Locale }) {
         <Link key={c.id} href={`/${lang}/catalog/${c.slug}`} className="flex flex-col items-center gap-3 rounded-sm border border-line bg-white px-4 py-6 text-center transition hover:border-brand hover:shadow-md">
           <span className="text-4xl">{c.icon}</span>
           <span className="text-sm font-medium">{t(c.name, lang)}</span>
-          <span className="text-xs text-muted">{c._count.products}</span>
+          {c._count.products > 0 && <span className="text-xs text-muted">{c._count.products}</span>}
         </Link>
       ))}
     </div>
   );
 }
 
-async function NewProducts({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+async function NewProducts({ lang, dict, head }: { lang: Locale; dict: Dictionary; head: ReactNode }) {
   const products = await getProducts({ take: 12 });
+  if (!products.length) return null;
   const favs = await getFavoriteIds();
-  return <TileRow>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileRow>;
+  return <>{head}<TileRow>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileRow></>;
 }
 
-async function Hits({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+async function Hits({ lang, dict, head }: { lang: Locale; dict: Dictionary; head: ReactNode }) {
   const products = await getHits(12);
+  if (!products.length) return null;
   const favs = await getFavoriteIds();
-  return <TileRow>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileRow>;
+  return <>{head}<TileRow>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileRow></>;
 }
 
-async function Rfqs({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+async function Rfqs({ lang, dict, head }: { lang: Locale; dict: Dictionary; head: ReactNode }) {
   const rfqs = await getOpenRfqs(3);
+  if (!rfqs.length) return null;
   return (
+    <>
+    {head}
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {rfqs.map((r) => <RfqCard key={r.id} r={r} lang={lang} dict={dict} />)}
     </div>
+    </>
   );
 }
 
-async function HotTrips({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+async function HotTrips({ lang, dict, head }: { lang: Locale; dict: Dictionary; head: ReactNode }) {
   const offers = await getLogisticsOffers({ hotOnly: true, take: 3 });
+  if (!offers.length) return null;
   return (
+    <>
+    {head}
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {offers.map((o) => <OfferCard key={o.id} o={o} lang={lang} dict={dict} />)}
     </div>
+    </>
   );
 }
 
-async function Suppliers({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+async function Suppliers({ lang, dict, head }: { lang: Locale; dict: Dictionary; head: ReactNode }) {
   const list = await getSuppliers({ take: 12 });
+  if (!list.length) return null;
   return (
+    <>
+    {head}
     <div className="carousel flex gap-3 overflow-x-auto pb-3">
       {list.map((c) => (
         <NameTile key={c.id} href={`/${lang}/companies/${urlKey(c)}`} name={c.name} logoUrl={c.logoUrl} country={c.country} lang={lang} sub={`${c._count.products} ${dict.site.productsCount}`} />
       ))}
     </div>
+    </>
   );
 }
 
-async function Brands({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+async function Brands({ lang, dict, head }: { lang: Locale; dict: Dictionary; head: ReactNode }) {
   const list = (await getBrands()).slice(0, 12);
+  if (!list.length) return null;
   return (
+    <>
+    {head}
     <div className="carousel flex gap-3 overflow-x-auto pb-3">
       {list.map((b) => (
         <NameTile key={b.name} href={`/${lang}/brands/${slugBase(b.name)}`} name={b.name} logoUrl={b.logoUrl} lang={lang} sub={`${b.count} ${dict.site.productsCount}`} />
       ))}
     </div>
+    </>
   );
 }
 

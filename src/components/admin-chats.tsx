@@ -84,6 +84,7 @@ export async function AdminChats({ lang, dict, chatId, done, tgResult, limitsSav
         <label className="text-sm">{a.telegram}<input name="telegram" defaultValue={c.telegram} className={field} /></label>
         <label className="text-sm">{a.whatsapp}<input name="whatsapp" defaultValue={c.whatsapp} className={field} /></label>
         <label className="text-sm sm:col-span-2">{a.hours}<input name="hours" defaultValue={c.hours} className={field} /></label>
+        <label className="text-sm sm:col-span-2">{a.requisites}<textarea name="requisites" rows={5} defaultValue={c.requisites} className={field} placeholder={a.requisitesHint} /></label>
         <div className="flex items-center gap-3"><button className="bg-brand px-5 py-2 text-white">{a.save}</button>{done && <span className="text-sm text-emerald-700">{a.saved}</span>}</div>
       </form>
       <AdminBot lang={lang} dict={dict} saved={limitsSaved} />

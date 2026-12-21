@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { demoHidden } from "@/lib/db";
+import { getContacts } from "@/lib/support";
 import { Logo } from "@/components/site/logo";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
@@ -22,6 +26,7 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               <a href={`tel:${f.phone.replace(/\D/g, "")}`} className="text-2xl font-bold">{f.phone}</a>
               <div className="text-sm text-white/80">{f.phoneNote}</div>
             </div>
+            <Suspense fallback={null}><FooterContacts /></Suspense>
           </div>
           <div className="grid min-w-0 flex-1 basis-[260px] grid-cols-1 gap-8 [overflow-wrap:anywhere] sm:grid-cols-2 lg:grid-cols-4">
             {cols.map(([title, links]) => (
@@ -33,12 +38,41 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               </ul>
             ))}
           </div>
-          <p className="w-full text-xs text-white/70">{dict.footer.demo}</p>
+          <Suspense fallback={null}><DemoNote dict={dict} /></Suspense>
         </div>
       </div>
       <div className="bg-brand-dark py-4 text-sm text-white">
-        <div className="mx-auto max-w-[1150px] px-4">{f.copyright.replace("{year}", "2022")}</div>
+        <div className="mx-auto max-w-[1150px] px-4"><Suspense fallback={f.copyright.replace("{year}", "2022")}><Copyright text={f.copyright} /></Suspense></div>
       </div>
     </footer>
   );
+}
+
+/** "All companies are fictional": only while the operator shows the demo data. */
+async function DemoNote({ dict }: { dict: Dictionary }) {
+  await connection();
+  const hidden = await demoHidden();
+  return <p className="w-full text-xs text-white/70" data-testid="footer-demo">{hidden ? dict.footer.earlyNote : dict.footer.demo}</p>;
+}
+
+/** E-mail, messengers and short legal details from Admin → Chats, for visitors outside Russia. */
+async function FooterContacts() {
+  await connection();
+  const c = await getContacts();
+  const req = (c.requisites ?? "").split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 2);
+  if (!c.email && !c.whatsapp && !c.telegram && !req.length) return null;
+  return (
+    <div className="space-y-1 text-sm text-white/90" data-testid="footer-contacts">
+      {c.email && <div><a href={`mailto:${c.email}`} className="hover:underline">{c.email}</a></div>}
+      {c.whatsapp && <div>WhatsApp: <a href={`https://wa.me/${c.whatsapp.replace(/\D/g, "")}`} className="hover:underline">{c.whatsapp}</a></div>}
+      {c.telegram && <div>Telegram: <a href={/^https?:/.test(c.telegram) ? c.telegram : `https://t.me/${c.telegram.replace(/^@/, "")}`} className="hover:underline">{c.telegram}</a></div>}
+      {req.map((x) => <div key={x} className="text-xs text-white/70">{x}</div>)}
+    </div>
+  );
+}
+
+async function Copyright({ text }: { text: string }) {
+  await connection();
+  const y = new Date().getFullYear();
+  return <>{text.replace("{year}", y > 2022 ? `2022–${y}` : "2022")}</>;
 }

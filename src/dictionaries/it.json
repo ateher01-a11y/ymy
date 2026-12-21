@@ -124,7 +124,8 @@
   },
   "footer": {
     "demo": "Anteprima con dati dimostrativi. Tutte le aziende mostrate sono fittizie.",
-    "api": "API per sviluppatori"
+    "api": "API per sviluppatori",
+    "earlyNote": "I fornitori si stanno unendo ora. Sia tra i primi: la pubblicazione è gratuita."
   },
   "auth": {
     "registerTitle": "Registra la tua azienda",
@@ -161,7 +162,28 @@
       "unauthorized": "Non hai i permessi per modificare questa azienda.",
       "blocked": "L'accesso di questa azienda è sospeso. Contatta l'assistenza della piattaforma."
     },
-    "logout": "Esci"
+    "logout": "Esci",
+    "reset": {
+      "forgot": "Password dimenticata?",
+      "title": "Recupero password",
+      "intro": "Inserisca l'e-mail usata per la registrazione. Le invieremo un link per impostare una nuova password.",
+      "send": "Invia link",
+      "back": "Torna all'accesso",
+      "sent": "Se {email} è registrato, è in arrivo un link per la nuova password. È valido un'ora. Controlli anche lo spam.",
+      "noMail": "Il recupero via e-mail non è ancora attivo. Ci scriva e ripristineremo l'accesso:",
+      "contacts": "Contatti",
+      "newTitle": "Nuova password",
+      "newPassword": "Nuova password",
+      "repeat": "Ripeta la password",
+      "save": "Salva e accedi",
+      "expired": "Il link non è valido o è scaduto.",
+      "again": "Richiedi un nuovo link",
+      "mismatch": "Le password non coincidono.",
+      "mailSubject": "YMY: imposta una nuova password",
+      "mailHello": "Gentile {name},",
+      "mailBody": "Qualcuno (speriamo Lei) ha chiesto di reimpostare la password del Suo account YMY. Apra il link per impostarne una nuova. Funziona una sola volta, per un'ora:",
+      "mailIgnore": "Se non l'ha richiesto, ignori questa e-mail: la password resta invariata."
+    }
   },
   "account": {
     "title": "Account aziendale",

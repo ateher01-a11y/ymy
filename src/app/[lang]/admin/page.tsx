@@ -11,7 +11,8 @@ import { AdminChats } from "@/components/admin-chats";
 import { AdminStats } from "@/components/admin-stats";
 import { AdminCurrencies } from "@/components/admin-currencies";
 import { AdminFinance } from "@/components/admin-finance";
-import { db } from "@/lib/db";
+import { dbAll as db, dbAll, demoHidden } from "@/lib/db";
+import { setDemoMode } from "@/app/actions/settings";
 import { FLOW } from "@/lib/deal";
 import { getDictionary, hasLocale, t as tr, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
@@ -54,6 +55,7 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
         ))}
       </nav>
 
+      {tab === "overview" && <DemoSwitch lang={lang} dict={dict} />}
       {tab === "overview" && <Overview dict={dict} />}
 
       {tab === "verifications" && (
@@ -205,5 +207,22 @@ async function Overview({ dict }: { dict: Dictionary }) {
         </div>
       ))}
     </div>
+  );
+}
+
+/** Show or hide the invented demo companies for visitors (rows stay in the database). */
+async function DemoSwitch({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const t = dict.admin.demo;
+  const [hidden, demo, real] = await Promise.all([demoHidden(), dbAll.company.count({ where: { demo: true } }), dbAll.company.count({ where: { demo: false } })]);
+  return (
+    <form action={setDemoMode} className={`${card} mb-4 flex flex-wrap items-center justify-between gap-3 p-4 ${hidden ? "" : "border-amber-300 bg-amber-50"}`} data-testid="admin-demo">
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="mode" value={hidden ? "show" : "hide"} />
+      <div>
+        <div className="font-semibold">{t.title}</div>
+        <div className="text-sm text-slate-600">{(hidden ? t.hidden : t.shown).replace("{n}", String(demo))} · {t.real.replace("{n}", String(real))}</div>
+      </div>
+      <button className={`px-4 py-2 text-sm font-semibold text-white ${hidden ? "bg-slate-600" : "bg-brand"}`}>{hidden ? t.show : t.hide}</button>
+    </form>
   );
 }

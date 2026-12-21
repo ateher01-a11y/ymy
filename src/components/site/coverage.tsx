@@ -7,6 +7,7 @@ import { flag } from "@/components/site/blocks";
 export async function Coverage({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const cov = await getCoverage();
   const st = dict.site.coverageStats;
+  if (!cov.companies) return null; // nothing to show yet (demo data hidden, no real suppliers)
   return (
     <div className="mt-6 border border-line bg-tile-light p-6">
       <dl className="mb-5 flex flex-wrap gap-10">

@@ -151,7 +151,7 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
         <Link href={`/${lang}/catalog`} className={`border px-3 py-2 text-xs ${!active ? "border-sky bg-sky text-white" : "border-line bg-[#F3F4F6] text-black hover:border-sky hover:bg-sky hover:text-white"}`}>{c.all}</Link>
         {categories.map((x) => (
           <Link key={x.id} href={`/${lang}/catalog/${x.slug}`} className={`border px-3 py-2 text-xs ${active === x.slug ? "border-sky bg-sky text-white" : "border-line bg-[#F3F4F6] text-black hover:border-sky hover:bg-sky hover:text-white"}`}>
-            {t(x.name, lang)} <span className="opacity-60">{x._count.products}</span>
+            {t(x.name, lang)} {x._count.products > 0 && <span className="opacity-60">{x._count.products}</span>}
           </Link>
         ))}
       </div>
@@ -233,7 +233,7 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
       {notConvertible > 0 && want && <p className="mb-4 text-sm text-amber-700" data-testid="qty-hidden">{dict.lot.hidden.replace("{n}", String(notConvertible)).replace("{unit}", unitLabel(want.unit, dict))}</p>}
 
       {products.length === 0 ? (
-        <EmptyNote dict={dict} />
+        <EmptyNote dict={dict} invite={lang} />
       ) : (
         <>
           {calc && ctx && (

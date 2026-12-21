@@ -124,7 +124,8 @@
   },
   "footer": {
     "demo": "Demo verilerle önizleme. Gösterilen tüm şirketler kurgusaldır.",
-    "api": "Geliştiriciler için API"
+    "api": "Geliştiriciler için API",
+    "earlyNote": "Tedarikçiler şu anda katılıyor. İlklerden olun: listeleme ücretsiz."
   },
   "auth": {
     "registerTitle": "Şirketinizi kaydedin",
@@ -161,7 +162,28 @@
       "unauthorized": "Bu şirketi değiştirme yetkiniz yok.",
       "blocked": "Bu şirketin erişimi askıya alındı. Platform desteğiyle iletişime geçin."
     },
-    "logout": "Çıkış yap"
+    "logout": "Çıkış yap",
+    "reset": {
+      "forgot": "Şifrenizi mi unuttunuz?",
+      "title": "Şifre kurtarma",
+      "intro": "Kayıt olduğunuz e-posta adresini girin. Yeni şifre belirlemeniz için bir bağlantı göndereceğiz.",
+      "send": "Bağlantı gönder",
+      "back": "Girişe dön",
+      "sent": "{email} kayıtlıysa yeni şifre bağlantısı yolda. Bağlantı bir saat geçerlidir. Spam klasörünü de kontrol edin.",
+      "noMail": "E-posta ile şifre kurtarma henüz bağlı değil. Bize yazın, erişiminizi geri verelim:",
+      "contacts": "İletişim",
+      "newTitle": "Yeni şifre",
+      "newPassword": "Yeni şifre",
+      "repeat": "Şifreyi tekrarlayın",
+      "save": "Kaydet ve giriş yap",
+      "expired": "Bağlantı geçersiz veya süresi dolmuş.",
+      "again": "Yeni bağlantı iste",
+      "mismatch": "Şifreler eşleşmiyor.",
+      "mailSubject": "YMY: yeni şifre belirleyin",
+      "mailHello": "Merhaba {name},",
+      "mailBody": "Birisi (umarız sizsiniz) YMY hesabınızın şifresini sıfırlamak istedi. Yeni şifre belirlemek için bağlantıyı açın. Bağlantı tek kullanımlıktır ve bir saat geçerlidir:",
+      "mailIgnore": "Bu isteği siz yapmadıysanız e-postayı dikkate almayın: şifreniz değişmez."
+    }
   },
   "account": {
     "title": "Şirket hesabı",

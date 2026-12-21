@@ -22,7 +22,7 @@ import { answerRequest } from "@/lib/agent/tools";
 import { siteBase } from "@/lib/agent/offers";
 import type { Locale } from "@/lib/i18n";
 
-export type Contacts = { phone?: string; email?: string; telegram?: string; whatsapp?: string; hours?: string };
+export type Contacts = { phone?: string; email?: string; telegram?: string; whatsapp?: string; hours?: string; requisites?: string };
 
 /** Operator's contacts from Admin → Chats (stored as one JSON setting). */
 export async function getContacts(): Promise<Contacts> {

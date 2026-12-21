@@ -22,7 +22,7 @@ export default async function Brands({ params }: PageProps<"/[lang]/brands">) {
 
 async function List({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const brands = await getBrands();
-  if (!brands.length) return <EmptyNote dict={dict} />;
+  if (!brands.length) return <EmptyNote dict={dict} invite={lang} />;
   return (
     <div className="flex flex-wrap gap-3">
       {brands.map((b) => (

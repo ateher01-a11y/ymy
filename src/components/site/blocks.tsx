@@ -40,10 +40,16 @@ export function PageTitle({ children }: { children: React.ReactNode }) {
   return <h1 className="mb-8 text-[30px] leading-tight text-black sm:text-[36px]">{children}</h1>;
 }
 
-export function EmptyNote({ dict, next = false }: { dict: Dictionary; next?: boolean }) {
+export function EmptyNote({ dict, next = false, invite }: { dict: Dictionary; next?: boolean; invite?: string }) {
   return (
-    <div className="border border-dashed border-line bg-tile-light p-8 text-center text-muted">
-      {next ? dict.site.comingNext : dict.site.empty}
+    <div className="border border-dashed border-line bg-tile-light p-8 text-center text-muted" data-testid="empty-note">
+      {invite ? dict.footer.earlyNote : next ? dict.site.comingNext : dict.site.empty}
+      {invite && (
+        <div className="mt-4 flex flex-wrap justify-center gap-3">
+          <Link href={`/${invite}/register`} className="bg-brand px-5 py-2 text-sm font-semibold text-white">{dict.auth.submitRegister}</Link>
+          <Link href={`/${invite}/rfq/new`} className="border border-brand px-5 py-2 text-sm font-semibold text-brand">{dict.site.banner2.cta}</Link>
+        </div>
+      )}
     </div>
   );
 }
