@@ -43,6 +43,7 @@ const productSchema = z.object({
   tiers: z.array(z.object({ minQty: num, price: num })).min(1),
   attributes: z.array(z.object({ key: z.string().trim().min(1).max(80), value: z.string().trim().min(1).max(200) })),
   certificates: z.array(z.string().trim().min(1).max(80)),
+  images: z.array(z.url({ protocol: /^https?$/ }).max(500)).max(10),
   published: z.boolean(),
 });
 
@@ -104,6 +105,11 @@ function readForm(formData: FormData) {
       .split(",")
       .map((c) => c.trim())
       .filter(Boolean),
+    // Photo links, one per line (spaces and commas also separate them).
+    images: String(formData.get("images") ?? "")
+      .split(/[\s,]+/)
+      .map((u) => u.trim())
+      .filter(Boolean),
     published: formData.get("published") === "on",
   };
 }
@@ -161,6 +167,7 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
     incoterms: d.incoterms,
     attributes: d.attributes,
     certificates: d.certificates,
+    images: d.images,
     published: d.published,
   };
   const tiers = d.tiers

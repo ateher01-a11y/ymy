@@ -18,7 +18,7 @@ import { applyPromo, promoActive } from "@/lib/pricing";
 import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile";
 import { Stars, flag } from "@/components/site/blocks";
 import { SupplierTerms } from "@/components/site/supplier-terms";
-import { LandedBox } from "@/components/site/landed";
+import { LandedBox, unitLabel } from "@/components/site/landed";
 import { WorldPriceBox } from "@/components/site/world-price";
 import { parseWant, toProductUnits } from "@/lib/lot";
 import { CapacityRows, CountryProduction } from "@/components/site/production";
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/products/[
   const low = p.priceTiers.length ? Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p))) : null;
   const fill = (s: string) =>
     s.replaceAll("{name}", t(p.name, lang)).replaceAll("{price}", low != null ? formatMoney(low, p.currency, lang) : "—").replaceAll("{supplier}", p.company.name)
-      .replaceAll("{country}", countryName(p.originCountry, lang)).replaceAll("{unit}", p.unit).replaceAll("{moq}", formatNumber(p.moq, lang)).replaceAll("{incoterms}", [...new Set(p.priceTiers.map((x) => x.incoterm))].join("/"));
+      .replaceAll("{country}", countryName(p.originCountry, lang)).replaceAll("{unit}", unitLabel(p.unit, dict)).replaceAll("{moq}", formatNumber(p.moq, lang)).replaceAll("{incoterms}", [...new Set(p.priceTiers.map((x) => x.incoterm))].join("/"));
   const own = clip(t(p.description, lang), 90);
   return pageMeta({ lang, path: `/products/${p.slug}`, title: fill(dict.seo.product.title), description: `${fill(dict.seo.product.description)}${own ? ` ${own}` : ""}`, images: p.images });
 }
@@ -136,7 +136,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
           <div className="space-y-2" data-testid="tier-prices">
             {p.priceTiers.map((tier) => (
               <div key={tier.id} className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
-                <span className="text-sm text-muted">{x.priceFrom.replace("{unit}", p.unit).replace("{n}", formatNumber(tier.minQty, lang))} · {tier.incoterm}</span>
+                <span className="text-sm text-muted">{x.priceFrom.replace("{unit}", unitLabel(p.unit, dict)).replace("{n}", formatNumber(tier.minQty, lang))} · {tier.incoterm}</span>
                 <span>
                   {promo && <span className="me-2 text-slate-400 line-through">{formatMoney(tier.price, p.currency, lang)}</span>}
                   <b className="text-[22px] text-black">{formatMoney(applyPromo(Number(tier.price), p), p.currency, lang)}</b>
@@ -165,7 +165,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
                 {hidden}
                 <input type="hidden" name="go" value="cart" />
                 <input name="quantity" type="number" min={Number(p.moq)} step="any" defaultValue={wantUnits ?? Number(p.moq)} aria-label={dict.cart.quantity} className="w-32 border border-blue-300 px-3 py-3" />
-                <span className="self-center text-muted">{p.unit}</span>
+                <span className="self-center text-muted">{unitLabel(p.unit, dict)}</span>
                 <button className="flex-1 bg-brand px-6 py-3 text-lg text-white hover:bg-[#003eff]">{x.addToCart}</button>
               </form>
               <div className="flex flex-wrap gap-2">
@@ -199,13 +199,13 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
           )}
 
           <dl className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
-            <dt className="text-muted">{dict.catalog.moq}</dt><dd>{formatNumber(p.moq, lang)} {p.unit}</dd>
+            <dt className="text-muted">{dict.catalog.moq}</dt><dd>{formatNumber(p.moq, lang)} {unitLabel(p.unit, dict)}</dd>
             {p.leadTimeDays != null && <><dt className="text-muted">{dict.catalog.lead}</dt><dd>{p.leadTimeDays} {dict.catalog.days}</dd></>}
             {p.stock != null && (
               <>
                 <dt className="text-muted">{dict.catalog.stock}</dt>
                 <dd data-testid="stock">
-                  {Number(p.stock) > 0 ? `${formatNumber(p.stock, lang)} ${p.unit}` : dict.catalog.outOfStock}
+                  {Number(p.stock) > 0 ? `${formatNumber(p.stock, lang)} ${unitLabel(p.unit, dict)}` : dict.catalog.outOfStock}
                   {p.stockUpdatedAt && <span className="block text-xs text-slate-400">{d.stockUpdated} {p.stockUpdatedAt.toLocaleDateString(lang)}</span>}
                 </dd>
               </>

@@ -33,6 +33,7 @@ async function EditProduct({ params }: { params: PageProps<"/[lang]/account/prod
         categories={categories}
         countries={countries}
         currencies={site.currencies}
+        unitLabels={dict.lot.units}
         values={{
           id: p.id,
           name: t(p.name, lang),
@@ -59,6 +60,7 @@ async function EditProduct({ params }: { params: PageProps<"/[lang]/account/prod
           tiers: p.priceTiers.map((x) => ({ minQty: String(x.minQty), price: String(x.price) })),
           attributes: attrs.map((a) => ({ key: String(a.key), value: String(a.value) })),
           certificates: p.certificates.join(", "),
+          images: p.images.join("\n"),
           published: p.published,
         }}
       />

@@ -270,7 +270,9 @@
       "DANGEROUS": "Dangerous goods (IMDG / ADR)",
       "REEFER": "Temperature-controlled (reefer)",
       "OVERSIZE": "Oversize / heavy-lift"
-    }
+    },
+    "images": "Photos (links)",
+    "imagesHint": "One link per line, up to 10; the first is the main photo. Links must start with https://"
   },
   "myProducts": {
     "title": "My products",
@@ -283,7 +285,10 @@
     "delete": "Delete",
     "view": "View",
     "notSeller": "Your company type does not list products. Buyers post tenders instead.",
-    "manage": "Manage products"
+    "manage": "Manage products",
+    "bulk": "Upload price list (CSV/YML)",
+    "sku": "SKU",
+    "stock": "In stock"
   },
   "rfqForm": {
     "titleNew": "New tender",
@@ -933,7 +938,16 @@
       "payment.updated": "a payment was sent, held, confirmed or released",
       "booking.requested": "a shipper asked for space on your route",
       "booking.updated": "the carrier confirmed or declined your booking",
-      "tracking.updated": "new cargo status in a deal"
+      "tracking.updated": "new cargo status in a deal",
+      "message.received": "a new message in a chat with your company",
+      "freight.tender": "a new freight tender you can bid on",
+      "freight.bid": "a carrier bid on your freight tender",
+      "freight.awarded": "a freight tender was awarded",
+      "approval.requested": "a purchase needs your approval",
+      "approval.decided": "a purchase approval was granted or refused",
+      "alert.price": "a watched product's price fell to your target",
+      "alert.search": "new products match your saved search",
+      "finance.updated": "a trade finance application changed status"
     },
     "delivery": {
       "sent": "delivered",
@@ -951,7 +965,7 @@
     "feeds": "Price and stock feed",
     "feedUrl": "Feed link (CSV or YML)",
     "feedFile": "or a file",
-    "feedHint": "CSV with a header: sku, stock, price, currency (plus name, category, origin, unit, moq to create new products). YML: Yandex Market format, offers with vendorCode, price, currencyId, count.",
+    "feedHint": "CSV with a header row: sku, stock, price, currency; to create new products also name, category, origin, unit, moq (optional: brand, description, image). Category and country may be names in any language; Russian column names work too. YML: Yandex Market format (offer with vendorCode, price, currencyId, count, name, picture).",
     "importNow": "Import",
     "importDone": "Done",
     "errors": {
@@ -960,7 +974,13 @@
       "url": "This address is not allowed: use a public https URL",
       "feed": "Could not read the feed",
       "empty": "No rows found in the feed"
-    }
+    },
+    "newItemsDefaults": "For new products without their own category or country",
+    "defaultCategory": "Category",
+    "defaultOrigin": "Country of origin",
+    "feedTemplate": "Download a CSV template",
+    "errorsInLog": "Row errors are listed in the upload log: click the red number.",
+    "defaultUnit": "Unit"
   },
   "developers": {
     "title": "API for developers",
@@ -1941,7 +1961,10 @@
       "m3": "m³",
       "m2": "m²",
       "m": "m",
-      "set": "set"
+      "set": "set",
+      "l": "l",
+      "pallet": "pallet",
+      "TEU": "TEU"
     }
   },
   "fx": {

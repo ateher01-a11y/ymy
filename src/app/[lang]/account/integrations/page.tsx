@@ -5,7 +5,7 @@ import { removeWebhook, revokeApiKey, testWebhook } from "@/app/actions/integrat
 import { ApiKeyForm, ImportForm, WebhookForm } from "@/components/integration-forms";
 import { db } from "@/lib/db";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
-import { requireCompany } from "@/lib/seller";
+import { formOptions, requireCompany } from "@/lib/seller";
 import { WEBHOOK_EVENTS } from "@/lib/webhooks";
 
 export default async function IntegrationsPage({ params }: PageProps<"/[lang]/account/integrations">) {
@@ -38,10 +38,11 @@ async function Integrations({ lang, dict }: { lang: Locale; dict: Dictionary }) 
   const { company, role } = await requireCompany(lang);
   const t = dict.integrations;
   const manage = ["owner", "admin"].includes(role);
-  const [keys, hooks, runs] = await Promise.all([
+  const [keys, hooks, runs, opts] = await Promise.all([
     db.apiKey.findMany({ where: { companyId: company.id }, orderBy: { createdAt: "desc" } }),
     db.webhookEndpoint.findMany({ where: { companyId: company.id }, include: { deliveries: { orderBy: { createdAt: "desc" }, take: 5 } }, orderBy: { createdAt: "desc" } }),
     db.importRun.findMany({ where: { companyId: company.id }, orderBy: { createdAt: "desc" }, take: 10 }),
+    formOptions(lang),
   ]);
   return (
     <div className="space-y-8">
@@ -174,9 +175,9 @@ async function Integrations({ lang, dict }: { lang: Locale; dict: Dictionary }) 
             </table>
           )}
         </section>
-        <section className={`${card} p-5`}>
+        <section id="feed" className={`${card} scroll-mt-24 p-5`}>
           <h2 className="mb-3 font-semibold">{t.feeds}</h2>
-          <ImportForm lang={lang} t={t} />
+          <ImportForm lang={lang} t={t} categories={opts.categories} countries={opts.countries} defaultOrigin={company.country} unitLabels={dict.lot.units} />
         </section>
       </div>
     </div>

@@ -33,6 +33,7 @@ export type ProductFormValues = {
   tiers: { minQty: string; price: string }[];
   attributes: { key: string; value: string }[];
   certificates: string;
+  images?: string;
   published: boolean;
 };
 
@@ -42,7 +43,7 @@ const INCOTERMS = ["EXW", "FCA", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU"
 const UNITS = ["pcs", "t", "kg", "m", "m2", "m3", "l", "set", "pallet", "TEU"];
 
 export function ProductForm({
-  lang, t, values, categories, countries, currencies,
+  lang, t, values, categories, countries, currencies, unitLabels = {},
 }: {
   lang: string;
   t: P;
@@ -50,6 +51,7 @@ export function ProductForm({
   categories: { id: string; name: string }[];
   countries: { code: string; name: string }[];
   currencies: readonly string[];
+  unitLabels?: Record<string, string>;
 }) {
   const [state, action, pending] = useActionState(saveProduct, {});
   const [tiers, setTiers] = useState(values.tiers.length ? values.tiers : [{ minQty: "", price: "" }]);
@@ -90,6 +92,11 @@ export function ProductForm({
           {t.description}
           <textarea name="description" rows={4} defaultValue={values.description} className={input} />
         </label>
+        <label className={label}>
+          {t.images}
+          <textarea name="images" rows={3} defaultValue={values.images} placeholder="https://example.com/photo-1.jpg" className={`${input} font-mono text-xs`} data-testid="images" />
+          <span className="mt-1 block text-xs font-normal text-slate-500">{t.imagesHint}</span>
+        </label>
       </section>
 
       <section className="space-y-4 rounded-lg border border-slate-200 bg-white p-5">
@@ -105,7 +112,7 @@ export function ProductForm({
           <label className={label}>
             {t.unit}
             <select name="unit" defaultValue={values.unit} className={input}>
-              {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
+              {UNITS.map((u) => <option key={u} value={u}>{unitLabels[u] ?? u}</option>)}
             </select>
           </label>
           <label className={label}>

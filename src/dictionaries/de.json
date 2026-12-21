@@ -258,7 +258,9 @@
     "capacityMonth": "Kapazität pro Monat",
     "capacityMonthHint": "Wie viel Sie pro Monat produzieren oder liefern können, in Produkteinheiten.",
     "capacityMax": "Steigerbar auf, pro Monat",
-    "capacityRamp": "Tage bis zur Steigerung"
+    "capacityRamp": "Tage bis zur Steigerung",
+    "images": "Fotos (Links)",
+    "imagesHint": "Ein Link pro Zeile, bis zu 10; der erste ist das Hauptfoto. Links beginnen mit https://"
   },
   "myProducts": {
     "title": "Meine Produkte",
@@ -271,7 +273,10 @@
     "delete": "Löschen",
     "view": "Ansehen",
     "notSeller": "Ihr Unternehmenstyp stellt keine Produkte ein. Einkäufer veröffentlichen stattdessen Ausschreibungen.",
-    "manage": "Produkte verwalten"
+    "manage": "Produkte verwalten",
+    "bulk": "Preisliste hochladen (CSV/YML)",
+    "sku": "Artikelnr.",
+    "stock": "Bestand"
   },
   "rfqForm": {
     "titleNew": "Neue Ausschreibung",
@@ -876,7 +881,16 @@
       "payment.updated": "eine Zahlung wurde gesendet, hinterlegt, bestätigt oder freigegeben",
       "booking.requested": "ein Versender hat Platz auf Ihrer Route angefragt",
       "booking.updated": "der Frachtführer hat Ihre Buchung bestätigt oder abgelehnt",
-      "tracking.updated": "neuer Frachtstatus in einem Deal"
+      "tracking.updated": "neuer Frachtstatus in einem Deal",
+      "message.received": "neue Nachricht an Ihr Unternehmen",
+      "freight.tender": "neue Frachtausschreibung zum Bieten",
+      "freight.bid": "ein Frachtführer hat auf Ihre Ausschreibung geboten",
+      "freight.awarded": "Frachtausschreibung vergeben",
+      "approval.requested": "ein Einkauf wartet auf Ihre Freigabe",
+      "approval.decided": "Einkaufsfreigabe erteilt oder abgelehnt",
+      "alert.price": "Preis eines beobachteten Produkts hat Ihr Ziel erreicht",
+      "alert.search": "neue Produkte zu Ihrer gespeicherten Suche",
+      "finance.updated": "Status eines Finanzierungsantrags geändert"
     },
     "delivery": {
       "sent": "zugestellt",
@@ -903,7 +917,13 @@
       "url": "Diese Adresse ist nicht erlaubt: Verwenden Sie eine öffentliche https-URL",
       "feed": "Der Feed konnte nicht gelesen werden",
       "empty": "Im Feed wurden keine Zeilen gefunden"
-    }
+    },
+    "newItemsDefaults": "Für neue Produkte ohne eigene Kategorie oder Land",
+    "defaultCategory": "Kategorie",
+    "defaultOrigin": "Herkunftsland",
+    "feedTemplate": "CSV-Vorlage herunterladen",
+    "errorsInLog": "Zeilenfehler stehen im Upload-Protokoll: auf die rote Zahl klicken.",
+    "defaultUnit": "Einheit"
   },
   "developers": {
     "title": "API für Entwickler",
@@ -1797,7 +1817,10 @@
       "m3": "m³",
       "m2": "m²",
       "m": "m",
-      "set": "Satz"
+      "set": "Satz",
+      "l": "l",
+      "pallet": "Palette",
+      "TEU": "TEU"
     }
   },
   "fx": {

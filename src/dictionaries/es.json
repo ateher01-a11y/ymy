@@ -258,7 +258,9 @@
     "capacityMonth": "Capacidad por mes",
     "capacityMonthHint": "Cuánto puede producir o enviar al mes, en unidades del producto.",
     "capacityMax": "Ampliable hasta, por mes",
-    "capacityRamp": "Días para ampliar"
+    "capacityRamp": "Días para ampliar",
+    "images": "Fotos (enlaces)",
+    "imagesHint": "Un enlace por línea, hasta 10; el primero es la foto principal. Deben empezar con https://"
   },
   "myProducts": {
     "title": "Mis productos",
@@ -271,7 +273,10 @@
     "delete": "Eliminar",
     "view": "Ver",
     "notSeller": "Su tipo de empresa no publica productos. Los compradores publican licitaciones.",
-    "manage": "Gestionar productos"
+    "manage": "Gestionar productos",
+    "bulk": "Subir lista de precios (CSV/YML)",
+    "sku": "SKU",
+    "stock": "Stock"
   },
   "rfqForm": {
     "titleNew": "Nueva licitación",
@@ -876,7 +881,16 @@
       "payment.updated": "un pago fue enviado, retenido, confirmado o liberado",
       "booking.requested": "un remitente pidió espacio en su ruta",
       "booking.updated": "el transportista confirmó o rechazó su reserva",
-      "tracking.updated": "nuevo estado de la carga en una operación"
+      "tracking.updated": "nuevo estado de la carga en una operación",
+      "message.received": "nuevo mensaje para su empresa",
+      "freight.tender": "nueva licitación de transporte para ofertar",
+      "freight.bid": "un transportista ofertó en su licitación",
+      "freight.awarded": "licitación de transporte adjudicada",
+      "approval.requested": "una compra requiere su aprobación",
+      "approval.decided": "aprobación de compra concedida o rechazada",
+      "alert.price": "el precio de un producto seguido bajó a su objetivo",
+      "alert.search": "nuevos productos para su búsqueda guardada",
+      "finance.updated": "una solicitud de financiación cambió de estado"
     },
     "delivery": {
       "sent": "entregado",
@@ -903,7 +917,13 @@
       "url": "Esta dirección no está permitida: use una URL https pública",
       "feed": "No se pudo leer el feed",
       "empty": "No se encontraron filas en el feed"
-    }
+    },
+    "newItemsDefaults": "Para productos nuevos sin categoría o país propios",
+    "defaultCategory": "Categoría",
+    "defaultOrigin": "País de origen",
+    "feedTemplate": "Descargar plantilla CSV",
+    "errorsInLog": "Los errores por fila están en el registro: pulse el número rojo.",
+    "defaultUnit": "Unidad"
   },
   "developers": {
     "title": "API para desarrolladores",
@@ -1797,7 +1817,10 @@
       "m3": "m³",
       "m2": "m²",
       "m": "m",
-      "set": "juego"
+      "set": "juego",
+      "l": "l",
+      "pallet": "palé",
+      "TEU": "TEU"
     }
   },
   "fx": {

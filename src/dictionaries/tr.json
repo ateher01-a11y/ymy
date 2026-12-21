@@ -258,7 +258,9 @@
     "capacityMonth": "Aylık kapasite",
     "capacityMonthHint": "Ayda ürün biriminde ne kadar üretebilir veya sevk edebilirsiniz.",
     "capacityMax": "Aylık artırılabilir",
-    "capacityRamp": "Artırma süresi (gün)"
+    "capacityRamp": "Artırma süresi (gün)",
+    "images": "Fotoğraflar (bağlantılar)",
+    "imagesHint": "Satır başına bir bağlantı, en fazla 10; ilki ana fotoğraftır. https:// ile başlamalı"
   },
   "myProducts": {
     "title": "Ürünlerim",
@@ -271,7 +273,10 @@
     "delete": "Sil",
     "view": "Görüntüle",
     "notSeller": "Şirket türünüz ürün listelemez. Alıcılar bunun yerine ihale açar.",
-    "manage": "Ürünleri yönet"
+    "manage": "Ürünleri yönet",
+    "bulk": "Fiyat listesi yükle (CSV/YML)",
+    "sku": "Stok kodu",
+    "stock": "Stok"
   },
   "rfqForm": {
     "titleNew": "Yeni ihale",
@@ -876,7 +881,16 @@
       "payment.updated": "bir ödeme gönderildi, bloke edildi, onaylandı veya serbest bırakıldı",
       "booking.requested": "bir gönderici rotanızda yer istedi",
       "booking.updated": "taşıyıcı rezervasyonunuzu onayladı veya reddetti",
-      "tracking.updated": "bir anlaşmada yeni yük durumu"
+      "tracking.updated": "bir anlaşmada yeni yük durumu",
+      "message.received": "şirketinize yeni mesaj",
+      "freight.tender": "teklif verebileceğiniz yeni nakliye ihalesi",
+      "freight.bid": "bir taşıyıcı ihalenize teklif verdi",
+      "freight.awarded": "nakliye ihalesi sonuçlandı",
+      "approval.requested": "bir satın alma onayınızı bekliyor",
+      "approval.decided": "satın alma onayı verildi veya reddedildi",
+      "alert.price": "takip edilen ürünün fiyatı hedefinize düştü",
+      "alert.search": "kayıtlı aramanıza yeni ürünler",
+      "finance.updated": "finansman başvurusunun durumu değişti"
     },
     "delivery": {
       "sent": "iletildi",
@@ -903,7 +917,13 @@
       "url": "Bu adrese izin verilmiyor: herkese açık bir https URL'si kullanın",
       "feed": "Besleme okunamadı",
       "empty": "Beslemede satır bulunamadı"
-    }
+    },
+    "newItemsDefaults": "Dosyada kategori veya ülke olmayan yeni ürünler için",
+    "defaultCategory": "Kategori",
+    "defaultOrigin": "Menşe ülke",
+    "feedTemplate": "CSV şablonunu indir",
+    "errorsInLog": "Satır hataları yükleme günlüğünde: kırmızı sayıya tıklayın.",
+    "defaultUnit": "Birim"
   },
   "developers": {
     "title": "Geliştiriciler için API",
@@ -1797,7 +1817,10 @@
       "m3": "m³",
       "m2": "m²",
       "m": "m",
-      "set": "takım"
+      "set": "takım",
+      "l": "l",
+      "pallet": "palet",
+      "TEU": "TEU"
     }
   },
   "fx": {

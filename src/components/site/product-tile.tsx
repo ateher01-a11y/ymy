@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { LandedLine, LotLine, ShipFrom } from "@/components/site/landed";
+import { LandedLine, LotLine, ShipFrom, unitLabel } from "@/components/site/landed";
 import type { Lot } from "@/lib/lot";
 import type { Sheet } from "@/lib/landed-cost";
 import type { Duty } from "@/lib/duties";
@@ -23,7 +23,7 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
   const href = `/${lang}/products/${p.slug}${query ? `?${query}` : ""}`;
   const tiers = [...p.priceTiers].sort((a, b) => Number(a.minQty) - Number(b.minQty));
   const best = tiers.reduce<(typeof tiers)[number] | undefined>((m, x) => (!m || Number(x.price) < Number(m.price) ? x : m), undefined);
-  const fromQty = (q: unknown) => c.fromQty.replace("{n}", formatNumber(q as number, lang)).replace("{unit}", p.unit);
+  const fromQty = (q: unknown) => c.fromQty.replace("{n}", formatNumber(q as number, lang)).replace("{unit}", unitLabel(p.unit, dict));
   const image = p.images[0];
   const promo = promoActive(p);
   const hidden = (
@@ -64,7 +64,7 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
       {best && (
         <div className="relative mt-3">
           <div className="text-[22px] font-bold text-black">
-            {formatMoney(applyPromo(Number(best.price), p), p.currency, lang)} <span className="text-sm font-normal text-muted">/ {p.unit}</span>
+            {formatMoney(applyPromo(Number(best.price), p), p.currency, lang)} <span className="text-sm font-normal text-muted">/ {unitLabel(p.unit, dict)}</span>
             {promo && <span className="ms-2 text-sm font-normal text-slate-400 line-through">{formatMoney(best.price, p.currency, lang)}</span>}
           </div>
           <Suspense fallback={null}><InDisplay amount={applyPromo(Number(best.price), p)} currency={p.currency} lang={lang} dict={dict} className="block text-xs" /></Suspense>
@@ -85,7 +85,7 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
             <div className="pointer-events-none absolute bottom-full start-0 z-10 mb-2 hidden w-full border border-line bg-white p-3 shadow-lg group-hover:block">
               {tiers.map((x) => (
                 <div key={x.id} className="mb-2 last:mb-0">
-                  <div className="font-bold">{formatMoney(applyPromo(Number(x.price), p), p.currency, lang)} <span className="text-xs font-normal text-muted">/ {p.unit}</span></div>
+                  <div className="font-bold">{formatMoney(applyPromo(Number(x.price), p), p.currency, lang)} <span className="text-xs font-normal text-muted">/ {unitLabel(p.unit, dict)}</span></div>
                   <div className="text-[11px] text-muted">{fromQty(x.minQty)} · {x.incoterm}</div>
                 </div>
               ))}

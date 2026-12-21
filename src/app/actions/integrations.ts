@@ -9,7 +9,9 @@ import { getCurrentUser } from "@/lib/auth";
 import { hasLocale } from "@/lib/i18n";
 import { newApiKey } from "@/lib/api/auth";
 import { WEBHOOK_EVENTS, safeOutboundUrl, sendPing } from "@/lib/webhooks";
-import { applyStock, fetchFeed, parseFeed } from "@/lib/stock";
+import { applyStock, fetchFeed, parseFeed, resolveCountry } from "@/lib/stock";
+
+const FEED_UNITS = ["pcs", "t", "kg", "m", "m2", "m3", "l", "set", "pallet", "TEU"];
 
 export type KeyState = { error?: "invalid" | "notAllowed"; key?: string };
 export type HookState = { error?: "invalid" | "url" | "notAllowed"; saved?: boolean };
@@ -100,7 +102,13 @@ export async function importFeed(_prev: ImportState, fd: FormData): Promise<Impo
   }
   const rows = parseFeed(text);
   if (!rows.length) return { error: "empty" };
-  const run = await applyStock(company.id, rows, source);
+  // Category and country for new rows that carry none (a YML feed usually has neither).
+  const defCat = String(fd.get("defaultCategoryId") ?? "");
+  const categoryId = defCat && (await db.category.findUnique({ where: { id: defCat }, select: { id: true } }))?.id;
+  const origin = resolveCountry(String(fd.get("defaultOrigin") ?? "") || undefined);
+  const unit = String(fd.get("defaultUnit") ?? "");
+  const run = await applyStock(company.id, rows, source, { categoryId: categoryId || undefined, origin, unit: FEED_UNITS.includes(unit) ? unit : undefined, locale: lang });
   revalidatePath(`/${lang}/account/integrations`);
+  revalidatePath(`/${lang}/account/products`);
   return { result: { total: run.total, updated: run.updated, created: run.created, errors: Array.isArray(run.errors) ? run.errors.length : 0 } };
 }
