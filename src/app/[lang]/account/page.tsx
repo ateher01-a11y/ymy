@@ -9,7 +9,7 @@ import { db } from "@/lib/db";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
 
-export default async function AccountPage({ params }: PageProps<"/[lang]/account">) {
+export default async function AccountPage({ params, searchParams }: PageProps<"/[lang]/account">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
@@ -17,6 +17,7 @@ export default async function AccountPage({ params }: PageProps<"/[lang]/account
   return (
     <div>
       <h1 className="mb-6 text-2xl font-bold">{dict.account.title}</h1>
+      <Suspense fallback={null}><ClaimedNote lang={lang} dict={dict} searchParams={searchParams} /></Suspense>
       <Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-slate-200" />}>
         <Account lang={lang} dict={dict} />
       </Suspense>
@@ -108,6 +109,24 @@ async function Account({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           {user.name} · {user.email}
         </div>
       </aside>
+    </div>
+  );
+}
+
+/** After a producer page was claimed: what to do next (check the profile, add goods or a price list). */
+async function ClaimedNote({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/account">["searchParams"] }) {
+  const sp = await searchParams;
+  if (typeof sp.claimed !== "string") return null;
+  const t = dict.producers;
+  return (
+    <div role="status" className="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 p-5 text-sm text-emerald-900" data-testid="claimed-note">
+      <div className="text-base font-semibold">{t.claimedTitle}</div>
+      <p className="mt-1">{t.claimedText}</p>
+      <div className="mt-3 flex flex-wrap gap-3">
+        <Link href={`/${lang}/account/products/new`} className="rounded-md bg-emerald-700 px-3 py-1.5 font-semibold text-white">{t.addProduct}</Link>
+        <Link href={`/${lang}/account/integrations`} className="rounded-md border border-emerald-700 px-3 py-1.5 font-semibold text-emerald-800">{t.importPrice}</Link>
+        <Link href={`/${lang}/account/terms`} className="rounded-md border border-emerald-700 px-3 py-1.5 font-semibold text-emerald-800">{t.setTerms}</Link>
+      </div>
     </div>
   );
 }

@@ -218,28 +218,30 @@ model Company {
   freightBids     FreightBid[]
   financeRequests FinanceRequest[]
   purchaseLists   PurchaseList[]
+  // Set when the company came from claiming an unclaimed producer page (/producers/...).
+  producer        Producer?
 
   @@index([type, country])
 }
 
 model User {
-  id            String        @id @default(cuid())
-  email         String        @unique
-  name          String?
-  passwordHash  String?
-  locale        String        @default("en")
-  currency      String        @default("USD")
+  id             String          @id @default(cuid())
+  email          String          @unique
+  name           String?
+  passwordHash   String?
+  locale         String          @default("en")
+  currency       String          @default("USD")
   // Platform staff: verification, moderation, disputes.
-  isAdmin       Boolean       @default(false)
-  createdAt     DateTime      @default(now())
-  memberships   Membership[]
-  sessions      Session[]
+  isAdmin        Boolean         @default(false)
+  createdAt      DateTime        @default(now())
+  memberships    Membership[]
+  sessions       Session[]
   passwordResets PasswordReset[]
-  dealEvents    DealEvent[]
-  dealMessages  DealMessage[]
-  crmManaged    CrmContact[]  @relation("CrmManager")
-  crmActivities CrmActivity[] @relation("CrmActivityUser")
-  crmTasks      CrmTask[]     @relation("CrmTaskAssignee")
+  dealEvents     DealEvent[]
+  dealMessages   DealMessage[]
+  crmManaged     CrmContact[]    @relation("CrmManager")
+  crmActivities  CrmActivity[]   @relation("CrmActivityUser")
+  crmTasks       CrmTask[]       @relation("CrmTaskAssignee")
 }
 
 // "Forgot password": a one-time link by e-mail; the database stores only the token's SHA-256 hash.
@@ -1447,4 +1449,93 @@ model SupportAnswer {
   updatedAt DateTime @updatedAt
 
   @@index([lang, approved])
+}
+
+// ---- Producer directory: companies from public sources that have not joined yet ----
+
+// Sales funnel of the operator: found → e-mailed → answered → claimed the page → added goods → first deal; or removed on request.
+enum ProducerStage {
+  FOUND
+  EMAILED
+  REPLIED
+  CLAIMED
+  PRODUCTS
+  DEAL
+  REMOVED
+}
+
+// An "unclaimed" company page built from public data (Wikidata, export rankings, the company's own site):
+// name, country, industry, site and what it makes. No prices or offers. The company claims it with an
+// e-mail on its own domain and then edits it as a normal supplier (Company), or asks to remove it.
+model Producer {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  name         String
+  // Name in the company's own script when it differs (e.g. 宝山钢铁, Газпром).
+  nativeName   String?
+  country      String // ISO 3166-1 alpha-2
+  city         String?
+  website      String?
+  // Lower-case host without "www.": a claim needs an e-mail on this domain (or its subdomain).
+  domain       String?
+  // Keys of src/lib/producers.ts INDUSTRIES ("steel", "mining", ...).
+  industries   String[]
+  // What it makes, from Wikidata "product or material produced": { en: [...], ru: [...] }.
+  products     Json?
+  // Short description from Wikidata: { en, ru, ... }.
+  about        Json?
+  // Description from the company's own site (meta description), in the site's language.
+  siteText     String?
+  founded      Int?
+  heavy        Boolean       @default(false)
+  // Where the record came from: "wikidata:Q123", "tim-2025:12".
+  source       String
+  // Public e-mails from the company's own site: for the operator's letters only, never shown on the page.
+  emails       String[]
+  // Secret in the invitation letter's links: one-click removal and "came from the letter" counting.
+  letterKey    String
+  stage        ProducerStage @default(FOUND)
+  stageAt      DateTime?
+  emailedAt    DateTime?
+  note         String?
+  views        Int           @default(0)
+  letterVisits Int           @default(0)
+  lastVisitAt  DateTime?
+  hidden       Boolean       @default(false)
+  companyId    String?       @unique
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  company Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  claims  ProducerClaim[]
+
+  @@index([country, hidden])
+  @@index([stage])
+}
+
+// "This is my company" or "remove this page": confirmed by a link sent to an e-mail on the company's domain,
+// or checked by the operator when the address is elsewhere.
+model ProducerClaim {
+  id          String    @id @default(cuid())
+  producerId  String
+  kind        String // claim | remove
+  email       String
+  name        String?
+  position    String?
+  phone       String?
+  message     String?
+  lang        String    @default("en")
+  // The address is on the company's own domain.
+  domainMatch Boolean   @default(false)
+  // pending (waiting for the e-mail link) | review (operator checks) | done | rejected
+  status      String    @default("pending")
+  tokenHash   String?   @unique
+  expiresAt   DateTime?
+  doneAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  producer Producer @relation(fields: [producerId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([producerId])
 }
