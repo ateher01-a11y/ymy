@@ -30,11 +30,20 @@ async function NewProduct({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       categories={categories}
       countries={countries}
       currencies={site.currencies}
+      unitLabels={dict.lot.units}
       values={{
         name: "", description: "", brand: "", promoPercent: "", promoUntil: "", categoryId: "", originCountry: company.country, unit: "t",
-        currency: user.currency ?? site.defaultCurrency, moq: "", leadTimeDays: "", sku: "", stock: "", incoterms: ["FOB"],
-        tiers: [], attributes: [], certificates: "", published: true,
+        // A seller usually prices in its own country's currency (a Russian plant in RUB); EXW suits any route, FOB only sea.
+        currency: homeCurrency(company.country) ?? user.currency ?? site.defaultCurrency, moq: "", leadTimeDays: "", sku: "", stock: "", incoterms: ["EXW"],
+        tiers: [], attributes: [], certificates: "", images: "", published: true,
       }}
     />
   );
+}
+
+const EURO = new Set(["AT", "BE", "CY", "DE", "EE", "ES", "FI", "FR", "GR", "HR", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PT", "SI", "SK"]);
+const HOME: Record<string, string> = { RU: "RUB", CN: "CNY", TR: "TRY", AE: "AED", IN: "INR" };
+function homeCurrency(country: string) {
+  const c = EURO.has(country) ? "EUR" : HOME[country];
+  return c && (site.currencies as readonly string[]).includes(c) ? c : null;
 }

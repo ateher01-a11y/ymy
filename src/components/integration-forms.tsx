@@ -50,20 +50,44 @@ export function WebhookForm({ lang, t, events }: { lang: string; t: T; events: r
   );
 }
 
-export function ImportForm({ lang, t }: { lang: string; t: T }) {
+export function ImportForm({ lang, t, categories = [], countries = [], defaultOrigin = "" }: {
+  lang: string; t: T;
+  categories?: { id: string; name: string }[];
+  countries?: { code: string; name: string }[];
+  defaultOrigin?: string;
+}) {
   const [state, action, pending] = useActionState(importFeed, {});
   return (
     <form action={action} className="space-y-3 text-sm">
       <input type="hidden" name="lang" value={lang} />
       {state.error && <p className="rounded bg-red-50 px-3 py-2 text-red-700">{t.errors[state.error]}{state.message ? `: ${state.message}` : ""}</p>}
       {state.result && (
-        <p className="rounded bg-emerald-50 px-3 py-2 text-emerald-800" data-testid="import-result">
+        <p className={`rounded px-3 py-2 ${state.result.errors ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-800"}`} data-testid="import-result">
           {t.importDone}: {t.rows} {state.result.total} · {t.updated} {state.result.updated} · {t.created} {state.result.created} · {t.rowErrors} {state.result.errors}
+          {state.result.errors > 0 && <span className="block text-xs">{t.errorsInLog}</span>}
         </p>
       )}
       <label className="block">{t.feedUrl}<input name="url" type="url" placeholder="https://example.com/price.yml" className={input} /></label>
       <label className="block">{t.feedFile}<input name="file" type="file" accept=".csv,.txt,.xml,.yml" className={input} /></label>
+      {categories.length > 0 && (
+        <fieldset className="grid gap-3 rounded border border-slate-200 p-3 sm:grid-cols-2">
+          <legend className="px-1 text-xs text-slate-500">{t.newItemsDefaults}</legend>
+          <label className="block">{t.defaultCategory}
+            <select name="defaultCategoryId" defaultValue="" className={input}>
+              <option value="">—</option>
+              {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+          </label>
+          <label className="block">{t.defaultOrigin}
+            <select name="defaultOrigin" defaultValue={defaultOrigin} className={input}>
+              <option value="">—</option>
+              {countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+            </select>
+          </label>
+        </fieldset>
+      )}
       <p className="text-xs text-slate-500">{t.feedHint}</p>
+      <p className="text-xs"><a href="/templates/ymy-price-template.csv" download className="text-blue-700 underline" data-testid="feed-template">{t.feedTemplate}</a></p>
       <button disabled={pending} className={button}>{t.importNow}</button>
     </form>
   );

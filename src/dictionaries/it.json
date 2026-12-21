@@ -258,7 +258,9 @@
     "capacityMonth": "Capacità al mese",
     "capacityMonthHint": "Quanto può produrre o spedire al mese, in unità di prodotto.",
     "capacityMax": "Aumentabile fino a, al mese",
-    "capacityRamp": "Giorni per aumentare"
+    "capacityRamp": "Giorni per aumentare",
+    "images": "Foto (link)",
+    "imagesHint": "Un link per riga, fino a 10; il primo è la foto principale. Devono iniziare con https://"
   },
   "myProducts": {
     "title": "I miei prodotti",
@@ -271,7 +273,10 @@
     "delete": "Elimina",
     "view": "Apri",
     "notSeller": "Il tuo tipo di azienda non pubblica prodotti. Gli acquirenti pubblicano invece gare.",
-    "manage": "Gestisci prodotti"
+    "manage": "Gestisci prodotti",
+    "bulk": "Carica listino (CSV/YML)",
+    "sku": "SKU",
+    "stock": "Giacenza"
   },
   "rfqForm": {
     "titleNew": "Nuova gara",
@@ -876,7 +881,16 @@
       "payment.updated": "un pagamento è stato inviato, trattenuto, confermato o rilasciato",
       "booking.requested": "uno spedizioniere ha chiesto spazio sulla tua tratta",
       "booking.updated": "il vettore ha confermato o rifiutato la tua prenotazione",
-      "tracking.updated": "nuovo stato del carico in una trattativa"
+      "tracking.updated": "nuovo stato del carico in una trattativa",
+      "message.received": "nuovo messaggio per la vostra azienda",
+      "freight.tender": "nuova gara di trasporto a cui partecipare",
+      "freight.bid": "un vettore ha offerto nella vostra gara",
+      "freight.awarded": "gara di trasporto aggiudicata",
+      "approval.requested": "un acquisto richiede la vostra approvazione",
+      "approval.decided": "approvazione d'acquisto concessa o negata",
+      "alert.price": "il prezzo di un prodotto seguito è sceso al vostro obiettivo",
+      "alert.search": "nuovi prodotti per la ricerca salvata",
+      "finance.updated": "una richiesta di finanziamento ha cambiato stato"
     },
     "delivery": {
       "sent": "consegnato",
@@ -903,7 +917,12 @@
       "url": "Questo indirizzo non è consentito: usa un URL https pubblico",
       "feed": "Impossibile leggere il feed",
       "empty": "Nessuna riga trovata nel feed"
-    }
+    },
+    "newItemsDefaults": "Per nuovi prodotti senza categoria o paese",
+    "defaultCategory": "Categoria",
+    "defaultOrigin": "Paese di origine",
+    "feedTemplate": "Scarica il modello CSV",
+    "errorsInLog": "Gli errori per riga sono nel registro: clicca il numero rosso."
   },
   "developers": {
     "title": "API per sviluppatori",
@@ -1797,7 +1816,10 @@
       "m3": "m³",
       "m2": "m²",
       "m": "m",
-      "set": "set"
+      "set": "set",
+      "l": "l",
+      "pallet": "pallet",
+      "TEU": "TEU"
     }
   },
   "fx": {

@@ -258,7 +258,9 @@
     "capacityMonth": "月产能",
     "capacityMonthHint": "每月可生产或发货的数量（按产品单位）。",
     "capacityMax": "可扩产至（每月）",
-    "capacityRamp": "扩产所需天数"
+    "capacityRamp": "扩产所需天数",
+    "images": "照片（链接）",
+    "imagesHint": "每行一个链接，最多10个；第一个为主图。链接需以 https:// 开头"
   },
   "myProducts": {
     "title": "我的产品",
@@ -271,7 +273,10 @@
     "delete": "删除",
     "view": "查看",
     "notSeller": "您的公司类型不发布产品。采购商发布招标。",
-    "manage": "管理产品"
+    "manage": "管理产品",
+    "bulk": "上传价目表 (CSV/YML)",
+    "sku": "货号",
+    "stock": "库存"
   },
   "rfqForm": {
     "titleNew": "新建招标",
@@ -876,7 +881,16 @@
       "payment.updated": "付款已发送、托管、确认或放款",
       "booking.requested": "发货人申请了您航线上的舱位",
       "booking.updated": "承运人已确认或拒绝您的订舱",
-      "tracking.updated": "交易中有新的货物状态"
+      "tracking.updated": "交易中有新的货物状态",
+      "message.received": "贵公司收到新消息",
+      "freight.tender": "可投标的新运输招标",
+      "freight.bid": "承运人对您的运输招标报价",
+      "freight.awarded": "运输招标已授标",
+      "approval.requested": "采购等待您的审批",
+      "approval.decided": "采购审批已通过或拒绝",
+      "alert.price": "关注商品价格降至目标价",
+      "alert.search": "已保存搜索有新商品",
+      "finance.updated": "贸易融资申请状态变更"
     },
     "delivery": {
       "sent": "已送达",
@@ -903,7 +917,12 @@
       "url": "不允许此地址：请使用公开的 https 地址",
       "feed": "无法读取数据源",
       "empty": "数据源中没有找到任何行"
-    }
+    },
+    "newItemsDefaults": "文件中无类别或国家的新商品",
+    "defaultCategory": "类别",
+    "defaultOrigin": "原产国",
+    "feedTemplate": "下载CSV模板",
+    "errorsInLog": "行错误见上传日志：点击红色数字。"
   },
   "developers": {
     "title": "开发者 API",
@@ -1797,7 +1816,10 @@
       "m3": "立方米",
       "m2": "平方米",
       "m": "米",
-      "set": "套"
+      "set": "套",
+      "l": "升",
+      "pallet": "托盘",
+      "TEU": "TEU"
     }
   },
   "fx": {

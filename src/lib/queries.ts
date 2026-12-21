@@ -26,12 +26,12 @@ export type ProductFilter = { categorySlug?: string; q?: string; origin?: string
 
 export async function getProducts(opts: ProductFilter = {}) {
   await connection();
-  // Full-text-ish search over every language of the name and the brand.
+  // Full-text-ish search over every language of the name, the brand and the seller's SKU.
   let ids: string[] | undefined;
   if (opts.q?.trim()) {
     const like = `%${opts.q.trim()}%`;
     const rows = await db.$queryRaw<{ id: string }[]>`
-      SELECT id FROM "Product" WHERE published AND (name::text ILIKE ${like} OR coalesce(brand, '') ILIKE ${like})`;
+      SELECT id FROM "Product" WHERE published AND (name::text ILIKE ${like} OR coalesce(brand, '') ILIKE ${like} OR coalesce(sku, '') ILIKE ${like})`;
     ids = rows.map((r) => r.id);
   }
   return db.product.findMany({
