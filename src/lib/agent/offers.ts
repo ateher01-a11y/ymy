@@ -1,4 +1,5 @@
 import "server-only";
+import { urlKey } from "@/lib/slug";
 /**
  * Offer search shared by the site assistant, the MCP server and the agent API:
  * products matching the words, priced for the buyer's lot, delivered to the buyer's city with
@@ -85,7 +86,7 @@ function shape(p: Row, lang: Locale, extra: { lot: ReturnType<typeof lotFor>; de
     category: p.category.slug,
     hsCode: p.hsCode,
     origin: p.originCountry,
-    supplier: { id: p.company.id, name: p.company.name, country: p.company.country, city: p.company.city, verified: p.company.verified, rating: p.company.rating == null ? null : Number(p.company.rating), dealsDone: p.company.dealsDone, url: `${extra.base}/${lang}/companies/${p.company.id}` },
+    supplier: { id: p.company.id, slug: p.company.slug, name: p.company.name, country: p.company.country, city: p.company.city, verified: p.company.verified, rating: p.company.rating == null ? null : Number(p.company.rating), dealsDone: p.company.dealsDone, url: `${extra.base}/${lang}/companies/${urlKey(p.company)}` },
     unit: p.unit,
     moq: Number(p.moq),
     stock: p.stock == null ? null : Number(p.stock),

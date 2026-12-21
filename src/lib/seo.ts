@@ -76,3 +76,12 @@ export function sectionMeta(path: string, pick: (d: Dictionary) => { title: stri
     return pageMeta({ lang, path, ...m });
   };
 }
+
+/** generateMetadata for a private or service page (cart, sign-in, forms, chats): its own title, kept out of search results. */
+export function privateMeta(pick: (d: Dictionary) => string) {
+  return async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+    const { lang } = await params;
+    if (!hasLocale(lang)) return {};
+    return { title: pick(await getDictionary(lang)), robots: { index: false, follow: true } };
+  };
+}

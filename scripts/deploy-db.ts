@@ -12,7 +12,7 @@ import { refreshCrypto, seedStablecoins } from "../src/lib/crypto-rates";
 import { loadDueTariffs } from "../src/lib/wits";
 import { applyPinkSnapshot, refreshPinkSheet } from "../src/lib/pink-sheet";
 import { applyDemoWorldPrices } from "../prisma/world-prices";
-import { applyReadableSlugs } from "../prisma/readable-slugs";
+import { applyEntitySlugs, applyReadableSlugs } from "../prisma/readable-slugs";
 import { applyDemoContent, applyDemoExtras, applyDemoLots, applyDemoTerms, dictionaryFaq } from "../prisma/demo-extras";
 
 const db = new PrismaClient();
@@ -37,6 +37,8 @@ async function main() {
   if (capacity) console.log(`HS codes and capacity filled for ${capacity} products`);
   const slugs = await applyReadableSlugs(db);
   if (slugs) console.log(`Readable URLs (transliterated Russian names) for ${slugs} products, old URLs redirect with 301`);
+  const entities = await applyEntitySlugs(db);
+  if (entities) console.log(`Readable URLs for ${entities} suppliers and tenders`);
   const stats = await applyStatbaseSnapshot(db);
   if (stats) console.log(`Export statistics snapshot loaded: ${stats} groups`);
   const fx = await refreshFx(db).catch((e) => ({ ok: false, error: String(e) }));

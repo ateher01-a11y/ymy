@@ -1,3 +1,4 @@
+import { urlKey } from "@/lib/slug";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
@@ -31,7 +32,7 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
   return (
     <div className="divide-y divide-line border-y border-line">
       {list.map((c) => (
-        <Link key={c.id} href={`/${lang}/companies/${c.id}`} className="flex flex-wrap items-center gap-6 px-2 py-5 hover:bg-tile-light">
+        <Link key={c.id} href={`/${lang}/companies/${urlKey(c)}`} className="flex flex-wrap items-center gap-6 px-2 py-5 hover:bg-tile-light">
           <div className="flex h-16 w-28 shrink-0 items-center justify-center border border-line bg-white p-2 text-center text-sm font-bold text-navy">
             {c.logoUrl ? <img src={c.logoUrl} alt="" className="max-h-full max-w-full object-contain" /> : c.name.slice(0, 18)}
           </div>

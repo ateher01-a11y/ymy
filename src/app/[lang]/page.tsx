@@ -1,3 +1,5 @@
+import { slugBase } from "@/lib/slug";
+import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getFavoriteIds } from "@/lib/cart";
@@ -21,6 +23,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <div>
+      {/* The page's one H1: what the site is, in words people search with. */}
+      <h1 className="mb-4 text-[20px] leading-snug text-navy sm:text-[24px]">{dict.seo.home.h1}</h1>
       <Suspense fallback={<div className="h-10" />}>
         <CategoryChips lang={lang} />
       </Suspense>
@@ -103,7 +107,7 @@ async function CategoryChips({ lang }: { lang: Locale }) {
   return (
     <div className="mb-12 flex flex-wrap gap-2.5">
       {cats.map((c) => (
-        <Link key={c.id} href={`/${lang}/catalog?category=${c.slug}`} className="border border-line bg-[#F3F4F6] px-3 py-2 text-xs text-black transition hover:border-sky hover:bg-sky hover:text-white">
+        <Link key={c.id} href={`/${lang}/catalog/${c.slug}`} className="border border-line bg-[#F3F4F6] px-3 py-2 text-xs text-black transition hover:border-sky hover:bg-sky hover:text-white">
           {t(c.name, lang)}
         </Link>
       ))}
@@ -147,7 +151,7 @@ async function PopularCategories({ lang }: { lang: Locale }) {
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
       {cats.map((c) => (
-        <Link key={c.id} href={`/${lang}/catalog?category=${c.slug}`} className="flex flex-col items-center gap-3 rounded-sm border border-line bg-white px-4 py-6 text-center transition hover:border-brand hover:shadow-md">
+        <Link key={c.id} href={`/${lang}/catalog/${c.slug}`} className="flex flex-col items-center gap-3 rounded-sm border border-line bg-white px-4 py-6 text-center transition hover:border-brand hover:shadow-md">
           <span className="text-4xl">{c.icon}</span>
           <span className="text-sm font-medium">{t(c.name, lang)}</span>
           <span className="text-xs text-muted">{c._count.products}</span>
@@ -192,7 +196,7 @@ async function Suppliers({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
     <div className="carousel flex gap-3 overflow-x-auto pb-3">
       {list.map((c) => (
-        <NameTile key={c.id} href={`/${lang}/companies/${c.id}`} name={c.name} logoUrl={c.logoUrl} country={c.country} lang={lang} sub={`${c._count.products} ${dict.site.productsCount}`} />
+        <NameTile key={c.id} href={`/${lang}/companies/${urlKey(c)}`} name={c.name} logoUrl={c.logoUrl} country={c.country} lang={lang} sub={`${c._count.products} ${dict.site.productsCount}`} />
       ))}
     </div>
   );
@@ -203,7 +207,7 @@ async function Brands({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
     <div className="carousel flex gap-3 overflow-x-auto pb-3">
       {list.map((b) => (
-        <NameTile key={b.name} href={`/${lang}/brands/${encodeURIComponent(b.name)}`} name={b.name} logoUrl={b.logoUrl} lang={lang} sub={`${b.count} ${dict.site.productsCount}`} />
+        <NameTile key={b.name} href={`/${lang}/brands/${slugBase(b.name)}`} name={b.name} logoUrl={b.logoUrl} lang={lang} sub={`${b.count} ${dict.site.productsCount}`} />
       ))}
     </div>
   );

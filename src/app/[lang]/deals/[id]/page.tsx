@@ -1,3 +1,5 @@
+import { urlKey } from "@/lib/slug";
+import { privateMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -25,6 +27,8 @@ import { insureCargo } from "@/app/actions/insurance";
 import { TRACKING, TRACK_MODES } from "@/lib/tracking";
 import { DOCS } from "@/lib/trade-docs";
 import { TrackingView } from "@/components/site/tracking";
+
+export const generateMetadata = privateMeta((d) => d.deal.title);
 
 /** Payment instructions in reading order (the database keeps JSON keys in its own order); unknown keys last. */
 const INS_ORDER = ["asset", "network", "amount", "address", "account", "reference", "rate", "validUntil"];
@@ -161,9 +165,9 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
         </div>
         <h1 className="mt-2 text-2xl font-bold">{d.rfq?.title ?? (d.items.length ? `${dict.cart.orderNo} ${d.id.slice(-6).toUpperCase()}` : t.title)}</h1>
         <div className="mt-1 text-sm text-slate-600">
-          {t.seller}: <Link className="hover:underline" href={`/${lang}/companies/${d.seller.id}`}>{d.seller.name}</Link> ({countryName(d.seller.country, lang)}) ·{" "}
-          {t.buyer}: <Link className="hover:underline" href={`/${lang}/companies/${d.buyer.id}`}>{d.buyer.name}</Link> ({countryName(d.buyer.country, lang)}) · {d.incoterm}
-          {d.rfq && <> · <Link href={`/${lang}/rfq/${d.rfq.id}`} className="text-blue-700">{t.fromTender}</Link></>}
+          {t.seller}: <Link className="hover:underline" href={`/${lang}/companies/${urlKey(d.seller)}`}>{d.seller.name}</Link> ({countryName(d.seller.country, lang)}) ·{" "}
+          {t.buyer}: <Link className="hover:underline" href={`/${lang}/companies/${urlKey(d.buyer)}`}>{d.buyer.name}</Link> ({countryName(d.buyer.country, lang)}) · {d.incoterm}
+          {d.rfq && <> · <Link href={`/${lang}/rfq/${urlKey(d.rfq)}`} className="text-blue-700">{t.fromTender}</Link></>}
         </div>
         {/* Stage tracker */}
         <ol className="mt-5 grid grid-cols-7 gap-1 text-center text-[11px]">

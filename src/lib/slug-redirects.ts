@@ -28,3 +28,11 @@ export async function currentProductSlug(slug: string): Promise<string | null> {
   const to = cache?.map.get(slug);
   return to && to !== slug ? to : null;
 }
+
+/** Readable slug of a company or tender opened by its id (old links), or null. One primary-key lookup. */
+export async function slugForId(kind: "companies" | "rfq", id: string): Promise<string | null> {
+  const row = kind === "companies"
+    ? await db.company.findUnique({ where: { id }, select: { slug: true } })
+    : await db.rfq.findUnique({ where: { id }, select: { slug: true } });
+  return row?.slug ?? null;
+}

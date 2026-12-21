@@ -1,9 +1,12 @@
+import { privateMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { createContact } from "@/app/actions/crm";
 import { CrmNav } from "@/components/crm-ui";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { formOptions, requireCompany } from "@/lib/seller";
+
+export const generateMetadata = privateMeta((d) => d.crm.add);
 
 export default async function NewContactPage({ params }: PageProps<"/[lang]/crm/new">) {
   const { lang } = await params;

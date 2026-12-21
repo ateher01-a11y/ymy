@@ -1,4 +1,6 @@
 import "server-only";
+import { slugBase } from "@/lib/slug";
+import { urlKey } from "@/lib/slug";
 /**
  * Sitemaps: one per language (and page of 5 000 products), each URL with hreflang alternates for all
  * languages and product pictures, so search engines index every translation and image.
@@ -36,9 +38,9 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
   });
   if (page > 1) return products.map((p) => ({ path: `/products/${p.slug}`, lastmod: p.updatedAt, priority: 0.8, changefreq: "daily", images: p.images }));
   const [companies, posts, rfqs, cats, brands, lanes, hs4] = await Promise.all([
-    db.company.findMany({ where: { blocked: false, OR: [{ products: { some: { published: true } } }, { type: { in: ["CARRIER", "TERMINAL"] } }] }, select: { id: true, updatedAt: true } }),
+    db.company.findMany({ where: { blocked: false, OR: [{ products: { some: { published: true } } }, { type: { in: ["CARRIER", "TERMINAL"] } }] }, select: { id: true, slug: true, updatedAt: true } }),
     db.post.findMany({ where: { published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] }, select: { slug: true, updatedAt: true, cover: true, topic: true } }),
-    db.rfq.findMany({ where: { status: "OPEN", closesAt: { gt: new Date() } }, select: { id: true, createdAt: true } }),
+    db.rfq.findMany({ where: { status: "OPEN", closesAt: { gt: new Date() } }, select: { id: true, slug: true, createdAt: true } }),
     db.category.findMany({ select: { slug: true } }),
     db.product.findMany({ where: { published: true, brand: { not: null } }, select: { brand: true }, distinct: ["brand"] }),
     db.logisticsOffer.groupBy({ by: ["originCountry", "destCountry"], where: { active: true } }),
@@ -47,12 +49,12 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
   const countries = [...new Set(CITIES.map((c) => c.country))];
   return [
     ...SECTIONS.map((s) => ({ path: s, priority: s === "" ? 1 : 0.7, changefreq: "daily" })),
-    ...cats.map((c) => ({ path: `/catalog?category=${c.slug}`, priority: 0.7, changefreq: "daily" })),
+    ...cats.map((c) => ({ path: `/catalog/${c.slug}`, priority: 0.7, changefreq: "daily" })),
     ...products.map((p) => ({ path: `/products/${p.slug}`, lastmod: p.updatedAt, priority: 0.8, changefreq: "daily", images: p.images })),
-    ...companies.map((c) => ({ path: `/companies/${c.id}`, lastmod: c.updatedAt, priority: 0.6, changefreq: "weekly" })),
-    ...brands.map((b) => ({ path: `/brands/${encodeURIComponent(b.brand!)}`, priority: 0.4, changefreq: "weekly" })),
+    ...companies.map((c) => ({ path: `/companies/${urlKey(c)}`, lastmod: c.updatedAt, priority: 0.6, changefreq: "weekly" })),
+    ...brands.map((b) => ({ path: `/brands/${slugBase(b.brand!)}`, priority: 0.4, changefreq: "weekly" })),
     ...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.updatedAt, priority: p.topic ? 0.6 : 0.5, changefreq: "monthly", images: p.cover ? [p.cover] : [] })),
-    ...rfqs.map((r) => ({ path: `/rfq/${r.id}`, lastmod: r.createdAt, priority: 0.6, changefreq: "daily" })),
+    ...rfqs.map((r) => ({ path: `/rfq/${urlKey(r)}`, lastmod: r.createdAt, priority: 0.6, changefreq: "daily" })),
     // Reference pages: HS chapters and headings with goods, ports, countries, lanes with carriers' trips.
     ...Object.keys(HS_CHAPTERS).map((c) => ({ path: `/hs/${c}`, priority: 0.5, changefreq: "weekly" })),
     ...hs4.map((h) => ({ path: `/hs/${h.code}`, priority: 0.5, changefreq: "weekly" })),

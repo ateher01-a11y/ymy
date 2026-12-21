@@ -4,7 +4,7 @@ import { blogMd, catalogMd, companyMd, productMd, rfqMd } from "@/lib/agent/mark
 
 /**
  * Markdown copies of pages for AI agents: /md/{lang}/products/{slug}, /md/{lang}/companies/{id}, /md/{lang}/rfq/{id},
- * /md/{lang}/catalog?category=, /md/{lang}/blog/{slug}. Pages also answer "Accept: text/markdown" (see proxy).
+ * /md/{lang}/catalog/{category}, /md/{lang}/blog/{slug}. Pages also answer "Accept: text/markdown" (see proxy).
  */
 export async function GET(request: Request, { params }: RouteContext<"/md/[...path]">) {
   await connection();
@@ -17,7 +17,7 @@ export async function GET(request: Request, { params }: RouteContext<"/md/[...pa
   else if (kind === "companies" && id) md = await companyMd(id, lang);
   else if (kind === "rfq" && id) md = await rfqMd(id, lang);
   else if (kind === "blog" && id) md = await blogMd(decodeURIComponent(id), lang);
-  else if (kind === "catalog" || kind === undefined) md = await catalogMd(lang, url.searchParams.get("category"));
+  else if (kind === "catalog" || kind === undefined) md = await catalogMd(lang, id ?? url.searchParams.get("category"));
   if (!md) return notFound();
   return new Response(md, {
     headers: {

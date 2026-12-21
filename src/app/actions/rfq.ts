@@ -1,4 +1,6 @@
 "use server";
+import { urlKey } from "@/lib/slug";
+import { entitySlug } from "@/lib/slug";
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -76,6 +78,7 @@ export async function createRfq(_prev: RfqFormState, formData: FormData): Promis
   const rfq = await db.rfq.create({
     data: {
       buyerId: company.id,
+      slug: entitySlug(d.title),
       title: d.title,
       description: d.description,
       categoryId: d.categoryId,
@@ -102,7 +105,7 @@ export async function createRfq(_prev: RfqFormState, formData: FormData): Promis
       items: { create: d.items.map((i, n) => ({ sort: n, name: i.name, quantity: new Prisma.Decimal(i.quantity), unit: i.unit, description: i.description })) },
     },
   });
-  redirect(`/${lang}/rfq/${rfq.id}`);
+  redirect(`/${lang}/rfq/${urlKey(rfq)}`);
 }
 
 export async function submitBid(_prev: RfqFormState, formData: FormData): Promise<RfqFormState> {
@@ -141,7 +144,7 @@ export async function submitBid(_prev: RfqFormState, formData: FormData): Promis
   if (!parsed.success) return { error: "invalid", issues: parsed.error.issues.map((i) => i.path.join(".")) };
   const res = await placeBid(company.id, rfq, parsed.data);
   if (res.error) return { error: res.error };
-  revalidatePath(`/${lang}/rfq/${rfq.id}`);
+  revalidatePath(`/${lang}/rfq/${urlKey(rfq)}`);
   return { saved: true };
 }
 
@@ -266,7 +269,7 @@ export async function repeatRfq(fd: FormData) {
   const days = Math.max(1, Math.min(90, Math.round((r.closesAt.getTime() - r.createdAt.getTime()) / 86_400_000)));
   const copy = await db.rfq.create({
     data: {
-      buyerId: r.buyerId, title: r.title, description: r.description, categoryId: r.categoryId, productId: r.productId,
+      buyerId: r.buyerId, slug: entitySlug(r.title), title: r.title, description: r.description, categoryId: r.categoryId, productId: r.productId,
       quantity: r.quantity, unit: r.unit, destination: r.destination, destCountry: r.destCountry, targetPrice: r.targetPrice,
       currency: r.currency, format: r.format, direction: r.direction, incoterms: r.incoterms, verifiedOnly: r.verifiedOnly,
       closesAt: new Date(Date.now() + days * 86_400_000), hot: r.hot, oneOff: r.oneOff, priceStep: r.priceStep,
@@ -276,5 +279,5 @@ export async function repeatRfq(fd: FormData) {
     },
   });
   revalidatePath(`/${lang}/rfq`);
-  redirect(`/${lang}/rfq/${copy.id}`);
+  redirect(`/${lang}/rfq/${urlKey(copy)}`);
 }

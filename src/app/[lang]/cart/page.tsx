@@ -1,3 +1,5 @@
+import { urlKey } from "@/lib/slug";
+import { privateMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -12,6 +14,8 @@ import { deliveryContext, estimateDelivery } from "@/lib/delivery";
 import { costContext, productSheet } from "@/lib/landed-cost-server";
 import { getDuty } from "@/lib/duties-server";
 import { cityName } from "@/lib/geo";
+
+export const generateMetadata = privateMeta((d) => d.cart.title);
 
 export default async function CartPage({ params, searchParams }: PageProps<"/[lang]/cart">) {
   const { lang } = await params;
@@ -78,7 +82,7 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <section key={g.key} className="border border-line" data-testid="cart-group">
           <header className="flex flex-wrap items-center gap-3 bg-tile-light px-5 py-3">
             <span className="text-sm text-muted">{dict.site.card.supplier}:</span>
-            <Link href={`/${lang}/companies/${g.company.id}`} className="font-bold text-navy hover:underline">{g.company.name}</Link>
+            <Link href={`/${lang}/companies/${urlKey(g.company)}`} className="font-bold text-navy hover:underline">{g.company.name}</Link>
             <span className="text-sm text-muted">{flag(g.company.country)} {countryName(g.company.country, lang)}</span>
             {g.company.verified && <VerifiedBadge label={dict.catalog.verified} />}
           </header>

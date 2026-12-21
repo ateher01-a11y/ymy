@@ -48,3 +48,14 @@ export function slugTail(slug: string) {
   if (!m || m[1].length < 3 || m[1].length > 8) return undefined;
   return m ? m[1] : undefined;
 }
+
+/** Slug for a company or tender: readable name plus a short tail (end of its id, or random for a new one), so it stays unique. */
+export function entitySlug(text: string, tail = randomBytes(3).toString("hex")) {
+  return `${slugBase(text) || "item"}-${tail}`;
+}
+
+/** A database id (cuid) rather than a slug: old links to /companies/{id} and /rfq/{id}. */
+export const isCuid = (s: string) => /^c[a-z0-9]{24}$/.test(s);
+
+/** Path key of a company or tender in links: its readable slug, or the id until the slug is filled in. */
+export const urlKey = (x: { id: string; slug: string | null }) => x.slug ?? x.id;

@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { SupportWidget } from "@/components/site/support-widget";
 import { getDictionary, hasLocale, locales, rtlLocales } from "@/lib/i18n";
-import { siteBase } from "@/lib/seo";
+import { clip, siteBase } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { organizationLd, websiteLd } from "@/lib/structured-data";
 
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const dict = await getDictionary(lang);
   // No canonical here: each page sets its own (a layout-level canonical would point every page at the home page).
   return {
-    description: dict.seo.home.description,
+    description: clip(dict.seo.home.description),
     openGraph: { siteName: site.brand, type: "website", locale: lang },
     metadataBase: new URL(siteBase()),
     title: { default: `${site.brand} — ${tagline}`, template: `%s · ${site.brand}` },

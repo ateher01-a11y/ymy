@@ -1,3 +1,4 @@
+import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import { Suspense } from "react";
 import { LandedLine, LotLine, ShipFrom, unitLabel } from "@/components/site/landed";
@@ -40,7 +41,7 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
           <Link href={href} className="hover:text-brand">{t(p.name, lang)}</Link>
         </h3>
         <div className="mt-1 truncate text-xs text-muted">
-          {c.supplier}: <Link href={`/${lang}/companies/${p.company.id}`} className="hover:text-brand">{p.company.name}</Link>
+          {c.supplier}: <Link href={`/${lang}/companies/${urlKey(p.company)}`} className="hover:text-brand">{p.company.name}</Link>
         </div>
         <div className="absolute end-0 top-0 flex gap-2">
           <form action={addToCart}>{hidden}<button title={c.toCart} aria-label={c.toCart}><img src="/img/cart2.svg" alt="" className="h-6 w-6" /></button></form>

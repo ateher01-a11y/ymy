@@ -1,3 +1,5 @@
+import { urlKey } from "@/lib/slug";
+import { privateMeta } from "@/lib/seo";
 import { getFavoriteIds } from "@/lib/cart";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -7,7 +9,7 @@ import { ProductTile, TileGrid, Zagolovok } from "@/components/site/product-tile
 import { EmptyNote, NameTile, PageTitle } from "@/components/site/blocks";
 
 // Search results pages are endless variations: crawl the links, keep them out of the index.
-export const metadata = { robots: { index: false, follow: true } };
+export const generateMetadata = privateMeta((d) => d.site.searchResults);
 
 export default async function Search({ params, searchParams }: PageProps<"/[lang]/search">) {
   const { lang } = await params;
@@ -41,7 +43,7 @@ async function Results({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
           <Zagolovok title={dict.site.suppliersTitle} />
           <div className="flex flex-wrap gap-3">
             {suppliers.map((c) => (
-              <NameTile key={c.id} href={`/${lang}/companies/${c.id}`} name={c.name} logoUrl={c.logoUrl} country={c.country} lang={lang} />
+              <NameTile key={c.id} href={`/${lang}/companies/${urlKey(c)}`} name={c.name} logoUrl={c.logoUrl} country={c.country} lang={lang} />
             ))}
           </div>
         </section>

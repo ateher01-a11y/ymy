@@ -1,3 +1,4 @@
+import { urlKey } from "@/lib/slug";
 import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -97,7 +98,7 @@ async function Results({ q, lang, dict }: { q: string; lang: Locale; dict: Dicti
                     <td className="px-3 py-3">
                       <Link href={`/${lang}/products/${o.slug}`} className="font-medium text-navy hover:underline">{o.name}</Link>
                       <div className="mt-1 text-xs text-muted">
-                        {flag(o.supplier.country)} <Link href={`/${lang}/companies/${o.supplier.id}`} className="hover:underline">{o.supplier.name}</Link> {o.supplier.verified && <VerifiedBadge label={dict.catalog.verified} />}
+                        {flag(o.supplier.country)} <Link href={`/${lang}/companies/${urlKey(o.supplier)}`} className="hover:underline">{o.supplier.name}</Link> {o.supplier.verified && <VerifiedBadge label={dict.catalog.verified} />}
                         {o.supplier.rating ? ` · ★ ${o.supplier.rating}` : ""}
                       </div>
                     </td>

@@ -1953,6 +1953,90 @@
     "privacy": "En envoyant, vous acceptez le traitement de ces données pour vous répondre."
   },
   "seo": {
+    "home": {
+      "title": "Marketplace B2B de gros : industrie, commerce, logistique",
+      "h1": "Marketplace B2B de gros pour biens industriels et fret",
+      "description": "Fabricants, fournisseurs, acheteurs et transporteurs de nombreux pays. Prix selon le volume, prix rendu, appels d'offres et paiement sécurisé."
+    },
+    "catalog": {
+      "title": "Catalogue de gros de biens industriels des fabricants",
+      "description": "Métaux, chimie, équipements, matériaux de construction, énergie et agro en gros. Prix selon le volume, commande minimale, stock et prix rendu dans votre ville."
+    },
+    "category": {
+      "title": "{name} en gros : prix des fabricants et fournisseurs",
+      "description": "{count} offres de {name} de fournisseurs de {countries} pays. Prix selon le volume, commande minimale et coût de livraison jusqu'à votre ville."
+    },
+    "suppliers": {
+      "title": "Fabricants et fournisseurs pour les achats en gros",
+      "description": "Fabricants, distributeurs et sociétés de négoce vérifiés, notés sur les affaires conclues : conditions, modes de paiement et zones de livraison."
+    },
+    "brands": {
+      "title": "Marques de biens industriels en gros",
+      "description": "Marques vendues en gros sur YMY : fabricants, gamme et prix selon le volume avec coût de livraison."
+    },
+    "brand": {
+      "title": "{name} : produits de la marque en gros",
+      "description": "{count} produits {name} en gros chez les fournisseurs de YMY. Prix selon le volume, commande minimale et prix rendu dans votre ville."
+    },
+    "rfq": {
+      "title": "Appels d'offres d'achat et demandes en gros",
+      "description": "Appels d'offres d'achat et enchères inversées ouverts : l'acheteur indique volume et destination, les fournisseurs proposent prix et conditions."
+    },
+    "logistics": {
+      "title": "Routes de fret et capacité libre des transporteurs",
+      "description": "Places libres des compagnies maritimes, ferroviaires, aériennes et routières, ports et terminaux : départs de dernière minute et réservation."
+    },
+    "offer": {
+      "title": "Transport {from} — {to} : {mode}, {price} par {unit}",
+      "lead": "{carrier} : {mode}, {cap} {unit} libres, {days} jours de transit.",
+      "departs": "Départ le {date}.",
+      "tail": "Réservez la place en ligne, paiement via la plateforme."
+    },
+    "freight": {
+      "title": "Recherche de fret : mer, rail, route et air",
+      "description": "Comparez les livraisons porte à porte par prix et délai : maritime, ferroviaire, routier, aérien et itinéraires multimodaux avec transbordement."
+    },
+    "exchanges": {
+      "title": "Prix mondiaux des matières premières",
+      "description": "Cours boursiers et prix de référence des matières premières comparés aux prix des vendeurs sur YMY : métaux, énergie, engrais et agro."
+    },
+    "blog": {
+      "title": "Articles sur les achats en gros, le commerce international et la logistique",
+      "description": "Articles sur le commerce de gros, l'import-export, la logistique, la douane et le financement, et actualités de la marketplace YMY."
+    },
+    "faq": {
+      "title": "Questions et réponses sur l'achat et la vente en gros",
+      "description": "Réponses sur YMY : inscription, vérification de l'entreprise, transaction sécurisée, livraison, droits de douane, commission et appels d'offres."
+    },
+    "hits": {
+      "title": "Meilleures ventes : produits de gros les plus commandés",
+      "description": "Produits de gros les plus commandés sur YMY : prix selon le volume, commande minimale et prix rendu dans votre ville."
+    },
+    "novelties": {
+      "title": "Nouveautés du catalogue de gros",
+      "description": "Nouveaux produits de fabricants et fournisseurs sur YMY : prix selon le volume, commande minimale, stock et coût de livraison."
+    },
+    "promos": {
+      "title": "Promotions et remises en gros",
+      "description": "Produits de gros en promotion chez les fabricants et fournisseurs : durée de l'offre, prix selon le volume et prix rendu dans votre ville."
+    },
+    "developers": {
+      "title": "API et MCP pour développeurs et agents IA",
+      "description": "API REST ouverte, OpenAPI 3.1, webhooks et serveur MCP pour agents IA : recherche, prix rendus, appels d'offres et commandes avec clés et limites."
+    },
+    "assistant": {
+      "title": "Assistant d'achat IA",
+      "description": "Décrivez votre besoin avec vos mots : produit, volume, ville, date. Recevez les offres de tous les fournisseurs classées par prix rendu."
+    },
+    "company": {
+      "title": "{name} : {type}, {country}",
+      "description": "{Type} de {country}{city} : {products} produits en gros{verified}. Conditions, modes de paiement, livraison et avis des acheteurs."
+    },
+    "tender": {
+      "title": "Appel d'offres : {title}, {qty} {unit} vers {dest}",
+      "description": "Achat de {qty} {unit} livré à {dest}, offres jusqu'au {closes}. Les fournisseurs proposent prix, Incoterms, délais de livraison et de paiement."
+    },
+    "verified": ", vérifiée par la plateforme",
     "product": {
       "title": "{name} en gros — {price} par {unit}",
       "supplier": "Fournisseur {supplier}, {country}, {incoterms}.",

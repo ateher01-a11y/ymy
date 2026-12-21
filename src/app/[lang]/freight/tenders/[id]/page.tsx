@@ -1,3 +1,4 @@
+import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -66,7 +67,7 @@ async function Tender({ lang, dict, id, searchParams }: { lang: Locale; dict: Di
           <span className="text-muted">{f.until} {day.format(t.deadline)}</span>
         </div>
         <h1 className="mt-2 text-[28px] leading-tight text-black">{t.origin} → {t.destination}</h1>
-        <div className="text-sm text-muted">{countryName(t.originCountry, lang)} → {countryName(t.destCountry, lang)} · {f.shipper}: <Link href={`/${lang}/companies/${t.company.id}`} className="text-brand">{t.company.name}</Link></div>
+        <div className="text-sm text-muted">{countryName(t.originCountry, lang)} → {countryName(t.destCountry, lang)} · {f.shipper}: <Link href={`/${lang}/companies/${urlKey(t.company)}`} className="text-brand">{t.company.name}</Link></div>
         <dl className="mt-4 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
           <div><dt className="text-muted">{f.cargo}</dt><dd>{t.cargo}</dd></div>
           {t.weightT != null && <div><dt className="text-muted">{f.weight}</dt><dd>{formatNumber(t.weightT, lang)} t</dd></div>}
@@ -97,7 +98,7 @@ async function Tender({ lang, dict, id, searchParams }: { lang: Locale; dict: Di
                   {live.map((b, i) => (
                     <tr key={b.id} className={`border-t border-line align-top ${b.status === "WON" ? "bg-emerald-50" : ""}`}>
                       <td className="px-2 py-2">{i + 1}</td>
-                      <td className="px-2 py-2"><Link href={`/${lang}/companies/${b.carrier.id}`} className="text-brand">{b.carrier.name}</Link> <LevelBadge c={b.carrier} dict={dict} />{b.note && <div className="text-xs text-muted">{b.note}</div>}</td>
+                      <td className="px-2 py-2"><Link href={`/${lang}/companies/${urlKey(b.carrier)}`} className="text-brand">{b.carrier.name}</Link> <LevelBadge c={b.carrier} dict={dict} />{b.note && <div className="text-xs text-muted">{b.note}</div>}</td>
                       <td className="px-2 py-2 font-semibold">{formatMoney(b.price, b.currency, lang)}{b.currency !== t.currency && <div className="text-xs font-normal text-muted">≈ {formatMoney(b.inCur, t.currency, lang)}</div>}</td>
                       <td className="px-2 py-2">{b.transitDays} {dict.catalog.days}</td>
                       <td className="px-2 py-2">{dict.bx.track.modes[b.mode as keyof typeof dict.bx.track.modes] ?? f.multimodal}</td>

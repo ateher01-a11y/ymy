@@ -1953,6 +1953,90 @@
     "privacy": "Ao enviar, você concorda com o tratamento destes dados para lhe responder."
   },
   "seo": {
+    "home": {
+      "title": "Marketplace B2B de atacado: indústria, comércio, logística",
+      "h1": "Marketplace B2B de atacado de bens industriais e frete",
+      "description": "Fabricantes, fornecedores, compradores e transportadoras de vários países. Preços por volume, preço entregue, licitações e pagamento seguro."
+    },
+    "catalog": {
+      "title": "Catálogo de atacado de bens industriais dos fabricantes",
+      "description": "Metais, química, máquinas, materiais de construção, energia e agro no atacado. Preços por volume, pedido mínimo, estoque e preço entregue na sua cidade."
+    },
+    "category": {
+      "title": "{name} no atacado: preços de fabricantes e fornecedores",
+      "description": "{count} ofertas de {name} de fornecedores de {countries} países. Preços por volume, pedido mínimo e custo de entrega até sua cidade."
+    },
+    "suppliers": {
+      "title": "Fabricantes e fornecedores para compras no atacado",
+      "description": "Fabricantes, distribuidores e tradings verificados, com avaliação por negócios concluídos, condições, formas de pagamento e regiões de entrega."
+    },
+    "brands": {
+      "title": "Marcas de bens industriais no atacado",
+      "description": "Marcas vendidas no atacado na YMY: fabricantes, sortimento e preços por volume com custo de entrega."
+    },
+    "brand": {
+      "title": "{name}: produtos da marca no atacado",
+      "description": "{count} produtos {name} no atacado de fornecedores na YMY. Preços por volume, pedido mínimo e preço entregue na sua cidade."
+    },
+    "rfq": {
+      "title": "Licitações de compra e pedidos no atacado",
+      "description": "Licitações de compra e leilões reversos abertos: o comprador informa volume e destino, os fornecedores oferecem preço, Incoterms, prazos e pagamento."
+    },
+    "logistics": {
+      "title": "Rotas de carga e espaço livre das transportadoras",
+      "description": "Rotas e espaço livre de armadores, operadores ferroviários, companhias aéreas, transportadoras, portos e terminais: viagens de última hora e reserva."
+    },
+    "offer": {
+      "title": "Transporte {from} — {to}: {mode}, {price} por {unit}",
+      "lead": "{carrier}: {mode}, {cap} {unit} livres, {days} dias de trânsito.",
+      "departs": "Partida em {date}.",
+      "tail": "Reserve o espaço online e pague pela plataforma."
+    },
+    "freight": {
+      "title": "Busca de frete: marítimo, ferroviário, rodoviário e aéreo",
+      "description": "Compare entregas porta a porta por preço e prazo: marítimo, ferroviário, rodoviário, aéreo e rotas multimodais com transbordo."
+    },
+    "exchanges": {
+      "title": "Preços mundiais de commodities",
+      "description": "Cotações de bolsa e preços de referência de commodities comparados aos preços dos vendedores na YMY: metais, energia, fertilizantes e agro."
+    },
+    "blog": {
+      "title": "Artigos sobre compras no atacado, comércio exterior e logística",
+      "description": "Artigos sobre atacado, importação e exportação, logística, alfândega e financiamento, e novidades do marketplace YMY."
+    },
+    "faq": {
+      "title": "Perguntas e respostas sobre compra e venda no atacado",
+      "description": "Respostas sobre a YMY: cadastro, verificação da empresa, negócio seguro, entrega, impostos de importação, comissão e licitações."
+    },
+    "hits": {
+      "title": "Mais vendidos: produtos de atacado mais pedidos",
+      "description": "Produtos de atacado mais pedidos na YMY: preços por volume, pedido mínimo e preço entregue na sua cidade."
+    },
+    "novelties": {
+      "title": "Novidades do catálogo de atacado",
+      "description": "Novos produtos de fabricantes e fornecedores na YMY: preços por volume, pedido mínimo, estoque e custo de entrega."
+    },
+    "promos": {
+      "title": "Promoções e descontos no atacado",
+      "description": "Produtos de atacado com desconto de fabricantes e fornecedores: prazo da promoção, preços por volume e preço entregue na sua cidade."
+    },
+    "developers": {
+      "title": "API e MCP para desenvolvedores e agentes de IA",
+      "description": "API REST aberta, OpenAPI 3.1, webhooks e servidor MCP para agentes de IA: busca, preços entregues, licitações e pedidos com chaves e limites."
+    },
+    "assistant": {
+      "title": "Assistente de compras com IA",
+      "description": "Descreva a compra com suas palavras: produto, volume, cidade, data. Receba ofertas de todos os fornecedores por preço entregue e um rascunho de licitação."
+    },
+    "company": {
+      "title": "{name}: {type}, {country}",
+      "description": "{Type} de {country}{city}: {products} produtos no atacado{verified}. Condições, formas de pagamento, entrega e avaliações de compradores."
+    },
+    "tender": {
+      "title": "Licitação: {title}, {qty} {unit} para {dest}",
+      "description": "Compra de {qty} {unit} com entrega em {dest}, ofertas até {closes}. Os fornecedores informam preço, Incoterms, prazos de entrega e pagamento."
+    },
+    "verified": ", verificada pela plataforma",
     "product": {
       "title": "{name} no atacado — {price} por {unit}",
       "supplier": "Fornecedor {supplier}, {country}, {incoterms}.",

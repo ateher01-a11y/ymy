@@ -1,3 +1,4 @@
+import { privateMeta } from "@/lib/seo";
 import { createHash } from "node:crypto";
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -5,6 +6,8 @@ import { notFound } from "next/navigation";
 import { AcceptForm } from "@/components/team-forms";
 import { db } from "@/lib/db";
 import { getDictionary, hasLocale } from "@/lib/i18n";
+
+export const generateMetadata = privateMeta((d) => d.team.acceptTitle);
 
 export default function InvitePage({ params }: PageProps<"/[lang]/invite/[token]">) {
   return (

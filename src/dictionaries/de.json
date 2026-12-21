@@ -1953,6 +1953,90 @@
     "privacy": "Mit dem Senden stimmen Sie der Verarbeitung dieser Daten zur Beantwortung zu."
   },
   "seo": {
+    "home": {
+      "title": "B2B-Großhandelsmarktplatz: Industrie, Handel, Logistik",
+      "h1": "B2B-Großhandelsmarktplatz für Industriegüter und Fracht",
+      "description": "Hersteller, Lieferanten, Käufer und Spediteure aus vielen Ländern. Mengenpreise, Lieferpreis mit Fracht und Zoll, Ausschreibungen und sichere Zahlung."
+    },
+    "catalog": {
+      "title": "Großhandelskatalog für Industriegüter von Herstellern",
+      "description": "Metalle, Chemie, Maschinen, Baustoffe, Energie und Agrarprodukte im Großhandel. Mengenpreise, Mindestmenge, Bestand und Lieferpreis bis zu Ihrem Ort."
+    },
+    "category": {
+      "title": "{name} im Großhandel: Preise von Herstellern und Lieferanten",
+      "description": "{count} Angebote in {name} von Lieferanten aus {countries} Ländern. Mengenpreise, Mindestmenge und Lieferkosten bis zu Ihrem Ort."
+    },
+    "suppliers": {
+      "title": "Hersteller und Lieferanten für den Großeinkauf",
+      "description": "Geprüfte Hersteller, Händler und Handelsfirmen mit Bewertung aus abgeschlossenen Geschäften, Konditionen, Zahlungsarten und Liefergebieten."
+    },
+    "brands": {
+      "title": "Marken von Industriegütern im Großhandel",
+      "description": "Marken, die auf YMY im Großhandel verkauft werden: Hersteller, Sortiment und Mengenpreise mit Lieferkosten."
+    },
+    "brand": {
+      "title": "{name}: Markenprodukte im Großhandel",
+      "description": "{count} Produkte der Marke {name} im Großhandel bei Lieferanten auf YMY. Mengenpreise, Mindestmenge und Lieferpreis bis zu Ihrem Ort."
+    },
+    "rfq": {
+      "title": "Einkaufsausschreibungen und Großhandelsanfragen",
+      "description": "Offene Einkaufsausschreibungen und Rückwärtsauktionen: Käufer nennen Menge und Ziel, Lieferanten bieten Preis, Incoterms, Liefer- und Zahlungsbedingungen."
+    },
+    "logistics": {
+      "title": "Frachtrouten und freie Kapazitäten von Spediteuren",
+      "description": "Routen und freie Plätze von Reedereien, Bahnbetreibern, Airlines, Speditionen, Häfen und Terminals: Last-Minute-Fahrten und Platzbuchung."
+    },
+    "offer": {
+      "title": "Transport {from} — {to}: {mode}, {price} pro {unit}",
+      "lead": "{carrier}: {mode}, {cap} {unit} frei, {days} Tage unterwegs.",
+      "departs": "Abfahrt {date}.",
+      "tail": "Platz online buchen, Zahlung über die Plattform."
+    },
+    "freight": {
+      "title": "Frachtsuche: See, Bahn, Straße und Luft vergleichen",
+      "description": "Vergleichen Sie Haus-zu-Haus-Lieferungen nach Preis und Laufzeit: See, Bahn, Straße, Luft und multimodale Routen mit Umschlag."
+    },
+    "exchanges": {
+      "title": "Weltmarktpreise für Rohstoffe",
+      "description": "Börsen- und Referenzpreise für Rohstoffe im Vergleich mit den Verkäuferpreisen auf YMY: Metalle, Energie, Düngemittel und Agrar."
+    },
+    "blog": {
+      "title": "Artikel zu Großeinkauf, Außenhandel und Logistik",
+      "description": "Artikel über Großhandel, Import und Export, Logistik, Zoll und Handelsfinanzierung sowie Neuigkeiten des Marktplatzes YMY."
+    },
+    "faq": {
+      "title": "Fragen und Antworten zum Kauf und Verkauf im Großhandel",
+      "description": "Antworten zu YMY: Registrierung, Firmenprüfung, sicheres Geschäft, Lieferung, Zölle, Provision und Ausschreibungen."
+    },
+    "hits": {
+      "title": "Bestseller: meistbestellte Großhandelswaren",
+      "description": "Großhandelswaren, die auf YMY am häufigsten bestellt werden: Mengenpreise, Mindestmenge und Lieferpreis bis zu Ihrem Ort."
+    },
+    "novelties": {
+      "title": "Neu im Großhandelskatalog",
+      "description": "Neue Waren von Herstellern und Lieferanten auf YMY: Mengenpreise, Mindestmenge, Bestand und Lieferkosten bis zu Ihrem Ort."
+    },
+    "promos": {
+      "title": "Aktionen und Rabatte im Großhandel",
+      "description": "Großhandelswaren mit Rabatt von Herstellern und Lieferanten: Aktionszeitraum, Mengenpreise und Lieferpreis bis zu Ihrem Ort."
+    },
+    "developers": {
+      "title": "API und MCP für Entwickler und KI-Agenten",
+      "description": "Offene REST-API, OpenAPI 3.1, Webhooks und ein MCP-Server für KI-Agenten: Warensuche, Lieferpreise, Ausschreibungen und Bestellungen mit Schlüsseln und Limits."
+    },
+    "assistant": {
+      "title": "KI-Einkaufsassistent",
+      "description": "Beschreiben Sie Ihren Bedarf in eigenen Worten: Ware, Menge, Ort, Termin. Sie erhalten Angebote aller Lieferanten nach Lieferpreis."
+    },
+    "company": {
+      "title": "{name}: {type}, {country}",
+      "description": "{Type} aus {country}{city}: {products} Produkte im Großhandel{verified}. Konditionen, Zahlungsarten, Lieferung und Käuferbewertungen."
+    },
+    "tender": {
+      "title": "Ausschreibung: {title}, {qty} {unit} nach {dest}",
+      "description": "Einkauf von {qty} {unit} mit Lieferung nach {dest}, Angebote bis {closes}. Lieferanten nennen Preis, Incoterms, Liefer- und Zahlungsbedingungen."
+    },
+    "verified": ", von der Plattform geprüft",
     "product": {
       "title": "{name} im Großhandel — {price} pro {unit}",
       "supplier": "Lieferant {supplier}, {country}, {incoterms}.",

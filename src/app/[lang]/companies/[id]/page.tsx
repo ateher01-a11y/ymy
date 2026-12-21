@@ -1,3 +1,5 @@
+import { urlKey } from "@/lib/slug";
+import { isCuid } from "@/lib/slug";
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -17,20 +19,20 @@ import { LevelBadge, TrustPanel } from "@/components/site/trust";
 import { responseStats } from "@/lib/trust";
 import { setVerifyLevel } from "@/app/actions/showcase";
 import type { Metadata } from "next";
-import { clip, pageMeta } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, companyLd } from "@/lib/structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/companies/[id]">): Promise<Metadata> {
   const { lang, id } = await params;
   if (!hasLocale(lang)) return {};
-  const [dict, c] = await Promise.all([getDictionary(lang), db.company.findUnique({ where: { id }, include: { _count: { select: { products: { where: { published: true } } } } } })]);
+  const [dict, c] = await Promise.all([getDictionary(lang), db.company.findUnique({ where: isCuid(id) ? { id } : { slug: id }, include: { _count: { select: { products: { where: { published: true } } } } } })]);
   if (!c || c.blocked) return { robots: { index: false } };
   const fill = (s: string) =>
-    s.replaceAll("{name}", c.name).replaceAll("{type}", dict.auth.types[c.type].toLowerCase()).replaceAll("{country}", countryName(c.country, lang)).replaceAll("{city}", c.city ? `, ${c.city}` : "")
-      .replaceAll("{products}", String(c._count.products)).replaceAll("{verified}", c.verified ? dict.seo.verified : "");
-  const own = clip(t(c.description, lang), 90);
-  return pageMeta({ lang, path: `/companies/${c.id}`, title: fill(dict.seo.company.title), description: `${fill(dict.seo.company.description)}${own ? ` ${own}` : ""}`, images: c.logoUrl ? [c.logoUrl] : [] });
+    s.replaceAll("{name}", c.name).replaceAll("{type}", lang === "de" ? dict.auth.types[c.type] : dict.auth.types[c.type].toLowerCase()).replaceAll("{country}", countryName(c.country, lang)).replaceAll("{city}", c.city ? `, ${c.city}` : "")
+      .replaceAll("{products}", String(c._count.products)).replaceAll("{verified}", c.verified ? dict.seo.verified : "")
+      .replaceAll("{Type}", ((x) => x.charAt(0).toUpperCase() + x.slice(1))(dict.auth.types[c.type]));
+  return pageMeta({ lang, path: `/companies/${urlKey(c)}`, title: fill(dict.seo.company.title), description: fill(dict.seo.company.description), images: c.logoUrl ? [c.logoUrl] : [] });
 }
 
 // The company id is only known at request time, so the whole page streams inside <Suspense>.
@@ -57,7 +59,7 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
   if (!hasLocale(lang)) notFound();
   const [dict, user, favs] = await Promise.all([getDictionary(lang), getCurrentUser(), getFavoriteIds()]);
   const c = await db.company.findUnique({
-    where: { id },
+    where: isCuid(id) ? { id } : { slug: id },
     include: {
       products: { where: { published: true }, include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } }, orderBy: { createdAt: "desc" } },
       reviewsGot: { where: { hidden: false }, include: { author: true }, orderBy: { createdAt: "desc" }, take: 20 },
@@ -94,7 +96,7 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
   const shown = listed.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   const href = (patch: Record<string, string | null>) => {
     const qs = new URLSearchParams(Object.entries({ q, cat, sort: sort === "new" ? "" : sort, per: PER_PAGE === 24 ? "" : String(PER_PAGE), page: "", ...patch }).flatMap(([k, v]) => (v ? [[k, v]] : [])));
-    return `/${lang}/companies/${c.id}${qs.size ? `?${qs}` : ""}#goods`;
+    return `/${lang}/companies/${urlKey(c)}${qs.size ? `?${qs}` : ""}#goods`;
   };
   const L = dict.supplierListing;
   const s = dict.supplier;
@@ -105,7 +107,7 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
 
   return (
     <div className="space-y-10">
-      <JsonLd data={[companyLd(c, lang, { products: c.products.length, reviewCount: c.reviewsGot.length + productReviews._count, categories: cats.map((k) => k.name) }), breadcrumbLd([{ name: s.home, url: `/${lang}` }, { name: dict.site.suppliersTitle, url: `/${lang}/suppliers` }, { name: c.name, url: `/${lang}/companies/${c.id}` }])]} />
+      <JsonLd data={[companyLd(c, lang, { products: c.products.length, reviewCount: c.reviewsGot.length + productReviews._count, categories: cats.map((k) => k.name) }), breadcrumbLd([{ name: s.home, url: `/${lang}` }, { name: dict.site.suppliersTitle, url: `/${lang}/suppliers` }, { name: c.name, url: `/${lang}/companies/${urlKey(c)}` }])]} />
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{s.home}</Link> / <Link href={`/${lang}/suppliers`} className="hover:underline">{dict.site.suppliersTitle}</Link> / {c.name}
       </nav>
@@ -201,7 +203,7 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
               <Zagolovok title={s.products} />
               {c.products.length > 0 && (
                 <>
-                  <form action={`/${lang}/companies/${c.id}#goods`} className="mb-3 flex flex-wrap items-center gap-3 text-sm" data-testid="goods-filter">
+                  <form action={`/${lang}/companies/${urlKey(c)}#goods`} className="mb-3 flex flex-wrap items-center gap-3 text-sm" data-testid="goods-filter">
                     <input type="search" name="q" defaultValue={q} placeholder={L.search} className="min-w-0 flex-[1_1_13rem] border border-line px-3 py-1.5" />
                     {cat && <input type="hidden" name="cat" value={cat} />}
                     <label className="flex min-w-0 max-w-full items-center gap-2">{dict.catalogPage.sort}

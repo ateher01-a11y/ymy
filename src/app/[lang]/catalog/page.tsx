@@ -39,15 +39,18 @@ export default async function CatalogPage({ params, searchParams }: PageProps<"/
   );
 }
 
+
+
 const PER_PAGE = 48;
 const field = "mt-1 w-full border border-blue-300 bg-[#EDEFF4] px-3 py-2 text-sm outline-none focus:border-brand";
 
 /** Catalog of the old site: category tags, filter bar (name, supplier, price, promo / hits / new), product tiles. */
-async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: SP }) {
+export async function Catalog({ lang, dict, searchParams, category }: { lang: Locale; dict: Dictionary; searchParams: SP; category?: string }) {
   const sp = await searchParams;
   const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
   const num = (v: unknown) => (typeof v === "string" && v && Number.isFinite(Number(v)) ? Number(v) : undefined);
-  const active = str(sp.category);
+  // A category has its own URL (/catalog/metals); ?category= only from old links and forms (proxy redirects those).
+  const active = category ?? str(sp.category);
   const q = str(sp.q);
   const hs = str(sp.hs)?.replace(/\D/g, "") || undefined;
   const origin = str(sp.origin);
@@ -131,14 +134,14 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/catalog`} className="hover:underline">{c.title}</Link>{cat && <> / {t(cat.name, lang)}</>}
       </nav>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{cat ? `${cat.icon ?? ""} ${t(cat.name, lang)}` : c.title}</h1>
+        <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{cat ? t(cat.name, lang) : c.title}</h1>
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <Link href={`/${lang}/compare`} className="text-brand hover:underline">⚖ {dict.bx.compare.title}</Link>
           <Link href={`/${lang}/cart/quick`} className="text-brand hover:underline">{dict.bx.quick.link}</Link>
           {(active || filtered) && (
             <form action={saveSearch} className="flex items-center gap-2" data-testid="save-search">
               <input type="hidden" name="lang" value={lang} />
-              <input type="hidden" name="query" value={new URLSearchParams(Object.entries(sp).filter(([k, v]) => typeof v === "string" && v && !["page", "sort"].includes(k)) as [string, string][]).toString()} />
+              <input type="hidden" name="query" value={new URLSearchParams(Object.entries({ ...sp, ...(active ? { category: active } : {}) }).filter(([k, v]) => typeof v === "string" && v && !["page", "sort"].includes(k)) as [string, string][]).toString()} />
               <button className="border border-brand px-3 py-1.5 text-brand hover:bg-brand hover:text-white">🔔 {dict.bx.alerts.saveSearch}</button>
             </form>
           )}
@@ -147,14 +150,13 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
       <div className="mb-8 flex flex-wrap gap-2.5">
         <Link href={`/${lang}/catalog`} className={`border px-3 py-2 text-xs ${!active ? "border-sky bg-sky text-white" : "border-line bg-[#F3F4F6] text-black hover:border-sky hover:bg-sky hover:text-white"}`}>{c.all}</Link>
         {categories.map((x) => (
-          <Link key={x.id} href={`/${lang}/catalog?category=${x.slug}`} className={`border px-3 py-2 text-xs ${active === x.slug ? "border-sky bg-sky text-white" : "border-line bg-[#F3F4F6] text-black hover:border-sky hover:bg-sky hover:text-white"}`}>
+          <Link key={x.id} href={`/${lang}/catalog/${x.slug}`} className={`border px-3 py-2 text-xs ${active === x.slug ? "border-sky bg-sky text-white" : "border-line bg-[#F3F4F6] text-black hover:border-sky hover:bg-sky hover:text-white"}`}>
             {t(x.name, lang)} <span className="opacity-60">{x._count.products}</span>
           </Link>
         ))}
       </div>
 
-      <form action={`/${lang}/catalog`} className="mb-8 grid gap-4 border border-line bg-tile-light/50 p-5 md:grid-cols-6" data-testid="catalog-filters">
-        {active && <input type="hidden" name="category" value={active} />}
+      <form action={`/${lang}/catalog${active ? `/${active}` : ""}`} className="mb-8 grid gap-4 border border-line bg-tile-light/50 p-5 md:grid-cols-6" data-testid="catalog-filters">
         {hs && <input type="hidden" name="hs" value={hs} />}
         {bench && <input type="hidden" name="bench" value={bench.code} />}
         <label className="text-sm font-medium md:col-span-2">{f.searchName}<input name="q" defaultValue={q} placeholder={c.search} className={field} /></label>
@@ -221,7 +223,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
           </label>
         </div>
         <div className="flex items-center justify-end gap-3 md:col-span-2">
-          {filtered && <Link href={`/${lang}/catalog${active ? `?category=${active}` : ""}`} className="text-sm text-muted hover:underline">{c.reset}</Link>}
+          {filtered && <Link href={`/${lang}/catalog${active ? `/${active}` : ""}`} className="text-sm text-muted hover:underline">{c.reset}</Link>}
           <button className="bg-brand px-8 py-2.5 text-white hover:bg-[#003eff]">{c.apply}</button>
         </div>
       </form>
@@ -250,7 +252,7 @@ async function Catalog({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
                 const qs = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === "string" && k !== "page" ? [[k, v]] : [])));
                 if (n > 1) qs.set("page", String(n));
                 return (
-                  <Link key={n} href={`/${lang}/catalog${qs.size ? `?${qs}` : ""}`} className={`min-w-9 border px-3 py-1.5 text-center text-sm ${n === page ? "border-brand bg-brand text-white" : "border-line hover:border-brand"}`}>{n}</Link>
+                  <Link key={n} href={`/${lang}/catalog${active ? `/${active}` : ""}${qs.size ? `?${qs}` : ""}`} className={`min-w-9 border px-3 py-1.5 text-center text-sm ${n === page ? "border-brand bg-brand text-white" : "border-line hover:border-brand"}`}>{n}</Link>
                 );
               })}
             </nav>

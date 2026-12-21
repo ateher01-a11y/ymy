@@ -1,3 +1,4 @@
+import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
@@ -100,7 +101,7 @@ async function Account({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             <Link href={`/${lang}/account/rfqs`} className="font-medium text-blue-700">{dict.nav.rfqs} →</Link>
             <Link href={`/${lang}/account/deals`} className="font-medium text-blue-700">{dict.nav.deals} →</Link>
             <Link href={`/${lang}/account/logistics`} className="font-medium text-blue-700">{dict.myLogistics.title} →</Link>
-            <Link href={`/${lang}/companies/${c.id}`} className="font-medium text-blue-700">{a.publicPage} →</Link>
+            <Link href={`/${lang}/companies/${urlKey(c)}`} className="font-medium text-blue-700">{a.publicPage} →</Link>
           </div>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-5 text-sm text-slate-600">

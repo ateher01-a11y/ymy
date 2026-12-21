@@ -1,3 +1,4 @@
+import { slugBase } from "@/lib/slug";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
@@ -25,7 +26,7 @@ async function List({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
     <div className="flex flex-wrap gap-3">
       {brands.map((b) => (
-        <NameTile key={b.name} href={`/${lang}/brands/${encodeURIComponent(b.name)}`} name={b.name} logoUrl={b.logoUrl} lang={lang} sub={`${b.count} ${dict.site.productsCount}`} />
+        <NameTile key={b.name} href={`/${lang}/brands/${slugBase(b.name)}`} name={b.name} logoUrl={b.logoUrl} lang={lang} sub={`${b.count} ${dict.site.productsCount}`} />
       ))}
     </div>
   );

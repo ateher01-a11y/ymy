@@ -5,7 +5,7 @@
  * Idempotent: a product whose slug is already right is not touched.
  */
 import type { Prisma, PrismaClient } from "@prisma/client";
-import { productSlug, slugTail } from "../src/lib/slug";
+import { entitySlug, productSlug, slugTail } from "../src/lib/slug";
 
 // Export grades of birch plywood → GOST 3916.1 grades (face/back), for Russian names of the demo catalog.
 const RU_GRADES: [RegExp, string][] = [
@@ -45,6 +45,20 @@ export async function applyReadableSlugs(db: PrismaClient) {
       await db.product.update({ where: { id: p.id }, data });
       n++;
     }
+  }
+  return n;
+}
+
+/** Supplier pages and tenders: readable slugs from the name / title (the id keeps working and redirects). */
+export async function applyEntitySlugs(db: PrismaClient) {
+  let n = 0;
+  for (const c of await db.company.findMany({ where: { slug: null }, select: { id: true, name: true } })) {
+    await db.company.update({ where: { id: c.id }, data: { slug: entitySlug(c.name, c.id.slice(-6)) } });
+    n++;
+  }
+  for (const r of await db.rfq.findMany({ where: { slug: null }, select: { id: true, title: true } })) {
+    await db.rfq.update({ where: { id: r.id }, data: { slug: entitySlug(r.title, r.id.slice(-6)) } });
+    n++;
   }
   return n;
 }

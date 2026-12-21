@@ -133,6 +133,8 @@ enum DealStatus {
 
 model Company {
   id          String      @id @default(cuid())
+  // Readable URL (/companies/ural-machinery-plant-a1b2c3); the id still opens the page and answers with a 301 to it.
+  slug        String?     @unique
   type        CompanyType
   name        String
   country     String // ISO 3166-1 alpha-2
@@ -349,6 +351,8 @@ model PriceTier {
 // Designed so that standardized lots can later grow into a commodity exchange.
 model Rfq {
   id              String       @id @default(cuid())
+  // Readable URL (/rfq/hot-rolled-coil-s355-2000-t-a1b2c3); the id still opens the page and answers with a 301 to it.
+  slug            String?      @unique
   buyerId         String
   categoryId      String?
   title           String

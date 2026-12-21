@@ -1,3 +1,4 @@
+import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -59,7 +60,7 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
         <div className="space-y-4">
           {(await db.verificationRequest.findMany({ where: { status: "PENDING" }, include: { company: true }, orderBy: { createdAt: "asc" } })).map((r) => (
             <div key={r.id} className={`${card} p-4 text-sm`}>
-              <div className="font-semibold"><Link href={`/${lang}/companies/${r.company.id}`} className="hover:underline">{r.company.name}</Link></div>
+              <div className="font-semibold"><Link href={`/${lang}/companies/${urlKey(r.company)}`} className="hover:underline">{r.company.name}</Link></div>
               <div className="text-slate-600">{dict.auth.types[r.company.type]} · {countryName(r.company.country, lang)} · {r.company.regScheme ?? ""} {r.company.regNumber ?? "—"}</div>
               <ul className="mt-2 list-disc ps-5">
                 {(r.documents as { title: string; url: string }[]).map((d, i) => (
@@ -91,7 +92,7 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
               {(await db.company.findMany({ where: q ? { name: { contains: q, mode: "insensitive" } } : {}, orderBy: { createdAt: "desc" }, take: 100 })).map((c) => (
                 <tr key={c.id} className="border-b border-slate-100">
                   <td className="p-3">
-                    <Link href={`/${lang}/companies/${c.id}`} className="font-medium hover:underline">{c.name}</Link> {c.verified && <VerifiedBadge label={dict.account.verified} />}
+                    <Link href={`/${lang}/companies/${urlKey(c)}`} className="font-medium hover:underline">{c.name}</Link> {c.verified && <VerifiedBadge label={dict.account.verified} />}
                     {c.blocked && <span className="ms-1 rounded bg-red-100 px-1.5 text-xs text-red-700">{a.blocked}</span>}
                     <div className="text-xs text-slate-500">{dict.auth.types[c.type]} · {countryName(c.country, lang)} · ★ {c.rating ? Number(c.rating).toFixed(1) : "—"} · {c.dealsDone}</div>
                   </td>

@@ -1,3 +1,4 @@
+import { privateMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { RfqForm } from "@/components/rfq-forms";
@@ -5,6 +6,8 @@ import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib
 import { getProductBySlug } from "@/lib/queries";
 import { formOptions, requireCompany } from "@/lib/seller";
 import { site } from "@/config/site";
+
+export const generateMetadata = privateMeta((d) => d.rfqForm.titleNew);
 
 export default async function NewRfqPage({ params, searchParams }: PageProps<"/[lang]/rfq/new">) {
   const { lang } = await params;
