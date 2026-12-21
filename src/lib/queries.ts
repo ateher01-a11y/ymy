@@ -1,8 +1,9 @@
 import "server-only";
 import { connection } from "next/server";
-import type { Incoterm, TransportMode } from "@prisma/client";
+import { Prisma, type Incoterm, type TransportMode } from "@prisma/client";
 import { db } from "@/lib/db";
 import type { Rates } from "@/lib/money";
+import { queryTerms } from "@/lib/search-terms";
 
 // All reads here are fresh per request (marketplace data changes constantly).
 // Callers render them inside <Suspense>.
@@ -29,9 +30,13 @@ export async function getProducts(opts: ProductFilter = {}) {
   // Full-text-ish search over every language of the name and the brand.
   let ids: string[] | undefined;
   if (opts.q?.trim()) {
-    const like = `%${opts.q.trim()}%`;
-    const rows = await db.$queryRaw<{ id: string }[]>`
-      SELECT id FROM "Product" WHERE published AND (name::text ILIKE ${like} OR coalesce(brand, '') ILIKE ${like})`;
+    // Every word of the query, or one of its equivalents (grades in other standards), in the name, characteristics or brand.
+    const hay = Prisma.sql`translate(lower(name::text || ' ' || coalesce(attributes::text, '') || ' ' || coalesce(brand, '')), 'ё', 'е')`;
+    const terms = queryTerms(opts.q);
+    const cond = terms.map((alts) => Prisma.sql`(${Prisma.join(alts.map((w) => Prisma.sql`${hay} LIKE ${`%${w.replace(/[\\%_]/g, "\\$&")}%`}`), " OR ")})`);
+    const rows = cond.length
+      ? await db.$queryRaw<{ id: string }[]>`SELECT id FROM "Product" WHERE published AND ${Prisma.join(cond, " AND ")}`
+      : [];
     ids = rows.map((r) => r.id);
   }
   return db.product.findMany({

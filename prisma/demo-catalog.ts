@@ -9,11 +9,11 @@ import { CITIES } from "../src/lib/geo";
  */
 
 type Cat = "metals" | "chemicals" | "machinery" | "construction" | "energy" | "agro" | "textiles" | "auto";
-type Tpl = { hs: string; cat: Cat; en: string; ru: string; unit: string; min: number; max: number; kg?: number; moq: number; attr: [string, string]; variants: [string, string][]; certs: string[] };
+export type Tpl = { hs: string; cat: Cat; en: string; ru: string; unit: string; min: number; max: number; kg?: number; moq: number; attr: [string, string]; variants: [string, string][]; certs: string[] };
 
 const V = (s: string): [string, string] => [s, s];
 
-const TEMPLATES: Record<string, Tpl> = {
+export const TEMPLATES: Record<string, Tpl> = {
   // Metals
   hrc: { hs: "7208", cat: "metals", en: "Hot-rolled steel coil", ru: "Горячекатаный стальной рулон", unit: "t", min: 520, max: 680, moq: 100, attr: ["Grade / thickness", "Марка / толщина"], variants: ["S235JR 2 mm", "S355J2 4 mm", "Q235B 6 mm", "SS400 8 mm", "S275JR 10 mm", "A36 12 mm"].map(V), certs: ["EN 10025", "ISO 9001", "Mill test certificate"] },
   rebar: { hs: "7214", cat: "metals", en: "Rebar", ru: "Арматура", unit: "t", min: 480, max: 620, moq: 50, attr: ["Diameter", "Диаметр"], variants: [["B500C 8 mm", "A500C 8 мм"], ["B500C 12 mm", "A500C 12 мм"], ["B500C 16 mm", "A500C 16 мм"], ["B500C 20 mm", "A500C 20 мм"], ["B500C 25 mm", "A500C 25 мм"], ["B500C 32 mm", "A500C 32 мм"]], certs: ["BS 4449", "ГОСТ 34028", "ISO 9001"] },
@@ -53,7 +53,7 @@ const TEMPLATES: Record<string, Tpl> = {
   tractor: { hs: "8701", cat: "machinery", en: "Agricultural tractor", ru: "Трактор сельскохозяйственный", unit: "pcs", min: 25000, max: 90000, kg: 5500, moq: 1, attr: ["Power", "Мощность"], variants: [["82 hp", "82 л.с."], ["130 hp", "130 л.с."], ["300 hp", "300 л.с."]], certs: ["CE", "OECD tested"] },
 
   // Construction materials
-  cement: { hs: "2523", cat: "construction", en: "Portland cement", ru: "Портландцемент", unit: "t", min: 55, max: 95, moq: 500, attr: ["Class", "Класс"], variants: [["CEM I 42.5R", "ЦЕМ I 42,5Н"], ["CEM II 32.5", "ЦЕМ II 32,5"], ["CEM I 52.5", "ЦЕМ I 52,5"]], certs: ["EN 197-1", "ГОСТ 31108"] },
+  cement: { hs: "2523", cat: "construction", en: "Portland cement", ru: "Портландцемент", unit: "t", min: 55, max: 95, moq: 500, attr: ["Class", "Класс"], variants: [["CEM I 42.5R", "ЦЕМ I 42,5Б"], ["CEM II 32.5", "ЦЕМ II 32,5"], ["CEM I 52.5", "ЦЕМ I 52,5"]], certs: ["EN 197-1", "ГОСТ 31108"] },
   tiles: { hs: "6907", cat: "construction", en: "Porcelain tiles", ru: "Керамогранит", unit: "m2", min: 6, max: 18, kg: 22, moq: 1000, attr: ["Size", "Размер"], variants: [["60×60 matt", "60×60 матовый"], ["60×120 polished", "60×120 полированный"], ["30×60 structured", "30×60 структурный"], ["80×80 glazed", "80×80 глазурованный"]], certs: ["EN 14411", "CE"] },
   glass: { hs: "7005", cat: "construction", en: "Float glass", ru: "Флоат-стекло", unit: "m2", min: 4, max: 9, kg: 12.5, moq: 2000, attr: ["Thickness", "Толщина"], variants: [["4 mm clear", "4 мм прозрачное"], ["5 mm clear", "5 мм прозрачное"], ["6 mm tinted", "6 мм тонированное"]], certs: ["EN 572", "CE"] },
   gypsum: { hs: "6809", cat: "construction", en: "Gypsum board", ru: "Гипсокартон", unit: "pcs", min: 3, max: 6, kg: 25, moq: 2000, attr: ["Type", "Тип"], variants: [["12.5 mm standard", "12,5 мм стандарт"], ["12.5 mm moisture-resistant", "12,5 мм влагостойкий"], ["15 mm fire-resistant", "15 мм огнестойкий"]], certs: ["EN 520", "CE"] },
@@ -62,7 +62,7 @@ const TEMPLATES: Record<string, Tpl> = {
   plywood: { hs: "4412", cat: "construction", en: "Birch plywood", ru: "Фанера берёзовая", unit: "m3", min: 380, max: 650, kg: 650, moq: 20, attr: ["Size / grade", "Формат / сорт"], variants: [["1525×1525 18 mm B/BB", "1525×1525 18 мм B/BB"], ["2500×1250 12 mm BB/CP", "2500×1250 12 мм BB/CP"], ["film-faced 21 mm", "ламинированная 21 мм"]], certs: ["EN 636", "FSC", "CE"] },
   timber: { hs: "4407", cat: "construction", en: "Sawn timber", ru: "Пиломатериалы обрезные", unit: "m3", min: 180, max: 320, kg: 500, moq: 40, attr: ["Section", "Сечение"], variants: [["pine 50×150 mm", "сосна 50×150 мм"], ["spruce 47×100 mm", "ель 47×100 мм"], ["pine 25×100 mm", "сосна 25×100 мм"]], certs: ["FSC", "Phytosanitary"] },
   bricks: { hs: "6904", cat: "construction", en: "Clay facing bricks", ru: "Кирпич облицовочный", unit: "pallet", min: 180, max: 320, kg: 1200, moq: 20, attr: ["Colour", "Цвет"], variants: [["red", "красный"], ["buff", "соломенный"], ["brown", "коричневый"]], certs: ["EN 771-1", "CE"] },
-  bitumen: { hs: "2713", cat: "construction", en: "Road bitumen", ru: "Битум дорожный", unit: "t", min: 380, max: 480, moq: 100, attr: ["Grade", "Марка"], variants: [["60/70", "БНД 60/90"], ["80/100", "БНД 90/130"]], certs: ["EN 12591", "SGS inspection"] },
+  bitumen: { hs: "2713", cat: "construction", en: "Road bitumen", ru: "Битум дорожный", unit: "t", min: 380, max: 480, moq: 100, attr: ["Grade", "Марка"], variants: [["60/70", "60/70"], ["80/100", "80/100"]], certs: ["EN 12591", "SGS inspection"] },
 
   // Energy
   diesel: { hs: "2710", cat: "energy", en: "Diesel fuel EN590", ru: "Дизельное топливо ЕВРО-5", unit: "t", min: 650, max: 820, moq: 1000, attr: ["Sulphur", "Сера"], variants: [["10 ppm", "10 ppm"], ["50 ppm", "50 ppm"]], certs: ["EN 590", "SGS inspection"] },
