@@ -50,8 +50,11 @@ export function WebhookForm({ lang, t, events }: { lang: string; t: T; events: r
   );
 }
 
-export function ImportForm({ lang, t, categories = [], countries = [], defaultOrigin = "" }: {
+const UNITS = ["pcs", "t", "kg", "m", "m2", "m3", "l", "set", "pallet", "TEU"];
+
+export function ImportForm({ lang, t, categories = [], countries = [], defaultOrigin = "", unitLabels = {} }: {
   lang: string; t: T;
+  unitLabels?: Record<string, string>;
   categories?: { id: string; name: string }[];
   countries?: { code: string; name: string }[];
   defaultOrigin?: string;
@@ -70,7 +73,7 @@ export function ImportForm({ lang, t, categories = [], countries = [], defaultOr
       <label className="block">{t.feedUrl}<input name="url" type="url" placeholder="https://example.com/price.yml" className={input} /></label>
       <label className="block">{t.feedFile}<input name="file" type="file" accept=".csv,.txt,.xml,.yml" className={input} /></label>
       {categories.length > 0 && (
-        <fieldset className="grid gap-3 rounded border border-slate-200 p-3 sm:grid-cols-2">
+        <fieldset className="grid gap-3 rounded border border-slate-200 p-3 sm:grid-cols-3">
           <legend className="px-1 text-xs text-slate-500">{t.newItemsDefaults}</legend>
           <label className="block">{t.defaultCategory}
             <select name="defaultCategoryId" defaultValue="" className={input}>
@@ -82,6 +85,11 @@ export function ImportForm({ lang, t, categories = [], countries = [], defaultOr
             <select name="defaultOrigin" defaultValue={defaultOrigin} className={input}>
               <option value="">—</option>
               {countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+            </select>
+          </label>
+          <label className="block">{t.defaultUnit}
+            <select name="defaultUnit" defaultValue="pcs" className={input}>
+              {UNITS.map((u) => <option key={u} value={u}>{unitLabels[u] ?? u}</option>)}
             </select>
           </label>
         </fieldset>

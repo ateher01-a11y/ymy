@@ -922,7 +922,8 @@
     "defaultCategory": "Categoría",
     "defaultOrigin": "País de origen",
     "feedTemplate": "Descargar plantilla CSV",
-    "errorsInLog": "Los errores por fila están en el registro: pulse el número rojo."
+    "errorsInLog": "Los errores por fila están en el registro: pulse el número rojo.",
+    "defaultUnit": "Unidad"
   },
   "developers": {
     "title": "API para desarrolladores",

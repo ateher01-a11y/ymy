@@ -922,7 +922,8 @@
     "defaultCategory": "Kategori",
     "defaultOrigin": "Menşe ülke",
     "feedTemplate": "CSV şablonunu indir",
-    "errorsInLog": "Satır hataları yükleme günlüğünde: kırmızı sayıya tıklayın."
+    "errorsInLog": "Satır hataları yükleme günlüğünde: kırmızı sayıya tıklayın.",
+    "defaultUnit": "Birim"
   },
   "developers": {
     "title": "Geliştiriciler için API",

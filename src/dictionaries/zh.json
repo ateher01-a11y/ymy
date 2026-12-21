@@ -922,7 +922,8 @@
     "defaultCategory": "类别",
     "defaultOrigin": "原产国",
     "feedTemplate": "下载CSV模板",
-    "errorsInLog": "行错误见上传日志：点击红色数字。"
+    "errorsInLog": "行错误见上传日志：点击红色数字。",
+    "defaultUnit": "单位"
   },
   "developers": {
     "title": "开发者 API",

@@ -922,7 +922,8 @@
     "defaultCategory": "Categoria",
     "defaultOrigin": "Paese di origine",
     "feedTemplate": "Scarica il modello CSV",
-    "errorsInLog": "Gli errori per riga sono nel registro: clicca il numero rosso."
+    "errorsInLog": "Gli errori per riga sono nel registro: clicca il numero rosso.",
+    "defaultUnit": "Unità"
   },
   "developers": {
     "title": "API per sviluppatori",

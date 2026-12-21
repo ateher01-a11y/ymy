@@ -922,7 +922,8 @@
     "defaultCategory": "الفئة",
     "defaultOrigin": "بلد المنشأ",
     "feedTemplate": "تنزيل قالب CSV",
-    "errorsInLog": "أخطاء الصفوف في سجل التحميل: انقر الرقم الأحمر."
+    "errorsInLog": "أخطاء الصفوف في سجل التحميل: انقر الرقم الأحمر.",
+    "defaultUnit": "الوحدة"
   },
   "developers": {
     "title": "واجهة API للمطورين",

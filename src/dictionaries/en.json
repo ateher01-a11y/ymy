@@ -979,7 +979,8 @@
     "defaultCategory": "Category",
     "defaultOrigin": "Country of origin",
     "feedTemplate": "Download a CSV template",
-    "errorsInLog": "Row errors are listed in the upload log: click the red number."
+    "errorsInLog": "Row errors are listed in the upload log: click the red number.",
+    "defaultUnit": "Unit"
   },
   "developers": {
     "title": "API for developers",

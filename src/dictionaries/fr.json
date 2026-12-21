@@ -922,7 +922,8 @@
     "defaultCategory": "Catégorie",
     "defaultOrigin": "Pays d'origine",
     "feedTemplate": "Télécharger le modèle CSV",
-    "errorsInLog": "Les erreurs par ligne sont dans le journal : cliquez sur le chiffre rouge."
+    "errorsInLog": "Les erreurs par ligne sont dans le journal : cliquez sur le chiffre rouge.",
+    "defaultUnit": "Unité"
   },
   "developers": {
     "title": "API pour développeurs",

@@ -922,7 +922,8 @@
     "defaultCategory": "Kategorie",
     "defaultOrigin": "Herkunftsland",
     "feedTemplate": "CSV-Vorlage herunterladen",
-    "errorsInLog": "Zeilenfehler stehen im Upload-Protokoll: auf die rote Zahl klicken."
+    "errorsInLog": "Zeilenfehler stehen im Upload-Protokoll: auf die rote Zahl klicken.",
+    "defaultUnit": "Einheit"
   },
   "developers": {
     "title": "API für Entwickler",

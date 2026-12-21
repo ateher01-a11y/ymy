@@ -31,7 +31,7 @@ export type StockRow = z.input<typeof stockRow>;
 const MAX_ROWS = 5000;
 
 /** Defaults the seller picks for a whole file: used where a new row has no category or origin of its own. */
-export type ImportDefaults = { categoryId?: string; origin?: string; locale?: string };
+export type ImportDefaults = { categoryId?: string; origin?: string; unit?: string; locale?: string };
 
 const norm = (v: string) => v.trim().toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ");
 
@@ -130,7 +130,7 @@ export async function applyStock(companyId: string, rows: unknown[], source: str
         brand: r.brand ?? null,
         images: parseImages(r.image),
         originCountry: origin,
-        unit: r.unit ? normUnit(r.unit) : "pcs",
+        unit: r.unit ? normUnit(r.unit) : (defaults.unit ?? "pcs"),
         currency: r.currency ?? site.defaultCurrency,
         moq: new Prisma.Decimal(moq),
         incoterms: ["EXW"],
