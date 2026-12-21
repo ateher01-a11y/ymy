@@ -1,21 +1,28 @@
 import type { PrismaClient } from "@prisma/client";
 import { TEMPLATES } from "../demo-catalog";
+import { AGRO_RU } from "./agro.ru";
+import { AUTO_RU } from "./auto.ru";
+import { CHEMICALS_RU } from "./chemicals.ru";
 import { CONSTRUCTION_RU } from "./construction.ru";
+import { ENERGY_RU } from "./energy.ru";
+import { MACHINERY_RU } from "./machinery.ru";
+import { METALS_RU } from "./metals.ru";
+import { TEXTILES_RU } from "./textiles.ru";
 import type { TypeTexts } from "./types";
 
 /**
  * Product descriptions written to the product-text brief: the position itself, the product type, the supplier's
  * terms (from its own data) and questions and answers. Russian first; other languages keep their current text.
- * Pilot: building materials. Runs on every deploy and touches only demo and seed companies, so a real
+ * All eight categories of the demo catalog. Runs on every deploy and touches only demo and seed companies, so a real
  * supplier's own description is never overwritten; re-running with unchanged texts changes nothing.
  * Also, for every demo product: the characteristic label in Russian, corrected grade names, the GOST equivalent.
  */
-const TEXTS: Record<string, TypeTexts> = { ...CONSTRUCTION_RU };
+export const TEXTS: Record<string, TypeTexts> = { ...CONSTRUCTION_RU, ...METALS_RU, ...CHEMICALS_RU, ...MACHINERY_RU, ...ENERGY_RU, ...AGRO_RU, ...TEXTILES_RU, ...AUTO_RU };
 
 /** Characteristic that carries the Russian standard equivalent of an international grade. */
 export const GOST_KEY = "Аналог по ГОСТ";
 
-const UNIT_RU: Record<string, string> = { t: "т", kg: "кг", m3: "м³", m2: "м²", m: "м", pcs: "шт.", l: "л", container: "конт." };
+const UNIT_RU: Record<string, string> = { t: "т", kg: "кг", m3: "м³", m2: "м²", m: "м", pcs: "шт.", set: "компл.", l: "л", container: "конт." };
 const PACKED_EN = " (export packing)";
 const PACKED_RU = " (экспортная упаковка)";
 

@@ -3,7 +3,7 @@
  * questions and answers), "- " list item, a blank line between paragraphs. Plain text without markup stays a
  * single paragraph with its line breaks.
  */
-export type RichBlock = { kind: "h" | "sub" | "p"; text: string } | { kind: "ul"; items: string[] };
+export type RichBlock = { kind: "h" | "sub" | "p"; text: string } | { kind: "ul"; items: string[] } | { kind: "table"; rows: string[][] };
 
 export function parseRich(text: string): RichBlock[] {
   const out: RichBlock[] = [];
@@ -13,7 +13,10 @@ export function parseRich(text: string): RichBlock[] {
     if (s.startsWith("### ")) out.push({ kind: "sub", text: s.slice(4).trim() });
     else if (s.startsWith("## ")) out.push({ kind: "h", text: s.slice(3).trim() });
     else if (s.split("\n").every((l) => l.trim().startsWith("- "))) out.push({ kind: "ul", items: s.split("\n").map((l) => l.trim().slice(2).trim()) });
-    else out.push({ kind: "p", text: s });
+    else if (s.split("\n").every((l) => l.trim().startsWith("|"))) {
+      const rows = s.split("\n").map((l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      out.push({ kind: "table", rows: rows.filter((r) => !r.every((c) => /^:?-+:?$/.test(c))) });
+    } else out.push({ kind: "p", text: s });
   }
   return out;
 }
@@ -21,7 +24,7 @@ export function parseRich(text: string): RichBlock[] {
 /** Text without markup, for meta tags and structured data. */
 export function plainText(text: string): string {
   return parseRich(text)
-    .map((b) => (b.kind === "ul" ? b.items.join("; ") : b.text))
+    .map((b) => (b.kind === "ul" ? b.items.join("; ") : b.kind === "table" ? b.rows.map((r) => r.join(" ")).join("; ") : b.text))
     .join(" ")
     .replace(/\s+/g, " ")
     .trim();
