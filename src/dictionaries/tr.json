@@ -1951,5 +1951,16 @@
     "call": "Ara",
     "write": "Yaz",
     "privacy": "Göndererek, size yanıt vermek için bu bilgilerin işlenmesini kabul edersiniz."
+  },
+  "seo": {
+    "product": {
+      "title": "{name} toptan — {unit} başına {price}",
+      "supplier": "Tedarikçi {supplier}, {country}, {incoterms}.",
+      "range": "En az {moq} {unit}, miktara göre {unit} başına {low}–{high}.",
+      "single": "En az {moq} {unit}, {unit} başına {price}.",
+      "lead": "{days} günde sevkiyat.",
+      "certs": "Sertifikalar: {certs}.",
+      "tail": "Şehrinize navlun ve gümrük dahil teslim fiyatını hesaplayın."
+    }
   }
 }

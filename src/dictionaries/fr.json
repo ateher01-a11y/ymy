@@ -1951,5 +1951,16 @@
     "call": "Appeler",
     "write": "Écrire",
     "privacy": "En envoyant, vous acceptez le traitement de ces données pour vous répondre."
+  },
+  "seo": {
+    "product": {
+      "title": "{name} en gros — {price} par {unit}",
+      "supplier": "Fournisseur {supplier}, {country}, {incoterms}.",
+      "range": "Commande dès {moq} {unit}, {low}–{high} par {unit} selon le volume.",
+      "single": "Commande dès {moq} {unit} à {price} par {unit}.",
+      "lead": "Expédition sous {days} jours.",
+      "certs": "Certificats : {certs}.",
+      "tail": "Calculez le prix rendu avec fret et droits jusqu'à votre ville."
+    }
   }
 }

@@ -1951,5 +1951,16 @@
     "call": "Anrufen",
     "write": "Schreiben",
     "privacy": "Mit dem Senden stimmen Sie der Verarbeitung dieser Daten zur Beantwortung zu."
+  },
+  "seo": {
+    "product": {
+      "title": "{name} im Großhandel — {price} pro {unit}",
+      "supplier": "Lieferant {supplier}, {country}, {incoterms}.",
+      "range": "Ab {moq} {unit}, {low}–{high} pro {unit} je nach Menge.",
+      "single": "Ab {moq} {unit} zu {price} pro {unit}.",
+      "lead": "Versand in {days} Tagen.",
+      "certs": "Zertifikate: {certs}.",
+      "tail": "Lieferpreis mit Fracht und Zoll bis zu Ihrem Ort berechnen."
+    }
   }
 }

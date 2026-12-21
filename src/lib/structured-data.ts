@@ -63,8 +63,9 @@ type P = {
 export function productLd(p: P, lang: Locale, reviews: { score: number; text: string | null; createdAt: Date; company: { name: string } }[] = []) {
   const url = abs(`/${lang}/products/${p.slug}`);
   const prices = p.priceTiers.map((x) => ({ min: Number(x.minQty), price: applyPromo(Number(x.price), p), incoterm: x.incoterm }));
-  const low = prices.length ? Math.min(...prices.map((x) => x.price)) : null;
-  const first = prices[0];
+  const first = [...prices].sort((a, b) => a.min - b.min)[0];
+  // The price of the smallest order: the first price on the page and in the title (Google checks they match).
+  const low = first ? first.price : null;
   const stock = p.stock == null ? null : Number(p.stock);
   const availability = stock != null && stock > 0 ? "https://schema.org/InStock" : p.capacityMonth != null && Number(p.capacityMonth) > 0 ? "https://schema.org/PreOrder" : "https://schema.org/BackOrder";
   const validUntil = promoActive(p) && p.promoUntil ? p.promoUntil : new Date(Date.now() + 30 * 86_400_000);

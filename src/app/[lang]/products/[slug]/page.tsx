@@ -23,7 +23,8 @@ import { WorldPriceBox } from "@/components/site/world-price";
 import { parseWant, toProductUnits } from "@/lib/lot";
 import { CapacityRows, CountryProduction } from "@/components/site/production";
 import type { Metadata } from "next";
-import { clip, pageMeta } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import { productImages, productSeo } from "@/lib/product-seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, productLd } from "@/lib/structured-data";
 
@@ -32,12 +33,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/products/[
   if (!hasLocale(lang)) return {};
   const [dict, p] = await Promise.all([getDictionary(lang), getProductBySlug(decodeURIComponent(slug))]);
   if (!p || !p.published) return { robots: { index: false } };
-  const low = p.priceTiers.length ? Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p))) : null;
-  const fill = (s: string) =>
-    s.replaceAll("{name}", t(p.name, lang)).replaceAll("{price}", low != null ? formatMoney(low, p.currency, lang) : "—").replaceAll("{supplier}", p.company.name)
-      .replaceAll("{country}", countryName(p.originCountry, lang)).replaceAll("{unit}", unitLabel(p.unit, dict)).replaceAll("{moq}", formatNumber(p.moq, lang)).replaceAll("{incoterms}", [...new Set(p.priceTiers.map((x) => x.incoterm))].join("/"));
-  const own = clip(t(p.description, lang), 90);
-  return pageMeta({ lang, path: `/products/${p.slug}`, title: fill(dict.seo.product.title), description: `${fill(dict.seo.product.description)}${own ? ` ${own}` : ""}`, images: p.images });
+  const m = productSeo(p, lang, dict);
+  return pageMeta({ lang, path: `/products/${p.slug}`, title: m.title, absoluteTitle: m.title.length > 60, description: m.description, images: productImages(p, lang), type: "product" });
 }
 
 type Params = PageProps<"/[lang]/products/[slug]">["params"];
@@ -88,7 +85,14 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
   return (
     <div className="space-y-10">
       {p.published && (
-        <JsonLd data={[productLd(p, lang, reviews), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: dict.catalog.title, url: `/${lang}/catalog` }, { name: t(p.category.name, lang), url: `/${lang}/catalog?category=${p.category.slug}` }, { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` }])]} />
+        <>
+          {/* Open Graph product price (og:type "product" itself is in ./layout.tsx). */}
+          {p.priceTiers[0] && <meta property="product:price:amount" content={String(applyPromo(Number(p.priceTiers[0].price), p))} />}
+          {p.priceTiers[0] && <meta property="product:price:currency" content={p.currency} />}
+        </>
+      )}
+      {p.published && (
+        <JsonLd data={[productLd({ ...p, images: productImages(p, lang, true) }, lang, reviews), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: dict.catalog.title, url: `/${lang}/catalog` }, { name: t(p.category.name, lang), url: `/${lang}/catalog?category=${p.category.slug}` }, { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` }])]} />
       )}
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> /{" "}
@@ -103,7 +107,8 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
         <div>
           <div className="relative flex aspect-square items-center justify-center border border-line bg-white p-6">
             {promo && <span className="absolute start-0 top-0 bg-ymyred px-3 py-1 text-lg font-bold text-white" data-testid="promo-badge">−{p.promoPercent}%</span>}
-            {p.images[0] ? <img src={p.images[0]} alt={t(p.name, lang)} className="max-h-full max-w-full object-contain" /> : <span className="text-[120px]">{p.category.icon ?? "📦"}</span>}
+            {/* No photo yet: the generated product card (name, price, supplier) instead of a category emoji. */}
+            <img src={p.images[0] ?? `/${lang}/products/${p.slug}/card?f=sq`} alt={t(p.name, lang)} className="max-h-full max-w-full object-contain" />
           </div>
           {p.images.length > 1 && (
             <div className="mt-3 flex gap-2">

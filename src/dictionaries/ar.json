@@ -1951,5 +1951,16 @@
     "call": "اتصال",
     "write": "كتابة",
     "privacy": "بالإرسال، توافق على معالجة هذه البيانات للرد عليك."
+  },
+  "seo": {
+    "product": {
+      "title": "{name} بالجملة — {price} لكل {unit}",
+      "supplier": "المورّد {supplier}، {country}، {incoterms}.",
+      "range": "الطلب من {moq} {unit}، السعر {low}–{high} لكل {unit} حسب الكمية.",
+      "single": "الطلب من {moq} {unit} بسعر {price} لكل {unit}.",
+      "lead": "الشحن خلال {days} يومًا.",
+      "certs": "الشهادات: {certs}.",
+      "tail": "احسب السعر شاملًا الشحن والرسوم حتى مدينتك."
+    }
   }
 }

@@ -2553,8 +2553,13 @@
       "description": "Describe what you need in plain words — product, volume, city, date — and get offers from all suppliers ranked by full delivered price, with a ready tender draft."
     },
     "product": {
-      "title": "{name}: wholesale price from {price}",
-      "description": "{name} wholesale from {supplier}, {country}. Price from {price} per {unit}, minimum order {moq} {unit}, {incoterms}. Delivered price to your city with freight and duties."
+      "title": "{name} wholesale — {price} per {unit}",
+      "supplier": "Supplier {supplier}, {country}, {incoterms}.",
+      "range": "Orders from {moq} {unit}, {low}–{high} per {unit} depending on volume.",
+      "single": "Orders from {moq} {unit} at {price} per {unit}.",
+      "lead": "Ships in {days} days.",
+      "certs": "Certificates: {certs}.",
+      "tail": "Get the delivered price with freight and duties to your city."
     },
     "company": {
       "title": "{name}: {type}, {country}",

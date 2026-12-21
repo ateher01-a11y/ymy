@@ -1951,5 +1951,16 @@
     "call": "致电",
     "write": "写信",
     "privacy": "提交即表示您同意我们为答复您而处理这些信息。"
+  },
+  "seo": {
+    "product": {
+      "title": "{name} 批发 — 每{unit} {price}",
+      "supplier": "供应商 {supplier}，{country}，{incoterms}。",
+      "range": "起订量 {moq} {unit}，按数量每{unit} {low}–{high}。",
+      "single": "起订量 {moq} {unit}，每{unit} {price}。",
+      "lead": "{days} 天内发货。",
+      "certs": "证书：{certs}。",
+      "tail": "计算含运费和关税到您所在城市的到岸价。"
+    }
   }
 }

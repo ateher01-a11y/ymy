@@ -2,7 +2,7 @@
 
 import { after } from "next/server";
 import { pingIndexNow } from "@/lib/indexnow";
-import { randomBytes } from "node:crypto";
+import { productSlug } from "@/lib/slug";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { Incoterm, Prisma } from "@prisma/client";
@@ -46,23 +46,6 @@ const productSchema = z.object({
   images: z.array(z.url({ protocol: /^https?$/ }).max(500)).max(10),
   published: z.boolean(),
 });
-
-const CYR: Record<string, string> = {
-  а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o",
-  п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "ts", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya",
-};
-
-/** ASCII slug (URLs and redirect headers stay plain), with a random suffix so names may repeat. */
-function slugify(text: string) {
-  const base = text
-    .toLowerCase()
-    .replace(/[а-яё]/g, (ch) => CYR[ch] ?? "")
-    .normalize("NFKD")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 60);
-  return `${base || "product"}-${randomBytes(3).toString("hex")}`;
-}
 
 /** Reads the product form: repeated fields like tierQty[]/tierPrice[] and attrKey[]/attrValue[]. */
 function readForm(formData: FormData) {
@@ -184,7 +167,7 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
       return tx.product.update({ where: { id: existing.id }, data: { ...data, priceTiers: { create: tiers } } });
     }
     return tx.product.create({
-      data: { ...data, slug: slugify(d.name), companyId: company.id, priceTiers: { create: tiers } },
+      data: { ...data, slug: productSlug(name), companyId: company.id, priceTiers: { create: tiers } },
     });
   });
 

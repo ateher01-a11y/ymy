@@ -1951,5 +1951,16 @@
     "call": "Ligar",
     "write": "Escrever",
     "privacy": "Ao enviar, você concorda com o tratamento destes dados para lhe responder."
+  },
+  "seo": {
+    "product": {
+      "title": "{name} no atacado — {price} por {unit}",
+      "supplier": "Fornecedor {supplier}, {country}, {incoterms}.",
+      "range": "Pedidos a partir de {moq} {unit}, {low}–{high} por {unit} conforme o volume.",
+      "single": "Pedidos a partir de {moq} {unit} a {price} por {unit}.",
+      "lead": "Envio em {days} dias.",
+      "certs": "Certificados: {certs}.",
+      "tail": "Calcule o preço entregue com frete e impostos até a sua cidade."
+    }
   }
 }

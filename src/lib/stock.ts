@@ -1,5 +1,5 @@
 import "server-only";
-import { randomBytes } from "node:crypto";
+import { productSlug } from "@/lib/slug";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -123,7 +123,7 @@ export async function applyStock(companyId: string, rows: unknown[], source: str
         companyId,
         sku: r.sku,
         categoryId,
-        slug: `${r.sku.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 50) || "item"}-${randomBytes(3).toString("hex")}`,
+        slug: productSlug(lang === "en" ? { en: r.name } : { [lang]: r.name, en: r.name }),
         // The name is the seller's language; English keeps it too until a translation is added.
         name: lang === "en" ? { en: r.name } : { [lang]: r.name, en: r.name },
         ...(r.description ? { description: { [lang]: r.description } } : {}),

@@ -279,6 +279,8 @@ model Product {
   companyId        String
   categoryId       String
   slug             String     @unique
+  // Earlier slugs of this product: their URLs answer with a 301 to the current one (see proxy.ts).
+  oldSlugs         String[]   @default([])
   name             Json // localized
   description      Json? // localized
   brand            String?
@@ -325,6 +327,7 @@ model Product {
   reviews    ProductReview[]
 
   @@unique([companyId, sku])
+  @@index([oldSlugs], type: Gin)
   @@index([categoryId])
   @@index([hsCode])
   @@index([companyId])

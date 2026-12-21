@@ -1951,5 +1951,16 @@
     "call": "Chiama",
     "write": "Scrivi",
     "privacy": "Inviando accetta il trattamento di questi dati per risponderle."
+  },
+  "seo": {
+    "product": {
+      "title": "{name} all'ingrosso — {price} per {unit}",
+      "supplier": "Fornitore {supplier}, {country}, {incoterms}.",
+      "range": "Ordini da {moq} {unit}, {low}–{high} per {unit} in base al volume.",
+      "single": "Ordini da {moq} {unit} a {price} per {unit}.",
+      "lead": "Spedizione in {days} giorni.",
+      "certs": "Certificati: {certs}.",
+      "tail": "Calcolate il prezzo reso con trasporto e dazi fino alla vostra città."
+    }
   }
 }

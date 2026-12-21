@@ -1951,5 +1951,16 @@
     "call": "Llamar",
     "write": "Escribir",
     "privacy": "Al enviar, acepta que tratemos estos datos para responderle."
+  },
+  "seo": {
+    "product": {
+      "title": "{name} al por mayor — {price} por {unit}",
+      "supplier": "Proveedor {supplier}, {country}, {incoterms}.",
+      "range": "Pedidos desde {moq} {unit}, {low}–{high} por {unit} según volumen.",
+      "single": "Pedidos desde {moq} {unit} a {price} por {unit}.",
+      "lead": "Envío en {days} días.",
+      "certs": "Certificados: {certs}.",
+      "tail": "Calcule el precio con flete y aranceles hasta su ciudad."
+    }
   }
 }
