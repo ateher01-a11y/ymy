@@ -211,7 +211,8 @@
       "owner": "Владелец",
       "admin": "Администратор",
       "member": "Сотрудник"
-    }
+    },
+    "manager": "ИИ-менеджер"
   },
   "product": {
     "supplier": "Поставщик",
@@ -681,7 +682,8 @@
       "currencies": "Валюты",
       "finance": "Комиссия и банковские тарифы",
       "chats": "Чаты",
-      "producers": "Производители"
+      "producers": "Производители",
+      "managers": "ИИ-менеджеры"
     },
     "stats": {
       "companies": "Компаний",
@@ -2232,7 +2234,8 @@
       "approval.decided": "Ваш заказ: {status}",
       "alert.price": "Цена снизилась до вашей отметки",
       "alert.search": "Новые товары по сохранённому поиску",
-      "finance.updated": "Заявка на финансирование: {status}"
+      "finance.updated": "Заявка на финансирование: {status}",
+      "manager": "Новое сообщение от ИИ-менеджера"
     }
   },
   "adminFinance": {

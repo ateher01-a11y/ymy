@@ -207,7 +207,8 @@
       "owner": "Proprietário",
       "admin": "Administrador",
       "member": "Membro"
-    }
+    },
+    "manager": "Gerente de IA"
   },
   "product": {
     "supplier": "Fornecedor",

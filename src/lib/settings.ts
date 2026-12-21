@@ -10,6 +10,8 @@ export const DEFAULTS = {
   contacts: "", // JSON { phone, email, telegram, whatsapp, hours }: shown in the chat widget and on /info/contacts
   botLimits: "", // JSON BotLimits (src/lib/support.ts): AI consultant's budget, message limits, rules; Admin → Chats
   botAlert: "",
+  managerLimits: "", // JSON ManagerLimits (src/lib/manager): AI account managers' budget, limits, mode, rules; Admin → AI managers
+  managerAlert: "", // last budget alert of the account managers sent to Telegram
   producersIndex: "", // "index": unclaimed producer pages (/producers/...) open to search engines; empty = noindex
   demoMode: "", // "hide" | "show": invented demo companies for visitors (src/lib/db.ts); empty = DEMO_MODE env or "hide" // last budget alert sent to Telegram ("day:2026-12-19" / "month:2026-12"), so it goes once
 } as const;

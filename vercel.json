@@ -24,6 +24,10 @@
     {
       "path": "/api/cron/freight-index",
       "schedule": "0 8 * * 1"
+    },
+    {
+      "path": "/api/cron/managers",
+      "schedule": "0 6 * * *"
     }
   ]
 }

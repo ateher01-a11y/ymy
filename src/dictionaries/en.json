@@ -211,7 +211,8 @@
       "owner": "Owner",
       "admin": "Administrator",
       "member": "Member"
-    }
+    },
+    "manager": "AI manager"
   },
   "product": {
     "supplier": "Supplier",
@@ -681,7 +682,8 @@
       "currencies": "Currencies",
       "finance": "Commission and bank tariffs",
       "chats": "Chats",
-      "producers": "Producers"
+      "producers": "Producers",
+      "managers": "AI managers"
     },
     "stats": {
       "companies": "Companies",
@@ -2232,7 +2234,8 @@
       "approval.decided": "Your order: {status}",
       "alert.price": "Price alert: a watched product reached your price",
       "alert.search": "New goods for your saved search",
-      "finance.updated": "Finance application: {status}"
+      "finance.updated": "Finance application: {status}",
+      "manager": "New message from your AI manager"
     }
   },
   "adminFinance": {

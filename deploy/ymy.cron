@@ -15,5 +15,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 0 7 * * *   ymy  __APP__/deploy/cron-call.sh alerts        >> /var/log/ymy/cron.log 2>&1
 # Freight index, Mondays
 0 8 * * 1   ymy  __APP__/deploy/cron-call.sh freight-index >> /var/log/ymy/cron.log 2>&1
+# AI account managers: welcome letters and follow-ups, hourly in the daytime
+5 9-18 * * *  ymy  __APP__/deploy/cron-call.sh managers    >> /var/log/ymy/cron.log 2>&1
 # Database backup, nightly; 14 days are kept
 40 2 * * *  ymy  __APP__/deploy/backup-db.sh             >> /var/log/ymy/backup.log 2>&1

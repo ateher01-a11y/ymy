@@ -207,7 +207,8 @@
       "owner": "Sahip",
       "admin": "Yönetici",
       "member": "Üye"
-    }
+    },
+    "manager": "YZ yöneticisi"
   },
   "product": {
     "supplier": "Tedarikçi",

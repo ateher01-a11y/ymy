@@ -1,4 +1,5 @@
 "use server";
+import { ensureCompanyManager } from "@/lib/manager";
 import { entitySlug } from "@/lib/slug";
 
 import { redirect } from "next/navigation";
@@ -63,6 +64,9 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
 
   await createSession(user.id);
   await adoptGuest(user.id);
+  // The company's AI manager: its welcome message goes out with the next managers' run.
+  const m = await db.membership.findFirst({ where: { userId: user.id }, select: { companyId: true } });
+  if (m) await ensureCompanyManager(m.companyId);
   redirect(safeNext(formData) ?? `/${lang}/account`);
 }
 
