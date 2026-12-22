@@ -8,7 +8,7 @@
  */
 import type { Prisma, PrismaClient } from "@prisma/client";
 import { parseRate, type Rate } from "./tariff-rate";
-import { COLUMN_2 } from "./us-tariffs";
+import { COLUMN_2, RUSSIA_RATES } from "./us-tariffs";
 
 export type MeasureKind = "mfn" | "pref" | "antidumping" | "countervailing" | "additional" | "overQuota" | "quota" | "ban";
 /** o: origins (ISO codes, "*" for every country), x: origins left out, r: rate. */
@@ -93,16 +93,19 @@ export function parseHts(hs: string, rows: HtsRow[]): Leaf[] {
     if (!code.startsWith(hs) || !row.general?.trim()) continue;
     const mfn = parseRate(row.general);
     if (!mfn) continue;
+    // Footnotes sit on the 10-digit rows too: take those of every row under this line.
+    const notes = [...new Set(rows.filter((q) => digits(q.htsno).startsWith(code)).flatMap((q) => (q.footnotes ?? []).flatMap((f) => f.value?.match(/9903\.\d\d\.\d\d/g) ?? [])))];
     const m: Measure[] = [{ k: "mfn", o: ["*"], x: COLUMN_2, r: mfn }];
+    // Many Russian goods pay a flat rate instead of column 2, by the footnote of the line.
+    const russia = notes.map((n) => RUSSIA_RATES[n]).find((pct) => pct != null);
     const col2 = parseRate(row.other);
-    if (col2) m.push({ k: "mfn", o: COLUMN_2, r: col2 });
+    if (col2) m.push({ k: "mfn", o: russia == null ? COLUMN_2 : COLUMN_2.filter((c) => c !== "RU"), r: col2 });
+    if (russia != null) m.push({ k: "mfn", o: ["RU"], r: { pct: russia } });
     for (const s of (row.special ?? "").matchAll(/([^()]+)\(([^)]*)\)/g)) {
       const r = parseRate(s[1].trim());
       const o = s[2].split(",").map((c) => c.trim()).flatMap((c) => PROGRAMS[c] ?? (/^[A-Z]{2}$/.test(c) ? [c] : []));
       if (r && o.length) m.push({ k: "pref", o, r });
     }
-    // Footnotes sit on the 10-digit rows too: take those of every row under this line.
-    const notes = [...new Set(rows.filter((q) => digits(q.htsno).startsWith(code)).flatMap((q) => (q.footnotes ?? []).flatMap((f) => f.value?.match(/9903\.\d\d\.\d\d/g) ?? [])))];
     out.push({ code, m, notes });
   }
   return out;
