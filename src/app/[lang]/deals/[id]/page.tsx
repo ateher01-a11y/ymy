@@ -7,12 +7,15 @@ import { acceptDeal, addDocument, agreeProduction, advanceDeal, cancelDeal, deci
 import { contractHash } from "@/lib/contract";
 import { repeatOrder } from "@/app/actions/cart";
 import { repeatRfq } from "@/app/actions/rfq";
-import { ARBITRATION, COST_DEFAULTS, costSheet, mergeCostParams } from "@/lib/landed-cost";
+import { ARBITRATION, COST_DEFAULTS, costSheet, isDutyLine } from "@/lib/landed-cost";
+import { costContext } from "@/lib/landed-cost-server";
+import { unitKg } from "@/lib/delivery";
 import { CostSheetView, lineLabel } from "@/components/site/cost-sheet";
 import { getDuty } from "@/lib/duties-server";
 import { cancelPayment, confirmPayment, simulateProvider, startPayment } from "@/app/actions/payments";
 import { PAY_ASSETS, QUOTE_MINUTES } from "@/lib/crypto-assets";
-import { availableProviders } from "@/lib/payments/providers";
+import { INSURER_CONNECTED } from "@/config/payments";
+import { railsFor, sandboxFor } from "@/lib/payments/providers";
 import { leaveReview } from "@/app/actions/trust";
 import { db } from "@/lib/db";
 import { canAdvance, canCancel, canDispute, costsEditable, costsProposable, dealTotal, FLOW, freightMissing, nextStatus } from "@/lib/deal";
@@ -63,7 +66,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
       messages: { include: { user: true, company: true }, orderBy: { createdAt: "asc" } },
       events: { include: { user: true }, orderBy: { createdAt: "desc" } },
       reviews: true,
-      items: { include: { product: { select: { slug: true, stock: true, leadTimeDays: true, hsCode: true, cargoClass: true } } } },
+      items: { include: { product: { select: { slug: true, stock: true, leadTimeDays: true, hsCode: true, cargoClass: true, unit: true, unitWeightKg: true } } } },
       changes: { where: { status: "PENDING" }, orderBy: { createdAt: "desc" } },
       shipments: { orderBy: { seq: "asc" } },
       tracking: { orderBy: { createdAt: "desc" } },
@@ -71,7 +74,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
       freightTenders: { include: { _count: { select: { bids: true } } }, orderBy: { createdAt: "desc" } },
     },
   });
-  const [rates, bankJson, costJson] = await Promise.all([getRates(), getSetting("bankServices"), getSetting("tradeCosts")]);
+  const [rates, bankJson, cc] = await Promise.all([getRates(), getSetting("bankServices"), costContext()]);
   if (!d || (d.buyerId !== company.id && d.sellerId !== company.id)) notFound();
   // Waiting for the buyer's manager: the seller does not see the order yet.
   if (d.approval && d.sellerId === company.id && d.buyerId !== company.id) notFound();
@@ -83,7 +86,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
   const pending = d.payments.filter((p) => p.status === "PENDING").reduce((s, p) => s + Number(p.amount), 0);
   const payable = Math.max(total - paid - pending, 0);
   const held = d.payments.filter((p) => p.status === "HELD").reduce((s, p) => s + Number(p.amount), 0);
-  const rails = availableProviders(d.currency).map((p) => ({ id: p.id, sandbox: p.sandbox() }));
+  const rails = railsFor(d).map((r) => ({ id: r.id, sandbox: r.sandbox }));
   const next = nextStatus(d.status);
   const stage = FLOW.indexOf(d.status === "DISPUTE" ? "PAYMENT" : d.status);
   const x = dict.dealX;
@@ -95,7 +98,9 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
     : [];
   const productionAgreed = d.events.some((e) => e.note === "productionAgreed|");
   const crossBorder = d.buyer.country !== d.seller.country;
-  const insQuote = insuranceFor({ goods: Number(d.goodsTotal), freight: Number(d.freight ?? 0), currency: d.currency, incoterm: d.incoterm, rates });
+  // One mode for the quote shown and the policy written.
+  const insMode = d.bookings[0]?.offer.mode ?? d.tracking[0]?.mode ?? "MULTIMODAL";
+  const insQuote = insuranceFor({ mode: insMode, goods: Number(d.goodsTotal), freight: Number(d.freight ?? 0), currency: d.currency, incoterm: d.incoterm, rates });
   const bankQuote = bankFeesFor({ method: d.paymentMethod, amount: Number(d.goodsTotal) + Number(d.freight ?? 0), currency: d.currency, rates, crossBorder, services: mergeServices(bankJson) });
   const change = d.changes[0];
   // Long-term contract: once every delivery is accepted, the final acceptance starts from their sum.
@@ -104,15 +109,16 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
   // Estimate of every cost of the deal on its Incoterms rule: the reference for "other costs".
   const hs = d.items.find((i) => i.product?.hsCode)?.product?.hsCode ?? null;
   const mainMode = d.bookings[0]?.offer.mode ?? (crossBorder ? "SEA" : "ROAD");
+  const dealTons = d.items.reduce((s, it) => s + ((it.product ? unitKg(it.product.unit, it.product.unitWeightKg) : null) ?? 0) * Number(it.quantity), 0) / 1000;
   const sheet = costSheet({
-    goods: Number(d.goodsTotal), currency: d.currency, rates, incoterm: d.incoterm, origin: d.seller.country, dest: d.buyer.country, hs, qty: 1,
+    goods: Number(d.goodsTotal), currency: d.currency, rates, incoterm: d.incoterm, origin: d.seller.country, dest: d.buyer.country, hs, qty: d.items.length === 1 ? Number(d.items[0].quantity) : 1, unit: d.items.length === 1 ? d.items[0].product?.unit : undefined,
     freight: d.freight != null ? { total: Number(d.freight), legs: [{ mode: mainMode, rub: 1, days: 0 }], days: 0 } : null,
     duty: hs ? await getDuty(d.buyer.country, d.seller.country, hs) : null,
     cargo: d.items.find((i) => i.product?.cargoClass)?.product?.cargoClass ?? null,
-    payment: d.paymentMethod, params: mergeCostParams(costJson), bank: mergeServices(bankJson),
+    payment: d.paymentMethod, params: cc.params, bank: cc.bank, partners: cc.partners, tons: dealTons || null,
   });
-  const OTHER_GROUPS = ["special", "export", "certs", "port", "docs", "compliance"];
-  const otherLines = sheet.lines.filter((l) => l.payer === "buyer" && l.amount != null && !l.info && !l.optional && (OTHER_GROUPS.includes(l.group) || (l.group === "import" && l.id !== "import.duty")));
+  const OTHER_GROUPS = ["special", "export", "certs", "port", "docs", "compliance", "levies", "after"];
+  const otherLines = sheet.lines.filter((l) => l.payer === "buyer" && l.amount != null && !l.info && !l.optional && (OTHER_GROUPS.includes(l.group) || (l.group === "import" && !isDutyLine(l.id))));
   const otherQuote = otherLines.reduce((a, l) => a + (l.amount ?? 0), 0);
   const forum = d.arbitration ?? sheet.arbitration;
   const claimDays = d.claimDays ?? COST_DEFAULTS.claimDays;
@@ -194,7 +200,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
           <p className="mt-4 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" data-testid="deal-no-freight">{x.freightMissing}</p>
         )}
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          {next && next !== "CLOSED" && canAdvance(d.status, side) && (
+          {next && next !== "CLOSED" && !d.approval && canAdvance(d.status, side) && (
             <form action={advanceDeal} className="flex flex-wrap items-center gap-3">
               {hidden}
               {shortage.length > 0 && side === "seller" && !productionAgreed && (
@@ -424,7 +430,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
                 })}
               </ul>
               <p className="mt-1 break-all font-mono text-[10px] text-slate-400">SHA-256 {hash}</p>
-              {!sigs[side]?.valid && !["CANCELLED", "CLOSED"].includes(d.status) && (
+              {!sigs[side]?.valid && !d.approval && !["CANCELLED", "CLOSED"].includes(d.status) && (
                 <form action={signContract} className="mt-2">{hidden}<button className="rounded-md bg-[#364F9D] px-3 py-1.5 text-sm font-semibold text-white" data-testid="sign-contract">{x.sign}</button></form>
               )}
             </div>
@@ -576,7 +582,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
                 </div>
               );
             })}
-            {side === "buyer" && !["CLOSED", "CANCELLED"].includes(d.status) && payable > 0.005 && (
+            {side === "buyer" && !d.approval && !["CLOSED", "CANCELLED"].includes(d.status) && payable > 0.005 && (
               <form key={`pay-${d.payments.length}-${paid}`} action={startPayment} className="group mt-3 space-y-2">
                 {hidden}
                 <fieldset className="space-y-1">
@@ -640,9 +646,11 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
                 <div>{pol.insurer} · {formatMoney(pol.sumInsured, pol.currency, lang)} · {formatMoney(pol.premium, pol.currency, lang)} · {bx.insurance.issued} {when(pol.createdAt)}</div>
               </div>
             ))}
-            {d.policies.length === 0 && !["CANCELLED", "CLOSED"].includes(d.status) && (
+            {!INSURER_CONNECTED && !sandboxFor(d) && <p className="mt-2 rounded bg-amber-50 px-2 py-1 text-xs text-amber-800" data-testid="insurance-planned">{dict.launch.insurance}</p>}
+            {(INSURER_CONNECTED || sandboxFor(d)) && d.policies.length === 0 && !["CANCELLED", "CLOSED"].includes(d.status) && (
               <form action={insureCargo} className="mt-2">
                 {hidden}
+                <input type="hidden" name="mode" value={insMode} />
                 <p className="mb-1 text-xs text-slate-500">{costsEditable(d.status) ? bx.insurance.inCosts : bx.insurance.outside}</p>
                 <button className="rounded-md bg-emerald-700 px-3 py-1.5 font-semibold text-white" data-testid="insure">{bx.insurance.buy}</button>
               </form>

@@ -90,7 +90,7 @@ async function Freight({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
                 {MODES.map((m) => {
                   const on = modes.includes(m);
                   const next = on ? modes.filter((x) => x !== m) : [...modes, m];
-                  return <Link key={m} href={qs({ modes: next.length === MODES.length ? undefined : next.join(",") || "NONE" })} className={`border px-3 py-1.5 ${on ? "border-sky bg-sky text-white" : "border-line bg-white text-slate-500"}`}>{ICON[m]} {f.modes[m]}</Link>;
+                  return <Link key={m} href={qs({ modes: next.length === MODES.length ? undefined : next.join(",") || "NONE" })} className={`border px-3 py-1.5 ${on ? "border-brand bg-brand text-white" : "border-line bg-white text-slate-500"}`}>{ICON[m]} {f.modes[m]}</Link>;
                 })}
               </div>
               <div className="flex gap-1 text-sm" data-testid="sort-tabs">
@@ -172,7 +172,7 @@ function Option({ r, lang, dict }: { r: Itinerary; lang: Locale; dict: Dictionar
     <article className="grid gap-4 border border-line bg-white p-4 transition hover:shadow-[0_4px_18px_rgba(53,67,105,0.18)] md:grid-cols-[1fr_200px]" data-testid="freight-option">
       <div className="min-w-0">
         <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
-          {r.badges.map((b) => <span key={b} className={`px-2 py-0.5 font-bold text-white ${b === "cheapest" ? "bg-emerald-600" : b === "fastest" ? "bg-sky" : "bg-brand"}`} data-testid={`badge-${b}`}>{f.badges[b]}</span>)}
+          {r.badges.map((b) => <span key={b} className={`px-2 py-0.5 font-bold text-white ${b === "cheapest" ? "bg-emerald-600" : b === "fastest" ? "bg-navy" : "bg-brand"}`} data-testid={`badge-${b}`}>{f.badges[b]}</span>)}
           <span className="font-semibold text-navy">{r.carrier}</span>
           <span className={r.source === "demo" ? "text-amber-700" : "text-emerald-700"}>· {r.source === "platform" ? f.platformSource : r.source === "ati" ? f.atiSource : f.demoSource}</span>
           {r.ati && <span className="text-muted" data-testid="ati-note">· {f.atiVat[r.ati.vat]}{r.ati.trucks > 1 ? ` · ${f.atiTrucks.replace("{n}", String(r.ati.trucks))}` : ""}{r.ati.approximated ? ` · ${f.atiApprox}` : ""}{r.ati.demo ? ` · ${f.atiDemo}` : ""}</span>}

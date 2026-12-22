@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { RefNav } from "@/components/site/ref-nav";
 import { countryCodes } from "@/lib/countries";
 import { db } from "@/lib/db";
+import { openTrips } from "@/lib/trips";
 import { unionOf, VAT } from "@/lib/duties";
 import { searchFreight } from "@/lib/freight";
 import { cityName } from "@/lib/geo";
@@ -62,7 +63,7 @@ async function Body({ lang, dict, a, b, pair }: { lang: Locale; dict: Dictionary
   const r = dict.bx.ref;
   const from = hubOf(a, true), to = hubOf(b);
   const [trips, products, options] = await Promise.all([
-    db.logisticsOffer.findMany({ where: { active: true, originCountry: a, destCountry: b, carrier: { blocked: false } }, include: { carrier: { select: { name: true } } }, orderBy: { price: "asc" }, take: 10 }),
+    db.logisticsOffer.findMany({ where: { ...openTrips(), originCountry: a, destCountry: b, carrier: { blocked: false } }, include: { carrier: { select: { name: true } } }, orderBy: { price: "asc" }, take: 10 }),
     db.product.count({ where: { published: true, originCountry: a } }),
     from && to ? searchFreight({ from, to, tonnes: 20, m3: 33, kind: "container" }).catch(() => []) : Promise.resolve([]),
   ]);

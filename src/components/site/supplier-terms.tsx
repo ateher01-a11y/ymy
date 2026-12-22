@@ -1,3 +1,4 @@
+import { SAFE_DEAL_LIVE } from "@/config/payments";
 import type { Company } from "@prisma/client";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { countryName, formatMoney } from "@/lib/money";
@@ -10,7 +11,7 @@ export function supplierBadges(c: Company, dict: Dictionary) {
   const b = dict.supplier.badges;
   const out: string[] = [];
   if (c.verified) out.push(b.verified);
-  if (c.paymentMethods.includes("SAFE_DEAL")) out.push(b.safeDeal);
+  if (SAFE_DEAL_LIVE && c.paymentMethods.includes("SAFE_DEAL")) out.push(b.safeDeal);
   if (c.paymentMethods.includes("DEFERRED")) out.push(b.deferred);
   if (c.freeDeliveryFrom != null) out.push(b.freeDelivery);
   if (parseDiscounts(c.discounts).length) out.push(b.discounts);

@@ -26,8 +26,10 @@ export default async function NewRfqPage({ params, searchParams }: PageProps<"/[
 }
 
 async function NewRfq({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/rfq/new">["searchParams"] }) {
-  const { company, user } = await requireCompany(lang);
   const sp = await searchParams;
+  // A guest signs in or registers first and comes back to the same filled form; nothing is published by itself.
+  const asked = new URLSearchParams(Object.entries(sp).filter((x): x is [string, string] => typeof x[1] === "string"));
+  const { company, user } = await requireCompany(lang, `/${lang}/rfq/new${asked.size ? `?${asked}` : ""}`);
   const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   const product = typeof sp.product === "string" ? await getProductBySlug(sp.product) : null;
   const { categories, countries } = await formOptions(lang);

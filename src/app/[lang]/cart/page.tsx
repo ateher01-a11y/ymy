@@ -1,3 +1,4 @@
+import { supplyFor } from "@/lib/lot";
 import { urlKey } from "@/lib/slug";
 import { privateMeta } from "@/lib/seo";
 import Link from "next/link";
@@ -63,7 +64,7 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       const e = estimateDelivery(line.product, ctx.to, ctx.rates, ctx.offers, ctx.card, Number(line.quantity));
       if (!e) { missing = true; continue; }
       // Full cost of the line on its Incoterms: the buyer's freight, then insurance, customs, bank and documents.
-      const sh = productSheet(line.product, { goods: row.total, incoterm: row.incoterm, e, duty: duties.get(line.product.id) ?? null, rates: ctx.rates, cc });
+      const sh = productSheet(line.product, { goods: row.total, incoterm: row.incoterm, e, duty: duties.get(line.product.id) ?? null, rates: ctx.rates, cc, supply: supplyFor(line.product, Number(line.quantity)) });
       const freight = sh.lines.filter((x) => x.group === "transport" && x.payer === "buyer").reduce((a, x) => a + (x.amount ?? 0), 0);
       sum += convertTo(freight, e.currency, g.currency, rates);
       other += convertTo(sh.buyerExtra - freight, e.currency, g.currency, rates);

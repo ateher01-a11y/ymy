@@ -62,7 +62,7 @@ async function Plans({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                   <div className="text-lg font-bold">{plan.name}</div>
                   <div className="my-2 text-2xl font-bold text-brand" data-testid={`price-${key}`}>{prices[key] ?? (free(key) ? t.free : t.onRequest)}</div>
                   <ul className="mb-4 flex-1 space-y-1 text-sm">{plan.features.map((f) => <li key={f}>✓ {fill(f)}</li>)}</ul>
-                  <Link href={free(key) ? `/${lang}/register` : `/${lang}/info/contacts`} className={`px-4 py-2 text-center ${i === 1 ? "bg-brand text-white" : "border border-brand text-brand"}`}>{plan.cta}</Link>
+                  <Link href={free(key) ? `/${lang}/register?type=${{ seller: "SUPPLIER", carrier: "CARRIER", buyer: "BUYER" }[aud]}&plan=${key}` : `/${lang}/info/contacts?plan=${key}`} className={`px-4 py-2 text-center ${i === 1 ? "bg-brand text-white" : "border border-brand text-brand"}`}>{plan.cta}</Link>
                 </div>
               );
             })}

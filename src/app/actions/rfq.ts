@@ -189,7 +189,14 @@ export async function awardBid(formData: FormData) {
       })
     : [{ rfqItemId: null, name: { en: rfq.title }, quantity: Q * v.coverage, unit: rfq.unit, price: v.goods }];
   const deal = await db.$transaction(async (tx) => {
-    await tx.bid.update({ where: { id: bid.id }, data: { status: "WON" } });
+    // The lot is locked, so two clicks or two winners at once cannot open two deals for the same goods.
+    await tx.$queryRaw`SELECT id FROM "Rfq" WHERE id = ${rfq.id} FOR UPDATE`;
+    // What earlier awards left: a bid larger than the rest is not taken, the supplier has to agree to a smaller one first.
+    const taken = await awardedQty(tx, rfq.id);
+    const need = (id: string | null) => (id ? Number(rfq.items.find((x) => x.id === id)?.quantity ?? 0) : Q);
+    if (lines.some((l) => (taken.get(l.rfqItemId ?? "lot") ?? 0) + l.quantity > need(l.rfqItemId) * (1 + 1e-6))) return "tooMuch" as const;
+    const won = await tx.bid.updateMany({ where: { id: bid.id, status: "ACTIVE", rfq: { status: { in: ["OPEN", "CLOSED"] } } }, data: { status: "WON" } });
+    if (won.count !== 1) return null;
     const d = await tx.deal.create({
       data: {
         rfqId: rfq.id,
@@ -236,6 +243,8 @@ export async function awardBid(formData: FormData) {
     }
     return d;
   });
+  if (deal === "tooMuch") redirect(`/${lang}/rfq/${rfq.id}?err=remainder`);
+  if (!deal) redirect(`/${lang}/account/rfqs`);
   await touchCrmSafe(company.id, bid.supplierId, "deal", "NEGOTIATION", `awarded|${rfq.title}`);
   await touchCrmSafe(bid.supplierId, company.id, "deal", "NEGOTIATION", `won|${rfq.title}`);
   await emit([bid.supplierId], "bid.awarded", { rfqId: rfq.id, bidId: bid.id, dealId: deal.id });

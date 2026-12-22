@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { touchCrmSafe } from "@/lib/crm";
+import { releaseStock } from "@/lib/deal-stock";
 import { emit } from "@/lib/webhooks";
 
 const num = (v: FormDataEntryValue | null) => {
@@ -47,12 +48,18 @@ export async function decideApproval(fd: FormData) {
   const deal = await db.deal.findFirst({ where: { id: String(fd.get("dealId") ?? ""), buyerId: company.id, approval: "PENDING" } });
   if (!deal) redirect(`/${lang}/account/spend#approvals`);
   const ok = fd.get("decision") === "approve";
-  await db.deal.update({
-    where: { id: deal.id },
-    data: ok
-      ? { approval: null, approvalBy: user.id, events: { create: { userId: user.id, note: "approved|" } } }
-      : { approval: "REJECTED", approvalBy: user.id, status: "CANCELLED", events: { create: { userId: user.id, status: "CANCELLED", note: "approvalRejected|" } } },
+  // Two managers deciding at once: the first decision stands.
+  const mine = await db.$transaction(async (tx) => {
+    const moved = await tx.deal.updateMany({
+      where: { id: deal.id, approval: "PENDING", ...(ok ? { status: "NEGOTIATION" as const } : {}) },
+      data: ok ? { approval: null, approvalBy: user.id } : { approval: "REJECTED", approvalBy: user.id, status: "CANCELLED" },
+    });
+    if (moved.count !== 1) return false;
+    if (!ok) await releaseStock(tx, deal.id);
+    await tx.dealEvent.create({ data: { dealId: deal.id, userId: user.id, ...(ok ? { note: "approved|" } : { status: "CANCELLED" as const, note: "approvalRejected|" }) } });
+    return true;
   });
+  if (!mine) redirect(`/${lang}/account/spend#approvals`);
   if (ok) {
     await touchCrmSafe(company.id, deal.sellerId, "deal", "NEGOTIATION", `ordered|${deal.id.slice(-6)}`);
     await touchCrmSafe(deal.sellerId, company.id, "deal", "NEGOTIATION", `order|${deal.id.slice(-6)}`);

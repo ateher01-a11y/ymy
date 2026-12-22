@@ -93,6 +93,35 @@ export async function saveSpreads(fd: FormData) {
   redirect(`/${lang}/admin?tab=currencies&done=saved`);
 }
 
+/** Admin → Statistics: load the official EU, UK and US tariffs for the products' HS codes now. */
+export async function loadMeasures(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  const { loadDueMeasures } = await import("@/lib/tariff-live");
+  const r = await loadDueMeasures(db, 240_000);
+  revalidatePath(`/${lang}`, "layout");
+  redirect(`/${lang}/admin?tab=stats&measures=${encodeURIComponent(Object.entries(r).map(([t, x]) => `${t}: ${x.ok}${x.left ? ` (−${x.left})` : ""}${x.error ? ` ${x.error}` : ""}`).join("; "))}`);
+}
+
+/** Admin → Statistics: the EAEU tariff from a CSV exported from Alta, TKS or another base. Replaces the previous file. */
+export async function uploadEaeuTariff(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  const f = fd.get("file");
+  const { parseTariffCsv, saveTariffCsv } = await import("@/lib/tariff-live");
+  let msg = "empty";
+  if (f instanceof File && f.size > 0 && f.size < 900_000) {
+    const { leaves, errors } = parseTariffCsv(await f.text());
+    // A file with many unreadable lines is probably in another format: keep the old tariff.
+    if (leaves.length && errors.length <= leaves.length / 10) {
+      await saveTariffCsv(db, "EAEU", leaves);
+      msg = `EAEU: ${leaves.length}${errors.length ? `, −${errors.length} (${errors.slice(0, 3).join(" | ")})` : ""}`;
+    } else if (errors.length) msg = `error: ${errors.slice(0, 5).join(" | ")}`;
+  }
+  revalidatePath(`/${lang}`, "layout");
+  redirect(`/${lang}/admin?tab=stats&measures=${encodeURIComponent(msg.slice(0, 500))}`);
+}
+
 /** Admin → Statistics: load import tariffs for the next 8 customs territories now. */
 export async function loadTariffs(fd: FormData) {
   const lang = langOf(fd);

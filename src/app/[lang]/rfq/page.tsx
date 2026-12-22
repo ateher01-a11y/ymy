@@ -27,7 +27,7 @@ export default async function AuctionPage({ params, searchParams }: PageProps<"/
 }
 
 const field = "mt-1 w-full border border-blue-300 bg-[#EDEFF4] px-3 py-2 text-sm outline-none focus:border-brand";
-const chip = (on: boolean) => `border px-3 py-2 text-xs ${on ? "border-sky bg-sky text-white" : "border-line bg-[#F3F4F6] text-black hover:border-sky hover:bg-sky hover:text-white"}`;
+const chip = (on: boolean) => `border px-3 py-2 text-xs ${on ? "border-brand bg-brand text-white" : "border-line bg-[#F3F4F6] text-black hover:border-brand hover:bg-brand hover:text-white"}`;
 
 /** Auction of the old ymy.ru: tabs (hot, mine, favorites, one-off, archive), sections, filters and the sortable lot table. */
 async function Auction({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: SP }) {

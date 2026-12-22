@@ -5,7 +5,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 # Currency rates, daily
 15 6 * * *  ymy  __APP__/deploy/cron-call.sh fx          >> /var/log/ymy/cron.log 2>&1
-# Import tariffs (WITS), daily
+# Import tariffs (WITS; official EU, UK, US tariffs), daily
 30 4 * * *  ymy  __APP__/deploy/cron-call.sh tariffs     >> /var/log/ymy/cron.log 2>&1
 # Export statistics (UN Comtrade), 2nd of each month
 0 3 2 * *   ymy  __APP__/deploy/cron-call.sh comtrade    >> /var/log/ymy/cron.log 2>&1
@@ -19,3 +19,5 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 5 9-18 * * *  ymy  __APP__/deploy/cron-call.sh managers    >> /var/log/ymy/cron.log 2>&1
 # Database backup, nightly; 14 days are kept
 40 2 * * *  ymy  __APP__/deploy/backup-db.sh             >> /var/log/ymy/backup.log 2>&1
+# Is the backup fresh? A Telegram message when it is not
+30 8 * * *  ymy  __APP__/deploy/check-backup.sh          >> /var/log/ymy/backup.log 2>&1

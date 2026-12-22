@@ -2,6 +2,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
 import { categoryChildren, goodsTree } from "@/lib/goods";
+import { pagedPath } from "@/lib/seo";
 import { breadcrumbLd, itemListLd, webPageLd, type PageType } from "@/lib/structured-data";
 
 type Crumb = { path: string; name: string };
@@ -23,10 +24,10 @@ export function ListLd({ lang, name, items }: { lang: Locale; name: string; item
 
 /**
  * Catalog front page, section, group or kind of goods: breadcrumbs by the category tree, the categories inside and the products shown.
- * `products` is null for a filtered, sorted or next page: its canonical URL is the plain page, so it lists nothing of its own.
+ * `products` is null for a filtered or sorted page: its canonical URL is the plain page, so it lists nothing of its own. Next pages are pages of their own.
  * A kind of goods is not a schema.org Product (that needs an offer): its name and HS codes go to the page's "about".
  */
-export async function CatalogLd({ lang, dict, category, products }: { lang: Locale; dict: Dictionary; category?: string; products: { slug: string; name: unknown }[] | null }) {
+export async function CatalogLd({ lang, dict, category, page, products }: { lang: Locale; dict: Dictionary; category?: string; page: number; products: { slug: string; name: unknown }[] | null }) {
   const title = dict.catalog.title;
   const tree = await goodsTree();
   const path = tree.path(category);
@@ -37,8 +38,8 @@ export async function CatalogLd({ lang, dict, category, products }: { lang: Loca
   const trail = cat ? [{ name: title, url: `/${lang}/catalog` }, ...path.map((c) => ({ name: t(c.name, lang), url: `/${lang}/catalog/${c.slug}` }))] : [{ name: title, url: `/${lang}/catalog` }];
   return (
     <>
-      <JsonLd data={[webPageLd({ lang, path: url, name, type: "CollectionPage", about: cat ? { name, hsCodes: cat.hsCodes } : undefined }), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, ...trail])]} />
-      {products && <ListLd lang={lang} name={name} items={inside.map((c) => ({ path: `/catalog/${c.slug}`, name: t(c.name, lang) }))} />}
+      <JsonLd data={[webPageLd({ lang, path: pagedPath(url, String(page)), name, type: "CollectionPage", about: cat ? { name, hsCodes: cat.hsCodes } : undefined }), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, ...trail])]} />
+      {products && page === 1 && <ListLd lang={lang} name={name} items={inside.map((c) => ({ path: `/catalog/${c.slug}`, name: t(c.name, lang) }))} />}
       {products && <ListLd lang={lang} name={name} items={products.map((p) => ({ path: `/products/${p.slug}`, name: t(p.name, lang) }))} />}
     </>
   );

@@ -13,7 +13,7 @@
   },
   "home": {
     "title": "Sınır ötesi toptan alım ve satış, teslimat dahil",
-    "subtitle": "Üreticiler, tedarikçiler, taşıyıcılar ve terminaller tek yerde. Her teklif bir teslimat rotası ve güvenli ödeme ile gelir.",
+    "subtitle": "Üreticiler, tedarikçiler, taşıyıcılar ve terminaller tek yerde. Her teklifte teslimat rotası ve toplam maliyet tahmini var.",
     "ctaRfq": "Tedarik talebi yayınla",
     "ctaSupplier": "Ürünlerini listele",
     "stats": {
@@ -39,7 +39,7 @@
       },
       {
         "title": "Güvenle öde",
-        "text": "Emanet hesabı, akreditif veya ödeme acentesi. Satıcı kabulden sonra ödeme alır."
+        "text": "Sözleşmeye göre banka havalesi, belgeler ve teslim alma işlem içinde. Emanet hesabıyla ödeme planlanıyor."
       },
       {
         "title": "Kapıya kadar takip et",
@@ -160,7 +160,8 @@
       "emailTaken": "Bu e-posta zaten kayıtlı. Giriş yapın.",
       "badCredentials": "E-posta veya şifre hatalı.",
       "unauthorized": "Bu şirketi değiştirme yetkiniz yok.",
-      "blocked": "Bu şirketin erişimi askıya alındı. Platform desteğiyle iletişime geçin."
+      "blocked": "Bu şirketin erişimi askıya alındı. Platform desteğiyle iletişime geçin.",
+      "tooMany": "Çok fazla deneme. 15 dakika sonra tekrar deneyin."
     },
     "logout": "Çıkış yap",
     "reset": {
@@ -1083,7 +1084,7 @@
       },
       {
         "q": "Ödemeler nasıl korunur?",
-        "a": "Güvenli işlem: para, alıcı malı teslim alana kadar tutulur. Banka havalesi, akreditif ve vadeli ödeme de mümkündür."
+        "a": "Şirketler arasındaki sözleşmeye göre banka havalesiyle; akreditif veya vadeli ödeme kararlaştırılabilir. Paranın teslim almaya kadar tutulduğu emanet hesabıyla ödeme planlanıyor, henüz kullanılamıyor."
       }
     ],
     "banner": {
@@ -1219,7 +1220,7 @@
       "body": [
         "YMY, toptan ve büyük hacimli ticaret için bir B2B pazar yeridir. Farklı ülkelerden üreticileri, tedarikçileri ve alıcıları aracı zincirleri olmadan doğrudan buluşturur.",
         "Lojistik pazar yerine yerleşiktir: her teklif herhangi bir liman, istasyon veya havalimanı üzerinden deniz, demiryolu, hava veya karayoluyla teslim edilebilir. Alıcı kapıya kadar fiyatı görür.",
-        "Güvenli işlem, akreditif ve vadeli ödeme her iki tarafı da korur. Şirket puanı yalnızca tamamlanan işlemlere dayanır."
+        "İşlemde sözleşme, belgeler ve teslim alma bir aradadır. Şirket puanı yalnızca tamamlanan işlemlere dayanır."
       ]
     },
     "contacts": {
@@ -1256,7 +1257,7 @@
       "title": "İade politikası",
       "body": [
         "Her tedarikçi kendi iade koşullarını belirler; bunlar tedarikçinin sayfasında yer alır.",
-        "Güvenli işlemde para, alıcı malı teslim alana kadar tutulur. Mal siparişe uymuyorsa işlemde bir anlaşmazlık açın."
+        "Mal siparişe uymuyorsa teslim alırken belirtin ve işlemde uyuşmazlık açın. İadeyi sözleşmeye göre satıcı yapar."
       ]
     },
     "blog": {
@@ -1590,7 +1591,7 @@
         },
         {
           "title": "Alacakları azaltın",
-          "text": "Güvenli işlem, akreditif ve vadeli ödeme: para her iki taraf için de korunur."
+          "text": "Ödeme koşulları, belgeler ve teslim alma işlemde kayıtlıdır: banka havalesi, akreditif veya vadeli ödeme."
         },
         {
           "title": "Müşteri hizmetini iyileştirin",
@@ -1979,7 +1980,7 @@
     "home": {
       "title": "B2B toptan pazaryeri: sanayi, ticaret, lojistik",
       "h1": "Sanayi ürünleri ve navlun için B2B toptan pazaryeri",
-      "description": "Birçok ülkeden üreticiler, tedarikçiler, alıcılar ve taşıyıcılar. Miktara göre fiyat, şehrinize navlun ve gümrük dahil teslim fiyatı, ihaleler ve güvenli ödeme."
+      "description": "Birçok ülkeden üreticiler, tedarikçiler, alıcılar ve taşıyıcılar. Hacme göre fiyatlar, navlun ve vergiler dahil fiyat, ihaleler ve belgeli işlemler."
     },
     "catalog": {
       "title": "Üreticilerden sanayi ürünleri toptan kataloğu",
@@ -2113,7 +2114,7 @@
     "claimPoints": [
       "Bilgileri düzeltin ve logo ekleyin",
       "Ürün ve fiyat ekleyin veya fiyat listesi yükleyin",
-      "Güvenli ödemeli talepler ve anlaşmalar alın",
+      "Talepleri alın ve belgeli işlemleri tek yerden yürütün",
       "Yalnızca tamamlanan anlaşmalardan %2 komisyon"
     ],
     "claimCta": "Sayfayı onayla",
@@ -2181,5 +2182,85 @@
     "pickNone": "Sonuç yok, başka bir kelime deneyin",
     "seoTitle": "{name} toptan: ürün çeşitleri, hammaddeler ve GTİP kodları",
     "seoDescription": "{name}: GTİP kodlarıyla katalog alt kategorileri ve ürünleri. İhtiyacınız olan miktar için talep yayınlayın veya ürününüzü sunun."
+  },
+  "security": {
+    "title": "Giriş ve güvenlik",
+    "confirmed": "E-posta doğrulandı",
+    "notConfirmed": "E-posta henüz doğrulanmadı",
+    "resend": "Doğrulama e-postası gönder",
+    "password": "Parolayı değiştir",
+    "current": "Mevcut parola",
+    "next": "Yeni parola (en az 8 karakter)",
+    "change": "Parolayı değiştir",
+    "sessions": "Cihazlar",
+    "sessionsHint": "Başkasının bilgisayarında oturum açtıysanız veya telefonunuzu kaybettiyseniz, bu cihaz dışında her yerden çıkış yapın.",
+    "signOut": "Diğer cihazlardan çık",
+    "okMail": "E-posta gönderildi. Bağlantı 48 saat geçerlidir.",
+    "okPassword": "Parola değiştirildi. Diğer cihazlardan çıkış yapıldı.",
+    "okSessions": "Diğer cihazlardan çıkış yapıldı.",
+    "errMail": "E-posta gönderilemedi. Bir saat sonra tekrar deneyin veya desteğe yazın.",
+    "errShort": "Yeni parola en az 8 karakter olmalıdır.",
+    "errCurrent": "Mevcut parola yanlış.",
+    "verifyTitle": "E-postayı doğrula",
+    "verifyText": "Bu e-posta adresinin size ait olduğunu doğrulamak için düğmeye basın.",
+    "verifyButton": "Doğrula",
+    "verifyDone": "E-postanız doğrulandı.",
+    "verifyFailed": "Bağlantının süresi dolmuş veya zaten kullanılmış. Hesabınızdan yenisini isteyin.",
+    "mailSubject": "YMY e-postanızı doğrulayın",
+    "mailBody": "Merhaba! E-postanızı doğrulamak için bu bağlantıyı açın. 48 saat geçerlidir:",
+    "mailIgnore": "YMY'ye kaydolmadıysanız bu mesajı dikkate almayın."
+  },
+  "launch": {
+    "insurance": "Bu bir tahmindir, poliçe değildir. Sigortacılar henüz bağlı değil: poliçeyi kendi sigortacınız veya nakliye acenteniz üzerinden yaptırın.",
+    "escrow": "YMY'de emanet hesabıyla ödeme planlanıyor, henüz kullanılamıyor. Şimdilik şirketler sözleşmelerine göre banka havalesiyle ödüyor.",
+    "product": "Neye ihtiyacınız var",
+    "quantity": "Miktar",
+    "city": "Teslimat şehri",
+    "send": "Teklif iste",
+    "emptyCatalog": "Tedarikçiler ürünlerini yeni yayımlamaya başlıyor. İhtiyacınızı yazın, tedarikçilerden teklif alın.",
+    "emptyCta": "Teklif iste",
+    "departed": "Bu sefer yola çıktı, rezervasyon kapandı.",
+    "directory": "Üretici rehberi",
+    "inDirectory": "üretici, açık kaynaklardan",
+    "goodsOnly": "Teslimat hariç mal bedeli",
+    "remainder": "Bu teklif lotta kalan miktardan fazla. Tedarikçiden miktarı azaltmasını isteyin ve teklifi yeniden seçin.",
+    "contracts": "Teslim koşullarına göre ayrı sözleşme sayısı: {n}",
+    "tiers": "Hacme göre fiyatlar",
+    "heroTitle": "İhtiyacınızı yazın, tedarikçiler teklif göndersin",
+    "find": "Taşıma bul"
+  },
+  "agents": {
+    "reasons": {
+      "unknown_amount": "tutar hesaplanamadı",
+      "price_changed": "fiyat değişti"
+    },
+    "statuses": {
+      "RUNNING": "sürüyor"
+    }
+  },
+  "dealX": {
+    "payTerms": "Ödeme yaparak platform kurallarını kabul edersiniz: malın teslim alınması ve işletmeci komisyonu.",
+    "errors": {
+      "approval": "Sipariş şirket yöneticinizin kararını bekliyor. O zamana kadar yalnızca görüntülenebilir veya geri çekilebilir."
+    }
+  },
+  "legal": {
+    "docs": {
+      "terms": {}
+    }
+  },
+  "bx": {
+    "pricing": {
+      "intro": "Kayıt, arama ve satın alma talepleri ücretsizdir. Satıcılar ve taşıyıcılar yalnızca tamamlanan işlemlerden komisyon öder; ücretli planlar büyüme araçları ekler.",
+      "audiences": {
+        "seller": {
+          "hint": "Tamamlanan işlemde teslim alınan maldan {rate} komisyon; ilan ücretsizdir."
+        }
+      },
+      "plans": {
+        "seller.start": {},
+        "buyer.free": {}
+      }
+    }
   }
 }

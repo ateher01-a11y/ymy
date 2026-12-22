@@ -1,6 +1,6 @@
 /**
  * Runs on every deployment build (see "vercel-build"): fills an empty database with demo data
- * and gives admin rights to existing users listed in ADMIN_EMAILS. Never wipes a database
+ * and gives admin rights to users listed in ADMIN_EMAILS who confirmed that address by e-mail. Never wipes a database
  * that already has data.
  */
 import { execSync } from "node:child_process";
@@ -8,9 +8,11 @@ import { PrismaClient } from "@prisma/client";
 import { applyDemoCapacity, applyDemoCatalog, applyDemoVolumes } from "../prisma/demo-catalog";
 import { applyProductTexts } from "../prisma/product-texts";
 import { applyStatbaseSnapshot } from "../prisma/trade-stats";
+import { grantStaff } from "../src/lib/staff";
 import { refreshFx } from "../src/lib/fx-refresh";
 import { refreshCrypto, seedStablecoins } from "../src/lib/crypto-rates";
 import { loadDueTariffs } from "../src/lib/wits";
+import { loadDueMeasures } from "../src/lib/tariff-live";
 import { applyPinkSnapshot, refreshPinkSheet } from "../src/lib/pink-sheet";
 import { applyDemoWorldPrices } from "../prisma/world-prices";
 import { applyEntitySlugs, applyReadableSlugs } from "../prisma/readable-slugs";
@@ -67,11 +69,11 @@ async function main() {
   // Import tariffs (WITS): every missing territory, within 20 minutes of the build; the daily cron refreshes and finishes the rest.
   const tariffs = await loadDueTariffs(db, Infinity, {}, 20 * 60_000).catch((e) => [{ error: String(e) }]);
   console.log("Import tariffs:", JSON.stringify(tariffs));
-  const admins = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[,\s]+/).filter(Boolean);
-  if (admins.length) {
-    const r = await db.user.updateMany({ where: { email: { in: admins } }, data: { isAdmin: true } });
-    console.log(`Admin rights: ${r.count} user(s)`);
-  }
+  // Official EU, UK and US tariffs for the products' HS codes (anti-dumping, additional duties, preferences); the daily cron finishes the rest.
+  const measures = await loadDueMeasures(db, 5 * 60_000).catch((e) => ({ error: String(e) }));
+  console.log("Official tariffs:", JSON.stringify(measures));
+  const granted = await grantStaff(db, (process.env.ADMIN_EMAILS ?? "").split(/[,\s]+/).filter(Boolean));
+  if (granted.length) console.log(`Admin rights given to ${granted.length} user(s)`);
 }
 
 main().finally(() => db.$disconnect());

@@ -2,7 +2,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 import { formatMoney } from "@/lib/money";
 import type { CostLine, LineGroup, Sheet } from "@/lib/landed-cost";
 
-const GROUPS: LineGroup[] = ["transport", "special", "insurance", "export", "import", "certs", "inspection", "port", "bank", "money", "compliance", "docs"];
+const GROUPS: LineGroup[] = ["transport", "special", "insurance", "export", "import", "levies", "certs", "inspection", "port", "bank", "money", "after", "compliance", "docs"];
 
 function fill(t: string, args: Record<string, string | number> | undefined) {
   return t.replace(/\{(\w+)\}/g, (_m, k) => (args && args[k] != null ? String(args[k]) : ""));
@@ -16,7 +16,8 @@ export function lineLabel(l: CostLine, dict: Dictionary, money?: (v: number) => 
   if (typeof args.forum === "string") args.forum = x.forums[args.forum as keyof typeof x.forums] ?? args.forum;
   if (typeof args.perDay === "number" && money) args.perDay = money(args.perDay);
   if (typeof args.level === "string") args.level = x.sanctionsLevel[args.level as keyof typeof x.sanctionsLevel] ?? args.level;
-  if (l.id.startsWith("bank.")) {
+  if (typeof args.base === "string") args.base = args.base === "FOB" ? x.fobBase : "";
+  if (l.id.startsWith("bank.") && !l.id.startsWith("bank.payAgent")) {
     const id = l.id.slice(5) as keyof typeof dict.dealX.bank;
     return `${x.bankPrefix} ${dict.dealX.bank[id] ?? id}`;
   }
@@ -29,14 +30,17 @@ export function lineLabel(l: CostLine, dict: Dictionary, money?: (v: number) => 
  * the buyer's total and the per-unit landed price. `open` shows the lines; otherwise a one-line summary
  * with the details folded.
  */
-export function CostSheetView({ s, qty, unit, lang, dict, open = false }: { s: Sheet; qty: number; unit: string; lang: Locale; dict: Dictionary; open?: boolean }) {
+export function CostSheetView({ s, qty, unit, lang, dict, place, open = false }: { s: Sheet; qty: number; unit: string; lang: Locale; dict: Dictionary; place?: string | null; open?: boolean }) {
   const x = dict.costs;
   const m = (v: number) => formatMoney(v, s.currency, lang);
-  const lines = GROUPS.flatMap((g) => s.lines.filter((l) => l.group === g));
+  const lines = GROUPS.flatMap((g) => s.lines.filter((l) => l.group === g && !l.possible));
+  // Costs that will come but have no figure yet: the total says that it is without them.
+  const unknown = lines.filter((l) => l.payer === "buyer" && l.amount == null && !l.info && !l.optional).length;
+  const possible = GROUPS.flatMap((g) => s.lines.filter((l) => l.group === g && l.possible));
   return (
     <details className="mt-3 border border-line bg-white text-xs" open={open} data-testid="cost-sheet">
       <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-2 px-3 py-2">
-        <span className="font-medium text-slate-800">{x.title.replace("{term}", s.incoterm)}</span>
+        <span className="font-medium text-slate-800">{x.title.replace("{term}", place ? `${s.incoterm} ${place}` : s.incoterm)}</span>
         <span>
           <b className="text-[15px] text-emerald-800" data-testid="sheet-total">{m(s.total)}</b>
           <span className="ms-1 text-muted">· {x.perUnit.replace("{price}", m(s.total / qty)).replace("{unit}", unit)}</span>
@@ -71,10 +75,10 @@ export function CostSheetView({ s, qty, unit, lang, dict, open = false }: { s: S
                   </tr>
                 ),
                 <tr key={k} className="border-t border-line/60 align-top" data-testid={`sheet-line-${l.id}`} data-payer={l.payer}>
-                  <td className="py-1 pe-2">{lineLabel(l, dict, m)}</td>
+                  <td className="py-1 pe-2">{lineLabel(l, dict, m)}{l.partner && <span className="text-emerald-700" data-testid="sheet-partner"> · {x.partner.replace("{name}", l.partner)}</span>}</td>
                   <td className={`py-1 pe-2 ${l.payer === "seller" ? "text-slate-500" : "text-slate-700"}`}>{l.payer === "seller" ? (l.info ? x.seller : x.inPrice) : x.buyer}</td>
                   <td className={`py-1 text-end ${l.payer === "seller" || l.optional || l.info ? "text-slate-400" : ""}`}>
-                    {l.amount == null ? (l.info ? x.reference : x.toCheck) : l.optional ? `${m(l.amount)} · ${x.optional}` : l.info ? `${m(l.amount)} · ${x.reference}` : l.amount === 0 ? (l.group === "port" ? x.withinFree : x.free) : m(l.amount)}
+                    {l.amount == null ? (l.info ? x.reference : x.toCheck) : l.optional ? `${m(l.amount)} · ${l.id === "import.duty.overQuota" ? x.notInTotal : x.optional}` : l.info ? `${m(l.amount)} · ${x.reference}` : l.amount === 0 ? (l.group === "port" ? x.withinFree : x.free) : m(l.amount)}
                   </td>
                 </tr>,
               ];
@@ -92,7 +96,7 @@ export function CostSheetView({ s, qty, unit, lang, dict, open = false }: { s: S
               </tr>
             )}
             <tr className="font-semibold">
-              <td className="py-1" colSpan={2}>{x.total}</td>
+              <td className="py-1" colSpan={2}>{x.total}{unknown > 0 && <span className="font-normal text-amber-700" data-testid="sheet-partial"> · {x.partial.replace("{n}", String(unknown))}</span>}</td>
               <td className="py-1 text-end text-emerald-800" data-testid="sheet-total-row">{m(s.total)}</td>
             </tr>
             {s.vat > 0 && (
@@ -103,6 +107,23 @@ export function CostSheetView({ s, qty, unit, lang, dict, open = false }: { s: S
             )}
           </tfoot>
         </table>
+        {possible.length > 0 && (
+          <details className="mt-3 border-t border-line pt-2" data-testid="sheet-possible">
+            <summary className="cursor-pointer font-medium text-slate-700">{x.possible.replace("{n}", String(possible.length))}</summary>
+            <p className="mt-1 leading-4 text-muted">{x.possibleHint}</p>
+            <table className="mt-1 w-full">
+              <tbody>
+                {possible.map((l) => (
+                  <tr key={l.id} className="border-t border-line/60 align-top" data-testid={`sheet-line-${l.id}`}>
+                    <td className="py-1 pe-2">{lineLabel(l, dict, m)}{l.partner && <span className="text-emerald-700"> · {x.partner.replace("{name}", l.partner)}</span>}</td>
+                    <td className="py-1 pe-2 text-muted">{l.payer === "seller" ? x.seller : x.buyer}</td>
+                    <td className="whitespace-nowrap py-1 text-end text-slate-500">{l.amount == null ? (l.info ? x.reference : x.byCase) : m(l.amount)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
+        )}
         <p className="mt-2 leading-4 text-muted">{x.note}</p>
       </div>
     </details>

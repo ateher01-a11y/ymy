@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
+import { openTrips } from "@/lib/trips";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { getRouteCountries } from "@/lib/queries";
@@ -48,7 +49,7 @@ async function Schedules({ lang, dict, sp }: { lang: Locale; dict: Dictionary; s
   const [countries, trips] = await Promise.all([
     getRouteCountries(),
     db.logisticsOffer.findMany({
-      where: { active: true, departsAt: { gte: now, lte: new Date(now.getTime() + weeks * 7 * 86400_000) }, ...(from ? { originCountry: from } : {}), ...(to ? { destCountry: to } : {}), ...(mode ? { mode } : {}), carrier: { blocked: false } },
+      where: { ...openTrips(now), departsAt: { gte: now, lte: new Date(now.getTime() + weeks * 7 * 86400_000) }, ...(from ? { originCountry: from } : {}), ...(to ? { destCountry: to } : {}), ...(mode ? { mode } : {}), carrier: { blocked: false } },
       include: { carrier: { select: { id: true, name: true, verified: true } } },
       orderBy: { departsAt: "asc" },
       take: 300,

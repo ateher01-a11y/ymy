@@ -3,6 +3,7 @@ import { ApiError, authenticate, handle, invalid, page, readJson } from "@/lib/a
 import { offerOut } from "@/lib/api/serialize";
 import { offerSchema } from "@/lib/api/schemas";
 import { db } from "@/lib/db";
+import { departed, openTrips } from "@/lib/trips";
 import { CARRIER_TYPES } from "@/lib/roles";
 
 /** Routes and free space. ?mine=1 → your own; filters: mode, from, to (ISO country), hot=1. */
@@ -16,7 +17,7 @@ export const GET = handle(async (request: Request) => {
     sp.get("mine") === "1"
       ? { carrierId: me.companyId }
       : {
-          active: true,
+          ...openTrips(),
           carrier: { blocked: false },
           ...(sp.get("hot") === "1" ? { hot: true } : {}),
           ...(mode && mode in TransportMode ? { mode: mode as TransportMode } : {}),
@@ -39,6 +40,7 @@ export const POST = handle(async (request: Request) => {
   const parsed = offerSchema.safeParse({ ...body, via: body?.via ?? [], hot: body?.hot ?? false });
   if (!parsed.success) invalid(parsed.error.issues);
   const d = parsed.data;
+  if (departed({ departsAt: d.departsAt ?? null })) throw new ApiError(422, "validation_failed", "departsAt: the date has passed");
   const offer = await db.logisticsOffer.create({
     data: {
       carrierId: company.id,

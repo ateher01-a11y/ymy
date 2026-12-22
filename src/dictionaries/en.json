@@ -13,7 +13,7 @@
   },
   "home": {
     "title": "Buy and sell wholesale across borders, delivery included",
-    "subtitle": "Manufacturers, suppliers, carriers and terminals in one place. Every offer comes with a delivery route and a safe payment.",
+    "subtitle": "Producers, suppliers, carriers and terminals in one place. Every offer comes with a delivery route and an estimate of the full cost.",
     "ctaRfq": "Post a request for supply",
     "ctaSupplier": "List your products",
     "stats": {
@@ -39,7 +39,7 @@
       },
       {
         "title": "Pay safely",
-        "text": "Escrow, letters of credit or payment agents. The seller is paid after acceptance."
+        "text": "Bank transfer under the contract, with documents and acceptance in the deal. Payment through escrow is planned."
       },
       {
         "title": "Track to the door",
@@ -160,7 +160,8 @@
       "emailTaken": "This email is already registered. Sign in instead.",
       "badCredentials": "Wrong email or password.",
       "unauthorized": "You don't have permission to change this company.",
-      "blocked": "This company's access is suspended. Contact the platform support."
+      "blocked": "This company's access is suspended. Contact the platform support.",
+      "tooMany": "Too many attempts. Try again in 15 minutes."
     },
     "logout": "Sign out",
     "termsNotice": "By registering, the company accepts the",
@@ -683,7 +684,8 @@
       "finance": "Commission and bank tariffs",
       "chats": "Chats",
       "producers": "Producers",
-      "managers": "AI managers"
+      "managers": "AI managers",
+      "partners": "Partner prices"
     },
     "stats": {
       "companies": "Companies",
@@ -829,6 +831,16 @@
       "hide": "Hide demo data",
       "show": "Show demo data",
       "real": "Real companies: {n}"
+    },
+    "measures": {
+      "title": "Official tariffs: EU, UK, US, EAEU",
+      "intro": "Rates for the portal's HS codes with anti-dumping, additional and over-quota duties and preferences by country. EU and UK: Trade Tariff API, US: USITC HTS, no keys. Refreshed weekly by the daily job.",
+      "none": "Nothing loaded yet",
+      "load": "Load now",
+      "done": "Result: {list}",
+      "eaeuTitle": "EAEU tariff from a file",
+      "eaeuHint": "CSV with semicolons: code (6–10 digits); rate; kind; origins. Kind is empty for the general duty, else antidumping, countervailing, additional, pref, ban. A new file replaces the previous one. Used for Russia, Belarus, Kazakhstan, Armenia and Kyrgyzstan.",
+      "eaeuLoad": "Upload file"
     }
   },
   "crm": {
@@ -1150,7 +1162,7 @@
       },
       {
         "q": "How are payments protected?",
-        "a": "Safe deal: the money is held until the buyer accepts the goods. Bank transfer, letter of credit and deferred payment are also available."
+        "a": "By bank transfer under the contract between the companies; a letter of credit or deferred payment can be agreed. Payment through escrow, where the money is held until acceptance, is planned and not available yet."
       }
     ],
     "banner": {
@@ -1286,7 +1298,7 @@
       "body": [
         "YMY is a B2B marketplace for wholesale and large-scale wholesale trade. It connects manufacturers, suppliers and buyers from different countries directly, without chains of intermediaries.",
         "Logistics is built into the marketplace: every offer can be delivered by sea, rail, air or road through any port, station or airport. The buyer sees the price to the door.",
-        "Safe deal, letters of credit and deferred payment protect both sides. The rating of companies is based only on completed deals."
+        "The deal room keeps the contract, documents and acceptance together. The rating of companies is based only on completed deals."
       ]
     },
     "contacts": {
@@ -1323,7 +1335,7 @@
       "title": "Return policy",
       "body": [
         "Each supplier sets its own return conditions; they are shown on the supplier's page.",
-        "For a safe deal the money is held until the buyer accepts the goods. If the goods do not match the order, open a dispute in the deal."
+        "If the goods do not match the order, record it at acceptance and open a dispute in the deal. The refund is made by the seller under the contract."
       ]
     },
     "blog": {
@@ -1661,7 +1673,7 @@
         },
         {
           "title": "Reduce receivables",
-          "text": "Safe deal, letter of credit and deferred payment: money is protected for both sides."
+          "text": "Terms of payment, documents and acceptance are recorded in the deal: bank transfer, letter of credit or deferred payment."
         },
         {
           "title": "Optimize customer service",
@@ -2024,13 +2036,30 @@
     "duty": "Import duty ({country})",
     "totalWithDuty": "Total with delivery and duty",
     "vat": "Import VAT {p} (usually recoverable)",
-    "note": "Estimate: the buyer country's MFN import duty, without free-trade-agreement preferences, excises and fees; 0% inside customs unions. Source: WITS (World Bank) / UNCTAD TRAINS.",
+    "note": "Estimate. For the EU, the UK and the US the official tariff with additional duties is used where it is loaded for the code; for other countries, the general rate from WITS (World Bank) / UNCTAD TRAINS for the latest year available. Excises and fees are in the full cost below; 0% inside customs unions.",
     "unions": {
       "EU": "EU",
       "EAEU": "EAEU",
       "GCC": "GCC",
       "MERCOSUR": "Mercosur"
-    }
+    },
+    "rateOn": "{p}, official tariff on {date}",
+    "extraIn": "+ {name} {p}",
+    "extraMaybe": "To check: {name} {p}",
+    "banned": "Import from this country is prohibited",
+    "pref": "{p} with a certificate of origin",
+    "fta": "A free-trade agreement exists: the rate may be lower with a certificate of origin",
+    "extras": {
+      "antidumping": "anti-dumping duty",
+      "countervailing": "countervailing duty",
+      "additional": "additional duty for the country",
+      "overQuota": "over-quota duty",
+      "us232": "Section 232",
+      "us301": "Section 301 (China)",
+      "usLabour": "Section 301 (by country)",
+      "usOther": "separate US duty for the country"
+    },
+    "quota": "{p} within the tariff quota while it lasts"
   },
   "world": {
     "title": "World exchange price",
@@ -2114,7 +2143,8 @@
       "paidUseDispute": "Money was already paid to the seller: open a dispute to return it.",
       "notYourDispute": "Only the side that opened the dispute can withdraw it; otherwise the operator decides.",
       "overpay": "This amount is above what is still due (payments on their way count).",
-      "noRate": "There is no current exchange rate for this coin right now. Try again in a few minutes or choose another coin."
+      "noRate": "There is no current exchange rate for this coin right now. Try again in a few minutes or choose another coin.",
+      "approval": "The order waits for your company's manager. Until the decision it can only be viewed or withdrawn."
     },
     "shortage": "{name}: stock {stock} {unit}, the order is {short} {unit} more, this part comes from production.",
     "shortageBuyer": "The seller confirms the contract and the production time for this part.",
@@ -2197,7 +2227,7 @@
     "markShipped": "Shipped",
     "acceptDelivery": "Accept",
     "repeatOrder": "Repeat order",
-    "payTerms": "Paying through the platform, you accept the platform rules: the safe deal, acceptance and the operator's fee.",
+    "payTerms": "By paying you accept the platform rules: acceptance of the goods and the operator's fee.",
     "repeatRfq": "Repeat the purchase",
     "payAsset": "Coin and network",
     "payAssetHint": "The amount is converted into the coin at the exchange rate, which holds for {m} minutes. The network fee is paid by the sender.",
@@ -2283,7 +2313,45 @@
       "esignUsd": "E-signature, USD",
       "counterpartyCheckUsd": "Counterparty check, USD",
       "claimDays": "Claims period, days",
-      "moneyPctDefault": "Cost of money, other currencies, %"
+      "moneyPctDefault": "Cost of money, other currencies, %",
+      "packingPct": "Export packing, % of goods",
+      "ispmPerTeuUsd": "ISPM-15 per TEU, USD",
+      "loadingPerTonUsd": "Loading at seller per t, USD",
+      "vgmPerTeuUsd": "VGM per TEU, USD",
+      "samplesUsd": "Samples and tests, USD",
+      "legalizationUsd": "Legalisation, USD",
+      "bafPct": "Fuel surcharge, % of freight",
+      "pssPerTeuUsd": "Peak season per TEU, USD",
+      "cafPct": "CAF, % of freight",
+      "etsPerTeuUsd": "EU ETS per TEU, USD",
+      "warPerTeuUsd": "War risk per TEU, USD",
+      "warCargoPct": "War cover on cargo, %",
+      "dropOffPerTeuUsd": "Drop-off per TEU, USD",
+      "forwarderPct": "Forwarder, % of freight",
+      "borderUsd": "Permits, ferry, border, USD",
+      "truckIdleDayUsd": "Truck standing per day, USD",
+      "lclPerTonUsd": "Part load (CFS) per t, USD",
+      "svhDayUsd": "Customs storage per day, USD",
+      "examUsd": "Customs exam, USD",
+      "sealUsd": "Seals, lashing per TEU, USD",
+      "usIsfUsd": "US ISF, USD",
+      "usBondPct": "US bond, % of goods with duties",
+      "usBondMinUsd": "US bond minimum, USD",
+      "preNoticeUsd": "Advance notice, USD",
+      "transitUsd": "Transit declaration, USD",
+      "certAnnualPct": "Certificate surveillance, % of its price",
+      "markingPerUnitRub": "Chestny Znak code, RUB per piece",
+      "cbamEur": "CBAM, EUR per t CO₂",
+      "spotDays": "SPOT: days until set-off",
+      "liabilityUsd": "US product liability, USD a year",
+      "creditInsPct": "Credit insurance, %",
+      "payAgentPct": "Payment agent, %",
+      "hedgePct": "Currency hedging, %",
+      "unloadPerTonUsd": "Unloading at buyer per t, USD",
+      "warehousePerTonUsd": "Warehouse handling per t, USD",
+      "storagePerTonDayAfterUsd": "Storage per t·day, USD",
+      "lossPct": "Loss and breakage, %",
+      "translationUsd": "Translation and legal, USD"
     }
   },
   "costs": {
@@ -2305,7 +2373,7 @@
     "vat": "Import VAT (usually recoverable, not in the total)",
     "note": "Estimates from typical tariffs, not quotes: the exact figures are agreed in the deal. Who pays what follows Incoterms 2020 for the term of the price.",
     "embargo": "Comprehensive embargo on one side: trade and payments are mostly prohibited. Check before going further.",
-    "restricted": "Sanctions between these countries: many goods, banks and payments are restricted. Check the goods and the counterparty.",
+    "restricted": "Sanctions between these countries: many goods, banks and payments are restricted. Check the goods and the counterparty. This is a hint by country, not a clearance: goods, companies and banks are checked separately.",
     "bankPrefix": "Bank:",
     "groups": {
       "transport": "Transport",
@@ -2319,7 +2387,9 @@
       "bank": "Bank services",
       "money": "Cost of money",
       "compliance": "Sanctions and counterparty",
-      "docs": "Documents, signature, claims"
+      "docs": "Documents, signature, claims",
+      "levies": "Special levies",
+      "after": "After customs"
     },
     "sanctionsLevel": {
       "none": "no country-level restrictions",
@@ -2348,14 +2418,15 @@
       "special.OVERSIZE": "Out-of-gauge surcharge {pct}%",
       "special.dgDocs": "Dangerous goods declaration and packing certificate",
       "special.permits": "Road permits and escort for oversize cargo",
-      "insurance": "Cargo insurance, all risks · {pct}% of 110% of goods and freight",
+      "insurance": "Cargo insurance · {pct}% of 110% of goods and freight",
+      "insurance.min": "Cargo insurance · minimum premium of ${min}, because {pct}% of 110% of goods and freight is less",
       "export.clearance": "Export customs declaration (broker and fee)",
       "export.duty": "Export duty {pct}%",
       "export.quota": "Export quota or floating duty: check the current rate",
       "export.licence": "Export licence required",
       "export.ban": "Export ban for this product",
       "export.vatRefund": "Export at 0% VAT: the seller reclaims input VAT",
-      "import.duty": "Import duty {pct}%",
+      "import.duty": "Import duty {pct}{base}",
       "import.dutyUnknown": "Import duty: rate unknown",
       "import.fee": "Customs processing fee",
       "import.broker": "Customs broker, import declaration",
@@ -2374,7 +2445,92 @@
       "docs.transport": "Transport document · {mode}",
       "docs.esign": "Contract and documents with electronic signature",
       "docs.claims": "Claims within {days} days of acceptance; disputes: {forum}",
-      "commission": "Platform fee {pct}% (paid by the seller)"
+      "commission": "Platform fee {pct}% (paid by the seller)",
+      "import.duty.antidumping": "Anti-dumping duty {pct} (producers without their own rate)",
+      "import.duty.antidumping.part": "Anti-dumping duty up to {pct}: applies to some codes of this heading",
+      "import.duty.countervailing": "Countervailing duty {pct}",
+      "import.duty.countervailing.part": "Countervailing duty up to {pct}: applies to some codes",
+      "import.duty.additional": "Additional duty {pct} for the country of origin",
+      "import.duty.additional.part": "Additional duty up to {pct}: applies to some codes",
+      "import.duty.overQuota": "Over-quota duty {pct}: when the quota is used up",
+      "import.duty.overQuota.part": "Over-quota duty {pct}: for some codes",
+      "import.s232": "US Section 232 duty {pct}",
+      "import.s301": "US Section 301 duty on China {pct}",
+      "import.labour": "US Section 301 duty by country of origin {pct} (since 2026-07-24)",
+      "import.usOther": "US: a separate duty for the country of origin, the rate depends on the goods",
+      "import.ban": "Import from the country of origin is prohibited",
+      "import.pref": "Saving under an agreement: {pct}% with a certificate of origin",
+      "import.fta": "A free-trade agreement exists: the duty may be lower with a certificate of origin",
+      "import.surcharge": "National surcharges and import levies",
+      "import.hmf": "US harbor maintenance fee 0.125%",
+      "import.isf": "US advance filing (ISF 10+2)",
+      "import.bond": "US customs bond",
+      "import.exam": "Customs examination, scanning, moving the container",
+      "import.preNotice": "Advance cargo notice to customs",
+      "import.transit": "Transit declaration and guarantee (T1, TIR)",
+      "import.valuation": "Customs value adjustment: extra charge if customs finds the price too low",
+      "import.vatReduced": "A reduced VAT rate may apply to these goods",
+      "import.advanceTax": "Income tax prepaid at import {pct}% (set off later)",
+      "import.localTax": "State or regional taxes on sale",
+      "import.fines": "Fines for a wrong code or data",
+      "insurance.partner": "Cargo insurance",
+      "insurance.war": "War and strikes cover {pct}%",
+      "insurance.average": "General average: a share of the cargo value if it happens",
+      "insurance.credit": "Export credit insurance {pct}%",
+      "insurance.liability": "US product liability insurance, per year from",
+      "inspection.partner": "Pre-shipment inspection",
+      "inspection.samples": "Samples and laboratory tests",
+      "export.fee": "Customs fee on export",
+      "export.vatLoss": "Export VAT not refunded in full (China): the seller builds it into the price",
+      "docs.legalization": "Legalisation of documents, consular fee",
+      "docs.translation": "Translation of documents and legal check",
+      "docs.importerOfRecord": "US importer of record and withholding taxes",
+      "load.warehouse": "Loading at the seller's warehouse",
+      "pack.export": "Export packing, pallets, marking {pct}%",
+      "pack.ispm": "ISPM-15 treatment of wooden packing",
+      "freight.baf": "Fuel surcharge (BAF, FSC) {pct}% of freight",
+      "freight.pss": "Peak season and congestion surcharge",
+      "freight.caf": "Currency surcharge (CAF) {pct}% of freight",
+      "freight.ets": "EU emissions surcharge (ETS, FuelEU)",
+      "freight.war": "Carrier's war-risk surcharge",
+      "freight.canal": "Suez or Panama Canal toll: usually inside the freight",
+      "freight.dropoff": "Empty container return, drop-off",
+      "freight.forwarder": "Forwarder's fee {pct}% of freight",
+      "freight.border": "Road permits, ferry, border queue",
+      "freight.idle": "Truck or wagon standing, per day",
+      "freight.tolls": "Road tolls: usually inside the rate",
+      "freight.gauge": "Change of rail gauge: usually inside the rate",
+      "port.handling": "Handling at the port of arrival",
+      "port.vgm": "Container weighing (VGM)",
+      "port.lcl": "Consolidation and deconsolidation of a part load",
+      "port.seal": "Seals, lashing, container cleaning",
+      "port.svh": "Temporary customs storage, {days} days",
+      "cert.annual": "Yearly surveillance of the certificate, {pct}% of its price",
+      "cert.registration": "Health registration (FDA, SFDA, ANVISA…)",
+      "cert.halal": "Halal certificate",
+      "cert.reach": "Chemical registration (REACH, K-REACH, KKDIK)",
+      "cert.representative": "Authorised representative in the importing country",
+      "cert.labels": "Label and manual in the importing country's language",
+      "cert.marking": "Chestny Znak marking codes",
+      "cert.usLabel": "US: repeat tests in a local lab, label and claims review",
+      "cert.usState": "US: fertiliser registration in each state and a tonnage fee",
+      "levy.cbam": "CBAM: {per} t CO₂ per tonne × €{price}",
+      "levy.cbamSmall": "CBAM: importers of up to 50 t a year are exempt, above that it is due",
+      "levy.cbamCheck": "CBAM: the plant's emission data is needed",
+      "levy.recycling": "Vehicle recycling fee: base × coefficient by type",
+      "levy.eco": "Packaging and product recycling levy (EPR)",
+      "levy.tech": "Russian technology levy, {rub} RUB per piece",
+      "levy.spot": "SPOT security payment (Russia): money tied up for {days} days (set off against VAT)",
+      "levy.eudr": "Proof of deforestation-free origin (EUDR)",
+      "bank.payAgent": "Payment agent's fee {pct}%",
+      "bank.payAgent.partner": "Payment agent's fee",
+      "money.hedge": "Currency hedging {pct}%",
+      "wh.unload": "Unloading at the buyer's warehouse",
+      "wh.handling": "Warehouse handling, picking, relabelling",
+      "wh.storage": "Warehouse storage, {days} days",
+      "risk.loss": "Natural loss, breakage, shortage {pct}%",
+      "risk.returns": "Return or disposal of rejected goods",
+      "import.quota": "Saving within the tariff quota: {pct}% while it lasts"
     },
     "allIn": "all-in on {term}: freight, insurance, customs, bank, documents",
     "otherShort": "Insurance, customs fees, certificates, bank, documents",
@@ -2388,7 +2544,14 @@
       "DEFERRED": "Deferred payment (financing)"
     },
     "free": "included",
-    "withinFree": "0 within the free time"
+    "withinFree": "0 within the free time",
+    "fobBase": " of the goods without freight",
+    "partner": "price of partner {name}",
+    "possible": "Possible costs, not in the total: {n}",
+    "possibleHint": "They do not happen in every deal. The amounts are a guide: check them before signing the contract.",
+    "byCase": "by case",
+    "partial": "without items still to be checked: {n}",
+    "notInTotal": "not in the total"
   },
   "legal": {
     "draft": "Draft. The text is a basis and must be reviewed by a lawyer before paid deals go live; the operator's company details will be added after registration.",
@@ -2437,6 +2600,7 @@
           {
             "h": "6. Safe deal and settlements",
             "p": [
+              "The safe deal starts working once a payment partner is connected; the platform shows when it is available. Until then the parties settle directly under their contract, and the operator does not receive or hold their money.",
               "In a safe deal the buyer's money is held by the payment partner until acceptance. Production or shipment starts after the money is received.",
               "After acceptance the seller receives the value of the accepted goods less the fee; any excess is returned to the buyer. If the deal is cancelled before shipment, the held money is returned to the buyer."
             ]
@@ -2531,7 +2695,7 @@
     "home": {
       "title": "B2B wholesale marketplace: industry, trade, logistics",
       "h1": "B2B wholesale marketplace for industrial goods and freight",
-      "description": "Manufacturers, suppliers, buyers and carriers from many countries. Volume prices, delivered price with freight and duties, tenders and safe deals."
+      "description": "Manufacturers, suppliers, buyers and carriers from many countries. Volume prices, delivered price with freight and duties, tenders and deals with documents."
     },
     "catalog": {
       "title": "Wholesale catalog of industrial goods from manufacturers",
@@ -2581,7 +2745,7 @@
     },
     "faq": {
       "title": "Questions and answers on buying and selling wholesale",
-      "description": "Answers about YMY: registration, company verification, safe deal, delivery, customs duties, commission and tenders."
+      "description": "Answers about YMY: registration, company verification, payment, delivery, customs duties, commission and tenders."
     },
     "hits": {
       "title": "Best sellers: most ordered wholesale goods",
@@ -2714,13 +2878,16 @@
       "APPROVED": "confirmed",
       "REJECTED": "rejected",
       "FAILED": "failed",
-      "DENIED": "denied"
+      "DENIED": "denied",
+      "RUNNING": "in progress"
     },
     "reasons": {
       "no_limit": "no limit set",
       "over_order_limit": "above the order limit",
       "over_daily_limit": "above the daily limit",
-      "scope": "no permission"
+      "scope": "no permission",
+      "unknown_amount": "the amount could not be calculated",
+      "price_changed": "the price has changed"
     },
     "tools": {
       "create_rfq": "tender",
@@ -2950,7 +3117,7 @@
         "price": "Price and total.",
         "priceText": "The total contract value is {total} ({currency}) on {incoterm} terms.",
         "payment": "Payment.",
-        "paymentText": "Payments go through the YMY deal; bank charges are split as agreed in the deal.",
+        "paymentText": "The buyer pays the seller by the details in the deal, and payments are recorded there; bank charges are split as agreed in the deal.",
         "delivery": "Delivery.",
         "deliveryText": "Delivery on {incoterm} terms by {date} to {address}. Risk passes as defined by the Incoterms rule.",
         "acceptance": "Acceptance and claims.",
@@ -3164,13 +3331,13 @@
     },
     "pricing": {
       "title": "Pricing",
-      "intro": "Registration, search and purchase requests are free. Sellers and carriers pay a commission only on safe deals that complete; paid plans add tools for growth.",
+      "intro": "Registration, search and purchase requests are free. Sellers and carriers pay a commission only on completed deals; paid plans add tools for growth.",
       "free": "Free",
       "onRequest": "On request",
       "audiences": {
         "seller": {
           "title": "For manufacturers and suppliers",
-          "hint": "Commission {rate} of the accepted goods in a safe deal; nothing for listing."
+          "hint": "Commission {rate} of the accepted goods in a completed deal; nothing for listing."
         },
         "carrier": {
           "title": "For carriers and forwarders",
@@ -3187,7 +3354,7 @@
           "features": [
             "Up to 100 products",
             "Purchase requests and tenders",
-            "Safe deal, commission {rate}",
+            "Deals with documents, commission {rate}",
             "Messenger with translation",
             "Verification level 1"
           ],
@@ -3243,7 +3410,7 @@
           "features": [
             "Search with price including delivery",
             "Purchase requests and reverse auctions",
-            "Safe deal and trade documents",
+            "Deals and trade documents",
             "Counterparty check",
             "Freight search and competitions"
           ],
@@ -3265,7 +3432,7 @@
       "faq": [
         [
           "When is the commission charged?",
-          "Only when a safe deal is completed: {rate} of the value of goods the buyer accepted. Delivery, duties and insurance are not in the base."
+          "Only when a deal is completed: {rate} of the value of goods the buyer accepted. Delivery, duties and insurance are not in the base."
         ],
         [
           "Is there a fee for listing products?",
@@ -3286,7 +3453,7 @@
       "paste": "Article and quantity, one per line",
       "placeholder": "PIPE-219-8   120\nCEM-M500;40\nhttps://ymy.ru/ru/products/…   2",
       "file": "Or upload a file (.xlsx, .csv)",
-      "format": "Article = the seller's SKU, the product address on YMY or its link; the last number in the line is the quantity. Copy two columns straight from Excel. Quantities below the minimum order are raised to it.",
+      "format": "Article: the seller's article, the product's address on YMY or its link; the last value in the line is the quantity, 1.5 and 1,5 both work. You can copy two columns straight from Excel. Nothing goes to the cart until you check the list.",
       "submit": "Add to cart",
       "added": "Added to cart: {n} positions.",
       "toCart": "Go to cart",
@@ -3301,7 +3468,29 @@
       "saveCart": "Save cart",
       "loginHint": "to save purchase lists.",
       "menu": "Quick order and purchase lists",
-      "link": "Quick order from Excel"
+      "link": "Quick order from Excel",
+      "preview": "Check the list",
+      "checkTitle": "Check before adding to the cart",
+      "line": "Line",
+      "asked": "In the list",
+      "toCartQty": "To the cart",
+      "pick": "Choose the seller",
+      "skip": "Do not add",
+      "st": {
+        "ok": "Ready",
+        "choose": "Several sellers use this article: choose one",
+        "moq": "Raised to the minimum order of {n}",
+        "duplicate": "Same product as an earlier line: the last line counts",
+        "missing": "Not found",
+        "noQty": "No quantity",
+        "zero": "Quantity must be above zero",
+        "fraction": "Sold by the piece: whole numbers only",
+        "unclear": "Unclear number: write 1000 or 1.5",
+        "limit": "Over 500 lines: split the list"
+      },
+      "inCart": "Already in the cart: {n}, will be replaced",
+      "add": "Add selected to the cart",
+      "nothing": "Nothing to check: paste the list or choose a file."
     },
     "ref": {
       "hsTitle": "HS codes",
@@ -3622,7 +3811,7 @@
     "claimPoints": [
       "Correct the data and add a logo",
       "Add goods and prices, or upload a price list",
-      "Get purchase requests and deals with a safe payment",
+      "Get requests and close deals with documents in one place",
       "2% commission only on completed deals"
     ],
     "claimCta": "Confirm the page",
@@ -3731,5 +3920,107 @@
     "pickNone": "Nothing found, try another word",
     "seoTitle": "{name} wholesale: product types, raw materials and HS codes",
     "seoDescription": "{name}: subcategories and goods of the catalog with HS codes. Post a request for the volume you need or offer your own goods."
+  },
+  "security": {
+    "title": "Sign-in and security",
+    "confirmed": "E-mail confirmed",
+    "notConfirmed": "E-mail is not confirmed yet",
+    "resend": "Send the confirmation e-mail",
+    "password": "Change password",
+    "current": "Current password",
+    "next": "New password (at least 8 characters)",
+    "change": "Change password",
+    "sessions": "Devices",
+    "sessionsHint": "If you signed in on someone else's computer or lost a phone, sign out everywhere except this device.",
+    "signOut": "Sign out on other devices",
+    "okMail": "The e-mail has been sent. The link works for 48 hours.",
+    "okPassword": "Password changed. Other devices are signed out.",
+    "okSessions": "Other devices are signed out.",
+    "errMail": "The e-mail could not be sent. Try again in an hour or write to support.",
+    "errShort": "The new password needs at least 8 characters.",
+    "errCurrent": "The current password is wrong.",
+    "verifyTitle": "Confirm e-mail",
+    "verifyText": "Press the button to confirm that this e-mail address is yours.",
+    "verifyButton": "Confirm",
+    "verifyDone": "Your e-mail is confirmed.",
+    "verifyFailed": "The link is out of date or already used. Request a new one in your account.",
+    "mailSubject": "Confirm your e-mail on YMY",
+    "mailBody": "Hello! Open this link to confirm your e-mail. It works for 48 hours:",
+    "mailIgnore": "If you did not register on YMY, just ignore this message."
+  },
+  "launch": {
+    "insurance": "This is an estimate, not a policy. Insurers are not connected yet: arrange the policy with your insurer or forwarder.",
+    "escrow": "Paying through escrow on YMY is planned and not available yet. For now companies pay by bank transfer under their contract.",
+    "product": "What do you need",
+    "quantity": "Quantity",
+    "city": "Delivery city",
+    "send": "Request quotes",
+    "emptyCatalog": "Suppliers are only starting to publish goods here. Describe what you need and get offers from suppliers.",
+    "emptyCta": "Request quotes",
+    "departed": "This trip has already departed, booking is closed.",
+    "directory": "Producers directory",
+    "inDirectory": "producers listed from open sources",
+    "goodsOnly": "Goods without delivery",
+    "remainder": "This offer is larger than what is left of the lot. Ask the supplier to lower the quantity, then choose the offer again.",
+    "contracts": "Separate contracts by delivery terms: {n}",
+    "tiers": "Prices by volume",
+    "heroTitle": "Tell us what you need, suppliers will send quotes",
+    "find": "Find transport"
+  },
+  "partnerRates": {
+    "title": "Service prices for deals",
+    "hint": "Enter the prices of your services: customs broker, port, certification, insurance, unloading. After the platform's check they replace average estimates in buyers' full cost, with your company's name.",
+    "kind": "Service",
+    "country": "Country",
+    "city": "City or port (optional)",
+    "hs": "HS code prefix (optional)",
+    "unit": "Unit",
+    "price": "Price",
+    "min": "Minimum",
+    "currency": "Currency",
+    "validUntil": "Valid until",
+    "note": "Note",
+    "status": "Status",
+    "partner": "Partner",
+    "partnerName": "Partner's name",
+    "add": "Add",
+    "remove": "Delete",
+    "none": "No prices yet",
+    "saved": "Lines saved: {n}",
+    "removed": "Deleted",
+    "error": "Not saved, check: {list}",
+    "rights": "Only the company's owner and administrators can change prices",
+    "csvTitle": "Upload a price list",
+    "csvHint": "CSV with semicolons, up to 1000 lines. Fields: service, country (two letters), city, HS prefix, unit, price, currency, minimum, date (YYYY-MM-DD), note.",
+    "csvLoad": "Upload file",
+    "adminTitle": "Partner prices",
+    "adminHint": "Approved prices go into the calculation at once: the lowest suitable one is used. Prices you enter here are approved at once.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "statuses": {
+      "PENDING": "under review",
+      "APPROVED": "in use",
+      "REJECTED": "rejected"
+    },
+    "kinds": {
+      "BROKER": "Customs broker, import",
+      "EXPORT_BROKER": "Customs broker, export",
+      "PORT_HANDLING": "Port: cargo handling",
+      "PORT_STORAGE": "Port: storage",
+      "CERT": "Certification",
+      "INSPECTION": "Pre-shipment inspection",
+      "INSURANCE": "Cargo insurance",
+      "UNLOADING": "Unloading at the buyer",
+      "WAREHOUSE": "Warehouse after customs",
+      "PAYMENT_AGENT": "Payment agent"
+    },
+    "units": {
+      "SHIPMENT": "per shipment",
+      "TON": "per tonne",
+      "TEU": "per TEU",
+      "TON_DAY": "per tonne a day",
+      "TEU_DAY": "per TEU a day",
+      "PCT": "% of the amount"
+    }
   }
 }

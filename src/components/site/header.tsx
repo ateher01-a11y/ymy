@@ -9,7 +9,8 @@ import { categoryChildren, goodsTree, productCounts } from "@/lib/goods";
 import { getCounts } from "@/lib/cart";
 import { getCurrentUser } from "@/lib/auth";
 import { unreadCount } from "@/lib/chat";
-import { localeNames, locales, t, type Dictionary, type Locale } from "@/lib/i18n";
+import { LangSwitch } from "@/components/site/lang-switch";
+import { localeNames, t, type Dictionary, type Locale } from "@/lib/i18n";
 
 /** Header of the old YMY.ru: dark top bar, logo + search + favorites/cart, dark menu bar with the catalog dropdown. */
 export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
@@ -58,15 +59,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             </Suspense>
             <details className="relative">
               <summary className="cursor-pointer list-none py-2 text-[12px] font-medium text-white">🌐 {localeNames[lang]} ▾</summary>
-              <ul className="absolute end-0 z-40 mt-1 w-40 border border-line bg-white py-1 text-slate-800 shadow-lg">
-                {locales.map((l) => (
-                  <li key={l}>
-                    <Link href={`/${l}`} lang={l} className={`block px-3 py-1.5 text-sm hover:bg-tile-light ${l === lang ? "font-semibold text-brand" : ""}`}>
-                      {localeNames[l]}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <LangSwitch lang={lang} names={localeNames} />
             </details>
           </div>
         </div>
@@ -205,7 +198,7 @@ function CountIcons({ lang, dict, cart = 0, favorites = 0, messages = 0 }: { lan
       </Link>
       <Link href={`/${lang}/cart`} className="relative" title={s.cart} data-testid="cart-count">
         <CartIcon label={s.cart} className="w-[27px]" />
-        <span className="absolute -end-1.5 -top-1.5 h-[15px] min-w-[15px] rounded-full bg-sky px-1 text-center text-[11px] font-bold leading-[15px] text-white">{cart}</span>
+        <span className="absolute -end-1.5 -top-1.5 h-[15px] min-w-[15px] rounded-full bg-brand px-1 text-center text-[11px] font-bold leading-[15px] text-white">{cart}</span>
       </Link>
     </>
   );
