@@ -12,13 +12,14 @@ export type Rate = {
 };
 
 const n = (s: string) => Number(s.replace(/\s/g, "").replace(",", "."));
-const CUR: Record<string, string> = { "€": "EUR", евро: "EUR", eur: "EUR", "£": "GBP", gbp: "GBP", $: "USD", usd: "USD", "¢": "USD", долл: "USD", rub: "RUB", руб: "RUB" };
+const CUR: Record<string, string> = { "€": "EUR", евро: "EUR", eur: "EUR", "£": "GBP", gbp: "GBP", $: "USD", usd: "USD", "¢": "USD", долл: "USD", yen: "JPY", rub: "RUB", руб: "RUB" };
 
 /**
  * Reads a rate as the tariffs write it: "12.10 %", "96.50 EUR / 1000 kg", "8.00 % + 42.00 EUR / 100 kg MAX 18.00 %",
- * "Free", "2.5%", "0.4¢/kg + 20%", "10 % но не менее 0,5 EUR/кг". Null: no duty rate in the text.
+ * "Free", "2.5%", "0.4¢/kg + 20%", "10 % но не менее 0,5 EUR/кг". Null: no duty rate in the text. dollar: whose dollars and cents
+ * the tariff means.
  */
-export function parseRate(text: string | null | undefined): Rate | null {
+export function parseRate(text: string | null | undefined, dollar = "USD"): Rate | null {
   const t = (text ?? "").replace(/<[^>]+>/g, "").replace(/\u00a0/g, " ").trim();
   if (!t) return null;
   if (/^(free|nihil|nil|0|беспошлинно)$/i.test(t)) return { pct: 0 };
@@ -29,10 +30,10 @@ export function parseRate(text: string | null | undefined): Rate | null {
   const min = /(MIN|но не менее|not less than)/i.test(rest);
   const pct = /(\d[\d.,]*)\s*%/.exec(rest);
   if (pct) { out.pct = n(pct[1]); rest = rest.replace(pct[0], " "); }
-  const sp = /(?:([$€£])\s*)?(\d[\d.,]*)\s*(EUR|GBP|USD|RUB|€|£|¢|\$|евро|руб\.?|долл\.?)?\s*(?:\/|за|per)\s*([\d ]*)\s*(1000 ?kg|kg|кг|т\b|tonne|t\b|number|item|p\/st|no\.|each|шт|pcs?)/i.exec(rest);
+  const sp = /(?:([$€£])\s*)?(\d[\d.,]*)\s*(EUR|GBP|USD|RUB|yen|€|£|¢|\$|евро|руб\.?|долл\.?)?\s*(?:\/|за|per)\s*([\d ]*)\s*(1000 ?kg|kg|кг|т\b|tonne|t\b|number|item|p\/st|no\.|each|шт|pcs?)/i.exec(rest);
   if (sp) {
     const mark = (sp[3] ?? sp[1] ?? "").toLowerCase().replace(".", "");
-    const currency = CUR[mark];
+    const currency = /[$¢]/.test(mark) ? dollar : CUR[mark];
     const u = sp[5].toLowerCase();
     const per = /kg|кг|^т|tonne|^t/.test(u) ? "kg" : "piece";
     const of = (sp[4].trim() ? n(sp[4]) : 1) * (/^т|tonne|^t/.test(u) || u.startsWith("1000") ? 1000 : 1);

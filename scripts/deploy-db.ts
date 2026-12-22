@@ -13,6 +13,8 @@ import { refreshFx } from "../src/lib/fx-refresh";
 import { refreshCrypto, seedStablecoins } from "../src/lib/crypto-rates";
 import { loadDueTariffs } from "../src/lib/wits";
 import { loadDueMeasures } from "../src/lib/tariff-live";
+import { loadDueFeeds } from "../src/lib/open-tariffs";
+import { syncSources } from "../src/lib/open-sources";
 import { applyPinkSnapshot, refreshPinkSheet } from "../src/lib/pink-sheet";
 import { applyDemoWorldPrices } from "../prisma/world-prices";
 import { applyEntitySlugs, applyReadableSlugs } from "../prisma/readable-slugs";
@@ -69,7 +71,11 @@ async function main() {
   // Import tariffs (WITS): every missing territory, within 20 minutes of the build; the daily cron refreshes and finishes the rest.
   const tariffs = await loadDueTariffs(db, Infinity, {}, 20 * 60_000).catch((e) => [{ error: String(e) }]);
   console.log("Import tariffs:", JSON.stringify(tariffs));
-  // Official EU, UK and US tariffs for the products' HS codes (anti-dumping, additional duties, preferences); the daily cron finishes the rest.
+  // Registry of open sources, then whole official tariffs of eight customs territories from their own publications.
+  console.log("Open sources:", JSON.stringify(await syncSources(db)));
+  const feeds = await loadDueFeeds(db, 6 * 60_000).catch((e) => [{ error: String(e) }]);
+  console.log("Open tariffs:", JSON.stringify(feeds));
+  // Official EU and UK tariffs for the products' HS codes (anti-dumping, additional duties, preferences); the daily cron finishes the rest.
   const measures = await loadDueMeasures(db, 5 * 60_000).catch((e) => ({ error: String(e) }));
   console.log("Official tariffs:", JSON.stringify(measures));
   const granted = await grantStaff(db, (process.env.ADMIN_EMAILS ?? "").split(/[,\s]+/).filter(Boolean));

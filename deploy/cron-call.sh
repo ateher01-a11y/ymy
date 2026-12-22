@@ -1,6 +1,6 @@
 #!/bin/sh
 # Calls one scheduled job of the portal, the way Vercel Cron did:
-#   deploy/cron-call.sh fx | tariffs | comtrade | commodities
+#   deploy/cron-call.sh fx | tariffs | sources | comtrade | commodities
 # Reads CRON_SECRET from the app's .env; the call goes to the local Node process, not through nginx.
 set -eu
 APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"

@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { db } from "@/lib/db";
 import { UNIONS, dutyFor, territoryOf, type LiveSet, type TariffData } from "@/lib/duties";
-import { hsKey, type Leaf } from "@/lib/tariff-live";
+import { OFFICIAL, hsKey, type Leaf } from "@/lib/tariff-live";
 
 /** All WITS tariff lines of a customs territory (about 5 000), once per request. */
 const witsData = cache(async (territory: string): Promise<TariffData> => {
@@ -16,7 +16,7 @@ const witsData = cache(async (territory: string): Promise<TariffData> => {
 /** Official tariff lines for a list of HS keys ("7208,730411"). */
 const liveData = cache(async (territory: string, keys: string): Promise<LiveSet[]> => {
   const t = UNIONS.EAEU.includes(territory) ? "EAEU" : territory;
-  if (!keys || !["EU", "GB", "US", "EAEU"].includes(t)) return [];
+  if (!keys || !OFFICIAL.includes(t)) return [];
   const list = keys.split(",");
   const rows = await db.tariffMeasure.findMany({ where: { territory: t, status: "OK", OR: [{ hs: { in: list } }, ...list.filter((k) => k.length === 4).map((k) => ({ hs: { startsWith: k } }))] } });
   return rows.map((r) => ({ hs: r.hs, asOf: r.fetchedAt.toISOString().slice(0, 10), leaves: r.leaves as unknown as Leaf[] }));

@@ -3,7 +3,8 @@
  * - EU:  https://www.trade-tariff.service.gov.uk/xi/api/v2 (the EU tariff as applied in Northern Ireland), free, no key;
  * - GB:  the same service, /api/v2;
  * - US:  https://hts.usitc.gov/reststop/search, free, no key (some hosting networks get 403: then WITS is used);
- * - EAEU: a CSV uploaded in Admin → Statistics (export from Alta, TKS or another tariff base).
+ * - EAEU, US, CA, BR, TR, NO, JP, AU: whole tariffs from their official publications, see open-tariffs/;
+ * - EAEU: also a CSV uploaded in Admin → Statistics, it wins over the publication.
  * Stored in TariffMeasure, refreshed weekly. TARIFF_API_URL and HTS_API_URL can point to a mock.
  */
 import type { Prisma, PrismaClient } from "@prisma/client";
@@ -11,8 +12,8 @@ import { parseRate, type Rate } from "./tariff-rate";
 import { COLUMN_2, RUSSIA_RATES } from "./us-tariffs";
 
 export type MeasureKind = "mfn" | "pref" | "antidumping" | "countervailing" | "additional" | "overQuota" | "quota" | "ban";
-/** o: origins (ISO codes, "*" for every country), x: origins left out, r: rate. */
-export type Measure = { k: MeasureKind; o: string[]; x?: string[]; r: Rate };
+/** o: origins (ISO codes, "*" for every country), x: origins left out, i: only for these importing members of a union, r: rate. */
+export type Measure = { k: MeasureKind; o: string[]; x?: string[]; i?: string[]; r: Rate };
 /** One national tariff line under the HS code; notes: chapter 99 references (US). */
 export type Leaf = { code: string; m: Measure[]; notes?: string[] };
 
@@ -139,8 +140,10 @@ export async function saveTariffCsv(db: PrismaClient, territory: string, leaves:
   const by = new Map<string, Leaf[]>();
   for (const l of leaves) by.set(l.code.slice(0, 6), [...(by.get(l.code.slice(0, 6)) ?? []), l]);
   await db.$transaction([
-    db.tariffMeasure.deleteMany({ where: { territory, source: "CSV" } }),
+    db.tariffMeasure.deleteMany({ where: { territory, OR: [{ source: "CSV" }, { hs: { in: [...by.keys()] } }] } }),
     db.tariffMeasure.createMany({ data: [...by].map(([hs, ls]) => ({ territory, hs, source: "CSV", status: "OK", leaves: ls as unknown as Prisma.InputJsonValue })) }),
+    // Codes that are not in the new file come back from the official publication at its next check.
+    db.tariffFeed.updateMany({ where: { territory }, data: { version: null, checkedAt: new Date(0) } }),
   ]);
   return by.size;
 }
@@ -172,6 +175,8 @@ export function pickLeaves(hs: string, heading: { data: Node; included?: Node[] 
   return [...new Set([...first, ...all])].slice(0, MAX_LEAVES);
 }
 
+/** Territories whose official tariff is read: by code from the Trade Tariff API, or whole (open-tariffs). */
+export const OFFICIAL = ["EU", "GB", "EAEU", "US", "CA", "BR", "TR", "NO", "JP", "AU"];
 export const LIVE_TERRITORIES = ["EU", "GB", "US"] as const;
 
 export async function fetchLeaves(territory: string, hs: string, groups: Groups, opts: Opts = {}): Promise<Leaf[]> {
@@ -242,6 +247,8 @@ export async function loadDueMeasures(db: PrismaClient, budgetMs = 240_000, opts
     stat.left = due.length - stat.ok - stat.none;
   };
   // The EU and UK tariffs live on one service with one request limit: one after the other.
-  await Promise.all([load("EU").then(() => load("GB")), load("US")]);
+  // The US tariff is asked by code only until the whole of it is loaded (open-tariffs).
+  const whole = await db.tariffFeed.findUnique({ where: { territory: "US" } });
+  await Promise.all([load("EU").then(() => load("GB")), whole?.loadedAt ? null : load("US")]);
   return result;
 }

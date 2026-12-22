@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --require ./tests/setup.cjs --import tsx --test tests/*.test.ts",
-    "test:costs": "tsx --test scripts/test-costs.ts",
+    "test:costs": "tsx --test scripts/test-costs.ts scripts/test-open-tariffs.ts",
     "seed": "tsx prisma/seed.ts",
     "db:migrate": "prisma migrate dev",
     "make-admin": "tsx scripts/make-admin.ts",
@@ -24,6 +24,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",
+    "unpdf": "^3.1.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

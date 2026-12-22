@@ -1,4 +1,5 @@
 import { loadMeasures, uploadEaeuTariff, loadTariffs, refreshTradeStats, refreshWorldPrices } from "@/app/actions/rates";
+import { AdminSources } from "@/components/admin-sources";
 import { BENCHMARKS } from "@/lib/commodities";
 import { allTerritories } from "@/lib/wits";
 import { db } from "@/lib/db";
@@ -7,7 +8,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 const card = "rounded-lg border border-slate-200 bg-white p-4";
 
 /** Admin → Statistics: where country export numbers come from, when they were loaded, and a refresh button. */
-export async function AdminStats({ lang, dict, done, tariffs, world, measures }: { lang: Locale; dict: Dictionary; done?: string; tariffs?: string; measures?: string; world?: string }) {
+export async function AdminStats({ lang, dict, done, tariffs, world, measures, sources, country }: { sources?: string; country?: string; lang: Locale; dict: Dictionary; done?: string; tariffs?: string; measures?: string; world?: string }) {
   const s = dict.admin.tradeStats;
   const groups = await db.tradeStatGroup.groupBy({ by: ["source"], _count: true, _max: { fetchedAt: true } });
   const recent = await db.tradeStatGroup.findMany({ where: { source: "COMTRADE" }, orderBy: { fetchedAt: "desc" }, take: 12 });
@@ -48,6 +49,7 @@ export async function AdminStats({ lang, dict, done, tariffs, world, measures }:
         )}
       </section>
       <WorldBlock lang={lang} dict={dict} result={world} />
+      <AdminSources lang={lang} dict={dict} result={sources} country={country} />
       <TariffsBlock lang={lang} dict={dict} result={tariffs} />
       <MeasuresBlock dict={dict} lang={lang} result={measures} />
     </div>
@@ -76,7 +78,7 @@ async function TariffsBlock({ lang, dict, result }: { lang: Locale; dict: Dictio
   );
 }
 
-/** Official EU, UK and US tariffs by HS code, and the EAEU tariff uploaded as a file. */
+/** Official EU and UK tariffs by HS code, and the EAEU tariff uploaded as a file. */
 async function MeasuresBlock({ lang, dict, result }: { lang: Locale; dict: Dictionary; result?: string }) {
   const s = dict.admin.measures;
   const rows = await db.tariffMeasure.groupBy({ by: ["territory", "status"], _count: true, _max: { fetchedAt: true }, orderBy: { territory: "asc" } });
