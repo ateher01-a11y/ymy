@@ -69,10 +69,10 @@ async function Freight({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
       <div className="min-w-0 space-y-6">
         <form action={`/${lang}/freight`} className="grid gap-4 border border-line bg-tile-light/50 p-5 md:grid-cols-6" data-testid="freight-form">
           <label className="text-sm font-medium md:col-span-3">{f.from}
-            <select name="from" required defaultValue={from?.id ?? ""} className={field}><option value="" disabled>—</option><CityOptions lang={lang} /></select>
+            <select name="from" required defaultValue={from?.id ?? ""} className={field}><option value="" disabled>—</option><CityOptions lang={lang} selected={from} /></select>
           </label>
           <label className="text-sm font-medium md:col-span-3">{f.to}
-            <select name="to" required defaultValue={to?.id ?? ""} className={field}><option value="" disabled>—</option><CityOptions lang={lang} /></select>
+            <select name="to" required defaultValue={to?.id ?? ""} className={field}><option value="" disabled>—</option><CityOptions lang={lang} selected={to} /></select>
           </label>
           <label className="text-sm font-medium md:col-span-2">{f.weight}<input name="w" type="number" min="0.01" step="any" defaultValue={tonnes} className={field} /></label>
           <label className="text-sm font-medium md:col-span-2">{f.volume}<input name="v" type="number" min="0" step="any" defaultValue={m3} placeholder="—" className={field} /></label>

@@ -1,8 +1,7 @@
 import { JsonLd } from "@/components/site/json-ld";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
-import { db } from "@/lib/db";
-import { categoryPath } from "@/lib/category-path";
+import { categoryChildren, goodsTree } from "@/lib/goods";
 import { breadcrumbLd, itemListLd, webPageLd, type PageType } from "@/lib/structured-data";
 
 type Crumb = { path: string; name: string };
@@ -29,18 +28,16 @@ export function ListLd({ lang, name, items }: { lang: Locale; name: string; item
  */
 export async function CatalogLd({ lang, dict, category, products }: { lang: Locale; dict: Dictionary; category?: string; products: { slug: string; name: unknown }[] | null }) {
   const title = dict.catalog.title;
-  const [path, inside] = await Promise.all([
-    category ? categoryPath(category) : [],
-    db.category.findMany({ where: category ? { parent: { slug: category } } : { parentId: null }, orderBy: [{ sort: "asc" }, { slug: "asc" }], select: { slug: true, name: true } }),
-  ]);
+  const tree = await goodsTree();
+  const path = tree.path(category);
+  const inside = category ? categoryChildren(tree, category) : tree.sections;
   const cat = path.at(-1);
   const name = cat ? t(cat.name, lang) : title;
   const url = cat ? `/catalog/${cat.slug}` : "/catalog";
-  const hsCodes = cat && "hsCodes" in cat && Array.isArray(cat.hsCodes) ? (cat.hsCodes as string[]) : [];
   const trail = cat ? [{ name: title, url: `/${lang}/catalog` }, ...path.map((c) => ({ name: t(c.name, lang), url: `/${lang}/catalog/${c.slug}` }))] : [{ name: title, url: `/${lang}/catalog` }];
   return (
     <>
-      <JsonLd data={[webPageLd({ lang, path: url, name, type: "CollectionPage", about: cat ? { name, hsCodes } : undefined }), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, ...trail])]} />
+      <JsonLd data={[webPageLd({ lang, path: url, name, type: "CollectionPage", about: cat ? { name, hsCodes: cat.hsCodes } : undefined }), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, ...trail])]} />
       {products && <ListLd lang={lang} name={name} items={inside.map((c) => ({ path: `/catalog/${c.slug}`, name: t(c.name, lang) }))} />}
       {products && <ListLd lang={lang} name={name} items={products.map((p) => ({ path: `/products/${p.slug}`, name: t(p.name, lang) }))} />}
     </>

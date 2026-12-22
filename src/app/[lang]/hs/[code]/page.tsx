@@ -13,6 +13,8 @@ import { countryExport } from "@/lib/export-stats";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatNumber } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
+import { findGoods, goodsTree } from "@/lib/goods";
+import { GoodsChips } from "@/components/site/goods-tree";
 
 const IMPORTERS = ["RU", "KZ", "UZ", "CN", "TR", "IN", "AE", "DE", "US"];
 const norm = (c: string) => c.replace(/\D/g, "").slice(0, 6);
@@ -65,6 +67,8 @@ async function Body({ lang, dict, c }: { lang: Locale; dict: Dictionary; c: stri
     c.length < 6 ? db.$queryRaw<{ code: string; n: bigint }[]>`SELECT substr("hsCode", 1, ${c.length + 2}::int) AS code, count(*) AS n FROM "Product" WHERE published AND "hsCode" LIKE ${c + "%"} AND length("hsCode") >= ${c.length + 2}::int GROUP BY 1 ORDER BY 1` : Promise.resolve([]),
     db.product.groupBy({ by: ["originCountry"], where: { published: true, hsCode: { startsWith: c } }, _count: true, orderBy: { _count: { originCountry: "desc" } }, take: 10 }),
   ]);
+  const tree = await goodsTree();
+  const goods = c.length >= 4 ? findGoods(tree, c, 40) : [];
   const hs4 = c.length >= 4 ? c : products[0]?.hsCode?.slice(0, 4) ?? null;
   const [stats, duties] = await Promise.all([
     hs4 ? countryExport(hs4, "RU") : null,
@@ -76,6 +80,12 @@ async function Body({ lang, dict, c }: { lang: Locale; dict: Dictionary; c: stri
         <section>
           <h2 className="mb-2 font-semibold">{r.subcodes}</h2>
           <div className="flex flex-wrap gap-2">{sub.map((s) => <Link key={s.code} href={`/${lang}/hs/${s.code}`} className="border border-line px-2 py-1 font-mono text-sm hover:border-brand">{s.code} <span className="text-xs text-muted">({Number(s.n)})</span></Link>)}</div>
+        </section>
+      )}
+      {goods.length > 0 && (
+        <section data-testid="hs-goods">
+          <h2 className="mb-2 font-semibold">{dict.goods.matches}</h2>
+          <GoodsChips lang={lang} list={goods} />
         </section>
       )}
       {products.length > 0 ? (

@@ -5,6 +5,7 @@ import { gated, ToolError } from "@/lib/agent/actions";
 import { rfqOut } from "@/lib/api/serialize";
 import { rfqSchema } from "@/lib/bids";
 import { db } from "@/lib/db";
+import { inCategory } from "@/lib/goods";
 
 /**
  * Tenders. ?mine=1 → your own requests (as buyer) in any status;
@@ -22,7 +23,7 @@ export const GET = handle(async (request: Request) => {
         closesAt: { gt: new Date() },
         buyerId: { not: me.companyId },
         buyer: { blocked: false },
-        ...(url.searchParams.get("category") ? { category: { slug: url.searchParams.get("category")! } } : {}),
+        ...(url.searchParams.get("category") ? { category: inCategory(url.searchParams.get("category")!) } : {}),
         ...(url.searchParams.get("destCountry") ? { destCountry: url.searchParams.get("destCountry")! } : {}),
       };
   const [items, total] = await Promise.all([

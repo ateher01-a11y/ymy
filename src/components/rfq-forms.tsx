@@ -4,6 +4,7 @@ import { keepValues } from "@/components/use-keep-form";
 import { useActionState, useState } from "react";
 import { createRfq, submitBid } from "@/app/actions/rfq";
 import type { Dictionary } from "@/lib/i18n";
+import { type CategoryOption, CategoryPicker } from "@/components/category-picker";
 
 type R = Dictionary["rfqForm"];
 const input = "mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none";
@@ -24,14 +25,15 @@ function ErrorBox({ t, state }: { t: R; state: { error?: keyof R["errors"]; issu
 }
 
 export function RfqForm({
-  lang, t, formats, categories, countries, currencies, initial, payments, deliveryBy,
+  lang, t, formats, categories, picker, countries, currencies, initial, payments, deliveryBy,
 }: {
   lang: string;
   t: R;
   formats: Record<string, string>;
   payments: Record<string, string>;
   deliveryBy: Record<string, string>;
-  categories: { id: string; name: string }[];
+  categories: CategoryOption[];
+  picker: { ph: string; none: string };
   countries: Opt[];
   currencies: readonly string[];
   initial: { title: string; categoryId: string; productId?: string; quantity: string; unit: string; destCountry: string; currency: string; destination?: string; description?: string };
@@ -54,10 +56,10 @@ export function RfqForm({
       <div className="grid gap-4 sm:grid-cols-3">
         <label className={label}>
           {t.category}
-          <select name="categoryId" defaultValue={initial.categoryId} className={input}>
-            <option value="">—</option>
-            {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-          </select>
+          <CategoryPicker name="categoryId" options={categories} defaultValue={initial.categoryId} placeholder={picker.ph} empty={picker.none} className={input} onPick={(o, el) => {
+            const unit = el.form?.elements.namedItem("unit") as HTMLSelectElement | null;
+            if (unit && o.unit && !initial.productId) unit.value = o.unit;
+          }} />
         </label>
         <label className={label}>
           {t.quantity}

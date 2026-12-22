@@ -1,9 +1,11 @@
 import "server-only";
 import { slugBase } from "@/lib/slug";
 import { connection } from "next/server";
-import type { Incoterm, TransportMode } from "@prisma/client";
-import { db, demoHidden } from "@/lib/db";
+import { Prisma, type Incoterm, type TransportMode } from "@prisma/client";
+import { db } from "@/lib/db";
 import type { Rates } from "@/lib/money";
+import { queryTerms } from "@/lib/search-terms";
+import { goodsTree, inCategory, productCounts } from "@/lib/goods";
 
 // All reads here are fresh per request (marketplace data changes constantly).
 // Callers render them inside <Suspense>.
@@ -14,15 +16,11 @@ export async function getRates(): Promise<Rates> {
   return Object.fromEntries(rows.map((r) => [r.quote, Number(r.perUsd)]));
 }
 
+/** Sections of the catalog; the counts include every product of the groups and goods below. */
 export async function getCategories() {
   await connection();
-  // Nested counts don't pass through the demo filter of lib/db, so it is applied here.
-  const products = (await demoHidden()) ? { where: { company: { demo: false } } } : true;
-  return db.category.findMany({
-    where: { parentId: null },
-    orderBy: { sort: "asc" },
-    include: { _count: { select: { products } } },
-  });
+  const [tree, counts] = await Promise.all([goodsTree(), productCounts()]);
+  return tree.sections.map((c) => ({ ...c, _count: { products: counts.get(c.slug) ?? 0 } }));
 }
 
 export type ProductFilter = { categorySlug?: string; q?: string; origin?: string; incoterm?: string; companyId?: string; hs?: string; promo?: boolean; newDays?: number; take?: number };
@@ -32,9 +30,13 @@ export async function getProducts(opts: ProductFilter = {}) {
   // Full-text-ish search over every language of the name, the brand and the seller's SKU.
   let ids: string[] | undefined;
   if (opts.q?.trim()) {
-    const like = `%${opts.q.trim()}%`;
-    const rows = await db.$queryRaw<{ id: string }[]>`
-      SELECT id FROM "Product" WHERE published AND (name::text ILIKE ${like} OR coalesce(brand, '') ILIKE ${like} OR coalesce(sku, '') ILIKE ${like})`;
+    // Every word of the query, or one of its equivalents (grades in other standards), in the name, characteristics, brand or SKU.
+    const hay = Prisma.sql`translate(lower(name::text || ' ' || coalesce(attributes::text, '') || ' ' || coalesce(brand, '') || ' ' || coalesce(sku, '')), 'ё', 'е')`;
+    const terms = queryTerms(opts.q);
+    const cond = terms.map((alts) => Prisma.sql`(${Prisma.join(alts.map((w) => Prisma.sql`${hay} LIKE ${`%${w.replace(/[\\%_]/g, "\\$&")}%`}`), " OR ")})`);
+    const rows = cond.length
+      ? await db.$queryRaw<{ id: string }[]>`SELECT id FROM "Product" WHERE published AND ${Prisma.join(cond, " AND ")}`
+      : [];
     ids = rows.map((r) => r.id);
   }
   return db.product.findMany({
@@ -42,7 +44,7 @@ export async function getProducts(opts: ProductFilter = {}) {
       published: true,
       company: { blocked: false },
       ...(ids ? { id: { in: ids } } : {}),
-      ...(opts.categorySlug ? { category: { slug: opts.categorySlug } } : {}),
+      ...(opts.categorySlug ? { category: inCategory(opts.categorySlug) } : {}),
       ...(opts.origin ? { originCountry: opts.origin } : {}),
       ...(opts.incoterm ? { incoterms: { has: opts.incoterm as Incoterm } } : {}),
       ...(opts.companyId ? { companyId: opts.companyId } : {}),
@@ -224,15 +226,21 @@ export async function getPromos(take?: number) {
 
 const tileInclude = { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" as const } } };
 
-/** Same category, other products, most recent first. */
+/** Same goods first, then the same group, then the whole section, most recent first. */
 export async function getSimilar(p: { id: string; categoryId: string }, take = 8) {
   await connection();
-  return db.product.findMany({
-    where: { published: true, company: { blocked: false }, categoryId: p.categoryId, id: { not: p.id } },
-    include: tileInclude,
-    orderBy: { createdAt: "desc" },
-    take,
-  });
+  const tree = await goodsTree();
+  const out: Prisma.ProductGetPayload<{ include: typeof tileInclude }>[] = [];
+  for (const c of tree.path(tree.byId.get(p.categoryId)?.slug).reverse()) {
+    if (out.length >= take) break;
+    out.push(...await db.product.findMany({
+      where: { published: true, company: { blocked: false }, category: inCategory(c.slug), id: { notIn: [p.id, ...out.map((x) => x.id)] } },
+      include: tileInclude,
+      orderBy: { createdAt: "desc" },
+      take: take - out.length,
+    }));
+  }
+  return out;
 }
 
 /** "Bought together": other products from the orders that contained this one. */
@@ -276,15 +284,23 @@ function nameWords(name: unknown) {
   return new Set(en.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2).slice(0, 3));
 }
 
+/** HS headings up to two away within the same chapter: "4412" → 4410, 4411, 4413, 4414. */
+function nearHeadings(hs: string) {
+  const n = Number(hs.slice(0, 4));
+  return [-1, 1, -2, 2].map((d) => String(n + d).padStart(4, "0")).filter((h) => h.slice(0, 2) === hs.slice(0, 2));
+}
+
 /**
  * Analogues: the same goods (same HS code, closest name) from other producers, other countries first,
- * so a buyer can compare origins and prices; falls back to the category.
+ * so a buyer can compare origins and prices. When there are few, goods of the neighbouring headings of the same HS chapter
+ * (plywood 4412 → fibreboard 4411, particle board 4410), never the rest of the category (cement next to plywood).
+ * The category stands in only for a product without an HS code.
  */
 export async function getAnalogs(p: { id: string; companyId: string; categoryId: string; hsCode: string | null; originCountry: string; name: unknown }, take = 12) {
   await connection();
   const base = { published: true, company: { blocked: false }, id: { not: p.id }, companyId: { not: p.companyId } };
   const list = p.hsCode
-    ? await db.product.findMany({ where: { ...base, hsCode: p.hsCode }, include: tileInclude, take: 200 })
+    ? await db.product.findMany({ where: { ...base, hsCode: { startsWith: p.hsCode.slice(0, 4) } }, include: tileInclude, take: 200 })
     : [];
   const words = nameWords(p.name);
   const score = (q: (typeof list)[number]) => {
@@ -299,7 +315,8 @@ export async function getAnalogs(p: { id: string; companyId: string; categoryId:
   const relevant = picked.filter((q) => score(q) >= 10 || !words.size);
   const out = (relevant.length >= 3 ? relevant : picked).slice(0, take);
   if (out.length >= 4) return out;
-  const more = await db.product.findMany({ where: { ...base, categoryId: p.categoryId, id: { notIn: [p.id, ...out.map((q) => q.id)] } }, include: tileInclude, orderBy: { createdAt: "desc" }, take: take - out.length });
+  const near = p.hsCode ? nearHeadings(p.hsCode) : null;
+  const more = await db.product.findMany({ where: { ...base, ...(near ? { OR: near.map((h) => ({ hsCode: { startsWith: h } })) } : { categoryId: p.categoryId }), id: { notIn: [p.id, ...out.map((q) => q.id)] } }, include: tileInclude, orderBy: { createdAt: "desc" }, take: take - out.length });
   return [...out, ...more];
 }
 

@@ -3,7 +3,7 @@ import { saveSearch } from "@/app/actions/alerts";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
-import { getCategories, getHits, getOriginCountries, getProducts, getSuppliers } from "@/lib/queries";
+import { getHits, getOriginCountries, getProducts, getSuppliers } from "@/lib/queries";
 import { getFx } from "@/lib/fx-server";
 import { inDisplay } from "@/lib/fx";
 import { countryName } from "@/lib/money";
@@ -22,6 +22,8 @@ import { BENCH, benchmarkFor, compareWorld, type Verdict } from "@/lib/commoditi
 import { getWorldStats } from "@/lib/commodities-server";
 import { benchName } from "@/components/site/world-price";
 import { sectionMeta } from "@/lib/seo";
+import { categoryChildren, findGoods, goodsTree, productCounts } from "@/lib/goods";
+import { GoodsCard, GoodsChips, GoodsInside, GoodsPath, GoodsSections } from "@/components/site/goods-tree";
 
 export const generateMetadata = sectionMeta("/catalog", (d) => d.seo.catalog);
 
@@ -73,8 +75,9 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
   const fx = await getFx(lang);
   // Prices of different currencies compare in the buyer's currency, conversion and transfer costs included.
   const buyer = (v: number, cur: string) => inDisplay(v, cur, fx).value;
-  const [categories, found, origins, suppliers, favs, hitList] = await Promise.all([
-    getCategories(),
+  const [tree, counts, found, origins, suppliers, favs, hitList] = await Promise.all([
+    goodsTree(),
+    productCounts(),
     getProducts({ categorySlug: active, q, hs, origin, incoterm, companyId: supplier, promo, newDays: fresh ? 30 : undefined }),
     getOriginCountries(),
     getSuppliers(),
@@ -126,13 +129,18 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
   const query = wantQuery(want);
   const c = dict.catalog;
   const f = dict.catalogPage;
-  const cat = categories.find((x) => x.slug === active);
+  const path = tree.path(active);
+  const cat = path.at(-1);
+  const inside = cat ? categoryChildren(tree, cat.slug) : [];
+  const leaf = !!cat?.hsCodes.length;
+  // Search also looks through the tree: "каучук" leads to the kinds of rubber even while nobody sells them yet.
+  const matches = q ? findGoods(tree, q) : hs ? findGoods(tree, hs) : [];
   const filtered = !!(want || world || bench || hs || toParam || maxDays != null || q || origin || incoterm || supplier || priceMin != null || priceMax != null || promo || hits || fresh);
 
   return (
     <>
       <nav className="mb-4 text-sm text-muted">
-        <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/catalog`} className="hover:underline">{c.title}</Link>{cat && <> / {t(cat.name, lang)}</>}
+        <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/catalog`} className="hover:underline">{c.title}</Link>{cat && <> / <GoodsPath lang={lang} path={path} /></>}
       </nav>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{cat ? t(cat.name, lang) : c.title}</h1>
@@ -148,14 +156,16 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
           )}
         </div>
       </div>
-      <div className="mb-8 flex flex-wrap gap-2.5">
-        <Link href={`/${lang}/catalog`} className={`border px-3 py-2 text-xs ${!active ? "border-sky bg-sky text-white" : "border-line bg-[#F3F4F6] text-black hover:border-sky hover:bg-sky hover:text-white"}`}>{c.all}</Link>
-        {categories.map((x) => (
-          <Link key={x.id} href={`/${lang}/catalog/${x.slug}`} className={`border px-3 py-2 text-xs ${active === x.slug ? "border-sky bg-sky text-white" : "border-line bg-[#F3F4F6] text-black hover:border-sky hover:bg-sky hover:text-white"}`}>
-            {t(x.name, lang)} {x._count.products > 0 && <span className="opacity-60">{x._count.products}</span>}
-          </Link>
-        ))}
-      </div>
+      {matches.length > 0 && (
+        <section className="mb-8 border border-line bg-tile-light/50 p-5" data-testid="goods-matches">
+          <h2 className="mb-3 font-medium">{dict.goods.matches}</h2>
+          <GoodsChips lang={lang} list={matches} counts={counts} />
+        </section>
+      )}
+      {!filtered && page === 1 && (!cat ? <GoodsSections lang={lang} dict={dict} tree={tree} counts={counts} />
+        : leaf ? <GoodsCard lang={lang} dict={dict} tree={tree} counts={counts} slug={cat.slug} />
+        : <GoodsInside lang={lang} dict={dict} tree={tree} counts={counts} slug={cat.slug} />)}
+      {(filtered || page > 1) && !leaf && !matches.length && <div className="mb-8"><GoodsChips lang={lang} list={cat ? inside : tree.sections} counts={counts} /></div>}
 
       <form action={`/${lang}/catalog${active ? `/${active}` : ""}`} className="mb-8 grid gap-4 border border-line bg-tile-light/50 p-5 md:grid-cols-6" data-testid="catalog-filters">
         {hs && <input type="hidden" name="hs" value={hs} />}
@@ -192,7 +202,7 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
         <label className="text-sm font-medium md:col-span-2">{f.deliverTo}
           <select name="to" defaultValue={ctx?.to.id ?? ""} className={field} data-testid="filter-to">
             <option value="">{f.noDelivery}</option>
-            <CityOptions lang={lang} />
+            <CityOptions lang={lang} selected={ctx?.to} />
           </select>
         </label>
         <label className="text-sm font-medium">{dict.world.filter}
@@ -234,7 +244,8 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
       {notConvertible > 0 && want && <p className="mb-4 text-sm text-amber-700" data-testid="qty-hidden">{dict.lot.hidden.replace("{n}", String(notConvertible)).replace("{unit}", unitLabel(want.unit, dict))}</p>}
 
       {products.length === 0 ? (
-        <EmptyNote dict={dict} invite={lang} />
+        // An empty kind of goods already offers the same buttons in its card above.
+        leaf && !filtered ? null : <EmptyNote dict={dict} invite={lang} />
       ) : (
         <>
           {calc && ctx && (

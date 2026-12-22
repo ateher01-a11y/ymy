@@ -11,6 +11,7 @@ import { locales, type Locale } from "@/lib/i18n";
 import { siteBase } from "@/lib/seo";
 import { HS_CHAPTERS } from "@/data/hs-chapters";
 import { CITIES } from "@/lib/geo";
+import { goodsTree, productCounts } from "@/lib/goods";
 
 export const PER_FILE = 5000;
 const SECTIONS = ["", "/catalog", "/suppliers", "/producers", "/brands", "/rfq", "/logistics", "/freight", "/exchanges", "/blog", "/faq", "/hits", "/novelties", "/promos", "/developers", "/assistant", "/info/about", "/info/contacts", "/info/how", "/info/terms", "/info/privacy", "/info/returns", "/pricing", "/check", "/tools", "/schedules", "/track", "/freight/index", "/freight/tenders", "/insurance", "/finance", "/hs", "/ports", "/countries", "/incoterms"];
@@ -22,15 +23,16 @@ type Entry = { path: string; lastmod?: Date; priority?: number; changefreq?: str
 /** How many sitemap files a language needs (products split by PER_FILE). */
 export async function sitemapFiles() {
   await connection();
-  const products = await db.product.count({ where: { published: true, company: { blocked: false } } });
+  const products = await db.product.count({ where: { published: true, company: { blocked: false, demo: false } } });
   const pages = Math.max(1, Math.ceil(products / PER_FILE));
   return locales.flatMap((l) => Array.from({ length: pages }, (_, i) => `${l}-${i + 1}.xml`));
 }
 
+/** Demo companies and their goods never go in, also while the admin shows them on the site. */
 export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[]> {
   await connection();
   const products = await db.product.findMany({
-    where: { published: true, company: { blocked: false } },
+    where: { published: true, company: { blocked: false, demo: false } },
     select: { slug: true, updatedAt: true, images: true },
     orderBy: { id: "asc" },
     skip: (page - 1) * PER_FILE,
@@ -38,11 +40,11 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
   });
   if (page > 1) return products.map((p) => ({ path: `/products/${p.slug}`, lastmod: p.updatedAt, priority: 0.8, changefreq: "daily", images: p.images }));
   const [companies, posts, rfqs, cats, brands, lanes, hs4, producerCountries] = await Promise.all([
-    db.company.findMany({ where: { blocked: false, OR: [{ products: { some: { published: true } } }, { type: { in: ["CARRIER", "TERMINAL"] } }] }, select: { id: true, slug: true, updatedAt: true } }),
+    db.company.findMany({ where: { blocked: false, demo: false, OR: [{ products: { some: { published: true } } }, { type: { in: ["CARRIER", "TERMINAL"] } }] }, select: { id: true, slug: true, updatedAt: true } }),
     db.post.findMany({ where: { published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] }, select: { slug: true, updatedAt: true, cover: true, topic: true } }),
-    db.rfq.findMany({ where: { status: "OPEN", closesAt: { gt: new Date() } }, select: { id: true, slug: true, createdAt: true } }),
-    db.category.findMany({ select: { slug: true } }),
-    db.product.findMany({ where: { published: true, brand: { not: null } }, select: { brand: true }, distinct: ["brand"] }),
+    db.rfq.findMany({ where: { status: "OPEN", closesAt: { gt: new Date() }, buyer: { demo: false } }, select: { id: true, slug: true, createdAt: true } }),
+    Promise.all([goodsTree(), productCounts()]),
+    db.product.findMany({ where: { published: true, brand: { not: null }, company: { blocked: false, demo: false } }, select: { brand: true }, distinct: ["brand"] }),
     db.logisticsOffer.groupBy({ by: ["originCountry", "destCountry"], where: { active: true } }),
     db.$queryRaw<{ code: string }[]>`SELECT DISTINCT substr("hsCode", 1, 4) AS code FROM "Product" WHERE published AND length("hsCode") >= 4`,
     // Producer directory: the list per country is indexed; unclaimed company pages are noindex and stay out.
@@ -51,7 +53,8 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
   const countries = [...new Set(CITIES.map((c) => c.country))];
   return [
     ...SECTIONS.map((s) => ({ path: s, priority: s === "" ? 1 : 0.7, changefreq: "daily" })),
-    ...cats.map((c) => ({ path: `/catalog/${c.slug}`, priority: 0.7, changefreq: "daily" })),
+    // Sections and groups always; a kind of goods once it has offers (its page is noindex before that).
+    ...cats[0].all.filter((c) => !c.hsCodes.length || cats[1].get(c.slug)).map((c) => ({ path: `/catalog/${c.slug}`, priority: 0.7, changefreq: "daily" })),
     ...products.map((p) => ({ path: `/products/${p.slug}`, lastmod: p.updatedAt, priority: 0.8, changefreq: "daily", images: p.images })),
     ...companies.map((c) => ({ path: `/companies/${urlKey(c)}`, lastmod: c.updatedAt, priority: 0.6, changefreq: "weekly" })),
     ...brands.map((b) => ({ path: `/brands/${slugBase(b.brand!)}`, priority: 0.4, changefreq: "weekly" })),

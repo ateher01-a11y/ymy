@@ -2164,5 +2164,22 @@
     "addProduct": "Ajouter un produit",
     "importPrice": "Importer une liste de prix",
     "setTerms": "Conditions de travail"
+  },
+  "goods": {
+    "sections": "Rubriques du catalogue",
+    "sectionsHint": "Matières premières, demi-produits, composants et produits finis : {n} types",
+    "madeFrom": "Fabriqué à partir de",
+    "usedFor": "Sert à fabriquer",
+    "hs": "Code SH",
+    "unit": "Unité habituelle",
+    "noOffers": "Pas encore d'offres pour ce produit. Publiez une demande avec le volume voulu : les fournisseurs la verront parmi les appels d'offres.",
+    "post": "Publier une demande",
+    "sell": "Je vends ce produit",
+    "matches": "Trouvé dans le catalogue",
+    "also": "Autres produits du groupe",
+    "pickPh": "Saisissez : armature, caoutchouc, blé…",
+    "pickNone": "Aucun résultat, essayez un autre mot",
+    "seoTitle": "{name} en gros : types de produits, matières premières et codes SH",
+    "seoDescription": "{name} : sous-catégories et produits du catalogue avec codes SH. Publiez une demande pour votre volume ou proposez vos produits."
   }
 }

@@ -2164,5 +2164,22 @@
     "addProduct": "Adicionar produto",
     "importPrice": "Enviar lista de preços",
     "setTerms": "Condições de trabalho"
+  },
+  "goods": {
+    "sections": "Seções do catálogo",
+    "sectionsHint": "Matérias-primas, semiacabados, componentes e produtos acabados: {n} tipos",
+    "madeFrom": "Feito de",
+    "usedFor": "Usado para fabricar",
+    "hs": "Código SH",
+    "unit": "Unidade habitual",
+    "noOffers": "Ainda não há ofertas deste produto. Publique uma solicitação com o volume necessário: os fornecedores a verão nas licitações.",
+    "post": "Publicar solicitação",
+    "sell": "Vendo este produto",
+    "matches": "Encontrado no catálogo",
+    "also": "Mais neste grupo",
+    "pickPh": "Digite: vergalhão, borracha, trigo…",
+    "pickNone": "Nada encontrado, tente outra palavra",
+    "seoTitle": "{name} no atacado: tipos de produtos, matérias-primas e códigos SH",
+    "seoDescription": "{name}: subcategorias e produtos do catálogo com códigos SH. Publique uma solicitação com o volume necessário ou ofereça seus produtos."
   }
 }

@@ -25,11 +25,15 @@ import { WorldPriceBox } from "@/components/site/world-price";
 import { parseWant, toProductUnits } from "@/lib/lot";
 import { CapacityRows, CountryProduction } from "@/components/site/production";
 import type { Metadata } from "next";
-import { categoryPath } from "@/lib/category-path";
 import { pageMeta } from "@/lib/seo";
 import { productImages, productSeo } from "@/lib/product-seo";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
-import { breadcrumbLd, productLd } from "@/lib/structured-data";
+import { faqLd, productLd } from "@/lib/structured-data";
+import { RichText } from "@/components/site/rich-text";
+import { productSpecs } from "@/lib/specs";
+import { faqPairs } from "@/lib/rich-text";
+import { goodsTree } from "@/lib/goods";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/products/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
@@ -37,7 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/products/[
   const [dict, p] = await Promise.all([getDictionary(lang), getProductBySlug(decodeURIComponent(slug))]);
   if (!p || !p.published) return { robots: { index: false } };
   const m = productSeo(p, lang, dict);
-  return pageMeta({ lang, path: `/products/${p.slug}`, title: m.title, absoluteTitle: m.title.length > 60, description: m.description, images: productImages(p, lang), type: "product" });
+  return pageMeta({ lang, path: `/products/${p.slug}`, title: m.title, absoluteTitle: m.title.length > 60, description: m.description, images: productImages(p, lang), type: "product", noindex: p.company.demo });
 }
 
 type Params = PageProps<"/[lang]/products/[slug]">["params"];
@@ -73,8 +77,9 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
   const promo = promoActive(p);
   const fav = favs.has(p.id);
   const view = user?.currency && user.currency !== p.currency ? user.currency : p.currency === site.defaultCurrency ? null : site.defaultCurrency;
-  const attrs = Array.isArray(p.attributes) ? (p.attributes as { key: string; value: string }[]) : [];
+  const { specs, certificates } = productSpecs(p, lang, dict.productForm.hsCode);
   const description = t(p.description, lang);
+  const faq = faqPairs(description).map(([q, a]) => ({ q, a }));
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.score, 0) / reviews.length : 0;
   const myReview = user ? reviews.find((r) => user.memberships.some((m) => m.companyId === r.companyId)) : undefined;
   const hidden = (
@@ -96,13 +101,14 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
         </>
       )}
       {p.published && (
-        <JsonLd data={[productLd({ ...p, images: productImages(p, lang, true) }, lang, reviews), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: dict.catalog.title, url: `/${lang}/catalog` }, ...(await categoryPath(p.category.slug)).map((c) => ({ name: t(c.name, lang), url: `/${lang}/catalog/${c.slug}` })), { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` }])]} />
+        <JsonLd data={[productLd({ ...p, images: productImages(p, lang, true) }, lang, dict, reviews), ...(faq.length ? [faqLd(faq)] : [])]} />
       )}
-      <nav className="text-sm text-muted">
-        <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> /{" "}
-        <Link href={`/${lang}/catalog`} className="hover:underline">{dict.catalog.title}</Link> /{" "}
-        <Link href={`/${lang}/catalog/${p.category.slug}`} className="hover:underline">{t(p.category.name, lang)}</Link>
-      </nav>
+      <Breadcrumbs ld={p.published} items={[
+        { name: dict.supplier.home, url: `/${lang}` },
+        { name: dict.catalog.title, url: `/${lang}/catalog` },
+        ...(await goodsTree()).path(p.category.slug).map((c) => ({ name: t(c.name, lang), url: `/${lang}/catalog/${c.slug}` })),
+        { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` },
+      ]} />
       {!p.published && <p className="bg-amber-50 px-3 py-2 text-sm text-amber-800">{d.draft}</p>}
       {sp.request === "ok" && <p className="border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{x.requestSent}</p>}
 
@@ -112,11 +118,11 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
           <div className="relative flex aspect-square items-center justify-center border border-line bg-white p-6">
             {promo && <span className="absolute start-0 top-0 bg-ymyred px-3 py-1 text-lg font-bold text-white" data-testid="promo-badge">−{p.promoPercent}%</span>}
             {/* No photo yet: the generated product card (name, price, supplier) instead of a category emoji. */}
-            <img src={p.images[0] ?? `/${lang}/products/${p.slug}/card?f=sq`} alt={t(p.name, lang)} className="max-h-full max-w-full object-contain" />
+            <img src={p.images[0] ?? `/${lang}/products/${p.slug}/card?f=sq`} alt={t(p.name, lang)} fetchPriority="high" className="max-h-full max-w-full object-contain" />
           </div>
           {p.images.length > 1 && (
             <div className="mt-3 flex gap-2">
-              {p.images.slice(0, 4).map((src) => <img key={src} src={src} alt="" className="h-20 w-20 border border-line object-contain p-1" />)}
+              {p.images.slice(0, 4).map((src, i) => <img key={src} src={src} alt={`${t(p.name, lang)}, ${i + 1}`} loading="lazy" className="h-20 w-20 border border-line object-contain p-1" />)}
             </div>
           )}
         </div>
@@ -181,7 +187,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
                 <form action={toggleFavorite}>
                   {hidden}
                   <button className="flex items-center gap-2 border border-line px-4 py-2 text-sm text-slate-700 hover:border-brand">
-                    <img src={fav ? "/img/favoriteActive.svg" : "/img/favorite.svg"} alt="" className="h-5 w-5" />
+                    <img loading="lazy" src={fav ? "/img/favoriteActive.svg" : "/img/favorite.svg"} alt="" className="h-5 w-5" />
                     {fav ? dict.cart.inFavorites : dict.site.card.toFavorites}
                   </button>
                 </form>
@@ -231,26 +237,26 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
 
       <section id="description" className="scroll-mt-4">
         <Zagolovok title={x.tabs.description} />
-        <p className="whitespace-pre-line text-[17px] leading-7 text-slate-700">{description || x.noDescription}</p>
+        {description ? <RichText text={description} /> : <p className="text-[17px] leading-7 text-slate-700">{x.noDescription}</p>}
       </section>
 
       <section id="specs" className="scroll-mt-4">
         <Zagolovok title={x.tabs.specs} />
-        {attrs.length === 0 && p.certificates.length === 0 ? (
+        {specs.length === 0 && certificates.length === 0 ? (
           <p className="text-muted">{x.noSpecs}</p>
         ) : (
           <>
             <dl className="grid gap-x-10 gap-y-2 text-[15px] sm:grid-cols-2">
-              {attrs.map((a) => (
+              {specs.map((a) => (
                 <div key={a.key} className="flex justify-between gap-3 border-b border-dotted border-line pb-1">
                   <dt className="text-muted">{a.key}</dt><dd className="text-end">{a.value}</dd>
                 </div>
               ))}
             </dl>
-            {p.certificates.length > 0 && (
+            {certificates.length > 0 && (
               <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
                 <span className="text-muted">{d.certificates}:</span>
-                {p.certificates.map((c) => <span key={c} className="border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-emerald-800">{c}</span>)}
+                {certificates.map((c) => <span key={c} className="border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-emerald-800">{c}</span>)}
               </div>
             )}
           </>

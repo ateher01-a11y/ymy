@@ -4,6 +4,7 @@ import { keepValues } from "@/components/use-keep-form";
 import { useActionState, useState } from "react";
 import { saveProduct } from "@/app/actions/products";
 import type { Dictionary } from "@/lib/i18n";
+import { type CategoryOption, CategoryPicker } from "@/components/category-picker";
 
 type P = Dictionary["productForm"];
 
@@ -43,12 +44,13 @@ const INCOTERMS = ["EXW", "FCA", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU"
 const UNITS = ["pcs", "t", "kg", "m", "m2", "m3", "l", "set", "pallet", "TEU"];
 
 export function ProductForm({
-  lang, t, values, categories, countries, currencies, unitLabels = {},
+  lang, t, values, categories, picker, countries, currencies, unitLabels = {},
 }: {
   lang: string;
   t: P;
   values: ProductFormValues;
-  categories: { id: string; name: string }[];
+  categories: CategoryOption[];
+  picker: { ph: string; none: string };
   countries: { code: string; name: string }[];
   currencies: readonly string[];
   unitLabels?: Record<string, string>;
@@ -56,6 +58,15 @@ export function ProductForm({
   const [state, action, pending] = useActionState(saveProduct, {});
   const [tiers, setTiers] = useState(values.tiers.length ? values.tiers : [{ minQty: "", price: "" }]);
   const [attrs, setAttrs] = useState(values.attributes.length ? values.attributes : [{ key: "", value: "" }]);
+
+  // The goods picked know their HS code and usual unit: an empty code is filled in, the unit only for a new product.
+  const fillFrom = (o: CategoryOption, el: HTMLInputElement) => {
+    const field = (n: string) => el.form?.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement | null;
+    const hs = field("hsCode");
+    if (hs && !hs.value && o.hs) hs.value = o.hs;
+    const unit = field("unit");
+    if (unit && !values.id && o.unit) unit.value = o.unit;
+  };
 
   return (
     <form onSubmit={keepValues(action)} className="space-y-6">
@@ -78,10 +89,7 @@ export function ProductForm({
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={label}>
             {t.category}
-            <select name="categoryId" required defaultValue={values.categoryId} className={input}>
-              <option value="" disabled>—</option>
-              {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
+            <CategoryPicker name="categoryId" required options={categories} defaultValue={values.categoryId} placeholder={picker.ph} empty={picker.none} className={input} onPick={fillFrom} />
           </label>
           <label className={label}>
             {t.brand}

@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { CITIES, cityName, originCity, type City } from "@/lib/geo";
+import { cityName, originCity, type City } from "@/lib/geo";
 import { countryName, formatMoney } from "@/lib/money";
+import { CityList } from "@/components/site/city-list";
+import { cityLabel } from "@/lib/city-groups";
 import { flag } from "@/components/site/blocks";
 import { deliveryContext, getDestination, landedEstimate, unitKg, type CalcLeg, type Estimate } from "@/lib/delivery";
 import { costContext, productSheet } from "@/lib/landed-cost-server";
@@ -16,22 +18,9 @@ import { getDuty } from "@/lib/duties-server";
 import { taxesOn, type Duty } from "@/lib/duties";
 import { QTY_UNITS, lotFor, supplyFor, type Lot, type Supply, type Want } from "@/lib/lot";
 
-/** Cities and ports grouped by country, countries in alphabetical order of the page language. */
-export function CityOptions({ lang }: { lang: Locale }) {
-  const byCountry = new Map<string, City[]>();
-  for (const c of CITIES) byCountry.set(c.country, [...(byCountry.get(c.country) ?? []), c]);
-  const groups = [...byCountry.entries()]
-    .map(([code, list]) => ({ code, name: countryName(code, lang), list: [...list].sort((a, b) => cityName(a, lang).localeCompare(cityName(b, lang), lang)) }))
-    .sort((a, b) => a.name.localeCompare(b.name, lang));
-  return (
-    <>
-      {groups.map((g) => (
-        <optgroup key={g.code} label={g.name}>
-          {g.list.map((c) => <option key={c.id} value={c.id}>{cityName(c, lang)}{c.port ? " ⚓" : ""}</option>)}
-        </optgroup>
-      ))}
-    </>
-  );
+/** Options of a city picker: the chosen city now, the full list when the browser is idle (see city-list.tsx). */
+export function CityOptions({ lang, selected = null }: { lang: Locale; selected?: City | null }) {
+  return <CityList lang={lang} selected={selected && { id: selected.id, label: cityLabel(selected, lang) }} />;
 }
 
 /** "Your region" in the header: the saved delivery city, changed with one select. */
@@ -44,7 +33,7 @@ export async function RegionPicker({ lang, dict }: { lang: Locale; dict: Diction
       <label htmlFor="region-city">{s.region}:</label>
       <AutoSubmitSelect id="region-city" name="city" defaultValue={to?.id ?? ""} className="max-w-[170px] cursor-pointer border-0 border-b border-dashed border-white bg-transparent py-0.5 text-[12px] text-white outline-none [&>*]:text-slate-800">
         <option value="">{s.worldwide}</option>
-        <CityOptions lang={lang} />
+        <CityOptions lang={lang} selected={to} />
       </AutoSubmitSelect>
       <noscript><button className="underline">OK</button></noscript>
     </form>
@@ -156,7 +145,7 @@ export async function LandedBox({ p, price, incoterm, moq, lang, dict, want, sel
         <span className="font-medium">🚚 {l.deliverTo}</span>
         <AutoSubmitSelect name="city" defaultValue={dest?.id ?? ""} aria-label={l.deliverTo} className="border border-blue-300 bg-white px-2 py-1" data-testid="landed-city">
           <option value="">{l.chooseCity}</option>
-          <CityOptions lang={lang} />
+          <CityOptions lang={lang} selected={dest} />
         </AutoSubmitSelect>
         <noscript><button className="underline">OK</button></noscript>
       </form>

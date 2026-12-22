@@ -2164,5 +2164,22 @@
     "addProduct": "Ürün ekle",
     "importPrice": "Fiyat listesi yükle",
     "setTerms": "Çalışma koşulları"
+  },
+  "goods": {
+    "sections": "Katalog bölümleri",
+    "sectionsHint": "Hammadde, yarı mamul, bileşen ve bitmiş ürünler: {n} çeşit",
+    "madeFrom": "Üretildiği maddeler",
+    "usedFor": "Kullanıldığı ürünler",
+    "hs": "GTİP kodu",
+    "unit": "Genellikle satış birimi",
+    "noOffers": "Bu ürün için henüz teklif yok. İhtiyacınız olan miktarla bir talep yayınlayın: tedarikçiler ihalelerde görecek.",
+    "post": "Talep yayınla",
+    "sell": "Bu ürünü satıyorum",
+    "matches": "Katalogda bulunanlar",
+    "also": "Bu gruptaki diğer ürünler",
+    "pickPh": "Yazmaya başlayın: inşaat demiri, kauçuk, buğday…",
+    "pickNone": "Sonuç yok, başka bir kelime deneyin",
+    "seoTitle": "{name} toptan: ürün çeşitleri, hammaddeler ve GTİP kodları",
+    "seoDescription": "{name}: GTİP kodlarıyla katalog alt kategorileri ve ürünleri. İhtiyacınız olan miktar için talep yayınlayın veya ürününüzü sunun."
   }
 }

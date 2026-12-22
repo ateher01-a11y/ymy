@@ -13,6 +13,7 @@ import { applyPromo } from "@/lib/pricing";
 import { acceptedPayments } from "@/lib/pricing";
 import { productOffer, siteBase } from "@/lib/agent/offers";
 import { TOOLS } from "@/lib/agent/tools";
+import { type GoodsCategory, categoryChildren, goodsTree, inCategory } from "@/lib/goods";
 
 const n = (v: unknown, lang: string) => new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(Number(v));
 const money = (v: unknown, cur: string, lang: string) => `${n(v, lang)} ${cur}`;
@@ -160,16 +161,31 @@ export async function rfqMd(id: string, lang: Locale) {
 
 export async function catalogMd(lang: Locale, category?: string | null) {
   const base = siteBase();
-  const cats = await db.category.findMany({ where: { parentId: null }, orderBy: { sort: "asc" } });
-  const cat = category ? cats.find((c) => c.slug === category) : null;
+  const tree = await goodsTree();
+  const cat = category ? tree.bySlug.get(category) : undefined;
+  const link = (c: GoodsCategory) => `[${t(c.name, lang)}](${base}/md/${lang}/catalog/${c.slug})`;
   const rows = await db.product.findMany({
-    where: { published: true, company: { blocked: false }, ...(cat ? { categoryId: cat.id } : {}) },
+    where: { published: true, company: { blocked: false }, ...(cat ? { category: inCategory(cat.slug) } : {}) },
     include: { company: true, priceTiers: { orderBy: { minQty: "asc" } } },
     orderBy: { updatedAt: "desc" },
     take: 300,
   });
   let md = `# ${cat ? t(cat.name, lang) : "Catalog"} — ${site.brand}\n\n`;
-  md += `Categories: ${cats.map((c) => `[${t(c.name, lang)}](${base}/md/${lang}/catalog/${c.slug})`).join(" · ")}\n\n`;
+  if (cat) {
+    md += `Path: ${tree.path(cat.slug).map(link).join(" › ")}\n\n`;
+    if (cat.hsCodes.length) md += `HS code: ${cat.hsCodes.join(", ")}. Usual unit: ${cat.unit}.\n\n`;
+    const from = tree.madeFrom(cat);
+    const used = tree.usedFor(cat);
+    if (from.length) md += `Made from: ${from.map(link).join(", ")}\n\n`;
+    if (used.length) md += `Used to make: ${used.map(link).join(", ")}\n\n`;
+    for (const c of categoryChildren(tree, cat.slug)) {
+      const kids = categoryChildren(tree, c.slug);
+      md += `- ${link(c)}${kids.length ? `: ${kids.map(link).join(", ")}` : ""}\n`;
+    }
+    md += "\n";
+  } else {
+    md += `${tree.sections.map((c) => `- ${link(c)}: ${categoryChildren(tree, c.slug).map(link).join(", ")}`).join("\n")}\n\n`;
+  }
   md += `| Product | Price from | MOQ | Origin | Supplier |\n|---|---|---|---|---|\n`;
   md += rows.map((p) => {
     const low = p.priceTiers.length ? Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p))) : null;
