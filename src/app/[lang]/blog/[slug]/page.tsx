@@ -9,8 +9,9 @@ import { Zagolovok } from "@/components/site/product-tile";
 import { Markdown, headings, isMarkdown } from "@/components/site/markdown";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
-import { articleLd, breadcrumbLd, faqLd } from "@/lib/structured-data";
+import { articleLd, faqLd } from "@/lib/structured-data";
 import { coverFor } from "@/lib/post-cover";
 import { site } from "@/config/site";
 
@@ -62,17 +63,17 @@ async function Post({ params }: { params: PageProps<"/[lang]/blog/[slug]">["para
     <div className="space-y-12">
       <JsonLd data={[
         articleLd({ lang, slug: p.slug, title: t(p.title, lang), excerpt: t(p.excerpt, lang), image: p.topic ? `/${lang}/blog/${p.slug}/opengraph-image` : cover, images: [...(cover && p.topic ? [cover] : []), ...[...body.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map((x) => x[1])], published: p.publishedAt, modified: p.updatedAt, keywords: ((p.keywords as Record<string, string[]> | null)?.[lang] ?? []) as string[], section: topicLabel, wordCount: body.split(/\s+/).length }),
-        breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: c.blog, url: `/${lang}/blog` }, { name: t(p.title, lang), url: `/${lang}/blog/${p.slug}` }]),
         ...(faq.length ? [faqLd(faq)] : []),
       ]} />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
         <article className="min-w-0 max-w-3xl" data-testid="post">
           {scheduled && <div className="mb-4 border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">{c.scheduled.replace("{date}", new Intl.DateTimeFormat(lang, { dateStyle: "long", timeStyle: "short" }).format(p.publishedAt!))}</div>}
-          <nav className="mb-4 text-sm text-muted">
-            <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/blog`} className="hover:underline">{c.blog}</Link> / {topicLabel
-              ? <Link href={`/${lang}/blog?topic=${p.topic}`} className="hover:underline">{topicLabel}</Link>
-              : <Link href={`/${lang}/blog?kind=${p.kind}`} className="hover:underline">{c.kinds[p.kind]}</Link>}
-          </nav>
+          <Breadcrumbs className="mb-4" items={[
+            { name: dict.supplier.home, url: `/${lang}` },
+            { name: c.blog, url: `/${lang}/blog` },
+            topicLabel ? { name: topicLabel, url: `/${lang}/blog?topic=${p.topic}` } : { name: c.kinds[p.kind], url: `/${lang}/blog?kind=${p.kind}` },
+            { name: t(p.title, lang), url: `/${lang}/blog/${p.slug}` },
+          ]} />
           <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{t(p.title, lang)}</h1>
           {p.publishedAt && <div className="mt-3 text-sm text-muted">{new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(p.publishedAt)}</div>}
           {cover && <img src={cover} alt={t(p.title, lang)} width={1200} height={630} fetchPriority="high" className="mt-6 h-auto w-full border border-line object-cover" />}

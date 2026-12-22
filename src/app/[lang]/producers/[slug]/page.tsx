@@ -11,8 +11,7 @@ import { getSetting } from "@/lib/settings";
 import { flag } from "@/components/site/blocks";
 import { pageMeta, sentences } from "@/lib/seo";
 import { urlKey } from "@/lib/slug";
-import { JsonLd } from "@/components/site/json-ld";
-import { breadcrumbLd } from "@/lib/structured-data";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
 
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
 
@@ -88,11 +87,12 @@ function View({ lang, dict, p, similar, letterKey }: { lang: Locale; dict: Dicti
   const k = letterKey ? `?k=${letterKey}` : "";
   return (
     <div data-testid="producer-page">
-      <JsonLd data={breadcrumbLd([{ name: "YMY", url: `/${lang}` }, { name: t.title, url: `/${lang}/producers` }, { name: p.name, url: `/${lang}/producers/${p.slug}` }])} />
-      <nav className="mb-4 text-sm text-muted">
-        <Link href={`/${lang}/producers`} className="hover:text-brand">{t.title}</Link> ›{" "}
-        <Link href={`/${lang}/producers?country=${p.country.toLowerCase()}`} className="hover:text-brand">{countryName(p.country, lang)}</Link>
-      </nav>
+      <Breadcrumbs className="mb-4" items={[
+        { name: dict.supplier.home, url: `/${lang}` },
+        { name: t.title, url: `/${lang}/producers` },
+        { name: countryName(p.country, lang), url: `/${lang}/producers?country=${p.country.toLowerCase()}` },
+        { name: p.name, url: `/${lang}/producers/${p.slug}` },
+      ]} />
 
       <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
         <div>
