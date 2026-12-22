@@ -2,8 +2,8 @@
  * Import duty and VAT for a product arriving in the buyer's country. Duty: the importing territory's MFN rate for the
  * product's HS code (WITS/UNCTAD TRAINS), zero inside customs unions and common markets. VAT: the standard import
  * VAT/GST rate of the importing country, charged on goods + delivery + duty. Estimates: preferential rates of free
- * trade agreements are shown as a possible saving. Where the official tariff is loaded (tariff-live.ts: EU, UK, US, or the
- * operator's CSV for the EAEU), it replaces WITS and adds anti-dumping, additional and over-quota duties by origin.
+ * trade agreements are shown as a possible saving. Where the official tariff is loaded (tariff-live.ts: EU, UK; open-tariffs: EAEU, US, CA, BR, TR,
+ * NO, JP, AU; or the operator's CSV), it replaces WITS and adds anti-dumping, additional and over-quota duties by origin.
  */
 import type { Leaf, Measure, MeasureKind } from "@/lib/tariff-live";
 import { rateAmount, type Rate, type RateBase } from "@/lib/tariff-rate";
@@ -51,7 +51,14 @@ const FTA_GROUPS: string[][] = [
   ["US", "CA", "MX"],
   ["CN", "JP", "KR", "AU", "NZ", "ID", "MY", "TH", "VN", "SG", "PH"],
 ];
+const FTA_OF: Record<string, string[]> = {
+  AU: ["NZ", "SG", "US", "TH", "CL", "MY", "BN", "ID", "VN", "PH", "KH", "LA", "MM", "KR", "JP", "CN", "HK", "PE", "IN", "GB", "AE", "CA", "MX"],
+  BR: ["BO", "CL", "PE", "CO", "EC", "IL", "EG", "MX"],
+};
+/** Official tariffs that are loaded without the rates of trade agreements. */
+const NO_PREFERENCES = [...UNIONS.EAEU, "AU", "BR"];
 export function ftaHint(a: string, b: string) {
+  if (FTA_OF[a]?.includes(b) || FTA_OF[b]?.includes(a)) return true;
   const eaeu = UNIONS.EAEU;
   return (eaeu.includes(a) && EAEU_FTA.includes(b)) || (eaeu.includes(b) && EAEU_FTA.includes(a)) || FTA_GROUPS.some((g) => g.includes(a) && g.includes(b));
 }
@@ -86,7 +93,7 @@ export type Duty = {
 export type LiveSet = { hs: string; asOf: string; leaves: Leaf[] };
 export type TariffData = { year: number | null; status: string; lines: { hs6: string; ratePct: number; specific: boolean }[]; live?: LiveSet[] } | null;
 
-const applies = (m: Measure, exporter: string) => (m.o.includes("*") || m.o.includes(exporter)) && !m.x?.includes(exporter);
+const applies = (m: Measure, exporter: string, importer?: string) => (m.o.includes("*") || m.o.includes(exporter)) && !m.x?.includes(exporter) && (!m.i || (!!importer && m.i.includes(importer)));
 const weight = (r: Rate) => r.pct + (r.sp ? r.sp.amount / r.sp.of : 0);
 const top = (l: Rate[]) => l.reduce((a, b) => (weight(b) > weight(a) ? b : a));
 
@@ -112,7 +119,7 @@ export function dutyFor(importer: string, exporter: string, hsCode: string | nul
   if (hs.length < 4) return { ...base, dutyPct: null, status: "nohs" };
 
   const { leaves, asOf } = liveLeaves(hs, data);
-  const general = leaves.flatMap((l) => { const r = l.m.filter((m) => m.k === "mfn" && applies(m, exporter)); const own = r.filter((m) => !m.o.includes("*")); return r.length ? [top((own.length ? own : r).map((m) => m.r))] : []; });
+  const general = leaves.flatMap((l) => { const r = l.m.filter((m) => m.k === "mfn" && applies(m, exporter, importer)); const own = r.filter((m) => m.i || !m.o.includes("*")); return r.length ? [top((own.length ? own : r).map((m) => m.r))] : []; });
   let d: Duty & { extras: DutyExtra[] };
   if (general.length) {
     const rates = general.map((r) => r.pct);
@@ -157,7 +164,7 @@ export function dutyFor(importer: string, exporter: string, hsCode: string | nul
   if (leaves.length && prefs.every((p) => p.length)) {
     const pct = Math.max(...prefs.map((p) => Math.min(...p)));
     if (d.dutyPct != null && pct < d.dutyPct) d.prefPct = pct;
-  } else if (!leaves.length && d.dutyPct && ftaHint(importer, exporter)) d.fta = true;
+  } else if ((!leaves.length || NO_PREFERENCES.includes(importer)) && d.dutyPct && ftaHint(importer, exporter)) d.fta = true;
   return d;
 }
 

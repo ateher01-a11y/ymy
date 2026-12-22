@@ -93,7 +93,7 @@ export async function saveSpreads(fd: FormData) {
   redirect(`/${lang}/admin?tab=currencies&done=saved`);
 }
 
-/** Admin → Statistics: load the official EU, UK and US tariffs for the products' HS codes now. */
+/** Admin → Statistics: load the official EU and UK tariffs for the products' HS codes now. */
 export async function loadMeasures(fd: FormData) {
   const lang = langOf(fd);
   await requireAdmin(lang);
@@ -101,6 +101,20 @@ export async function loadMeasures(fd: FormData) {
   const r = await loadDueMeasures(db, 240_000);
   revalidatePath(`/${lang}`, "layout");
   redirect(`/${lang}/admin?tab=stats&measures=${encodeURIComponent(Object.entries(r).map(([t, x]) => `${t}: ${x.ok}${x.left ? ` (−${x.left})` : ""}${x.error ? ` ${x.error}` : ""}`).join("; "))}`);
+}
+
+/** Admin → Statistics: check the official tariffs that are due and a part of the source registry now. */
+export async function checkOpenSources(fd: FormData) {
+  const lang = langOf(fd);
+  await requireAdmin(lang);
+  const { loadDueFeeds } = await import("@/lib/open-tariffs");
+  const { checkSources, syncSources } = await import("@/lib/open-sources");
+  await syncSources(db);
+  const feeds = await loadDueFeeds(db, 120_000);
+  const s = await checkSources(db, 60_000);
+  revalidatePath(`/${lang}`, "layout");
+  const list = [...feeds.map((f) => `${f.territory}: ${f.lines}${"error" in f ? ` (${f.error})` : ""}`), `+${s.checked}`];
+  redirect(`/${lang}/admin?tab=stats&sources=${encodeURIComponent(list.join("; ").slice(0, 500))}#open-sources`);
 }
 
 /** Admin → Statistics: the EAEU tariff from a CSV exported from Alta, TKS or another base. Replaces the previous file. */

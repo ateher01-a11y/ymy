@@ -1162,14 +1162,46 @@ model TariffImport {
 /// preferences by origin, anti-dumping, countervailing, additional and over-quota duties, bans. Sources: EU and UK
 /// Trade Tariff API, USITC HTS, or a CSV uploaded by the operator (territory EAEU). `leaves`: src/lib/tariff-live.ts.
 model TariffMeasure {
-  territory String // EU | GB | US | EAEU
+  territory String // EU | GB | US | EAEU | CA | BR | TR | NO | JP | AU
   hs        String
-  source    String // XI | UK | USITC | CSV
+  source    String // XI | UK | CSV | OPEN (whole official tariff, see TariffFeed); USITC: by code
   status    String // OK | NODATA | ERROR
   leaves    Json     @default("[]")
   fetchedAt DateTime @default(now())
 
   @@id([territory, hs])
+}
+
+/// Loader of a whole official tariff (src/lib/open-tariffs): what is loaded and when it was last checked.
+model TariffFeed {
+  territory String    @id
+  status    String // OK | ERROR
+  version   String? // edition of the source; unchanged edition is not loaded again
+  lines     Int       @default(0) // national tariff lines
+  unread    Int       @default(0) // lines with a part of the rate that can't be counted
+  error     String?
+  checkedAt DateTime  @default(now())
+  loadedAt  DateTime?
+}
+
+/// Registry of open sources by country: official sites, tariffs, public price lists. Checked by turns, about a month for all.
+model OpenSource {
+  url       String    @id
+  country   String // ISO code; "*" for every country, or a union (EU, EAEU…)
+  level     String // NATIONAL | REGIONAL | WORLD (page of a country in a world base) | COMMON
+  topics    String[]
+  name      String
+  access    String // API | FILE | SITE | PAID
+  kind      String // LOADER: read into the calculation; WATCH: checked for changes, read by a person
+  status    String    @default("NEW") // NEW | OK | CLOSED (not for robots) | GONE | ERROR
+  http      Int?
+  hash      String?
+  checkedAt DateTime?
+  changedAt DateTime? // the last time the page or file changed
+  note      String? // what was read there and when
+
+  @@index([country])
+  @@index([checkedAt])
 }
 
 /// Price of a partner's service (customs broker, port, certification, insurance…). Approved rates replace the

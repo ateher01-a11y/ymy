@@ -833,14 +833,79 @@
       "real": "Real companies: {n}"
     },
     "measures": {
-      "title": "Official tariffs: EU, UK, US, EAEU",
-      "intro": "Rates for the portal's HS codes with anti-dumping, additional and over-quota duties and preferences by country. EU and UK: Trade Tariff API, US: USITC HTS, no keys. Refreshed weekly by the daily job.",
+      "title": "Official EU and UK tariffs, file for the EAEU",
+      "intro": "Rates for the portal's HS codes with anti-dumping, additional and over-quota duties and preferences by country, from the Trade Tariff API, no key. Refreshed weekly by the daily job. The other official tariffs are loaded whole, see “Open sources by country”.",
       "none": "Nothing loaded yet",
       "load": "Load now",
       "done": "Result: {list}",
       "eaeuTitle": "EAEU tariff from a file",
-      "eaeuHint": "CSV with semicolons: code (6–10 digits); rate; kind; origins. Kind is empty for the general duty, else antidumping, countervailing, additional, pref, ban. A new file replaces the previous one. Used for Russia, Belarus, Kazakhstan, Armenia and Kyrgyzstan.",
+      "eaeuHint": "CSV with semicolons: code (6–10 digits); rate; kind; origins. Kind is empty for the general duty, else antidumping, countervailing, additional, pref, ban. A new file replaces the previous one and wins over the rates read from the EEC site. Used for Russia, Belarus, Kazakhstan, Armenia and Kyrgyzstan.",
       "eaeuLoad": "Upload file"
+    },
+    "sources": {
+      "title": "Open sources by country",
+      "intro": "The portal reads official tariffs itself and visits every source on the list once a month: whether it opens and whether a new edition is out. No paid third-party databases are used.",
+      "done": "Checked: {list}",
+      "check": "Check now",
+      "schedule": "Checks run daily: official tariffs once a week, other sources in turn, the whole list within a month.",
+      "coverage": "Where the duty comes from",
+      "live": "Official tariff, updated automatically",
+      "yearly": "WITS yearly database",
+      "estimate": "No rate, the duty is not counted",
+      "feeds": "Official tariffs",
+      "territory": "Territory",
+      "lines": "Codes",
+      "loaded": "Loaded",
+      "checked": "Checked",
+      "edition": "Edition",
+      "unread": "Partly read",
+      "error": "Error",
+      "never": "not loaded yet",
+      "registry": "List of sources",
+      "total": "{n} in total: {ok} open, {closed} closed to automatic checks, {gone} gone, {error} not answering",
+      "recent": "Changed in the last month",
+      "all": "All countries",
+      "show": "Show",
+      "none": "No sources",
+      "more": "First {n} shown",
+      "common": "Common for all countries",
+      "kinds": {
+        "LOADER": "read by the portal",
+        "WATCH": "watched for changes"
+      },
+      "status": {
+        "NEW": "not checked",
+        "OK": "opens",
+        "CLOSED": "closed to programs",
+        "GONE": "page is gone",
+        "ERROR": "no answer"
+      },
+      "topics": {
+        "antidumping": "anti-dumping",
+        "bank": "banking and currency",
+        "veterinary": "veterinary and plant health",
+        "roads": "roads and ecology",
+        "bans": "bans and licences",
+        "vat": "VAT and excise",
+        "freight": "ports and freight",
+        "duty": "duties",
+        "origin": "origin and preferences",
+        "customs": "clearance",
+        "certificates": "certification",
+        "insurance": "insurance",
+        "fees": "customs fees",
+        "exportDuty": "export duties"
+      },
+      "unions": {
+        "EAEU": "EAEU",
+        "EU": "European Union",
+        "GCC": "Gulf states (GCC)",
+        "ASEAN": "ASEAN",
+        "EAC": "East Africa (EAC)",
+        "AFCFTA": "Africa (AfCFTA)",
+        "SADC": "Southern Africa (SADC)",
+        "LATAM": "Latin America"
+      }
     }
   },
   "crm": {

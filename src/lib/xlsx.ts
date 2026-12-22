@@ -27,11 +27,17 @@ export function unzip(buf: Buffer): Map<string, Buffer> {
 
 const unescape = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
 
+/** Sheet names in the order of the workbook. */
+export function sheetNames(files: Map<string, Buffer>) {
+  const wb = files.get("xl/workbook.xml")?.toString("utf8") ?? "";
+  return [...wb.matchAll(/<sheet\b[^>]*\bname="([^"]*)"/g)].map((m) => unescape(m[1]));
+}
+
 /** Rows of one sheet as column letter → text. */
 export function sheetRows(files: Map<string, Buffer>, sheetName?: string) {
   const wb = files.get("xl/workbook.xml")?.toString("utf8") ?? "";
   const rels = files.get("xl/_rels/workbook.xml.rels")?.toString("utf8") ?? "";
-  const sheet = [...wb.matchAll(/<sheet\b[^>]*>/g)].map((m) => m[0]).find((t) => !sheetName || new RegExp(`name="${sheetName}"`, "i").test(t));
+  const sheet = [...wb.matchAll(/<sheet\b[^>]*>/g)].map((m) => m[0]).find((t) => !sheetName || unescape(/\bname="([^"]*)"/.exec(t)?.[1] ?? "").toLowerCase() === sheetName.toLowerCase());
   const rid = sheet && /r:id="([^"]+)"/.exec(sheet)?.[1];
   const rel = rid && [...rels.matchAll(/<Relationship\b[^>]*>/g)].map((m) => m[0]).find((t) => t.includes(`Id="${rid}"`));
   const target = rel && /Target="([^"]+)"/.exec(rel)?.[1];
