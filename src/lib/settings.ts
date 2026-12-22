@@ -10,6 +10,7 @@ export const DEFAULTS = {
   contacts: "", // JSON { phone, email, telegram, whatsapp, hours }: shown in the chat widget and on /info/contacts
   botLimits: "", // JSON BotLimits (src/lib/support.ts): AI consultant's budget, message limits, rules; Admin → Chats
   botAlert: "",
+  botError: "", // why the chat's AI gave no answer last time (JSON BotError); empty = it answers
   managerLimits: "", // JSON ManagerLimits (src/lib/manager): AI account managers' budget, limits, mode, rules; Admin → AI managers
   managerAlert: "", // last budget alert of the account managers sent to Telegram
   aiLimits: "", // JSON AiLimits (src/lib/ai/llm.ts): budget, model and rules of the data assistant; Admin → AI data check
