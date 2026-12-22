@@ -1871,6 +1871,7 @@
           "useBase": "Answer repeat questions from the answer base without AI (free and instant)",
           "learn": "Remember new AI answers in the base",
           "autoApprove": "Use remembered answers at once (off: only after you approve them below)",
+          "failed": "The AI gave no answer in the chat ({at}, {model}):",
           "budgetNote": "When a budget runs out the bot answers without AI until the next day / month and you get one Telegram alert.",
           "save": "Save limits",
           "saved": "Limits saved.",

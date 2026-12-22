@@ -1,6 +1,7 @@
 import { saveAnswer, saveBotLimits } from "@/app/actions/support";
 import { db } from "@/lib/db";
-import { BOT_MODELS, botModel, botSpend, getBotLimits } from "@/lib/support";
+import { BOT_MODELS, botModel, botSpend, getBotLimits, type BotError } from "@/lib/support";
+import { getSetting } from "@/lib/settings";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 const card = "rounded-lg border border-slate-200 bg-white";
@@ -12,6 +13,8 @@ export async function AdminBot({ lang, dict, saved }: { lang: Locale; dict: Dict
   const b = dict.content.admin.chats.bot;
   const l = await getBotLimits();
   const spend = await botSpend();
+  let failed: BotError | null = null;
+  try { failed = JSON.parse((await getSetting("botError")) || "null"); } catch { /* not shown */ }
   const model = botModel(l);
   const answers = await db.supportAnswer.findMany({ orderBy: [{ approved: "asc" }, { hits: "desc" }, { updatedAt: "desc" }], take: 300 });
   const pending = answers.filter((a) => !a.approved);
@@ -49,6 +52,7 @@ export async function AdminBot({ lang, dict, saved }: { lang: Locale; dict: Dict
           <h2 className="text-lg font-semibold">{b.title}</h2>
           <p className="text-sm" data-testid="bot-spend">{spendText}</p>
           <p className="text-sm" data-testid="bot-model">{model ? b.active.replace("{model}", model) : b.noModel}</p>
+          {failed && <p className="mt-1 bg-red-50 px-3 py-2 text-sm text-red-800" data-testid="bot-error">{b.failed.replace("{at}", new Intl.DateTimeFormat(lang, { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Moscow" }).format(new Date(failed.at))).replace("{model}", failed.model)} {failed.error}</p>}
           <p className="text-xs text-muted">{b.budgetNote} {b.consoleHint}</p>
         </div>
         {check("enabled", b.enabled)}

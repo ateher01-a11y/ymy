@@ -148,6 +148,29 @@ async function budgetOut(l: BotLimits): Promise<"day" | "month" | null> {
   return out;
 }
 
+export type BotError = { at: string; model: string; error: string; alerted: string };
+/** What to do about a failed call, in the owner's words. */
+export function aiErrorText(e: unknown): string {
+  const x = e as { status?: number; code?: string | null; message?: string };
+  const raw = String(x?.message ?? e).replace(/\b(sk|key)-[\w*-]+/gi, "[ключ]").slice(0, 300);
+  const why = x?.status === 401 ? "ключ не подходит"
+    : x?.code === "insufficient_quota" || x?.status === 402 ? "на счёте сервиса ИИ нет денег"
+    : x?.status === 429 ? "сервис ИИ ограничил число запросов"
+    : x?.status === 403 ? "сервис ИИ отказал в доступе"
+    : x?.status === 404 ? "ключу недоступна эта модель"
+    : !x?.status && /timed? ?out|connection|fetch failed/i.test(raw) ? "сервер сайта не может соединиться с сервисом ИИ" : "";
+  return why ? `${why} (${raw})` : raw;
+}
+/** Visitors silently get the catalog search instead, so the owner is told: in Admin → Chats, and in Telegram once a day. */
+async function botFailed(model: string, e: unknown) {
+  let old: Partial<BotError> = {};
+  try { old = JSON.parse((await getSetting("botError")) || "{}"); } catch { /* written anew */ }
+  const now = new Date().toISOString(), error = aiErrorText(e);
+  const tell = !old.alerted || Date.now() - Date.parse(old.alerted) > 86_400_000;
+  await setSetting("botError", JSON.stringify({ at: now, model, error, alerted: tell ? now : old.alerted ?? now } satisfies BotError));
+  if (tell) await telegram(`⚠️ YMY: ИИ в чате сайта не отвечает, ${model}: ${error}. Клиенты пока получают подбор из каталога и просьбу оставить контакт. Состояние: Админка → Чаты.`);
+}
+
 export async function chatTooMany(ipHash: string | null) {
   if (!ipHash) return false;
   const l = await getBotLimits();
@@ -341,7 +364,12 @@ export async function visitorMessage(chatId: string, text: string) {
   const model = botModel(limits);
   if (model && limits.enabled) {
     const run = isOpenAI(model) ? openaiReply : aiReply;
-    reply = await withBudget(limits, () => run(chat.id, chat.lang as Locale, limits, model)).catch((e) => { console.error("support ai", model, e); return null; });
+    reply = await withBudget(limits, () => run(chat.id, chat.lang as Locale, limits, model)).catch(async (e) => {
+      console.error("support ai", model, e);
+      await botFailed(model, e).catch(() => null);
+      return null;
+    });
+    if (reply && (await getSetting("botError"))) await setSetting("botError", "");
   }
   // Only general answers are remembered: ones built from live catalog data (prices, stock) or a hand-off are not.
   if (reply && !reply.tools && limits.learn) await learnAnswer(chat.lang, text, reply.text, "ai", limits.autoApprove && !needsPerson(text, reply.text)).catch(() => null);

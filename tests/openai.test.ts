@@ -9,7 +9,8 @@ import { translate, translatorOn } from "@/lib/chat";
 import { db } from "@/lib/db";
 import { pickModel, runLlm } from "@/lib/manager/llm";
 import { modelFor } from "@/lib/openai";
-import { BOT_DEFAULTS, botModel, visitorMessage } from "@/lib/support";
+import { getSetting, setSetting } from "@/lib/settings";
+import { BOT_DEFAULTS, aiErrorText, botModel, visitorMessage } from "@/lib/support";
 
 type Body = { model: string; instructions: string; input: string | Record<string, unknown>[]; store: boolean; reasoning?: { effort: string }; tools?: { name: string; strict: boolean }[]; text?: { format: { strict: boolean } }; max_output_tokens: number; temperature?: number; max_tokens?: number };
 let server: Server, seen: { url: string; body: Body }[] = [];
@@ -77,10 +78,25 @@ test("site chat: the consultant uses a catalog tool and answers the visitor", as
     assert.equal(last?.text, "Везём в эти города.");
     assert.ok((last?.costUsd ?? 0) > 0);
     assert.ok(seen[0].body.tools!.some((t) => t.name === "handoff_to_manager"));
+
+    answer = () => 401;
+    await visitorMessage(chat.id, `Ещё вопрос ${chat.id}?`);
+    assert.match(JSON.parse(await getSetting("botError")).error, /^ключ не подходит/);
+    answer = () => [say("Снова здесь.")];
+    await visitorMessage(chat.id, `И ещё ${chat.id}?`);
+    assert.equal(await getSetting("botError"), "");
   } finally {
+    await setSetting("botError", "");
+    await db.supportAnswer.deleteMany({ where: { answer: "Снова здесь." } });
     await db.supportMessage.deleteMany({ where: { chatId: chat.id } });
     await db.supportChat.delete({ where: { id: chat.id } });
   }
+});
+
+test("a failed call is explained without the key", () => {
+  assert.equal(aiErrorText({ status: 401, message: "Incorrect API key provided: sk-proj-ab**cd." }), "ключ не подходит (Incorrect API key provided: [ключ].)");
+  assert.match(aiErrorText({ status: 429, code: "insufficient_quota", message: "x" }), /нет денег/);
+  assert.match(aiErrorText(new Error("Request timed out.")), /не может соединиться/);
 });
 
 test("data check, request reading and translation on the same key; a refused schema goes into the prompt", async () => {
