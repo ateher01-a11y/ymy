@@ -7,6 +7,8 @@ import { HS_CHAPTERS } from "@/data/hs-chapters";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { productsByChapter } from "@/lib/reference";
 import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { termSetLd } from "@/lib/structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/hs">): Promise<Metadata> {
   const { lang } = await params;
@@ -34,6 +36,7 @@ async function HsPageBody({ params, searchParams }: PageProps<"/[lang]/hs">) {
   return (
     <div className="space-y-6">
       <RefNav lang={lang} dict={dict} trail={[{ label: r.hsTitle }]} />
+      <JsonLd data={termSetLd("/hs", lang, r.hsTitle, Object.entries(HS_CHAPTERS).map(([ch, n]) => ({ code: ch, name: lang === "ru" ? n[1] : n[0], url: `/${lang}/hs/${ch}` })))} />
       <div>
         <h1 className="text-2xl font-bold text-navy">{r.hsTitle}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{r.hsIntro}</p>

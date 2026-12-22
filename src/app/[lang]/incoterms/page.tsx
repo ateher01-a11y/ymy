@@ -5,6 +5,8 @@ import { RefNav } from "@/components/site/ref-nav";
 import { INCOTERMS } from "@/data/incoterms";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { termSetLd } from "@/lib/structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/incoterms">): Promise<Metadata> {
   const { lang } = await params;
@@ -23,6 +25,7 @@ export default async function IncotermsPage({ params }: PageProps<"/[lang]/incot
   return (
     <div className="space-y-6">
       <RefNav lang={lang} dict={dict} trail={[{ label: r.incotermsTitle }]} />
+      <JsonLd data={termSetLd("/incoterms", lang, r.incotermsTitle, INCOTERMS.map((x) => ({ code: x.code, name: txt(x)[0], description: txt(x)[2], url: `/${lang}/incoterms#${x.code}` })))} />
       <div>
         <h1 className="text-2xl font-bold text-navy">{r.incotermsTitle}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{r.incotermsIntro}</p>

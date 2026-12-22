@@ -4,6 +4,7 @@ import { getDictionary, hasLocale } from "@/lib/i18n";
 import { WEBHOOK_EVENTS } from "@/lib/webhooks";
 import { sectionMeta, siteBase } from "@/lib/seo";
 import { TOOLS } from "@/lib/agent/tools";
+import { PageLd } from "@/components/site/page-ld";
 
 export const generateMetadata = sectionMeta("/developers", (d) => d.seo.developers);
 
@@ -36,6 +37,7 @@ export default async function DevelopersPage({ params }: PageProps<"/[lang]/deve
   const a = dict.agents;
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
+      <PageLd lang={lang} dict={dict} path="/developers" name={t.title} description={t.intro} />
       <h1 className="text-3xl font-bold">{t.title}</h1>
       <p className="mt-2 text-slate-600">{t.intro}</p>
       <p className="mt-3 text-sm">

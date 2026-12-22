@@ -8,6 +8,7 @@ import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i1
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { getRouteCountries } from "@/lib/queries";
 import { pageMeta } from "@/lib/seo";
+import { PageLd } from "@/components/site/page-ld";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/schedules">): Promise<Metadata> {
   const { lang } = await params;
@@ -22,6 +23,7 @@ export default async function SchedulesPage({ params, searchParams }: PageProps<
   const dict = await getDictionary(lang);
   return (
     <div className="space-y-6">
+      <PageLd lang={lang} dict={dict} path="/schedules" name={dict.bx.sched.title} description={dict.bx.sched.intro} />
       <div>
         <h1 className="text-2xl font-bold text-navy">{dict.bx.sched.title}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{dict.bx.sched.intro}</p>

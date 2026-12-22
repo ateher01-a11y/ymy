@@ -22,7 +22,7 @@ import { flag } from "@/components/site/blocks";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
-import { demandLd } from "@/lib/structured-data";
+import { breadcrumbLd, demandLd } from "@/lib/structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/rfq/[id]">): Promise<Metadata> {
   const { lang, id } = await params;
@@ -108,6 +108,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
   return (
     <div className="space-y-10">
       {r.status === "OPEN" && <JsonLd data={demandLd(r, lang, r.buyer.name)} />}
+      <JsonLd data={breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: l.title, url: `/${lang}/rfq` }, { name: r.title, url: back }])} />
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/rfq`} className="hover:underline">{l.title}</Link> / {r.title}
       </nav>

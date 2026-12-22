@@ -12,7 +12,7 @@ import { flag } from "@/components/site/blocks";
 import { pageMeta, sentences } from "@/lib/seo";
 import { urlKey } from "@/lib/slug";
 import { JsonLd } from "@/components/site/json-ld";
-import { breadcrumbLd } from "@/lib/structured-data";
+import { breadcrumbLd, producerLd } from "@/lib/structured-data";
 
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
 
@@ -88,7 +88,7 @@ function View({ lang, dict, p, similar, letterKey }: { lang: Locale; dict: Dicti
   const k = letterKey ? `?k=${letterKey}` : "";
   return (
     <div data-testid="producer-page">
-      <JsonLd data={breadcrumbLd([{ name: "YMY", url: `/${lang}` }, { name: t.title, url: `/${lang}/producers` }, { name: p.name, url: `/${lang}/producers/${p.slug}` }])} />
+      <JsonLd data={[producerLd(p, lang, { site, about, industries: p.industries.map((x) => industryName(x, lang)), wikidata: qid }), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: t.title, url: `/${lang}/producers` }, { name: p.name, url: `/${lang}/producers/${p.slug}` }])]} />
       <nav className="mb-4 text-sm text-muted">
         <Link href={`/${lang}/producers`} className="hover:text-brand">{t.title}</Link> ›{" "}
         <Link href={`/${lang}/producers?country=${p.country.toLowerCase()}`} className="hover:text-brand">{countryName(p.country, lang)}</Link>

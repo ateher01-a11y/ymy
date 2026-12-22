@@ -8,6 +8,7 @@ import { CITIES } from "@/lib/geo";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
+import { ListLd } from "@/components/site/page-ld";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/countries">): Promise<Metadata> {
   const { lang } = await params;
@@ -35,6 +36,7 @@ async function CountriesPageBody({ params }: PageProps<"/[lang]/countries">) {
   return (
     <div className="space-y-6">
       <RefNav lang={lang} dict={dict} trail={[{ label: r.countriesTitle }]} />
+      <ListLd lang={lang} name={r.countriesTitle} items={all.map((c) => ({ path: `/countries/${c.toLowerCase()}`, name: countryName(c, lang) }))} />
       <div>
         <h1 className="text-2xl font-bold text-navy">{r.countriesTitle}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{r.countriesIntro}</p>

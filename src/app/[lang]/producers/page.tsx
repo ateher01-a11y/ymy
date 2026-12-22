@@ -10,6 +10,7 @@ import { countryName, formatNumber } from "@/lib/money";
 import { INDUSTRIES, INDUSTRY, industryName } from "@/lib/producers";
 import { PageTitle, flag } from "@/components/site/blocks";
 import { pageMeta } from "@/lib/seo";
+import { ListLd, PageLd } from "@/components/site/page-ld";
 
 const PER_PAGE = 60;
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
@@ -41,6 +42,7 @@ export default async function ProducersPage({ params, searchParams }: PageProps<
   const dict = await getDictionary(lang);
   return (
     <div>
+      <Suspense fallback={null}><DirectoryLd lang={lang} dict={dict} searchParams={searchParams} /></Suspense>
       <PageTitle>{dict.producers.title}</PageTitle>
       <p className="-mt-4 mb-6 max-w-3xl text-muted">{dict.producers.intro}</p>
       <Suspense fallback={<div className="h-96 animate-pulse bg-slate-100" />}>
@@ -48,6 +50,15 @@ export default async function ProducersPage({ params, searchParams }: PageProps<
       </Suspense>
     </div>
   );
+}
+
+/** The page and its breadcrumbs: the directory, or one country's list (it has its own canonical URL). */
+async function DirectoryLd({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/producers">["searchParams"] }) {
+  const t = dict.producers;
+  const country = one((await searchParams).country)?.toUpperCase() ?? "";
+  if (!/^[A-Z]{2}$/.test(country)) return <PageLd lang={lang} dict={dict} path="/producers" name={t.title} description={t.intro} type="CollectionPage" />;
+  const cn = countryName(country, lang);
+  return <PageLd lang={lang} dict={dict} path={`/producers?country=${country.toLowerCase()}`} name={cn} description={t.seoCountryDescription.replace("{country}", cn)} type="CollectionPage" parents={[{ path: "/producers", name: t.title }]} />;
 }
 
 async function Directory({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/producers">["searchParams"] }) {
@@ -128,6 +139,7 @@ async function Directory({ lang, dict, searchParams }: { lang: Locale; dict: Dic
           {t.unclaimedNote} <Link href={`/${lang}/register`} className="font-semibold underline">{t.notListed}</Link>
         </div>
 
+        {!q && !industry && page === 1 && <ListLd lang={lang} name={country ? `${t.title}: ${countryName(country, lang)}` : t.title} items={list.map((p) => ({ path: `/producers/${p.slug}`, name: p.name }))} />}
         {list.length === 0 ? (
           <p className="border border-dashed border-line p-8 text-center text-muted">{t.nothing}</p>
         ) : (

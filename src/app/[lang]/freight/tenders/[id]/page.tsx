@@ -10,6 +10,8 @@ import { db } from "@/lib/db";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { convert, countryName, formatMoney, formatNumber } from "@/lib/money";
 import { getRates } from "@/lib/queries";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbLd, freightTenderLd } from "@/lib/structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/freight/tenders/[id]">) {
   const { lang, id } = await params;
@@ -60,6 +62,10 @@ async function Tender({ lang, dict, id, searchParams }: { lang: Locale; dict: Di
   const err = typeof sp.err === "string" ? sp.err : "";
   return (
     <div className="space-y-6">
+      <JsonLd data={[
+        ...(open ? [freightTenderLd(t, lang, `${f.one}: ${t.origin} → ${t.destination}`)] : []),
+        breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: dict.freight.title, url: `/${lang}/freight` }, { name: f.title, url: `/${lang}/freight/tenders` }, { name: `${t.origin} → ${t.destination}`, url: `/${lang}/freight/tenders/${t.id}` }]),
+      ]} />
       <Link href={`/${lang}/freight/tenders`} className="text-sm text-brand">← {f.title}</Link>
       <header className="border border-line p-5">
         <div className="flex flex-wrap items-center gap-2 text-xs">

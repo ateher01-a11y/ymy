@@ -8,6 +8,7 @@ import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i1
 import { formatNumber } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
 import { commissionRate, getSetting } from "@/lib/settings";
+import { PageLd } from "@/components/site/page-ld";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/pricing">): Promise<Metadata> {
   const { lang } = await params;
@@ -23,6 +24,7 @@ export default async function PricingPage({ params }: PageProps<"/[lang]/pricing
   const t = dict.bx.pricing;
   return (
     <div className="space-y-8">
+      <PageLd lang={lang} dict={dict} path="/pricing" name={t.title} description={t.intro} />
       <div className="text-center">
         <h1 className="text-3xl font-bold text-navy">{t.title}</h1>
         <p className="mx-auto mt-2 max-w-3xl text-slate-600">{t.intro}</p>

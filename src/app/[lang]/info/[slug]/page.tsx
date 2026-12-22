@@ -10,6 +10,9 @@ import { PageTitle } from "@/components/site/blocks";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { getContacts, telegramLink, whatsappLink } from "@/lib/support";
+import { PageLd } from "@/components/site/page-ld";
+import { JsonLd } from "@/components/site/json-ld";
+import { contactsLd } from "@/lib/structured-data";
 
 const slugs = ["about", "contacts", "how", "requisites", "legal", "returns", "blog", "terms", "privacy"] as const;
 const LEGAL = ["terms", "privacy"] as const;
@@ -41,11 +44,12 @@ async function Info({ params }: { params: PageProps<"/[lang]/info/[slug]">["para
   if (!hasLocale(lang) || !(slugs as readonly string[]).includes(slug)) notFound();
   const dict = await getDictionary(lang);
   if (slug === "blog") redirect(`/${lang}/blog`);
-  if (slug === "how") return <SupplierLanding lang={lang} dict={dict} />;
+  if (slug === "how") return <><PageLd lang={lang} dict={dict} path="/info/how" name={dict.pages.how.title} description={dict.content.how.heroText} /><SupplierLanding lang={lang} dict={dict} /></>;
   if ((LEGAL as readonly string[]).includes(slug)) return <LegalDoc lang={lang} dict={dict} id={slug as (typeof LEGAL)[number]} />;
   const page = dict.pages[slug as Exclude<Slug, (typeof LEGAL)[number]>];
   return (
     <article className="max-w-3xl">
+      <PageLd lang={lang} dict={dict} path={`/info/${slug}`} name={page.title} type={slug === "about" ? "AboutPage" : slug === "contacts" ? "ContactPage" : "WebPage"} />
       <nav className="mb-4 text-sm text-muted"><Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {page.title}</nav>
       <PageTitle>{page.title}</PageTitle>
       <div className="space-y-4 text-[17px] leading-7 text-slate-700">
@@ -80,6 +84,7 @@ async function LegalDoc({ lang, dict, id }: { lang: Locale; dict: Dictionary; id
   const rate = String(await commissionRate());
   return (
     <article className="max-w-3xl" data-testid={`legal-${id}`}>
+      <PageLd lang={lang} dict={dict} path={`/info/${id}`} name={doc.title} description={doc.intro} parents={[{ path: "/info/legal", name: dict.pages.legal.title }]} />
       <nav className="mb-4 text-sm text-muted"><Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/info/legal`} className="hover:underline">{dict.pages.legal.title}</Link> / {doc.title}</nav>
       <PageTitle>{doc.title}</PageTitle>
       <p className="mb-4 border border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-900" data-testid="legal-draft">{dict.legal.draft}</p>
@@ -117,6 +122,7 @@ async function ContactList({ t }: { t: Dictionary["content"]["admin"]["chats"] }
   if (!shown.length) return null;
   return (
     <dl className="mt-8 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-[17px]" data-testid="contact-list">
+      <JsonLd data={contactsLd({ phone: c.phone, email: c.email, telegram: telegramLink(c.telegram), whatsapp: whatsappLink(c.whatsapp) })} />
       {shown.map(([k, v, href]) => (
         <div key={k} className="contents"><dt className="text-muted">{k}</dt><dd>{href ? <a href={href} className="text-brand hover:underline">{v}</a> : v}</dd></div>
       ))}

@@ -6,6 +6,7 @@ import { countryName } from "@/lib/money";
 import { getLogisticsOffers, getRouteCountries } from "@/lib/queries";
 import { GridSkeleton, OfferCard } from "@/components/cards";
 import { sectionMeta } from "@/lib/seo";
+import { ListLd, PageLd } from "@/components/site/page-ld";
 
 export const generateMetadata = sectionMeta("/logistics", (d) => d.seo.logistics);
 
@@ -16,6 +17,7 @@ export default async function LogisticsPage({ params, searchParams }: PageProps<
 
   return (
     <div>
+      <PageLd lang={lang} dict={dict} path="/logistics" name={dict.logistics.title} description={dict.logistics.subtitle} type="CollectionPage" />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">{dict.logistics.title}</h1>
@@ -60,6 +62,7 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
         <button className="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white">{l.filters.apply}</button>
         {(f.mode || f.from || f.to || f.hotOnly) && <Link href={`/${lang}/logistics`} className="px-2 text-sm text-slate-600 hover:underline">{l.filters.reset}</Link>}
       </form>
+      {!f.mode && !f.from && !f.to && !f.hotOnly && <ListLd lang={lang} name={l.title} items={offers.map((o) => ({ path: `/logistics/${o.id}`, name: `${o.origin} → ${o.destination}` }))} />}
       <p className="mb-3 text-sm text-slate-500">{l.found}: {offers.length}</p>
       {offers.length === 0 ? <p className="text-slate-500">{l.empty}</p> : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

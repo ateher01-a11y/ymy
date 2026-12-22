@@ -6,6 +6,7 @@ import { formatMoney, formatNumber } from "@/lib/money";
 import { getRates } from "@/lib/queries";
 import { pageMeta } from "@/lib/seo";
 import { INSURANCE_RATES, insuranceFor } from "@/lib/trade-costs";
+import { PageLd } from "@/components/site/page-ld";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/insurance">) {
   const { lang } = await params;
@@ -36,6 +37,7 @@ async function InsurancePageBody({ params, searchParams }: PageProps<"/[lang]/in
   const input = "mt-1 w-full border border-blue-300 bg-white px-3 py-2 text-sm";
   return (
     <div className="space-y-8">
+      <PageLd lang={lang} dict={dict} path="/insurance" name={x.title} description={x.intro} />
       <header>
         <h1 className="text-[30px] leading-tight text-black">{x.title}</h1>
         <p className="mt-2 max-w-3xl text-muted">{x.intro}</p>

@@ -25,6 +25,7 @@ import { WorldPriceBox } from "@/components/site/world-price";
 import { parseWant, toProductUnits } from "@/lib/lot";
 import { CapacityRows, CountryProduction } from "@/components/site/production";
 import type { Metadata } from "next";
+import { categoryPath } from "@/lib/category-path";
 import { pageMeta } from "@/lib/seo";
 import { productImages, productSeo } from "@/lib/product-seo";
 import { JsonLd } from "@/components/site/json-ld";
@@ -95,7 +96,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
         </>
       )}
       {p.published && (
-        <JsonLd data={[productLd({ ...p, images: productImages(p, lang, true) }, lang, reviews), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: dict.catalog.title, url: `/${lang}/catalog` }, { name: t(p.category.name, lang), url: `/${lang}/catalog/${p.category.slug}` }, { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` }])]} />
+        <JsonLd data={[productLd({ ...p, images: productImages(p, lang, true) }, lang, reviews), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: dict.catalog.title, url: `/${lang}/catalog` }, ...(await categoryPath(p.category.slug)).map((c) => ({ name: t(c.name, lang), url: `/${lang}/catalog/${c.slug}` })), { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` }])]} />
       )}
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> /{" "}

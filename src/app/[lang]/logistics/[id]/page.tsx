@@ -12,6 +12,8 @@ import { ContactButton } from "@/components/contact-button";
 import { db } from "@/lib/db";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbLd, freightOfferLd } from "@/lib/structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/logistics/[id]">): Promise<Metadata> {
   const { lang, id } = await params;
@@ -77,6 +79,10 @@ async function Offer({ params, searchParams }: { params: PageProps<"/[lang]/logi
 
   return (
     <div className="space-y-6">
+      <JsonLd data={[
+        ...(o.active && !o.carrier.blocked ? [freightOfferLd(o, lang, l.mode[o.mode])] : []),
+        breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: l.title, url: `/${lang}/logistics` }, { name: `${o.origin} → ${o.destination}`, url: `/${lang}/logistics/${o.id}` }]),
+      ]} />
       <nav className="text-sm text-slate-500"><Link href={`/${lang}/logistics`} className="hover:underline">{l.title}</Link></nav>
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">

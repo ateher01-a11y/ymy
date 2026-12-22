@@ -12,6 +12,7 @@ import { countryName, formatNumber } from "@/lib/money";
 import { GLOBAL_CHECKS, REGISTRIES, screenSanctions } from "@/lib/registries";
 import { pageMeta } from "@/lib/seo";
 import { buyerDiscipline, responseStats, trustLevel } from "@/lib/trust";
+import { PageLd } from "@/components/site/page-ld";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/check">): Promise<Metadata> {
   const { lang } = await params;
@@ -27,6 +28,7 @@ export default async function CheckPage({ params, searchParams }: PageProps<"/[l
   const t = dict.bx.check;
   return (
     <div className="space-y-6">
+      <PageLd lang={lang} dict={dict} path="/check" name={t.title} description={t.intro} />
       <div>
         <h1 className="text-2xl font-bold text-navy">{t.title}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{t.intro}</p>

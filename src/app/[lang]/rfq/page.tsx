@@ -8,6 +8,8 @@ import { db } from "@/lib/db";
 import { getLotCounts, getLotFavoriteIds, getLots, LOT_SORTS, LOT_TABS, type LotSort, type LotTab } from "@/lib/lots";
 import { LotTable } from "@/components/site/lot-table";
 import { sectionMeta } from "@/lib/seo";
+import { ListLd, PageLd } from "@/components/site/page-ld";
+import { urlKey } from "@/lib/slug";
 
 export const generateMetadata = sectionMeta("/rfq", (d) => d.seo.rfq);
 
@@ -59,6 +61,7 @@ async function Auction({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
 
   return (
     <div>
+      <PageLd lang={lang} dict={dict} path="/rfq" name={l.title} description={l.subtitle} type="CollectionPage" />
       <nav className="mb-4 text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {l.title}
       </nav>
@@ -106,6 +109,7 @@ async function Auction({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
         </div>
       </form>
 
+      {tab === "all" && !cat && !q && !country && priceMin == null && priceMax == null && <ListLd lang={lang} name={l.title} items={lots.map(({ r }) => ({ path: `/rfq/${urlKey(r)}`, name: r.title }))} />}
       <LotTable lots={lots} lang={lang} dict={dict} favs={favs} path={path} query={query} sort={sort} dir={dir} back={back} />
     </div>
   );
