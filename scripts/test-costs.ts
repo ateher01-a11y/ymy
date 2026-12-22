@@ -58,6 +58,10 @@ test("US: duty on the FOB value, MPF limits, HMF, 232, 301, column 2", () => {
   // the EU rate is a ceiling with the general duty inside
   assert.equal(dutyFor("US", "DE", "841300", wits("841300", 3)).extras![0].rate!.pct, 7);
   assert.equal(dutyFor("US", "DE", "841300", wits("841300", 12)).extras!.length, 0);
+  // goods exempt from the country duty: for everyone (urea), for Malaysia only (palm oil), listed only in part (beans)
+  const labour = (from: string, hs: string) => dutyFor("US", from, hs, wits(hs, 0)).extras!.find((e) => e.kind === "usLabour")?.rate?.pct;
+  assert.deepEqual([labour("RU", "310210"), labour("DE", "270900"), labour("CN", "090111"), labour("RU", "071310")], [undefined, undefined, undefined, 12.5]);
+  assert.deepEqual([labour("MY", "151190"), labour("TR", "151190")], [undefined, 12.5]);
   // Russia: WITS has the general rate only, column 2 is unknown
   assert.equal(dutyFor("US", "RU", "841300", wits("841300", 3)).dutyPct, null);
   const rows = [
@@ -67,6 +71,9 @@ test("US: duty on the FOB value, MPF limits, HMF, 232, 301, column 2", () => {
   ];
   const live: TariffData = { ...wits("841300", 3)!, live: [{ hs: "841300", asOf: "2026-12-22", leaves: parseHts("841300", rows) }] };
   assert.equal(dutyFor("US", "RU", "841300", live).dutyPct, 35);
+  // the 35% rate for Russian goods replaces column 2, Belarus keeps column 2
+  const flat: TariffData = { ...live, live: [{ ...live.live![0], leaves: parseHts("841300", [rows[0], { ...rows[1], other: "30%", footnotes: [{ value: "See 9903.90.08." }] }]) }] };
+  assert.deepEqual([dutyFor("US", "RU", "841300", flat).dutyPct, dutyFor("US", "BY", "841300", flat).dutyPct], [35, 30]);
   const cn = dutyFor("US", "CN", "841300", live);
   assert.deepEqual([cn.dutyPct, cn.asOf, ...cn.extras!.map((e) => e.rate?.pct)], [2.5, "2026-12-22", 25, 12.5]);
   assert.equal(dutyFor("US", "MX", "841300", live).prefPct, 0);
