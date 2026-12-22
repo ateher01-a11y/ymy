@@ -2,17 +2,19 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { lineLabel } from "@/components/site/cost-sheet";
 import { ExportReadiness } from "@/components/export-readiness";
 import { countryCodes } from "@/lib/countries";
-import { dutyFor, territoryOf } from "@/lib/duties";
+import { dutyFor, extrasUS, territoryOf, type Duty } from "@/lib/duties";
 import { getTariffData } from "@/lib/duties-server";
-import { COLUMN_2, defaultMode, exportLot, factoryPrice, MARKETS, marketOf, MODES, questionsFor, WAREHOUSE, type LotInput, type Mode } from "@/lib/export-market";
+import { defaultMode, exportLot, factoryPrice, MARKETS, marketOf, MODES, questionsFor, WAREHOUSE, type LotInput, type Mode } from "@/lib/export-market";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { costContext } from "@/lib/landed-cost-server";
 import { countryName, formatMoney } from "@/lib/money";
 import { getRates } from "@/lib/queries";
 import { pageMeta } from "@/lib/seo";
+import { COLUMN_2 } from "@/lib/us-tariffs";
 
 type Search = Record<string, string | string[] | undefined>;
 
@@ -101,23 +103,33 @@ function read(sp: Search, dest: string) {
   };
 }
 
+/** The visitor's own base rate instead of the tariff's. The US country duty has a ceiling with it, so it is counted again. */
+function withRate(d: Duty, pct: number, hs: string): Duty {
+  const extras = (d.extras ?? []).filter((e) => e.kind !== "usLabour");
+  if (d.importer === "US") extras.push(...extrasUS(d.exporter, hs, pct, null).filter((e) => e.kind === "usLabour"));
+  return { ...d, dutyPct: pct, rate: undefined, range: undefined, specific: false, quotaPct: undefined, prefPct: undefined, fta: undefined, extras };
+}
+
 async function Calculator({ lang, dict, dest, searchParams }: { lang: Locale; dict: Dictionary; dest: string; searchParams: PageProps<"/[lang]/export/[country]">["searchParams"] }) {
   const t = dict.bx.export;
-  const [sp, rates, cc, tariff] = await Promise.all([searchParams, getRates(), costContext(), getTariffData(territoryOf(dest))]);
+  await connection(); // the cost context reads the clock, which only a request may do
+  const sp = await searchParams;
+  const [rates, cc] = await Promise.all([getRates(), costContext()]);
   const v = read(sp, dest);
+  const tariff = await getTariffData(territoryOf(dest), [v.hs]);
   const us = dest === "US";
   const id = marketOf(dest);
   const tariffUrl = id ? MARKETS[id].tariff : null;
   const term = v.mode === "SEA" ? "FOB" : "FCA";
   const column2 = us && COLUMN_2.includes(v.origin);
   const found = dutyFor(dest, v.origin, v.hs, tariff);
-  const duty = v.duty != null ? { ...found, dutyPct: v.duty } : column2 ? { ...found, dutyPct: null } : found;
+  const duty = v.duty != null ? withRate(found, v.duty, v.hs) : found;
   const input: LotInput = {
-    dest, mode: v.mode, unload: v.unload, palletIn: v.palletIn, palletMonth: v.palletMonth, moneyPct: v.moneyPct,
+    dest, mode: v.mode, qty: v.qty, unit: v.unit, unload: v.unload, palletIn: v.palletIn, palletMonth: v.palletMonth, moneyPct: v.moneyPct,
     goods: v.goods, origin: v.origin, hs: v.hs, duty, tons: v.tons, containers: v.containers, pallets: v.pallets, freight: v.freight, freightDays: v.days,
     haulage: v.haulage, months: v.months, setup: v.setup, lots: v.lots, marginPct: v.margin,
   };
-  const ctx = { rates, params: cc.params, bank: cc.bank };
+  const ctx = { rates, params: cc.params, bank: cc.bank, partners: cc.partners };
   const r = exportLot(input, ctx);
   const factory = v.target > 0 ? factoryPrice(input, v.target * v.qty, ctx) : null;
 
@@ -131,6 +143,7 @@ async function Calculator({ lang, dict, dest, searchParams }: { lang: Locale; di
   const countries = countryCodes.filter((c) => c !== dest).map((c) => [c, countryName(c, lang)] as [string, string]).sort((a, b) => a[1].localeCompare(b[1], lang));
   const own = t.lines as Record<string, string>;
   const label = (l: (typeof r.lines)[number]) => (own[l.id] ? fill(own[l.id], Object.fromEntries(Object.entries(l.args ?? {}).map(([k, x]) => [k, typeof x === "number" ? n3.format(x) : x]))) : lineLabel(l, dict, m));
+  const savings = r.sheet.lines.filter((l) => l.id === "import.pref" || l.id === "import.fta");
   const usUnits = (us ? US_UNITS[v.unit] ?? [] : []).map(([u, k]) => {
     const price = r.price.warehouse / v.qty / k;
     return `${new Intl.NumberFormat(lang, { style: "currency", currency: "USD", maximumFractionDigits: price < 10 ? 3 : 0 }).format(price)} / ${u}`;
@@ -153,7 +166,7 @@ async function Calculator({ lang, dict, dest, searchParams }: { lang: Locale; di
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <label className="flex flex-col justify-between text-sm">{t.origin}<select name="origin" defaultValue={v.origin} className={cls}>{countries.map(([c, name]) => <option key={c} value={c}>{name}</option>)}</select></label>
             <label className="flex flex-col justify-between text-sm">{t.hs}<input name="hs" inputMode="numeric" maxLength={14} defaultValue={v.hs} className={cls} /></label>
-            <label className="flex flex-col justify-between text-sm">{t.duty}<input name="duty" type="number" min="0" step="any" defaultValue={v.duty ?? ""} placeholder={found.dutyPct != null && !column2 ? String(found.dutyPct) : ""} title={t.dutyHint} className={cls} /></label>
+            <label className="flex flex-col justify-between text-sm">{t.duty}<input name="duty" type="number" min="0" step="any" defaultValue={v.duty ?? ""} placeholder={found.dutyPct != null ? String(found.dutyPct) : ""} title={t.dutyHint} className={cls} /></label>
             {numField("goods", t.goods, v.goods, "1")}
             {numField("qty", t.qty, v.qty, "0.001")}
             <label className="flex flex-col justify-between text-sm">{t.unit}<select name="unit" defaultValue={v.unit} className={cls}>{UNITS.map((u) => <option key={u} value={u}>{dict.lot.units[u]}</option>)}</select></label>
@@ -191,14 +204,13 @@ async function Calculator({ lang, dict, dest, searchParams }: { lang: Locale; di
           {r.sheet.sanctions !== "none" && (
             <p className={`px-3 py-2 text-sm ${r.sheet.sanctions === "embargo" ? "bg-red-50 text-red-800" : "bg-amber-50 text-amber-900"}`} data-testid="exp-sanctions">{r.sheet.sanctions === "embargo" ? dict.costs.embargo : dict.costs.restricted}</p>
           )}
-          {column2 && v.duty == null && <p className="bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="exp-column2">{t.column2}</p>}
+          {column2 && !r.dutyKnown && <p className="bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="exp-column2">{t.column2}</p>}
           {!r.dutyKnown && <p className="bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="exp-duty-unknown">{t.dutyUnknown}{tariffUrl && <> <a href={tariffUrl} rel="nofollow noopener" target="_blank" className="underline">{t.tariffLink}</a></>}</p>}
           {v.duty == null && r.dutyKnown && (
             <p className="text-sm text-muted" data-testid="exp-duty-basis">
-              {duty.status === "union" ? t.dutyUnion : fill(t.dutyBasis, { year: String(duty.year ?? "—") })}{duty.range ? ` ${fill(t.dutyRange, { min: n1.format(duty.range[0]), max: n1.format(duty.range[1]) })}` : ""}{tariffUrl && duty.status !== "union" && <> <a href={tariffUrl} rel="nofollow noopener" target="_blank" className="text-brand hover:underline">{t.tariffLink}</a></>}
+              {duty.status === "union" ? t.dutyUnion : duty.asOf ? fill(t.dutyLive, { date: new Intl.DateTimeFormat(lang).format(new Date(duty.asOf)) }) : fill(t.dutyBasis, { year: String(duty.year ?? "—") })}{duty.range ? ` ${fill(t.dutyRange, { min: n1.format(duty.range[0]), max: n1.format(duty.range[1]) })}` : ""}{tariffUrl && duty.status !== "union" && <> <a href={tariffUrl} rel="nofollow noopener" target="_blank" className="text-brand hover:underline">{t.tariffLink}</a></>}
             </p>
           )}
-          {us && v.origin === "CN" && !r.lines.some((l) => l.id === "import.s301") && <p className="bg-amber-50 px-3 py-2 text-sm text-amber-900">{t.china}</p>}
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="space-y-6">
               <div className="overflow-x-auto">
@@ -231,6 +243,7 @@ async function Calculator({ lang, dict, dest, searchParams }: { lang: Locale; di
                   <tr className="border-t-2 border-line font-semibold"><td className="py-1.5">{t.cost}</td><td className="text-end" data-testid="exp-cost">{m(r.warehouse)}</td></tr>
                 </tbody>
               </table>
+              {savings.map((l) => <p key={l.id} className="mt-2 text-sm text-emerald-800" data-testid={`exp-${l.id}`}>{lineLabel(l, dict, m)}{l.amount ? `: ${m(l.amount)}` : ""}</p>)}
               {duty.vatPct !== 0 && <p className="mt-2 text-sm text-muted" data-testid="exp-vat">{duty.vatPct == null ? t.vatUnknown : duty.status === "union" ? t.vatUnion : fill(t.vat, { pct: n1.format(duty.vatPct), sum: m(r.sheet.vat) })}</p>}
             </div>
           </div>

@@ -1,54 +1,23 @@
-import { EU, territoryOf, UNIONS } from "@/lib/duties";
+import { territoryOf, UNIONS } from "@/lib/duties";
 import { costSheet, type CostLine, type CostParams, type Sheet } from "@/lib/landed-cost";
 import type { Duty } from "@/lib/duties";
 import type { Rates } from "@/lib/money";
+import type { PartnerTariff } from "@/lib/partner-rates";
 import type { BankService } from "@/lib/trade-costs";
 
 /**
  * Price of an export lot on a warehouse in the buyer's country and the same calculation backwards (what the factory
  * has to charge to meet a competitor's price there).
  *
- * The cost sheet (lib/landed-cost) gives everything up to customs clearance. This module adds the rest: charges of the
- * importing country the sheet doesn't have yet (so far only the USA), haulage from the border, unloading, storage,
- * one-off admission costs and the importer's margin. A line the sheet already counts under the same id is never
- * added twice.
+ * The cost sheet (lib/landed-cost) gives everything up to customs clearance, duties by origin included. This module adds
+ * haulage from the border, the warehouse at the visitor's prices (they replace the sheet's own warehouse lines), one-off
+ * admission costs, a reserve for a US customs exam and the importer's margin.
  */
 
-/** US import charges, late 2026: estimates from US forwarders' public price lists, US dollars. */
-const US_COSTS = {
-  hmfPct: 0.125, // harbor maintenance fee, sea freight only
-  isfUsd: 45, // importer security filing, sea freight only
-  bondUsd: 175, // single-entry customs bond with the ISF bond
-  examUsd: 3000, // intensive customs exam…
-  examPct: 5, // …and its assumed probability
-} as const;
+/** Intensive US customs exam: its price and assumed probability give a reserve in every lot. */
+const US_EXAM = { usd: 3000, pct: 5 } as const;
 /** Warehouse prices from US public price lists: a starting point the visitor replaces for any other country. */
 export const WAREHOUSE = { unload: 500, palletIn: 8.75, palletMonth: 19.37, moneyPct: 7 } as const;
-
-/**
- * Additional duty by origin under Section 301 (forced labour), in force since 24 July 2026. Some products are exempt
- * by the annexes; the customs broker confirms the rate for the 10-digit code.
- */
-const LABOUR_10 = "AR BD KH CA EC SV GT HN IN ID JO MY MX PK LK TT GB".split(" ");
-const LABOUR_125 = "DZ AO AU BS BH BR CL CN CO CR DO EG GY HK IQ IL KZ KW LY MA NZ NI NG NO OM PE PH QA RU SA SG ZA TH TR AE UY VE VN".split(" ");
-/** Ordinary and additional duty together don't exceed the cap. */
-const LABOUR_CAP: Record<string, number> = { ...Object.fromEntries(EU.map((c) => [c, 10])), TW: 10, JP: 12.5, KR: 12.5, CH: 12.5 };
-
-/** Section 232 goods we can tell by the HS code: steel, aluminium and copper with their articles. */
-const METALS = ["72", "73", "74", "76"];
-
-/** Origins without normal trade relations: the tariff's column 2 applies, which the portal's tariff data doesn't hold. */
-export const COLUMN_2 = ["RU", "BY", "CU", "KP"];
-
-/** Additional US duty on top of the tariff rate. */
-function usExtraDuty(origin: string, hs: string | null | undefined, basePct: number | null): { id: "import.s232" | "import.labour"; pct: number } | null {
-  const h = (hs ?? "").replace(/\D/g, "");
-  if (METALS.some((p) => h.startsWith(p))) return { id: "import.s232", pct: 50 };
-  if (h.startsWith("31")) return null; // fertilizers are on the exemption list
-  const cap = LABOUR_CAP[origin];
-  const pct = cap != null ? Math.max(0, cap - (basePct ?? 0)) : LABOUR_125.includes(origin) ? 12.5 : LABOUR_10.includes(origin) ? 10 : 0;
-  return pct > 0 ? { id: "import.labour", pct: Math.round(pct * 100) / 100 } : null;
-}
 
 export const MODES = ["SEA", "ROAD", "RAIL"] as const;
 export type Mode = (typeof MODES)[number];
@@ -58,6 +27,8 @@ export type LotInput = {
   origin: string;
   dest: string;
   mode: Mode;
+  qty: number;
+  unit: string; // "pcs": duties per piece can be counted
   hs?: string;
   duty: Duty | null;
   tons: number;
@@ -88,41 +59,35 @@ export type LotResult = {
   price: { port: number; delivered: number; warehouse: number };
 };
 
-type Ctx = { rates: Rates; params?: CostParams; bank?: Record<string, BankService> };
+type Ctx = { rates: Rates; params?: CostParams; bank?: Record<string, BankService>; partners?: PartnerTariff[] };
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export function exportLot(i: LotInput, ctx: Ctx): LotResult {
   const sheet = costSheet({
-    goods: i.goods, currency: "USD", rates: ctx.rates, incoterm: i.mode === "SEA" ? "FOB" : "FCA", origin: i.origin, dest: i.dest, hs: i.hs, qty: 1, tons: i.tons,
+    goods: i.goods, currency: "USD", rates: ctx.rates, incoterm: i.mode === "SEA" ? "FOB" : "FCA", origin: i.origin, dest: i.dest, hs: i.hs, qty: i.qty, unit: i.unit, tons: i.tons,
     freight: { total: i.freight, legs: [{ mode: i.mode, rub: 1, days: i.freightDays, teus: i.containers * 2 }], days: i.freightDays },
-    duty: i.duty, payment: "BANK_TRANSFER", params: ctx.params, bank: ctx.bank,
+    duty: i.duty, payment: "BANK_TRANSFER", params: ctx.params, bank: ctx.bank, partners: ctx.partners,
   });
-  const c = US_COSTS;
-  const counted = sheet.lines.filter((l) => l.payer === "buyer" && !l.optional && !l.info);
-  const missing = (id: string) => !counted.some((l) => l.id === id);
-  const line = (id: string, group: CostLine["group"], amount: number, args?: CostLine["args"]): CostLine[] => (missing(id) && amount > 0 ? [{ id, group, amount: round2(amount), payer: "buyer", args }] : []);
+  const buyer = sheet.lines.filter((l) => l.payer === "buyer" && !l.optional && !l.info && !l.possible);
+  const own = buyer.filter((l) => l.id.startsWith("wh."));
+  const counted = buyer.filter((l) => !own.includes(l));
+  const line = (id: string, group: CostLine["group"], amount: number, args?: CostLine["args"]): CostLine[] => (amount > 0 ? [{ id, group, amount: round2(amount), payer: "buyer", args }] : []);
 
-  const us = i.dest === "US", sea = i.mode === "SEA";
-  const extra = us && ["import.s232", "import.labour"].every(missing) ? usExtraDuty(i.origin, i.hs, i.duty?.dutyPct ?? null) : null;
-  const customs = [
-    ...(extra ? line(extra.id, "import", (i.goods * extra.pct) / 100, { pct: extra.pct }) : []),
-    ...(us && sea ? [...line("import.hmf", "import", (i.goods * c.hmfPct) / 100, { pct: c.hmfPct }), ...line("import.isf", "import", c.isfUsd)] : []),
-    ...(us ? [...line("import.bond", "import", c.bondUsd), ...line("import.exam", "import", (c.examUsd * c.examPct) / 100, { pct: c.examPct })] : []),
-  ];
-  const haul = line("port.drayage", "port", i.haulage * i.containers);
+  const customs = i.dest === "US" ? line("import.examReserve", "import", (US_EXAM.usd * US_EXAM.pct) / 100, { pct: US_EXAM.pct }) : [];
+  const haul = line("port.drayage", "after", i.haulage * i.containers);
   const setup = line("setup", "certs", i.setup / Math.max(1, i.lots), { lots: i.lots });
-  const base = round2(sheet.total + sum(customs) + sum(setup));
+  const base = round2(sheet.total - sum(own) + sum(customs) + sum(setup));
   const delivered = round2(base + sum(haul));
   const stock = [
-    ...line("wh.unload", "port", i.unload * i.containers),
-    ...line("wh.handling", "port", i.palletIn * i.pallets),
-    ...line("wh.storage", "port", i.palletMonth * i.pallets * i.months, { months: i.months }),
-    ...line("wh.money", "money", (delivered * i.moneyPct * i.months) / 1200, { pct: i.moneyPct, months: i.months }),
+    ...line("wh.unload", "after", i.unload * i.containers),
+    ...line("wh.handling", "after", i.palletIn * i.pallets),
+    ...line("wh.storage", "after", i.palletMonth * i.pallets * i.months, { months: i.months }),
+    ...line("wh.money", "after", (delivered * i.moneyPct * i.months) / 1200, { pct: i.moneyPct, months: i.months }),
   ];
   const warehouse = round2(delivered + sum(stock));
   const withMargin = (v: number) => round2(v * (1 + i.marginPct / 100));
-  const order: CostLine["group"][] = ["transport", "special", "insurance", "import", "certs", "inspection", "bank", "docs", "compliance", "port", "money"];
+  const order: CostLine["group"][] = ["transport", "special", "insurance", "import", "levies", "certs", "inspection", "bank", "docs", "compliance", "port", "money", "after"];
   return {
     sheet,
     lines: [...counted, ...customs, ...setup, ...haul, ...stock].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)),

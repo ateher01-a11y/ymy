@@ -17,6 +17,7 @@ import { getTariffData } from "@/lib/duties-server";
 import { dutyFor, territoryOf } from "@/lib/duties";
 import { costContext, productSheet } from "@/lib/landed-cost-server";
 import { stem } from "@/lib/agent/parse";
+import { inCategory } from "@/lib/goods";
 
 export type OfferQuery = {
   query?: string;
@@ -58,9 +59,9 @@ async function matchIds(words: string[]): Promise<string[] | undefined> {
   if (!ws.length) return undefined;
   const like = ws.map((w) => `%${w}%`);
   const rows = await db.$queryRaw<{ id: string; hay: string }[]>`
-    SELECT p.id, lower(p.name::text || ' ' || coalesce(p.brand, '') || ' ' || c.name::text || ' ' || coalesce(p."hsCode", '') || ' ' || coalesce(p.sku, '')) AS hay
-    FROM "Product" p JOIN "Category" c ON c.id = p."categoryId"
-    WHERE p.published AND (p.name::text ILIKE ANY(${like}) OR coalesce(p.brand, '') ILIKE ANY(${like}) OR c.name::text ILIKE ANY(${like}) OR coalesce(p."hsCode", '') ILIKE ANY(${like}))`;
+    SELECT p.id, lower(p.name::text || ' ' || coalesce(p.brand, '') || ' ' || concat(c.name::text, ' ', g.name::text, ' ', s.name::text) || ' ' || coalesce(p."hsCode", '') || ' ' || coalesce(p.sku, '')) AS hay
+    FROM "Product" p JOIN "Category" c ON c.id = p."categoryId" LEFT JOIN "Category" g ON g.id = c."parentId" LEFT JOIN "Category" s ON s.id = g."parentId"
+    WHERE p.published AND (p.name::text ILIKE ANY(${like}) OR coalesce(p.brand, '') ILIKE ANY(${like}) OR c.name::text ILIKE ANY(${like}) OR g.name::text ILIKE ANY(${like}) OR s.name::text ILIKE ANY(${like}) OR coalesce(p."hsCode", '') ILIKE ANY(${like}))`;
   const scored = rows.map((r) => ({ id: r.id, n: ws.filter((w) => r.hay.includes(w)).length }));
   const top = Math.max(0, ...scored.map((s) => s.n));
   // Keep products that match as many words as the best ones (or at least two when the request had several words).
@@ -123,7 +124,7 @@ export async function findOffers(q: OfferQuery) {
     published: true,
     company: { blocked: false, ...(q.verifiedOnly ? { verified: true } : {}) },
     ...(ids ? { id: { in: ids.slice(0, 400) } } : {}),
-    ...(q.category ? { category: { slug: q.category } } : {}),
+    ...(q.category ? { category: inCategory(q.category) } : {}),
     ...(q.origin ? { originCountry: q.origin.toUpperCase() } : {}),
     ...(q.supplierId ? { companyId: q.supplierId } : {}),
     ...(q.inStock ? { stock: { gt: 0 } } : {}),
@@ -138,7 +139,7 @@ export async function findOffers(q: OfferQuery) {
   if (want) rows = rows.filter((p) => lots.get(p.id));
 
   const ctx = city ? await deliveryContext(city.id) : null;
-  const tariff = ctx ? await getTariffData(territoryOf(ctx.to.country)) : null;
+  const tariff = ctx ? await getTariffData(territoryOf(ctx.to.country), rows.map((p) => p.hsCode)) : null;
   const cc = ctx ? await costContext() : null;
   const show = q.currency ?? "USD";
   const rates = ctx?.rates ?? Object.fromEntries((await db.currencyRate.findMany()).map((r) => [r.quote, Number(r.perUsd)]));

@@ -7,7 +7,9 @@ import { acceptDeal, addDocument, agreeProduction, advanceDeal, cancelDeal, deci
 import { contractHash } from "@/lib/contract";
 import { repeatOrder } from "@/app/actions/cart";
 import { repeatRfq } from "@/app/actions/rfq";
-import { ARBITRATION, COST_DEFAULTS, costSheet, mergeCostParams } from "@/lib/landed-cost";
+import { ARBITRATION, COST_DEFAULTS, costSheet, isDutyLine } from "@/lib/landed-cost";
+import { costContext } from "@/lib/landed-cost-server";
+import { unitKg } from "@/lib/delivery";
 import { CostSheetView, lineLabel } from "@/components/site/cost-sheet";
 import { getDuty } from "@/lib/duties-server";
 import { cancelPayment, confirmPayment, simulateProvider, startPayment } from "@/app/actions/payments";
@@ -63,7 +65,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
       messages: { include: { user: true, company: true }, orderBy: { createdAt: "asc" } },
       events: { include: { user: true }, orderBy: { createdAt: "desc" } },
       reviews: true,
-      items: { include: { product: { select: { slug: true, stock: true, leadTimeDays: true, hsCode: true, cargoClass: true } } } },
+      items: { include: { product: { select: { slug: true, stock: true, leadTimeDays: true, hsCode: true, cargoClass: true, unit: true, unitWeightKg: true } } } },
       changes: { where: { status: "PENDING" }, orderBy: { createdAt: "desc" } },
       shipments: { orderBy: { seq: "asc" } },
       tracking: { orderBy: { createdAt: "desc" } },
@@ -71,7 +73,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
       freightTenders: { include: { _count: { select: { bids: true } } }, orderBy: { createdAt: "desc" } },
     },
   });
-  const [rates, bankJson, costJson] = await Promise.all([getRates(), getSetting("bankServices"), getSetting("tradeCosts")]);
+  const [rates, bankJson, cc] = await Promise.all([getRates(), getSetting("bankServices"), costContext()]);
   if (!d || (d.buyerId !== company.id && d.sellerId !== company.id)) notFound();
   // Waiting for the buyer's manager: the seller does not see the order yet.
   if (d.approval && d.sellerId === company.id && d.buyerId !== company.id) notFound();
@@ -104,15 +106,16 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
   // Estimate of every cost of the deal on its Incoterms rule: the reference for "other costs".
   const hs = d.items.find((i) => i.product?.hsCode)?.product?.hsCode ?? null;
   const mainMode = d.bookings[0]?.offer.mode ?? (crossBorder ? "SEA" : "ROAD");
+  const dealTons = d.items.reduce((s, it) => s + ((it.product ? unitKg(it.product.unit, it.product.unitWeightKg) : null) ?? 0) * Number(it.quantity), 0) / 1000;
   const sheet = costSheet({
-    goods: Number(d.goodsTotal), currency: d.currency, rates, incoterm: d.incoterm, origin: d.seller.country, dest: d.buyer.country, hs, qty: 1,
+    goods: Number(d.goodsTotal), currency: d.currency, rates, incoterm: d.incoterm, origin: d.seller.country, dest: d.buyer.country, hs, qty: d.items.length === 1 ? Number(d.items[0].quantity) : 1, unit: d.items.length === 1 ? d.items[0].product?.unit : undefined,
     freight: d.freight != null ? { total: Number(d.freight), legs: [{ mode: mainMode, rub: 1, days: 0 }], days: 0 } : null,
     duty: hs ? await getDuty(d.buyer.country, d.seller.country, hs) : null,
     cargo: d.items.find((i) => i.product?.cargoClass)?.product?.cargoClass ?? null,
-    payment: d.paymentMethod, params: mergeCostParams(costJson), bank: mergeServices(bankJson),
+    payment: d.paymentMethod, params: cc.params, bank: cc.bank, partners: cc.partners, tons: dealTons || null,
   });
-  const OTHER_GROUPS = ["special", "export", "certs", "port", "docs", "compliance"];
-  const otherLines = sheet.lines.filter((l) => l.payer === "buyer" && l.amount != null && !l.info && !l.optional && (OTHER_GROUPS.includes(l.group) || (l.group === "import" && l.id !== "import.duty")));
+  const OTHER_GROUPS = ["special", "export", "certs", "port", "docs", "compliance", "levies", "after"];
+  const otherLines = sheet.lines.filter((l) => l.payer === "buyer" && l.amount != null && !l.info && !l.optional && (OTHER_GROUPS.includes(l.group) || (l.group === "import" && !isDutyLine(l.id))));
   const otherQuote = otherLines.reduce((a, l) => a + (l.amount ?? 0), 0);
   const forum = d.arbitration ?? sheet.arbitration;
   const claimDays = d.claimDays ?? COST_DEFAULTS.claimDays;

@@ -44,23 +44,23 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
           {c.supplier}: <Link href={`/${lang}/companies/${urlKey(p.company)}`} className="hover:text-brand">{p.company.name}</Link>
         </div>
         <div className="absolute end-0 top-0 flex gap-2">
-          <form action={addToCart}>{hidden}<button title={c.toCart} aria-label={c.toCart}><img src="/img/cart2.svg" alt="" className="h-6 w-6" /></button></form>
-          <form action={toggleFavorite}>{hidden}<button title={c.toFavorites} aria-label={c.toFavorites} aria-pressed={fav}><img src={fav ? "/img/favoriteActive.svg" : "/img/favorite.svg"} alt="" className="h-6 w-6" /></button></form>
+          <form action={addToCart}>{hidden}<button title={c.toCart} aria-label={c.toCart}><img loading="lazy" src="/img/cart2.svg" alt="" className="h-6 w-6" /></button></form>
+          <form action={toggleFavorite}>{hidden}<button title={c.toFavorites} aria-label={c.toFavorites} aria-pressed={fav}><img loading="lazy" src={fav ? "/img/favoriteActive.svg" : "/img/favorite.svg"} alt="" className="h-6 w-6" /></button></form>
         </div>
       </div>
       <Link href={href} className="relative my-3 flex h-[150px] items-center justify-center bg-white">
         {promo && <span className="absolute start-0 top-0 z-[1] bg-ymyred px-2 py-0.5 text-sm font-bold text-white">−{p.promoPercent}%</span>}
         {image ? (
-          <img src={image} alt="" className="max-h-full max-w-full object-contain" />
+          <img src={image} alt={t(p.name, lang)} loading="lazy" className="max-h-full max-w-full object-contain" />
         ) : (
           <span className="flex h-full w-full items-center justify-center bg-tile-light text-6xl">{p.category.icon ?? "📦"}</span>
         )}
       </Link>
       <div className="flex gap-1.5">
-        {p.company.verified && <img src="/img/catico4.png" alt={c.verified} title={c.verified} className="h-6 w-6" />}
-        <img src="/img/catico1.svg" alt={c.safeDeal} title={c.safeDeal} className="h-6 w-6" />
-        <img src="/img/catico2.svg" alt={c.delivery} title={c.delivery} className="h-6 w-6" />
-        {p.certificates.length > 0 && <img src="/img/catico3.svg" alt={c.certified} title={c.certified} className="h-6 w-6" />}
+        {p.company.verified && <img loading="lazy" src="/img/catico4.png" alt={c.verified} title={c.verified} className="h-6 w-6" />}
+        <img loading="lazy" src="/img/catico1.svg" alt={c.safeDeal} title={c.safeDeal} className="h-6 w-6" />
+        <img loading="lazy" src="/img/catico2.svg" alt={c.delivery} title={c.delivery} className="h-6 w-6" />
+        {p.certificates.length > 0 && <img loading="lazy" src="/img/catico3.svg" alt={c.certified} title={c.certified} className="h-6 w-6" />}
       </div>
       {best && (
         <div className="relative mt-3">

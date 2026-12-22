@@ -2164,5 +2164,22 @@
     "addProduct": "Ware hinzufügen",
     "importPrice": "Preisliste hochladen",
     "setTerms": "Lieferbedingungen"
+  },
+  "goods": {
+    "sections": "Katalogbereiche",
+    "sectionsHint": "Rohstoffe, Halbzeuge, Komponenten und Fertigwaren: {n} Arten",
+    "madeFrom": "Hergestellt aus",
+    "usedFor": "Wird verwendet für",
+    "hs": "HS-Code",
+    "unit": "Übliche Einheit",
+    "noOffers": "Für diese Ware gibt es noch keine Angebote. Stellen Sie eine Anfrage mit der benötigten Menge ein: Lieferanten sehen sie bei den Ausschreibungen.",
+    "post": "Anfrage einstellen",
+    "sell": "Ich verkaufe diese Ware",
+    "matches": "Im Katalog gefunden",
+    "also": "Mehr in dieser Gruppe",
+    "pickPh": "Tippen Sie: Betonstahl, Kautschuk, Weizen…",
+    "pickNone": "Nichts gefunden, versuchen Sie ein anderes Wort",
+    "seoTitle": "{name} Großhandel: Warenarten, Rohstoffe und HS-Codes",
+    "seoDescription": "{name}: Unterkategorien und Waren des Katalogs mit HS-Codes. Stellen Sie eine Anfrage ein oder bieten Sie Ihre Ware an."
   }
 }

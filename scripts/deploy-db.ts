@@ -6,14 +6,17 @@
 import { execSync } from "node:child_process";
 import { PrismaClient } from "@prisma/client";
 import { applyDemoCapacity, applyDemoCatalog, applyDemoVolumes } from "../prisma/demo-catalog";
+import { applyProductTexts } from "../prisma/product-texts";
 import { applyStatbaseSnapshot } from "../prisma/trade-stats";
 import { refreshFx } from "../src/lib/fx-refresh";
 import { refreshCrypto, seedStablecoins } from "../src/lib/crypto-rates";
 import { loadDueTariffs } from "../src/lib/wits";
+import { loadDueMeasures } from "../src/lib/tariff-live";
 import { applyPinkSnapshot, refreshPinkSheet } from "../src/lib/pink-sheet";
 import { applyDemoWorldPrices } from "../prisma/world-prices";
 import { applyEntitySlugs, applyReadableSlugs } from "../prisma/readable-slugs";
 import { applyProducers } from "../prisma/producers";
+import { applyGoodsTree } from "../prisma/goods-tree";
 import { applyDemoContent, applyDemoExtras, applyDemoLots, applyDemoTerms, dictionaryFaq } from "../prisma/demo-extras";
 
 const db = new PrismaClient();
@@ -36,6 +39,9 @@ async function main() {
   if (volumes) console.log(`Unit volumes filled for ${volumes} demo products`);
   const capacity = await applyDemoCapacity(db);
   if (capacity) console.log(`HS codes and capacity filled for ${capacity} products`);
+  // The full tree of goods (sections → groups → goods): only when prisma/data/goods changed.
+  const goods = await applyGoodsTree(db);
+  if (goods) console.log(`Goods tree: ${goods.categories} categories, ${goods.moved} products filed under their goods`);
   const slugs = await applyReadableSlugs(db);
   if (slugs) console.log(`Readable URLs (transliterated Russian names) for ${slugs} products, old URLs redirect with 301`);
   const entities = await applyEntitySlugs(db);
@@ -43,6 +49,8 @@ async function main() {
   // Producer directory (unclaimed company pages from public data): only when prisma/data/producers.jsonl.gz changed.
   const producers = await applyProducers(db);
   if (producers) console.log(`Producer directory: ${producers.added} added, ${producers.updated} refreshed`);
+  const texts = await applyProductTexts(db);
+  if (texts) console.log(`Product descriptions written or updated: ${texts}`);
   const stats = await applyStatbaseSnapshot(db);
   if (stats) console.log(`Export statistics snapshot loaded: ${stats} groups`);
   const fx = await refreshFx(db).catch((e) => ({ ok: false, error: String(e) }));
@@ -60,6 +68,9 @@ async function main() {
   // Import tariffs (WITS): every missing territory, within 20 minutes of the build; the daily cron refreshes and finishes the rest.
   const tariffs = await loadDueTariffs(db, Infinity, {}, 20 * 60_000).catch((e) => [{ error: String(e) }]);
   console.log("Import tariffs:", JSON.stringify(tariffs));
+  // Official EU, UK and US tariffs for the products' HS codes (anti-dumping, additional duties, preferences); the daily cron finishes the rest.
+  const measures = await loadDueMeasures(db, 5 * 60_000).catch((e) => ({ error: String(e) }));
+  console.log("Official tariffs:", JSON.stringify(measures));
   const admins = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[,\s]+/).filter(Boolean);
   if (admins.length) {
     const r = await db.user.updateMany({ where: { email: { in: admins } }, data: { isAdmin: true } });

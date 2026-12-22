@@ -1,0 +1,142 @@
+# chemicals|🧪
+## Полимеры первичные|Primary polymers|初级形态聚合物|Primärpolymere|Polímeros primarios|Polimeri primari|Polymères primaires|Birincil polimerler|البوليمرات الأولية|Polímeros primários
+390110||Полиэтилен высокого давления (ПВД, LDPE, LLDPE)|LDPE and LLDPE|低密度聚乙烯(LDPE、LLDPE)|LDPE und LLDPE|Polietileno de baja densidad (LDPE, LLDPE)|Polietilene a bassa densità (LDPE, LLDPE)|Polyéthylène basse densité (LDPE, LLDPE)|Alçak yoğunluklu polietilen (LDPE, LLDPE)|بولي إيثيلين منخفض الكثافة (LDPE, LLDPE)|Polietileno de baixa densidade (LDPE, LLDPE)
+390120||Полиэтилен низкого давления (ПНД, HDPE)|HDPE|高密度聚乙烯(HDPE)|HDPE|Polietileno de alta densidad (HDPE)|Polietilene ad alta densità (HDPE)|Polyéthylène haute densité (HDPE)|Yüksek yoğunluklu polietilen (HDPE)|بولي إيثيلين عالي الكثافة (HDPE)|Polietileno de alta densidade (HDPE)
+390210||Полипропилен (ПП)|Polypropylene (PP)|聚丙烯(PP)|Polypropylen (PP)|Polipropileno (PP)|Polipropilene (PP)|Polypropylène (PP)|Polipropilen (PP)|بولي بروبيلين (PP)|Polipropileno (PP)
+390410||Поливинилхлорид (ПВХ)|Polyvinyl chloride (PVC)|聚氯乙烯(PVC)|Polyvinylchlorid (PVC)|Policloruro de vinilo (PVC)|Polivinilcloruro (PVC)|Polychlorure de vinyle (PVC)|Polivinil klorür (PVC)|بولي فينيل كلوريد (PVC)|Policloreto de vinila (PVC)
+390319||Полистирол (ПСОН, УПС, GPPS, HIPS)|Polystyrene (GPPS, HIPS)|聚苯乙烯(GPPS、HIPS)|Polystyrol (GPPS, HIPS)|Poliestireno (GPPS, HIPS)|Polistirene (GPPS, HIPS)|Polystyrène (GPPS, HIPS)|Polistiren (GPPS, HIPS)|بوليسترين (GPPS, HIPS)|Poliestireno (GPPS, HIPS)
+390311||Полистирол вспенивающийся (EPS)|Expandable polystyrene (EPS)|可发性聚苯乙烯(EPS)|Expandierbares Polystyrol (EPS)|Poliestireno expandible (EPS)|Polistirene espandibile (EPS)|Polystyrène expansible (EPS)|Genleşebilir polistiren (EPS)|بوليسترين قابل للتمدد (EPS)|Poliestireno expansível (EPS)
+390330||АБС-пластик (ABS)|ABS resin|ABS树脂|ABS-Kunststoff|Resina ABS|Resina ABS|Résine ABS|ABS reçine|راتنج ABS|Resina ABS
+390761||ПЭТ-гранулят (PET)|PET resin|聚酯切片(PET)|PET-Granulat|Resina PET|Granulo PET|Résine PET|PET granül|راتنج PET|Resina PET
+390810||Полиамид (PA6, PA66)|Polyamide (PA6, PA66)|聚酰胺(PA6、PA66)|Polyamid (PA6, PA66)|Poliamida (PA6, PA66)|Poliammide (PA6, PA66)|Polyamide (PA6, PA66)|Poliamid (PA6, PA66)|بولي أميد (PA6, PA66)|Poliamida (PA6, PA66)
+390740||Поликарбонат (PC)|Polycarbonate (PC)|聚碳酸酯(PC)|Polycarbonat (PC)|Policarbonato (PC)|Policarbonato (PC)|Polycarbonate (PC)|Polikarbonat (PC)|بولي كربونات (PC)|Policarbonato (PC)
+390710||Полиацеталь (POM)|Polyacetal (POM)|聚甲醛(POM)|Polyacetal (POM)|Poliacetal (POM)|Poliacetale (POM)|Polyacétal (POM)|Poliasetal (POM)|بولي أسيتال (POM)|Poliacetal (POM)
+390130||Сэвилен (EVA)|Ethylene-vinyl acetate (EVA)|乙烯-醋酸乙烯共聚物(EVA)|Ethylen-Vinylacetat (EVA)|Etileno-acetato de vinilo (EVA)|Etilene vinil acetato (EVA)|Éthylène-acétate de vinyle (EVA)|Etilen vinil asetat (EVA)|إيثيلين فينيل أسيتات (EVA)|Etileno-acetato de vinila (EVA)
+390610||Полиметилметакрилат (PMMA)|PMMA (acrylic resin)|聚甲基丙烯酸甲酯(PMMA)|PMMA (Acrylharz)|PMMA (resina acrílica)|PMMA (resina acrilica)|PMMA (résine acrylique)|PMMA (akrilik reçine)|بولي ميثيل ميثاكريلات (PMMA)|PMMA (resina acrílica)
+390461||Фторопласт (PTFE)|PTFE|聚四氟乙烯(PTFE)|PTFE|PTFE|PTFE|PTFE|PTFE|بولي تترافلوروإيثيلين (PTFE)|PTFE
+390690||Полимеры суперабсорбирующие и акриловые|Superabsorbent and acrylic polymers|高吸水性及丙烯酸聚合物|Superabsorber und Acrylpolymere|Polímeros superabsorbentes y acrílicos|Polimeri superassorbenti e acrilici|Polymères superabsorbants et acryliques|Süper emici ve akrilik polimerler|بوليمرات فائقة الامتصاص وأكريلية|Polímeros superabsorventes e acrílicos
+320649||Мастербатчи и компаунды|Masterbatches and compounds|色母粒及改性料|Masterbatches und Compounds|Masterbatches y compuestos|Masterbatch e compound|Mélanges-maîtres et compounds|Masterbatch ve kompaundlar|ماسترباتش ومركبات|Masterbatches e compostos
+## Полуфабрикаты из пластмасс|Semi-finished plastics|塑料半成品|Kunststoffhalbzeuge|Semielaborados de plástico|Semilavorati plastici|Demi-produits plastiques|Plastik yarı mamuller|منتجات بلاستيكية نصف مصنعة|Semiacabados plásticos
+392010||Плёнка полиэтиленовая|Polyethylene film|聚乙烯薄膜|Polyethylenfolie|Película de polietileno|Film di polietilene|Film polyéthylène|Polietilen film|غشاء بولي إيثيلين|Filme de polietileno
+392020||Плёнка БОПП и CPP|BOPP and CPP film|BOPP及CPP薄膜|BOPP- und CPP-Folie|Película BOPP y CPP|Film BOPP e CPP|Film BOPP et CPP|BOPP ve CPP film|أغشية BOPP وCPP|Filme BOPP e CPP
+392062||Плёнка ПЭТ|PET film|PET薄膜|PET-Folie|Película PET|Film PET|Film PET|PET film|غشاء PET|Filme PET
+392049||Плёнка и лист ПВХ|PVC film and sheet|PVC薄膜及板材|PVC-Folien und -Platten|Película y lámina de PVC|Film e lastre in PVC|Films et plaques PVC|PVC film ve levha|أغشية وألواح PVC|Filme e chapa de PVC
+392051|m2|Оргстекло листовое|Acrylic sheet|亚克力板|Acrylglasplatten|Láminas acrílicas|Lastre acriliche|Plaques acryliques|Akrilik levha|ألواح أكريليك|Chapa acrílica
+392061|m2|Поликарбонат листовой|Polycarbonate sheet|聚碳酸酯板|Polycarbonatplatten|Láminas de policarbonato|Lastre in policarbonato|Plaques en polycarbonate|Polikarbonat levha|ألواح بولي كربونات|Chapa de policarbonato
+392190||Листы, стержни и блоки из инженерных пластиков|Engineering plastic sheets, rods and blocks|工程塑料板、棒及块|Platten, Stäbe und Blöcke aus technischen Kunststoffen|Placas, barras y bloques de plásticos técnicos|Lastre, barre e blocchi in tecnopolimeri|Plaques, barres et blocs en plastiques techniques|Mühendislik plastiği levha, çubuk ve blok|ألواح وقضبان وكتل من البلاستيك الهندسي|Chapas, barras e blocos de plásticos de engenharia
+391723|m|Трубы пластиковые|Plastic pipes|塑料管|Kunststoffrohre|Tubos de plástico|Tubi in plastica|Tubes en plastique|Plastik boru|أنابيب بلاستيكية|Tubos plásticos
+391620|m|Профиль ПВХ|PVC profiles|PVC型材|PVC-Profile|Perfiles de PVC|Profili in PVC|Profilés en PVC|PVC profil|مقاطع PVC|Perfis de PVC
+392113|m3|Пенополиуретан|Polyurethane foam|聚氨酯泡沫|Polyurethanschaum|Espuma de poliuretano|Schiuma poliuretanica|Mousse de polyuréthane|Poliüretan köpük|رغوة بولي يوريثان|Espuma de poliuretano
+391910||Ленты клейкие и самоклеящаяся плёнка|Adhesive tapes and self-adhesive film|胶带及自粘膜|Klebebänder und Selbstklebefolien|Cintas adhesivas y láminas autoadhesivas|Nastri adesivi e film autoadesivi|Rubans adhésifs et films autocollants|Yapışkan bant ve kendinden yapışkanlı film|أشرطة لاصقة وأغشية ذاتية اللصق|Fitas adesivas e filmes autoadesivos
+## Смолы, клеи, полиуретановое сырьё|Resins, adhesives and polyurethane raw materials|树脂、胶粘剂及聚氨酯原料|Harze, Klebstoffe und PU-Rohstoffe|Resinas, adhesivos y materias primas de poliuretano|Resine, adesivi e materie prime poliuretaniche|Résines, adhésifs et matières premières PU|Reçineler, yapıştırıcılar ve PU hammaddeleri|الراتنجات والمواد اللاصقة وخامات البولي يوريثان|Resinas, adesivos e matérias-primas de PU
+390730||Смолы эпоксидные|Epoxy resins|环氧树脂|Epoxidharze|Resinas epoxi|Resine epossidiche|Résines époxy|Epoksi reçineler|راتنجات الإيبوكسي|Resinas epóxi
+390791||Смолы полиэфирные ненасыщенные|Unsaturated polyester resins|不饱和聚酯树脂|Ungesättigte Polyesterharze|Resinas de poliéster insaturado|Resine poliestere insature|Résines polyester insaturées|Doymamış polyester reçineler|راتنجات بوليستر غير مشبعة|Resinas de poliéster insaturado
+390940||Смолы фенолформальдегидные|Phenolic resins|酚醛树脂|Phenolharze|Resinas fenólicas|Resine fenoliche|Résines phénoliques|Fenolik reçineler|راتنجات فينولية|Resinas fenólicas
+390910||Смолы карбамидо- и меламиноформальдегидные|Urea and melamine resins|脲醛及三聚氰胺树脂|Harnstoff- und Melaminharze|Resinas de urea y melamina|Resine ureiche e melamminiche|Résines urée et mélamine|Üre ve melamin reçineleri|راتنجات اليوريا والميلامين|Resinas ureicas e melamínicas
+390729||Полиолы (полиэфиры простые)|Polyether polyols|聚醚多元醇|Polyetherpolyole|Polioles poliéter|Polioli polietere|Polyols polyéther|Polieter polioller|بوليولات البولي إيثر|Polióis poliéter
+292910||Изоцианаты (MDI, TDI)|Isocyanates (MDI, TDI)|异氰酸酯(MDI、TDI)|Isocyanate (MDI, TDI)|Isocianatos (MDI, TDI)|Isocianati (MDI, TDI)|Isocyanates (MDI, TDI)|İzosiyanatlar (MDI, TDI)|إيزوسيانات (MDI, TDI)|Isocianatos (MDI, TDI)
+390529||Дисперсии поливинилацетатные и редиспергируемые порошки|PVA dispersions and redispersible powders|聚醋酸乙烯乳液及可再分散乳胶粉|PVAc-Dispersionen und Dispersionspulver|Dispersiones de PVA y polvos redispersables|Dispersioni viniliche e polveri ridisperdibili|Dispersions vinyliques et poudres redispersables|PVA dispersiyon ve yeniden dağılabilir tozlar|مشتتات البولي فينيل ومساحيق قابلة للتشتت|Dispersões vinílicas e pós redispersíveis
+3506||Клеи промышленные|Industrial adhesives|工业胶粘剂|Industrieklebstoffe|Adhesivos industriales|Adesivi industriali|Adhésifs industriels|Endüstriyel yapıştırıcılar|مواد لاصقة صناعية|Adesivos industriais
+3806||Канифоль и скипидар|Rosin and turpentine|松香及松节油|Kolophonium und Terpentin|Colofonia y trementina|Colofonia e trementina|Colophane et térébenthine|Reçine (kolofan) ve terebentin|قلفونية وتربنتين|Breu e terebintina
+## Кислоты, щёлочи, соли|Acids, alkalis and salts|酸、碱及盐类|Säuren, Laugen und Salze|Ácidos, álcalis y sales|Acidi, alcali e sali|Acides, alcalis et sels|Asitler, alkaliler ve tuzlar|الأحماض والقلويات والأملاح|Ácidos, álcalis e sais
+280700||Кислота серная|Sulphuric acid|硫酸|Schwefelsäure|Ácido sulfúrico|Acido solforico|Acide sulfurique|Sülfürik asit|حمض الكبريتيك|Ácido sulfúrico
+280610||Кислота соляная|Hydrochloric acid|盐酸|Salzsäure|Ácido clorhídrico|Acido cloridrico|Acide chlorhydrique|Hidroklorik asit|حمض الهيدروكلوريك|Ácido clorídrico
+280800||Кислота азотная|Nitric acid|硝酸|Salpetersäure|Ácido nítrico|Acido nitrico|Acide nitrique|Nitrik asit|حمض النيتريك|Ácido nítrico
+280920||Кислота ортофосфорная|Phosphoric acid|磷酸|Phosphorsäure|Ácido fosfórico|Acido fosforico|Acide phosphorique|Fosforik asit|حمض الفوسفوريك|Ácido fosfórico
+281511||Сода каустическая|Caustic soda|烧碱|Ätznatron|Sosa cáustica|Soda caustica|Soude caustique|Kostik soda|صودا كاوية|Soda cáustica
+283620||Сода кальцинированная|Soda ash|纯碱|Soda (Natriumcarbonat)|Carbonato de sodio|Carbonato di sodio|Carbonate de soude|Soda külü|رماد الصودا|Barrilha
+283630||Сода пищевая и техническая (бикарбонат)|Sodium bicarbonate|碳酸氢钠|Natriumhydrogencarbonat|Bicarbonato de sodio|Bicarbonato di sodio|Bicarbonate de sodium|Sodyum bikarbonat|بيكربونات الصوديوم|Bicarbonato de sódio
+282720||Кальций хлористый|Calcium chloride|氯化钙|Calciumchlorid|Cloruro de calcio|Cloruro di calcio|Chlorure de calcium|Kalsiyum klorür|كلوريد الكالسيوم|Cloreto de cálcio
+283311||Сульфат натрия|Sodium sulphate|硫酸钠|Natriumsulfat|Sulfato de sodio|Solfato di sodio|Sulfate de sodium|Sodyum sülfat|كبريتات الصوديوم|Sulfato de sódio
+283322||Сульфат алюминия и коагулянты|Aluminium sulphate and coagulants|硫酸铝及混凝剂|Aluminiumsulfat und Flockungsmittel|Sulfato de aluminio y coagulantes|Solfato di alluminio e coagulanti|Sulfate d'aluminium et coagulants|Alüminyum sülfat ve koagülantlar|كبريتات الألومنيوم ومخثرات|Sulfato de alumínio e coagulantes
+283650||Карбонат кальция осаждённый|Precipitated calcium carbonate|沉淀碳酸钙|Gefälltes Calciumcarbonat|Carbonato de calcio precipitado|Carbonato di calcio precipitato|Carbonate de calcium précipité|Çöktürülmüş kalsiyum karbonat|كربونات كالسيوم مترسبة|Carbonato de cálcio precipitado
+283691||Карбонат лития|Lithium carbonate|碳酸锂|Lithiumcarbonat|Carbonato de litio|Carbonato di litio|Carbonate de lithium|Lityum karbonat|كربونات الليثيوم|Carbonato de lítio
+284700||Перекись водорода|Hydrogen peroxide|过氧化氢|Wasserstoffperoxid|Peróxido de hidrógeno|Perossido di idrogeno|Peroxyde d'hydrogène|Hidrojen peroksit|بيروكسيد الهيدروجين|Peróxido de hidrogênio
+283911||Силикат натрия (жидкое стекло)|Sodium silicate|硅酸钠(水玻璃)|Natriumsilikat (Wasserglas)|Silicato de sodio|Silicato di sodio|Silicate de sodium|Sodyum silikat|سيليكات الصوديوم|Silicato de sódio
+284910||Карбид кальция|Calcium carbide|电石|Calciumcarbid|Carburo de calcio|Carburo di calcio|Carbure de calcium|Kalsiyum karbür|كربيد الكالسيوم|Carbeto de cálcio
+284920||Карбид кремния|Silicon carbide|碳化硅|Siliziumcarbid|Carburo de silicio|Carburo di silicio|Carbure de silicium|Silisyum karbür|كربيد السيليكون|Carbeto de silício
+281700||Белила цинковые (оксид цинка)|Zinc oxide|氧化锌|Zinkoxid|Óxido de zinc|Ossido di zinco|Oxyde de zinc|Çinko oksit|أكسيد الزنك|Óxido de zinco
+281910||Соединения хрома|Chromium compounds|铬化合物|Chromverbindungen|Compuestos de cromo|Composti del cromo|Composés du chrome|Krom bileşikleri|مركبات الكروم|Compostos de cromo
+## Органический синтез и растворители|Organic chemicals and solvents|有机化工及溶剂|Organische Chemikalien und Lösemittel|Químicos orgánicos y disolventes|Chimica organica e solventi|Produits organiques et solvants|Organik kimyasallar ve çözücüler|الكيماويات العضوية والمذيبات|Químicos orgânicos e solventes
+290121||Этилен, пропилен, бутадиен|Ethylene, propylene and butadiene|乙烯、丙烯及丁二烯|Ethylen, Propylen und Butadien|Etileno, propileno y butadieno|Etilene, propilene e butadiene|Éthylène, propylène et butadiène|Etilen, propilen ve bütadien|إيثيلين وبروبيلين وبيوتادايين|Eteno, propeno e butadieno
+290220||Бензол, толуол, ксилол|Benzene, toluene and xylenes|苯、甲苯及二甲苯|Benzol, Toluol und Xylole|Benceno, tolueno y xilenos|Benzene, toluene e xileni|Benzène, toluène et xylènes|Benzen, toluen ve ksilenler|بنزين عطري وتولوين وزيلين|Benzeno, tolueno e xilenos
+290250||Стирол|Styrene|苯乙烯|Styrol|Estireno|Stirene|Styrène|Stiren|ستايرين|Estireno
+290511||Метанол|Methanol|甲醇|Methanol|Metanol|Metanolo|Méthanol|Metanol|ميثانول|Metanol
+290512||Спирты изопропиловый и бутиловый|Isopropyl and butyl alcohols|异丙醇及丁醇|Isopropyl- und Butylalkohol|Alcoholes isopropílico y butílico|Alcoli isopropilico e butilico|Alcools isopropylique et butylique|İzopropil ve bütil alkol|كحول أيزوبروبيل وبيوتيل|Álcoois isopropílico e butílico
+290531||Гликоли (МЭГ, ДЭГ, пропиленгликоль)|Glycols (MEG, DEG, MPG)|乙二醇、二甘醇及丙二醇|Glykole (MEG, DEG, MPG)|Glicoles (MEG, DEG, MPG)|Glicoli (MEG, DEG, MPG)|Glycols (MEG, DEG, MPG)|Glikoller (MEG, DEG, MPG)|جلايكولات (MEG, DEG, MPG)|Glicóis (MEG, DEG, MPG)
+290545||Глицерин|Glycerine|甘油|Glycerin|Glicerina|Glicerina|Glycérine|Gliserin|جلسرين|Glicerina
+290711||Фенол|Phenol|苯酚|Phenol|Fenol|Fenolo|Phénol|Fenol|فينول|Fenol
+290315||Дихлорэтан, винилхлорид и хлорорганика|EDC, vinyl chloride and chlorinated organics|二氯乙烷、氯乙烯及氯代有机物|EDC, Vinylchlorid und Chlororganika|EDC, cloruro de vinilo y organoclorados|EDC, cloruro di vinile e organoclorurati|EDC, chlorure de vinyle et organochlorés|EDC, vinil klorür ve klorlu organikler|EDC وكلوريد الفينيل ومركبات كلورية|EDC, cloreto de vinila e organoclorados
+291411||Ацетон и кетоны|Acetone and ketones|丙酮及酮类|Aceton und Ketone|Acetona y cetonas|Acetone e chetoni|Acétone et cétones|Aseton ve ketonlar|أسيتون وكيتونات|Acetona e cetonas
+291521||Кислота уксусная|Acetic acid|乙酸|Essigsäure|Ácido acético|Acido acetico|Acide acétique|Asetik asit|حمض الأسيتيك|Ácido acético
+291531||Эфиры уксусной кислоты (этил- и бутилацетат)|Ethyl and butyl acetate|乙酸乙酯及乙酸丁酯|Ethyl- und Butylacetat|Acetato de etilo y de butilo|Acetato di etile e di butile|Acétate d'éthyle et de butyle|Etil ve bütil asetat|أسيتات الإيثيل والبيوتيل|Acetato de etila e de butila
+291570||Стеариновая кислота и стеараты|Stearic acid and stearates|硬脂酸及硬脂酸盐|Stearinsäure und Stearate|Ácido esteárico y estearatos|Acido stearico e stearati|Acide stéarique et stéarates|Stearik asit ve stearatlar|حمض الستياريك والستيارات|Ácido esteárico e estearatos
+291736||Терефталевая кислота (PTA)|Purified terephthalic acid (PTA)|精对苯二甲酸(PTA)|Terephthalsäure (PTA)|Ácido tereftálico (PTA)|Acido tereftalico (PTA)|Acide téréphtalique (PTA)|Tereftalik asit (PTA)|حمض التيريفثاليك (PTA)|Ácido tereftálico (PTA)
+291735||Фталевый ангидрид и пластификаторы|Phthalic anhydride and plasticizers|苯酐及增塑剂|Phthalsäureanhydrid und Weichmacher|Anhídrido ftálico y plastificantes|Anidride ftalica e plastificanti|Anhydride phtalique et plastifiants|Ftalik anhidrit ve plastifiyanlar|أنهيدريد الفثاليك وملدنات|Anidrido ftálico e plastificantes
+293371||Капролактам|Caprolactam|己内酰胺|Caprolactam|Caprolactama|Caprolattame|Caprolactame|Kaprolaktam|كابرولاكتام|Caprolactama
+293361||Меламин|Melamine|三聚氰胺|Melamin|Melamina|Melammina|Mélamine|Melamin|ميلامين|Melamina
+292610||Акрилонитрил|Acrylonitrile|丙烯腈|Acrylnitril|Acrilonitrilo|Acrilonitrile|Acrylonitrile|Akrilonitril|أكريلونيتريل|Acrilonitrila
+291211||Формалин|Formaldehyde (formalin)|甲醛(福尔马林)|Formaldehyd (Formalin)|Formaldehído (formalina)|Formaldeide (formalina)|Formaldéhyde (formol)|Formaldehit (formalin)|فورمالدهيد (فورمالين)|Formaldeído (formol)
+## Удобрения и агрохимия|Fertilizers and agrochemicals|化肥及农药|Düngemittel und Agrochemie|Fertilizantes y agroquímicos|Fertilizzanti e agrochimici|Engrais et produits phytosanitaires|Gübre ve zirai kimyasallar|الأسمدة والكيماويات الزراعية|Fertilizantes e agroquímicos
+310210||Карбамид|Urea|尿素|Harnstoff|Urea|Urea|Urée|Üre|يوريا|Ureia
+310230||Аммиачная селитра|Ammonium nitrate|硝酸铵|Ammoniumnitrat|Nitrato de amonio|Nitrato di ammonio|Nitrate d'ammonium|Amonyum nitrat|نترات الأمونيوم|Nitrato de amônio
+310280||КАС (карбамидо-аммиачная смесь)|UAN solution|尿素硝铵溶液(UAN)|AHL (UAN-Lösung)|Solución UAN|Soluzione UAN|Solution azotée (UAN)|UAN çözeltisi|محلول UAN|Solução UAN
+310221||Сульфат аммония|Ammonium sulphate|硫酸铵|Ammoniumsulfat|Sulfato de amonio|Solfato di ammonio|Sulfate d'ammonium|Amonyum sülfat|كبريتات الأمونيوم|Sulfato de amônio
+281410||Аммиак|Ammonia|液氨|Ammoniak|Amoníaco|Ammoniaca|Ammoniac|Amonyak|أمونيا|Amônia
+310540||Аммофос (MAP)|Monoammonium phosphate (MAP)|磷酸一铵(MAP)|Monoammoniumphosphat (MAP)|Fosfato monoamónico (MAP)|Fosfato monoammonico (MAP)|Phosphate monoammonique (MAP)|Monoamonyum fosfat (MAP)|فوسفات أحادي الأمونيوم (MAP)|Fosfato monoamônico (MAP)
+310530||Диаммофос (DAP)|Diammonium phosphate (DAP)|磷酸二铵(DAP)|Diammoniumphosphat (DAP)|Fosfato diamónico (DAP)|Fosfato diammonico (DAP)|Phosphate diammonique (DAP)|Diamonyum fosfat (DAP)|فوسفات ثنائي الأمونيوم (DAP)|Fosfato diamônico (DAP)
+310520||Удобрения NPK|NPK fertilizers|NPK复合肥|NPK-Dünger|Fertilizantes NPK|Fertilizzanti NPK|Engrais NPK|NPK gübreler|أسمدة NPK|Fertilizantes NPK
+310311||Суперфосфат|Superphosphate|过磷酸钙|Superphosphat|Superfosfato|Perfosfato|Superphosphate|Süper fosfat|سوبر فوسفات|Superfosfato
+310420||Калий хлористый|Potassium chloride|氯化钾|Kaliumchlorid|Cloruro de potasio|Cloruro di potassio|Chlorure de potassium|Potasyum klorür|كلوريد البوتاسيوم|Cloreto de potássio
+310430||Сульфат калия|Potassium sulphate|硫酸钾|Kaliumsulfat|Sulfato de potasio|Solfato di potassio|Sulfate de potassium|Potasyum sülfat|كبريتات البوتاسيوم|Sulfato de potássio
+3808||Средства защиты растений|Crop protection products|植物保护产品|Pflanzenschutzmittel|Productos fitosanitarios|Prodotti fitosanitari|Produits phytopharmaceutiques|Bitki koruma ürünleri|منتجات وقاية النباتات|Defensivos agrícolas
+310100||Удобрения органические|Organic fertilizers|有机肥料|Organische Dünger|Fertilizantes orgánicos|Fertilizzanti organici|Engrais organiques|Organik gübreler|أسمدة عضوية|Fertilizantes orgânicos
+## Пигменты, краски, поверхностно-активные вещества|Pigments, paints and surfactants|颜料、涂料及表面活性剂|Pigmente, Farben und Tenside|Pigmentos, pinturas y tensioactivos|Pigmenti, vernici e tensioattivi|Pigments, peintures et tensioactifs|Pigment, boya ve yüzey aktif maddeler|الأصباغ والدهانات والمواد الخافضة للتوتر|Pigmentos, tintas e tensoativos
+320611||Диоксид титана|Titanium dioxide|钛白粉|Titandioxid|Dióxido de titanio|Biossido di titanio|Dioxyde de titane|Titanyum dioksit|ثاني أكسيد التيتانيوم|Dióxido de titânio
+282110||Пигменты железоокисные|Iron oxide pigments|氧化铁颜料|Eisenoxidpigmente|Pigmentos de óxido de hierro|Pigmenti di ossido di ferro|Pigments d'oxyde de fer|Demir oksit pigmentleri|أصباغ أكسيد الحديد|Pigmentos de óxido de ferro
+3204||Красители органические|Organic dyes|有机染料|Organische Farbstoffe|Colorantes orgánicos|Coloranti organici|Colorants organiques|Organik boyar maddeler|أصباغ عضوية|Corantes orgânicos
+3208||Лаки и краски промышленные|Industrial paints and varnishes|工业油漆及清漆|Industrielacke und -farben|Pinturas y barnices industriales|Vernici e pitture industriali|Peintures et vernis industriels|Endüstriyel boya ve vernikler|دهانات وورنيشات صناعية|Tintas e vernizes industriais
+390799||Краски порошковые|Powder coatings|粉末涂料|Pulverlacke|Pinturas en polvo|Vernici in polvere|Peintures en poudre|Toz boya|دهانات مسحوقية|Tintas em pó
+3215||Краски полиграфические|Printing inks|印刷油墨|Druckfarben|Tintas de impresión|Inchiostri da stampa|Encres d'imprimerie|Matbaa mürekkepleri|أحبار الطباعة|Tintas de impressão
+340231||ПАВ (ЛАБСК, SLES)|Surfactants (LABSA, SLES)|表面活性剂(LABSA、SLES)|Tenside (LABSA, SLES)|Tensioactivos (LABSA, SLES)|Tensioattivi (LABSA, SLES)|Tensioactifs (LABSA, SLES)|Yüzey aktif maddeler (LABSA, SLES)|مواد خافضة للتوتر (LABSA, SLES)|Tensoativos (LABSA, SLES)
+391231||Эфиры целлюлозы (КМЦ, ГПМЦ)|Cellulose ethers (CMC, HPMC)|纤维素醚(CMC、HPMC)|Celluloseether (CMC, HPMC)|Éteres de celulosa (CMC, HPMC)|Eteri di cellulosa (CMC, HPMC)|Éthers de cellulose (CMC, HPMC)|Selüloz eterleri (CMC, HPMC)|إيثرات السليلوز (CMC, HPMC)|Éteres de celulose (CMC, HPMC)
+## Газы, катализаторы, специальная химия|Gases, catalysts and speciality chemicals|气体、催化剂及专用化学品|Gase, Katalysatoren und Spezialchemie|Gases, catalizadores y químicos especiales|Gas, catalizzatori e chimica speciale|Gaz, catalyseurs et chimie de spécialité|Gazlar, katalizörler ve özel kimyasallar|الغازات والمحفزات والكيماويات المتخصصة|Gases, catalisadores e especialidades químicas
+2804|m3|Газы технические (кислород, азот, аргон, водород)|Industrial gases (oxygen, nitrogen, argon, hydrogen)|工业气体(氧、氮、氩、氢)|Technische Gase (Sauerstoff, Stickstoff, Argon, Wasserstoff)|Gases industriales (oxígeno, nitrógeno, argón, hidrógeno)|Gas tecnici (ossigeno, azoto, argon, idrogeno)|Gaz industriels (oxygène, azote, argon, hydrogène)|Endüstriyel gazlar (oksijen, azot, argon, hidrojen)|غازات صناعية (أكسجين، نيتروجين، أرجون، هيدروجين)|Gases industriais (oxigênio, nitrogênio, argônio, hidrogênio)
+281121||Углекислота (CO₂)|Carbon dioxide (CO₂)|二氧化碳(CO₂)|Kohlendioxid (CO₂)|Dióxido de carbono (CO₂)|Anidride carbonica (CO₂)|Dioxyde de carbone (CO₂)|Karbondioksit (CO₂)|ثاني أكسيد الكربون (CO₂)|Dióxido de carbono (CO₂)
+381519||Катализаторы|Catalysts|催化剂|Katalysatoren|Catalizadores|Catalizzatori|Catalyseurs|Katalizörler|محفزات|Catalisadores
+380210||Уголь активированный|Activated carbon|活性炭|Aktivkohle|Carbón activado|Carbone attivo|Charbon actif|Aktif karbon|كربون منشط|Carvão ativado
+391400||Смолы ионообменные|Ion-exchange resins|离子交换树脂|Ionenaustauscherharze|Resinas de intercambio iónico|Resine a scambio ionico|Résines échangeuses d'ions|İyon değiştirici reçineler|راتنجات التبادل الأيوني|Resinas de troca iônica
+381121||Присадки к маслам и топливам|Lubricant and fuel additives|润滑油及燃料添加剂|Schmierstoff- und Kraftstoffadditive|Aditivos para lubricantes y combustibles|Additivi per lubrificanti e carburanti|Additifs pour lubrifiants et carburants|Yağ ve yakıt katkıları|إضافات الزيوت والوقود|Aditivos para lubrificantes e combustíveis
+382440||Добавки для бетона|Concrete admixtures|混凝土外加剂|Betonzusatzmittel|Aditivos para hormigón|Additivi per calcestruzzo|Adjuvants pour béton|Beton katkıları|إضافات الخرسانة|Aditivos para concreto
+3801||Электроды графитированные и углеродные материалы|Graphite electrodes and carbon materials|石墨电极及碳素材料|Graphitelektroden und Kohlenstoffmaterialien|Electrodos de grafito y materiales de carbono|Elettrodi di grafite e materiali carboniosi|Électrodes en graphite et matériaux carbonés|Grafit elektrot ve karbon malzemeler|أقطاب الجرافيت ومواد كربونية|Eletrodos de grafite e materiais de carbono
+2941|kg|Субстанции фармацевтические|Pharmaceutical ingredients (API)|原料药(API)|Pharmawirkstoffe (API)|Principios activos farmacéuticos|Principi attivi farmaceutici|Principes actifs pharmaceutiques|İlaç etken maddeleri|مواد فعالة دوائية|Insumos farmacêuticos ativos
+# energy|🛢️
+## Нефть и моторное топливо|Crude oil and motor fuels|原油及车用燃料|Rohöl und Kraftstoffe|Petróleo y combustibles|Petrolio e carburanti|Pétrole brut et carburants|Ham petrol ve motor yakıtları|النفط الخام ووقود المحركات|Petróleo e combustíveis
+270900||Нефть сырая и конденсат|Crude oil and condensate|原油及凝析油|Rohöl und Kondensat|Petróleo crudo y condensado|Petrolio greggio e condensato|Pétrole brut et condensat|Ham petrol ve kondensat|نفط خام ومكثفات|Petróleo bruto e condensado
+271019||Топливо дизельное|Diesel fuel|柴油|Dieselkraftstoff|Gasóleo|Gasolio|Gazole|Motorin|وقود الديزل|Óleo diesel
+271012||Бензин автомобильный|Motor gasoline|车用汽油|Ottokraftstoff|Gasolina|Benzina|Essence|Benzin|بنزين السيارات|Gasolina
+2710||Авиакеросин|Jet fuel|航空煤油|Flugkerosin|Combustible de aviación|Carburante per aviazione|Carburéacteur|Jet yakıtı|وقود الطائرات|Querosene de aviação
+2710||Мазут и судовое топливо|Fuel oil and bunker fuel|燃料油及船用燃料|Heizöl und Schiffskraftstoff|Fueloil y combustible marino|Olio combustibile e bunker|Fioul et soutes marines|Fuel oil ve gemi yakıtı|زيت الوقود ووقود السفن|Óleo combustível e bunker
+382600||Биодизель|Biodiesel|生物柴油|Biodiesel|Biodiésel|Biodiesel|Biodiesel|Biyodizel|وقود الديزل الحيوي|Biodiesel
+## Газ|Gas|燃气|Gas|Gas|Gas|Gaz|Gaz|الغاز|Gás
+271112||СУГ (пропан-бутан)|LPG (propane-butane)|液化石油气(LPG)|Flüssiggas (LPG)|GLP (propano-butano)|GPL (propano-butano)|GPL (propane-butane)|LPG (propan-bütan)|غاز البترول المسال (LPG)|GLP (propano-butano)
+271111||СПГ|LNG|液化天然气(LNG)|Flüssigerdgas (LNG)|GNL|GNL|GNL|LNG|الغاز الطبيعي المسال (LNG)|GNL
+271121|m3|Газ природный|Natural gas|天然气|Erdgas|Gas natural|Gas naturale|Gaz naturel|Doğal gaz|غاز طبيعي|Gás natural
+## Уголь и кокс|Coal and coke|煤炭及焦炭|Kohle und Koks|Carbón y coque|Carbone e coke|Charbon et coke|Kömür ve kok|الفحم والكوك|Carvão e coque
+2701||Уголь энергетический|Thermal coal|动力煤|Kesselkohle|Carbón térmico|Carbone termico|Charbon vapeur|Termal kömür|فحم حراري|Carvão térmico
+270112||Уголь коксующийся|Coking coal|炼焦煤|Kokskohle|Carbón coquizable|Carbone da coke|Charbon à coke|Koklaşabilir kömür|فحم الكوك|Carvão metalúrgico
+270111||Антрацит|Anthracite|无烟煤|Anthrazit|Antracita|Antracite|Anthracite|Antrasit|أنثراسيت|Antracito
+270400||Кокс металлургический|Metallurgical coke|冶金焦炭|Hüttenkoks|Coque metalúrgico|Coke metallurgico|Coke métallurgique|Metalurjik kok|كوك معدني|Coque metalúrgico
+271311||Кокс нефтяной|Petroleum coke|石油焦|Petrolkoks|Coque de petróleo|Coke di petrolio|Coke de pétrole|Petrokok|كوك البترول|Coque de petróleo
+## Масла, парафины, битум|Oils, waxes and bitumen|润滑油、石蜡及沥青|Öle, Paraffine und Bitumen|Aceites, parafinas y betún|Oli, paraffine e bitume|Huiles, paraffines et bitume|Yağlar, parafinler ve bitüm|الزيوت والشموع والبيتومين|Óleos, parafinas e betume
+2710||Масла базовые|Base oils|基础油|Basisöle|Aceites base|Oli base|Huiles de base|Baz yağlar|زيوت أساس|Óleos básicos
+3403||Масла и смазки промышленные|Industrial lubricants and greases|工业润滑油及润滑脂|Industrieschmierstoffe und Fette|Lubricantes y grasas industriales|Lubrificanti e grassi industriali|Lubrifiants et graisses industriels|Endüstriyel yağ ve gresler|زيوت وشحوم صناعية|Lubrificantes e graxas industriais
+271220||Парафины и воски|Paraffin and waxes|石蜡及蜡|Paraffin und Wachse|Parafinas y ceras|Paraffine e cere|Paraffines et cires|Parafin ve mumlar|بارافين وشموع|Parafinas e ceras
+271320||Битум нефтяной|Petroleum bitumen|石油沥青|Erdölbitumen|Betún de petróleo|Bitume di petrolio|Bitume de pétrole|Petrol bitümü|بيتومين نفطي|Betume de petróleo
+2710||Нафта (прямогонный бензин)|Naphtha|石脑油|Naphtha|Nafta|Nafta|Naphta|Nafta|نافثا|Nafta
+2706||Пек и смола каменноугольные|Coal tar and pitch|煤焦油及沥青|Steinkohlenteer und -pech|Alquitrán y brea de hulla|Catrame e pece di carbone|Goudron et brai de houille|Kömür katranı ve zift|قطران الفحم والزفت|Alcatrão e piche de hulha
+## Биотопливо и древесное топливо|Solid biofuels|固体生物燃料|Feste Biobrennstoffe|Biocombustibles sólidos|Biocombustibili solidi|Biocombustibles solides|Katı biyoyakıtlar|الوقود الحيوي الصلب|Biocombustíveis sólidos
+440131||Пеллеты древесные|Wood pellets|木质颗粒|Holzpellets|Pellets de madera|Pellet di legno|Granulés de bois|Odun peleti|كريات خشبية|Pellets de madeira
+440132||Брикеты топливные|Fuel briquettes|燃料压块|Brennstoffbriketts|Briquetas combustibles|Bricchetti combustibili|Briquettes combustibles|Yakıt briketi|قوالب وقود|Briquetes combustíveis
+440290||Уголь древесный|Charcoal|木炭|Holzkohle|Carbón vegetal|Carbone di legna|Charbon de bois|Mangal kömürü|فحم نباتي|Carvão vegetal
+2703||Торф|Peat|泥炭|Torf|Turba|Torba|Tourbe|Turba|خث|Turfa
