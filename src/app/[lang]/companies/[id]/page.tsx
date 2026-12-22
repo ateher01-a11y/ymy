@@ -20,8 +20,9 @@ import { responseStats } from "@/lib/trust";
 import { setVerifyLevel } from "@/app/actions/showcase";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
-import { breadcrumbLd, companyLd } from "@/lib/structured-data";
+import { companyLd } from "@/lib/structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/companies/[id]">): Promise<Metadata> {
   const { lang, id } = await params;
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/companies/
     s.replaceAll("{name}", c.name).replaceAll("{type}", lang === "de" ? dict.auth.types[c.type] : dict.auth.types[c.type].toLowerCase()).replaceAll("{country}", countryName(c.country, lang)).replaceAll("{city}", c.city ? `, ${c.city}` : "")
       .replaceAll("{products}", String(c._count.products)).replaceAll("{verified}", c.verified ? dict.seo.verified : "")
       .replaceAll("{Type}", ((x) => x.charAt(0).toUpperCase() + x.slice(1))(dict.auth.types[c.type]));
-  return pageMeta({ lang, path: `/companies/${urlKey(c)}`, title: fill(dict.seo.company.title), description: fill(dict.seo.company.description), images: c.logoUrl ? [c.logoUrl] : [] });
+  return pageMeta({ lang, path: `/companies/${urlKey(c)}`, title: fill(dict.seo.company.title), description: fill(dict.seo.company.description), images: c.logoUrl ? [c.logoUrl] : [], noindex: c.demo });
 }
 
 // The company id is only known at request time, so the whole page streams inside <Suspense>.
@@ -107,10 +108,8 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
 
   return (
     <div className="space-y-10">
-      <JsonLd data={[companyLd(c, lang, { products: c.products.length, reviewCount: c.reviewsGot.length + productReviews._count, categories: cats.map((k) => k.name) }), breadcrumbLd([{ name: s.home, url: `/${lang}` }, { name: dict.site.suppliersTitle, url: `/${lang}/suppliers` }, { name: c.name, url: `/${lang}/companies/${urlKey(c)}` }])]} />
-      <nav className="text-sm text-muted">
-        <Link href={`/${lang}`} className="hover:underline">{s.home}</Link> / <Link href={`/${lang}/suppliers`} className="hover:underline">{dict.site.suppliersTitle}</Link> / {c.name}
-      </nav>
+      <JsonLd data={companyLd(c, lang, { products: c.products.length, reviewCount: c.reviewsGot.length + productReviews._count, categories: cats.map((k) => k.name) })} />
+      <Breadcrumbs items={[{ name: s.home, url: `/${lang}` }, { name: dict.site.suppliersTitle, url: `/${lang}/suppliers` }, { name: c.name, url: `/${lang}/companies/${urlKey(c)}` }]} />
 
       <header className="flex flex-wrap items-start gap-4 border border-line p-4 sm:gap-6 sm:p-6">
         <div className="flex h-20 w-32 shrink-0 items-center sm:h-28 sm:w-40 justify-center border border-line bg-white p-3 text-center text-lg font-bold text-navy">

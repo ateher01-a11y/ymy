@@ -27,13 +27,13 @@ import { demandLd } from "@/lib/structured-data";
 export async function generateMetadata({ params }: PageProps<"/[lang]/rfq/[id]">): Promise<Metadata> {
   const { lang, id } = await params;
   if (!hasLocale(lang)) return {};
-  const [dict, r] = await Promise.all([getDictionary(lang), db.rfq.findUnique({ where: isCuid(id) ? { id } : { slug: id } })]);
+  const [dict, r] = await Promise.all([getDictionary(lang), db.rfq.findUnique({ where: isCuid(id) ? { id } : { slug: id }, include: { buyer: { select: { demo: true } } } })]);
   if (!r || r.status === "DRAFT") return { robots: { index: false } };
   const fill = (s: string) =>
     s.replaceAll("{title}", r.title).replaceAll("{qty}", formatNumber(r.quantity, lang)).replaceAll("{unit}", (dict.lot.units as Record<string, string>)[r.unit] ?? r.unit).replaceAll("{dest}", `${r.destination}, ${countryName(r.destCountry, lang)}`)
       .replaceAll("{closes}", new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(r.closesAt));
   // Closed tenders stay reachable for participants but leave the index.
-  return pageMeta({ lang, path: `/rfq/${urlKey(r)}`, title: fill(dict.seo.tender.title), description: fill(dict.seo.tender.description), noindex: r.status !== "OPEN" });
+  return pageMeta({ lang, path: `/rfq/${urlKey(r)}`, title: fill(dict.seo.tender.title), description: fill(dict.seo.tender.description), noindex: r.status !== "OPEN" || r.buyer.demo });
 }
 
 export default function RfqDetailPage({ params, searchParams }: PageProps<"/[lang]/rfq/[id]">) {

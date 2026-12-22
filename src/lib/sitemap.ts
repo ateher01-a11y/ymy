@@ -23,15 +23,16 @@ type Entry = { path: string; lastmod?: Date; priority?: number; changefreq?: str
 /** How many sitemap files a language needs (products split by PER_FILE). */
 export async function sitemapFiles() {
   await connection();
-  const products = await db.product.count({ where: { published: true, company: { blocked: false } } });
+  const products = await db.product.count({ where: { published: true, company: { blocked: false, demo: false } } });
   const pages = Math.max(1, Math.ceil(products / PER_FILE));
   return locales.flatMap((l) => Array.from({ length: pages }, (_, i) => `${l}-${i + 1}.xml`));
 }
 
+/** Demo companies and their goods never go in, also while the admin shows them on the site. */
 export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[]> {
   await connection();
   const products = await db.product.findMany({
-    where: { published: true, company: { blocked: false } },
+    where: { published: true, company: { blocked: false, demo: false } },
     select: { slug: true, updatedAt: true, images: true },
     orderBy: { id: "asc" },
     skip: (page - 1) * PER_FILE,
@@ -39,11 +40,11 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
   });
   if (page > 1) return products.map((p) => ({ path: `/products/${p.slug}`, lastmod: p.updatedAt, priority: 0.8, changefreq: "daily", images: p.images }));
   const [companies, posts, rfqs, cats, brands, lanes, hs4, producerCountries] = await Promise.all([
-    db.company.findMany({ where: { blocked: false, OR: [{ products: { some: { published: true } } }, { type: { in: ["CARRIER", "TERMINAL"] } }] }, select: { id: true, slug: true, updatedAt: true } }),
+    db.company.findMany({ where: { blocked: false, demo: false, OR: [{ products: { some: { published: true } } }, { type: { in: ["CARRIER", "TERMINAL"] } }] }, select: { id: true, slug: true, updatedAt: true } }),
     db.post.findMany({ where: { published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] }, select: { slug: true, updatedAt: true, cover: true, topic: true } }),
-    db.rfq.findMany({ where: { status: "OPEN", closesAt: { gt: new Date() } }, select: { id: true, slug: true, createdAt: true } }),
+    db.rfq.findMany({ where: { status: "OPEN", closesAt: { gt: new Date() }, buyer: { demo: false } }, select: { id: true, slug: true, createdAt: true } }),
     Promise.all([goodsTree(), productCounts()]),
-    db.product.findMany({ where: { published: true, brand: { not: null } }, select: { brand: true }, distinct: ["brand"] }),
+    db.product.findMany({ where: { published: true, brand: { not: null }, company: { blocked: false, demo: false } }, select: { brand: true }, distinct: ["brand"] }),
     db.logisticsOffer.groupBy({ by: ["originCountry", "destCountry"], where: { active: true } }),
     db.$queryRaw<{ code: string }[]>`SELECT DISTINCT substr("hsCode", 1, 4) AS code FROM "Product" WHERE published AND length("hsCode") >= 4`,
     // Producer directory: the list per country is indexed; unclaimed company pages are noindex and stay out.

@@ -51,7 +51,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={lang} dir={rtlLocales.has(lang) ? "rtl" : "ltr"} className={`${sans.variable} ${hull.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-white text-slate-900">
-        <JsonLd data={[organizationLd(), websiteLd(lang)]} />
+        <JsonLd data={[organizationLd(lang), websiteLd(lang)]} />
         <SiteHeader lang={lang} dict={dict} />
         <main className="mx-auto w-full max-w-[1150px] flex-1 px-4 py-8">{children}</main>
         <SiteFooter lang={lang} dict={dict} />
