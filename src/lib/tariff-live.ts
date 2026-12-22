@@ -12,8 +12,9 @@ import { parseRate, type Rate } from "./tariff-rate";
 import { COLUMN_2, RUSSIA_RATES } from "./us-tariffs";
 
 export type MeasureKind = "mfn" | "pref" | "antidumping" | "countervailing" | "additional" | "overQuota" | "quota" | "ban";
-/** o: origins (ISO codes, "*" for every country), x: origins left out, i: only for these importing members of a union, r: rate. */
-export type Measure = { k: MeasureKind; o: string[]; x?: string[]; i?: string[]; r: Rate };
+/** o: origins (ISO codes, "*" for every country), x: origins left out, i: only for these importing members of a union, r: rate,
+ * part: only for a part of the goods under the code. */
+export type Measure = { k: MeasureKind; o: string[]; x?: string[]; i?: string[]; r: Rate; part?: true };
 /** One national tariff line under the HS code; notes: chapter 99 references (US). */
 export type Leaf = { code: string; m: Measure[]; notes?: string[] };
 

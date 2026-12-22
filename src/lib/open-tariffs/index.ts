@@ -11,7 +11,7 @@ import type { FeedResult, Net } from "./net";
 import { AU_PAGE, JP_PAGE, NO_PAGE, TR_PAGE, loadAu, loadJp, loadNo, loadTr } from "./world";
 
 /** days: how often the page is looked at. */
-export const FEEDS: Record<string, { page: string; days: number; load: (net: Net, previous?: string | null) => Promise<FeedResult> }> = {
+export const FEEDS: Record<string, { page: string; days: number; load: (net: Net, previous?: string | null, loaded?: boolean) => Promise<FeedResult> }> = {
   EAEU: { page: EAEU_PAGE, days: 7, load: loadEaeu },
   US: { page: US_PAGE, days: 7, load: loadUs },
   TR: { page: TR_PAGE, days: 7, load: loadTr },
@@ -47,7 +47,7 @@ async function save(db: PrismaClient, territory: string, leaves: Leaf[]) {
 export async function loadFeed(db: PrismaClient, territory: string, net: Net = { fetch }) {
   const old = await db.tariffFeed.findUnique({ where: { territory } });
   try {
-    const r = await FEEDS[territory].load(net, old?.status === "OK" ? old.version : null);
+    const r = await FEEDS[territory].load(net, old?.status === "OK" ? old.version : null, !!old?.lines);
     if (!r.leaves) {
       await db.tariffFeed.update({ where: { territory }, data: { checkedAt: new Date() } });
       await db.tariffMeasure.updateMany({ where: { territory, source: "OPEN" }, data: { fetchedAt: new Date() } });
