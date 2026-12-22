@@ -1,0 +1,148 @@
+# metals|🔩
+## Чугун, полуфабрикаты и заготовка|Pig iron, semis and billets|生铁、半成品及钢坯|Roheisen, Halbzeug und Knüppel|Arrabio, semielaborados y palanquilla|Ghisa, semilavorati e billette|Fonte, demi-produits et billettes|Pik demir, yarı mamuller ve kütük|الحديد الخام والمنتجات نصف المصنعة|Ferro-gusa, semiacabados e tarugos
+720110||Чугун передельный|Basic pig iron|炼钢生铁|Stahlroheisen|Arrabio básico|Ghisa da affinazione|Fonte d'affinage|Çelikhane pik demiri|حديد خام للصلب|Ferro-gusa de aciaria
+720150||Чугун литейный|Foundry pig iron|铸造生铁|Gießereiroheisen|Arrabio de fundición|Ghisa da fonderia|Fonte de moulage|Döküm pik demiri|حديد خام للسباكة|Ferro-gusa de fundição
+720310||Железо прямого восстановления (DRI, ГБЖ)|Direct reduced iron (DRI, HBI)|直接还原铁(DRI/HBI)|Eisenschwamm (DRI, HBI)|Hierro de reducción directa (DRI, HBI)|Ferro a riduzione diretta (DRI, HBI)|Fer de réduction directe (DRI, HBI)|Doğrudan indirgenmiş demir (DRI, HBI)|حديد مختزل مباشر (DRI, HBI)|Ferro de redução direta (DRI, HBI)
+720711||Заготовка стальная квадратная|Steel billets|钢坯|Stahlknüppel|Palanquilla de acero|Billette d'acciaio|Billettes d'acier|Çelik kütük|كتل حديد (بيليت)|Tarugos de aço
+720712||Слябы стальные|Steel slabs|板坯|Stahlbrammen|Planchones de acero|Bramme d'acciaio|Brames d'acier|Çelik slab|بلاطات فولاذية|Placas de aço (slabs)
+720610||Слитки стальные|Steel ingots|钢锭|Stahlblöcke|Lingotes de acero|Lingotti d'acciaio|Lingots d'acier|Çelik ingot|سبائك فولاذية|Lingotes de aço
+721119||Штрипс и подкат стальной|Steel skelp and strip feedstock|带钢坯料|Stahl-Vorband|Fleje base de acero|Nastri d'acciaio per rilaminazione|Feuillards d'acier à relaminer|Çelik rulo şerit hammaddesi|شرائط فولاذية للدرفلة|Tiras de aço para relaminação
+720521||Порошок легированной стали|Alloy steel powder|合金钢粉末|Legiertes Stahlpulver|Polvo de acero aleado|Polvere di acciaio legato|Poudre d'acier allié|Alaşımlı çelik tozu|مسحوق فولاذ سبائكي|Pó de aço-liga
+720529||Порошок железный|Iron powder|铁粉|Eisenpulver|Polvo de hierro|Polvere di ferro|Poudre de fer|Demir tozu|مسحوق الحديد|Pó de ferro
+732619||Поковки стальные|Steel forgings|钢锻件|Schmiedestücke aus Stahl|Piezas forjadas de acero|Fucinati in acciaio|Pièces forgées en acier|Çelik dövme parçalar|مطروقات فولاذية|Forjados de aço
+732599||Отливки чугунные и стальные|Iron and steel castings|铸铁及铸钢件|Eisen- und Stahlguss|Piezas fundidas de hierro y acero|Getti in ghisa e acciaio|Pièces moulées en fonte et acier|Demir ve çelik dökümler|مسبوكات الحديد والصلب|Fundidos de ferro e aço
+## Ферросплавы и легирующие|Ferroalloys and alloying metals|铁合金及合金添加剂|Ferrolegierungen und Legierungsmetalle|Ferroaleaciones y metales de aleación|Ferroleghe e metalli di lega|Ferro-alliages et métaux d'alliage|Ferroalyajlar ve alaşım metalleri|السبائك الحديدية ومعادن السبك|Ferroligas e metais de liga
+720221||Ферросилиций|Ferrosilicon|硅铁|Ferrosilizium|Ferrosilicio|Ferrosilicio|Ferrosilicium|Ferrosilisyum|فيروسيليكون|Ferrossilício
+720211||Ферромарганец|Ferromanganese|锰铁|Ferromangan|Ferromanganeso|Ferromanganese|Ferromanganèse|Ferromangan|فيرومنغنيز|Ferromanganês
+720230||Ферросиликомарганец|Silicomanganese|硅锰合金|Silikomangan|Silicomanganeso|Silicomanganese|Silicomanganèse|Silikomangan|سيليكومنغنيز|Silicomanganês
+720241||Феррохром|Ferrochrome|铬铁|Ferrochrom|Ferrocromo|Ferrocromo|Ferrochrome|Ferrokrom|فيروكروم|Ferrocromo
+720270||Ферромолибден|Ferromolybdenum|钼铁|Ferromolybdän|Ferromolibdeno|Ferromolibdeno|Ferromolybdène|Ferromolibden|فيروموليبدنوم|Ferromolibdênio
+720292||Феррованадий|Ferrovanadium|钒铁|Ferrovanadium|Ferrovanadio|Ferrovanadio|Ferrovanadium|Ferrovanadyum|فيروفاناديوم|Ferrovanádio
+720293||Феррониобий|Ferroniobium|铌铁|Ferroniob|Ferroniobio|Ferroniobio|Ferroniobium|Ferroniyobyum|فيرونيوبيوم|Ferronióbio
+720291||Ферротитан|Ferrotitanium|钛铁|Ferrotitan|Ferrotitanio|Ferrotitanio|Ferrotitane|Ferrotitanyum|فيروتيتانيوم|Ferrotitânio
+720260||Ферроникель|Ferronickel|镍铁|Ferronickel|Ferroníquel|Ferronichel|Ferronickel|Ferronikel|فيرونيكل|Ferroníquel
+720280||Ферровольфрам|Ferrotungsten|钨铁|Ferrowolfram|Ferrowolframio|Ferrotungsteno|Ferrotungstène|Ferrotungsten|فيروتنغستن|Ferrotungstênio
+280469||Кремний металлический|Silicon metal|金属硅|Siliziummetall|Silicio metálico|Silicio metallico|Silicium métal|Silisyum metali|معدن السيليكون|Silício metálico
+811100||Марганец металлический|Manganese metal|金属锰|Manganmetall|Manganeso metálico|Manganese metallico|Manganèse métal|Manganez metali|معدن المنغنيز|Manganês metálico
+811221||Хром металлический|Chromium metal|金属铬|Chrommetall|Cromo metálico|Cromo metallico|Chrome métal|Krom metali|معدن الكروم|Cromo metálico
+## Проволока, корд и канаты|Wire, tyre cord and ropes|钢丝、钢帘线及钢丝绳|Draht, Reifencord und Seile|Alambre, cable para neumáticos y cables|Filo, cord per pneumatici e funi|Fil, câble pour pneus et câbles|Tel, lastik kordu ve halatlar|الأسلاك وأسلاك الإطارات والحبال|Arame, cordonéis para pneus e cabos
+721710||Проволока стальная низкоуглеродистая|Low-carbon steel wire|低碳钢丝|Stahldraht, kohlenstoffarm|Alambre de acero bajo en carbono|Filo d'acciaio a basso tenore di carbonio|Fil d'acier à bas carbone|Düşük karbonlu çelik tel|سلك فولاذي منخفض الكربون|Arame de aço baixo carbono
+721790||Проволока пружинная высокоуглеродистая|High-carbon spring steel wire|高碳弹簧钢丝|Federstahldraht|Alambre de acero para resortes|Filo d'acciaio per molle|Fil d'acier à ressorts|Yay çeliği teli|سلك فولاذ النوابض|Arame de aço para molas
+721720||Проволока оцинкованная|Galvanized steel wire|镀锌钢丝|Verzinkter Stahldraht|Alambre galvanizado|Filo d'acciaio zincato|Fil d'acier galvanisé|Galvanizli çelik tel|سلك فولاذي مجلفن|Arame galvanizado
+731210||Металлокорд для шин|Steel tyre cord|轮胎钢帘线|Stahlcord für Reifen|Cable de acero para neumáticos|Steel cord per pneumatici|Câble d'acier pour pneus|Lastik çelik kordu|أسلاك فولاذية للإطارات|Cordonel de aço para pneus
+721730||Проволока бортовая для шин|Tyre bead wire|胎圈钢丝|Wulstdraht für Reifen|Alambre de talón para neumáticos|Filo per cerchietti di pneumatici|Fil à tringles pour pneus|Lastik topuk teli|سلك حافة الإطار|Arame de talão para pneus
+7312|m|Канат стальной|Steel wire rope|钢丝绳|Stahldrahtseil|Cable de acero|Fune d'acciaio|Câble en acier|Çelik halat|حبل فولاذي|Cabo de aço
+722920||Проволока сварочная омеднённая|Copper-coated welding wire|镀铜焊丝|Verkupferter Schweißdraht|Alambre de soldadura cobreado|Filo per saldatura ramato|Fil de soudage cuivré|Bakır kaplı kaynak teli|سلك لحام مطلي بالنحاس|Arame de solda cobreado
+722300||Проволока нержавеющая|Stainless steel wire|不锈钢丝|Edelstahldraht|Alambre de acero inoxidable|Filo d'acciaio inossidabile|Fil d'acier inoxydable|Paslanmaz çelik tel|سلك فولاذ مقاوم للصدأ|Arame de aço inoxidável
+722790||Катанка легированная|Alloy steel wire rod|合金钢盘条|Legierter Walzdraht|Alambrón de acero aleado|Vergella di acciaio legato|Fil machine en acier allié|Alaşımlı filmaşin|قضبان أسلاك سبائكية|Fio-máquina de aço-liga
+721391||Катанка стальная|Steel wire rod|钢盘条|Walzdraht|Alambrón de acero|Vergella d'acciaio|Fil machine en acier|Çelik filmaşin|قضبان أسلاك فولاذية|Fio-máquina de aço
+731420|m2|Сетка стальная сварная|Welded steel mesh|焊接钢丝网|Geschweißtes Stahlgitter|Malla de acero electrosoldada|Rete d'acciaio elettrosaldata|Treillis d'acier soudé|Kaynaklı çelik hasır|شبك فولاذي ملحوم|Tela de aço soldada
+7413||Канат и плетёнка медные|Stranded copper wire and braids|铜绞线及编织带|Kupferlitzen und -geflechte|Cable y trenza de cobre|Trefoli e trecce di rame|Torons et tresses de cuivre|Bakır örgü iletken|جدائل نحاسية|Cordoalhas e tranças de cobre
+## Листовой и рулонный прокат|Flat rolled steel|板带钢材|Flachstahlerzeugnisse|Acero laminado plano|Prodotti piani in acciaio|Produits plats en acier|Yassı çelik ürünler|منتجات الصلب المسطحة|Laminados planos de aço
+7208||Рулон горячекатаный|Hot-rolled steel coil|热轧钢卷|Warmgewalztes Stahlband|Bobina laminada en caliente|Coil laminato a caldo|Bobine laminée à chaud|Sıcak haddelenmiş rulo|لفائف مدرفلة على الساخن|Bobina laminada a quente
+7209||Рулон холоднокатаный|Cold-rolled steel coil|冷轧钢卷|Kaltgewalztes Stahlband|Bobina laminada en frío|Coil laminato a freddo|Bobine laminée à froid|Soğuk haddelenmiş rulo|لفائف مدرفلة على البارد|Bobina laminada a frio
+721049||Сталь оцинкованная рулонная|Galvanized steel coil|镀锌钢卷|Verzinktes Stahlband|Bobina de acero galvanizado|Coil zincato|Bobine galvanisée|Galvanizli rulo|لفائف مجلفنة|Bobina de aço galvanizado
+721070||Сталь с полимерным покрытием|Pre-painted steel coil|彩涂钢卷|Bandbeschichteter Stahl|Bobina de acero prepintado|Coil preverniciato|Bobine d'acier prélaquée|Boyalı galvanizli rulo|لفائف فولاذية ملونة|Bobina de aço pré-pintado
+721012||Жесть белая|Tinplate|镀锡板|Weißblech|Hojalata|Banda stagnata|Fer-blanc|Teneke|صفيح مقصدر|Folha de flandres
+720851||Лист толстый горячекатаный|Heavy steel plate|厚钢板|Grobblech|Chapa gruesa de acero|Lamiera da treno|Tôle forte|Kalın çelik levha|ألواح فولاذية سميكة|Chapa grossa de aço
+7211||Лента стальная|Steel strip|钢带|Bandstahl|Fleje de acero|Nastro d'acciaio|Feuillard d'acier|Çelik bant|شريط فولاذي|Tira de aço
+7225||Сталь электротехническая|Electrical steel|电工钢|Elektroblech|Acero eléctrico|Acciaio magnetico|Acier électrique|Elektrik çeliği|فولاذ كهربائي|Aço elétrico
+7219||Лист и рулон нержавеющий|Stainless steel sheet and coil|不锈钢板卷|Edelstahlblech und -band|Chapa y bobina de acero inoxidable|Lamiere e coil in acciaio inox|Tôles et bobines d'acier inoxydable|Paslanmaz çelik sac ve rulo|ألواح ولفائف فولاذ مقاوم للصدأ|Chapa e bobina de aço inoxidável
+## Сортовой прокат и трубы|Long products and pipes|长材及管材|Langprodukte und Rohre|Productos largos y tubos|Prodotti lunghi e tubi|Produits longs et tubes|Uzun ürünler ve borular|المنتجات الطويلة والأنابيب|Produtos longos e tubos
+7214||Арматура|Rebar|螺纹钢|Betonstahl|Barra corrugada|Tondo per cemento armato|Fer à béton|İnşaat demiri|حديد تسليح|Vergalhão
+721410||Круг и пруток стальной|Steel round bar|圆钢|Rundstahl|Barra redonda de acero|Tondo d'acciaio|Barre ronde en acier|Yuvarlak çelik çubuk|قضبان فولاذية مستديرة|Barra redonda de aço
+7228||Пруток из легированной и инструментальной стали|Alloy and tool steel bar|合金及工具钢棒|Legierter und Werkzeugstahl|Barra de acero aleado y de herramientas|Barre in acciaio legato e da utensili|Barres d'acier allié et à outils|Alaşımlı ve takım çeliği çubuk|قضبان فولاذ سبائكي وعدد|Barra de aço-liga e ferramenta
+722220||Пруток нержавеющий|Stainless steel bar|不锈钢棒|Edelstahlstab|Barra de acero inoxidable|Barre in acciaio inox|Barres d'acier inoxydable|Paslanmaz çelik çubuk|قضبان فولاذ مقاوم للصدأ|Barra de aço inoxidável
+721633||Балка двутавровая|Steel I/H-beam|工字钢及H型钢|I- und H-Träger|Viga de acero I/H|Travi in acciaio I/H|Poutrelles en acier I/H|I/H çelik profil|عوارض فولاذية I/H|Viga de aço I/H
+721631||Швеллер стальной|Steel channel|槽钢|U-Stahl|Perfil U de acero|Profilati a U|Profilés en U|U profil (NPU)|مجاري فولاذية U|Perfil U de aço
+721621||Уголок стальной|Steel angle|角钢|Winkelstahl|Ángulo de acero|Angolari in acciaio|Cornières en acier|Köşebent|زوايا فولاذية|Cantoneira de aço
+730210||Рельсы|Rails|钢轨|Schienen|Rieles|Rotaie|Rails|Ray|قضبان السكك الحديدية|Trilhos
+7304||Труба бесшовная|Seamless steel pipe|无缝钢管|Nahtlose Stahlrohre|Tubo de acero sin soldadura|Tubi in acciaio senza saldatura|Tubes d'acier sans soudure|Dikişsiz çelik boru|أنابيب فولاذية بدون لحام|Tubo de aço sem costura
+7305||Труба большого диаметра|Large-diameter steel pipe|大口径钢管|Großrohre aus Stahl|Tubo de acero de gran diámetro|Tubi d'acciaio di grande diametro|Tubes d'acier de grand diamètre|Büyük çaplı çelik boru|أنابيب فولاذية كبيرة القطر|Tubo de aço de grande diâmetro
+730661||Труба профильная сварная|Welded hollow sections|焊接方矩管|Geschweißte Hohlprofile|Perfiles huecos soldados|Tubolari saldati|Profils creux soudés|Kaynaklı kutu profil|مقاطع مجوفة ملحومة|Perfis tubulares soldados
+730630||Труба водогазопроводная|Welded water and gas pipe|水煤气焊管|Wasser- und Gasrohre|Tubo soldado para agua y gas|Tubi saldati per acqua e gas|Tubes soudés eau et gaz|Su ve gaz borusu|أنابيب ملحومة للمياه والغاز|Tubo soldado para água e gás
+## Алюминий: сырьё и полуфабрикаты|Aluminium: primary and semis|铝：原铝及半成品|Aluminium: Primärmetall und Halbzeug|Aluminio: primario y semielaborados|Alluminio: primario e semilavorati|Aluminium : primaire et demi-produits|Alüminyum: birincil ve yarı mamul|الألومنيوم الأولي ونصف المصنع|Alumínio: primário e semiacabados
+760110||Алюминий первичный в чушках|Primary aluminium ingots|原铝锭|Primäraluminium in Masseln|Lingotes de aluminio primario|Lingotti di alluminio primario|Lingots d'aluminium primaire|Birincil alüminyum külçe|سبائك ألومنيوم أولي|Lingotes de alumínio primário
+760120||Сплавы алюминиевые литейные|Aluminium casting alloys|铸造铝合金锭|Aluminium-Gusslegierungen|Aleaciones de aluminio para fundición|Leghe di alluminio da fonderia|Alliages d'aluminium de fonderie|Alüminyum döküm alaşımları|سبائك ألومنيوم للصب|Ligas de alumínio para fundição
+760429||Профиль и пруток алюминиевый|Aluminium profiles and bars|铝型材及铝棒|Aluminiumprofile und -stangen|Perfiles y barras de aluminio|Profilati e barre in alluminio|Profilés et barres en aluminium|Alüminyum profil ve çubuk|مقاطع وقضبان ألومنيوم|Perfis e barras de alumínio
+7605||Катанка и проволока алюминиевая|Aluminium wire rod and wire|铝杆及铝线|Aluminiumdraht|Alambrón y alambre de aluminio|Vergella e filo di alluminio|Fil machine et fil d'aluminium|Alüminyum filmaşin ve tel|أسلاك ألومنيوم|Vergalhão e fio de alumínio
+7606||Лист и рулон алюминиевый|Aluminium sheet and coil|铝板及铝卷|Aluminiumblech und -band|Chapa y bobina de aluminio|Lamiere e coil in alluminio|Tôles et bobines d'aluminium|Alüminyum levha ve rulo|ألواح ولفائف ألومنيوم|Chapa e bobina de alumínio
+7607||Фольга алюминиевая|Aluminium foil|铝箔|Aluminiumfolie|Papel de aluminio|Foglio di alluminio|Feuille d'aluminium|Alüminyum folyo|رقائق ألومنيوم|Folha de alumínio
+7608||Труба алюминиевая|Aluminium tubes|铝管|Aluminiumrohre|Tubos de aluminio|Tubi in alluminio|Tubes en aluminium|Alüminyum boru|أنابيب ألومنيوم|Tubos de alumínio
+7603||Порошок и пудра алюминиевые|Aluminium powder and flakes|铝粉|Aluminiumpulver|Polvo de aluminio|Polvere di alluminio|Poudre d'aluminium|Alüminyum tozu|مسحوق الألومنيوم|Pó de alumínio
+## Медь, латунь, бронза|Copper, brass and bronze|铜、黄铜及青铜|Kupfer, Messing und Bronze|Cobre, latón y bronce|Rame, ottone e bronzo|Cuivre, laiton et bronze|Bakır, pirinç ve bronz|النحاس والبراص والبرونز|Cobre, latão e bronze
+740311||Катоды медные|Copper cathodes|阴极铜|Kupferkathoden|Cátodos de cobre|Catodi di rame|Cathodes de cuivre|Bakır katot|كاثودات النحاس|Cátodos de cobre
+7402||Медь черновая и аноды|Blister copper and anodes|粗铜及阳极铜|Blisterkupfer und Anoden|Cobre blíster y ánodos|Rame blister e anodi|Cuivre blister et anodes|Blister bakır ve anot|نحاس بليستر وأنودات|Cobre blister e ânodos
+740811||Катанка медная|Copper wire rod|铜杆|Kupfergießwalzdraht|Alambrón de cobre|Vergella di rame|Fil machine de cuivre|Bakır filmaşin|قضبان أسلاك نحاسية|Vergalhão de cobre
+740819||Проволока медная|Copper wire|铜线|Kupferdraht|Alambre de cobre|Filo di rame|Fil de cuivre|Bakır tel|سلك نحاسي|Fio de cobre
+7407||Пруток и шина медные, латунные, бронзовые|Copper, brass and bronze bars|铜及铜合金棒材|Stangen aus Kupfer, Messing, Bronze|Barras de cobre, latón y bronce|Barre di rame, ottone e bronzo|Barres de cuivre, laiton et bronze|Bakır, pirinç ve bronz çubuk|قضبان نحاس وبراص وبرونز|Barras de cobre, latão e bronze
+7409||Лист и лента медные и латунные|Copper and brass sheet and strip|铜及黄铜板带|Bleche und Bänder aus Kupfer und Messing|Chapa y fleje de cobre y latón|Lastre e nastri di rame e ottone|Tôles et bandes de cuivre et laiton|Bakır ve pirinç levha, şerit|ألواح وشرائط نحاس وبراص|Chapas e tiras de cobre e latão
+7411||Труба медная|Copper tubes|铜管|Kupferrohre|Tubos de cobre|Tubi di rame|Tubes de cuivre|Bakır boru|أنابيب نحاسية|Tubos de cobre
+7410||Фольга медная|Copper foil|铜箔|Kupferfolie|Lámina fina de cobre|Foglio di rame|Feuille de cuivre|Bakır folyo|رقائق نحاسية|Folha de cobre
+7405||Лигатуры медные|Copper master alloys|铜中间合金|Kupfer-Vorlegierungen|Aleaciones madre de cobre|Leghe madri di rame|Alliages mères de cuivre|Bakır ön alaşımları|سبائك أم نحاسية|Ligas-mãe de cobre
+## Цинк, свинец, никель, олово, редкие металлы|Zinc, lead, nickel, tin and minor metals|锌、铅、镍、锡及稀有金属|Zink, Blei, Nickel, Zinn und Sondermetalle|Zinc, plomo, níquel, estaño y metales menores|Zinco, piombo, nichel, stagno e metalli minori|Zinc, plomb, nickel, étain et métaux mineurs|Çinko, kurşun, nikel, kalay ve minör metaller|الزنك والرصاص والنيكل والقصدير والمعادن النادرة|Zinco, chumbo, níquel, estanho e metais menores
+7901||Цинк в чушках|Zinc ingots|锌锭|Zinkbarren|Lingotes de zinc|Lingotti di zinco|Lingots de zinc|Çinko külçe|سبائك الزنك|Lingotes de zinco
+7801||Свинец в чушках|Lead ingots|铅锭|Bleibarren|Lingotes de plomo|Lingotti di piombo|Lingots de plomb|Kurşun külçe|سبائك الرصاص|Lingotes de chumbo
+750210||Никель катодный|Nickel cathodes|电解镍|Nickelkathoden|Cátodos de níquel|Catodi di nichel|Cathodes de nickel|Nikel katot|كاثودات النيكل|Cátodos de níquel
+7501||Штейн и промпродукты никелевые|Nickel matte and intermediates|镍锍及中间产品|Nickelmatte und Zwischenprodukte|Mata de níquel e intermedios|Metallina di nichel e intermedi|Mattes et intermédiaires de nickel|Nikel matı ve ara ürünler|مات النيكل والمنتجات الوسيطة|Mate de níquel e intermediários
+7505||Пруток и проволока никелевые|Nickel bars and wire|镍棒及镍丝|Nickelstangen und -draht|Barras y alambre de níquel|Barre e filo di nichel|Barres et fil de nickel|Nikel çubuk ve tel|قضبان وأسلاك النيكل|Barras e fio de níquel
+8001||Олово в чушках|Tin ingots|锡锭|Zinnbarren|Lingotes de estaño|Lingotti di stagno|Lingots d'étain|Kalay külçe|سبائك القصدير|Lingotes de estanho
+8104||Магний металлический|Magnesium metal|金属镁|Magnesiummetall|Magnesio metálico|Magnesio metallico|Magnésium métal|Magnezyum metali|معدن المغنيسيوم|Magnésio metálico
+810820||Титан губчатый|Titanium sponge|海绵钛|Titanschwamm|Esponja de titanio|Spugna di titanio|Éponge de titane|Titanyum sünger|إسفنج التيتانيوم|Esponja de titânio
+810890||Прокат титановый|Titanium mill products|钛材|Titanhalbzeug|Productos laminados de titanio|Semilavorati in titanio|Demi-produits en titane|Titanyum yarı mamuller|منتجات التيتانيوم المدرفلة|Laminados de titânio
+8101|kg|Вольфрам: порошок, пруток, проволока|Tungsten powder, bars and wire|钨粉、钨棒及钨丝|Wolframpulver, -stäbe und -draht|Tungsteno en polvo, barras y alambre|Tungsteno in polvere, barre e filo|Tungstène en poudre, barres et fil|Tungsten toz, çubuk ve tel|تنغستن: مسحوق وقضبان وأسلاك|Tungstênio em pó, barras e fio
+8102|kg|Молибден металлический|Molybdenum metal|金属钼|Molybdänmetall|Molibdeno metálico|Molibdeno metallico|Molybdène métal|Molibden metali|معدن الموليبدنوم|Molibdênio metálico
+8105|kg|Кобальт металлический|Cobalt metal|金属钴|Kobaltmetall|Cobalto metálico|Cobalto metallico|Cobalt métal|Kobalt metali|معدن الكوبالت|Cobalto metálico
+280530|kg|Редкоземельные металлы|Rare-earth metals|稀土金属|Seltenerdmetalle|Metales de tierras raras|Terre rare metalliche|Métaux de terres rares|Nadir toprak metalleri|معادن أرضية نادرة|Metais de terras raras
+811010||Сурьма металлическая|Antimony metal|金属锑|Antimonmetall|Antimonio metálico|Antimonio metallico|Antimoine métal|Antimon metali|معدن الأنتيمون|Antimônio metálico
+7905||Цинк листовой и ленточный|Zinc sheet and strip|锌板及锌带|Zinkblech und -band|Chapa y fleje de zinc|Lastre e nastri di zinco|Tôles et bandes de zinc|Çinko levha ve şerit|ألواح وشرائط الزنك|Chapas e tiras de zinco
+8311||Припои и электродная проволока|Solders and brazing alloys|焊料及钎料|Lote|Soldaduras blandas y fuertes|Leghe per brasatura|Brasures|Lehim ve sert lehim|سبائك اللحام|Ligas de solda e brasagem
+# ores|⛏️|Руды и минеральное сырьё|Ores and mineral raw materials|矿石及矿物原料|Erze und mineralische Rohstoffe|Minerales y materias primas minerales|Minerali e materie prime minerarie|Minerais et matières premières minérales|Cevherler ve mineral hammaddeler|الخامات والمواد الخام المعدنية|Minérios e matérias-primas minerais
+## Железорудное сырьё|Iron ore materials|铁矿原料|Eisenerzrohstoffe|Materias primas de mineral de hierro|Materie prime ferrose|Matières premières de minerai de fer|Demir cevheri hammaddeleri|خامات الحديد|Matérias-primas de minério de ferro
+260111||Руда железная|Iron ore|铁矿石|Eisenerz|Mineral de hierro|Minerale di ferro|Minerai de fer|Demir cevheri|خام الحديد|Minério de ferro
+2601||Концентрат железорудный|Iron ore concentrate|铁精矿|Eisenerzkonzentrat|Concentrado de mineral de hierro|Concentrato di minerale di ferro|Concentré de minerai de fer|Demir cevheri konsantresi|مركز خام الحديد|Concentrado de minério de ferro
+260112||Окатыши железорудные|Iron ore pellets|球团矿|Eisenerzpellets|Pélets de mineral de hierro|Pellet di minerale di ferro|Boulettes de minerai de fer|Demir cevheri peleti|كريات خام الحديد|Pelotas de minério de ferro
+## Руды и концентраты цветных металлов|Non-ferrous ores and concentrates|有色金属矿及精矿|NE-Metallerze und -konzentrate|Minerales y concentrados no ferrosos|Minerali e concentrati non ferrosi|Minerais et concentrés non ferreux|Demir dışı cevher ve konsantreler|خامات ومركزات المعادن غير الحديدية|Minérios e concentrados não ferrosos
+2603||Концентрат медный|Copper concentrate|铜精矿|Kupferkonzentrat|Concentrado de cobre|Concentrato di rame|Concentré de cuivre|Bakır konsantresi|مركز النحاس|Concentrado de cobre
+2608||Концентрат цинковый|Zinc concentrate|锌精矿|Zinkkonzentrat|Concentrado de zinc|Concentrato di zinco|Concentré de zinc|Çinko konsantresi|مركز الزنك|Concentrado de zinco
+2607||Концентрат свинцовый|Lead concentrate|铅精矿|Bleikonzentrat|Concentrado de plomo|Concentrato di piombo|Concentré de plomb|Kurşun konsantresi|مركز الرصاص|Concentrado de chumbo
+2604||Руда и концентрат никелевые|Nickel ore and concentrate|镍矿及精矿|Nickelerz und -konzentrat|Mineral y concentrado de níquel|Minerale e concentrato di nichel|Minerai et concentré de nickel|Nikel cevheri ve konsantresi|خام ومركز النيكل|Minério e concentrado de níquel
+2602||Руда марганцевая|Manganese ore|锰矿|Manganerz|Mineral de manganeso|Minerale di manganese|Minerai de manganèse|Manganez cevheri|خام المنغنيز|Minério de manganês
+2610||Руда хромовая|Chrome ore|铬矿|Chromerz|Mineral de cromo|Minerale di cromo|Minerai de chrome|Krom cevheri|خام الكروم|Minério de cromo
+2606||Бокситы|Bauxite|铝土矿|Bauxit|Bauxita|Bauxite|Bauxite|Boksit|البوكسيت|Bauxita
+281820||Глинозём металлургический|Metallurgical alumina|冶金级氧化铝|Hüttentonerde|Alúmina metalúrgica|Allumina metallurgica|Alumine métallurgique|Metalurjik alümina|ألومينا معدنية|Alumina metalúrgica
+261400||Ильменит и рутил|Ilmenite and rutile|钛铁矿及金红石|Ilmenit und Rutil|Ilmenita y rutilo|Ilmenite e rutilo|Ilménite et rutile|İlmenit ve rutil|إلمنيت وروتيل|Ilmenita e rutilo
+261510||Концентрат цирконовый|Zircon sand|锆英砂|Zirkonsand|Arena de circón|Sabbia di zirconio|Sable de zircon|Zirkon kumu|رمل الزركون|Areia de zircão
+2609||Концентрат оловянный|Tin concentrate|锡精矿|Zinnkonzentrat|Concentrado de estaño|Concentrato di stagno|Concentré d'étain|Kalay konsantresi|مركز القصدير|Concentrado de estanho
+2611||Концентрат вольфрамовый|Tungsten concentrate|钨精矿|Wolframkonzentrat|Concentrado de tungsteno|Concentrato di tungsteno|Concentré de tungstène|Tungsten konsantresi|مركز التنغستن|Concentrado de tungstênio
+2613||Концентрат молибденовый|Molybdenum concentrate|钼精矿|Molybdänkonzentrat|Concentrado de molibdeno|Concentrato di molibdeno|Concentré de molybdène|Molibden konsantresi|مركز الموليبدنوم|Concentrado de molibdênio
+253090||Сподумен (литиевый концентрат)|Spodumene (lithium concentrate)|锂辉石精矿|Spodumen (Lithiumkonzentrat)|Espodumeno (concentrado de litio)|Spodumene (concentrato di litio)|Spodumène (concentré de lithium)|Spodümen (lityum konsantresi)|سبودومين (مركز الليثيوم)|Espodumênio (concentrado de lítio)
+261610||Концентрат серебряный и золотосодержащий|Silver and gold concentrates|银精矿及金精矿|Silber- und Goldkonzentrate|Concentrados de plata y oro|Concentrati di argento e oro|Concentrés d'argent et d'or|Gümüş ve altın konsantresi|مركزات الفضة والذهب|Concentrados de prata e ouro
+2620||Шлаки, золы и промпродукты цветной металлургии|Slag, ash and metal-bearing residues|含金属灰渣|Metallhaltige Schlacken und Aschen|Escorias, cenizas y residuos metálicos|Scorie, ceneri e residui metallici|Scories, cendres et résidus métallifères|Metal içeren cüruf ve küller|خبث ورماد معدني|Escórias, cinzas e resíduos metálicos
+## Горно-химическое сырьё|Chemical and fertilizer minerals|化工矿物原料|Chemie- und Düngemittelminerale|Minerales químicos y para fertilizantes|Minerali per chimica e fertilizzanti|Minéraux pour chimie et engrais|Kimya ve gübre mineralleri|معادن كيميائية وأسمدة|Minerais químicos e para fertilizantes
+2510||Фосфориты и апатитовый концентрат|Phosphate rock and apatite|磷矿石及磷灰石|Rohphosphat und Apatit|Roca fosfórica y apatita|Fosforiti e apatite|Phosphates naturels et apatite|Fosfat kayası ve apatit|صخر الفوسفات والأباتيت|Rocha fosfática e apatita
+2503||Сера техническая|Sulphur|硫磺|Schwefel|Azufre|Zolfo|Soufre|Kükürt|الكبريت|Enxofre
+250100||Соль техническая|Industrial salt|工业盐|Industriesalz|Sal industrial|Sale industriale|Sel industriel|Endüstriyel tuz|ملح صناعي|Sal industrial
+2511||Барит|Barite|重晶石|Baryt|Barita|Barite|Barytine|Barit|الباريت|Barita
+252921||Плавиковый шпат|Fluorspar|萤石|Flussspat|Espato flúor|Fluorite|Spath fluor|Florit|الفلورسبار|Fluorita
+252800||Бораты природные|Natural borates|天然硼酸盐|Natürliche Borate|Boratos naturales|Borati naturali|Borates naturels|Doğal boratlar|بورات طبيعية|Boratos naturais
+2502||Пирит (серный колчедан)|Pyrite|黄铁矿|Pyrit|Pirita|Pirite|Pyrite|Pirit|البيريت|Pirita
+## Нерудное и керамическое сырьё|Industrial and ceramic minerals|非金属及陶瓷矿物|Industrie- und Keramikminerale|Minerales industriales y cerámicos|Minerali industriali e ceramici|Minéraux industriels et céramiques|Endüstriyel ve seramik mineralleri|معادن صناعية وخزفية|Minerais industriais e cerâmicos
+2507||Каолин|Kaolin|高岭土|Kaolin|Caolín|Caolino|Kaolin|Kaolin|الكاولين|Caulim
+250810||Бентонит|Bentonite|膨润土|Bentonit|Bentonita|Bentonite|Bentonite|Bentonit|البنتونيت|Bentonita
+250830||Глина огнеупорная|Fireclay|耐火粘土|Feuerfester Ton|Arcilla refractaria|Argilla refrattaria|Argile réfractaire|Ateş kili|طين حراري|Argila refratária
+250510||Песок кварцевый|Silica sand|石英砂|Quarzsand|Arena de sílice|Sabbia silicea|Sable siliceux|Silis kumu|رمل السيليكا|Areia de sílica
+2506||Кварц и кварцит|Quartz and quartzite|石英及石英岩|Quarz und Quarzit|Cuarzo y cuarcita|Quarzo e quarzite|Quartz et quartzite|Kuvars ve kuvarsit|الكوارتز والكوارتزيت|Quartzo e quartzito
+252910||Полевой шпат|Feldspar|长石|Feldspat|Feldespato|Feldspato|Feldspath|Feldspat|الفلسبار|Feldspato
+2526||Тальк|Talc|滑石|Talk|Talco|Talco|Talc|Talk|التلك|Talco
+2525||Слюда|Mica|云母|Glimmer|Mica|Mica|Mica|Mika|الميكا|Mica
+2504||Графит природный|Natural graphite|天然石墨|Naturgraphit|Grafito natural|Grafite naturale|Graphite naturel|Doğal grafit|الجرافيت الطبيعي|Grafite natural
+251910||Магнезит|Magnesite|菱镁矿|Magnesit|Magnesita|Magnesite|Magnésite|Manyezit|المغنسيت|Magnesita
+2518||Доломит|Dolomite|白云石|Dolomit|Dolomita|Dolomite|Dolomie|Dolomit|الدولوميت|Dolomita
+2521||Известняк флюсовый|Limestone flux|石灰石熔剂|Kalkstein|Piedra caliza fundente|Calcare per fondente|Castine|Kireçtaşı|حجر جيري|Calcário fundente
+2512||Диатомит|Diatomite|硅藻土|Kieselgur|Diatomita|Diatomite|Diatomite|Diyatomit|الدياتوميت|Diatomita
+2509||Мел природный|Chalk|白垩|Kreide|Creta|Creta|Craie|Tebeşir|الطباشير|Giz natural
+252010||Гипсовый камень|Gypsum rock|石膏石|Gipsstein|Piedra de yeso|Pietra da gesso|Gypse|Alçıtaşı|حجر الجبس|Gipsita
+2524||Асбест хризотиловый|Chrysotile asbestos|温石棉|Chrysotilasbest|Asbesto crisotilo|Amianto crisotilo|Amiante chrysotile|Krizotil asbest|أسبستوس كريسوتيل|Amianto crisotila
+253010||Перлит и вермикулит|Perlite and vermiculite|珍珠岩及蛭石|Perlit und Vermiculit|Perlita y vermiculita|Perlite e vermiculite|Perlite et vermiculite|Perlit ve vermikülit|البيرلايت والفيرميكوليت|Perlita e vermiculita
+251320||Абразивы природные (гранат, корунд)|Natural abrasives (garnet, corundum)|天然磨料(石榴石、刚玉)|Natürliche Schleifmittel (Granat, Korund)|Abrasivos naturales (granate, corindón)|Abrasivi naturali (granato, corindone)|Abrasifs naturels (grenat, corindon)|Doğal aşındırıcılar (garnet, korund)|مواد كاشطة طبيعية (العقيق، الكوراندوم)|Abrasivos naturais (granada, coríndon)

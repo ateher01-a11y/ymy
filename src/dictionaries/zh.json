@@ -2164,5 +2164,22 @@
     "addProduct": "添加商品",
     "importPrice": "上传价格表",
     "setTerms": "合作条件"
+  },
+  "goods": {
+    "sections": "目录分类",
+    "sectionsHint": "原材料、半成品、零部件及成品：{n} 种",
+    "madeFrom": "所用原料",
+    "usedFor": "可用于生产",
+    "hs": "HS编码",
+    "unit": "通常计量单位",
+    "noOffers": "该商品暂无报价。请发布所需数量的采购需求，供应商将在招标中看到。",
+    "post": "发布采购需求",
+    "sell": "我销售此商品",
+    "matches": "目录中的匹配项",
+    "also": "同组其他商品",
+    "pickPh": "输入关键词：钢筋、橡胶、小麦……",
+    "pickNone": "未找到结果，请换个词",
+    "seoTitle": "{name}批发：商品种类、原料及HS编码",
+    "seoDescription": "{name}：目录中的子类别和商品及其HS编码。发布所需数量的采购需求，或提供您的商品。"
   }
 }
