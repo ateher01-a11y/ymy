@@ -3550,6 +3550,413 @@
       "filter": "Verification",
       "any": "any",
       "min": "level {n}+"
+    },
+    "export": {
+      "menu": "Export by country",
+      "title": "Export {to}: warehouse price and product readiness",
+      "intro": "Work out what your goods will cost on a warehouse in the buyer’s country and what the factory has to charge to stay competitive there. Then check what is missing before you can ship.",
+      "stepsTitle": "How to enter the market",
+      "steps": [
+        "Find out what the same goods cost on a warehouse in the buyer’s country.",
+        "Count your price up to the warehouse, then back from the market price to the factory.",
+        "Check the HS code, tests and label.",
+        "Bring in a pilot shipment to confirm the code and the duty.",
+        "Keep stock close to the buyers and offer it to wholesalers."
+      ],
+      "calcTitle": "Your shipment",
+      "calcHint": "All amounts are in US dollars. The form holds a made-up example: replace it with your own figures.",
+      "goods": "Factory value of the lot (FOB or FCA), $",
+      "qty": "Quantity in the lot",
+      "unit": "Unit",
+      "origin": "Country of origin",
+      "hs": "HS code",
+      "duty": "Base duty, %",
+      "dutyHint": "Empty: taken from the tariff by code",
+      "tons": "Weight, t",
+      "containers": "40' containers or trucks",
+      "pallets": "Pallets",
+      "freight": "Carriage to the port or border, $",
+      "days": "Days in transit",
+      "haulage": "Port or terminal → warehouse, per container, $",
+      "months": "Storage, months",
+      "setup": "One-off: tests, label, registration, $",
+      "lots": "Lots to spread it over",
+      "margin": "Importer's margin, %",
+      "target": "Competitor's warehouse price, $ per unit",
+      "count": "Calculate",
+      "cost": "Cost of the lot",
+      "price": "Wholesale price",
+      "perUnit": "per unit",
+      "where": "Point of sale",
+      "levels": {
+        "port": "Right after customs",
+        "delivered": "Delivered to the warehouse",
+        "warehouse": "From the warehouse"
+      },
+      "result": "Price from the warehouse: {price} per {unit}",
+      "resultNote": "Includes the importer's margin of {pct}%. The factory charges {fob} per {unit} on {term} terms.",
+      "usUnits": "In US units: {list}.",
+      "reverseTitle": "What the factory has to charge",
+      "reverseOk": "To sell from the warehouse at {target} per {unit}, the factory has to charge {fob} per {unit} on {term} terms. That is {pct}% below your price.",
+      "reverseFine": "At a market price of {target} per {unit} the factory can charge {fob} per {unit}. Your price fits with {pct}% to spare.",
+      "reverseNone": "At this market price delivery and import costs are not covered even if the goods were free.",
+      "reverseEmpty": "Enter a competitor's price to run the calculation backwards.",
+      "dutyUnknown": "The base duty is unknown and not in the total. Enter it in “Base duty” from the country’s official tariff.",
+      "column2": "The USA applies the higher column 2 rates to this country. The ordinary rate does not fit, so enter the column 2 rate.",
+      "china": "Some Chinese goods carry one more duty under the Section 301 lists. Check the code with a broker.",
+      "linesTitle": "What the price is made of",
+      "goodsLine": "Goods on {term} terms",
+      "lines": {
+        "import.s301": "Additional Section 301 duty {pct}%",
+        "import.s232": "Additional Section 232 duty {pct}%",
+        "import.labour": "Additional Section 301 duty by country {pct}%",
+        "import.hmf": "Harbor maintenance fee {pct}%",
+        "import.isf": "Importer security filing (ISF)",
+        "import.bond": "Customs bond",
+        "import.exam": "Reserve for a customs exam, {pct}% probability",
+        "port.drayage": "Haulage from the port or terminal to the warehouse",
+        "wh.unload": "Container unloading",
+        "wh.handling": "Receiving pallets",
+        "wh.storage": "Storage, {months} months",
+        "setup": "One-off costs, share of the lot (1 of {lots})",
+        "wh.money": "Money in stock: {pct}% a year for {months} months"
+      },
+      "note": "This is an estimate, not an offer. A customs broker in the importing country confirms duties and fees before a deal. Anti-dumping duties, product liability insurance and delivery to the customer are not included.",
+      "importerNote": "From 5 January 2027, importing in your own name without a CTPAT-certified broker is mostly for companies at least 51% owned by US citizens or green card holders.",
+      "importerLink": "More about the rule",
+      "checkTitle": "Is the product ready for import",
+      "checkText": "Answer 10 questions and see at once what has to be done before shipping.",
+      "yes": "Yes",
+      "no": "No",
+      "unsure": "Don't know",
+      "gapsTitle": "What has to be done",
+      "gapsEmpty": "The list appears after your first answer.",
+      "gapsCount": "Ready: {done} of {all}.",
+      "gapsLeft": "Still to answer: {n}.",
+      "questions": {
+        "importer": {
+          "ask": "Is there a company that will import the goods in its own name?",
+          "gap": "Find an importer in the buyer’s country: it answers for the documents, the duty and the label."
+        },
+        "composition": {
+          "ask": "Is the full composition known, with CAS numbers for chemicals?",
+          "gap": "Put together the composition by weight. The code and the requirements depend on it."
+        },
+        "lab": {
+          "ask": "Is there a lab report that this country accepts?",
+          "gap": "Find out which method applies and run the tests. A foreign report may not be accepted."
+        },
+        "label": {
+          "ask": "Is there a label that follows this country’s rules, checked by a lawyer?",
+          "gap": "Prepare a label in the required language. Remove claims you cannot prove."
+        },
+        "originMark": {
+          "ask": "Is the country of origin marked on the goods or the packaging?",
+          "gap": "Mark the country of origin in the language the importing country requires."
+        },
+        "states": {
+          "ask": "Have you checked the rules of the states where you will sell?",
+          "gap": "Choose one or two states and check their rules: they differ for fertilizers and building materials."
+        },
+        "packing": {
+          "ask": "Do you know the weight, size and units per pallet and container?",
+          "gap": "Draw up a packing plan: without it the price per unit is not exact."
+        },
+        "rival": {
+          "ask": "Do you know what the same goods cost on a warehouse in this country?",
+          "gap": "Get prices from 5–10 suppliers for the same unit and volume."
+        },
+        "stock": {
+          "ask": "Is there a warehouse and a person on site to ship orders?",
+          "gap": "Find a warehouse. Wholesalers prefer goods that are already in their country."
+        },
+        "pilot": {
+          "ask": "Has a pilot shipment already cleared customs in this country?",
+          "gap": "Start with a small lot: it confirms the code, the duty and the list of documents."
+        },
+        "rules": {
+          "ask": "Do you know which mandatory documents the product needs?",
+          "gap": "Find out whether it needs a certificate, a declaration, a registration or a permit, and who arranges it."
+        }
+      },
+      "requestTitle": "Get help",
+      "requestText": "Your answers and the calculation go with the request. We will look at what your product needs and write to you.",
+      "product": "Product",
+      "productHint": "For example: birch plywood 18 mm, 3 containers a month",
+      "send": "Send request",
+      "sent": "Thank you! We have your request and will reply by e-mail.",
+      "error": "Check the fields: the product, your name and a valid e-mail are needed.",
+      "catTime": "Preparation",
+      "monthsApprox": "{n} months",
+      "varies": "depends on the product",
+      "titlePlain": "Export: {name}. Warehouse price and product readiness",
+      "to": {
+        "US": "to the USA",
+        "GB": "to the UK",
+        "AE": "to the UAE",
+        "NL": "to the Netherlands",
+        "PH": "to the Philippines",
+        "CZ": "to Czechia"
+      },
+      "hubTitle": "Export by country: price on the buyer’s warehouse",
+      "hubText": "Choose the country you want to sell to. You get the price up to the warehouse, the same calculation back to the factory price, and a list of what is needed for import.",
+      "hubFeatured": "Popular markets",
+      "hubTariff": "Duty is filled in by HS code",
+      "hubOther": "Other countries: enter the duty yourself",
+      "hubVat": "Import VAT {pct}%",
+      "hubNoVat": "No import VAT",
+      "hubOwn": "Requirements listed",
+      "mode": "Main carriage",
+      "modes": {
+        "SEA": "Sea",
+        "ROAD": "Road",
+        "RAIL": "Rail"
+      },
+      "rates": "Warehouse prices",
+      "unload": "Unloading a container, $",
+      "palletIn": "Receiving a pallet, $",
+      "palletMonth": "Storing a pallet for a month, $",
+      "moneyPct": "Cost of money in stock, % a year",
+      "ratesUs": "The figures are average US warehouse prices.",
+      "ratesOther": "The figures are US warehouse prices: we have no local ones for this country yet. Enter your own.",
+      "tariffLink": "Official tariff",
+      "dutyBasis": "The base duty comes from the {year} tariff. Trade agreement preferences are not included.",
+      "dutyRange": "Rates under this code run from {min}% to {max}%, the average is used. Enter 6 digits of the code.",
+      "dutyUnion": "Both countries are in one customs union, so there is no duty.",
+      "vat": "Import VAT {pct}%: {sum}. It is not in the price, the importer can usually recover it.",
+      "vatUnion": "VAT inside the union follows separate rules and is not in the price.",
+      "vatUnknown": "Check the import VAT rate for this country: we do not have it.",
+      "noteUs": "Additional US duties are as of December 2026 and change often.",
+      "marketTitle": "What to check for this market",
+      "marketText": "Start with the product requirements: they take longer than the shipping.",
+      "sourceLink": "Official source",
+      "markets": {
+        "US": {
+          "note": "Preparation times come from companies that prepare goods for import into the USA. They are approximate.",
+          "points": [
+            [
+              "Fertilizers",
+              "Registration in every state separately, analysis of composition and heavy metals, claims on the label. A state may ask for trials on local soils.",
+              "3–5"
+            ],
+            [
+              "Building materials",
+              "State building code and fire tests. In Florida exterior wall panels, windows, doors and roofing need a separate approval.",
+              "2–3"
+            ],
+            [
+              "Dietary supplements",
+              "Composition and the Supplement Facts panel, no claims of treatment, FDA registration of the factory.",
+              "1.5–2"
+            ],
+            [
+              "Food",
+              "FDA registration of the factory, the importer’s supplier verification programme, the nutrition panel, a heavy metals test.",
+              ""
+            ],
+            [
+              "Pet food and treats",
+              "Goods of animal origin usually need a USDA permit. It is obtained before the cargo leaves.",
+              "1"
+            ],
+            [
+              "Household chemicals",
+              "Composition check by CAS numbers, EPA and state requirements.",
+              "2"
+            ],
+            [
+              "Cosmetics",
+              "FDA rules and state requirements, Prop 65 warnings for California.",
+              ""
+            ],
+            [
+              "Raw materials and semi-finished goods",
+              "The grade and values the buyer needs, a certificate of analysis, anti-dumping duties by country and factory.",
+              "2–3"
+            ]
+          ]
+        },
+        "EU": {
+          "note": "",
+          "points": [
+            [
+              "Safety and CE marking",
+              "Machinery, electrical goods, construction products, toys, protective equipment and other groups need the CE mark, with a declaration and technical documentation.",
+              ""
+            ],
+            [
+              "Chemicals and composition",
+              "Substances are registered under REACH, mixtures are labelled under CLP. Start with the composition by CAS number.",
+              ""
+            ],
+            [
+              "Steel, aluminium, cement, fertilizers",
+              "The CBAM carbon charge applies: since 2026 an importer bringing in more than 50 t a year needs the status of authorised declarant. The factory has to provide emissions data.",
+              ""
+            ],
+            [
+              "Wood, coffee, cocoa, soy, rubber, palm oil, beef",
+              "EUDR deforestation rules: from 30 December 2026 for large and medium companies, from 30 June 2027 for other small ones. Coordinates of the plots of origin are needed.",
+              ""
+            ],
+            [
+              "Food",
+              "Goods of animal origin come only from approved countries and establishments. The label is in the language of the country of sale.",
+              ""
+            ]
+          ]
+        },
+        "EAEU": {
+          "note": "",
+          "points": [
+            [
+              "TR CU certificate or declaration",
+              "Most industrial and consumer goods have to be confirmed against the technical regulations and carry the EAC mark. The applicant is a local company.",
+              ""
+            ],
+            [
+              "Mandatory digital marking",
+              "Each country of the union has its own list of goods with digital codes. The importer obtains the codes for imported goods.",
+              ""
+            ],
+            [
+              "Food and goods of animal origin",
+              "A veterinary or phytosanitary certificate is needed. For many goods the establishment has to be on the approved register.",
+              ""
+            ],
+            [
+              "Import into Russia from union countries by road",
+              "Since 2026 the SPOT system of expected deliveries applies. The importer reports the delivery in advance.",
+              ""
+            ],
+            [
+              "Label",
+              "Information in Russian and, where required, in the language of the country of sale: composition, manufacturer, importer, date.",
+              ""
+            ]
+          ]
+        },
+        "GB": {
+          "note": "",
+          "points": [
+            [
+              "UKCA or CE marking",
+              "Great Britain recognises the CE mark with no end date for many product groups. Construction products follow separate rules.",
+              ""
+            ],
+            [
+              "Steel, aluminium, cement, fertilizers",
+              "The UK CBAM carbon charge starts on 1 January 2027. Importers register if they bring in more than £50,000 of such goods in 12 months.",
+              ""
+            ],
+            [
+              "Chemicals",
+              "UK REACH applies and is separate from the European one.",
+              ""
+            ]
+          ]
+        },
+        "CN": {
+          "note": "",
+          "points": [
+            [
+              "Food",
+              "The overseas manufacturer is registered with China Customs. New rules apply since 1 June 2026, and the registration number goes into the declaration.",
+              ""
+            ],
+            [
+              "Electrical goods, vehicle parts, toys",
+              "Many groups need compulsory CCC certification with a factory inspection.",
+              ""
+            ],
+            [
+              "Label",
+              "Food and consumer goods need information in Chinese.",
+              ""
+            ]
+          ]
+        },
+        "IN": {
+          "note": "",
+          "points": [
+            [
+              "Compulsory BIS certification",
+              "Hundreds of products have to meet an Indian standard. The foreign factory registers with BIS before shipping and pays for the inspectors’ visit.",
+              ""
+            ],
+            [
+              "Representative in India",
+              "A foreign manufacturer needs a representative in the country for BIS certification.",
+              ""
+            ],
+            [
+              "Food",
+              "Import clearance is issued by FSSAI.",
+              ""
+            ]
+          ]
+        },
+        "TR": {
+          "note": "",
+          "points": [
+            [
+              "CE mark and documents",
+              "Many industrial goods need the CE mark, technical documentation and proof of conformity.",
+              ""
+            ],
+            [
+              "Inspection on import",
+              "Goods on the control lists are checked through the TAREKS system and the TSE standards institute. The importer applies.",
+              ""
+            ],
+            [
+              "Additional duties",
+              "On top of the base rate Türkiye may charge additional duties by country of origin. Check the code with a broker.",
+              ""
+            ]
+          ]
+        },
+        "SA": {
+          "note": "",
+          "points": [
+            [
+              "SABER system",
+              "The importer registers the product in SABER. Regulated goods need a product certificate and then a certificate for each shipment.",
+              ""
+            ],
+            [
+              "Food and medical devices",
+              "They fall under the SFDA and follow separate rules.",
+              ""
+            ]
+          ]
+        }
+      },
+      "generic": {
+        "note": "We do not have a detailed list for this country yet. Send a request and we will check the requirements for your product.",
+        "points": [
+          [
+            "Proof of conformity",
+            "Find out whether the product needs a certificate, a declaration or a registration before shipping.",
+            ""
+          ],
+          [
+            "Permits",
+            "Check licences and quotas, and for food a veterinary or phytosanitary certificate.",
+            ""
+          ],
+          [
+            "Label",
+            "Check the language, the mandatory information and the country of origin mark.",
+            ""
+          ],
+          [
+            "Preferential duty",
+            "Check for a trade agreement between the countries: a certificate of origin can lower the rate.",
+            ""
+          ]
+        ]
+      }
     }
   },
   "support": {

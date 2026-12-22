@@ -43,6 +43,7 @@ async function CountryPageBody({ params }: PageProps<"/[lang]/countries/[code]">
       <div>
         <h1 className="text-2xl font-bold text-navy">{r.countryTitle.replace("{name}", name)}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{r.countryIntro.replace("{name}", name)}</p>
+        <Link href={`/${lang}/export/${code}`} className="mt-2 inline-block text-sm text-brand hover:underline">{dict.bx.export.menu}: {name} →</Link>
       </div>
       <Suspense fallback={<div className="h-64 animate-pulse bg-slate-200" />}>
         <Body lang={lang} dict={dict} C={C} />

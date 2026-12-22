@@ -14,7 +14,7 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     [s.about, [[`/${lang}/blog`, s.blog], [`/${lang}/info/contacts`, s.contacts], [`/${lang}/info/requisites`, s.requisites]]],
     [f.clients, [[`/${lang}/account/deals`, s.menu.orders], [`/${lang}/faq`, s.faq], [`/${lang}/info/returns`, f.returns], [`/${lang}/rfq`, s.menu.auction]]],
     [f.partners, [[`/${lang}/info/how`, f.becomeSupplier], [`/${lang}/pricing`, dict.bx.pricing.menu], [`/${lang}/developers`, f.api], [`/${lang}/faq`, f.help], [`/${lang}/info/legal`, f.legal]]],
-    [dict.bx.ref.services, [[`/${lang}/check`, dict.bx.check.menu], [`/${lang}/tools`, dict.bx.tools.title], [`/${lang}/schedules`, dict.bx.sched.menu], [`/${lang}/freight/index`, dict.bx.index.menu], [`/${lang}/insurance`, dict.bx.insurance.title], [`/${lang}/finance`, dict.bx.finance.title], [`/${lang}/hs`, dict.bx.ref.hsTitle], [`/${lang}/ports`, dict.bx.ref.portsTitle], [`/${lang}/countries`, dict.bx.ref.countriesTitle], [`/${lang}/incoterms`, dict.bx.ref.incotermsTitle]]],
+    [dict.bx.ref.services, [[`/${lang}/check`, dict.bx.check.menu], [`/${lang}/tools`, dict.bx.tools.title], [`/${lang}/export`, dict.bx.export.menu], [`/${lang}/schedules`, dict.bx.sched.menu], [`/${lang}/freight/index`, dict.bx.index.menu], [`/${lang}/insurance`, dict.bx.insurance.title], [`/${lang}/finance`, dict.bx.finance.title], [`/${lang}/hs`, dict.bx.ref.hsTitle], [`/${lang}/ports`, dict.bx.ref.portsTitle], [`/${lang}/countries`, dict.bx.ref.countriesTitle], [`/${lang}/incoterms`, dict.bx.ref.incotermsTitle]]],
   ];
   return (
     <footer className="mt-16 print:hidden">
