@@ -33,6 +33,7 @@ import { faqLd, productLd } from "@/lib/structured-data";
 import { RichText } from "@/components/site/rich-text";
 import { productSpecs } from "@/lib/specs";
 import { faqPairs } from "@/lib/rich-text";
+import { goodsTree } from "@/lib/goods";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/products/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
@@ -105,7 +106,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
       <Breadcrumbs ld={p.published} items={[
         { name: dict.supplier.home, url: `/${lang}` },
         { name: dict.catalog.title, url: `/${lang}/catalog` },
-        { name: t(p.category.name, lang), url: `/${lang}/catalog/${p.category.slug}` },
+        ...(await goodsTree()).path(p.category.slug).map((c) => ({ name: t(c.name, lang), url: `/${lang}/catalog/${c.slug}` })),
         { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` },
       ]} />
       {!p.published && <p className="bg-amber-50 px-3 py-2 text-sm text-amber-800">{d.draft}</p>}

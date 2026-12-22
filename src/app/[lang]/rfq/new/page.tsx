@@ -6,6 +6,7 @@ import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib
 import { getProductBySlug } from "@/lib/queries";
 import { formOptions, requireCompany } from "@/lib/seller";
 import { site } from "@/config/site";
+import { goodsTree } from "@/lib/goods";
 
 export const generateMetadata = privateMeta((d) => d.rfqForm.titleNew);
 
@@ -30,6 +31,8 @@ async function NewRfq({ lang, dict, searchParams }: { lang: Locale; dict: Dictio
   const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   const product = typeof sp.product === "string" ? await getProductBySlug(sp.product) : null;
   const { categories, countries } = await formOptions(lang);
+  // "Post a request" on a goods page: /rfq/new?category=armatura fills the name, category and unit.
+  const goods = str(sp.category) ? (await goodsTree()).bySlug.get(str(sp.category)) : undefined;
   return (
     <RfqForm
       lang={lang}
@@ -38,15 +41,16 @@ async function NewRfq({ lang, dict, searchParams }: { lang: Locale; dict: Dictio
       payments={dict.cart.paymentMethods}
       deliveryBy={dict.lots.deliveryBy}
       categories={categories}
+      picker={{ ph: dict.goods.pickPh, none: dict.goods.pickNone }}
       countries={countries}
       currencies={site.currencies}
       initial={{
-        title: product ? t(product.name, lang) : str(sp.title).slice(0, 200),
-        categoryId: product?.categoryId ?? "",
+        title: product ? t(product.name, lang) : str(sp.title).slice(0, 200) || (goods?.hsCodes.length ? t(goods.name, lang) : ""),
+        categoryId: product?.categoryId ?? goods?.id ?? "",
         productId: product?.id,
         // Prefill from the AI assistant: /rfq/new?title=&quantity=&unit=&destination=&destCountry=&deliverBy=
         quantity: product ? String(product.moq) : str(sp.quantity),
-        unit: product?.unit ?? (str(sp.unit) || "t"),
+        unit: product?.unit ?? (str(sp.unit) || goods?.unit || "t"),
         destCountry: /^[A-Z]{2}$/.test(str(sp.destCountry)) ? str(sp.destCountry) : company.country,
         destination: str(sp.destination).slice(0, 120),
         description: str(sp.deliverBy) ? `${dict.assistant.deadline}: ${str(sp.deliverBy)}` : "",

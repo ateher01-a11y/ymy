@@ -2164,5 +2164,22 @@
     "addProduct": "Aggiungi prodotto",
     "importPrice": "Carica listino",
     "setTerms": "Condizioni di lavoro"
+  },
+  "goods": {
+    "sections": "Sezioni del catalogo",
+    "sectionsHint": "Materie prime, semilavorati, componenti e prodotti finiti: {n} tipi",
+    "madeFrom": "Prodotto con",
+    "usedFor": "Serve a produrre",
+    "hs": "Codice SA",
+    "unit": "Unità abituale",
+    "noOffers": "Non ci sono ancora offerte per questo prodotto. Pubblichi una richiesta con il volume necessario: i fornitori la vedranno tra le gare.",
+    "post": "Pubblica una richiesta",
+    "sell": "Vendo questo prodotto",
+    "matches": "Trovato nel catalogo",
+    "also": "Altro in questo gruppo",
+    "pickPh": "Digiti: tondino, gomma, grano…",
+    "pickNone": "Nessun risultato, provi un'altra parola",
+    "seoTitle": "{name} all'ingrosso: tipi, materie prime e codici SA",
+    "seoDescription": "{name}: sottocategorie e prodotti del catalogo con codici SA. Pubblichi una richiesta per il volume necessario o offra i suoi prodotti."
   }
 }

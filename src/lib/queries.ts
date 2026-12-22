@@ -2,9 +2,10 @@ import "server-only";
 import { slugBase } from "@/lib/slug";
 import { connection } from "next/server";
 import { Prisma, type Incoterm, type TransportMode } from "@prisma/client";
-import { db, demoHidden } from "@/lib/db";
+import { db } from "@/lib/db";
 import type { Rates } from "@/lib/money";
 import { queryTerms } from "@/lib/search-terms";
+import { goodsTree, inCategory, productCounts } from "@/lib/goods";
 
 // All reads here are fresh per request (marketplace data changes constantly).
 // Callers render them inside <Suspense>.
@@ -15,15 +16,11 @@ export async function getRates(): Promise<Rates> {
   return Object.fromEntries(rows.map((r) => [r.quote, Number(r.perUsd)]));
 }
 
+/** Sections of the catalog; the counts include every product of the groups and goods below. */
 export async function getCategories() {
   await connection();
-  // Nested counts don't pass through the demo filter of lib/db, so it is applied here.
-  const products = (await demoHidden()) ? { where: { company: { demo: false } } } : true;
-  return db.category.findMany({
-    where: { parentId: null },
-    orderBy: { sort: "asc" },
-    include: { _count: { select: { products } } },
-  });
+  const [tree, counts] = await Promise.all([goodsTree(), productCounts()]);
+  return tree.sections.map((c) => ({ ...c, _count: { products: counts.get(c.slug) ?? 0 } }));
 }
 
 export type ProductFilter = { categorySlug?: string; q?: string; origin?: string; incoterm?: string; companyId?: string; hs?: string; promo?: boolean; newDays?: number; take?: number };
@@ -47,7 +44,7 @@ export async function getProducts(opts: ProductFilter = {}) {
       published: true,
       company: { blocked: false },
       ...(ids ? { id: { in: ids } } : {}),
-      ...(opts.categorySlug ? { category: { slug: opts.categorySlug } } : {}),
+      ...(opts.categorySlug ? { category: inCategory(opts.categorySlug) } : {}),
       ...(opts.origin ? { originCountry: opts.origin } : {}),
       ...(opts.incoterm ? { incoterms: { has: opts.incoterm as Incoterm } } : {}),
       ...(opts.companyId ? { companyId: opts.companyId } : {}),
@@ -229,15 +226,21 @@ export async function getPromos(take?: number) {
 
 const tileInclude = { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" as const } } };
 
-/** Same category, other products, most recent first. */
+/** Same goods first, then the same group, then the whole section, most recent first. */
 export async function getSimilar(p: { id: string; categoryId: string }, take = 8) {
   await connection();
-  return db.product.findMany({
-    where: { published: true, company: { blocked: false }, categoryId: p.categoryId, id: { not: p.id } },
-    include: tileInclude,
-    orderBy: { createdAt: "desc" },
-    take,
-  });
+  const tree = await goodsTree();
+  const out: Prisma.ProductGetPayload<{ include: typeof tileInclude }>[] = [];
+  for (const c of tree.path(tree.byId.get(p.categoryId)?.slug).reverse()) {
+    if (out.length >= take) break;
+    out.push(...await db.product.findMany({
+      where: { published: true, company: { blocked: false }, category: inCategory(c.slug), id: { notIn: [p.id, ...out.map((x) => x.id)] } },
+      include: tileInclude,
+      orderBy: { createdAt: "desc" },
+      take: take - out.length,
+    }));
+  }
+  return out;
 }
 
 /** "Bought together": other products from the orders that contained this one. */

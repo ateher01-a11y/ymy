@@ -16,6 +16,7 @@ import { findOffers, productOffer, resolveCity, siteBase } from "@/lib/agent/off
 import { parseRequest } from "@/lib/agent/parse";
 import { readWithModel } from "@/lib/agent/llm";
 import { actionStatus, gated, journal, orderInput, rfqInput, ToolError, type AgentContext } from "@/lib/agent/actions";
+import { type GoodsCategory, categoryChildren, findGoods, goodsTree, inCategory, productCounts } from "@/lib/goods";
 
 type Annotations = { readOnlyHint?: boolean; destructiveHint?: boolean; idempotentHint?: boolean; openWorldHint?: boolean };
 type Tool = {
@@ -164,13 +165,19 @@ export const TOOLS: Tool[] = [
   {
     name: "list_categories",
     title: "Catalog categories",
-    description: "Category slugs and names with product counts.",
-    input: z.object({ lang }),
+    description: "The catalog tree: sections → groups → goods (raw materials, semi-finished and finished products) with HS codes and product counts. Without arguments: the sections. parent: what is inside a section or group, or one item's raw materials and uses. query: find goods by name in any language or by HS code. Any slug works as a category in other tools.",
+    input: z.object({ parent: z.string().optional().describe("Slug of a section, group or item"), query: z.string().optional(), lang }),
     access: "public",
     annotations: READ,
-    run: async (a: { lang?: string }) => {
-      const cats = await db.category.findMany({ where: { parentId: null }, orderBy: { sort: "asc" }, include: { _count: { select: { products: true } } } });
-      return cats.map((c) => ({ slug: c.slug, name: t(c.name, langOf(a.lang)), products: c._count.products }));
+    run: async (a: { parent?: string; query?: string; lang?: string }) => {
+      const l = langOf(a.lang);
+      const [tree, counts] = await Promise.all([goodsTree(), productCounts()]);
+      const row = (c: GoodsCategory) => ({ slug: c.slug, name: t(c.name, l), products: counts.get(c.slug) ?? 0, ...(c.hsCodes.length ? { hsCodes: c.hsCodes, unit: c.unit } : {}), url: `${siteBase()}/${l}/catalog/${c.slug}` });
+      if (a.query) return findGoods(tree, a.query, 50).map(row);
+      if (!a.parent) return tree.sections.map(row);
+      const c = tree.bySlug.get(a.parent);
+      if (!c) throw new ToolError("not_found", "No such category");
+      return { ...row(c), path: tree.path(c.slug).map((x) => x.slug), items: categoryChildren(tree, c.slug).map(row), madeFrom: tree.madeFrom(c).map(row), usedFor: tree.usedFor(c).map(row) };
     },
   },
   {
@@ -215,7 +222,7 @@ export const TOOLS: Tool[] = [
     annotations: READ,
     run: async (a: { query?: string; category?: string; dest_country?: string; limit?: number; lang?: string }) => {
       const rows = await db.rfq.findMany({
-        where: { status: "OPEN", closesAt: { gt: new Date() }, buyer: { blocked: false }, ...(a.category ? { category: { slug: a.category } } : {}), ...(a.dest_country ? { destCountry: a.dest_country.toUpperCase() } : {}), ...(a.query ? { title: { contains: a.query, mode: "insensitive" as const } } : {}) },
+        where: { status: "OPEN", closesAt: { gt: new Date() }, buyer: { blocked: false }, ...(a.category ? { category: inCategory(a.category) } : {}), ...(a.dest_country ? { destCountry: a.dest_country.toUpperCase() } : {}), ...(a.query ? { title: { contains: a.query, mode: "insensitive" as const } } : {}) },
         include: { category: true, _count: { select: { bids: true } } },
         orderBy: { closesAt: "asc" },
         take: a.limit ?? 20,

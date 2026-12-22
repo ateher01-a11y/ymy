@@ -67,7 +67,8 @@ export async function applyStock(companyId: string, rows: unknown[], source: str
   let created = 0;
   // A category is found by its slug or by its name in any language ("metals", "Металлы и прокат").
   const cats = new Map<string, string>();
-  for (const c of await db.category.findMany()) {
+  // Sections go last: when a section and its goods share a name, the section wins.
+  for (const c of (await db.category.findMany()).sort((a, b) => Number(!a.parentId) - Number(!b.parentId))) {
     cats.set(norm(c.slug), c.id);
     for (const n of Object.values((c.name as Record<string, string> | null) ?? {})) if (typeof n === "string") cats.set(norm(n.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, "")), c.id);
   }
