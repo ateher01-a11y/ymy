@@ -191,7 +191,7 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
         <label className="text-sm font-medium md:col-span-2">{f.deliverTo}
           <select name="to" defaultValue={ctx?.to.id ?? ""} className={field} data-testid="filter-to">
             <option value="">{f.noDelivery}</option>
-            <CityOptions lang={lang} />
+            <CityOptions lang={lang} selected={ctx?.to} />
           </select>
         </label>
         <label className="text-sm font-medium">{dict.world.filter}

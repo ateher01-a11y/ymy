@@ -100,6 +100,7 @@ export async function applyProductTexts(db: PrismaClient) {
       // The variant's own characteristic (grade, size...) follows a corrected name.
       if (variantRu) attrs = attrs.map((a) => (a.key === tpl.attr[1] ? { ...a, value: variantRu } : a));
       attrs = attrs.filter((a) => a.key !== GOST_KEY);
+      for (const [k, value] of TEXTS[key].attrs ?? []) if (!attrs.some((a) => a.key === k)) attrs.push({ key: k, value });
       if (vt.gost) attrs.push({ key: GOST_KEY, value: vt.gost });
     }
 

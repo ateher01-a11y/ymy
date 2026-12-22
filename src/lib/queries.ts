@@ -281,15 +281,23 @@ function nameWords(name: unknown) {
   return new Set(en.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2).slice(0, 3));
 }
 
+/** HS headings up to two away within the same chapter: "4412" → 4410, 4411, 4413, 4414. */
+function nearHeadings(hs: string) {
+  const n = Number(hs.slice(0, 4));
+  return [-1, 1, -2, 2].map((d) => String(n + d).padStart(4, "0")).filter((h) => h.slice(0, 2) === hs.slice(0, 2));
+}
+
 /**
  * Analogues: the same goods (same HS code, closest name) from other producers, other countries first,
- * so a buyer can compare origins and prices; falls back to the category.
+ * so a buyer can compare origins and prices. When there are few, goods of the neighbouring headings of the same HS chapter
+ * (plywood 4412 → fibreboard 4411, particle board 4410), never the rest of the category (cement next to plywood).
+ * The category stands in only for a product without an HS code.
  */
 export async function getAnalogs(p: { id: string; companyId: string; categoryId: string; hsCode: string | null; originCountry: string; name: unknown }, take = 12) {
   await connection();
   const base = { published: true, company: { blocked: false }, id: { not: p.id }, companyId: { not: p.companyId } };
   const list = p.hsCode
-    ? await db.product.findMany({ where: { ...base, hsCode: p.hsCode }, include: tileInclude, take: 200 })
+    ? await db.product.findMany({ where: { ...base, hsCode: { startsWith: p.hsCode.slice(0, 4) } }, include: tileInclude, take: 200 })
     : [];
   const words = nameWords(p.name);
   const score = (q: (typeof list)[number]) => {
@@ -304,7 +312,8 @@ export async function getAnalogs(p: { id: string; companyId: string; categoryId:
   const relevant = picked.filter((q) => score(q) >= 10 || !words.size);
   const out = (relevant.length >= 3 ? relevant : picked).slice(0, take);
   if (out.length >= 4) return out;
-  const more = await db.product.findMany({ where: { ...base, categoryId: p.categoryId, id: { notIn: [p.id, ...out.map((q) => q.id)] } }, include: tileInclude, orderBy: { createdAt: "desc" }, take: take - out.length });
+  const near = p.hsCode ? nearHeadings(p.hsCode) : null;
+  const more = await db.product.findMany({ where: { ...base, ...(near ? { OR: near.map((h) => ({ hsCode: { startsWith: h } })) } : { categoryId: p.categoryId }), id: { notIn: [p.id, ...out.map((q) => q.id)] } }, include: tileInclude, orderBy: { createdAt: "desc" }, take: take - out.length });
   return [...out, ...more];
 }
 

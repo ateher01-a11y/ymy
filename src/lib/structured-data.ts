@@ -5,8 +5,9 @@ import { urlKey } from "@/lib/slug";
  * products with wholesale tiered prices, suppliers as organizations, tenders as Demand, FAQ, articles, breadcrumbs.
  */
 import { site } from "@/config/site";
-import { t, type Locale } from "@/lib/i18n";
+import { t, type Dictionary, type Locale } from "@/lib/i18n";
 import { plainText } from "@/lib/rich-text";
+import { productSpecs } from "@/lib/specs";
 import { applyPromo, promoActive } from "@/lib/pricing";
 import { siteBase } from "@/lib/agent/offers";
 
@@ -16,7 +17,21 @@ const abs = (u: string) => (u.startsWith("http") ? u : `${siteBase()}${u.startsW
 const UNIT_CODE: Record<string, string> = { t: "TNE", kg: "KGM", pcs: "H87", m3: "MTQ", m2: "MTK", m: "MTR", set: "SET", l: "LTR", container: "CH" };
 const unitCode = (u: string) => UNIT_CODE[u] ?? "H87";
 
-export function organizationLd() {
+/** What the marketplace deals with, for Organization.knowsAbout, in the page language. */
+const TOPICS: Record<Locale, string[]> = {
+  en: ["B2B wholesale", "cross-border trade", "industrial goods", "freight and logistics", "trade finance", "tenders and reverse auctions"],
+  ru: ["оптовая торговля B2B", "внешняя торговля", "промышленные товары", "грузоперевозки и логистика", "торговое финансирование", "тендеры и обратные аукционы"],
+  zh: ["B2B批发", "跨境贸易", "工业品", "货运与物流", "贸易融资", "招标与反向拍卖"],
+  de: ["B2B-Großhandel", "grenzüberschreitender Handel", "Industriegüter", "Fracht und Logistik", "Handelsfinanzierung", "Ausschreibungen und Rückwärtsauktionen"],
+  es: ["venta mayorista B2B", "comercio internacional", "productos industriales", "transporte y logística", "financiación comercial", "licitaciones y subastas inversas"],
+  it: ["ingrosso B2B", "commercio internazionale", "beni industriali", "trasporti e logistica", "finanza commerciale", "gare e aste al ribasso"],
+  fr: ["vente en gros B2B", "commerce international", "produits industriels", "fret et logistique", "financement du commerce", "appels d'offres et enchères inversées"],
+  tr: ["B2B toptan ticaret", "sınır ötesi ticaret", "sanayi ürünleri", "taşımacılık ve lojistik", "ticaret finansmanı", "ihaleler ve açık eksiltmeler"],
+  ar: ["تجارة الجملة بين الشركات", "التجارة عبر الحدود", "السلع الصناعية", "الشحن والخدمات اللوجستية", "تمويل التجارة", "المناقصات والمزادات العكسية"],
+  pt: ["atacado B2B", "comércio internacional", "produtos industriais", "frete e logística", "financiamento comercial", "licitações e leilões reversos"],
+};
+
+export function organizationLd(lang: Locale) {
   const base = siteBase();
   return {
     "@context": "https://schema.org",
@@ -25,8 +40,11 @@ export function organizationLd() {
     name: site.brand,
     url: base,
     logo: `${base}/logo.svg`,
-    description: site.tagline.en,
-    knowsAbout: ["B2B wholesale", "cross-border trade", "industrial goods", "freight and logistics", "trade finance", "tenders and reverse auctions"],
+    description: site.tagline[lang] ?? site.tagline.en,
+    knowsAbout: TOPICS[lang],
+    // Return terms are each supplier's own, so the site states only the page that describes them. Google takes a bare link
+    // at the Organization level only; at the Offer level it wants a country and a return window we don't know.
+    hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", merchantReturnLink: `${base}/${lang}/info/returns` },
   };
 }
 
@@ -62,7 +80,7 @@ type P = {
   priceTiers: { minQty: unknown; price: unknown; incoterm: string }[];
 };
 
-export function productLd(p: P, lang: Locale, reviews: { score: number; text: string | null; createdAt: Date; company: { name: string } }[] = []) {
+export function productLd(p: P, lang: Locale, dict: Dictionary, reviews: { score: number; text: string | null; createdAt: Date; company: { name: string } }[] = []) {
   const url = abs(`/${lang}/products/${p.slug}`);
   const prices = p.priceTiers.map((x) => ({ min: Number(x.minQty), price: applyPromo(Number(x.price), p), incoterm: x.incoterm }));
   const first = [...prices].sort((a, b) => a.min - b.min)[0];
@@ -71,7 +89,8 @@ export function productLd(p: P, lang: Locale, reviews: { score: number; text: st
   const stock = p.stock == null ? null : Number(p.stock);
   const availability = stock != null && stock > 0 ? "https://schema.org/InStock" : p.capacityMonth != null && Number(p.capacityMonth) > 0 ? "https://schema.org/PreOrder" : "https://schema.org/BackOrder";
   const validUntil = promoActive(p) && p.promoUntil ? p.promoUntil : new Date(Date.now() + 30 * 86_400_000);
-  const attrs = Array.isArray(p.attributes) ? (p.attributes as { key: string; value: string }[]) : [];
+  const { specs, certificates } = productSpecs(p, lang, dict.productForm.hsCode);
+  const unitText = (dict.lot.units as Record<string, string>)[p.unit] ?? p.unit;
   const seller = { "@type": "Organization", "@id": abs(`/${lang}/companies/${urlKey(p.company)}#org`), name: p.company.name, url: abs(`/${lang}/companies/${urlKey(p.company)}`) };
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.score, 0) / reviews.length : 0;
   return {
@@ -88,10 +107,9 @@ export function productLd(p: P, lang: Locale, reviews: { score: number; text: st
     countryOfOrigin: { "@type": "Country", name: p.originCountry },
     manufacturer: seller,
     additionalProperty: [
-      ...attrs.slice(0, 30).map((a) => ({ "@type": "PropertyValue", name: a.key, value: a.value })),
-      ...(p.hsCode ? [{ "@type": "PropertyValue", name: "HS code", propertyID: "HS", value: p.hsCode }] : []),
-      ...(p.certificates.length ? [{ "@type": "PropertyValue", name: "Certificates", value: p.certificates.join(", ") }] : []),
-      ...(p.leadTimeDays != null ? [{ "@type": "PropertyValue", name: "Lead time, days", value: p.leadTimeDays }] : []),
+      ...specs.slice(0, 30).map((a) => ({ "@type": "PropertyValue", name: a.key, ...(p.hsCode && a.key === dict.productForm.hsCode ? { propertyID: "HS" } : {}), value: a.value })),
+      ...(certificates.length ? [{ "@type": "PropertyValue", name: dict.product.certificates, value: certificates.join(", ") }] : []),
+      ...(p.leadTimeDays != null ? [{ "@type": "PropertyValue", name: `${dict.catalog.lead}, ${dict.catalog.days}`, value: p.leadTimeDays }] : []),
     ],
     ...(low != null && first
       ? {
@@ -105,7 +123,7 @@ export function productLd(p: P, lang: Locale, reviews: { score: number; text: st
             itemCondition: "https://schema.org/NewCondition",
             businessFunction: "https://purl.org/goodrelations/v1#Sell",
             eligibleCustomerType: "https://purl.org/goodrelations/v1#Business",
-            eligibleQuantity: { "@type": "QuantitativeValue", minValue: Number(p.moq), unitCode: unitCode(p.unit), unitText: p.unit },
+            eligibleQuantity: { "@type": "QuantitativeValue", minValue: Number(p.moq), unitCode: unitCode(p.unit), unitText },
             ...(p.leadTimeDays != null ? { deliveryLeadTime: { "@type": "QuantitativeValue", value: p.leadTimeDays, unitCode: "DAY" } } : {}),
             ...(stock != null ? { inventoryLevel: { "@type": "QuantitativeValue", value: stock, unitCode: unitCode(p.unit) } } : {}),
             // Wholesale tiers: the price per unit from each quantity, with the Incoterms rule it is quoted on.
@@ -115,7 +133,7 @@ export function productLd(p: P, lang: Locale, reviews: { score: number; text: st
               priceCurrency: p.currency,
               unitCode: unitCode(p.unit),
               eligibleQuantity: { "@type": "QuantitativeValue", minValue: x.min, unitCode: unitCode(p.unit) },
-              description: `${x.incoterm}, from ${x.min} ${p.unit}`,
+              description: `${dict.productPage.priceFrom.replace("{unit}", unitText).replace("{n}", `${x.min} ${unitText}`)}, ${x.incoterm}`,
             })),
             seller,
             availableAtOrFrom: { "@type": "Place", address: { "@type": "PostalAddress", addressCountry: p.company.country, addressLocality: p.company.city ?? undefined } },
