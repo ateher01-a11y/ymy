@@ -13,6 +13,7 @@ import { AdminCurrencies } from "@/components/admin-currencies";
 import { AdminPartners } from "@/components/partner-rates";
 import { AdminFinance } from "@/components/admin-finance";
 import { AdminProducers } from "@/components/admin-producers";
+import { AdminAi } from "@/components/admin-ai";
 import { AdminManagers } from "@/components/admin-managers";
 import { dbAll as db, dbAll, demoHidden } from "@/lib/db";
 import { setDemoMode } from "@/app/actions/settings";
@@ -20,7 +21,7 @@ import { FLOW } from "@/lib/deal";
 import { getDictionary, hasLocale, t as tr, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
 
-const TABS = ["overview", "managers", "producers", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "chats", "inquiries", "rates", "partners", "stats", "currencies", "finance"] as const;
+const TABS = ["overview", "managers", "producers", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "chats", "inquiries", "rates", "partners", "stats", "ai", "currencies", "finance"] as const;
 type Tab = (typeof TABS)[number];
 
 export const maxDuration = 300;
@@ -186,6 +187,7 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
       {tab === "finance" && <AdminFinance lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
       {tab === "producers" && <AdminProducers lang={lang} dict={dict} sp={sp} />}
       {tab === "managers" && <AdminManagers lang={lang} sp={sp} />}
+      {tab === "ai" && <AdminAi lang={lang} sp={sp} />}
       {tab === "partners" && <AdminPartners lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done.slice(0, 300) : undefined} />}
       {tab === "rates" && <AdminRates lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
     </div>

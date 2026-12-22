@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import type { PrismaClient } from "@prisma/client";
 import SEED from "@/data/open-sources.json";
 import { AGENT } from "@/lib/open-tariffs/net";
+import { decode, filePages, htmlLines, pageLinks, textDiff } from "@/lib/ai/text";
 
 /** Country, level, topics, name, address, access, state at the first check, [kind, note]. */
 type Seed = [string, string, string[], string, string, string, string, string?, string?];
@@ -63,7 +64,27 @@ export function fingerprint(body: Buffer, type: string) {
   return h(html.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, "").replace(/<[^>]+>/g, " ").replace(/\d+/g, "").replace(/\s+/g, " "));
 }
 
-type Check = { status: "OK" | "CLOSED" | "GONE" | "ERROR"; http: number | null; hash?: string };
+const SNAP_CHARS = 30_000, SNAP_LINKS = 300;
+type Snapshot = { text: string; links: string[] };
+async function snapshot(body: Buffer, type: string, url: string, whole: boolean): Promise<Snapshot> {
+  if (/html/i.test(type)) {
+    const html = decode(body, type);
+    const links = pageLinks(html, url);
+    // Addresses of files stand in the text: a new file under an old title is a change too.
+    return { text: [...htmlLines(html), ...links.filter((l) => l.file).map((l) => `[файл] ${l.text} ${l.url}`)].join("\n").slice(0, SNAP_CHARS), links: links.map((l) => l.url).slice(0, SNAP_LINKS) };
+  }
+  const pages = whole ? await filePages(body, "файл", type, 15).catch(() => []) : [];
+  return { text: pages.flatMap((p) => p.lines).join("\n").slice(0, SNAP_CHARS), links: [] };
+}
+export type SourceChange = { url: string; name: string; country: string; topics: string[]; level: string; added: string[]; removed: string[] };
+const MONEY = /\d\s*(?:%|руб|₽|\$|€|£|¥|USD|EUR|RUB|CNY|TRY|KZT)|(?:USD|EUR|RUB|CNY|\$|€|£|¥)\s*\d/i;
+/** What to tell about: another text or files, or the same text with other rates or prices. The number of the day is not a change. */
+export function sourceDiff(before: string, after: string, hashChanged: boolean) {
+  const d = textDiff(before, after);
+  return d.added.length + d.removed.length > 0 && (hashChanged || (d.added.some((l) => MONEY.test(l)) && d.removed.some((l) => MONEY.test(l)))) ? d : null;
+}
+
+type Check = { status: "OK" | "CLOSED" | "GONE" | "ERROR"; http: number | null; hash?: string; snap?: Snapshot };
 async function visit(url: string, robots: Map<string, Promise<string>>, f: typeof fetch): Promise<Check> {
   const u = new URL(url);
   const headers = { "user-agent": AGENT };
@@ -75,14 +96,15 @@ async function visit(url: string, robots: Map<string, Promise<string>>, f: typeo
     const parts: Uint8Array[] = [];
     let size = 0;
     if (res.body) for await (const p of res.body as unknown as AsyncIterable<Uint8Array>) { parts.push(p); size += p.length; if (size > MAX_BYTES) break; }
-    return { status: "OK", http: res.status, hash: fingerprint(Buffer.concat(parts), res.headers.get("content-type") ?? "") };
+    const body = Buffer.concat(parts), type = res.headers.get("content-type") ?? "";
+    return { status: "OK", http: res.status, hash: fingerprint(body, type), snap: await snapshot(body, type, url, size <= MAX_BYTES).catch(() => undefined) };
   } catch {
     return { status: "ERROR", http: null };
   }
 }
 
 /** The sources checked the longest ago: about 1/28 of the list a day, so all of them within a month. */
-export async function checkSources(db: PrismaClient, budgetMs = 60_000, opts: { limit?: number; fetchImpl?: typeof fetch } = {}) {
+export async function checkSources(db: PrismaClient, budgetMs = 60_000, opts: { limit?: number; fetchImpl?: typeof fetch; onChange?: (c: SourceChange) => Promise<unknown> } = {}) {
   const until = Date.now() + budgetMs;
   const total = await db.openSource.count();
   const limit = opts.limit ?? Math.ceil(total / 28);
@@ -98,6 +120,14 @@ export async function checkSources(db: PrismaClient, budgetMs = 60_000, opts: { 
       const r = await visit(s.url, robots, opts.fetchImpl ?? fetch);
       const changed = !!r.hash && !!s.hash && r.hash !== s.hash;
       await db.openSource.update({ where: { url: s.url }, data: { status: r.status, http: r.http, checkedAt: new Date(), ...(r.hash ? { hash: r.hash } : {}), ...(changed ? { changedAt: new Date() } : {}) } });
+      if (r.snap?.text && s.level !== "WORLD") {
+        // The pages of world bases are copies of one another: no history for them. \0 is not allowed in the database.
+        const snap = { text: r.snap.text.replaceAll("\0", ""), links: r.snap.links };
+        const before = await db.sourceSnapshot.findUnique({ where: { url: s.url } });
+        const d = before && sourceDiff(before.text, snap.text, changed);
+        if (d) await opts.onChange?.({ url: s.url, name: s.name, country: s.country, topics: s.topics, level: s.level, ...d }).catch(() => null);
+        await db.sourceSnapshot.upsert({ where: { url: s.url }, create: { url: s.url, ...snap }, update: { ...snap, savedAt: new Date() } });
+      }
       out.checked++;
       if (changed) out.changed++;
       if (r.status !== "OK") out.failed++;

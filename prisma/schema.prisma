@@ -1776,3 +1776,50 @@ model ManagerMessage {
   @@index([createdAt])
   @@index([externalId])
 }
+
+/// Work of the data assistant (src/lib/ai): what the model proposed, what the code found wrong with it, and the operator's
+/// decision. Nothing here reaches a price until the operator approves it.
+model AiReview {
+  id        String    @id @default(cuid())
+  key       String    @unique // the same event is not studied twice
+  kind      String // DATA (new tariff edition) | PRICES (partner's price list) | CHANGE (page of a source) | REPAIR (broken reader)
+  subject   String // territory, partner or address
+  title     String
+  status    String    @default("QUEUED") // QUEUED | RUNNING | READY | APPROVED | REJECTED | FAILED
+  attention Boolean   @default(false) // waits for the operator or is important
+  input     Json
+  output    Json?
+  problems  String[] // found by code, not by the model
+  model     String?
+  error     String?
+  tries     Int       @default(0)
+  createdAt DateTime  @default(now())
+  startedAt DateTime?
+  doneAt    DateTime?
+  decidedAt DateTime?
+  decidedBy String?
+
+  @@index([status, createdAt])
+  @@index([kind, createdAt])
+}
+
+/// Every call of the model with its cost. The row is written before the call with the highest possible cost.
+model AiCall {
+  id        String   @id @default(cuid())
+  task      String
+  model     String
+  usd       Float
+  tokensIn  Int?
+  tokensOut Int?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+/// Text and file links of a source's page at the last visit, to show what has changed at the next one.
+model SourceSnapshot {
+  url     String   @id
+  text    String
+  links   String[]
+  savedAt DateTime @default(now())
+}

@@ -5,22 +5,12 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { requireAdmin } from "@/lib/admin";
-import { countryCodes } from "@/lib/countries";
-import { CITIES, cityName } from "@/lib/geo";
 import { hasLocale, type Locale } from "@/lib/i18n";
 import { PARTNER_CSV, readPartnerCsv, readPartnerRow, type PartnerRow } from "@/lib/partner-rates";
+import { knownPlaces as known } from "@/lib/partner-rates-server";
 
 const langOf = (fd: FormData): Locale => (hasLocale(String(fd.get("lang"))) ? (String(fd.get("lang")) as Locale) : "en");
 const MAX_ROWS = 2000; // per company
-
-async function known() {
-  const currencies = (await db.currencyRate.findMany({ select: { quote: true } })).map((r) => r.quote);
-  return {
-    countries: countryCodes,
-    currencies: [...new Set(["USD", ...currencies])],
-    city: (country: string, name: string) => CITIES.find((c) => c.country === country && (c.id === name || [cityName(c, "ru"), cityName(c, "en")].some((n) => n.toLowerCase() === name.toLowerCase())))?.id ?? null,
-  };
-}
 
 /** Rows of the form or of the attached CSV. */
 async function rowsOf(fd: FormData): Promise<{ rows: PartnerRow[]; errors: string[] }> {
