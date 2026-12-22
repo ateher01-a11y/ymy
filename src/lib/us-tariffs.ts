@@ -1,6 +1,5 @@
 import type { Rate } from "./tariff-rate";
 import { EU } from "./eu";
-import EXEMPT from "@/data/us-labour-exempt.json";
 
 /**
  * Additional US duties on top of the HTS "general" rate, as in force in December 2026. The HTS lines refer to them only
@@ -11,7 +10,7 @@ import EXEMPT from "@/data/us-labour-exempt.json";
  * - Section 301 "forced labour" since 2026-07-24: +10% or +12.5% by country; for the EU and Taiwan (10%), Japan, Korea and
  *   Switzerland (12.5%) the rate is a ceiling that already includes the general duty.
  * - Section 232 since 2026-04-06, on the full value: 50% core steel, aluminium and copper articles, 25% derivatives; goods
- *   under Section 232 are exempt from the forced-labour duty, and so are the codes of data/us-labour-exempt.json.
+ *   under Section 232 are exempt from the forced-labour duty.
  * Sources: greatlakescustomslaw.com, shapiro.com/tariffs, htshero.com (broker summaries, not the official text).
  */
 export const US_TARIFFS_AS_OF = "2026-12-22";
@@ -25,25 +24,10 @@ export const COLUMN_2 = ["RU", "BY", "CU", "KP"];
 const CORE = ["7206", "7207", "7208", "7209", "7210", "7211", "7212", "7213", "7214", "7215", "7216", "7217", "7218", "7219", "7220", "7221", "7222", "7223", "7224", "7225", "7226", "7227", "7228", "7229", "7301", "7302", "7304", "7305", "7306", "7601", "7604", "7605", "7606", "7607", "7608", "7609", "7406", "7407", "7408", "7409", "7410", "7411", "7412"];
 const DERIVED = ["7303", "7307", "7308", "7309", "7310", "7311", "7312", "7313", "7314", "7315", "7316", "7317", "7318", "7320", "7321", "7322", "7323", "7324", "7325", "7326", "7413", "7415", "7418", "7419", "7610", "7611", "7612", "7613", "7614", "7615", "7616"];
 
-/**
- * Codes exempt from the forced-labour duty (U.S. note 52 (b), and (j) for goods of particular countries), shortened to 4 or
- * 6 digits where every line under them is exempt. Exemptions by use (medicines, civil aircraft), by product name and by
- * trade agreement claim are not here: the duty is shown for them.
- */
-const exemptAll: string[] = EXEMPT.all;
-const exemptBy: Record<string, string[] | undefined> = EXEMPT.by;
-/** Whether the codes are exempt: all of them, some of the US lines under them, or none. */
-export function labourExempt(exporter: string, codes: string[]): "all" | "part" | "none" {
-  const list = [...exemptAll, ...(exemptBy[EU.includes(exporter) ? "EU" : exporter] ?? [])];
-  const full = codes.filter((c) => list.some((p) => c.startsWith(p))).length;
-  if (codes.length && full === codes.length) return "all";
-  return full || codes.some((c) => list.some((p) => p.startsWith(c))) ? "part" : "none";
-}
+export type UsExtra = { kind: "us232" | "us301" | "usLabour" | "usOther"; rate: Rate | null; range?: string };
 
-export type UsExtra = { kind: "us232" | "us301" | "usLabour" | "usOther"; rate: Rate | null; range?: string; part?: boolean };
-
-/** Extra duties for goods of `exporter` origin under `hs`; `notes`: chapter 99 references of the HTS lines, null when the HTS is not loaded; `lines`: the HTS lines' own codes. */
-export function usExtras(exporter: string, hs: string, mfnPct: number | null, notes: string[] | null, lines: string[] | null = null): UsExtra[] {
+/** Extra duties for goods of `exporter` origin under `hs`; `notes`: chapter 99 references of the HTS lines, null when the HTS is not loaded. */
+export function usExtras(exporter: string, hs: string, mfnPct: number | null, notes: string[] | null): UsExtra[] {
   const h4 = hs.slice(0, 4);
   const out: UsExtra[] = [];
   let pct232 = 0;
@@ -61,12 +45,11 @@ export function usExtras(exporter: string, hs: string, mfnPct: number | null, no
   }
   // Section 301 on Brazil and Section 338 on Canada are in force, their rates by product are not in our sources.
   if (exporter === "BR" || exporter === "CA") out.push({ kind: "usOther", rate: null });
-  // Digits after the sixth are national: without the HTS lines they may come from another country's tariff.
-  const exempt = hs.length < 4 ? "none" : labourExempt(exporter, lines?.length ? lines : [hs.slice(0, 6)]);
-  if (!pct232 && exempt !== "all") {
+  // Medicines and all fertilizers of chapter 31 are on the exemption list of the USTR notice of 2026-07-23.
+  if (!pct232 && !hs.startsWith("30") && !hs.startsWith("31")) {
     const add = CEILING[exporter] != null ? (mfnPct == null ? null : Math.max(0, CEILING[exporter] - mfnPct)) : FORCED_10.includes(exporter) ? 10 : FORCED_125.includes(exporter) ? 12.5 : 0;
     if (add == null) out.push({ kind: "usLabour", rate: null, range: `≤ ${CEILING[exporter]}%` });
-    else if (add > 0) out.push({ kind: "usLabour", rate: { pct: add }, ...(exempt === "part" ? { part: true } : {}) });
+    else if (add > 0) out.push({ kind: "usLabour", rate: { pct: add } });
   }
   return out;
 }

@@ -2454,7 +2454,6 @@
       "import.s232": "US Section 232 duty {pct}",
       "import.s301": "US Section 301 duty on China {pct}",
       "import.labour": "US Section 301 duty by country of origin {pct} (since 2026-07-24)",
-      "import.labour.part": "US Section 301 duty by country of origin {pct}: some codes under this heading are exempt, check the code with a broker",
       "import.usOther": "US: a separate duty for the country of origin, the rate depends on the goods",
       "import.ban": "Import from the country of origin is prohibited",
       "import.pref": "Saving under an agreement: {pct}% with a certificate of origin",

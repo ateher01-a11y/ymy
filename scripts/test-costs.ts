@@ -59,12 +59,6 @@ test("US: duty on the FOB value, MPF limits, HMF, 232, 301, column 2", () => {
   assert.equal(dutyFor("US", "DE", "841300", wits("841300", 3)).extras![0].rate!.pct, 7);
   assert.equal(dutyFor("US", "DE", "841300", wits("841300", 12)).extras!.length, 0);
   // Russia: WITS has the general rate only, column 2 is unknown
-  const labour = (from: string, hs: string) => dutyFor("US", from, hs, wits(hs, 0)).extras!.find((e) => e.kind === "usLabour");
-  for (const hs of ["0901", "180100", "270900", "310210", "0901110001"]) assert.equal(labour("TR", hs), undefined, hs); // exempt from the country duty
-  assert.equal(labour("TR", "392190")!.counted, true);
-  assert.equal(labour("TR", "0805")!.counted, false); // some lines under the heading are exempt
-  assert.equal(labour("GB", "901812"), undefined); // exempt for the UK only
-  assert.equal(labour("TR", "901812")!.counted, true);
   assert.equal(dutyFor("US", "RU", "841300", wits("841300", 3)).dutyPct, null);
   const rows = [
     { htsno: "8413.00", general: "", special: "", other: "" },

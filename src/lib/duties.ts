@@ -165,8 +165,7 @@ export function extrasUS(exporter: string, hs: string, mfn: number | null, leave
   // Every line must be on the same China list for the rate to be counted.
   const lists = leaves?.map((l) => (l.notes ?? []).filter((x) => x.startsWith("9903.88.")).sort().join());
   const mixed = !!lists && new Set(lists).size > 1;
-  return usExtras(exporter, hs, mfn, leaves && !mixed ? leaves.flatMap((l) => l.notes ?? []) : null, leaves?.map((l) => l.code) ?? null)
-    .map(({ part, ...e }) => ({ ...e, counted: e.rate != null && !part }));
+  return usExtras(exporter, hs, mfn, leaves && !mixed ? leaves.flatMap((l) => l.notes ?? []) : null).map((e) => ({ ...e, counted: e.rate != null }));
 }
 
 export type DutyValue = Omit<RateBase, "value"> & { cif: number; goods: number };
