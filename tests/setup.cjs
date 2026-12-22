@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- loaded with node --require, before any module */
 // The tests call the site's server code without a web request, so the parts of Next.js that need one do nothing here.
 const Module = require("node:module");
 const load = Module._load;
