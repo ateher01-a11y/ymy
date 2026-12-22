@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:costs": "tsx --test scripts/test-costs.ts",
     "seed": "tsx prisma/seed.ts",
     "db:migrate": "prisma migrate dev",
     "make-admin": "tsx scripts/make-admin.ts",

@@ -5,7 +5,7 @@ import { flag } from "@/components/site/blocks";
 import { deliveryContext, getDestination, landedEstimate, unitKg, type CalcLeg, type Estimate } from "@/lib/delivery";
 import { costContext, productSheet } from "@/lib/landed-cost-server";
 import { CostSheetView } from "@/components/site/cost-sheet";
-import type { Sheet } from "@/lib/landed-cost";
+import { isDutyLine, type Sheet } from "@/lib/landed-cost";
 import { getRateCard } from "@/lib/rate-card";
 import { setDestination } from "@/app/actions/destination";
 import { AutoSubmitSelect } from "@/components/auto-submit-select";
@@ -13,7 +13,8 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 import { InDisplay, PairRate } from "@/components/site/fx";
 import { Suspense } from "react";
 import { getDuty } from "@/lib/duties-server";
-import { taxesOn, type Duty } from "@/lib/duties";
+import { dutyPctTotal, taxesOn, type Duty } from "@/lib/duties";
+import { rateText } from "@/lib/tariff-rate";
 import { QTY_UNITS, lotFor, supplyFor, type Lot, type Supply, type Want } from "@/lib/lot";
 
 /** Cities and ports grouped by country, countries in alphabetical order of the page language. */
@@ -104,22 +105,23 @@ export function DutyShort({ duty, lang, dict }: { duty: Duty; lang: Locale; dict
   const x = dict.duty;
   if (duty.status === "domestic") return null;
   const pct = (v: number) => `${fmtN(v, lang)}%`;
-  const d = duty.status === "union" ? x.unionShort.replace("{u}", x.unions[duty.union as keyof typeof x.unions] ?? duty.union ?? "") : duty.dutyPct != null ? x.dutyShort.replace("{p}", pct(duty.dutyPct)) : x.dutyUnknown;
+  const d = duty.status === "union" ? x.unionShort.replace("{u}", x.unions[duty.union as keyof typeof x.unions] ?? duty.union ?? "") : duty.dutyPct != null ? x.dutyShort.replace("{p}", pct(dutyPctTotal(duty)!)) : x.dutyUnknown;
   return <div className="text-[11px] text-slate-600" data-testid="duty-short">{d}{duty.vatPct != null ? ` · ${x.vatShort.replace("{p}", pct(duty.vatPct))}` : ""}</div>;
 }
 
 /** Duty and import VAT rows on a value (goods + delivery) in the product's currency. */
-export function DutyRows({ duty, value, currency, lang, dict, big = false }: { duty: Duty; value: number; currency: string; lang: Locale; dict: Dictionary; big?: boolean }) {
+export function DutyRows({ duty, value, goods, sheet, currency, lang, dict, big = false }: { duty: Duty; value: number; goods?: number; sheet?: Sheet | null; currency: string; lang: Locale; dict: Dictionary; big?: boolean }) {
   const x = dict.duty;
   if (duty.status === "domestic") return <div className="text-muted" data-testid="duty-domestic">{x.domestic}</div>;
-  const t = taxesOn(value, duty);
+  // The sheet counts amounts per tonne or piece too: its numbers win over percent of the value.
+  const t = sheet ? { duty: dutyInSheet(sheet), vat: sheet.vat } : taxesOn(value, duty, goods);
   const country = countryName(duty.importer, lang);
   const row = "flex justify-between gap-2";
   const pct = (v: number) => `${fmtN(v, lang)}%`;
   const label = duty.status === "union"
     ? x.union.replace("{u}", x.unions[duty.union as keyof typeof x.unions] ?? duty.union ?? "")
     : duty.status === "ok"
-      ? x.rate.replace("{p}", duty.range ? `${pct(duty.dutyPct!)} (${pct(duty.range[0])}–${pct(duty.range[1])})` : pct(duty.dutyPct!)).replace("{year}", String(duty.year ?? ""))
+      ? (duty.asOf ? x.rateOn.replace("{date}", duty.asOf) : x.rate.replace("{year}", String(duty.year ?? ""))).replace("{p}", duty.range ? `${pct(duty.dutyPct!)} (${pct(duty.range[0])}–${pct(duty.range[1])})` : duty.rate ? rateText(duty.rate) : pct(duty.dutyPct!))
       : duty.status === "pending" ? x.pending : duty.status === "nohs" ? x.noHs : x.noData;
   return (
     <div data-testid="duty-rows">
@@ -127,12 +129,25 @@ export function DutyRows({ duty, value, currency, lang, dict, big = false }: { d
         <span className="text-muted">{x.duty.replace("{country}", country)} · {label}{duty.specific ? ` · ${x.specific}` : ""}</span>
         <span>{duty.dutyPct != null ? formatMoney(t.duty, currency, lang) : "—"}</span>
       </div>
+      {(duty.extras ?? []).map((e) => (
+        <div key={e.kind} className={e.counted ? "text-amber-800" : "text-muted"} data-testid={`duty-extra-${e.kind}`}>
+          {(e.counted ? x.extraIn : x.extraMaybe).replace("{name}", x.extras[e.kind]).replace("{p}", e.rate ? rateText(e.rate) : e.range ?? "")}
+        </div>
+      ))}
+      {duty.banned && <div className="font-semibold text-red-700" data-testid="duty-ban">{x.banned}</div>}
+      {duty.quotaPct != null && <div className="text-emerald-800" data-testid="duty-quota">{x.quota.replace("{p}", pct(duty.quotaPct))}</div>}
+      {duty.prefPct != null ? <div className="text-emerald-800" data-testid="duty-pref">{x.pref.replace("{p}", pct(duty.prefPct))}</div> : duty.fta ? <div className="text-emerald-800">{x.fta}</div> : null}
       <div className={`${row} font-semibold`}><span>{x.totalWithDuty}</span><b className={`${big ? "text-lg" : "text-[15px]"} text-emerald-800`} data-testid="duty-total">{formatMoney(value + t.duty, currency, lang)}</b></div>
       {duty.vatPct != null && (
         <div className={row} data-testid="vat-row"><span className="text-muted">{x.vat.replace("{p}", pct(duty.vatPct))}</span><span className="text-muted">{formatMoney(t.vat, currency, lang)}</span></div>
       )}
     </div>
   );
+}
+
+/** Duties counted in a cost sheet, for the whole lot. */
+function dutyInSheet(s: Sheet, payer?: "buyer") {
+  return s.lines.filter((l) => isDutyLine(l.id) && !l.optional && !l.info && (!payer || l.payer === payer)).reduce((a, l) => a + (l.amount ?? 0), 0);
 }
 
 /** Buy box block of the product page: producer price, delivery to the buyer's city, landed price and transit time. */
@@ -183,7 +198,7 @@ export async function LandedBox({ p, price, incoterm, moq, lang, dict, want, sel
           <dt className="font-medium">{l.withDelivery.replace("{city}", cityName(e.city, lang))}</dt>
           <dd className="text-end text-lg font-bold text-emerald-700" data-testid="landed-price">{formatMoney(price + e.perUnit, p.currency, lang)} / {p.unit}</dd>
           <dd className="col-span-2 -mt-1 text-end text-xs"><InDisplay amount={price + e.perUnit} currency={p.currency} lang={lang} dict={dict} /></dd>
-          {duty && <dd className="col-span-2 text-xs"><DutyRows duty={duty} value={price + e.perUnit} currency={p.currency} lang={lang} dict={dict} /></dd>}
+          {duty && <dd className="col-span-2 text-xs"><DutyRows duty={duty} value={price + e.perUnit} goods={price} currency={p.currency} lang={lang} dict={dict} /></dd>}
           <dt className="text-muted">{l.transit}</dt><dd className="text-end" data-testid="landed-days">{l.days.replace("{n}", String(e.days))}</dd>
           <dd className="col-span-2 mt-1 text-xs text-muted">{e.source === "carrier" ? l.byCarrier.replace("{name}", e.carrier ?? "") : l.byTariff}</dd>
         </dl>
@@ -322,8 +337,8 @@ export function LotLine({ p, lot, e, duty, sheet, lang, dict, big = false }: { p
   // With a cost sheet: delivery is the part the buyer pays on the price's Incoterms, and the total has every cost.
   const delivery = e ? (sheet ? sheet.lines.filter((l) => l.group === "transport" && l.payer === "buyer").reduce((a, l) => a + (l.amount ?? 0), 0) : convertSafe(e)) : null;
   const total = lot.goods + (delivery ?? 0);
-  const full = sheet ? sheet.total : total + (duty && e ? taxesOn(total, duty).duty : 0); // with import duty, VAT apart (usually recoverable)
-  const other = sheet ? sheet.total - total - sheet.lines.filter((l) => l.id === "import.duty" && l.payer === "buyer").reduce((a, l) => a + (l.amount ?? 0), 0) : 0;
+  const full = sheet ? sheet.total : total + (duty && e ? taxesOn(total, duty, lot.goods).duty : 0); // with import duty, VAT apart (usually recoverable)
+  const other = sheet ? sheet.total - total - dutyInSheet(sheet, "buyer") : 0;
   const sup = supplyText(lot.supply, dict);
   const row = "flex justify-between gap-2";
   return (
@@ -340,7 +355,7 @@ export function LotLine({ p, lot, e, duty, sheet, lang, dict, big = false }: { p
         <div className="text-muted">{x.noDelivery}</div>
       )}
       <div className={`${row} font-semibold`}><span>{x.total}</span><b className={`${big ? "text-lg" : "text-[15px]"} text-emerald-700`} data-testid="lot-total">{formatMoney(total, p.currency, lang)}</b></div>
-      {duty && e && <DutyRows duty={duty} value={total} currency={p.currency} lang={lang} dict={dict} big={big} />}
+      {duty && e && <DutyRows duty={duty} value={total} goods={lot.goods} sheet={sheet} currency={p.currency} lang={lang} dict={dict} big={big} />}
       {sheet && other > 0.005 && <div className={row} data-testid="lot-other"><span className="text-muted">{dict.costs.otherShort}</span><span>+ {formatMoney(other, p.currency, lang)}</span></div>}
       {sheet && <div className={`${row} font-semibold`}><span>{dict.costs.total}</span><b className={`${big ? "text-lg" : "text-[15px]"} text-emerald-800`} data-testid="lot-full">{formatMoney(sheet.total, p.currency, lang)}</b></div>}
       <div className="text-end"><Suspense fallback={null}><InDisplay amount={full} currency={p.currency} lang={lang} dict={dict} /></Suspense></div>

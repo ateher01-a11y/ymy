@@ -138,7 +138,7 @@ export async function findOffers(q: OfferQuery) {
   if (want) rows = rows.filter((p) => lots.get(p.id));
 
   const ctx = city ? await deliveryContext(city.id) : null;
-  const tariff = ctx ? await getTariffData(territoryOf(ctx.to.country)) : null;
+  const tariff = ctx ? await getTariffData(territoryOf(ctx.to.country), rows.map((p) => p.hsCode)) : null;
   const cc = ctx ? await costContext() : null;
   const show = q.currency ?? "USD";
   const rates = ctx?.rates ?? Object.fromEntries((await db.currencyRate.findMany()).map((r) => [r.quote, Number(r.perUsd)]));

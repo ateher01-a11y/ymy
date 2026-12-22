@@ -97,7 +97,7 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
   const ctx = await deliveryContext(toParam ?? null);
   const est = new Map(ctx ? products.map((p) => [p.id, estimateDelivery(p, ctx.to, ctx.rates, ctx.offers, ctx.card, lots.get(p.id)?.qty)] as const) : []);
   // Import duty into the delivery country (VAT apart: usually recoverable for businesses).
-  const tariff = ctx ? await getTariffData(territoryOf(ctx.to.country)) : null;
+  const tariff = ctx ? await getTariffData(territoryOf(ctx.to.country), products.map((p) => p.hsCode)) : null;
   const duties = new Map(ctx ? products.map((p) => [p.id, dutyFor(ctx.to.country, p.originCountry, p.hsCode, tariff)] as const) : []);
   // Full cost of each product's lot (the buyer's quantity or the minimum order) on its price's Incoterms rule.
   const cc = ctx ? await costContext() : null;

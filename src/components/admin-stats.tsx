@@ -1,4 +1,4 @@
-import { loadTariffs, refreshTradeStats, refreshWorldPrices } from "@/app/actions/rates";
+import { loadMeasures, uploadEaeuTariff, loadTariffs, refreshTradeStats, refreshWorldPrices } from "@/app/actions/rates";
 import { BENCHMARKS } from "@/lib/commodities";
 import { allTerritories } from "@/lib/wits";
 import { db } from "@/lib/db";
@@ -7,7 +7,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 const card = "rounded-lg border border-slate-200 bg-white p-4";
 
 /** Admin → Statistics: where country export numbers come from, when they were loaded, and a refresh button. */
-export async function AdminStats({ lang, dict, done, tariffs, world }: { lang: Locale; dict: Dictionary; done?: string; tariffs?: string; world?: string }) {
+export async function AdminStats({ lang, dict, done, tariffs, world, measures }: { lang: Locale; dict: Dictionary; done?: string; tariffs?: string; measures?: string; world?: string }) {
   const s = dict.admin.tradeStats;
   const groups = await db.tradeStatGroup.groupBy({ by: ["source"], _count: true, _max: { fetchedAt: true } });
   const recent = await db.tradeStatGroup.findMany({ where: { source: "COMTRADE" }, orderBy: { fetchedAt: "desc" }, take: 12 });
@@ -49,6 +49,7 @@ export async function AdminStats({ lang, dict, done, tariffs, world }: { lang: L
       </section>
       <WorldBlock lang={lang} dict={dict} result={world} />
       <TariffsBlock lang={lang} dict={dict} result={tariffs} />
+      <MeasuresBlock dict={dict} lang={lang} result={measures} />
     </div>
   );
 }
@@ -70,6 +71,36 @@ async function TariffsBlock({ lang, dict, result }: { lang: Locale; dict: Dictio
       <form action={loadTariffs} className="mt-3">
         <input type="hidden" name="lang" value={lang} />
         <button className="rounded bg-blue-700 px-4 py-2 text-sm text-white" data-testid="tariffs-load">{s.load}</button>
+      </form>
+    </section>
+  );
+}
+
+/** Official EU, UK and US tariffs by HS code, and the EAEU tariff uploaded as a file. */
+async function MeasuresBlock({ lang, dict, result }: { lang: Locale; dict: Dictionary; result?: string }) {
+  const s = dict.admin.measures;
+  const rows = await db.tariffMeasure.groupBy({ by: ["territory", "status"], _count: true, _max: { fetchedAt: true }, orderBy: { territory: "asc" } });
+  const day = new Intl.DateTimeFormat(lang, { dateStyle: "medium" });
+  return (
+    <section className={card} data-testid="admin-measures">
+      <h2 className="mb-2 font-semibold">{s.title}</h2>
+      {result && <p className="mb-2 rounded bg-emerald-50 px-3 py-2 text-sm text-emerald-800" data-testid="measures-done">{s.done.replace("{list}", result)}</p>}
+      <p className="text-sm text-slate-700">{s.intro}</p>
+      <ul className="mt-2 text-sm">
+        {rows.length === 0 && <li>{s.none}</li>}
+        {rows.map((r) => <li key={r.territory + r.status}>{r.territory}: {r._count} · {r.status} · {r._max.fetchedAt ? day.format(r._max.fetchedAt) : ""}</li>)}
+      </ul>
+      <form action={loadMeasures} className="mt-3">
+        <input type="hidden" name="lang" value={lang} />
+        <button className="rounded bg-blue-700 px-4 py-2 text-sm text-white" data-testid="measures-load">{s.load}</button>
+      </form>
+      <form action={uploadEaeuTariff} className="mt-4 space-y-2 border-t border-slate-100 pt-3 text-sm">
+        <input type="hidden" name="lang" value={lang} />
+        <div className="font-medium">{s.eaeuTitle}</div>
+        <p className="text-xs text-slate-600">{s.eaeuHint}</p>
+        <pre className="overflow-x-auto bg-slate-50 p-2 text-xs">{"code;rate;kind;origins\n8703238981;15%\n7304110008;20%;antidumping;CN UA\n0207141001;25% min 0.2 EUR/kg"}</pre>
+        <input type="file" name="file" accept=".csv,text/csv,text/plain" required className="block text-sm" data-testid="eaeu-file" />
+        <button className="rounded border border-blue-700 px-4 py-2 text-sm text-blue-700" data-testid="eaeu-upload">{s.eaeuLoad}</button>
       </form>
     </section>
   );
