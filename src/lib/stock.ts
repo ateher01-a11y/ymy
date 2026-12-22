@@ -6,7 +6,7 @@ import { db } from "@/lib/db";
 import { countryCodes } from "@/lib/countries";
 import { locales } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
-import { safeOutboundUrl } from "@/lib/webhooks";
+import { egress } from "@/lib/egress";
 import { site } from "@/config/site";
 
 /** One line of a stock/price update, whatever it came from (API, CSV, YML). */
@@ -236,12 +236,9 @@ export function parseYml(xml: string): Record<string, string>[] {
 
 /** Downloads a feed from a public URL (no internal addresses), up to 10 MB. */
 export async function fetchFeed(url: string) {
-  if (!(await safeOutboundUrl(url))) throw new Error("url not allowed");
-  const res = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(20000) });
-  if (!res.ok) throw new Error(`feed answered ${res.status}`);
-  const text = await res.text();
-  if (text.length > 10_000_000) throw new Error("feed larger than 10 MB");
-  return text;
+  const res = await egress(url, { timeoutMs: 20_000, maxBytes: 10_000_000 });
+  if (res.status !== 200) throw new Error(`feed answered ${res.status}`);
+  return res.body.toString("utf8");
 }
 
 /** Picks the parser by declared format or by sniffing the content. */

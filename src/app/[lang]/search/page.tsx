@@ -1,6 +1,7 @@
 import { urlKey } from "@/lib/slug";
 import { privateMeta } from "@/lib/seo";
 import { getFavoriteIds } from "@/lib/cart";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
@@ -30,14 +31,20 @@ async function Results({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   const qs = q ? `?q=${encodeURIComponent(q)}` : "";
   if (scope === "catalog") redirect(`/${lang}/catalog${qs}`);
   if (scope === "suppliers") redirect(`/${lang}/suppliers${qs}`);
-  if (scope === "rfq") redirect(`/${lang}/rfq`);
-  if (scope === "logistics") redirect(`/${lang}/logistics`);
+  if (scope === "rfq") redirect(`/${lang}/rfq${qs}`);
+  if (scope === "logistics") redirect(`/${lang}/logistics${qs}`);
 
   const [products, suppliers] = await Promise.all([getProducts({ q, take: 40 }), getSuppliers({ q, take: 12 })]);
   const favs = await getFavoriteIds();
-  if (!products.length && !suppliers.length) return <EmptyNote dict={dict} />;
+  const tabs = (
+    <nav className="flex flex-wrap gap-2 text-sm" data-testid="search-tabs">
+      {(["catalog", "suppliers", "rfq", "logistics"] as const).map((k) => <Link key={k} href={`/${lang}/${k}${qs}`} className="border border-line px-3 py-2 text-brand hover:bg-brand hover:text-white">{dict.site.scope[k]}: {q}</Link>)}
+    </nav>
+  );
+  if (!products.length && !suppliers.length) return <div className="space-y-6">{tabs}<EmptyNote dict={dict} rfq={`/${lang}/rfq/new?${new URLSearchParams({ title: q })}`} /></div>;
   return (
     <div className="space-y-12">
+      {tabs}
       {suppliers.length > 0 && (
         <section>
           <Zagolovok title={dict.site.suppliersTitle} />

@@ -30,15 +30,17 @@ export function lineLabel(l: CostLine, dict: Dictionary, money?: (v: number) => 
  * the buyer's total and the per-unit landed price. `open` shows the lines; otherwise a one-line summary
  * with the details folded.
  */
-export function CostSheetView({ s, qty, unit, lang, dict, open = false }: { s: Sheet; qty: number; unit: string; lang: Locale; dict: Dictionary; open?: boolean }) {
+export function CostSheetView({ s, qty, unit, lang, dict, place, open = false }: { s: Sheet; qty: number; unit: string; lang: Locale; dict: Dictionary; place?: string | null; open?: boolean }) {
   const x = dict.costs;
   const m = (v: number) => formatMoney(v, s.currency, lang);
   const lines = GROUPS.flatMap((g) => s.lines.filter((l) => l.group === g && !l.possible));
+  // Costs that will come but have no figure yet: the total says that it is without them.
+  const unknown = lines.filter((l) => l.payer === "buyer" && l.amount == null && !l.info && !l.optional).length;
   const possible = GROUPS.flatMap((g) => s.lines.filter((l) => l.group === g && l.possible));
   return (
     <details className="mt-3 border border-line bg-white text-xs" open={open} data-testid="cost-sheet">
       <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-2 px-3 py-2">
-        <span className="font-medium text-slate-800">{x.title.replace("{term}", s.incoterm)}</span>
+        <span className="font-medium text-slate-800">{x.title.replace("{term}", place ? `${s.incoterm} ${place}` : s.incoterm)}</span>
         <span>
           <b className="text-[15px] text-emerald-800" data-testid="sheet-total">{m(s.total)}</b>
           <span className="ms-1 text-muted">· {x.perUnit.replace("{price}", m(s.total / qty)).replace("{unit}", unit)}</span>
@@ -94,7 +96,7 @@ export function CostSheetView({ s, qty, unit, lang, dict, open = false }: { s: S
               </tr>
             )}
             <tr className="font-semibold">
-              <td className="py-1" colSpan={2}>{x.total}</td>
+              <td className="py-1" colSpan={2}>{x.total}{unknown > 0 && <span className="font-normal text-amber-700" data-testid="sheet-partial"> · {x.partial.replace("{n}", String(unknown))}</span>}</td>
               <td className="py-1 text-end text-emerald-800" data-testid="sheet-total-row">{m(s.total)}</td>
             </tr>
             {s.vat > 0 && (

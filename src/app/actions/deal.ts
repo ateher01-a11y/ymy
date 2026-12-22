@@ -12,12 +12,13 @@ import { canAdvance, canCancel, canDispute, costsEditable, costsProposable, deal
 import { commissionRate } from "@/lib/settings";
 import { getRates } from "@/lib/queries";
 import { convert, type Rates } from "@/lib/money";
+import { releaseStock } from "@/lib/deal-stock";
 import { contractHash } from "@/lib/contract";
 import { ARBITRATION } from "@/lib/landed-cost";
 import { dealStatusEvent } from "@/lib/webhooks";
 
 /** Loads the deal for the signed-in user and tells which side of it they are on. */
-async function dealFor(fd: FormData) {
+async function dealFor(fd: FormData, o: { waiting?: boolean } = {}) {
   const lang = hasLocale(String(fd.get("lang"))) ? String(fd.get("lang")) : "en";
   const user = await getCurrentUser();
   if (!user) redirect(`/${lang}/login`);
@@ -26,6 +27,11 @@ async function dealFor(fd: FormData) {
   if (!deal || !company || (deal.buyerId !== company.id && deal.sellerId !== company.id)) redirect(`/${lang}/account/deals`);
   const side: Side = deal.buyerId === company.id ? "buyer" : "seller";
   const back = `/${lang}/deals/${deal.id}`;
+  // Until the buyer's manager decides, the seller does not know about the order and the buyer can only withdraw it.
+  if (deal.approval) {
+    if (side === "seller") redirect(`/${lang}/account/deals`);
+    if (!o.waiting) fail(back, "approval");
+  }
   return { lang, user, company, deal, side, back };
 }
 
@@ -36,15 +42,6 @@ class Stop extends Error {
   }
 }
 const fail = (back: string, reason: string) => redirect(`${back}?err=${reason}`);
-
-/** Gives stock reserved by the deal back to the products. */
-async function releaseStock(tx: Prisma.TransactionClient, dealId: string) {
-  const items = await tx.dealItem.findMany({ where: { dealId, productId: { not: null }, fromStock: { gt: 0 } } });
-  for (const i of items) {
-    await tx.$executeRaw`UPDATE "Product" SET stock = COALESCE(stock, 0) + ${i.fromStock} WHERE id = ${i.productId}`;
-    await tx.dealItem.update({ where: { id: i.id }, data: { fromStock: 0 } });
-  }
-}
 
 /**
  * Takes the deal's quantities off the seller's stock when the contract is agreed. What the stock
@@ -81,14 +78,15 @@ export async function advanceDeal(fd: FormData) {
     if (freightMissing(deal)) fail(back, "freight");
   }
   if (next === "PRODUCTION" && deal.paymentMethod === "SAFE_DEAL") {
-    const { held } = await moneyOf(deal.id);
-    if (held + 0.005 < dealTotal(deal)) fail(back, "notPaid");
+    // Held by the escrow partner, or received by the seller directly while no partner is connected.
+    const { held, direct } = await moneyOf(deal.id);
+    if (held + direct + 0.005 < dealTotal(deal)) fail(back, "notPaid");
   }
   const rate = next === "CONTRACT" ? await commissionRate() : null;
   try {
     await db.$transaction(async (tx) => {
       const moved = await tx.deal.updateMany({
-        where: { id: deal.id, status: deal.status },
+        where: { id: deal.id, status: deal.status, approval: null },
         data: { status: next, ...(rate != null ? { commissionRate: new Prisma.Decimal(rate) } : {}) },
       });
       if (moved.count !== 1) throw new Stop("changed");
@@ -211,12 +209,12 @@ export async function resolveDispute(fd: FormData) {
  * seller needs a dispute instead.
  */
 export async function cancelDeal(fd: FormData) {
-  const { user, deal, back } = await dealFor(fd);
+  const { user, deal, back } = await dealFor(fd, { waiting: true });
   if (!canCancel(deal.status)) redirect(back);
   if ((await moneyOf(deal.id)).direct > 0) fail(back, "paidUseDispute");
   try {
     await db.$transaction(async (tx) => {
-      const moved = await tx.deal.updateMany({ where: { id: deal.id, status: deal.status }, data: { status: "CANCELLED" } });
+      const moved = await tx.deal.updateMany({ where: { id: deal.id, status: deal.status }, data: { status: "CANCELLED", ...(deal.approval ? { approval: "REJECTED" } : {}) } });
       if (moved.count !== 1) throw new Stop("changed");
       const held = await tx.payment.updateMany({ where: { dealId: deal.id, status: "HELD" }, data: { status: "REFUNDED" } });
       await tx.payment.updateMany({ where: { dealId: deal.id, status: "PENDING" }, data: { status: "FAILED" } });
@@ -228,7 +226,8 @@ export async function cancelDeal(fd: FormData) {
     if (e instanceof Stop) fail(back, e.reason);
     throw e;
   }
-  await dealStatusEvent(deal, "CANCELLED");
+  // An order the seller never saw is withdrawn quietly.
+  if (!deal.approval) await dealStatusEvent(deal, "CANCELLED");
   redirect(back);
 }
 

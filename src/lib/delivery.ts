@@ -3,6 +3,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { db } from "@/lib/db";
+import { openTrips } from "@/lib/trips";
 import { convert, type Rates } from "@/lib/money";
 import { getRates } from "@/lib/queries";
 import { cityById, distanceKm, landLinked, originCity, portsNear, type City } from "@/lib/geo";
@@ -47,7 +48,7 @@ export async function getDestination(explicit?: string | null): Promise<City | n
 export const getRouteOffers = cache(async () => {
   await connection();
   return db.logisticsOffer.findMany({
-    where: { active: true, OR: [{ departsAt: null }, { departsAt: { gt: new Date() } }], carrier: { blocked: false } },
+    where: { ...openTrips(), carrier: { blocked: false } },
     include: { carrier: { select: { name: true } } },
     orderBy: { price: "asc" },
   });

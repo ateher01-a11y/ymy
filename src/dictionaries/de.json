@@ -13,7 +13,7 @@
   },
   "home": {
     "title": "Großhandel über Grenzen hinweg, inklusive Lieferung",
-    "subtitle": "Hersteller, Lieferanten, Spediteure und Terminals an einem Ort. Jedes Angebot kommt mit Lieferroute und sicherer Zahlung.",
+    "subtitle": "Hersteller, Lieferanten, Spediteure und Terminals an einem Ort. Zu jedem Angebot gibt es eine Lieferroute und eine Schätzung der Gesamtkosten.",
     "ctaRfq": "Bedarf ausschreiben",
     "ctaSupplier": "Produkte einstellen",
     "stats": {
@@ -39,7 +39,7 @@
       },
       {
         "title": "Sicher bezahlen",
-        "text": "Treuhand, Akkreditiv oder Zahlungsagent. Der Verkäufer wird nach Abnahme bezahlt."
+        "text": "Banküberweisung gemäß Vertrag, mit Dokumenten und Abnahme im Geschäft. Zahlung über Treuhand ist geplant."
       },
       {
         "title": "Bis zur Tür verfolgen",
@@ -160,7 +160,8 @@
       "emailTaken": "Diese E-Mail ist bereits registriert. Bitte melden Sie sich an.",
       "badCredentials": "Falsche E-Mail oder falsches Passwort.",
       "unauthorized": "Sie dürfen dieses Unternehmen nicht ändern.",
-      "blocked": "Der Zugang dieses Unternehmens ist gesperrt. Wenden Sie sich an den Support der Plattform."
+      "blocked": "Der Zugang dieses Unternehmens ist gesperrt. Wenden Sie sich an den Support der Plattform.",
+      "tooMany": "Zu viele Versuche. Bitte in 15 Minuten erneut versuchen."
     },
     "logout": "Abmelden",
     "reset": {
@@ -1083,7 +1084,7 @@
       },
       {
         "q": "Wie sind Zahlungen geschützt?",
-        "a": "Sicherer Handel: Das Geld wird zurückgehalten, bis der Käufer die Ware abnimmt. Banküberweisung, Akkreditiv und Zahlungsaufschub sind ebenfalls möglich."
+        "a": "Per Banküberweisung gemäß dem Vertrag zwischen den Unternehmen; Akkreditiv oder Zahlungsaufschub können vereinbart werden. Die Zahlung über Treuhand, bei der das Geld bis zur Abnahme gehalten wird, ist geplant und noch nicht verfügbar."
       }
     ],
     "banner": {
@@ -1219,7 +1220,7 @@
       "body": [
         "YMY ist ein B2B-Marktplatz für Groß- und Großmengenhandel. Er verbindet Hersteller, Lieferanten und Käufer aus verschiedenen Ländern direkt, ohne Ketten von Zwischenhändlern.",
         "Die Logistik ist in den Marktplatz integriert: Jedes Angebot kann per See, Schiene, Luft oder Straße über jeden Hafen, Bahnhof oder Flughafen geliefert werden. Der Käufer sieht den Preis bis zur Tür.",
-        "Sicherer Handel, Akkreditive und Zahlungsaufschub schützen beide Seiten. Die Bewertung von Unternehmen basiert nur auf abgeschlossenen Geschäften."
+        "Vertrag, Dokumente und Abnahme liegen gemeinsam im Geschäft. Die Bewertung der Unternehmen beruht nur auf abgeschlossenen Geschäften."
       ]
     },
     "contacts": {
@@ -1256,7 +1257,7 @@
       "title": "Rückgaberichtlinie",
       "body": [
         "Jeder Lieferant legt seine eigenen Rückgabebedingungen fest; sie stehen auf der Seite des Lieferanten.",
-        "Beim sicheren Handel wird das Geld zurückgehalten, bis der Käufer die Ware abnimmt. Entspricht die Ware nicht der Bestellung, eröffnen Sie im Geschäft einen Streitfall."
+        "Entspricht die Ware nicht der Bestellung, vermerken Sie es bei der Abnahme und eröffnen Sie im Geschäft eine Reklamation. Die Rückzahlung leistet der Verkäufer gemäß Vertrag."
       ]
     },
     "blog": {
@@ -1590,7 +1591,7 @@
         },
         {
           "title": "Forderungen reduzieren",
-          "text": "Sicherer Handel, Akkreditiv und Zahlungsaufschub: Das Geld ist für beide Seiten geschützt."
+          "text": "Zahlungsbedingungen, Dokumente und Abnahme sind im Geschäft festgehalten: Banküberweisung, Akkreditiv oder Zahlungsaufschub."
         },
         {
           "title": "Kundenservice optimieren",
@@ -1979,7 +1980,7 @@
     "home": {
       "title": "B2B-Großhandelsmarktplatz: Industrie, Handel, Logistik",
       "h1": "B2B-Großhandelsmarktplatz für Industriegüter und Fracht",
-      "description": "Hersteller, Lieferanten, Käufer und Spediteure aus vielen Ländern. Mengenpreise, Lieferpreis mit Fracht und Zoll, Ausschreibungen und sichere Zahlung."
+      "description": "Hersteller, Lieferanten, Käufer und Spediteure aus vielen Ländern. Mengenpreise, Preis inklusive Fracht und Zoll, Ausschreibungen und Geschäfte mit Dokumenten."
     },
     "catalog": {
       "title": "Großhandelskatalog für Industriegüter von Herstellern",
@@ -2113,7 +2114,7 @@
     "claimPoints": [
       "Daten korrigieren und Logo hinzufügen",
       "Waren und Preise hinzufügen oder eine Preisliste hochladen",
-      "Einkaufsanfragen und Geschäfte mit sicherer Zahlung erhalten",
+      "Erhalten Sie Anfragen und führen Sie Geschäfte mit Dokumenten an einem Ort",
       "2 % Provision nur auf abgeschlossene Geschäfte"
     ],
     "claimCta": "Seite bestätigen",
@@ -2181,5 +2182,85 @@
     "pickNone": "Nichts gefunden, versuchen Sie ein anderes Wort",
     "seoTitle": "{name} Großhandel: Warenarten, Rohstoffe und HS-Codes",
     "seoDescription": "{name}: Unterkategorien und Waren des Katalogs mit HS-Codes. Stellen Sie eine Anfrage ein oder bieten Sie Ihre Ware an."
+  },
+  "security": {
+    "title": "Anmeldung und Sicherheit",
+    "confirmed": "E-Mail bestätigt",
+    "notConfirmed": "E-Mail noch nicht bestätigt",
+    "resend": "Bestätigungs-E-Mail senden",
+    "password": "Passwort ändern",
+    "current": "Aktuelles Passwort",
+    "next": "Neues Passwort (mindestens 8 Zeichen)",
+    "change": "Passwort ändern",
+    "sessions": "Geräte",
+    "sessionsHint": "Wenn Sie an einem fremden Computer angemeldet waren oder ein Telefon verloren haben, melden Sie sich überall außer auf diesem Gerät ab.",
+    "signOut": "Auf anderen Geräten abmelden",
+    "okMail": "Die E-Mail wurde gesendet. Der Link gilt 48 Stunden.",
+    "okPassword": "Passwort geändert. Andere Geräte wurden abgemeldet.",
+    "okSessions": "Andere Geräte wurden abgemeldet.",
+    "errMail": "Die E-Mail konnte nicht gesendet werden. Versuchen Sie es in einer Stunde erneut oder schreiben Sie dem Support.",
+    "errShort": "Das neue Passwort braucht mindestens 8 Zeichen.",
+    "errCurrent": "Das aktuelle Passwort ist falsch.",
+    "verifyTitle": "E-Mail bestätigen",
+    "verifyText": "Klicken Sie auf die Schaltfläche, um zu bestätigen, dass diese E-Mail-Adresse Ihnen gehört.",
+    "verifyButton": "Bestätigen",
+    "verifyDone": "Ihre E-Mail ist bestätigt.",
+    "verifyFailed": "Der Link ist abgelaufen oder bereits benutzt. Fordern Sie im Konto einen neuen an.",
+    "mailSubject": "Bestätigen Sie Ihre E-Mail bei YMY",
+    "mailBody": "Guten Tag! Öffnen Sie diesen Link, um Ihre E-Mail zu bestätigen. Er gilt 48 Stunden:",
+    "mailIgnore": "Wenn Sie sich nicht bei YMY registriert haben, ignorieren Sie diese Nachricht."
+  },
+  "launch": {
+    "insurance": "Dies ist eine Schätzung, keine Police. Versicherer sind noch nicht angebunden: Schließen Sie die Police bei Ihrem Versicherer oder Spediteur ab.",
+    "escrow": "Die Zahlung über Treuhand auf YMY ist geplant und noch nicht verfügbar. Derzeit zahlen Unternehmen per Banküberweisung gemäß ihrem Vertrag.",
+    "product": "Was benötigen Sie",
+    "quantity": "Menge",
+    "city": "Lieferort",
+    "send": "Angebote anfordern",
+    "emptyCatalog": "Lieferanten beginnen gerade erst, Waren einzustellen. Beschreiben Sie Ihren Bedarf und erhalten Sie Angebote.",
+    "emptyCta": "Angebote anfordern",
+    "departed": "Diese Fahrt ist bereits abgegangen, die Buchung ist geschlossen.",
+    "directory": "Herstellerverzeichnis",
+    "inDirectory": "Hersteller aus öffentlichen Quellen",
+    "goodsOnly": "Ware ohne Lieferung",
+    "remainder": "Dieses Angebot übersteigt die Restmenge der Ausschreibung. Bitten Sie den Lieferanten, die Menge zu verringern, und wählen Sie das Angebot erneut.",
+    "contracts": "Getrennte Verträge nach Lieferbedingungen: {n}",
+    "tiers": "Mengenpreise",
+    "heroTitle": "Beschreiben Sie Ihren Bedarf, Lieferanten senden Angebote",
+    "find": "Transport finden"
+  },
+  "agents": {
+    "reasons": {
+      "unknown_amount": "Betrag konnte nicht berechnet werden",
+      "price_changed": "der Preis hat sich geändert"
+    },
+    "statuses": {
+      "RUNNING": "läuft"
+    }
+  },
+  "dealX": {
+    "payTerms": "Mit der Zahlung akzeptieren Sie die Regeln der Plattform: Warenabnahme und Gebühr des Betreibers.",
+    "errors": {
+      "approval": "Die Bestellung wartet auf die Entscheidung der Unternehmensleitung. Bis dahin kann sie nur angesehen oder zurückgezogen werden."
+    }
+  },
+  "legal": {
+    "docs": {
+      "terms": {}
+    }
+  },
+  "bx": {
+    "pricing": {
+      "intro": "Registrierung, Suche und Einkaufsanfragen sind kostenlos. Verkäufer und Spediteure zahlen nur bei abgeschlossenen Geschäften eine Provision; bezahlte Tarife bieten weitere Wachstumswerkzeuge.",
+      "audiences": {
+        "seller": {
+          "hint": "Provision {rate} auf die abgenommene Ware in einem abgeschlossenen Geschäft; das Einstellen ist kostenlos."
+        }
+      },
+      "plans": {
+        "seller.start": {},
+        "buyer.free": {}
+      }
+    }
   }
 }

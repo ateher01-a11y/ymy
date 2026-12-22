@@ -105,9 +105,11 @@ test("EU tariff: anti-dumping by origin, over-quota apart, ban", () => {
   const vn = dutyFor("DE", "VN", "720837", eu());
   assert.deepEqual(vn.extras!.map((e) => [e.kind, e.rate!.pct, e.counted]), [["antidumping", 12.1, true], ["overQuota", 50, false]]);
   const s = costSheet(input({ origin: "VN", dest: "DE", hs: "720837", duty: vn }));
-  near(line(s, "import.duty.antidumping")!.amount, 105_000 * 0.121);
+  // Price + sea freight (3 750 of 5 000: the road from the port is inside the country) + insurance.
+  const base = 103_750 + line(s, "insurance")!.amount!;
+  near(line(s, "import.duty.antidumping")!.amount, base * 0.121);
   assert.equal(line(s, "import.duty.overQuota")!.optional, true);
-  near(s.vat, (105_000 + 105_000 * 0.121) * 0.19);
+  near(s.vat, (base + base * 0.121) * 0.19);
   const ru = costSheet(input({ origin: "RU", dest: "DE", hs: "720837", duty: dutyFor("DE", "RU", "720837", eu()) }));
   near(line(ru, "import.duty.antidumping")!.amount, (96.5 * 20) / 0.9);
   assert.equal(dutyFor("DE", "BY", "720837", eu()).banned, true);
@@ -171,4 +173,19 @@ test("partner prices replace estimates", () => {
   near(line(s, "port.handling")!.amount, 300);
   // half of the sea leg's transshipment leaves the freight: 5000 × 300/400 = 3750, minus 3750 × 30/300 / 2
   near(line(s, "freight.main")!.amount, 3750 - 187.5);
+});
+
+test("customs value: only what the buyer pays up to the border is added to the price", () => {
+  const duty = dutyFor("DE", "VN", "720837", eu());
+  const value = (incoterm: string) => line(costSheet(input({ origin: "VN", dest: "DE", hs: "720837", duty, incoterm })), "import.duty.antidumping")!.amount! / 0.121;
+  const insurance = line(costSheet(input({ origin: "VN", dest: "DE", hs: "720837", duty, incoterm: "CFR" })), "insurance")!.amount!;
+  near(value("CFR"), 100_000 + insurance, 0.1); // the freight is in the price
+  near(value("CIF"), 100_000, 0.1); // the insurance too
+  near(value("DAP"), 100_000, 0.1);
+});
+
+test("insurance: the minimum premium is named", () => {
+  const s = costSheet(input({ goods: 2690, freight: { total: 46, legs: [{ mode: "ROAD", rub: 4600, days: 2 }], days: 2 } }));
+  assert.equal(line(s, "insurance"), undefined);
+  assert.equal(line(s, "insurance.min")!.amount, 50);
 });

@@ -13,7 +13,7 @@
   },
   "home": {
     "title": "Compra y vende al por mayor entre países, con entrega incluida",
-    "subtitle": "Fabricantes, proveedores, transportistas y terminales en un solo lugar. Cada oferta incluye ruta de entrega y pago seguro.",
+    "subtitle": "Fabricantes, proveedores, transportistas y terminales en un solo lugar. Cada oferta incluye una ruta de entrega y una estimación del coste total.",
     "ctaRfq": "Publicar solicitud de suministro",
     "ctaSupplier": "Publicar productos",
     "stats": {
@@ -39,7 +39,7 @@
       },
       {
         "title": "Paga con seguridad",
-        "text": "Depósito en garantía, carta de crédito o agente de pagos. El vendedor cobra tras la aceptación."
+        "text": "Transferencia bancaria según el contrato, con documentos y recepción en la operación. El pago mediante depósito en garantía está previsto."
       },
       {
         "title": "Rastrea hasta la puerta",
@@ -160,7 +160,8 @@
       "emailTaken": "Este correo ya está registrado. Inicie sesión.",
       "badCredentials": "Correo o contraseña incorrectos.",
       "unauthorized": "No tiene permiso para modificar esta empresa.",
-      "blocked": "El acceso de esta empresa está suspendido. Contacte con el soporte de la plataforma."
+      "blocked": "El acceso de esta empresa está suspendido. Contacte con el soporte de la plataforma.",
+      "tooMany": "Demasiados intentos. Vuelva a intentarlo en 15 minutos."
     },
     "logout": "Cerrar sesión",
     "reset": {
@@ -1083,7 +1084,7 @@
       },
       {
         "q": "¿Cómo están protegidos los pagos?",
-        "a": "Operación segura: el dinero se retiene hasta que el comprador acepta la mercancía. También hay transferencia bancaria, carta de crédito y pago aplazado."
+        "a": "Por transferencia bancaria según el contrato entre las empresas; se puede acordar una carta de crédito o pago aplazado. El pago con depósito en garantía, donde el dinero se retiene hasta la recepción, está previsto y aún no está disponible."
       }
     ],
     "banner": {
@@ -1219,7 +1220,7 @@
       "body": [
         "YMY es un marketplace B2B para el comercio mayorista y de gran volumen. Conecta directamente a fabricantes, proveedores y compradores de distintos países, sin cadenas de intermediarios.",
         "La logística está integrada en el marketplace: cada oferta puede entregarse por mar, ferrocarril, aire o carretera a través de cualquier puerto, estación o aeropuerto. El comprador ve el precio hasta la puerta.",
-        "La operación segura, las cartas de crédito y el pago aplazado protegen a ambas partes. La valoración de las empresas se basa solo en operaciones completadas."
+        "La operación reúne el contrato, los documentos y la recepción. La valoración de las empresas se basa solo en operaciones completadas."
       ]
     },
     "contacts": {
@@ -1256,7 +1257,7 @@
       "title": "Política de devoluciones",
       "body": [
         "Cada proveedor fija sus propias condiciones de devolución; figuran en la página del proveedor.",
-        "En una operación segura el dinero se retiene hasta que el comprador acepta la mercancía. Si la mercancía no corresponde al pedido, abra una disputa en la operación."
+        "Si la mercancía no corresponde al pedido, indíquelo en la recepción y abra una disputa en la operación. El reembolso lo hace el vendedor según el contrato."
       ]
     },
     "blog": {
@@ -1590,7 +1591,7 @@
         },
         {
           "title": "Reduzca las cuentas por cobrar",
-          "text": "Trato seguro, carta de crédito y pago aplazado: el dinero está protegido para ambas partes."
+          "text": "Las condiciones de pago, los documentos y la recepción quedan registrados en la operación: transferencia bancaria, carta de crédito o pago aplazado."
         },
         {
           "title": "Optimice el servicio al cliente",
@@ -1979,7 +1980,7 @@
     "home": {
       "title": "Marketplace B2B mayorista: industria, comercio, logística",
       "h1": "Marketplace B2B mayorista de bienes industriales y transporte",
-      "description": "Fabricantes, proveedores, compradores y transportistas de muchos países. Precios por volumen, precio con flete y aranceles, licitaciones y pago seguro."
+      "description": "Fabricantes, proveedores, compradores y transportistas de muchos países. Precios por volumen, precio con flete y aranceles, licitaciones y operaciones con documentos."
     },
     "catalog": {
       "title": "Catálogo mayorista de bienes industriales de fabricantes",
@@ -2113,7 +2114,7 @@
     "claimPoints": [
       "Corrija los datos y añada un logotipo",
       "Añada productos y precios o suba una lista de precios",
-      "Reciba solicitudes y operaciones con pago seguro",
+      "Reciba solicitudes y cierre operaciones con documentos en un solo lugar",
       "Comisión del 2 % solo en operaciones completadas"
     ],
     "claimCta": "Confirmar la página",
@@ -2181,5 +2182,85 @@
     "pickNone": "Sin resultados, pruebe otra palabra",
     "seoTitle": "{name} al por mayor: tipos, materias primas y códigos SA",
     "seoDescription": "{name}: subcategorías y productos del catálogo con códigos SA. Publique una solicitud con su volumen u ofrezca sus productos."
+  },
+  "security": {
+    "title": "Acceso y seguridad",
+    "confirmed": "Correo confirmado",
+    "notConfirmed": "El correo aún no está confirmado",
+    "resend": "Enviar el correo de confirmación",
+    "password": "Cambiar contraseña",
+    "current": "Contraseña actual",
+    "next": "Nueva contraseña (mínimo 8 caracteres)",
+    "change": "Cambiar contraseña",
+    "sessions": "Dispositivos",
+    "sessionsHint": "Si inició sesión en un ordenador ajeno o perdió un teléfono, cierre la sesión en todas partes excepto en este dispositivo.",
+    "signOut": "Cerrar sesión en otros dispositivos",
+    "okMail": "El correo se ha enviado. El enlace es válido durante 48 horas.",
+    "okPassword": "Contraseña cambiada. Se cerró la sesión en otros dispositivos.",
+    "okSessions": "Se cerró la sesión en otros dispositivos.",
+    "errMail": "No se pudo enviar el correo. Inténtelo en una hora o escriba a soporte.",
+    "errShort": "La nueva contraseña necesita al menos 8 caracteres.",
+    "errCurrent": "La contraseña actual no es correcta.",
+    "verifyTitle": "Confirmar correo",
+    "verifyText": "Pulse el botón para confirmar que esta dirección de correo es suya.",
+    "verifyButton": "Confirmar",
+    "verifyDone": "Su correo está confirmado.",
+    "verifyFailed": "El enlace ha caducado o ya se usó. Solicite uno nuevo en su cuenta.",
+    "mailSubject": "Confirme su correo en YMY",
+    "mailBody": "¡Hola! Abra este enlace para confirmar su correo. Es válido durante 48 horas:",
+    "mailIgnore": "Si no se registró en YMY, ignore este mensaje."
+  },
+  "launch": {
+    "insurance": "Es una estimación, no una póliza. Las aseguradoras aún no están conectadas: contrate la póliza con su aseguradora o transitario.",
+    "escrow": "El pago mediante depósito en garantía en YMY está previsto y aún no está disponible. Por ahora las empresas pagan por transferencia bancaria según su contrato.",
+    "product": "Qué necesita",
+    "quantity": "Cantidad",
+    "city": "Ciudad de entrega",
+    "send": "Solicitar ofertas",
+    "emptyCatalog": "Los proveedores apenas empiezan a publicar productos. Describa lo que necesita y reciba ofertas.",
+    "emptyCta": "Solicitar ofertas",
+    "departed": "Este viaje ya ha salido, la reserva está cerrada.",
+    "directory": "Directorio de fabricantes",
+    "inDirectory": "fabricantes de fuentes públicas",
+    "goodsOnly": "Mercancía sin transporte",
+    "remainder": "Esta oferta supera lo que queda del lote. Pida al proveedor que reduzca la cantidad y vuelva a elegirla.",
+    "contracts": "Contratos separados por condiciones de entrega: {n}",
+    "tiers": "Precios por volumen",
+    "heroTitle": "Díganos qué necesita y los proveedores enviarán ofertas",
+    "find": "Buscar transporte"
+  },
+  "agents": {
+    "reasons": {
+      "unknown_amount": "no se pudo calcular el importe",
+      "price_changed": "el precio ha cambiado"
+    },
+    "statuses": {
+      "RUNNING": "en curso"
+    }
+  },
+  "dealX": {
+    "payTerms": "Al pagar acepta las reglas de la plataforma: la recepción de la mercancía y la comisión del operador.",
+    "errors": {
+      "approval": "El pedido espera la decisión del responsable de su empresa. Hasta entonces solo se puede ver o retirar."
+    }
+  },
+  "legal": {
+    "docs": {
+      "terms": {}
+    }
+  },
+  "bx": {
+    "pricing": {
+      "intro": "El registro, la búsqueda y las solicitudes de compra son gratuitos. Vendedores y transportistas pagan comisión solo por operaciones completadas; los planes de pago añaden herramientas de crecimiento.",
+      "audiences": {
+        "seller": {
+          "hint": "Comisión de {rate} sobre la mercancía aceptada en una operación completada; publicar es gratis."
+        }
+      },
+      "plans": {
+        "seller.start": {},
+        "buyer.free": {}
+      }
+    }
   }
 }

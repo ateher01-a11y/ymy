@@ -10,6 +10,10 @@ import { OfferCard, RfqCard } from "@/components/cards";
 import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile";
 import { Banner, Faq, NameTile } from "@/components/site/blocks";
 import { Coverage } from "@/components/site/coverage";
+import { unitLabel } from "@/components/site/landed";
+import { connection } from "next/server";
+import { db } from "@/lib/db";
+import { formatNumber } from "@/lib/money";
 import { VesselMap } from "@/components/site/vessel-map";
 import { sectionMeta } from "@/lib/seo";
 
@@ -25,13 +29,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <div>
       {/* The page's one H1: what the site is, in words people search with. */}
       <h1 className="mb-4 text-[20px] leading-snug text-navy sm:text-[24px]">{dict.seo.home.h1}</h1>
+      <RequestForm lang={lang} dict={dict} />
+      <Suspense fallback={<div className="mb-8 h-6" />}>
+        <Directory lang={lang} dict={dict} />
+      </Suspense>
       <Suspense fallback={<div className="h-10" />}>
         <CategoryChips lang={lang} />
       </Suspense>
 
-      <Tiles lang={lang} dict={dict} />
-
-      <VesselMap lang={lang} tx={s.fleet} />
+      <Suspense fallback={<div className="h-[575px]" />}>
+        <Tiles lang={lang} dict={dict} />
+      </Suspense>
 
       <section className="mt-20">
         <Zagolovok title={s.popularCategories} href={`/${lang}/catalog`} linkLabel={s.showAll} />
@@ -88,6 +96,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </Suspense>
       </section>
 
+      <VesselMap lang={lang} tx={s.fleet} />
+
       <section className="mt-14">
         <Zagolovok title={s.faqTitle} href={`/${lang}/faq`} linkLabel={s.showAll} />
         <Faq items={s.faqItems} />
@@ -96,12 +106,50 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   );
 }
 
+/** The first step for a buyer: what, how much and where. Opens the request form filled in; nothing is sent before signing in. */
+function RequestForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const l = dict.launch;
+  const field = "mt-1 w-full border border-blue-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-brand";
+  return (
+    <section className="mb-4 bg-navy p-5 text-white sm:p-7" data-testid="hero">
+      <h2 className="mb-4 text-xl font-semibold sm:text-2xl">{l.heroTitle}</h2>
+      <form action={`/${lang}/rfq/new`} className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.4fr_auto]">
+        <label className="text-sm">{l.product}<input name="title" required maxLength={200} className={field} /></label>
+        <label className="text-sm">{l.quantity}<input name="quantity" type="number" min="0" step="any" inputMode="decimal" required className={field} /></label>
+        <label className="text-sm">{dict.rfqForm.unit}
+          <select name="unit" className={field}>
+            {["t", "kg", "pcs", "m3"].map((u) => <option key={u} value={u}>{unitLabel(u, dict)}</option>)}
+          </select>
+        </label>
+        <label className="text-sm">{l.city}<input name="destination" maxLength={120} className={field} /></label>
+        <button className="bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#003eff]">{l.send}</button>
+      </form>
+      <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <Link href={`/${lang}/info/how`} className="underline">{dict.site.footer.becomeSupplier}</Link>
+        <Link href={`/${lang}/logistics`} className="underline">{l.find}</Link>
+      </div>
+    </section>
+  );
+}
+
+/** How many producers the public directory lists: a real number, named for what it is. */
+async function Directory({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  await connection();
+  const n = await db.producer.count({ where: { hidden: false, companyId: null } });
+  if (!n) return null;
+  return (
+    <p className="mb-8 text-sm text-muted" data-testid="directory">
+      <Link href={`/${lang}/producers`} className="text-brand hover:underline">{dict.launch.directory}</Link>: {formatNumber(n, lang)} {dict.launch.inDirectory}
+    </p>
+  );
+}
+
 async function CategoryChips({ lang }: { lang: Locale }) {
   const cats = await getCategories();
   return (
     <div className="mb-12 flex flex-wrap gap-2.5">
       {cats.map((c) => (
-        <Link key={c.id} href={`/${lang}/catalog/${c.slug}`} className="border border-line bg-[#F3F4F6] px-3 py-2 text-xs text-black transition hover:border-sky hover:bg-sky hover:text-white">
+        <Link key={c.id} href={`/${lang}/catalog/${c.slug}`} className="border border-line bg-[#F3F4F6] px-3 py-2 text-xs text-black transition hover:border-brand hover:bg-brand hover:text-white">
           {t(c.name, lang)}
         </Link>
       ))}
@@ -109,18 +157,27 @@ async function CategoryChips({ lang }: { lang: Locale }) {
   );
 }
 
-/** The mosaic of section tiles from the old home page, plus Auction and Logistics. */
-function Tiles({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+/** The mosaic of section tiles from the old home page, plus Auction and Logistics. Sections that need goods wait until there are some. */
+async function Tiles({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const tl = dict.site.tiles;
-  const items: [keyof typeof tl, string, string][] = [
-    ["promos", `/${lang}/promos`, "md:col-span-8 md:row-span-1"],
-    ["novelties", `/${lang}/novelties`, "md:col-span-4 md:row-span-2"],
-    ["catalog", `/${lang}/catalog`, "md:col-span-4 md:row-span-2"],
-    ["brands", `/${lang}/brands`, "md:col-span-4 md:row-span-1"],
-    ["suppliers", `/${lang}/suppliers`, "md:col-span-8 md:row-span-1"],
-    ["auction", `/${lang}/rfq`, "md:col-span-6 md:row-span-1"],
-    ["logistics", `/${lang}/logistics`, "md:col-span-6 md:row-span-1"],
-  ];
+  await connection();
+  const goods = (await db.product.count({ where: { published: true, company: { blocked: false } }, take: 1 })) > 0;
+  const items: [keyof typeof tl, string, string][] = goods
+    ? [
+        ["promos", `/${lang}/promos`, "md:col-span-8 md:row-span-1"],
+        ["novelties", `/${lang}/novelties`, "md:col-span-4 md:row-span-2"],
+        ["catalog", `/${lang}/catalog`, "md:col-span-4 md:row-span-2"],
+        ["brands", `/${lang}/brands`, "md:col-span-4 md:row-span-1"],
+        ["suppliers", `/${lang}/suppliers`, "md:col-span-8 md:row-span-1"],
+        ["auction", `/${lang}/rfq`, "md:col-span-6 md:row-span-1"],
+        ["logistics", `/${lang}/logistics`, "md:col-span-6 md:row-span-1"],
+      ]
+    : [
+        ["catalog", `/${lang}/catalog`, "md:col-span-6 md:row-span-1"],
+        ["suppliers", `/${lang}/suppliers`, "md:col-span-6 md:row-span-1"],
+        ["auction", `/${lang}/rfq`, "md:col-span-6 md:row-span-1"],
+        ["logistics", `/${lang}/logistics`, "md:col-span-6 md:row-span-1"],
+      ];
   return (
     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:auto-rows-[185px] md:grid-cols-12">
       {items.map(([key, href, span]) => (

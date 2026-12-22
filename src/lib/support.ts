@@ -19,6 +19,7 @@ import { db } from "@/lib/db";
 import { getSetting, setSetting, commissionRate } from "@/lib/settings";
 import { callTool, inputSchema, toolByName } from "@/lib/agent/tools";
 import { answerRequest } from "@/lib/agent/tools";
+import { INSURER_CONNECTED, SAFE_DEAL_LIVE } from "@/config/payments";
 import { siteBase } from "@/lib/agent/offers";
 import type { Locale } from "@/lib/i18n";
 
@@ -115,8 +116,27 @@ function periodStarts() {
 export async function botSpend() {
   const { day, month } = periodStarts();
   const sum = (gte: Date) => db.supportMessage.aggregate({ where: { createdAt: { gte }, costUsd: { not: null } }, _sum: { costUsd: true } }).then((r) => r._sum.costUsd ?? 0);
-  const [today, thisMonth] = await Promise.all([sum(day), sum(month)]);
-  return { today, month: thisMonth };
+  // Answers being written right now count at their expected cost until the real one is known.
+  const held = (gte: Date) => db.spendHold.aggregate({ where: { kind: HOLD, createdAt: { gte } }, _sum: { usd: true } }).then((r) => r._sum.usd ?? 0);
+  const recent = new Date(Date.now() - HOLD_MIN * 60_000);
+  const [today, thisMonth, open] = await Promise.all([sum(day), sum(month), held(recent)]);
+  return { today: today + open, month: thisMonth + open };
+}
+
+const HOLD = "support";
+const HOLD_MIN = 5; // a hold older than this was left by a crashed request
+const HOLD_USD = 0.05; // what one answer may cost, tool calls included
+
+/** Runs the model with its cost held against the budgets, so that many chats at once can't overspend together. */
+async function withBudget<T>(l: BotLimits, run: () => Promise<T>): Promise<T | null> {
+  await db.spendHold.deleteMany({ where: { kind: HOLD, createdAt: { lt: new Date(Date.now() - HOLD_MIN * 60_000) } } });
+  // The hold is written before the check, so parallel requests always see each other.
+  const { id } = await db.spendHold.create({ data: { kind: HOLD, usd: HOLD_USD } });
+  try {
+    return (await budgetOut(l)) ? null : await run();
+  } finally {
+    await db.spendHold.deleteMany({ where: { id } });
+  }
 }
 
 /** null = the AI may answer; otherwise which budget ran out (the operator gets one Telegram alert per period). */
@@ -330,14 +350,20 @@ export async function visitorMessage(chatId: string, text: string) {
   }
   let reply: { text: string; cost: number; tools: boolean } | null = null;
   const model = botModel(limits);
-  if (model && limits.enabled && !(await budgetOut(limits))) {
+  if (model && limits.enabled) {
     const run = isOpenAI(model) ? openaiReply : aiReply;
-    reply = await run(chat.id, chat.lang as Locale, limits, model).catch((e) => { console.error("support ai", model, e); return null; });
+    reply = await withBudget(limits, () => run(chat.id, chat.lang as Locale, limits, model)).catch((e) => { console.error("support ai", model, e); return null; });
   }
   // Only general answers are remembered: ones built from live catalog data (prices, stock) or a hand-off are not.
-  if (reply && !reply.tools && limits.learn) await learnAnswer(chat.lang, text, reply.text, "ai", limits.autoApprove).catch(() => null);
+  if (reply && !reply.tools && limits.learn) await learnAnswer(chat.lang, text, reply.text, "ai", limits.autoApprove && !needsPerson(text, reply.text)).catch(() => null);
   const answer = reply?.text ?? (await ruleReply(text, chat.lang as Locale));
   await db.supportMessage.create({ data: { chatId, role: "assistant", text: answer, costUsd: reply ? reply.cost : null } });
+}
+
+/** Answers with numbers, money, payment, law or personal data wait for the owner even when auto-approval is on. */
+export function needsPerson(question: string, answer: string) {
+  const text = `${question}\n${answer.replace(/\(https?:[^)]*\)|https?:\S+/g, "")}`;
+  return /\d|[$€₽¥£%@]/.test(text) || /оплат|плат[её]ж|эскроу|безопасн\S* сделк|возврат|страхов|гарант|комисси|договор|пошлин|payment|pay\b|escrow|safe deal|refund|insur|guarant|commission|contract|duty|duties|zahlung|treuhand|pago|paiement|pagament|ödeme|支付|付款|托管|دفع|ضمان/i.test(text);
 }
 
 const LIMIT_TEXT: Record<string, string> = {
@@ -391,8 +417,8 @@ What the platform does:
 - Catalog of manufacturers' and suppliers' goods with tiered wholesale prices, minimum order, stock and production capacity. Prices can be shown as a full delivered ("landed") price to the buyer's city: goods + freight + duties + port, bank and insurance costs.
 - Tenders / reverse auctions: a buyer posts a purchase request (${base}/${lang}/rfq/new), suppliers bid the price down; there are also sell-side auctions where bids go up.
 - Logistics: carriers and freight tenders (sea, rail, road, air), space booking, shipment tracking (${base}/${lang}/freight, ${base}/${lang}/logistics).
-- Safe deal: the money is held in escrow until the goods are accepted; deal room with documents, messages and stages. Bank transfer; stablecoins where legal.
-- Trade finance and cargo insurance requests (${base}/${lang}/finance, ${base}/${lang}/insurance).
+- Deal room with documents, messages, acceptance and stages. Payment today is a direct bank transfer under the parties' contract. ${SAFE_DEAL_LIVE ? "Safe deal (escrow) is available: the money is held until the goods are accepted." : "Escrow / safe deal is only planned: say so plainly, never say that YMY holds or protects the money."}
+- Trade finance requests are reviewed by the team; the cargo insurance page gives a premium estimate, ${INSURER_CONNECTED ? "policies are issued by the partner insurer" : "no policy is issued yet"} (${base}/${lang}/finance, ${base}/${lang}/insurance).
 - Verified suppliers (documents checked), ratings and reviews. Platform fee: ${rate}% of the accepted goods, paid by the seller; buyers use the site free. Supplier plans: ${base}/${lang}/pricing. Becoming a supplier: ${base}/${lang}/info/how. Registration: ${base}/${lang}/register.
 - Site in 10 languages; open API and MCP for AI agents (${base}/${lang}/developers).
 ${contacts ? `- Operator contacts: ${contacts}.` : ""}

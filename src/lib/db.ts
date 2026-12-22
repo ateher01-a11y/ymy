@@ -1,5 +1,5 @@
 import "server-only";
-import { PrismaClient } from "@prisma/client";
+import { Prisma, PrismaClient } from "@prisma/client";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient; demoMode?: string };
 
@@ -40,6 +40,13 @@ const NOT_DEMO: Record<string, object> = {
 };
 const UNIQUE = new Set(["findUnique", "findUniqueOrThrow"]);
 const FILTERED = new Set([...UNIQUE, "findMany", "findFirst", "findFirstOrThrow", "count", "aggregate", "groupBy"]);
+
+/** The same filter for raw SQL over "Product": AND it to the WHERE clause (raw queries bypass the client extension). */
+export async function visibleProductSql(): Promise<Prisma.Sql> {
+  return (await demoHidden())
+    ? Prisma.sql`EXISTS (SELECT 1 FROM "Company" vc WHERE vc.id = "Product"."companyId" AND NOT vc.demo AND NOT vc.blocked)`
+    : Prisma.sql`EXISTS (SELECT 1 FROM "Company" vc WHERE vc.id = "Product"."companyId" AND NOT vc.blocked)`;
+}
 
 /** Unfiltered client for maintenance code that manages demo rows itself (test trips, admin tools). */
 export const dbAll = base;

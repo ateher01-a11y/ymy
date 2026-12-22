@@ -6,6 +6,9 @@ import { Suspense } from "react";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
 import { getCart, groupLines } from "@/lib/cart";
 import { getCurrentUser } from "@/lib/auth";
+import { unitLabel } from "@/components/site/landed";
+import { getDestination } from "@/lib/delivery";
+import { cityName } from "@/lib/geo";
 import { getRates } from "@/lib/queries";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { PageTitle } from "@/components/site/blocks";
@@ -53,17 +56,20 @@ async function Checkout({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     discount: g.discount ? c.supplierDiscount.replace("{p}", String(g.discount)) : "",
     payments: g.payments,
     items: g.rows.map((r) => {
-      const line = `${t(r.l.product.name, lang)} — ${formatNumber(r.l.quantity, lang)} ${r.l.product.unit} × ${formatMoney(r.price, g.currency, lang)} (${r.incoterm})`;
+      const line = `${t(r.l.product.name, lang)} — ${formatNumber(r.l.quantity, lang)} ${unitLabel(r.l.product.unit, dict)} × ${formatMoney(r.price, g.currency, lang)} (${r.incoterm})`;
       const stock = r.l.product.stock;
       const q = Number(r.l.quantity);
       if (stock == null || Number(stock) >= q) return line;
       // Above stock: the rest is made to order, the seller confirms it with the contract.
       const sup = supplyFor(r.l.product, q);
       const when = sup.kind === "months" || sup.kind === "scaleUp" ? c.overStockMonths.replace("{n}", String(sup.months)) : c.overStockAsk;
-      return `${line} ⚠ ${c.overStock.replace("{stock}", formatNumber(stock, lang)).replace("{prod}", formatNumber(q - Number(stock), lang)).replace(/\{unit\}/g, r.l.product.unit)} ${when}`;
+      return `${line} ⚠ ${c.overStock.replace("{stock}", formatNumber(stock, lang)).replace("{prod}", formatNumber(q - Number(stock), lang)).replace(/\{unit\}/g, unitLabel(r.l.product.unit, dict))} ${when}`;
     }),
-    terms: new Set(g.rows.map((r) => String(r.incoterm))).size,
+    // Each delivery term becomes its own contract: shown before the order is placed, with the same sums.
+    contracts: [...new Set(g.rows.map((r) => String(r.incoterm)))].map((term) => ({ term, total: formatMoney(Math.round(g.rows.filter((r) => String(r.incoterm) === term).reduce((a, r) => a + r.total, 0) * 100) / 100, g.currency, lang) })),
   }));
-  const defaultAddress = [company.city, countryName(company.country, lang)].filter(Boolean).join(", ");
-  return <CheckoutForm lang={lang} c={c} groups={groups} defaultAddress={defaultAddress} buyer={company.name} />;
+  // The city the prices were counted for, else the company's own.
+  const dest = await getDestination();
+  const defaultAddress = dest ? [cityName(dest, lang), countryName(dest.country, lang)].join(", ") : [company.city, countryName(company.country, lang)].filter(Boolean).join(", ");
+  return <CheckoutForm lang={lang} c={c} contractsLabel={dict.launch.contracts} groups={groups} defaultAddress={defaultAddress} buyer={company.name} />;
 }
