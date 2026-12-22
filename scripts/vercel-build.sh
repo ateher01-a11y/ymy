@@ -6,5 +6,6 @@ DIRECT="${DATABASE_URL_UNPOOLED:-$DATABASE_URL}"
 npx prisma generate
 DATABASE_URL="$DIRECT" npx prisma migrate deploy
 DATABASE_URL="$DIRECT" npx tsx scripts/deploy-db.ts
+DATABASE_URL="$DIRECT" npx tsx --require ./scripts/server-only.cjs scripts/load-tariffs.ts
 DATABASE_URL="$DIRECT" npx tsx scripts/blog-build.ts
 npx next build

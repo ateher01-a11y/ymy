@@ -82,4 +82,9 @@ if ! healthy 3000 60; then
   exit 1
 fi
 pm2 save >/dev/null
+# Customs tariffs take minutes to download: in the background, at low priority, one load at a time. The site already works.
+LOG=/var/log/ymy/tariffs.log
+[ -w /var/log/ymy ] || LOG=/tmp/ymy-tariffs.log
+setsid nohup flock -n /tmp/ymy-tariffs.lock nice -n 19 npx tsx --require ./scripts/server-only.cjs scripts/load-tariffs.ts >>"$LOG" 2>&1 </dev/null &
+echo "Customs tariffs are loading in the background, the site does not wait for them. Log: $LOG"
 echo "== Done: $(git log -1 --format='%h %s')"
