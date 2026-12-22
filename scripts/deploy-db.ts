@@ -6,6 +6,7 @@
 import { execSync } from "node:child_process";
 import { PrismaClient } from "@prisma/client";
 import { applyDemoCapacity, applyDemoCatalog, applyDemoVolumes } from "../prisma/demo-catalog";
+import { applyProductTexts } from "../prisma/product-texts";
 import { applyStatbaseSnapshot } from "../prisma/trade-stats";
 import { refreshFx } from "../src/lib/fx-refresh";
 import { refreshCrypto, seedStablecoins } from "../src/lib/crypto-rates";
@@ -43,6 +44,8 @@ async function main() {
   // Producer directory (unclaimed company pages from public data): only when prisma/data/producers.jsonl.gz changed.
   const producers = await applyProducers(db);
   if (producers) console.log(`Producer directory: ${producers.added} added, ${producers.updated} refreshed`);
+  const texts = await applyProductTexts(db);
+  if (texts) console.log(`Product descriptions written or updated: ${texts}`);
   const stats = await applyStatbaseSnapshot(db);
   if (stats) console.log(`Export statistics snapshot loaded: ${stats} groups`);
   const fx = await refreshFx(db).catch((e) => ({ ok: false, error: String(e) }));

@@ -28,7 +28,10 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { productImages, productSeo } from "@/lib/product-seo";
 import { JsonLd } from "@/components/site/json-ld";
-import { breadcrumbLd, productLd } from "@/lib/structured-data";
+import { breadcrumbLd, faqLd, productLd } from "@/lib/structured-data";
+import { RichText } from "@/components/site/rich-text";
+import { attrLabel } from "@/lib/attr-labels";
+import { faqPairs, leadText } from "@/lib/rich-text";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/products/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
@@ -74,6 +77,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
   const view = user?.currency && user.currency !== p.currency ? user.currency : p.currency === site.defaultCurrency ? null : site.defaultCurrency;
   const attrs = Array.isArray(p.attributes) ? (p.attributes as { key: string; value: string }[]) : [];
   const description = t(p.description, lang);
+  const faq = faqPairs(description).map(([q, a]) => ({ q, a }));
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.score, 0) / reviews.length : 0;
   const myReview = user ? reviews.find((r) => user.memberships.some((m) => m.companyId === r.companyId)) : undefined;
   const hidden = (
@@ -95,7 +99,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
         </>
       )}
       {p.published && (
-        <JsonLd data={[productLd({ ...p, images: productImages(p, lang, true) }, lang, reviews), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: dict.catalog.title, url: `/${lang}/catalog` }, { name: t(p.category.name, lang), url: `/${lang}/catalog/${p.category.slug}` }, { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` }])]} />
+        <JsonLd data={[productLd({ ...p, images: productImages(p, lang, true) }, lang, reviews), ...(faq.length ? [faqLd(faq)] : []), breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: dict.catalog.title, url: `/${lang}/catalog` }, { name: t(p.category.name, lang), url: `/${lang}/catalog/${p.category.slug}` }, { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` }])]} />
       )}
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> /{" "}
@@ -230,7 +234,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
 
       <section id="description" className="scroll-mt-4">
         <Zagolovok title={x.tabs.description} />
-        <p className="whitespace-pre-line text-[17px] leading-7 text-slate-700">{description || x.noDescription}</p>
+        {description ? <RichText text={description} /> : <p className="text-[17px] leading-7 text-slate-700">{x.noDescription}</p>}
       </section>
 
       <section id="specs" className="scroll-mt-4">
@@ -242,7 +246,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
             <dl className="grid gap-x-10 gap-y-2 text-[15px] sm:grid-cols-2">
               {attrs.map((a) => (
                 <div key={a.key} className="flex justify-between gap-3 border-b border-dotted border-line pb-1">
-                  <dt className="text-muted">{a.key}</dt><dd className="text-end">{a.value}</dd>
+                  <dt className="text-muted">{attrLabel(a.key, lang)}</dt><dd className="text-end">{a.value}</dd>
                 </div>
               ))}
             </dl>

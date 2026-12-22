@@ -6,6 +6,7 @@ import { urlKey } from "@/lib/slug";
  */
 import { site } from "@/config/site";
 import { t, type Locale } from "@/lib/i18n";
+import { plainText } from "@/lib/rich-text";
 import { applyPromo, promoActive } from "@/lib/pricing";
 import { siteBase } from "@/lib/agent/offers";
 
@@ -78,7 +79,7 @@ export function productLd(p: P, lang: Locale, reviews: { score: number; text: st
     "@type": "Product",
     "@id": `${url}#product`,
     name: t(p.name, lang),
-    description: t(p.description, lang) || undefined,
+    description: plainText(t(p.description, lang)).slice(0, 5000) || undefined,
     url,
     sku: p.sku ?? undefined,
     image: p.images.length ? p.images.map(abs) : undefined,
