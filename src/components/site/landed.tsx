@@ -42,7 +42,7 @@ export async function RegionPicker({ lang, dict }: { lang: Locale; dict: Diction
     <form action={setDestination} className="flex items-center gap-1.5 py-1.5 text-[12px]" data-testid="region-picker">
       <input type="hidden" name="lang" value={lang} />
       <label htmlFor="region-city">{s.region}:</label>
-      <AutoSubmitSelect id="region-city" name="city" defaultValue={to?.id ?? ""} className="max-w-[170px] cursor-pointer border-0 border-b border-dashed border-white bg-transparent py-0.5 text-[12px] text-white outline-none [&>*]:text-slate-800">
+      <AutoSubmitSelect key={to?.id ?? ""} id="region-city" name="city" defaultValue={to?.id ?? ""} className="max-w-[170px] cursor-pointer border-0 border-b border-dashed border-white bg-transparent py-0.5 text-[12px] text-white outline-none [&>*]:text-slate-800">
         <option value="">{s.worldwide}</option>
         <CityOptions lang={lang} />
       </AutoSubmitSelect>
@@ -154,7 +154,7 @@ export async function LandedBox({ p, price, incoterm, moq, lang, dict, want, sel
       <form action={setDestination} className="flex flex-wrap items-center gap-2">
         <input type="hidden" name="lang" value={lang} />
         <span className="font-medium">🚚 {l.deliverTo}</span>
-        <AutoSubmitSelect name="city" defaultValue={dest?.id ?? ""} aria-label={l.deliverTo} className="border border-blue-300 bg-white px-2 py-1" data-testid="landed-city">
+        <AutoSubmitSelect key={dest?.id ?? ""} name="city" defaultValue={dest?.id ?? ""} aria-label={l.deliverTo} className="border border-blue-300 bg-white px-2 py-1" data-testid="landed-city">
           <option value="">{l.chooseCity}</option>
           <CityOptions lang={lang} />
         </AutoSubmitSelect>

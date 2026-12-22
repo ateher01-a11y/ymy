@@ -7,12 +7,10 @@ import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib
 import { getCart, groupLines } from "@/lib/cart";
 import { getRates } from "@/lib/queries";
 import { clearCart, updateCart } from "@/app/actions/cart";
-import { convert as convertTo, countryName, formatMoney, formatNumber } from "@/lib/money";
+import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { PageTitle, flag } from "@/components/site/blocks";
 import { VerifiedBadge } from "@/components/cards";
-import { deliveryContext, estimateDelivery } from "@/lib/delivery";
-import { costContext, productSheet } from "@/lib/landed-cost-server";
-import { getDuty } from "@/lib/duties-server";
+import { cartShipping } from "@/lib/cart-landed";
 import { cityName } from "@/lib/geo";
 
 export const generateMetadata = privateMeta((d) => d.cart.title);
@@ -51,26 +49,8 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const totals = new Map<string, number>();
   for (const g of groups) totals.set(g.currency, (totals.get(g.currency) ?? 0) + g.total);
   // Delivery to the buyer's region, estimated per supplier order (informative; the deal fixes the real cost).
-  const ctx = await deliveryContext();
+  const { ctx, shipping } = await cartShipping(groups, rates);
   const l = dict.site.landed;
-  const cc = await costContext();
-  const duties = new Map(ctx ? await Promise.all(groups.flatMap((g) => g.rows.map(async (r) => [r.l.product.id, await getDuty(ctx.to.country, r.l.product.originCountry, r.l.product.hsCode)] as const))) : []);
-  const shipping = new Map(groups.map((g) => {
-    if (!ctx) return [g.key, null] as const;
-    let sum = 0, other = 0, days = 0, missing = false;
-    for (const row of g.rows) {
-      const line = row.l;
-      const e = estimateDelivery(line.product, ctx.to, ctx.rates, ctx.offers, ctx.card, Number(line.quantity));
-      if (!e) { missing = true; continue; }
-      // Full cost of the line on its Incoterms: the buyer's freight, then insurance, customs, bank and documents.
-      const sh = productSheet(line.product, { goods: row.total, incoterm: row.incoterm, e, duty: duties.get(line.product.id) ?? null, rates: ctx.rates, cc });
-      const freight = sh.lines.filter((x) => x.group === "transport" && x.payer === "buyer").reduce((a, x) => a + (x.amount ?? 0), 0);
-      sum += convertTo(freight, e.currency, g.currency, rates);
-      other += convertTo(sh.buyerExtra - freight, e.currency, g.currency, rates);
-      days = Math.max(days, e.days);
-    }
-    return [g.key, { sum: Math.round(sum * 100) / 100, other: Math.round(other * 100) / 100, days, missing }] as const;
-  }));
   const landedTotals = new Map<string, number>();
   for (const g of groups) landedTotals.set(g.currency, (landedTotals.get(g.currency) ?? 0) + g.total + (shipping.get(g.key)?.sum ?? 0) + (shipping.get(g.key)?.other ?? 0));
 
@@ -144,7 +124,7 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             )}
             <div>{c.supplierTotal}: <b className="text-base">{formatMoney(g.total, g.currency, lang)}</b></div>
             {ctx && (() => {
-              const sh = shipping.get(g.key)!;
+              const sh = shipping.get(g.key) ?? { sum: 0, other: 0, days: 0, missing: true };
               return (
                 <div className="text-emerald-800" data-testid="cart-delivery">
                   {l.cartDelivery.replace("{city}", cityName(ctx.to, lang))}: +{formatMoney(sh.sum, g.currency, lang)}{sh.days ? ` · ${l.days.replace("{n}", String(sh.days))}` : ""}
