@@ -45,8 +45,7 @@ export function usExtras(exporter: string, hs: string, mfnPct: number | null, no
   }
   // Section 301 on Brazil and Section 338 on Canada are in force, their rates by product are not in our sources.
   if (exporter === "BR" || exporter === "CA") out.push({ kind: "usOther", rate: null });
-  // Medicines and all fertilizers of chapter 31 are on the exemption list of the USTR notice of 2026-07-23.
-  if (!pct232 && !hs.startsWith("30") && !hs.startsWith("31")) {
+  if (!pct232 && !hs.startsWith("30")) {
     const add = CEILING[exporter] != null ? (mfnPct == null ? null : Math.max(0, CEILING[exporter] - mfnPct)) : FORCED_10.includes(exporter) ? 10 : FORCED_125.includes(exporter) ? 12.5 : 0;
     if (add == null) out.push({ kind: "usLabour", rate: null, range: `≤ ${CEILING[exporter]}%` });
     else if (add > 0) out.push({ kind: "usLabour", rate: { pct: add } });
