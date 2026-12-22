@@ -2164,5 +2164,22 @@
     "addProduct": "Añadir producto",
     "importPrice": "Subir lista de precios",
     "setTerms": "Condiciones de trabajo"
+  },
+  "goods": {
+    "sections": "Secciones del catálogo",
+    "sectionsHint": "Materias primas, semielaborados, componentes y productos acabados: {n} tipos",
+    "madeFrom": "Se fabrica con",
+    "usedFor": "Se usa para fabricar",
+    "hs": "Código SA",
+    "unit": "Unidad habitual",
+    "noOffers": "Aún no hay ofertas de este producto. Publique una solicitud con el volumen que necesita: los proveedores la verán en las licitaciones.",
+    "post": "Publicar solicitud",
+    "sell": "Vendo este producto",
+    "matches": "Encontrado en el catálogo",
+    "also": "Más en este grupo",
+    "pickPh": "Escriba: corrugado, caucho, trigo…",
+    "pickNone": "Sin resultados, pruebe otra palabra",
+    "seoTitle": "{name} al por mayor: tipos, materias primas y códigos SA",
+    "seoDescription": "{name}: subcategorías y productos del catálogo con códigos SA. Publique una solicitud con su volumen u ofrezca sus productos."
   }
 }

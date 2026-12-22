@@ -14,6 +14,7 @@ import { applyPinkSnapshot, refreshPinkSheet } from "../src/lib/pink-sheet";
 import { applyDemoWorldPrices } from "../prisma/world-prices";
 import { applyEntitySlugs, applyReadableSlugs } from "../prisma/readable-slugs";
 import { applyProducers } from "../prisma/producers";
+import { applyGoodsTree } from "../prisma/goods-tree";
 import { applyDemoContent, applyDemoExtras, applyDemoLots, applyDemoTerms, dictionaryFaq } from "../prisma/demo-extras";
 
 const db = new PrismaClient();
@@ -36,6 +37,9 @@ async function main() {
   if (volumes) console.log(`Unit volumes filled for ${volumes} demo products`);
   const capacity = await applyDemoCapacity(db);
   if (capacity) console.log(`HS codes and capacity filled for ${capacity} products`);
+  // The full tree of goods (sections → groups → goods): only when prisma/data/goods changed.
+  const goods = await applyGoodsTree(db);
+  if (goods) console.log(`Goods tree: ${goods.categories} categories, ${goods.moved} products filed under their goods`);
   const slugs = await applyReadableSlugs(db);
   if (slugs) console.log(`Readable URLs (transliterated Russian names) for ${slugs} products, old URLs redirect with 301`);
   const entities = await applyEntitySlugs(db);

@@ -1,6 +1,7 @@
 import { authenticate, handle, page } from "@/lib/api/auth";
 import { db } from "@/lib/db";
 import { productOut } from "@/lib/api/serialize";
+import { inCategory } from "@/lib/goods";
 
 /** Public catalog search across all sellers: ?q=&category=&origin=&limit=&offset= */
 export const GET = handle(async (request: Request) => {
@@ -15,7 +16,7 @@ export const GET = handle(async (request: Request) => {
     published: true,
     company: { blocked: false },
     ...(ids ? { id: { in: ids } } : {}),
-    ...(url.searchParams.get("category") ? { category: { slug: url.searchParams.get("category")! } } : {}),
+    ...(url.searchParams.get("category") ? { category: inCategory(url.searchParams.get("category")!) } : {}),
     ...(url.searchParams.get("origin") ? { originCountry: url.searchParams.get("origin")! } : {}),
   };
   const [items, total] = await Promise.all([

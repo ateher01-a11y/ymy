@@ -29,6 +29,8 @@ import { pageMeta } from "@/lib/seo";
 import { productImages, productSeo } from "@/lib/product-seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, productLd } from "@/lib/structured-data";
+import { goodsTree } from "@/lib/goods";
+import { GoodsPath } from "@/components/site/goods-tree";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/products/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
@@ -100,7 +102,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> /{" "}
         <Link href={`/${lang}/catalog`} className="hover:underline">{dict.catalog.title}</Link> /{" "}
-        <Link href={`/${lang}/catalog/${p.category.slug}`} className="hover:underline">{t(p.category.name, lang)}</Link>
+        <GoodsPath lang={lang} path={(await goodsTree()).path(p.category.slug)} last={false} />
       </nav>
       {!p.published && <p className="bg-amber-50 px-3 py-2 text-sm text-amber-800">{d.draft}</p>}
       {sp.request === "ok" && <p className="border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{x.requestSent}</p>}

@@ -31,6 +31,7 @@ async function EditProduct({ params }: { params: PageProps<"/[lang]/account/prod
         lang={lang}
         t={dict.productForm}
         categories={categories}
+        picker={{ ph: dict.goods.pickPh, none: dict.goods.pickNone }}
         countries={countries}
         currencies={site.currencies}
         unitLabels={dict.lot.units}

@@ -4,7 +4,7 @@ import { UserMenu } from "@/components/user-menu";
 import { Logo } from "@/components/site/logo";
 import { RegionPicker } from "@/components/site/landed";
 import { CurrencyPicker } from "@/components/site/fx";
-import { getCategories } from "@/lib/queries";
+import { categoryChildren, goodsTree, productCounts } from "@/lib/goods";
 import { getCounts } from "@/lib/cart";
 import { getCurrentUser } from "@/lib/auth";
 import { unreadCount } from "@/lib/chat";
@@ -108,7 +108,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               <img src="/img/bars.png" alt="" className="w-[22px]" />
               {s.catalogButton}
             </summary>
-            <div className="absolute inset-x-0 top-full z-40 max-h-[75vh] overflow-y-auto border-b border-line bg-white text-slate-900 shadow-xl md:max-h-none md:overflow-visible">
+            <div className="absolute inset-x-0 top-full z-40 max-h-[75vh] overflow-y-auto border-b border-line bg-white text-slate-900 shadow-xl">
               <div className="mx-auto flex max-w-[1150px] flex-col gap-6 px-4 py-5 md:flex-row md:gap-10 md:py-6">
                 <div className="grid shrink-0 grid-cols-2 gap-3 md:flex md:w-[200px] md:flex-col">
                   {[
@@ -162,18 +162,20 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   );
 }
 
+/** All sections with their groups; the goods themselves are one click further. */
 async function CatalogMenu({ lang }: { lang: Locale }) {
-  const cats = await getCategories();
+  const [tree, counts] = await Promise.all([goodsTree(), productCounts()]);
   return (
-    <ul className="grid grid-cols-1 gap-x-8 gap-y-2 min-[420px]:grid-cols-2 sm:grid-cols-3">
-      {cats.map((c) => (
-        <li key={c.id}>
-          <Link href={`/${lang}/catalog/${c.slug}`} className="flex items-center gap-2 text-sm hover:text-brand">
-            <span>{c.icon}</span>
-            <span>
-              {t(c.name, lang)} {c._count.products > 0 && <span className="text-xs text-slate-400">{c._count.products}</span>}
-            </span>
+    <ul className="gap-x-8 text-sm min-[420px]:columns-2 lg:columns-3" data-testid="catalog-menu">
+      {tree.sections.map((c) => (
+        <li key={c.id} className="mb-4 break-inside-avoid">
+          <Link href={`/${lang}/catalog/${c.slug}`} className="flex gap-2 font-medium hover:text-brand">
+            <span aria-hidden>{c.icon}</span>
+            <span>{t(c.name, lang)} {counts.get(c.slug) ? <span className="text-xs font-normal text-slate-400">{counts.get(c.slug)}</span> : null}</span>
           </Link>
+          <ul className="ms-7 mt-1 space-y-0.5 text-[13px] text-slate-600">
+            {categoryChildren(tree, c.slug).map((g) => <li key={g.id}><Link href={`/${lang}/catalog/${g.slug}`} prefetch={false} className="hover:text-brand">{t(g.name, lang)}</Link></li>)}
+          </ul>
         </li>
       ))}
     </ul>

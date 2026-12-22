@@ -177,7 +177,7 @@ async function Integrations({ lang, dict }: { lang: Locale; dict: Dictionary }) 
         </section>
         <section id="feed" className={`${card} scroll-mt-24 p-5`}>
           <h2 className="mb-3 font-semibold">{t.feeds}</h2>
-          <ImportForm lang={lang} t={t} categories={opts.categories} countries={opts.countries} defaultOrigin={company.country} unitLabels={dict.lot.units} />
+          <ImportForm lang={lang} t={t} categories={opts.categories} picker={{ ph: dict.goods.pickPh, none: dict.goods.pickNone }} countries={opts.countries} defaultOrigin={company.country} unitLabels={dict.lot.units} />
         </section>
       </div>
     </div>

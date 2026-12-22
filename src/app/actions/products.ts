@@ -140,7 +140,8 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
     promoPercent: d.promoPercent ?? null,
     unitWeightKg: d.unitWeightKg ? new Prisma.Decimal(d.unitWeightKg) : null,
     unitVolumeM3: d.unitVolumeM3 ? new Prisma.Decimal(d.unitVolumeM3) : null,
-    hsCode: d.hsCode ?? null,
+    // No code typed: the one of the goods picked.
+    hsCode: d.hsCode ?? (await db.category.findUnique({ where: { id: d.categoryId }, select: { hsCodes: true } }))?.hsCodes[0] ?? null,
     cargoClass: d.cargoClass ?? null,
     capacityMonth: d.capacityMonth ? new Prisma.Decimal(d.capacityMonth) : null,
     capacityMaxMonth: d.capacityMaxMonth ? new Prisma.Decimal(Math.max(d.capacityMaxMonth, d.capacityMonth ?? 0)) : null,
