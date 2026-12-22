@@ -36,7 +36,7 @@ export async function auditCompany(companyId: string, lang: string): Promise<Aud
   if (!c.website) add("site", 3, tr("Website is not set.", "Не указан сайт."));
   const seller = ["MANUFACTURER", "SUPPLIER"].includes(c.type);
   if (seller) {
-    if (!c.paymentMethods.length) add("pay", 6, tr("Payment terms are not set (safe deal, bank transfer, LC, deferral).", "Не заданы условия оплаты (безопасная сделка, перевод, аккредитив, отсрочка)."), `${L}/account/terms`);
+    if (!c.paymentMethods.length) add("pay", 6, tr("Payment terms are not set (bank transfer, LC, deferral).", "Не заданы условия оплаты (перевод, аккредитив, отсрочка)."), `${L}/account/terms`);
     if (c.minOrder == null) add("minOrder", 3, tr("Minimum order sum is not set.", "Не указана минимальная сумма заказа."), `${L}/account/terms`);
     if (!c.deliveryRegions.length) add("regions", 4, tr("Countries it ships to are not set.", "Не указаны страны, куда вы отгружаете."), `${L}/account/terms`);
   }

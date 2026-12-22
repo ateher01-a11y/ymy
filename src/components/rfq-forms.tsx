@@ -1,5 +1,6 @@
 "use client";
 
+import { OFFERED_PAYMENTS } from "@/lib/pricing";
 import { keepValues } from "@/components/use-keep-form";
 import { useActionState, useState } from "react";
 import { createRfq, submitBid } from "@/app/actions/rfq";
@@ -147,7 +148,7 @@ export function RfqForm({
             {t.paymentMethod}
             <select name="paymentMethod" defaultValue="" className={input}>
               <option value="">{t.any}</option>
-              {Object.entries(payments).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              {Object.entries(payments).filter(([k]) => (OFFERED_PAYMENTS as string[]).includes(k)).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </label>
           <label className={label}>

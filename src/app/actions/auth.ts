@@ -2,6 +2,7 @@
 import { ensureCompanyManager } from "@/lib/manager";
 import { entitySlug } from "@/lib/slug";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { adoptGuest } from "@/lib/cart";
 import { z } from "zod";
@@ -10,10 +11,13 @@ import { db } from "@/lib/db";
 import { createSession, deleteSession, getCurrentUser, hashPassword, verifyPassword } from "@/lib/auth";
 import { countryCodes } from "@/lib/countries";
 import { hasLocale } from "@/lib/i18n";
+import { LEGAL_EDITION } from "@/config/legal";
+import { sendEmailLink } from "@/lib/email-verify";
+import { clientIp, forgive, tooMany } from "@/lib/throttle";
 
 /** Error codes are translated on the client from the dictionary. */
 export type FormState = {
-  error?: "invalid" | "emailTaken" | "badCredentials" | "unauthorized" | "blocked";
+  error?: "invalid" | "emailTaken" | "badCredentials" | "unauthorized" | "blocked" | "tooMany";
   fields?: Record<string, string>;
   saved?: boolean;
 };
@@ -43,6 +47,8 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
   if (!parsed.success) return { error: "invalid", fields };
 
   const d = parsed.data;
+  const ip = clientIp(await headers()) ?? "unknown";
+  if (await tooMany([{ key: ["register", ip], max: 10, minutes: 60 }])) return { error: "tooMany", fields };
   if (await db.user.findUnique({ where: { email: d.email } })) return { error: "emailTaken", fields };
 
   const user = await db.$transaction(async (tx) => {
@@ -54,8 +60,9 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
         email: d.email,
         name: d.name,
         passwordHash: await hashPassword(d.password),
-        // Platform staff on a fresh deployment: emails listed in ADMIN_EMAILS get admin rights at sign-up.
-        isAdmin: (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[,\s]+/).includes(d.email.toLowerCase()),
+        // Staff rights are never given here: anyone can type any address (see scripts/make-admin.ts).
+        termsVersion: LEGAL_EDITION,
+        termsAcceptedAt: new Date(),
         locale: lang,
         memberships: { create: { companyId: company.id, role: "owner" } },
       },
@@ -64,6 +71,7 @@ export async function register(_prev: FormState, formData: FormData): Promise<Fo
 
   await createSession(user.id);
   await adoptGuest(user.id);
+  await sendEmailLink(user, lang).catch(() => false);
   // The company's AI manager: its welcome message goes out with the next managers' run.
   const m = await db.membership.findFirst({ where: { userId: user.id }, select: { companyId: true } });
   if (m) await ensureCompanyManager(m.companyId);
@@ -78,6 +86,16 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   const fields = { email: String(formData.get("email") ?? "") };
   if (!parsed.success) return { error: "invalid", fields };
 
+  const ip = clientIp(await headers()) ?? "unknown";
+  const account = ["login", parsed.data.email, ip];
+  const blocked = await tooMany([
+    { key: account, max: 8, minutes: 15 },
+    { key: ["login-ip", ip], max: 60, minutes: 15 },
+    // The same account tried from many addresses.
+    { key: ["login-account", parsed.data.email], max: 60, minutes: 60 },
+  ]);
+  if (blocked) return { error: "tooMany", fields };
+
   const user = await db.user.findUnique({ where: { email: parsed.data.email }, include: { memberships: { include: { company: true } } } });
   if (!user || !(await verifyPassword(parsed.data.password, user.passwordHash))) {
     return { error: "badCredentials", fields };
@@ -85,6 +103,7 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
   if (!user.isAdmin && user.memberships.length > 0 && user.memberships.every((m) => m.company.blocked)) {
     return { error: "blocked", fields };
   }
+  await forgive(account);
   await createSession(user.id);
   await adoptGuest(user.id);
   redirect(safeNext(formData) ?? `/${lang}/account`);
@@ -93,7 +112,7 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
 /** Where to go after sign-in: only a path on this site. */
 function safeNext(fd: FormData) {
   const n = String(fd.get("next") ?? "");
-  return /^\/[a-z]{2}\/[\w\-/?=&]*$/.test(n) && !n.startsWith("//") ? n : null;
+  return /^\/[a-z]{2}\/[\w\-/?=&%+.,~*]*$/.test(n) && !n.startsWith("//") ? n : null;
 }
 
 export async function logout(formData: FormData) {

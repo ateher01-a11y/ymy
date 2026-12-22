@@ -3,10 +3,10 @@ export const METRIKA_ID = 115272788;
 
 /**
  * Pages Metrika never sees, neither views nor Webvisor recordings:
- * addresses holding a one-time secret (password reset, invitation, company claim)
+ * addresses holding a one-time secret (password reset, e-mail confirmation, invitation, company claim)
  * and signed-in areas with customers' data (account, admin, CRM, deals, messages).
  */
-export const PRIVATE_PATH = /^\/[^/]+\/(reset|invite|producers\/confirm|account|admin|crm|deals|messages)(\/|$)/;
+export const PRIVATE_PATH = /^\/[^/]+\/(reset|verify|invite|producers\/confirm|account|admin|crm|deals|messages)(\/|$)/;
 
 /** Counter code for <head>. Runs only on ymy.ru, so demo and local copies stay out of the statistics. */
 export const METRIKA_SCRIPT = `(function(){

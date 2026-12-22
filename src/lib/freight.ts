@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
 import { db } from "@/lib/db";
+import { openTrips } from "@/lib/trips";
 import { convert, type Rates } from "@/lib/money";
 import { getRates } from "@/lib/queries";
 import { distanceKm, landLinked, originCity, portsNear, type City } from "@/lib/geo";
@@ -135,7 +136,7 @@ function demoQuotes(c: Cargo, x: Ctx): Itinerary[] {
 const getActiveOffers = cache(async () => {
   await connection();
   return db.logisticsOffer.findMany({
-    where: { active: true, OR: [{ departsAt: null }, { departsAt: { gt: new Date() } }], carrier: { blocked: false } },
+    where: { ...openTrips(), carrier: { blocked: false } },
     include: { carrier: { select: { name: true } } },
   });
 });

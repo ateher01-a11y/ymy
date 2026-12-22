@@ -10,6 +10,7 @@ import { VerifiedBadge } from "@/components/cards";
 import { getCurrentUser } from "@/lib/auth";
 import { ContactButton } from "@/components/contact-button";
 import { db } from "@/lib/db";
+import { isOpenTrip } from "@/lib/trips";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 
@@ -102,6 +103,7 @@ async function Offer({ params, searchParams }: { params: PageProps<"/[lang]/logi
             </dl>
           </header>
 
+          {(!isOpenTrip(o) || err === "departed") && <p className="mb-4 rounded bg-amber-50 p-3 text-sm text-amber-900" data-testid="trip-closed">{dict.launch.departed}</p>}
           {err === "capacity" && (
             <p role="alert" className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">{t.noCapacity}</p>
           )}
@@ -185,7 +187,7 @@ async function Offer({ params, searchParams }: { params: PageProps<"/[lang]/logi
             <Link href={`/${lang}/companies/${urlKey(o.carrier)}`} className="mt-2 inline-block text-blue-700">{dict.account.publicPage} →</Link>
             {!isCarrier && <div className="mt-3"><ContactButton lang={lang} dict={dict} to={o.carrier.id} subject={`${o.origin} → ${o.destination}`} contextType="OFFER" contextId={o.id} label={dict.bx.chat.writeCarrier} signedIn={!!user} compact /></div>}
           </div>
-          {!isCarrier && o.active && (
+          {!isCarrier && isOpenTrip(o) && (
             <div className="rounded-lg border border-slate-200 bg-white p-5">
               <h2 className="mb-3 font-semibold">{auction ? t.bid : t.book}</h2>
               {company ? (

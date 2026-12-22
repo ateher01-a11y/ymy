@@ -8,7 +8,7 @@ import { getFx } from "@/lib/fx-server";
 import { inDisplay } from "@/lib/fx";
 import { countryName } from "@/lib/money";
 import { getFavoriteIds } from "@/lib/cart";
-import { applyPromo } from "@/lib/pricing";
+import { applyPromo, tierFor } from "@/lib/pricing";
 import { ProductTile, TileGrid } from "@/components/site/product-tile";
 import { EmptyNote } from "@/components/site/blocks";
 import { costContext, productSheet } from "@/lib/landed-cost-server";
@@ -20,11 +20,12 @@ import { dutyFor, territoryOf } from "@/lib/duties";
 import { BENCH, benchmarkFor, compareWorld, type Verdict } from "@/lib/commodities";
 import { getWorldStats } from "@/lib/commodities-server";
 import { benchName } from "@/components/site/world-price";
-import { sectionMeta } from "@/lib/seo";
+import { cityName } from "@/lib/geo";
+import { listMeta } from "@/lib/seo";
 import { categoryChildren, findGoods, goodsTree, productCounts } from "@/lib/goods";
 import { GoodsCard, GoodsChips, GoodsInside, GoodsPath, GoodsSections } from "@/components/site/goods-tree";
 
-export const generateMetadata = sectionMeta("/catalog", (d) => d.seo.catalog);
+export const generateMetadata = listMeta("/catalog", (d) => d.seo.catalog);
 
 type SP = PageProps<"/[lang]/catalog">["searchParams"];
 
@@ -83,7 +84,9 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
     getFavoriteIds(),
     hits ? getHits(1000) : Promise.resolve([]),
   ]);
-  const bestPrice = (p: (typeof found)[number]) => Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p)));
+  // The price the buyer would really pay per unit: the tier of the wanted quantity, or of the minimum order when none is given.
+  const priceAt = new Map(found.map((p) => [p.id, lotFor(p, want ?? { qty: Number(p.moq) || 1, unit: "auto" })?.unitPrice ?? Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p)))] as const));
+  const bestPrice = (p: (typeof found)[number]) => priceAt.get(p.id)!;
   const hitIds = new Set(hitList.slice(0, 20).map((h) => h.id));
   let products = found.filter((p) => (!hits || hitIds.has(p.id)) && (priceMin == null || buyer(bestPrice(p), p.currency) >= priceMin) && (priceMax == null || buyer(bestPrice(p), p.currency) <= priceMax));
   // World benchmark price (exchange-traded goods): filter by "below / at / above the world price" and by commodity.
@@ -108,7 +111,7 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
     const e = est.get(p.id);
     if (!e) return [];
     const l = lots.get(p.id);
-    const tier = p.priceTiers.length ? p.priceTiers.reduce((m, x) => (Number(x.price) < Number(m.price) ? x : m)) : null;
+    const tier = tierFor(p.priceTiers, e.lot.qty);
     return [[p.id, productSheet(p, { goods: l ? l.goods : bestPrice(p) * e.lot.qty, incoterm: l?.incoterm ?? tier?.incoterm ?? "EXW", e, duty: duties.get(p.id) ?? null, rates: ctx.rates, cc, supply: l?.supply })] as const];
   }) : []);
   if (ctx && maxDays != null) products = products.filter((p) => (est.get(p.id)?.days ?? Infinity) <= maxDays);
@@ -244,7 +247,7 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
 
       {products.length === 0 ? (
         // An empty kind of goods already offers the same buttons in its card above.
-        leaf && !filtered ? null : <EmptyNote dict={dict} invite={lang} />
+        leaf && !filtered ? null : <EmptyNote dict={dict} rfq={`/${lang}/rfq/new?${new URLSearchParams(Object.entries({ title: q ?? "", category: active ?? "", quantity: want ? String(want.qty) : "", unit: want && want.unit !== "auto" ? want.unit : "", destination: ctx ? cityName(ctx.to, lang) : "", destCountry: ctx?.to.country ?? "" }).filter(([, v]) => v))}`} />
       ) : (
         <>
           {calc && ctx && (

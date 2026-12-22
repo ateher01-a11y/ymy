@@ -3,8 +3,8 @@ import { cookies } from "next/headers";
 import { randomBytes } from "node:crypto";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
-import { acceptedPayments, discountFor, parseDiscounts, unitPrice } from "@/lib/pricing";
-import { convert, type Rates } from "@/lib/money";
+import { acceptedPayments, discounted, minOrderFor, orderDiscount, unitPrice } from "@/lib/pricing";
+import { type Rates } from "@/lib/money";
 
 export const GUEST_COOKIE = "ymy_guest";
 
@@ -96,18 +96,16 @@ export function groupLines(lines: CartLine[], rates: Rates = {}) {
     const currency = ls[0].product.currency;
     const priced = ls.map((l) => ({ l, u: unitPrice(l.product, Number(l.quantity)) })).filter((x) => x.u);
     const gross = priced.reduce((s, { l, u }) => s + u!.price * Number(l.quantity), 0);
-    const discount = discountFor(parseDiscounts(company.discounts), convert(gross, currency, company.termsCurrency ?? currency, rates));
-    const k = (100 - discount) / 100;
+    const discount = orderDiscount(company, currency, gross, rates);
     const rows = priced.map(({ l, u }) => {
-      const price = Math.round(u!.price * k * 10000) / 10000;
-      return { l, u: u!, price, incoterm: l.incoterm ?? u!.incoterm, total: price * Number(l.quantity) };
+      const { price, total } = discounted(company, currency, u!.price, Number(l.quantity), gross, rates);
+      return { l, u: u!, price, incoterm: l.incoterm ?? u!.incoterm, total };
     });
     const total = rows.reduce((s, r) => s + r.total, 0);
-    const minOrder = company.minOrder != null ? Number(company.minOrder) : 0;
-    const minInCurrency = minOrder ? convert(minOrder, company.termsCurrency ?? currency, currency, rates) : 0;
+    const min = minOrderFor(company, gross, currency, rates);
     return {
       key, company, currency, rows, gross, discount, total,
-      minOrder: minInCurrency, belowMin: minInCurrency > 0 && gross < minInCurrency,
+      minOrder: min.min, belowMin: min.below,
       payments: acceptedPayments(company.paymentMethods),
     };
   });

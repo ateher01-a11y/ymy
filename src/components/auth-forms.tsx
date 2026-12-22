@@ -26,6 +26,8 @@ export function RegisterForm({
   const next = useSearchParams().get("next") ?? "";
   const f = state.fields ?? {};
   const types = Object.entries(t.types) as [string, string][];
+  // The pricing page says who is registering: ?type=CARRIER.
+  const type = useSearchParams().get("type") ?? "";
 
   return (
     <form action={action} className="space-y-6">
@@ -40,7 +42,7 @@ export function RegisterForm({
         </label>
         <label className={label}>
           {t.companyType}
-          <select name="companyType" required defaultValue={f.companyType ?? "MANUFACTURER"} className={input}>
+          <select name="companyType" required defaultValue={f.companyType ?? (types.some(([v]) => v === type) ? type : "MANUFACTURER")} className={input}>
             {types.map(([value, name]) => <option key={value} value={value}>{name}</option>)}
           </select>
         </label>

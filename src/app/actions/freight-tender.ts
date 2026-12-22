@@ -64,7 +64,7 @@ export async function createFreightTender(fd: FormData) {
   const dId = opt(fd.get("dealId"));
   if (dId) {
     const d = await db.deal.findUnique({ where: { id: dId } });
-    if (d && (d.buyerId === company.id || d.sellerId === company.id)) dealId = d.id;
+    if (d && !d.approval && (d.buyerId === company.id || d.sellerId === company.id)) dealId = d.id;
   }
   const x = v.data;
   const tender = await db.freightTender.create({

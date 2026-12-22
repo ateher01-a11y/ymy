@@ -54,7 +54,7 @@ async function Doc({ lang, dict, id, kind }: { lang: Locale; dict: Dictionary; i
       tracking: { orderBy: { createdAt: "desc" }, take: 1 },
     },
   });
-  if (!d || (d.buyerId !== company.id && d.sellerId !== company.id)) notFound();
+  if (!d || (d.buyerId !== company.id && (d.sellerId !== company.id || d.approval))) notFound();
   const x = dict.bx.docs;
   const no = `${x.prefix[kind]}-${d.id.slice(-6).toUpperCase()}`;
   const date = new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(new Date());
@@ -67,6 +67,9 @@ async function Doc({ lang, dict, id, kind }: { lang: Locale; dict: Dictionary; i
     : [{ name: d.rfq?.title ?? dict.deal.title, sku: null, hs: "", origin: d.seller.country, qty: 1, unit: "lot", price: Number(d.goodsTotal), sum: Number(d.goodsTotal), net: null, vol: null }];
   const goods = items.reduce((a, i) => a + i.sum, 0);
   const total = dealTotal(d);
+  // Every cost agreed in the deal, so that each total on paper is the sum of the lines above it.
+  const costs = ([[dict.deal.freight, d.freight], [dict.dealX.insurance, d.insurance], [dict.deal.duties, d.duties], [dict.dealX.bankFees, d.bankFees], [dict.dealX.otherCosts, d.otherCosts]] as const)
+    .filter(([, v]) => v != null && Number(v) !== 0).map(([label, v]) => [label, Number(v)] as const);
   const net = items.reduce((a, i) => a + (i.net ?? 0), 0);
   const gross = net ? net * 1.05 : 0;
   const vol = items.reduce((a, i) => a + (i.vol ?? 0), 0);
@@ -112,7 +115,7 @@ async function Doc({ lang, dict, id, kind }: { lang: Locale; dict: Dictionary; i
       {kind === "contract" && (
         <ol className="list-decimal space-y-2 ps-5">
           <li><b>{x.c.subject}</b> {x.c.subjectText.replace("{spec}", `${x.prefix.spec}-${d.id.slice(-6).toUpperCase()}`)}</li>
-          <li><b>{x.c.price}</b> {x.c.priceText.replace("{total}", money(goods)).replace("{currency}", d.currency).replace("{incoterm}", `${d.incoterm} Incoterms® 2020`)}</li>
+          <li><b>{x.c.price}</b> {x.c.priceText.replace("{total}", money(goods)).replace("{currency}", d.currency).replace("{incoterm}", `${d.incoterm} Incoterms® 2020`)}{costs.length > 0 && <span data-testid="contract-costs"> {costs.map(([label, v]) => `${label}: ${money(v)}`).join("; ")}. {x.toPay}: <b>{money(total)}</b>.</span>}</li>
           <li><b>{x.c.payment}</b> {payTerms}. {x.c.paymentText}</li>
           <li><b>{x.c.delivery}</b> {x.c.deliveryText.replace("{incoterm}", d.incoterm).replace("{date}", d.deliveryDate ? new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(d.deliveryDate) : x.byAgreement).replace("{address}", d.deliveryAddress ?? countryName(d.buyer.country, lang))}</li>
           <li><b>{x.c.acceptance}</b> {x.c.acceptanceText.replace("{days}", String(d.claimDays ?? COST_DEFAULTS.claimDays))}</li>
@@ -165,9 +168,8 @@ async function Doc({ lang, dict, id, kind }: { lang: Locale; dict: Dictionary; i
             ) : (
               <>
                 <tr><td className={cell} colSpan={6}>{x.goodsTotal}</td><td className={`${cell} text-end`}>{money(goods)}</td></tr>
-                {kind !== "spec" && d.freight != null && <tr><td className={cell} colSpan={6}>{dict.deal.freight}</td><td className={`${cell} text-end`}>{money(Number(d.freight))}</td></tr>}
-                {kind !== "spec" && d.insurance != null && <tr><td className={cell} colSpan={6}>{dict.dealX.insurance}</td><td className={`${cell} text-end`}>{money(Number(d.insurance))}</td></tr>}
-                {kind !== "spec" && <tr className="font-bold"><td className={cell} colSpan={6}>{x.toPay}</td><td className={`${cell} text-end`} data-testid="doc-total">{money(kind === "invoice" || kind === "proforma" ? total : goods)}</td></tr>}
+                {kind !== "spec" && costs.map(([label, v]) => <tr key={label} data-testid="doc-cost"><td className={cell} colSpan={6}>{label}</td><td className={`${cell} text-end`}>{money(v)}</td></tr>)}
+                {kind !== "spec" && <tr className="font-bold"><td className={cell} colSpan={6}>{x.toPay}</td><td className={`${cell} text-end`} data-testid="doc-total">{money(total)}</td></tr>}
               </>
             )}
           </tfoot>

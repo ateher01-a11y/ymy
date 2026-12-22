@@ -12,7 +12,7 @@ export function RefNav({ lang, dict, trail }: { lang: Locale; dict: Dictionary; 
         {trail.map((t, i) => <span key={i}> / {t.href ? <Link href={`/${lang}${t.href}`} className="hover:underline">{t.label}</Link> : t.label}</span>)}
       </nav>
       <div className="flex flex-wrap gap-2 text-xs">
-        {tabs.map(([h, l]) => <Link key={h} href={`/${lang}${h}`} className="border border-line bg-[#F3F4F6] px-3 py-1.5 hover:border-sky hover:bg-sky hover:text-white">{l}</Link>)}
+        {tabs.map(([h, l]) => <Link key={h} href={`/${lang}${h}`} className="border border-line bg-[#F3F4F6] px-3 py-1.5 hover:border-brand hover:bg-brand hover:text-white">{l}</Link>)}
       </div>
     </div>
   );

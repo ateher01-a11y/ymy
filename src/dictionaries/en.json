@@ -13,7 +13,7 @@
   },
   "home": {
     "title": "Buy and sell wholesale across borders, delivery included",
-    "subtitle": "Manufacturers, suppliers, carriers and terminals in one place. Every offer comes with a delivery route and a safe payment.",
+    "subtitle": "Producers, suppliers, carriers and terminals in one place. Every offer comes with a delivery route and an estimate of the full cost.",
     "ctaRfq": "Post a request for supply",
     "ctaSupplier": "List your products",
     "stats": {
@@ -39,7 +39,7 @@
       },
       {
         "title": "Pay safely",
-        "text": "Escrow, letters of credit or payment agents. The seller is paid after acceptance."
+        "text": "Bank transfer under the contract, with documents and acceptance in the deal. Payment through escrow is planned."
       },
       {
         "title": "Track to the door",
@@ -160,7 +160,8 @@
       "emailTaken": "This email is already registered. Sign in instead.",
       "badCredentials": "Wrong email or password.",
       "unauthorized": "You don't have permission to change this company.",
-      "blocked": "This company's access is suspended. Contact the platform support."
+      "blocked": "This company's access is suspended. Contact the platform support.",
+      "tooMany": "Too many attempts. Try again in 15 minutes."
     },
     "logout": "Sign out",
     "termsNotice": "By registering, the company accepts the",
@@ -1161,7 +1162,7 @@
       },
       {
         "q": "How are payments protected?",
-        "a": "Safe deal: the money is held until the buyer accepts the goods. Bank transfer, letter of credit and deferred payment are also available."
+        "a": "By bank transfer under the contract between the companies; a letter of credit or deferred payment can be agreed. Payment through escrow, where the money is held until acceptance, is planned and not available yet."
       }
     ],
     "banner": {
@@ -1297,7 +1298,7 @@
       "body": [
         "YMY is a B2B marketplace for wholesale and large-scale wholesale trade. It connects manufacturers, suppliers and buyers from different countries directly, without chains of intermediaries.",
         "Logistics is built into the marketplace: every offer can be delivered by sea, rail, air or road through any port, station or airport. The buyer sees the price to the door.",
-        "Safe deal, letters of credit and deferred payment protect both sides. The rating of companies is based only on completed deals."
+        "The deal room keeps the contract, documents and acceptance together. The rating of companies is based only on completed deals."
       ]
     },
     "contacts": {
@@ -1334,7 +1335,7 @@
       "title": "Return policy",
       "body": [
         "Each supplier sets its own return conditions; they are shown on the supplier's page.",
-        "For a safe deal the money is held until the buyer accepts the goods. If the goods do not match the order, open a dispute in the deal."
+        "If the goods do not match the order, record it at acceptance and open a dispute in the deal. The refund is made by the seller under the contract."
       ]
     },
     "blog": {
@@ -1672,7 +1673,7 @@
         },
         {
           "title": "Reduce receivables",
-          "text": "Safe deal, letter of credit and deferred payment: money is protected for both sides."
+          "text": "Terms of payment, documents and acceptance are recorded in the deal: bank transfer, letter of credit or deferred payment."
         },
         {
           "title": "Optimize customer service",
@@ -2142,7 +2143,8 @@
       "paidUseDispute": "Money was already paid to the seller: open a dispute to return it.",
       "notYourDispute": "Only the side that opened the dispute can withdraw it; otherwise the operator decides.",
       "overpay": "This amount is above what is still due (payments on their way count).",
-      "noRate": "There is no current exchange rate for this coin right now. Try again in a few minutes or choose another coin."
+      "noRate": "There is no current exchange rate for this coin right now. Try again in a few minutes or choose another coin.",
+      "approval": "The order waits for your company's manager. Until the decision it can only be viewed or withdrawn."
     },
     "shortage": "{name}: stock {stock} {unit}, the order is {short} {unit} more, this part comes from production.",
     "shortageBuyer": "The seller confirms the contract and the production time for this part.",
@@ -2225,7 +2227,7 @@
     "markShipped": "Shipped",
     "acceptDelivery": "Accept",
     "repeatOrder": "Repeat order",
-    "payTerms": "Paying through the platform, you accept the platform rules: the safe deal, acceptance and the operator's fee.",
+    "payTerms": "By paying you accept the platform rules: acceptance of the goods and the operator's fee.",
     "repeatRfq": "Repeat the purchase",
     "payAsset": "Coin and network",
     "payAssetHint": "The amount is converted into the coin at the exchange rate, which holds for {m} minutes. The network fee is paid by the sender.",
@@ -2371,7 +2373,7 @@
     "vat": "Import VAT (usually recoverable, not in the total)",
     "note": "Estimates from typical tariffs, not quotes: the exact figures are agreed in the deal. Who pays what follows Incoterms 2020 for the term of the price.",
     "embargo": "Comprehensive embargo on one side: trade and payments are mostly prohibited. Check before going further.",
-    "restricted": "Sanctions between these countries: many goods, banks and payments are restricted. Check the goods and the counterparty.",
+    "restricted": "Sanctions between these countries: many goods, banks and payments are restricted. Check the goods and the counterparty. This is a hint by country, not a clearance: goods, companies and banks are checked separately.",
     "bankPrefix": "Bank:",
     "groups": {
       "transport": "Transport",
@@ -2416,7 +2418,8 @@
       "special.OVERSIZE": "Out-of-gauge surcharge {pct}%",
       "special.dgDocs": "Dangerous goods declaration and packing certificate",
       "special.permits": "Road permits and escort for oversize cargo",
-      "insurance": "Cargo insurance, all risks · {pct}% of 110% of goods and freight",
+      "insurance": "Cargo insurance · {pct}% of 110% of goods and freight",
+      "insurance.min": "Cargo insurance · minimum premium of ${min}, because {pct}% of 110% of goods and freight is less",
       "export.clearance": "Export customs declaration (broker and fee)",
       "export.duty": "Export duty {pct}%",
       "export.quota": "Export quota or floating duty: check the current rate",
@@ -2547,6 +2550,7 @@
     "possible": "Possible costs, not in the total: {n}",
     "possibleHint": "They do not happen in every deal. The amounts are a guide: check them before signing the contract.",
     "byCase": "by case",
+    "partial": "without items still to be checked: {n}",
     "notInTotal": "not in the total"
   },
   "legal": {
@@ -2596,6 +2600,7 @@
           {
             "h": "6. Safe deal and settlements",
             "p": [
+              "The safe deal starts working once a payment partner is connected; the platform shows when it is available. Until then the parties settle directly under their contract, and the operator does not receive or hold their money.",
               "In a safe deal the buyer's money is held by the payment partner until acceptance. Production or shipment starts after the money is received.",
               "After acceptance the seller receives the value of the accepted goods less the fee; any excess is returned to the buyer. If the deal is cancelled before shipment, the held money is returned to the buyer."
             ]
@@ -2690,7 +2695,7 @@
     "home": {
       "title": "B2B wholesale marketplace: industry, trade, logistics",
       "h1": "B2B wholesale marketplace for industrial goods and freight",
-      "description": "Manufacturers, suppliers, buyers and carriers from many countries. Volume prices, delivered price with freight and duties, tenders and safe deals."
+      "description": "Manufacturers, suppliers, buyers and carriers from many countries. Volume prices, delivered price with freight and duties, tenders and deals with documents."
     },
     "catalog": {
       "title": "Wholesale catalog of industrial goods from manufacturers",
@@ -2740,7 +2745,7 @@
     },
     "faq": {
       "title": "Questions and answers on buying and selling wholesale",
-      "description": "Answers about YMY: registration, company verification, safe deal, delivery, customs duties, commission and tenders."
+      "description": "Answers about YMY: registration, company verification, payment, delivery, customs duties, commission and tenders."
     },
     "hits": {
       "title": "Best sellers: most ordered wholesale goods",
@@ -2873,13 +2878,16 @@
       "APPROVED": "confirmed",
       "REJECTED": "rejected",
       "FAILED": "failed",
-      "DENIED": "denied"
+      "DENIED": "denied",
+      "RUNNING": "in progress"
     },
     "reasons": {
       "no_limit": "no limit set",
       "over_order_limit": "above the order limit",
       "over_daily_limit": "above the daily limit",
-      "scope": "no permission"
+      "scope": "no permission",
+      "unknown_amount": "the amount could not be calculated",
+      "price_changed": "the price has changed"
     },
     "tools": {
       "create_rfq": "tender",
@@ -3109,7 +3117,7 @@
         "price": "Price and total.",
         "priceText": "The total contract value is {total} ({currency}) on {incoterm} terms.",
         "payment": "Payment.",
-        "paymentText": "Payments go through the YMY deal; bank charges are split as agreed in the deal.",
+        "paymentText": "The buyer pays the seller by the details in the deal, and payments are recorded there; bank charges are split as agreed in the deal.",
         "delivery": "Delivery.",
         "deliveryText": "Delivery on {incoterm} terms by {date} to {address}. Risk passes as defined by the Incoterms rule.",
         "acceptance": "Acceptance and claims.",
@@ -3323,13 +3331,13 @@
     },
     "pricing": {
       "title": "Pricing",
-      "intro": "Registration, search and purchase requests are free. Sellers and carriers pay a commission only on safe deals that complete; paid plans add tools for growth.",
+      "intro": "Registration, search and purchase requests are free. Sellers and carriers pay a commission only on completed deals; paid plans add tools for growth.",
       "free": "Free",
       "onRequest": "On request",
       "audiences": {
         "seller": {
           "title": "For manufacturers and suppliers",
-          "hint": "Commission {rate} of the accepted goods in a safe deal; nothing for listing."
+          "hint": "Commission {rate} of the accepted goods in a completed deal; nothing for listing."
         },
         "carrier": {
           "title": "For carriers and forwarders",
@@ -3346,7 +3354,7 @@
           "features": [
             "Up to 100 products",
             "Purchase requests and tenders",
-            "Safe deal, commission {rate}",
+            "Deals with documents, commission {rate}",
             "Messenger with translation",
             "Verification level 1"
           ],
@@ -3402,7 +3410,7 @@
           "features": [
             "Search with price including delivery",
             "Purchase requests and reverse auctions",
-            "Safe deal and trade documents",
+            "Deals and trade documents",
             "Counterparty check",
             "Freight search and competitions"
           ],
@@ -3424,7 +3432,7 @@
       "faq": [
         [
           "When is the commission charged?",
-          "Only when a safe deal is completed: {rate} of the value of goods the buyer accepted. Delivery, duties and insurance are not in the base."
+          "Only when a deal is completed: {rate} of the value of goods the buyer accepted. Delivery, duties and insurance are not in the base."
         ],
         [
           "Is there a fee for listing products?",
@@ -3445,7 +3453,7 @@
       "paste": "Article and quantity, one per line",
       "placeholder": "PIPE-219-8   120\nCEM-M500;40\nhttps://ymy.ru/ru/products/…   2",
       "file": "Or upload a file (.xlsx, .csv)",
-      "format": "Article = the seller's SKU, the product address on YMY or its link; the last number in the line is the quantity. Copy two columns straight from Excel. Quantities below the minimum order are raised to it.",
+      "format": "Article: the seller's article, the product's address on YMY or its link; the last value in the line is the quantity, 1.5 and 1,5 both work. You can copy two columns straight from Excel. Nothing goes to the cart until you check the list.",
       "submit": "Add to cart",
       "added": "Added to cart: {n} positions.",
       "toCart": "Go to cart",
@@ -3460,7 +3468,29 @@
       "saveCart": "Save cart",
       "loginHint": "to save purchase lists.",
       "menu": "Quick order and purchase lists",
-      "link": "Quick order from Excel"
+      "link": "Quick order from Excel",
+      "preview": "Check the list",
+      "checkTitle": "Check before adding to the cart",
+      "line": "Line",
+      "asked": "In the list",
+      "toCartQty": "To the cart",
+      "pick": "Choose the seller",
+      "skip": "Do not add",
+      "st": {
+        "ok": "Ready",
+        "choose": "Several sellers use this article: choose one",
+        "moq": "Raised to the minimum order of {n}",
+        "duplicate": "Same product as an earlier line: the last line counts",
+        "missing": "Not found",
+        "noQty": "No quantity",
+        "zero": "Quantity must be above zero",
+        "fraction": "Sold by the piece: whole numbers only",
+        "unclear": "Unclear number: write 1000 or 1.5",
+        "limit": "Over 500 lines: split the list"
+      },
+      "inCart": "Already in the cart: {n}, will be replaced",
+      "add": "Add selected to the cart",
+      "nothing": "Nothing to check: paste the list or choose a file."
     },
     "ref": {
       "hsTitle": "HS codes",
@@ -3781,7 +3811,7 @@
     "claimPoints": [
       "Correct the data and add a logo",
       "Add goods and prices, or upload a price list",
-      "Get purchase requests and deals with a safe payment",
+      "Get requests and close deals with documents in one place",
       "2% commission only on completed deals"
     ],
     "claimCta": "Confirm the page",
@@ -3890,6 +3920,52 @@
     "pickNone": "Nothing found, try another word",
     "seoTitle": "{name} wholesale: product types, raw materials and HS codes",
     "seoDescription": "{name}: subcategories and goods of the catalog with HS codes. Post a request for the volume you need or offer your own goods."
+  },
+  "security": {
+    "title": "Sign-in and security",
+    "confirmed": "E-mail confirmed",
+    "notConfirmed": "E-mail is not confirmed yet",
+    "resend": "Send the confirmation e-mail",
+    "password": "Change password",
+    "current": "Current password",
+    "next": "New password (at least 8 characters)",
+    "change": "Change password",
+    "sessions": "Devices",
+    "sessionsHint": "If you signed in on someone else's computer or lost a phone, sign out everywhere except this device.",
+    "signOut": "Sign out on other devices",
+    "okMail": "The e-mail has been sent. The link works for 48 hours.",
+    "okPassword": "Password changed. Other devices are signed out.",
+    "okSessions": "Other devices are signed out.",
+    "errMail": "The e-mail could not be sent. Try again in an hour or write to support.",
+    "errShort": "The new password needs at least 8 characters.",
+    "errCurrent": "The current password is wrong.",
+    "verifyTitle": "Confirm e-mail",
+    "verifyText": "Press the button to confirm that this e-mail address is yours.",
+    "verifyButton": "Confirm",
+    "verifyDone": "Your e-mail is confirmed.",
+    "verifyFailed": "The link is out of date or already used. Request a new one in your account.",
+    "mailSubject": "Confirm your e-mail on YMY",
+    "mailBody": "Hello! Open this link to confirm your e-mail. It works for 48 hours:",
+    "mailIgnore": "If you did not register on YMY, just ignore this message."
+  },
+  "launch": {
+    "insurance": "This is an estimate, not a policy. Insurers are not connected yet: arrange the policy with your insurer or forwarder.",
+    "escrow": "Paying through escrow on YMY is planned and not available yet. For now companies pay by bank transfer under their contract.",
+    "product": "What do you need",
+    "quantity": "Quantity",
+    "city": "Delivery city",
+    "send": "Request quotes",
+    "emptyCatalog": "Suppliers are only starting to publish goods here. Describe what you need and get offers from suppliers.",
+    "emptyCta": "Request quotes",
+    "departed": "This trip has already departed, booking is closed.",
+    "directory": "Producers directory",
+    "inDirectory": "producers listed from open sources",
+    "goodsOnly": "Goods without delivery",
+    "remainder": "This offer is larger than what is left of the lot. Ask the supplier to lower the quantity, then choose the offer again.",
+    "contracts": "Separate contracts by delivery terms: {n}",
+    "tiers": "Prices by volume",
+    "heroTitle": "Tell us what you need, suppliers will send quotes",
+    "find": "Find transport"
   },
   "partnerRates": {
     "title": "Service prices for deals",

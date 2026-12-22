@@ -8,7 +8,8 @@ import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { hasLocale } from "@/lib/i18n";
 import { newApiKey } from "@/lib/api/auth";
-import { WEBHOOK_EVENTS, safeOutboundUrl, sendPing } from "@/lib/webhooks";
+import { safeOutboundUrl } from "@/lib/egress";
+import { WEBHOOK_EVENTS, sendPing } from "@/lib/webhooks";
 import { applyStock, fetchFeed, parseFeed, resolveCountry } from "@/lib/stock";
 
 const FEED_UNITS = ["pcs", "t", "kg", "m", "m2", "m3", "l", "set", "pallet", "TEU"];

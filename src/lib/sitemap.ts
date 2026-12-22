@@ -6,7 +6,8 @@ import { urlKey } from "@/lib/slug";
  * languages and product pictures, so search engines index every translation and image.
  */
 import { connection } from "next/server";
-import { db } from "@/lib/db";
+import { db, visibleProductSql } from "@/lib/db";
+import { openTrips } from "@/lib/trips";
 import { locales, type Locale } from "@/lib/i18n";
 import { siteBase } from "@/lib/seo";
 import { HS_CHAPTERS } from "@/data/hs-chapters";
@@ -39,14 +40,15 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
     take: PER_FILE,
   });
   if (page > 1) return products.map((p) => ({ path: `/products/${p.slug}`, lastmod: p.updatedAt, priority: 0.8, changefreq: "daily", images: p.images }));
+  const visible = await visibleProductSql();
   const [companies, posts, rfqs, cats, brands, lanes, hs4, producerCountries] = await Promise.all([
     db.company.findMany({ where: { blocked: false, demo: false, OR: [{ products: { some: { published: true } } }, { type: { in: ["CARRIER", "TERMINAL"] } }] }, select: { id: true, slug: true, updatedAt: true } }),
     db.post.findMany({ where: { published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] }, select: { slug: true, updatedAt: true, cover: true, topic: true } }),
     db.rfq.findMany({ where: { status: "OPEN", closesAt: { gt: new Date() }, buyer: { demo: false } }, select: { id: true, slug: true, createdAt: true } }),
     Promise.all([goodsTree(), productCounts()]),
     db.product.findMany({ where: { published: true, brand: { not: null }, company: { blocked: false, demo: false } }, select: { brand: true }, distinct: ["brand"] }),
-    db.logisticsOffer.groupBy({ by: ["originCountry", "destCountry"], where: { active: true } }),
-    db.$queryRaw<{ code: string }[]>`SELECT DISTINCT substr("hsCode", 1, 4) AS code FROM "Product" WHERE published AND length("hsCode") >= 4`,
+    db.logisticsOffer.groupBy({ by: ["originCountry", "destCountry"], where: openTrips() }),
+    db.$queryRaw<{ code: string }[]>`SELECT DISTINCT substr("hsCode", 1, 4) AS code FROM "Product" WHERE published AND ${visible} AND length("hsCode") >= 4`,
     // Producer directory: the list per country is indexed; unclaimed company pages are noindex and stay out.
     db.producer.groupBy({ by: ["country"], where: { hidden: false, companyId: null } }),
   ]);

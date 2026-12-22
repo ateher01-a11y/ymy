@@ -13,7 +13,7 @@
   },
   "home": {
     "title": "Achetez et vendez en gros à l'international, livraison comprise",
-    "subtitle": "Fabricants, fournisseurs, transporteurs et terminaux réunis. Chaque offre inclut un itinéraire de livraison et un paiement sécurisé.",
+    "subtitle": "Producteurs, fournisseurs, transporteurs et terminaux en un seul endroit. Chaque offre comporte un itinéraire de livraison et une estimation du coût total.",
     "ctaRfq": "Publier une demande d'approvisionnement",
     "ctaSupplier": "Publier des produits",
     "stats": {
@@ -39,7 +39,7 @@
       },
       {
         "title": "Payez en sécurité",
-        "text": "Séquestre, lettre de crédit ou agent de paiement. Le vendeur est payé après réception."
+        "text": "Virement bancaire selon le contrat, avec documents et réception dans la transaction. Le paiement par séquestre est prévu."
       },
       {
         "title": "Suivez jusqu'à la porte",
@@ -160,7 +160,8 @@
       "emailTaken": "Cet e-mail est déjà enregistré. Connectez-vous.",
       "badCredentials": "E-mail ou mot de passe incorrect.",
       "unauthorized": "Vous n'avez pas le droit de modifier cette entreprise.",
-      "blocked": "L'accès de cette entreprise est suspendu. Contactez le support de la plateforme."
+      "blocked": "L'accès de cette entreprise est suspendu. Contactez le support de la plateforme.",
+      "tooMany": "Trop de tentatives. Réessayez dans 15 minutes."
     },
     "logout": "Se déconnecter",
     "reset": {
@@ -1083,7 +1084,7 @@
       },
       {
         "q": "Comment les paiements sont-ils protégés ?",
-        "a": "Transaction sécurisée : l'argent est bloqué jusqu'à ce que l'acheteur réceptionne la marchandise. Le virement, la lettre de crédit et le paiement différé sont aussi disponibles."
+        "a": "Par virement bancaire selon le contrat entre les entreprises ; un crédit documentaire ou un paiement différé peut être convenu. Le paiement par séquestre, où l'argent est retenu jusqu'à la réception, est prévu et n'est pas encore disponible."
       }
     ],
     "banner": {
@@ -1219,7 +1220,7 @@
       "body": [
         "YMY est une place de marché B2B pour le commerce de gros et de très gros volumes. Elle met directement en relation fabricants, fournisseurs et acheteurs de différents pays, sans chaînes d'intermédiaires.",
         "La logistique est intégrée à la place de marché : chaque offre peut être livrée par mer, rail, air ou route via n'importe quel port, gare ou aéroport. L'acheteur voit le prix jusqu'à la porte.",
-        "La transaction sécurisée, les lettres de crédit et le paiement différé protègent les deux parties. La note des entreprises repose uniquement sur les transactions conclues."
+        "La transaction réunit le contrat, les documents et la réception. La note des entreprises repose uniquement sur les transactions terminées."
       ]
     },
     "contacts": {
@@ -1256,7 +1257,7 @@
       "title": "Politique de retour",
       "body": [
         "Chaque fournisseur fixe ses propres conditions de retour ; elles figurent sur sa page.",
-        "Avec une transaction sécurisée, l'argent est bloqué jusqu'à la réception de la marchandise. Si elle ne correspond pas à la commande, ouvrez un litige dans la transaction."
+        "Si la marchandise ne correspond pas à la commande, signalez-le à la réception et ouvrez un litige dans la transaction. Le remboursement est effectué par le vendeur selon le contrat."
       ]
     },
     "blog": {
@@ -1590,7 +1591,7 @@
         },
         {
           "title": "Réduisez les créances",
-          "text": "Transaction sécurisée, lettre de crédit et paiement différé : l'argent est protégé pour les deux parties."
+          "text": "Les conditions de paiement, les documents et la réception sont consignés dans la transaction : virement, crédit documentaire ou paiement différé."
         },
         {
           "title": "Optimisez le service client",
@@ -1979,7 +1980,7 @@
     "home": {
       "title": "Marketplace B2B de gros : industrie, commerce, logistique",
       "h1": "Marketplace B2B de gros pour biens industriels et fret",
-      "description": "Fabricants, fournisseurs, acheteurs et transporteurs de nombreux pays. Prix selon le volume, prix rendu, appels d'offres et paiement sécurisé."
+      "description": "Producteurs, fournisseurs, acheteurs et transporteurs de nombreux pays. Prix par volume, prix rendu avec fret et droits, appels d'offres et transactions avec documents."
     },
     "catalog": {
       "title": "Catalogue de gros de biens industriels des fabricants",
@@ -2113,7 +2114,7 @@
     "claimPoints": [
       "Corrigez les données et ajoutez un logo",
       "Ajoutez produits et prix ou importez une liste de prix",
-      "Recevez des demandes et des affaires avec paiement sécurisé",
+      "Recevez des demandes et concluez des transactions avec documents en un seul endroit",
       "Commission de 2 % uniquement sur les affaires conclues"
     ],
     "claimCta": "Confirmer la page",
@@ -2181,5 +2182,85 @@
     "pickNone": "Aucun résultat, essayez un autre mot",
     "seoTitle": "{name} en gros : types de produits, matières premières et codes SH",
     "seoDescription": "{name} : sous-catégories et produits du catalogue avec codes SH. Publiez une demande pour votre volume ou proposez vos produits."
+  },
+  "security": {
+    "title": "Connexion et sécurité",
+    "confirmed": "E-mail confirmé",
+    "notConfirmed": "E-mail pas encore confirmé",
+    "resend": "Envoyer l'e-mail de confirmation",
+    "password": "Changer le mot de passe",
+    "current": "Mot de passe actuel",
+    "next": "Nouveau mot de passe (8 caractères minimum)",
+    "change": "Changer le mot de passe",
+    "sessions": "Appareils",
+    "sessionsHint": "Si vous vous êtes connecté sur l'ordinateur d'un tiers ou avez perdu un téléphone, déconnectez tous les appareils sauf celui-ci.",
+    "signOut": "Déconnecter les autres appareils",
+    "okMail": "E-mail envoyé. Le lien est valable 48 heures.",
+    "okPassword": "Mot de passe modifié. Les autres appareils sont déconnectés.",
+    "okSessions": "Les autres appareils sont déconnectés.",
+    "errMail": "L'e-mail n'a pas pu être envoyé. Réessayez dans une heure ou écrivez au support.",
+    "errShort": "Le nouveau mot de passe doit comporter au moins 8 caractères.",
+    "errCurrent": "Le mot de passe actuel est incorrect.",
+    "verifyTitle": "Confirmer l'e-mail",
+    "verifyText": "Appuyez sur le bouton pour confirmer que cette adresse e-mail est la vôtre.",
+    "verifyButton": "Confirmer",
+    "verifyDone": "Votre e-mail est confirmé.",
+    "verifyFailed": "Le lien a expiré ou a déjà été utilisé. Demandez-en un nouveau dans votre compte.",
+    "mailSubject": "Confirmez votre e-mail sur YMY",
+    "mailBody": "Bonjour ! Ouvrez ce lien pour confirmer votre e-mail. Il est valable 48 heures :",
+    "mailIgnore": "Si vous ne vous êtes pas inscrit sur YMY, ignorez ce message."
+  },
+  "launch": {
+    "insurance": "Ceci est une estimation, pas une police. Les assureurs ne sont pas encore connectés : souscrivez la police auprès de votre assureur ou transitaire.",
+    "escrow": "Le paiement par séquestre sur YMY est prévu et n'est pas encore disponible. Pour l'instant, les entreprises paient par virement bancaire selon leur contrat.",
+    "product": "De quoi avez-vous besoin",
+    "quantity": "Quantité",
+    "city": "Ville de livraison",
+    "send": "Demander des offres",
+    "emptyCatalog": "Les fournisseurs commencent tout juste à publier leurs produits. Décrivez votre besoin et recevez des offres.",
+    "emptyCta": "Demander des offres",
+    "departed": "Ce trajet est déjà parti, la réservation est close.",
+    "directory": "Annuaire des producteurs",
+    "inDirectory": "producteurs issus de sources publiques",
+    "goodsOnly": "Marchandise sans livraison",
+    "remainder": "Cette offre dépasse la quantité restante du lot. Demandez au fournisseur de réduire la quantité, puis choisissez-la à nouveau.",
+    "contracts": "Contrats distincts selon les conditions de livraison : {n}",
+    "tiers": "Prix par volume",
+    "heroTitle": "Décrivez votre besoin, les fournisseurs enverront leurs offres",
+    "find": "Trouver un transport"
+  },
+  "agents": {
+    "reasons": {
+      "unknown_amount": "le montant n'a pas pu être calculé",
+      "price_changed": "le prix a changé"
+    },
+    "statuses": {
+      "RUNNING": "en cours"
+    }
+  },
+  "dealX": {
+    "payTerms": "En payant, vous acceptez les règles de la plateforme : réception de la marchandise et commission de l'opérateur.",
+    "errors": {
+      "approval": "La commande attend la décision du responsable de votre entreprise. D'ici là, elle peut seulement être consultée ou retirée."
+    }
+  },
+  "legal": {
+    "docs": {
+      "terms": {}
+    }
+  },
+  "bx": {
+    "pricing": {
+      "intro": "L'inscription, la recherche et les demandes d'achat sont gratuites. Vendeurs et transporteurs paient une commission uniquement sur les transactions terminées ; les offres payantes ajoutent des outils de croissance.",
+      "audiences": {
+        "seller": {
+          "hint": "Commission de {rate} sur la marchandise acceptée dans une transaction terminée ; la publication est gratuite."
+        }
+      },
+      "plans": {
+        "seller.start": {},
+        "buyer.free": {}
+      }
+    }
   }
 }

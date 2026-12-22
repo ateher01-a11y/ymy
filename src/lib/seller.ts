@@ -9,9 +9,9 @@ import { t, type Locale } from "@/lib/i18n";
 export const SELLER_TYPES = ["MANUFACTURER", "SUPPLIER", "PLATFORM"] as const;
 
 /** Signed-in user and their company; redirects guests to sign in. */
-export async function requireCompany(lang: Locale) {
+export async function requireCompany(lang: Locale, next?: string) {
   const user = await getCurrentUser();
-  if (!user) redirect(`/${lang}/login`);
+  if (!user) redirect(`/${lang}/login${next ? `?next=${encodeURIComponent(next)}` : ""}`);
   const membership = user.memberships[0];
   if (!membership) redirect(`/${lang}/register`);
   return { user, company: membership.company, role: membership.role };
