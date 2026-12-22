@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { hasLocale } from "@/lib/i18n";
+import { clientIp } from "@/lib/throttle";
 import { getCurrentUser } from "@/lib/auth";
 import { aiOn, chatMessages, chatTooMany, getContacts, ipHashOf, telegramLink, visitorMessage, whatsappLink } from "@/lib/support";
 
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
   let chat = await currentChat();
   if (!chat) {
     const h = await headers();
-    const ipHash = ipHashOf(h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? h.get("x-real-ip"));
+    const ipHash = ipHashOf(clientIp(h));
     if (await chatTooMany(ipHash)) return NextResponse.json({ error: "rate" }, { status: 429 });
     const user = await getCurrentUser().catch(() => null);
     chat = await db.supportChat.create({ data: { lang, page: d.data.page?.slice(0, 300), ipHash, userId: user?.id, name: user?.name ?? null, contact: user?.email ?? null } });

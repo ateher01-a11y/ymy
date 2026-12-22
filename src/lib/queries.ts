@@ -1,8 +1,10 @@
+import { resolveCity } from "@/lib/agent/offers";
 import "server-only";
 import { slugBase } from "@/lib/slug";
 import { connection } from "next/server";
 import { Prisma, type Incoterm, type TransportMode } from "@prisma/client";
 import { db } from "@/lib/db";
+import { openTrips } from "@/lib/trips";
 import type { Rates } from "@/lib/money";
 import { queryTerms } from "@/lib/search-terms";
 import { goodsTree, inCategory, productCounts } from "@/lib/goods";
@@ -14,6 +16,13 @@ export async function getRates(): Promise<Rates> {
   await connection();
   const rows = await db.currencyRate.findMany();
   return Object.fromEntries(rows.map((r) => [r.quote, Number(r.perUsd)]));
+}
+
+/** Rates fresh enough to decide on money: limits and approvals never rely on a rate the daily update has not touched for a week. */
+export async function getMoneyRates(): Promise<Rates> {
+  await connection();
+  const rows = await db.currencyRate.findMany({ where: { OR: [{ quote: "USD" }, { updatedAt: { gt: new Date(Date.now() - 7 * 86_400_000) } }] } });
+  return { USD: 1, ...Object.fromEntries(rows.map((r) => [r.quote, Number(r.perUsd)])) };
 }
 
 /** Sections of the catalog; the counts include every product of the groups and goods below. */
@@ -70,7 +79,7 @@ export async function getProductBySlug(slug: string) {
 export async function getRoutesFrom(country: string, take = 4) {
   await connection();
   return db.logisticsOffer.findMany({
-    where: { originCountry: country, active: true },
+    where: { ...openTrips(), originCountry: country, carrier: { blocked: false } },
     include: { carrier: true },
     orderBy: [{ hot: "desc" }, { price: "asc" }],
     take,
@@ -79,7 +88,7 @@ export async function getRoutesFrom(country: string, take = 4) {
 
 export async function getOriginCountries() {
   await connection();
-  const rows = await db.product.findMany({ where: { published: true }, select: { originCountry: true }, distinct: ["originCountry"] });
+  const rows = await db.product.findMany({ where: { published: true, company: { blocked: false } }, select: { originCountry: true }, distinct: ["originCountry"] });
   return rows.map((r) => r.originCountry);
 }
 
@@ -93,18 +102,23 @@ export async function getOpenRfqs(take?: number) {
   });
 }
 
-export type LogisticsFilter = { hotOnly?: boolean; take?: number; mode?: string; from?: string; to?: string };
+export type LogisticsFilter = { hotOnly?: boolean; take?: number; mode?: string; from?: string; to?: string; q?: string };
 
 export async function getLogisticsOffers(opts: LogisticsFilter = {}) {
   await connection();
+  // A city in any language and case form ("Стамбул", "istanbul") matches trips from or to it; other text is matched as written.
+  const q = opts.q?.trim();
+  const city = resolveCity(q);
+  const names = city ? [city.ru, city.en] : q ? [q] : [];
   return db.logisticsOffer.findMany({
     where: {
-      active: true,
+      ...openTrips(),
       carrier: { blocked: false },
       ...(opts.hotOnly ? { hot: true } : {}),
       ...(opts.mode ? { mode: opts.mode as TransportMode } : {}),
       ...(opts.from ? { originCountry: opts.from } : {}),
       ...(opts.to ? { destCountry: opts.to } : {}),
+      ...(names.length ? { OR: names.flatMap((n) => [{ origin: { contains: n, mode: "insensitive" as const } }, { destination: { contains: n, mode: "insensitive" as const } }]) } : {}),
     },
     include: { carrier: true },
     orderBy: [{ hot: "desc" }, { departsAt: "asc" }],
@@ -114,7 +128,7 @@ export async function getLogisticsOffers(opts: LogisticsFilter = {}) {
 
 export async function getRouteCountries() {
   await connection();
-  const rows = await db.logisticsOffer.findMany({ where: { active: true }, select: { originCountry: true, destCountry: true } });
+  const rows = await db.logisticsOffer.findMany({ where: openTrips(), select: { originCountry: true, destCountry: true } });
   return {
     from: [...new Set(rows.map((r) => r.originCountry))],
     to: [...new Set(rows.map((r) => r.destCountry))],
@@ -126,7 +140,7 @@ export async function getStats() {
   const [products, companies, routes] = await Promise.all([
     db.product.count({ where: { published: true } }),
     db.company.count({ where: { verified: true } }),
-    db.logisticsOffer.count(),
+    db.logisticsOffer.count({ where: openTrips() }),
   ]);
   return { products, companies, routes };
 }
@@ -187,24 +201,24 @@ export async function getProductsByBrand(brand: string) {
 /** Best sellers: products with the most bids and deals behind them, newest first as a tie-break. */
 export async function getHits(take = 12) {
   await connection();
-  const products = await db.product.findMany({
+  return db.product.findMany({
     where: { published: true, company: { blocked: false } },
-    include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } }, _count: { select: { rfqs: true, dealItems: true } } },
-    orderBy: { createdAt: "desc" },
+    include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } },
+    orderBy: [{ dealItems: { _count: "desc" } }, { rfqs: { _count: "desc" } }, { company: { dealsDone: "desc" } }, { createdAt: "desc" }],
+    take,
   });
-  return products
-    .sort((a, b) => b._count.dealItems - a._count.dealItems || b._count.rfqs - a._count.rfqs || b.company.dealsDone - a.company.dealsDone)
-    .slice(0, take);
 }
 
 export async function getCoverage() {
   await connection();
   const [origins, routes, companies] = await Promise.all([
     db.product.findMany({ where: { published: true }, select: { originCountry: true }, distinct: ["originCountry"] }),
-    db.logisticsOffer.findMany({ where: { active: true }, select: { originCountry: true, destCountry: true } }),
-    db.company.count({ where: { blocked: false } }),
+    db.logisticsOffer.findMany({ where: openTrips(), select: { originCountry: true, destCountry: true } }),
+    // Companies one can deal with now: sellers with goods and carriers with open trips, not every registration.
+    db.company.count({ where: { blocked: false, OR: [{ products: { some: { published: true } } }, { logisticsOffers: { some: openTrips() } }] } }),
   ]);
-  const countries = new Set([...origins.map((o) => o.originCountry), ...routes.flatMap((r) => [r.originCountry, r.destCountry])]);
+  // Countries of the goods only: a port of call on somebody's route is not a country of suppliers.
+  const countries = new Set(origins.map((o) => o.originCountry));
   return { countries: [...countries].sort(), routes: routes.length, companies };
 }
 

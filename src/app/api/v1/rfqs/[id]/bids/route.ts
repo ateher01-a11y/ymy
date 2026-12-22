@@ -11,6 +11,7 @@ const BID_ERRORS: Record<string, string> = {
   belowStart: "Selling auction: the first bid may not be below the start price",
   auctionFull: "Open auction: bid for the whole lot and every position",
   badItems: "Unknown or repeated lot position",
+  closed: "The tender is closed for bids",
   tooMuch: "Offered quantity is above the lot quantity",
 };
 

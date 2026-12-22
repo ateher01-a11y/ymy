@@ -3,12 +3,13 @@ import { z } from "zod";
 import { Incoterm, Prisma, RfqDirection, RfqFormat, type Rfq, type Bid, type RfqItem } from "@prisma/client";
 import { db } from "@/lib/db";
 import { countryCodes } from "@/lib/countries";
+import type { Rates } from "@/lib/money";
 import { getRates } from "@/lib/queries";
 import { site } from "@/config/site";
-import { bidValue, landed } from "@/lib/tender";
+import { bidValue, isOpenForBids, landed } from "@/lib/tender";
 import { touchCrmSafe } from "@/lib/crm";
 import { emit } from "@/lib/webhooks";
-import { PAYMENT_METHODS } from "@/lib/pricing";
+import { OFFERED_PAYMENTS, type PaymentMethod } from "@/lib/pricing";
 import { DELIVERY_BY } from "@/lib/lots";
 
 const pos = z.coerce.number().positive();
@@ -33,7 +34,7 @@ export const rfqSchema = z.object({
   hot: z.boolean().default(false),
   oneOff: z.boolean().default(false),
   priceStep: pos.optional(),
-  paymentMethod: z.enum(PAYMENT_METHODS).optional(),
+  paymentMethod: z.enum(OFFERED_PAYMENTS as [PaymentMethod, ...PaymentMethod[]]).optional(),
   deliveryBy: z.enum(DELIVERY_BY).optional(),
   requirements: z.string().trim().max(8000).optional(),
   items: z.array(z.object({ name: z.string().trim().min(2).max(200), quantity: pos, unit: z.string().trim().min(1).max(20), description: z.string().trim().max(2000).optional() })).max(100).default([]),
@@ -63,15 +64,32 @@ export const bidSchema = z.object({
 
 export type BidInput = z.infer<typeof bidSchema>;
 
-export type BidError = "auctionStep" | "aboveStart" | "belowStart" | "auctionFull" | "badItems" | "tooMuch";
+export type BidError = "closed" | "auctionStep" | "aboveStart" | "belowStart" | "auctionFull" | "badItems" | "tooMuch";
 
 /**
  * Shared by the web form and the API: auction rules, upsert, CRM capture and the owner's webhook.
  * Buying (reverse auction): the first bid may not exceed the start price, each next one beats the
  * best landed price by the step. Selling: bids start at the start price and go up by the step.
  */
-export async function placeBid(supplierId: string, rfq: Rfq & { bids: Bid[]; items: RfqItem[] }, d: BidInput): Promise<{ error?: BidError; bid?: Bid }> {
+export async function placeBid(supplierId: string, lot: Pick<Rfq, "id" | "buyerId" | "title">, d: BidInput): Promise<{ error?: BidError; bid?: Bid }> {
   const rates = await getRates();
+  // The lot row is locked while the bid is checked against the best price and written: two bids sent at the same
+  // moment are judged one after the other, and one that arrives after the deadline is refused.
+  const res = await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Rfq" WHERE id = ${lot.id} FOR UPDATE`;
+    const rfq = await tx.rfq.findUnique({ where: { id: lot.id }, include: { bids: true, items: true } });
+    if (!rfq || !isOpenForBids(rfq)) return { error: "closed" as const };
+    return writeBid(tx, supplierId, rfq, d, rates);
+  });
+  if (!res.bid) return res;
+  // System notes are stored as "key|details" and rendered in the reader's language.
+  await touchCrmSafe(supplierId, lot.buyerId, "bid", "PROPOSAL", `bidSent|${lot.title}`);
+  await touchCrmSafe(lot.buyerId, supplierId, "bid", "PROPOSAL", `bidReceived|${lot.title}`);
+  await emit([lot.buyerId], "bid.received", { rfqId: lot.id, bidId: res.bid.id, supplierId });
+  return res;
+}
+
+async function writeBid(tx: Prisma.TransactionClient, supplierId: string, rfq: Rfq & { bids: Bid[]; items: RfqItem[] }, d: BidInput, rates: Rates): Promise<{ error?: BidError; bid?: Bid }> {
   const Q = Number(rfq.quantity);
   const items = rfq.items.length ? d.items : [];
   for (const i of items) {
@@ -118,14 +136,10 @@ export async function placeBid(supplierId: string, rfq: Rfq & { bids: Bid[]; ite
     deliveryOptions: d.deliveryOptions.map((o) => ({ ...o, by: "supplier" })),
     status: "ACTIVE" as const,
   };
-  const bid = await db.bid.upsert({
+  const bid = await tx.bid.upsert({
     where: { rfqId_supplierId: { rfqId: rfq.id, supplierId } },
     create: { ...data, rfqId: rfq.id, supplierId },
     update: data,
   });
-  // System notes are stored as "key|details" and rendered in the reader's language.
-  await touchCrmSafe(supplierId, rfq.buyerId, "bid", "PROPOSAL", `bidSent|${rfq.title}`);
-  await touchCrmSafe(rfq.buyerId, supplierId, "bid", "PROPOSAL", `bidReceived|${rfq.title}`);
-  await emit([rfq.buyerId], "bid.received", { rfqId: rfq.id, bidId: bid.id, supplierId });
   return { bid };
 }

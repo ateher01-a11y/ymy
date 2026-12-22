@@ -4,7 +4,7 @@ import { t, type Dictionary, type Locale } from "@/lib/i18n";
 
 type Props = { lang: Locale; dict: Dictionary; tree: GoodsTree; counts: Map<string, number> };
 
-const chip = "border border-line bg-[#F3F4F6] px-3 py-2 text-xs text-black hover:border-sky hover:bg-sky hover:text-white";
+const chip = "border border-line bg-[#F3F4F6] px-3 py-2 text-xs text-black hover:border-brand hover:bg-brand hover:text-white";
 
 function Count({ n }: { n?: number }) {
   return n ? <span className="text-xs text-muted">{n}</span> : null;

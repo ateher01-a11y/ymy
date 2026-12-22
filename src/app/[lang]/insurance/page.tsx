@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { formatMoney, formatNumber } from "@/lib/money";
+import { INSURER_CONNECTED } from "@/config/payments";
 import { getRates } from "@/lib/queries";
 import { pageMeta } from "@/lib/seo";
 import { INSURANCE_RATES, insuranceFor } from "@/lib/trade-costs";
@@ -58,11 +59,13 @@ async function InsurancePageBody({ params, searchParams }: PageProps<"/[lang]/in
             </dl>
           )}
           <p className="text-xs text-muted">{x.estimate}</p>
+          {!INSURER_CONNECTED && <p className="bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="insurance-planned">{dict.launch.insurance}</p>}
         </form>
         <section className="space-y-3 text-sm">
-          <h2 className="text-xl text-navy">{x.howTitle}</h2>
-          <ol className="list-decimal space-y-1 ps-5">{x.how.map((h) => <li key={h}>{h}</li>)}</ol>
-          <p className="text-muted">{x.sandbox}</p>
+          {INSURER_CONNECTED && <>
+            <h2 className="text-xl text-navy">{x.howTitle}</h2>
+            <ol className="list-decimal space-y-1 ps-5">{x.how.map((h) => <li key={h}>{h}</li>)}</ol>
+          </>}
           <Link href={`/${lang}/account/deals`} className="inline-block text-brand hover:underline">{x.toDeals} →</Link>
         </section>
       </div>

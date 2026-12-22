@@ -10,7 +10,7 @@ export const GET = handle(async (request: Request, ctx: RouteContext<"/api/v1/de
     where: { id },
     include: { buyer: true, seller: true, payments: true, events: { orderBy: { createdAt: "asc" } }, bookings: { include: { offer: true } } },
   });
-  if (!deal || (deal.buyerId !== me.companyId && deal.sellerId !== me.companyId)) throw new ApiError(404, "not_found");
+  if (!deal || (deal.buyerId !== me.companyId && (deal.sellerId !== me.companyId || deal.approval))) throw new ApiError(404, "not_found");
   return Response.json({
     data: {
       ...dealOut(deal),

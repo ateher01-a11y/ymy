@@ -21,7 +21,7 @@ export const POST = handle(async (request: Request, ctx: RouteContext<"/api/v1/d
   const { id } = await ctx.params;
   const deal = await db.deal.findUnique({ where: { id }, include: { bookings: { include: { offer: true } } } });
   const carrier = deal?.bookings.some((b) => b.status === "CONFIRMED" && b.offer.carrierId === me.companyId);
-  if (!deal || (deal.buyerId !== me.companyId && deal.sellerId !== me.companyId && !carrier)) throw new ApiError(404, "not_found");
+  if (!deal || deal.approval || (deal.buyerId !== me.companyId && deal.sellerId !== me.companyId && !carrier)) throw new ApiError(404, "not_found");
   const parsed = trackingIn.safeParse(await readJson(request));
   if (!parsed.success) invalid(parsed.error.issues);
   const t = parsed.data;

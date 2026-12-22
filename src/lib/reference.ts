@@ -1,11 +1,12 @@
 import "server-only";
-import { db } from "@/lib/db";
+import { db, visibleProductSql } from "@/lib/db";
+import { openTrips } from "@/lib/trips";
 import { CITIES, type City } from "@/lib/geo";
 
 /** Products on the platform by HS chapter (first two digits). */
 export async function productsByChapter() {
   const rows = await db.$queryRaw<{ ch: string; n: bigint }[]>`
-    SELECT substr("hsCode", 1, 2) AS ch, count(*) AS n FROM "Product" WHERE published AND "hsCode" IS NOT NULL GROUP BY 1`;
+    SELECT substr("hsCode", 1, 2) AS ch, count(*) AS n FROM "Product" WHERE published AND "hsCode" IS NOT NULL AND ${await visibleProductSql()} GROUP BY 1`;
   return new Map(rows.map((r) => [r.ch, Number(r.n)]));
 }
 
@@ -20,7 +21,7 @@ export function hubOf(country: string, wantPort = false): City | null {
 /** Carriers' active trips whose ends or hubs name the place (English or Russian). */
 export async function tripsThrough(names: string[], take = 20) {
   const or = names.flatMap((n) => [{ origin: { contains: n, mode: "insensitive" as const } }, { destination: { contains: n, mode: "insensitive" as const } }, { via: { has: n } }]);
-  return db.logisticsOffer.findMany({ where: { active: true, OR: or, carrier: { blocked: false } }, include: { carrier: { select: { name: true } } }, orderBy: [{ departsAt: "asc" }], take });
+  return db.logisticsOffer.findMany({ where: { ...openTrips(), OR: or, carrier: { blocked: false } }, include: { carrier: { select: { name: true } } }, orderBy: [{ departsAt: "asc" }], take });
 }
 
 /** Country pages: companies and products by country, and the largest export groups from trade statistics. */

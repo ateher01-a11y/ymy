@@ -66,7 +66,9 @@ async function Info({ params }: { params: PageProps<"/[lang]/info/[slug]">["para
       {slug === "contacts" && (
         <section className="mt-10 border border-line bg-tile-light/50 p-6">
           <h2 className="mb-4 text-[24px] text-navy">{dict.content.writeUs}</h2>
-          <InquiryForm kind="CONTACT" lang={lang} t={dict.content.form} />
+          <Suspense fallback={<div className="h-80" />}>
+            <InquiryForm kind="CONTACT" lang={lang} t={dict.content.form} plans={Object.fromEntries(Object.entries(dict.bx.pricing.plans).map(([k, v]) => [k, `${dict.bx.pricing.title}: ${dict.bx.pricing.audiences[k.split(".")[0] as "seller"].title}, ${v.name}`]))} />
+          </Suspense>
         </section>
       )}
     </article>

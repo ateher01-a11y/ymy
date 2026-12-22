@@ -14,8 +14,8 @@ export function newApiKey() {
 export type Scope = "read" | "write" | "order";
 export type ApiCaller = { companyId: string; keyId: string; scopes: string[]; agent: boolean; maxOrderUsd: number | null; dailyUsd: number | null };
 
-/** "order" (place orders and tenders) is also granted by the older "write" scope, so existing keys keep working. */
-export const hasScope = (scopes: string[], scope: Scope) => scopes.includes(scope) || (scope === "order" && scopes.includes("write"));
+/** Every permission is given by itself: "write" changes the company's own goods and trips, "order" places orders, tenders and bids. */
+export const hasScope = (scopes: string[], scope: Scope) => scopes.includes(scope);
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message?: string) {

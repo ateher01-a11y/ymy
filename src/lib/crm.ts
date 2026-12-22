@@ -17,7 +17,11 @@ export async function touchCrm(ownerId: string, counterpartyId: string, source: 
   const forward = !existing || force || STAGES.indexOf(stage) > STAGES.indexOf(existing.stage) || existing.stage === "LOST";
   const contact = existing
     ? await db.crmContact.update({ where: { id: existing.id }, data: forward ? { stage } : {} })
-    : await db.crmContact.create({ data: { ownerCompanyId: ownerId, counterpartyId, name: other.name, country: other.country, stage, source } });
+    : await db.crmContact.upsert({ // two events at once: both find the same contact
+        where: { ownerCompanyId_counterpartyId: { ownerCompanyId: ownerId, counterpartyId } },
+        create: { ownerCompanyId: ownerId, counterpartyId, name: other.name, country: other.country, stage, source },
+        update: {},
+      });
   await db.crmActivity.create({ data: { contactId: contact.id, kind: "SYSTEM", body: note } });
 }
 

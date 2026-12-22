@@ -13,7 +13,7 @@
   },
   "home": {
     "title": "Compra e vendi all'ingrosso tra paesi, consegna inclusa",
-    "subtitle": "Produttori, fornitori, vettori e terminal in un unico posto. Ogni offerta include percorso di consegna e pagamento sicuro.",
+    "subtitle": "Produttori, fornitori, vettori e terminal in un unico posto. Ogni offerta ha un percorso di consegna e una stima del costo totale.",
     "ctaRfq": "Pubblica una richiesta di fornitura",
     "ctaSupplier": "Pubblica i prodotti",
     "stats": {
@@ -39,7 +39,7 @@
       },
       {
         "title": "Paga in sicurezza",
-        "text": "Escrow, lettera di credito o agente di pagamento. Il venditore è pagato dopo l'accettazione."
+        "text": "Bonifico bancario secondo il contratto, con documenti e accettazione nell'affare. Il pagamento con deposito a garanzia è previsto."
       },
       {
         "title": "Traccia fino alla porta",
@@ -160,7 +160,8 @@
       "emailTaken": "Questa email è già registrata. Accedi.",
       "badCredentials": "Email o password errati.",
       "unauthorized": "Non hai i permessi per modificare questa azienda.",
-      "blocked": "L'accesso di questa azienda è sospeso. Contatta l'assistenza della piattaforma."
+      "blocked": "L'accesso di questa azienda è sospeso. Contatta l'assistenza della piattaforma.",
+      "tooMany": "Troppi tentativi. Riprovi tra 15 minuti."
     },
     "logout": "Esci",
     "reset": {
@@ -1083,7 +1084,7 @@
       },
       {
         "q": "Come sono protetti i pagamenti?",
-        "a": "Affare sicuro: il denaro è trattenuto finché l'acquirente non accetta la merce. Sono disponibili anche bonifico, lettera di credito e pagamento dilazionato."
+        "a": "Con bonifico bancario secondo il contratto tra le aziende; si può concordare una lettera di credito o un pagamento dilazionato. Il pagamento con deposito a garanzia, in cui il denaro è trattenuto fino all'accettazione, è previsto e non ancora disponibile."
       }
     ],
     "banner": {
@@ -1219,7 +1220,7 @@
       "body": [
         "YMY è un marketplace B2B per il commercio all'ingrosso e di grandi volumi. Collega direttamente produttori, fornitori e acquirenti di paesi diversi, senza catene di intermediari.",
         "La logistica è integrata nel marketplace: ogni offerta può essere consegnata via mare, ferrovia, aereo o strada attraverso qualsiasi porto, stazione o aeroporto. L'acquirente vede il prezzo fino alla porta.",
-        "Affare sicuro, lettere di credito e pagamento dilazionato proteggono entrambe le parti. Il rating delle aziende si basa solo sugli affari conclusi."
+        "L'affare riunisce contratto, documenti e accettazione. La valutazione delle aziende si basa solo sugli affari conclusi."
       ]
     },
     "contacts": {
@@ -1256,7 +1257,7 @@
       "title": "Politica di reso",
       "body": [
         "Ogni fornitore stabilisce le proprie condizioni di reso, indicate nella sua pagina.",
-        "Con l'affare sicuro il denaro è trattenuto finché l'acquirente non accetta la merce. Se la merce non corrisponde all'ordine, apri una contestazione nell'affare."
+        "Se la merce non corrisponde all'ordine, lo segnali all'accettazione e apra una contestazione nell'affare. Il rimborso è effettuato dal venditore secondo il contratto."
       ]
     },
     "blog": {
@@ -1590,7 +1591,7 @@
         },
         {
           "title": "Riduci i crediti",
-          "text": "Affare sicuro, lettera di credito e pagamento dilazionato: il denaro è protetto per entrambe le parti."
+          "text": "Condizioni di pagamento, documenti e accettazione sono registrati nell'affare: bonifico, lettera di credito o pagamento dilazionato."
         },
         {
           "title": "Ottimizza il servizio clienti",
@@ -1979,7 +1980,7 @@
     "home": {
       "title": "Marketplace B2B all'ingrosso: industria, commercio, logistica",
       "h1": "Marketplace B2B all'ingrosso di beni industriali e trasporti",
-      "description": "Produttori, fornitori, acquirenti e vettori di molti paesi. Prezzi per volume, prezzo reso con trasporto e dazi fino alla vostra città, gare e pagamento sicuro."
+      "description": "Produttori, fornitori, acquirenti e vettori di molti paesi. Prezzi per volume, prezzo con trasporto e dazi, gare e affari con documenti."
     },
     "catalog": {
       "title": "Catalogo all'ingrosso di beni industriali dai produttori",
@@ -2113,7 +2114,7 @@
     "claimPoints": [
       "Correggi i dati e aggiungi il logo",
       "Aggiungi prodotti e prezzi o carica un listino",
-      "Ricevi richieste e trattative con pagamento sicuro",
+      "Riceva richieste e concluda affari con documenti in un unico posto",
       "Commissione del 2% solo sulle trattative concluse"
     ],
     "claimCta": "Conferma la pagina",
@@ -2181,5 +2182,85 @@
     "pickNone": "Nessun risultato, provi un'altra parola",
     "seoTitle": "{name} all'ingrosso: tipi, materie prime e codici SA",
     "seoDescription": "{name}: sottocategorie e prodotti del catalogo con codici SA. Pubblichi una richiesta per il volume necessario o offra i suoi prodotti."
+  },
+  "security": {
+    "title": "Accesso e sicurezza",
+    "confirmed": "E-mail confermata",
+    "notConfirmed": "E-mail non ancora confermata",
+    "resend": "Invia l'e-mail di conferma",
+    "password": "Cambia password",
+    "current": "Password attuale",
+    "next": "Nuova password (almeno 8 caratteri)",
+    "change": "Cambia password",
+    "sessions": "Dispositivi",
+    "sessionsHint": "Se ha effettuato l'accesso su un computer altrui o ha perso un telefono, esca ovunque tranne che su questo dispositivo.",
+    "signOut": "Esci dagli altri dispositivi",
+    "okMail": "E-mail inviata. Il link è valido per 48 ore.",
+    "okPassword": "Password cambiata. Gli altri dispositivi sono stati disconnessi.",
+    "okSessions": "Gli altri dispositivi sono stati disconnessi.",
+    "errMail": "Impossibile inviare l'e-mail. Riprovi tra un'ora o scriva all'assistenza.",
+    "errShort": "La nuova password richiede almeno 8 caratteri.",
+    "errCurrent": "La password attuale non è corretta.",
+    "verifyTitle": "Conferma e-mail",
+    "verifyText": "Prema il pulsante per confermare che questo indirizzo e-mail è suo.",
+    "verifyButton": "Conferma",
+    "verifyDone": "La sua e-mail è confermata.",
+    "verifyFailed": "Il link è scaduto o già usato. Ne richieda uno nuovo nel suo account.",
+    "mailSubject": "Confermi la sua e-mail su YMY",
+    "mailBody": "Buongiorno! Apra questo link per confermare la sua e-mail. È valido per 48 ore:",
+    "mailIgnore": "Se non si è registrato su YMY, ignori questo messaggio."
+  },
+  "launch": {
+    "insurance": "È una stima, non una polizza. Gli assicuratori non sono ancora collegati: stipuli la polizza con il suo assicuratore o spedizioniere.",
+    "escrow": "Il pagamento tramite deposito a garanzia su YMY è previsto e non ancora disponibile. Per ora le aziende pagano con bonifico bancario secondo il loro contratto.",
+    "product": "Di cosa ha bisogno",
+    "quantity": "Quantità",
+    "city": "Città di consegna",
+    "send": "Richiedi offerte",
+    "emptyCatalog": "I fornitori stanno appena iniziando a pubblicare i prodotti. Descriva ciò che le serve e riceva offerte.",
+    "emptyCta": "Richiedi offerte",
+    "departed": "Questo viaggio è già partito, la prenotazione è chiusa.",
+    "directory": "Elenco dei produttori",
+    "inDirectory": "produttori da fonti pubbliche",
+    "goodsOnly": "Merce senza consegna",
+    "remainder": "Questa offerta supera la quantità rimasta nel lotto. Chieda al fornitore di ridurla e la scelga di nuovo.",
+    "contracts": "Contratti separati per condizioni di consegna: {n}",
+    "tiers": "Prezzi per volume",
+    "heroTitle": "Scriva cosa le serve, i fornitori invieranno le offerte",
+    "find": "Trova trasporto"
+  },
+  "agents": {
+    "reasons": {
+      "unknown_amount": "impossibile calcolare l'importo",
+      "price_changed": "il prezzo è cambiato"
+    },
+    "statuses": {
+      "RUNNING": "in corso"
+    }
+  },
+  "dealX": {
+    "payTerms": "Pagando accetta le regole della piattaforma: accettazione della merce e commissione dell'operatore.",
+    "errors": {
+      "approval": "L'ordine attende la decisione del responsabile aziendale. Fino ad allora si può solo visualizzare o ritirare."
+    }
+  },
+  "legal": {
+    "docs": {
+      "terms": {}
+    }
+  },
+  "bx": {
+    "pricing": {
+      "intro": "Registrazione, ricerca e richieste d'acquisto sono gratuite. Venditori e vettori pagano una commissione solo sugli affari conclusi; i piani a pagamento aggiungono strumenti di crescita.",
+      "audiences": {
+        "seller": {
+          "hint": "Commissione {rate} sulla merce accettata in un affare concluso; pubblicare è gratuito."
+        }
+      },
+      "plans": {
+        "seller.start": {},
+        "buyer.free": {}
+      }
+    }
   }
 }

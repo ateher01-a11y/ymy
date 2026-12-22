@@ -4,14 +4,14 @@ import { useActionState, useState } from "react";
 import { checkout, type CheckoutState } from "@/app/actions/cart";
 import type { Dictionary } from "@/lib/i18n";
 
-type Group = { key: string; supplier: string; supplierCountry: string; own: boolean; total: string; discount: string; payments: string[]; items: string[] };
+type Group = { key: string; supplier: string; supplierCountry: string; own: boolean; total: string; discount: string; payments: string[]; items: string[]; contracts: { term: string; total: string }[] };
 type C = Dictionary["cart"];
 
 const field = "mt-1 w-full border border-blue-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand";
 const DELIVERY = ["SUPPLIER", "PICKUP", "CARRIER"] as const;
 
 /** Checkout of the old site (cart2): per supplier, how to receive, when, and how to pay. */
-export function CheckoutForm({ lang, c, groups, defaultAddress, buyer }: { lang: string; c: C; groups: Group[]; defaultAddress: string; buyer: string }) {
+export function CheckoutForm({ lang, c, contractsLabel, groups, defaultAddress, buyer }: { lang: string; c: C; contractsLabel: string; groups: Group[]; defaultAddress: string; buyer: string }) {
   const [state, action, pending] = useActionState<CheckoutState, FormData>(checkout, {});
   const [delivery, setDelivery] = useState<Record<string, string>>({});
   const needsAddress = groups.some((g) => (delivery[g.key] ?? "SUPPLIER") !== "PICKUP");
@@ -31,6 +31,12 @@ export function CheckoutForm({ lang, c, groups, defaultAddress, buyer }: { lang:
           <ul className="list-disc space-y-1 px-10 py-3 text-sm text-slate-700">
             {g.items.map((it) => <li key={it}>{it}</li>)}
           </ul>
+          {g.contracts.length > 1 && (
+            <div className="mx-5 mb-3 bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="contracts">
+              {contractsLabel.replace("{n}", String(g.contracts.length))}
+              <ul>{g.contracts.map((x) => <li key={x.term}>{x.term}: <b>{x.total}</b></li>)}</ul>
+            </div>
+          )}
           {g.own && <p className="px-5 pb-3 text-sm text-ymyred">{c.errors.own}</p>}
           <div className="grid gap-5 border-t border-line px-5 py-4 md:grid-cols-3">
             <fieldset>

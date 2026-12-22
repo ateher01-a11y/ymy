@@ -19,3 +19,5 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 5 9-18 * * *  ymy  __APP__/deploy/cron-call.sh managers    >> /var/log/ymy/cron.log 2>&1
 # Database backup, nightly; 14 days are kept
 40 2 * * *  ymy  __APP__/deploy/backup-db.sh             >> /var/log/ymy/backup.log 2>&1
+# Is the backup fresh? A Telegram message when it is not
+30 8 * * *  ymy  __APP__/deploy/check-backup.sh          >> /var/log/ymy/backup.log 2>&1

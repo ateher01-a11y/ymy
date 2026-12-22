@@ -75,7 +75,7 @@ async function Agents({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <h2 className="border-b border-line p-4 font-semibold">{a.keys}</h2>
           {keys.length === 0 && <p className="p-4 text-sm text-muted">{a.noKeys}</p>}
           {keys.map((k) => {
-            const order = k.scopes.includes("order") || k.scopes.includes("write");
+            const order = k.scopes.includes("order");
             return (
               <div key={k.id} className="border-b border-line p-4 text-sm last:border-0" data-testid="agent-key">
                 <div className="flex flex-wrap items-center justify-between gap-2">

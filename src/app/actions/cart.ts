@@ -8,7 +8,7 @@ import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { ensureOwnerKey, getCart, groupLines, ownerKey } from "@/lib/cart";
-import { getRates } from "@/lib/queries";
+import { getMoneyRates, getRates } from "@/lib/queries";
 import { hasLocale } from "@/lib/i18n";
 import { touchCrmSafe } from "@/lib/crm";
 import { emit } from "@/lib/webhooks";
@@ -96,7 +96,7 @@ export async function checkout(_prev: CheckoutState, fd: FormData): Promise<Chec
   const buyer = user.memberships[0]?.company;
   if (!buyer) redirect(`/${lang}/register`);
 
-  const [lines, rates] = await Promise.all([getCart(), getRates()]);
+  const [lines, rates, moneyRates] = await Promise.all([getCart(), getRates(), getMoneyRates()]);
   if (!lines.length) return { error: "empty" };
   const address = String(fd.get("address") ?? "").trim();
   const groups = groupLines(lines, rates);
@@ -129,7 +129,7 @@ export async function checkout(_prev: CheckoutState, fd: FormData): Promise<Chec
     for (const [incoterm, rows] of byTerm) {
       const goods = Math.round(rows.reduce((a, r) => a + r.total, 0) * 100) / 100;
       // Corporate buying: a member's order over the limit waits for the company's manager before the seller sees it.
-      const approval = needsApproval({ role: member.role, spendLimit: member.spendLimit, approvalLimit: buyer.approvalLimit, budgetCurrency: buyer.budgetCurrency }, goods, g.currency, rates) ? "PENDING" : null;
+      const approval = needsApproval({ role: member.role, spendLimit: member.spendLimit, approvalLimit: buyer.approvalLimit, budgetCurrency: buyer.budgetCurrency }, goods, g.currency, moneyRates) ? "PENDING" : null;
       const deal = await db.deal.create({
         data: {
           buyer: { connect: { id: buyer.id } },

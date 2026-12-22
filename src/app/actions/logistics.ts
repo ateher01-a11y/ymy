@@ -16,6 +16,7 @@ export type LogisticsFormState = {
 
 import { CARRIER_TYPES } from "@/lib/roles";
 import { touchCrmSafe } from "@/lib/crm";
+import { departed } from "@/lib/trips";
 import { emit } from "@/lib/webhooks";
 import { offerSchema } from "@/lib/api/schemas";
 const pos = z.coerce.number().positive();
@@ -56,6 +57,7 @@ export async function createOffer(_prev: LogisticsFormState, fd: FormData): Prom
   });
   if (!parsed.success) return { error: "invalid", issues: parsed.error.issues.map((i) => i.path.join(".")) };
   const d = parsed.data;
+  if (departed({ departsAt: d.departsAt ?? null })) return { error: "invalid", issues: ["departsAt"] };
   const offer = await db.logisticsOffer.create({
     data: {
       carrierId: company.id,
@@ -83,7 +85,7 @@ export async function requestSpace(_prev: LogisticsFormState, fd: FormData): Pro
   const lang = langOf(fd);
   const company = await companyOf(lang);
   const offer = await db.logisticsOffer.findUnique({ where: { id: String(fd.get("offerId")) } });
-  if (!offer || !offer.active) return { error: "closed" };
+  if (!offer || !offer.active || departed(offer)) return { error: "closed" };
   if (offer.carrierId === company.id) return { error: "ownOffer" };
   const parsed = z
     .object({ quantity: pos, price: pos.optional(), cargo: z.string().trim().min(2).max(300), dealId: z.string().optional() })
@@ -96,7 +98,7 @@ export async function requestSpace(_prev: LogisticsFormState, fd: FormData): Pro
   const price = auction ? (d.price ?? Number(offer.price)) : Number(offer.price);
   if (auction && price < Number(offer.price)) return { error: "belowReserve" };
   // Only link deals the shipper is part of.
-  const deal = d.dealId ? await db.deal.findFirst({ where: { id: d.dealId, OR: [{ buyerId: company.id }, { sellerId: company.id }] } }) : null;
+  const deal = d.dealId ? await db.deal.findFirst({ where: { id: d.dealId, approval: null, OR: [{ buyerId: company.id }, { sellerId: company.id }] } }) : null;
   const booking = await db.spaceBooking.create({
     data: { offerId: offer.id, shipperId: company.id, quantity: new Prisma.Decimal(d.quantity), price: new Prisma.Decimal(price), cargo: d.cargo, dealId: deal?.id },
   });
@@ -119,6 +121,7 @@ export async function decideBooking(fd: FormData) {
   if (!booking || booking.offer.carrierId !== company.id || booking.status !== "REQUESTED") redirect(back);
   let status: "CONFIRMED" | "DECLINED" = "DECLINED";
   if (fd.get("decision") === "confirm") {
+    if (departed(booking.offer)) redirect(`${back}?err=departed`);
     const ok = await db.$transaction(async (tx) => {
       const took = await tx.$executeRaw`UPDATE "LogisticsOffer" SET capacity = capacity - ${booking.quantity}, active = (capacity - ${booking.quantity}) > 0 WHERE id = ${booking.offerId} AND capacity >= ${booking.quantity}`;
       if (took !== 1) return false;

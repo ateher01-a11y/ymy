@@ -8,7 +8,7 @@ type C = { id: string; verified: boolean; verifyLevel: number; auditReportUrl: s
 export function LevelBadge({ c, dict }: { c: Pick<C, "verified" | "verifyLevel" | "auditReportUrl">; dict: Dictionary }) {
   const lvl = trustLevel(c);
   if (lvl === 0) return null;
-  const color = lvl === 3 ? "bg-emerald-700" : lvl === 2 ? "bg-emerald-600" : "bg-sky";
+  const color = lvl === 3 ? "bg-emerald-700" : lvl === 2 ? "bg-emerald-600" : "bg-navy";
   return <span className={`inline-flex items-center gap-1 ${color} px-2 py-0.5 text-[11px] font-bold text-white`} data-testid="trust-level" data-level={lvl}>✓ {dict.bx.trust.levelShort.replace("{n}", String(lvl))} · {dict.bx.trust.levels[String(lvl) as "1"]}</span>;
 }
 

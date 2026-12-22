@@ -197,6 +197,7 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
       {isBuyer ? (
         <section className="border border-line bg-white p-6">
           <h2 className="font-semibold">{p.compare}</h2>
+          {sp.err === "remainder" && <p role="alert" className="mt-2 rounded bg-red-50 p-3 text-sm text-red-800" data-testid="award-error">{dict.launch.remainder}</p>}
           <p className="mb-4 text-xs text-slate-500">{p.compareHint}</p>
           {ranked.length === 0 ? (
             <p className="text-sm text-slate-500">{p.noOffers}</p>

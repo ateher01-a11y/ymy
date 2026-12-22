@@ -1,7 +1,7 @@
 import { entitySlug } from "@/lib/slug";
 import { Prisma } from "@prisma/client";
 import { ApiError, authenticate, handle, invalid, page, readJson } from "@/lib/api/auth";
-import { gated, ToolError } from "@/lib/agent/actions";
+import { gated, ToolError, withRequestId } from "@/lib/agent/actions";
 import { rfqOut } from "@/lib/api/serialize";
 import { rfqSchema } from "@/lib/bids";
 import { db } from "@/lib/db";
@@ -40,7 +40,7 @@ export const POST = handle(async (request: Request) => {
   // AI agent keys go through the money limits and the journal, like the MCP tool.
   if (me.agent) {
     try {
-      return Response.json({ data: await gated({ caller: me, via: "api", client: request.headers.get("user-agent") }, "create_rfq", body) }, { status: 201 });
+      return Response.json({ data: await gated({ caller: me, via: "api", client: request.headers.get("user-agent") }, "create_rfq", withRequestId(request, body)) }, { status: 201 });
     } catch (e) {
       if (e instanceof ToolError) throw new ApiError(e.code === "insufficient_scope" ? 403 : 422, e.code, e.message);
       throw e;

@@ -13,7 +13,11 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { articleLd, faqLd } from "@/lib/structured-data";
 import { coverFor } from "@/lib/post-cover";
+import { SAFE_DEAL_LIVE } from "@/config/payments";
 import { site } from "@/config/site";
+
+/** Articles that describe paying through a safe deal get a note about what works on the platform today. */
+const ESCROW = /escrow|эскроу|безопасн\S* сделк|safe deal|treuhand|depósito en garantía|séquestre|deposito a garanzia|emanet|托管|担保交易|ضمان|conta de garantia/i;
 
 type Faq = { q: string; a: string }[];
 
@@ -77,6 +81,7 @@ async function Post({ params }: { params: PageProps<"/[lang]/blog/[slug]">["para
           <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{t(p.title, lang)}</h1>
           {p.publishedAt && <div className="mt-3 text-sm text-muted">{new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(p.publishedAt)}</div>}
           {cover && <img src={cover} alt={t(p.title, lang)} width={1200} height={630} fetchPriority="high" className="mt-6 h-auto w-full border border-line object-cover" />}
+          {!SAFE_DEAL_LIVE && ESCROW.test(`${body} ${JSON.stringify(faq)}`) && <p className="mt-6 border-s-4 border-amber-400 bg-amber-50 px-4 py-3 text-[15px] text-amber-900" data-testid="escrow-note">{dict.launch.escrow}</p>}
           {p.excerpt && <p className="mt-6 text-[19px] leading-8 text-navy">{t(p.excerpt, lang)}</p>}
           {toc.length > 2 && (
             <nav className="mt-6 border border-line bg-tile-light p-5 lg:hidden" aria-label={c.toc}>

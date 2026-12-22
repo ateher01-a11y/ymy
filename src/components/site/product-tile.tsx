@@ -13,17 +13,20 @@ import type { Prisma } from "@prisma/client";
 import { t, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatMoney, formatNumber } from "@/lib/money";
 import { addToCart, toggleFavorite } from "@/app/actions/cart";
-import { applyPromo, promoActive } from "@/lib/pricing";
+import { SAFE_DEAL_LIVE } from "@/config/payments";
+import { applyPromo, promoActive, tierFor } from "@/lib/pricing";
 
 type P = Prisma.ProductGetPayload<{ include: { company: true; category: true; priceTiers: true } }>;
 
 /** Product card of the old YMY.ru: name and supplier on top, cart and favorite icons,
- *  picture, service icons, the best tier price, and every tier in a hover popup. */
+ *  picture, service icons, the best tier price, and every tier under "Prices by volume". */
 export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p: P; lang: Locale; dict: Dictionary; fav?: boolean; to?: string | null; lot?: { l: Lot; e: Estimate | null; duty?: Duty | null; sheet?: Sheet | null } | null; query?: string }) {
   const c = dict.site.card;
   const href = `/${lang}/products/${p.slug}${query ? `?${query}` : ""}`;
   const tiers = [...p.priceTiers].sort((a, b) => Number(a.minQty) - Number(b.minQty));
   const best = tiers.reduce<(typeof tiers)[number] | undefined>((m, x) => (!m || Number(x.price) < Number(m.price) ? x : m), undefined);
+  // Delivery on a tile is counted for the minimum order, so the goods are priced for the same quantity.
+  const first = tierFor(tiers, Number(p.moq)) ?? best!;
   const fromQty = (q: unknown) => c.fromQty.replace("{n}", formatNumber(q as number, lang)).replace("{unit}", unitLabel(p.unit, dict));
   const image = p.images[0];
   const promo = promoActive(p);
@@ -44,11 +47,11 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
           {c.supplier}: <Link href={`/${lang}/companies/${urlKey(p.company)}`} className="hover:text-brand">{p.company.name}</Link>
         </div>
         <div className="absolute end-0 top-0 flex gap-2">
-          <form action={addToCart}>{hidden}<button title={c.toCart} aria-label={c.toCart}><img loading="lazy" src="/img/cart2.svg" alt="" className="h-6 w-6" /></button></form>
+          <form action={addToCart}>{hidden}{lot && <input type="hidden" name="quantity" value={lot.l.qty} />}<button title={c.toCart} aria-label={c.toCart}><img loading="lazy" src="/img/cart2.svg" alt="" className="h-6 w-6" /></button></form>
           <form action={toggleFavorite}>{hidden}<button title={c.toFavorites} aria-label={c.toFavorites} aria-pressed={fav}><img loading="lazy" src={fav ? "/img/favoriteActive.svg" : "/img/favorite.svg"} alt="" className="h-6 w-6" /></button></form>
         </div>
       </div>
-      <Link href={href} className="relative my-3 flex h-[150px] items-center justify-center bg-white">
+      <Link href={href} aria-label={image ? undefined : t(p.name, lang)} className="relative my-3 flex h-[150px] items-center justify-center bg-white">
         {promo && <span className="absolute start-0 top-0 z-[1] bg-ymyred px-2 py-0.5 text-sm font-bold text-white">−{p.promoPercent}%</span>}
         {image ? (
           <img src={image} alt={t(p.name, lang)} loading="lazy" className="max-h-full max-w-full object-contain" />
@@ -58,7 +61,7 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
       </Link>
       <div className="flex gap-1.5">
         {p.company.verified && <img loading="lazy" src="/img/catico4.png" alt={c.verified} title={c.verified} className="h-6 w-6" />}
-        <img loading="lazy" src="/img/catico1.svg" alt={c.safeDeal} title={c.safeDeal} className="h-6 w-6" />
+        {SAFE_DEAL_LIVE && <img loading="lazy" src="/img/catico1.svg" alt={c.safeDeal} title={c.safeDeal} className="h-6 w-6" />}
         <img loading="lazy" src="/img/catico2.svg" alt={c.delivery} title={c.delivery} className="h-6 w-6" />
         {p.certificates.length > 0 && <img loading="lazy" src="/img/catico3.svg" alt={c.certified} title={c.certified} className="h-6 w-6" />}
       </div>
@@ -79,18 +82,18 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
             <LotLine p={p} lot={lot.l} e={lot.e} duty={lot.duty} sheet={lot.sheet} lang={lang} dict={dict} />
           ) : (
             <Suspense fallback={null}>
-              <LandedLine p={p} price={applyPromo(Number(best.price), p)} incoterm={best.incoterm} lang={lang} dict={dict} to={to} />
+              <LandedLine p={p} price={applyPromo(Number(first.price), p)} incoterm={first.incoterm} lang={lang} dict={dict} to={to} />
             </Suspense>
           )}
           {tiers.length > 1 && (
-            <div className="pointer-events-none absolute bottom-full start-0 z-10 mb-2 hidden w-full border border-line bg-white p-3 shadow-lg group-hover:block">
+            <details className="mt-2 text-xs" data-testid="tiers">
+              <summary className="cursor-pointer text-brand hover:underline">{dict.launch.tiers}</summary>
               {tiers.map((x) => (
-                <div key={x.id} className="mb-2 last:mb-0">
-                  <div className="font-bold">{formatMoney(applyPromo(Number(x.price), p), p.currency, lang)} <span className="text-xs font-normal text-muted">/ {unitLabel(p.unit, dict)}</span></div>
-                  <div className="text-[11px] text-muted">{fromQty(x.minQty)} · {x.incoterm}</div>
+                <div key={x.id} className="mt-1.5">
+                  <b>{formatMoney(applyPromo(Number(x.price), p), p.currency, lang)}</b> <span className="text-muted">/ {unitLabel(p.unit, dict)} · {fromQty(x.minQty)} · {x.incoterm}</span>
                 </div>
               ))}
-            </div>
+            </details>
           )}
         </div>
       )}

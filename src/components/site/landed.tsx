@@ -9,6 +9,7 @@ import { costContext, productSheet } from "@/lib/landed-cost-server";
 import { CostSheetView } from "@/components/site/cost-sheet";
 import { isDutyLine, type Sheet } from "@/lib/landed-cost";
 import { getRateCard } from "@/lib/rate-card";
+import { SAFE_DEAL_LIVE } from "@/config/payments";
 import { setDestination } from "@/app/actions/destination";
 import { AutoSubmitSelect } from "@/components/auto-submit-select";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -79,7 +80,7 @@ export async function LandedLine({ p, price, incoterm, lang, dict, to }: { p: Pr
     <div className="mt-1.5 border-t border-dashed border-line pt-1.5 text-xs" data-testid="landed">
       <div className="text-muted">{l.withDelivery.replace("{city}", cityName(e.city, lang))}</div>
       <div>
-        <b className="text-[15px] text-emerald-700">{formatMoney(unitTotal, p.currency, lang)}</b> <span className="text-muted">/ {p.unit}</span>
+        <b className="text-[15px] text-emerald-700">{formatMoney(unitTotal, p.currency, lang)}</b> <span className="text-muted">/ {unitLabel(p.unit, dict)}</span>
         <span className="ms-1.5 text-muted">· {l.days.replace("{n}", String(e.days))}</span>
       </div>
       {sheet && <div className="text-[11px] text-muted" data-testid="landed-allin">{dict.costs.allIn.replace("{term}", sheet.incoterm)}</div>}
@@ -147,7 +148,7 @@ export async function LandedBox({ p, price, incoterm, moq, lang, dict, want, sel
   const e = dest ? await landedEstimate(p, undefined, lot?.qty) : null;
   const duty = dest ? await getDuty(dest.country, p.originCountry, p.hsCode) : null;
   const ctx = e ? await deliveryContext() : null;
-  const payment = pay && PAY_METHODS.includes(pay) ? pay : "SAFE_DEAL";
+  const payment = pay && PAY_METHODS.includes(pay) ? pay : PAY_METHODS[0];
   const sheet = e && ctx ? productSheet(p, { goods: lot ? lot.goods : price * e.lot.qty, incoterm: lot?.incoterm ?? incoterm, e, duty, rates: ctx.rates, cc: await costContext(), supply: lot?.supply ?? supplyFor(p, e.lot.qty), payment, inspection: insp }) : null;
   const from = shipFromCity(p);
   const kg = unitKg(p.unit, p.unitWeightKg);
@@ -155,37 +156,41 @@ export async function LandedBox({ p, price, incoterm, moq, lang, dict, want, sel
   const compare = from ? `/${lang}/freight?from=${from.id}${dest ? `&to=${dest.id}` : ""}&w=${tonnes}` : null;
   return (
     <div className="border border-emerald-600/40 bg-emerald-50/50 px-4 py-3 text-sm" data-testid="landed-box">
-      <form action={setDestination} className="flex flex-wrap items-center gap-2">
+      {/* One form for the city, the quantity and the terms: changing any of them keeps the others. */}
+      <form action={setDestination}>
         <input type="hidden" name="lang" value={lang} />
-        <span className="font-medium">🚚 {l.deliverTo}</span>
-        <AutoSubmitSelect name="city" defaultValue={dest?.id ?? ""} aria-label={l.deliverTo} className="border border-blue-300 bg-white px-2 py-1" data-testid="landed-city">
-          <option value="">{l.chooseCity}</option>
-          <CityOptions lang={lang} selected={dest} />
-        </AutoSubmitSelect>
-        <noscript><button className="underline">OK</button></noscript>
+        {self && <input type="hidden" name="self" value={self} />}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-medium">🚚 {l.deliverTo}</span>
+          <AutoSubmitSelect key={dest?.id ?? ""} name="city" defaultValue={dest?.id ?? ""} aria-label={l.deliverTo} className="border border-blue-300 bg-white px-2 py-1" data-testid="landed-city">
+            <option value="">{l.chooseCity}</option>
+            <CityOptions lang={lang} selected={dest} />
+          </AutoSubmitSelect>
+          <noscript><button className="underline">OK</button></noscript>
+        </div>
+        {self && (
+          <div className="mt-3 flex flex-wrap items-center gap-2" data-testid="lot-form">
+            <span className="font-medium">{dict.lot.qty}</span>
+            <QtyFields want={want ?? null} unit={p.unit} dict={dict} />
+            <select name="pay" defaultValue={payment} aria-label={dict.costs.payment} className="border border-blue-300 bg-white px-2 py-1" data-testid="sheet-pay">
+              {PAY_METHODS.map((m) => <option key={m} value={m}>{dict.costs.payMethods[m as keyof typeof dict.costs.payMethods]}</option>)}
+            </select>
+            <label className="flex items-center gap-1 text-xs"><input type="checkbox" name="insp" value="1" defaultChecked={insp} className="accent-[#364F9D]" data-testid="sheet-insp" /> {dict.costs.withInspection}</label>
+            <button className="border border-brand px-3 py-1 text-brand hover:bg-brand hover:text-white">{dict.lot.recalc}</button>
+          </div>
+        )}
       </form>
       <ShipFrom p={p} lang={lang} dict={dict} className="mt-2" />
-      {self && (
-        <form action={self} className="mt-3 flex flex-wrap items-center gap-2" data-testid="lot-form">
-          <span className="font-medium">{dict.lot.qty}</span>
-          <QtyFields want={want ?? null} unit={p.unit} dict={dict} />
-          <select name="pay" defaultValue={payment} aria-label={dict.costs.payment} className="border border-blue-300 bg-white px-2 py-1" data-testid="sheet-pay">
-            {PAY_METHODS.map((m) => <option key={m} value={m}>{dict.costs.payMethods[m as keyof typeof dict.costs.payMethods]}</option>)}
-          </select>
-          <label className="flex items-center gap-1 text-xs"><input type="checkbox" name="insp" value="1" defaultChecked={insp} className="accent-[#364F9D]" data-testid="sheet-insp" /> {dict.costs.withInspection}</label>
-          <button className="border border-brand px-3 py-1 text-brand hover:bg-brand hover:text-white">{dict.lot.recalc}</button>
-        </form>
-      )}
       {want && !lot && <p className="mt-2 text-xs text-amber-700" data-testid="lot-noconv">{dict.lot.noConvert.replace("{unit}", unitLabel(want.unit === "auto" ? p.unit : want.unit, dict))}</p>}
       {lot && <LotLine p={p} lot={lot} e={e} duty={duty} sheet={sheet} lang={lang} dict={dict} big />}
       {!dest && <p className="mt-2 text-xs text-muted">{l.chooseHint}</p>}
       {dest && !e && <p className="mt-2 text-xs text-muted">{l.onRequest.replace("{city}", cityName(dest, lang))}</p>}
       {e && !lot && (
         <dl className="mt-3 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1">
-          <dt className="text-muted">{l.atProducer} ({incoterm})</dt><dd className="text-end">{formatMoney(price, p.currency, lang)} / {p.unit}</dd>
+          <dt className="text-muted">{l.atProducer} ({incoterm})</dt><dd className="text-end">{formatMoney(price, p.currency, lang)} / {unitLabel(p.unit, dict)}</dd>
           <dt className="text-muted">{l.delivery} · {modeLabel(e, dict)} · {l.km.replace("{n}", String(e.distance))}</dt><dd className="text-end">+ {formatMoney(e.perUnit, p.currency, lang)}</dd>
           <dt className="font-medium">{l.withDelivery.replace("{city}", cityName(e.city, lang))}</dt>
-          <dd className="text-end text-lg font-bold text-emerald-700" data-testid="landed-price">{formatMoney(price + e.perUnit, p.currency, lang)} / {p.unit}</dd>
+          <dd className="text-end text-lg font-bold text-emerald-700" data-testid="landed-price">{formatMoney(price + e.perUnit, p.currency, lang)} / {unitLabel(p.unit, dict)}</dd>
           <dd className="col-span-2 -mt-1 text-end text-xs"><InDisplay amount={price + e.perUnit} currency={p.currency} lang={lang} dict={dict} /></dd>
           {duty && <dd className="col-span-2 text-xs"><DutyRows duty={duty} value={price + e.perUnit} goods={price} currency={p.currency} lang={lang} dict={dict} /></dd>}
           <dt className="text-muted">{l.transit}</dt><dd className="text-end" data-testid="landed-days">{l.days.replace("{n}", String(e.days))}</dd>
@@ -202,7 +207,7 @@ export async function LandedBox({ p, price, incoterm, moq, lang, dict, want, sel
 }
 
 /** Payment methods the buyer can price on the product page. */
-const PAY_METHODS = ["SAFE_DEAL", "BANK_TRANSFER", "LC", "COLLECTION", "DEFERRED"];
+const PAY_METHODS = [...(SAFE_DEAL_LIVE ? ["SAFE_DEAL"] : []), "BANK_TRANSFER", "LC", "COLLECTION", "DEFERRED"];
 
 const fmtN = (v: number, lang: Locale, max = 2) => new Intl.NumberFormat(lang, { maximumFractionDigits: max }).format(v);
 const rub = (v: number, lang: Locale) => formatMoney(Math.round(v), "RUB", lang);
@@ -343,7 +348,7 @@ export function LotLine({ p, lot, e, duty, sheet, lang, dict, big = false }: { p
       ) : (
         <div className="text-muted">{x.noDelivery}</div>
       )}
-      <div className={`${row} font-semibold`}><span>{x.total}</span><b className={`${big ? "text-lg" : "text-[15px]"} text-emerald-700`} data-testid="lot-total">{formatMoney(total, p.currency, lang)}</b></div>
+      <div className={`${row} font-semibold`}><span>{e ? x.total : dict.launch.goodsOnly}</span><b className={`${big ? "text-lg" : "text-[15px]"} text-emerald-700`} data-testid="lot-total">{formatMoney(total, p.currency, lang)}</b></div>
       {duty && e && <DutyRows duty={duty} value={total} goods={lot.goods} sheet={sheet} currency={p.currency} lang={lang} dict={dict} big={big} />}
       {sheet && other > 0.005 && <div className={row} data-testid="lot-other"><span className="text-muted">{dict.costs.otherShort}</span><span>+ {formatMoney(other, p.currency, lang)}</span></div>}
       {sheet && <div className={`${row} font-semibold`}><span>{dict.costs.total}</span><b className={`${big ? "text-lg" : "text-[15px]"} text-emerald-800`} data-testid="lot-full">{formatMoney(sheet.total, p.currency, lang)}</b></div>}

@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { CrmActivityKind, CrmStage } from "@prisma/client";
 import { db } from "@/lib/db";
+import { LEGAL_EDITION } from "@/config/legal";
 import { createSession, getCurrentUser, hashPassword } from "@/lib/auth";
 import { countryCodes } from "@/lib/countries";
 import { hasLocale } from "@/lib/i18n";
@@ -169,7 +170,7 @@ export async function acceptInvite(_prev: AcceptState, fd: FormData): Promise<Ac
   if (!parsed.success) return { error: "invalid" };
   if (await db.user.findUnique({ where: { email: inv.email } })) return { error: "emailTaken" };
   const user = await db.$transaction(async (tx) => {
-    const u = await tx.user.create({ data: { email: inv.email, name: parsed.data.name, passwordHash: await hashPassword(parsed.data.password), locale: lang } });
+    const u = await tx.user.create({ data: { email: inv.email, name: parsed.data.name, passwordHash: await hashPassword(parsed.data.password), locale: lang, termsVersion: LEGAL_EDITION, termsAcceptedAt: new Date() } });
     await tx.membership.create({ data: { userId: u.id, companyId: inv.companyId, role: inv.role } });
     await tx.invitation.update({ where: { id: inv.id }, data: { acceptedAt: new Date() } });
     return u;
