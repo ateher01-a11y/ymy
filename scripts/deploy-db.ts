@@ -11,6 +11,7 @@ import { applyStatbaseSnapshot } from "../prisma/trade-stats";
 import { refreshFx } from "../src/lib/fx-refresh";
 import { refreshCrypto, seedStablecoins } from "../src/lib/crypto-rates";
 import { loadDueTariffs } from "../src/lib/wits";
+import { loadDueMeasures } from "../src/lib/tariff-live";
 import { applyPinkSnapshot, refreshPinkSheet } from "../src/lib/pink-sheet";
 import { applyDemoWorldPrices } from "../prisma/world-prices";
 import { applyEntitySlugs, applyReadableSlugs } from "../prisma/readable-slugs";
@@ -67,6 +68,9 @@ async function main() {
   // Import tariffs (WITS): every missing territory, within 20 minutes of the build; the daily cron refreshes and finishes the rest.
   const tariffs = await loadDueTariffs(db, Infinity, {}, 20 * 60_000).catch((e) => [{ error: String(e) }]);
   console.log("Import tariffs:", JSON.stringify(tariffs));
+  // Official EU, UK and US tariffs for the products' HS codes (anti-dumping, additional duties, preferences); the daily cron finishes the rest.
+  const measures = await loadDueMeasures(db, 5 * 60_000).catch((e) => ({ error: String(e) }));
+  console.log("Official tariffs:", JSON.stringify(measures));
   const admins = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(/[,\s]+/).filter(Boolean);
   if (admins.length) {
     const r = await db.user.updateMany({ where: { email: { in: admins } }, data: { isAdmin: true } });

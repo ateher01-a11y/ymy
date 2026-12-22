@@ -10,6 +10,7 @@ import { AdminRates } from "@/components/admin-rates";
 import { AdminChats } from "@/components/admin-chats";
 import { AdminStats } from "@/components/admin-stats";
 import { AdminCurrencies } from "@/components/admin-currencies";
+import { AdminPartners } from "@/components/partner-rates";
 import { AdminFinance } from "@/components/admin-finance";
 import { AdminProducers } from "@/components/admin-producers";
 import { AdminManagers } from "@/components/admin-managers";
@@ -19,7 +20,7 @@ import { FLOW } from "@/lib/deal";
 import { getDictionary, hasLocale, t as tr, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
 
-const TABS = ["overview", "managers", "producers", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "chats", "inquiries", "rates", "stats", "currencies", "finance"] as const;
+const TABS = ["overview", "managers", "producers", "verifications", "companies", "products", "disputes", "reviews", "posts", "faq", "chats", "inquiries", "rates", "partners", "stats", "currencies", "finance"] as const;
 type Tab = (typeof TABS)[number];
 
 export const maxDuration = 300;
@@ -181,10 +182,11 @@ async function Admin({ lang, dict, searchParams }: { lang: Locale; dict: Diction
       {tab === "chats" && <AdminChats lang={lang} dict={dict} chatId={typeof sp.chat === "string" ? sp.chat : undefined} done={typeof sp.done === "string" ? sp.done : undefined} tgResult={typeof sp.tg === "string" ? sp.tg.slice(0, 200) : undefined} limitsSaved={sp.limits === "1"} />}
       {tab === "inquiries" && <AdminInquiries lang={lang} dict={dict} />}
       {tab === "currencies" && <AdminCurrencies lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} crypto={typeof sp.crypto === "string" ? sp.crypto : undefined} />}
-      {tab === "stats" && <AdminStats lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} tariffs={typeof sp.tariffs === "string" ? sp.tariffs : undefined} world={typeof sp.world === "string" ? sp.world : undefined} />}
+      {tab === "stats" && <AdminStats lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} tariffs={typeof sp.tariffs === "string" ? sp.tariffs : undefined} measures={typeof sp.measures === "string" ? sp.measures.slice(0, 500) : undefined} world={typeof sp.world === "string" ? sp.world : undefined} />}
       {tab === "finance" && <AdminFinance lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
       {tab === "producers" && <AdminProducers lang={lang} dict={dict} sp={sp} />}
       {tab === "managers" && <AdminManagers lang={lang} sp={sp} />}
+      {tab === "partners" && <AdminPartners lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done.slice(0, 300) : undefined} />}
       {tab === "rates" && <AdminRates lang={lang} dict={dict} done={typeof sp.done === "string" ? sp.done : undefined} />}
     </div>
   );

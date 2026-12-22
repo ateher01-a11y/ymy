@@ -176,6 +176,7 @@ model Company {
   updatedAt        DateTime @updatedAt
 
   members          Membership[]
+  partnerRates     PartnerRate[]
   products         Product[]
   rfqs             Rfq[]                 @relation("RfqBuyer")
   bids             Bid[]
@@ -1090,6 +1091,45 @@ model TariffImport {
   fetchedAt DateTime @default(now())
 }
 
+/// Official import tariff measures of a customs territory for one HS code (4 or 6 digits), refreshed weekly: MFN duty,
+/// preferences by origin, anti-dumping, countervailing, additional and over-quota duties, bans. Sources: EU and UK
+/// Trade Tariff API, USITC HTS, or a CSV uploaded by the operator (territory EAEU). `leaves`: src/lib/tariff-live.ts.
+model TariffMeasure {
+  territory String // EU | GB | US | EAEU
+  hs        String
+  source    String // XI | UK | USITC | CSV
+  status    String // OK | NODATA | ERROR
+  leaves    Json     @default("[]")
+  fetchedAt DateTime @default(now())
+
+  @@id([territory, hs])
+}
+
+/// Price of a partner's service (customs broker, port, certification, insurance…). Approved rates replace the
+/// portal's estimates in the cost sheet, with the partner's name next to the amount.
+model PartnerRate {
+  id          String    @id @default(cuid())
+  companyId   String?
+  company     Company?  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  partnerName String? // price list entered by the operator for a partner without an account
+  kind        String // src/lib/partner-rates.ts PARTNER_KINDS
+  country     String // where the service is given
+  cityId      String? // src/lib/geo.ts city; empty = the whole country
+  hsPrefix    String?
+  unit        String // SHIPMENT | TON | TEU | TON_DAY | TEU_DAY | PCT
+  price       Decimal   @db.Decimal(18, 4)
+  minPrice    Decimal?  @db.Decimal(18, 2)
+  currency    String
+  validUntil  DateTime?
+  note        String?
+  status      String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status, country])
+  @@index([companyId])
+}
+
 /// Monthly world benchmark price of a commodity (World Bank Pink Sheet: prices from the main exchanges and markets), US dollars per the benchmark's unit.
 model CommodityPrice {
   code  String
@@ -1617,7 +1657,7 @@ model ManagedAccount {
 
 // One message in the company's history, on any channel.
 model ManagerMessage {
-  id         String         @id @default(cuid())
+  id         String   @id @default(cuid())
   accountId  String
   channel    String // email | site | telegram | note | system
   direction  String // in | out | internal
@@ -1625,11 +1665,11 @@ model ManagerMessage {
   subject    String?
   text       String
   // sent | draft (waits for the operator in draft mode) | failed | skipped (channel not set up)
-  status     String         @default("sent")
+  status     String   @default("sent")
   // E-mail Message-ID / provider id, to match replies and drop duplicates.
   externalId String?
   costUsd    Float?
-  createdAt  DateTime       @default(now())
+  createdAt  DateTime @default(now())
 
   account ManagedAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
 
