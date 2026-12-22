@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile";
 import { RefNav } from "@/components/site/ref-nav";
+import { JsonLd } from "@/components/site/json-ld";
+import { hsCodeLd } from "@/lib/structured-data";
 import { hsChapterName } from "@/data/hs-chapters";
 import { db, visibleProductSql } from "@/lib/db";
 import { getDuty } from "@/lib/duties-server";
@@ -46,6 +48,7 @@ async function HsCodePageBody({ params }: PageProps<"/[lang]/hs/[code]">) {
   return (
     <div className="space-y-8">
       <RefNav lang={lang} dict={dict} trail={[{ href: "/hs", label: r.hsTitle }, ...(c.length > 2 ? [{ href: `/hs/${c.slice(0, 2)}`, label: c.slice(0, 2) }] : []), { label: c }]} />
+      <JsonLd data={hsCodeLd(c, lang, name, r.hsTitle)} />
       <div>
         <h1 className="text-2xl font-bold text-navy"><span className="font-mono">{c}</span> · {name}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{r.hsCodeIntro.replace("{code}", c).replace("{name}", name)}</p>

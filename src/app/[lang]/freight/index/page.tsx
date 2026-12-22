@@ -7,6 +7,7 @@ import { cityById, cityName } from "@/lib/geo";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatMoney } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
+import { PageLd } from "@/components/site/page-ld";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/freight/index">): Promise<Metadata> {
   const { lang } = await params;
@@ -22,6 +23,7 @@ export default async function FreightIndexPage({ params }: PageProps<"/[lang]/fr
   const t = dict.bx.index;
   return (
     <div className="space-y-6">
+      <PageLd lang={lang} dict={dict} path="/freight/index" name={t.title} description={t.intro} parents={[{ path: "/freight", name: dict.bx.index.freight }]} />
       <nav className="text-sm text-muted"><Link href={`/${lang}/freight`} className="hover:underline">{dict.bx.index.freight}</Link> / {t.title}</nav>
       <div>
         <h1 className="text-2xl font-bold text-navy">{t.title}</h1>

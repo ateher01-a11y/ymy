@@ -9,6 +9,7 @@ import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i1
 import { formatMoney } from "@/lib/money";
 import { getRates } from "@/lib/queries";
 import { pageMeta } from "@/lib/seo";
+import { PageLd } from "@/components/site/page-ld";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/finance">) {
   const { lang } = await params;
@@ -25,6 +26,7 @@ export default async function FinancePage({ params, searchParams }: PageProps<"/
   const f = dict.bx.finance;
   return (
     <div className="space-y-8">
+      <PageLd lang={lang} dict={dict} path="/finance" name={f.title} description={f.intro} />
       <header>
         <h1 className="text-[30px] leading-tight text-black">{f.title}</h1>
         <p className="mt-2 max-w-3xl text-muted">{f.intro}</p>

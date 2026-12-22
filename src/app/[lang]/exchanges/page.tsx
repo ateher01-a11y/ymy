@@ -8,6 +8,7 @@ import { getWorldStats } from "@/lib/commodities-server";
 import { benchName, monthLabel, pct } from "@/components/site/world-price";
 import { PageTitle, flag } from "@/components/site/blocks";
 import { sectionMeta } from "@/lib/seo";
+import { PageLd } from "@/components/site/page-ld";
 
 export const generateMetadata = sectionMeta("/exchanges", (d) => d.seo.exchanges);
 
@@ -21,6 +22,7 @@ export default async function ExchangesPage({ params }: PageProps<"/[lang]/excha
   const d = dict.world.page;
   return (
     <div>
+      <PageLd lang={lang} dict={dict} path="/exchanges" name={d.title} description={d.intro} />
       <PageTitle>{d.title}</PageTitle>
       <p className="-mt-4 mb-8 max-w-3xl text-muted">{d.intro}</p>
       <Suspense fallback={<div className="h-96" />}>

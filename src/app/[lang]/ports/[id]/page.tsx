@@ -9,6 +9,8 @@ import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { PORTS, tripsThrough } from "@/lib/reference";
 import { pageMeta } from "@/lib/seo";
 import { osmEmbed } from "@/lib/tracking";
+import { JsonLd } from "@/components/site/json-ld";
+import { portLd } from "@/lib/structured-data";
 
 const portOf = (id: string) => { const c = cityById(id); return c?.port ? c : null; };
 
@@ -40,6 +42,7 @@ async function PortPageBody({ params }: PageProps<"/[lang]/ports/[id]">) {
   return (
     <div className="space-y-6">
       <RefNav lang={lang} dict={dict} trail={[{ href: "/ports", label: r.portsTitle }, { label: name }]} />
+      <JsonLd data={portLd(p, lang, r.portTitle.replace("{name}", name))} />
       <div>
         <h1 className="text-2xl font-bold text-navy">⚓ {r.portTitle.replace("{name}", name)}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{r.portIntro.replace("{name}", name).replace("{country}", countryName(p.country, lang))}</p>

@@ -7,6 +7,7 @@ import { getDictionary, hasLocale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
 import { PORTS } from "@/lib/reference";
 import { pageMeta } from "@/lib/seo";
+import { ListLd } from "@/components/site/page-ld";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ports">): Promise<Metadata> {
   const { lang } = await params;
@@ -26,6 +27,7 @@ export default async function PortsPage({ params }: PageProps<"/[lang]/ports">) 
   return (
     <div className="space-y-6">
       <RefNav lang={lang} dict={dict} trail={[{ label: r.portsTitle }]} />
+      <ListLd lang={lang} name={r.portsTitle} items={countries.flatMap((c) => by.get(c)!.map((p) => ({ path: `/ports/${p.id}`, name: cityName(p, lang) })))} />
       <div>
         <h1 className="text-2xl font-bold text-navy">{r.portsTitle}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{r.portsIntro}</p>

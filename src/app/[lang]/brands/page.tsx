@@ -5,6 +5,7 @@ import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i1
 import { getBrands } from "@/lib/queries";
 import { EmptyNote, NameTile, PageTitle } from "@/components/site/blocks";
 import { sectionMeta } from "@/lib/seo";
+import { ListLd, PageLd } from "@/components/site/page-ld";
 
 export const generateMetadata = sectionMeta("/brands", (d) => d.seo.brands);
 
@@ -14,6 +15,7 @@ export default async function Brands({ params }: PageProps<"/[lang]/brands">) {
   const dict = await getDictionary(lang);
   return (
     <div>
+      <PageLd lang={lang} dict={dict} path="/brands" name={dict.site.brandsTitle} type="CollectionPage" />
       <PageTitle>{dict.site.brandsTitle}</PageTitle>
       <Suspense fallback={<div className="h-40" />}><List lang={lang} dict={dict} /></Suspense>
     </div>
@@ -25,6 +27,7 @@ async function List({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   if (!brands.length) return <EmptyNote dict={dict} invite={lang} />;
   return (
     <div className="flex flex-wrap gap-3">
+      <ListLd lang={lang} name={dict.site.brandsTitle} items={brands.map((b) => ({ path: `/brands/${slugBase(b.name)}`, name: b.name }))} />
       {brands.map((b) => (
         <NameTile key={b.name} href={`/${lang}/brands/${slugBase(b.name)}`} name={b.name} logoUrl={b.logoUrl} lang={lang} sub={`${b.count} ${dict.site.productsCount}`} />
       ))}

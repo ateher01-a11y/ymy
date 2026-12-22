@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { classifyRef, normRef } from "@/lib/tracking";
+import { PageLd } from "@/components/site/page-ld";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/track">) {
   const { lang } = await params;
@@ -39,6 +40,7 @@ async function TrackPageBody({ params, searchParams }: PageProps<"/[lang]/track"
   const kind = ref ? classifyRef(ref) : null;
   return (
     <div className="space-y-6">
+      <PageLd lang={lang} dict={dict} path="/track" name={x.title} description={x.intro} />
       <h1 className="text-[30px] leading-tight text-black">{x.title}</h1>
       <p className="max-w-3xl text-sm text-muted">{x.intro}</p>
       <form className="flex max-w-2xl gap-2" action={`/${lang}/track`}>

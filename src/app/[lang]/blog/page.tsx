@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
 import { countPosts, getPosts } from "@/lib/content";
 import { PostCard } from "@/components/site/post-card";
 import { EmptyNote, PageTitle } from "@/components/site/blocks";
-import { listMeta } from "@/lib/seo";
+import { listMeta, pagedPath } from "@/lib/seo";
+import { ListLd, PageLd } from "@/components/site/page-ld";
 
 export const generateMetadata = listMeta("/blog", (d) => d.seo.blog);
 
@@ -48,6 +49,8 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
   );
   return (
     <>
+      <PageLd lang={lang} dict={dict} path={pagedPath("/blog", sp.page)} name={c.blog} type="CollectionPage" />
+      {!kind && !topic && <ListLd lang={lang} name={c.blog} items={posts.map((p) => ({ path: `/blog/${p.slug}`, name: t(p.title, lang) }))} />}
       <div className="mb-8 flex flex-wrap gap-2">
         {tab(qs({}), !kind && !topic, c.all)}
         {TOPICS.map((x) => tab(qs({ topic: x }), topic === x, (c.topics as Record<string, string>)[x]))}

@@ -10,6 +10,7 @@ import { answerRequest } from "@/lib/agent/tools";
 import { addToCart } from "@/app/actions/cart";
 import { PageTitle, flag } from "@/components/site/blocks";
 import { VerifiedBadge } from "@/components/cards";
+import { PageLd } from "@/components/site/page-ld";
 
 export const generateMetadata = sectionMeta("/assistant", (d) => d.seo.assistant);
 
@@ -22,6 +23,7 @@ export default async function AssistantPage({ params, searchParams }: PageProps<
   return (
     <div className="space-y-8">
       <div>
+        <PageLd lang={lang} dict={dict} path="/assistant" name={a.title} description={a.lead} />
         <PageTitle>✨ {a.title}</PageTitle>
         <p className="max-w-3xl text-slate-700">{a.lead}</p>
       </div>
