@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { addWebhook, createApiKey, importFeed } from "@/app/actions/integrations";
 import type { Dictionary } from "@/lib/i18n";
+import { type CategoryOption, CategoryPicker } from "@/components/category-picker";
 
 const input = "mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm";
 const button = "rounded-md bg-blue-700 px-4 py-2 font-semibold text-white disabled:opacity-60";
@@ -52,10 +53,11 @@ export function WebhookForm({ lang, t, events }: { lang: string; t: T; events: r
 
 const UNITS = ["pcs", "t", "kg", "m", "m2", "m3", "l", "set", "pallet", "TEU"];
 
-export function ImportForm({ lang, t, categories = [], countries = [], defaultOrigin = "", unitLabels = {} }: {
+export function ImportForm({ lang, t, categories = [], picker = { ph: "", none: "" }, countries = [], defaultOrigin = "", unitLabels = {} }: {
   lang: string; t: T;
   unitLabels?: Record<string, string>;
-  categories?: { id: string; name: string }[];
+  categories?: CategoryOption[];
+  picker?: { ph: string; none: string };
   countries?: { code: string; name: string }[];
   defaultOrigin?: string;
 }) {
@@ -76,10 +78,7 @@ export function ImportForm({ lang, t, categories = [], countries = [], defaultOr
         <fieldset className="grid gap-3 rounded border border-slate-200 p-3 sm:grid-cols-3">
           <legend className="px-1 text-xs text-slate-500">{t.newItemsDefaults}</legend>
           <label className="block">{t.defaultCategory}
-            <select name="defaultCategoryId" defaultValue="" className={input}>
-              <option value="">—</option>
-              {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
+            <CategoryPicker name="defaultCategoryId" options={categories} placeholder={picker.ph} empty={picker.none} className={input} />
           </label>
           <label className="block">{t.defaultOrigin}
             <select name="defaultOrigin" defaultValue={defaultOrigin} className={input}>

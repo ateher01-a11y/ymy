@@ -1,0 +1,120 @@
+# agro|🌾
+## Зерновые культуры|Cereal grains|谷物|Getreide|Cereales|Cereali|Céréales|Tahıllar|الحبوب|Cereais
+100199||Пшеница мягкая|Milling and feed wheat|软质小麦|Weichweizen|Trigo blando|Grano tenero|Blé tendre|Yumuşak buğday|قمح لين|Trigo mole
+100119||Пшеница твёрдая (дурум)|Durum wheat|硬粒小麦|Hartweizen|Trigo duro|Grano duro|Blé dur|Durum buğdayı|قمح صلب|Trigo duro
+1003||Ячмень|Barley|大麦|Gerste|Cebada|Orzo|Orge|Arpa|شعير|Cevada
+1005||Кукуруза|Corn (maize)|玉米|Mais|Maíz|Mais|Maïs|Mısır|ذرة|Milho
+1002||Рожь|Rye|黑麦|Roggen|Centeno|Segale|Seigle|Çavdar|جاودار|Centeio
+1004||Овёс|Oats|燕麦|Hafer|Avena|Avena|Avoine|Yulaf|شوفان|Aveia
+100810||Гречиха|Buckwheat|荞麦|Buchweizen|Trigo sarraceno|Grano saraceno|Sarrasin|Karabuğday|حنطة سوداء|Trigo-sarraceno
+100829||Просо|Millet|黍子|Hirse|Mijo|Miglio|Millet|Darı|دخن|Milhete
+1007||Сорго|Sorghum|高粱|Sorghum|Sorgo|Sorgo|Sorgho|Sorgum|ذرة رفيعة|Sorgo
+100610||Рис-сырец (падди)|Paddy rice|稻谷|Rohreis (Paddy)|Arroz con cáscara|Risone|Riz paddy|Çeltik|أرز شعير|Arroz em casca
+100860||Тритикале|Triticale|小黑麦|Triticale|Triticale|Triticale|Triticale|Tritikale|تريتيكال|Triticale
+100850||Киноа|Quinoa|藜麦|Quinoa|Quinua|Quinoa|Quinoa|Kinoa|كينوا|Quinoa
+## Крупы и хлопья|Groats and flakes|谷物米及片|Grützen und Flocken|Granos mondados y copos|Cereali decorticati e fiocchi|Gruaux et flocons|Kırılmış tahıllar ve ezmeler|الجريش والرقائق|Grãos descascados e flocos
+110429||Крупа гречневая|Buckwheat groats|荞麦米|Buchweizengrütze|Trigo sarraceno mondado|Grano saraceno decorticato|Gruau de sarrasin|Karabuğday içi|حنطة سوداء مقشورة|Trigo-sarraceno descascado
+100630||Рис шлифованный|Milled rice|精米|Geschliffener Reis|Arroz blanqueado|Riso lavorato|Riz blanchi|Beyaz pirinç|أرز مبيض|Arroz beneficiado
+100620||Рис бурый (шелушёный)|Brown rice|糙米|Naturreis|Arroz integral|Riso integrale|Riz brun|Esmer pirinç|أرز بني|Arroz integral
+110429||Пшено шлифованное|Hulled millet|小米|Geschälte Hirse|Mijo descascarado|Miglio decorticato|Millet décortiqué|Kabuksuz darı|دخن مقشور|Painço descascado
+110311||Крупа манная|Semolina|粗粒小麦粉|Weizengrieß|Sémola de trigo|Semolino|Semoule de blé|İrmik|سميد|Sêmola de trigo
+110313||Крупа кукурузная|Corn grits|玉米糁|Maisgrieß|Sémola de maíz|Semola di mais|Semoule de maïs|Mısır irmiği|جريش الذرة|Sêmola de milho
+1104||Крупа перловая и ячневая|Pearl barley and barley grits|珍珠麦及大麦碎|Perlgraupen und Gerstengrütze|Cebada perlada y sémola de cebada|Orzo perlato e semola d'orzo|Orge perlé et gruau d'orge|İnci arpa ve arpa kırması|شعير لؤلؤي وجريش الشعير|Cevadinha e sêmola de cevada
+110412||Хлопья овсяные|Oat flakes|燕麦片|Haferflocken|Copos de avena|Fiocchi d'avena|Flocons d'avoine|Yulaf ezmesi|رقائق الشوفان|Flocos de aveia
+110422||Крупа овсяная|Oat groats|燕麦米|Hafergrütze|Avena mondada|Avena decorticata|Gruau d'avoine|Yulaf kırması|جريش الشوفان|Aveia descascada
+190430||Булгур|Bulgur|布格麦|Bulgur|Bulgur|Bulgur|Boulgour|Bulgur|برغل|Bulgur
+190240||Кускус|Couscous|古斯米|Couscous|Cuscús|Cuscus|Couscous|Kuskus|كسكس|Cuscuz
+110320||Комбикормовые гранулы из зерна|Cereal pellets|谷物颗粒|Getreidepellets|Pellets de cereales|Pellet di cereali|Pellets de céréales|Tahıl peleti|كريات الحبوب|Pellets de cereais
+## Бобовые культуры|Pulses|豆类|Hülsenfrüchte|Legumbres|Legumi secchi|Légumineuses|Bakliyat|البقوليات|Leguminosas
+071320||Нут|Chickpeas|鹰嘴豆|Kichererbsen|Garbanzos|Ceci|Pois chiches|Nohut|حمص|Grão-de-bico
+071310||Горох|Dry peas|干豌豆|Trockenerbsen|Guisantes secos|Piselli secchi|Pois secs|Kuru bezelye|بازلاء جافة|Ervilhas secas
+071340||Чечевица|Lentils|扁豆|Linsen|Lentejas|Lenticchie|Lentilles|Mercimek|عدس|Lentilhas
+071333||Фасоль|Kidney and white beans|芸豆|Bohnen|Alubias|Fagioli|Haricots secs|Kuru fasulye|فاصوليا جافة|Feijão
+071331||Маш|Mung beans|绿豆|Mungbohnen|Judía mungo|Fagioli mungo|Haricots mungo|Maş fasulyesi|ماش|Feijão-mungo
+071350||Бобы кормовые|Faba beans|蚕豆|Ackerbohnen|Habas|Fave|Féveroles|Bakla|فول|Favas
+1214||Люпин|Lupin|羽扇豆|Lupinen|Altramuz|Lupini|Lupin|Acı bakla (lupin)|ترمس|Tremoço
+## Масличные культуры|Oilseeds|油料作物|Ölsaaten|Semillas oleaginosas|Semi oleosi|Oléagineux|Yağlı tohumlar|البذور الزيتية|Oleaginosas
+120510||Рапс|Rapeseed (canola)|油菜籽|Raps|Colza|Colza|Colza|Kolza|بذور اللفت|Colza
+120190||Соя (соевые бобы)|Soybeans|大豆|Sojabohnen|Soja|Soia|Soja|Soya fasulyesi|فول الصويا|Soja
+120600||Подсолнечник|Sunflower seed|葵花籽|Sonnenblumenkerne|Semilla de girasol|Semi di girasole|Tournesol|Ayçiçeği tohumu|بذور دوار الشمس|Semente de girassol
+120400||Лён масличный|Linseed|亚麻籽|Leinsaat|Linaza|Semi di lino|Graines de lin|Keten tohumu|بذور الكتان|Linhaça
+120740||Кунжут|Sesame seed|芝麻|Sesam|Sésamo|Sesamo|Sésame|Susam|سمسم|Gergelim
+120750||Горчица (семена)|Mustard seed|芥菜籽|Senfsaat|Semilla de mostaza|Semi di senape|Graines de moutarde|Hardal tohumu|بذور الخردل|Semente de mostarda
+120760||Сафлор|Safflower seed|红花籽|Färberdistelsaat|Cártamo|Cartamo|Carthame|Aspir tohumu|بذور القرطم|Cártamo
+120242||Арахис|Groundnuts (peanuts)|花生|Erdnüsse|Cacahuetes|Arachidi|Arachides|Yer fıstığı|فول سوداني|Amendoim
+120729||Семена хлопчатника|Cotton seed|棉籽|Baumwollsaat|Semilla de algodón|Semi di cotone|Graines de coton|Pamuk tohumu|بذور القطن|Caroço de algodão
+120300||Копра|Copra|椰干|Kopra|Copra|Copra|Coprah|Kopra|جوز الهند المجفف|Copra
+120799||Рыжик, конопля и прочие масличные|Camelina, hemp and other oilseeds|亚麻荠、大麻籽等油籽|Leindotter, Hanf und andere Ölsaaten|Camelina, cáñamo y otras oleaginosas|Camelina, canapa e altri semi oleosi|Cameline, chanvre et autres oléagineux|Ketencik, kenevir ve diğer yağlı tohumlar|كاميلينا وقنب وبذور زيتية أخرى|Camelina, cânhamo e outras oleaginosas
+## Масла и жиры|Oils and fats|油脂|Öle und Fette|Aceites y grasas|Oli e grassi|Huiles et graisses|Yağlar|الزيوت والدهون|Óleos e gorduras
+151219||Масло подсолнечное|Sunflower oil|葵花籽油|Sonnenblumenöl|Aceite de girasol|Olio di girasole|Huile de tournesol|Ayçiçek yağı|زيت دوار الشمس|Óleo de girassol
+150710||Масло соевое|Soybean oil|豆油|Sojaöl|Aceite de soja|Olio di soia|Huile de soja|Soya yağı|زيت الصويا|Óleo de soja
+151411||Масло рапсовое|Rapeseed oil|菜籽油|Rapsöl|Aceite de colza|Olio di colza|Huile de colza|Kolza yağı|زيت اللفت|Óleo de colza
+1511||Масло пальмовое|Palm oil|棕榈油|Palmöl|Aceite de palma|Olio di palma|Huile de palme|Palm yağı|زيت النخيل|Óleo de palma
+1513||Масло кокосовое и пальмоядровое|Coconut and palm kernel oil|椰子油及棕榈仁油|Kokos- und Palmkernöl|Aceite de coco y de palmiste|Olio di cocco e di palmisti|Huiles de coco et de palmiste|Hindistan cevizi ve palm çekirdeği yağı|زيت جوز الهند ونواة النخيل|Óleo de coco e de palmiste
+1509||Масло оливковое|Olive oil|橄榄油|Olivenöl|Aceite de oliva|Olio d'oliva|Huile d'olive|Zeytinyağı|زيت الزيتون|Azeite de oliva
+151521||Масло кукурузное|Corn oil|玉米油|Maisöl|Aceite de maíz|Olio di mais|Huile de maïs|Mısır yağı|زيت الذرة|Óleo de milho
+151511||Масло льняное|Linseed oil|亚麻籽油|Leinöl|Aceite de linaza|Olio di lino|Huile de lin|Keten yağı|زيت الكتان|Óleo de linhaça
+151530||Масло касторовое|Castor oil|蓖麻油|Rizinusöl|Aceite de ricino|Olio di ricino|Huile de ricin|Hint yağı|زيت الخروع|Óleo de mamona
+1502||Жир животный технический|Tallow|动物油脂|Talg|Sebo|Sego|Suif|Donyağı|شحم حيواني|Sebo
+1504||Рыбий жир|Fish oil|鱼油|Fischöl|Aceite de pescado|Olio di pesce|Huile de poisson|Balık yağı|زيت السمك|Óleo de peixe
+1516||Жиры гидрогенизированные и спецжиры|Hydrogenated and specialty fats|氢化及专用油脂|Gehärtete und Spezialfette|Grasas hidrogenadas y especiales|Grassi idrogenati e speciali|Graisses hydrogénées et spéciales|Hidrojene ve özel yağlar|دهون مهدرجة ومتخصصة|Gorduras hidrogenadas e especiais
+## Корма и шроты|Feed and meals|饲料及饼粕|Futtermittel und Schrote|Piensos y harinas|Mangimi e farine|Aliments pour animaux et tourteaux|Yem ve küspeler|الأعلاف والكسب|Rações e farelos
+230400||Шрот соевый|Soybean meal|豆粕|Sojaschrot|Harina de soja|Farina di soia|Tourteau de soja|Soya küspesi|كسب الصويا|Farelo de soja
+230630||Шрот и жмых подсолнечный|Sunflower meal and cake|葵粕及葵饼|Sonnenblumenschrot und -kuchen|Harina y torta de girasol|Farina e panello di girasole|Tourteau de tournesol|Ayçiçeği küspesi|كسب دوار الشمس|Farelo e torta de girassol
+230641||Шрот и жмых рапсовый|Rapeseed meal and cake|菜粕及菜饼|Rapsschrot und -kuchen|Harina y torta de colza|Farina e panello di colza|Tourteau de colza|Kolza küspesi|كسب اللفت|Farelo e torta de colza
+230230||Отруби пшеничные|Wheat bran|麦麸|Weizenkleie|Salvado de trigo|Crusca di frumento|Son de blé|Buğday kepeği|نخالة القمح|Farelo de trigo
+230320||Жом свекловичный|Sugar beet pulp|甜菜粕|Rübenschnitzel|Pulpa de remolacha|Polpa di barbabietola|Pulpe de betterave|Şeker pancarı posası|لب الشمندر السكري|Polpa de beterraba
+230330||Барда и DDGS|DDGS|酒糟蛋白饲料(DDGS)|DDGS (Trockenschlempe)|DDGS|DDGS|Drêches (DDGS)|DDGS|حبوب التقطير المجففة (DDGS)|DDGS
+230310||Глютен кукурузный кормовой|Corn gluten feed|玉米蛋白饲料|Maiskleberfutter|Gluten feed de maíz|Glutine di mais per mangimi|Corn gluten feed|Mısır gluten yemi|علف جلوتين الذرة|Glúten de milho para ração
+230120||Мука рыбная|Fish meal|鱼粉|Fischmehl|Harina de pescado|Farina di pesce|Farine de poisson|Balık unu|مسحوق السمك|Farinha de peixe
+230110||Мука мясокостная|Meat and bone meal|肉骨粉|Fleischknochenmehl|Harina de carne y hueso|Farina di carne e ossa|Farine de viande et d'os|Et kemik unu|مسحوق اللحم والعظام|Farinha de carne e ossos
+230990||Комбикорма и премиксы|Compound feed and premixes|配合饲料及预混料|Mischfutter und Vormischungen|Piensos compuestos y premezclas|Mangimi composti e premiscele|Aliments composés et prémélanges|Karma yem ve premiksler|أعلاف مركبة وخلطات مسبقة|Rações compostas e pré-misturas
+121490||Сено, люцерна и грубые корма|Hay, alfalfa and forage|干草及苜蓿|Heu, Luzerne und Raufutter|Heno, alfalfa y forraje|Fieno, erba medica e foraggi|Foin, luzerne et fourrage|Kuru ot, yonca ve kaba yem|تبن وبرسيم وأعلاف خشنة|Feno, alfafa e forragem
+1703||Меласса|Molasses|糖蜜|Melasse|Melaza|Melassa|Mélasse|Melas|دبس السكر|Melaço
+## Овощи, фрукты, орехи|Vegetables, fruit and nuts|蔬菜、水果及坚果|Gemüse, Obst und Nüsse|Hortalizas, frutas y frutos secos|Ortaggi, frutta e frutta secca|Légumes, fruits et fruits à coque|Sebze, meyve ve kuruyemiş|الخضروات والفواكه والمكسرات|Legumes, frutas e nozes
+070190||Картофель|Potatoes|马铃薯|Kartoffeln|Patatas|Patate|Pommes de terre|Patates|بطاطس|Batatas
+070310||Лук репчатый|Onions|洋葱|Zwiebeln|Cebollas|Cipolle|Oignons|Soğan|بصل|Cebolas
+070320||Чеснок|Garlic|大蒜|Knoblauch|Ajo|Aglio|Ail|Sarımsak|ثوم|Alho
+070610||Морковь и свёкла|Carrots and beetroot|胡萝卜及甜菜根|Karotten und Rote Bete|Zanahorias y remolachas|Carote e barbabietole|Carottes et betteraves|Havuç ve pancar|جزر وشمندر|Cenouras e beterrabas
+070490||Капуста|Cabbage|卷心菜|Kohl|Repollo|Cavoli|Choux|Lahana|ملفوف|Repolho
+070200||Томаты|Tomatoes|番茄|Tomaten|Tomates|Pomodori|Tomates|Domates|طماطم|Tomates
+070700||Огурцы|Cucumbers|黄瓜|Gurken|Pepinos|Cetrioli|Concombres|Salatalık|خيار|Pepinos
+121291||Свёкла сахарная|Sugar beet|甜菜|Zuckerrüben|Remolacha azucarera|Barbabietola da zucchero|Betterave sucrière|Şeker pancarı|شمندر سكري|Beterraba sacarina
+0710||Овощи замороженные|Frozen vegetables|冷冻蔬菜|Tiefkühlgemüse|Verduras congeladas|Verdure surgelate|Légumes surgelés|Dondurulmuş sebze|خضروات مجمدة|Legumes congelados
+080810||Яблоки|Apples|苹果|Äpfel|Manzanas|Mele|Pommes|Elma|تفاح|Maçãs
+0805||Цитрусовые|Citrus fruit|柑橘类水果|Zitrusfrüchte|Cítricos|Agrumi|Agrumes|Narenciye|حمضيات|Citrinos
+0803||Бананы|Bananas|香蕉|Bananen|Plátanos|Banane|Bananes|Muz|موز|Bananas
+080610||Виноград|Grapes|葡萄|Weintrauben|Uvas|Uva|Raisins|Üzüm|عنب|Uvas
+0811||Ягоды и фрукты замороженные|Frozen berries and fruit|冷冻浆果及水果|Tiefgekühlte Beeren und Früchte|Bayas y frutas congeladas|Frutti di bosco e frutta surgelati|Baies et fruits surgelés|Dondurulmuş meyveler|توت وفواكه مجمدة|Frutas e bagas congeladas
+0813||Сухофрукты|Dried fruit|干果|Trockenfrüchte|Frutas secas desecadas|Frutta essiccata|Fruits secs|Kuru meyve|فواكه مجففة|Frutas secas
+0802||Миндаль, фундук, грецкий орех, фисташка|Almonds, hazelnuts, walnuts and pistachios|杏仁、榛子、核桃及开心果|Mandeln, Haselnüsse, Walnüsse und Pistazien|Almendras, avellanas, nueces y pistachos|Mandorle, nocciole, noci e pistacchi|Amandes, noisettes, noix et pistaches|Badem, fındık, ceviz ve Antep fıstığı|لوز وبندق وجوز وفستق|Amêndoas, avelãs, nozes e pistaches
+080132||Кешью|Cashew nuts|腰果|Cashewkerne|Anacardos|Anacardi|Noix de cajou|Kaju|كاجو|Castanha de caju
+## Кофе, чай, какао, пряности, табак|Coffee, tea, cocoa, spices and tobacco|咖啡、茶、可可、香料及烟草|Kaffee, Tee, Kakao, Gewürze und Tabak|Café, té, cacao, especias y tabaco|Caffè, tè, cacao, spezie e tabacco|Café, thé, cacao, épices et tabac|Kahve, çay, kakao, baharat ve tütün|القهوة والشاي والكاكاو والتوابل والتبغ|Café, chá, cacau, especiarias e tabaco
+090111||Кофе зелёный|Green coffee|生咖啡豆|Rohkaffee|Café verde|Caffè verde|Café vert|Yeşil kahve|بن أخضر|Café verde
+0902||Чай|Tea|茶叶|Tee|Té|Tè|Thé|Çay|شاي|Chá
+1801||Какао-бобы|Cocoa beans|可可豆|Kakaobohnen|Cacao en grano|Fave di cacao|Fèves de cacao|Kakao çekirdeği|حبوب الكاكاو|Cacau em grão
+0904||Перец и паприка|Pepper and paprika|胡椒及辣椒粉|Pfeffer und Paprika|Pimienta y pimentón|Pepe e paprica|Poivre et paprika|Karabiber ve toz biber|فلفل وبابريكا|Pimenta e páprica
+0910||Пряности: имбирь, куркума, тмин|Spices: ginger, turmeric, cumin|香料：姜、姜黄、孜然|Gewürze: Ingwer, Kurkuma, Kümmel|Especias: jengibre, cúrcuma, comino|Spezie: zenzero, curcuma, cumino|Épices : gingembre, curcuma, cumin|Baharat: zencefil, zerdeçal, kimyon|توابل: زنجبيل وكركم وكمون|Especiarias: gengibre, cúrcuma, cominho
+1211||Травы лекарственные и технические|Medicinal and industrial herbs|药用及工业用植物|Arznei- und Industriepflanzen|Plantas medicinales e industriales|Piante medicinali e industriali|Plantes médicinales et industrielles|Tıbbi ve endüstriyel bitkiler|أعشاب طبية وصناعية|Plantas medicinais e industriais
+1210||Хмель|Hops|啤酒花|Hopfen|Lúpulo|Luppolo|Houblon|Şerbetçiotu|جنجل|Lúpulo
+2401||Табак неферментированный и ферментированный|Leaf tobacco|烟叶|Rohtabak|Tabaco en rama|Tabacco greggio|Tabac brut|Yaprak tütün|تبغ خام|Tabaco em folha
+## Семена и живые животные|Seeds and livestock|种子及活畜|Saatgut und Lebendvieh|Semillas y ganado|Sementi e bestiame|Semences et bétail|Tohum ve canlı hayvan|البذور والماشية|Sementes e animais vivos
+120999||Семена посевные|Planting seeds|种用种子|Saatgut|Semillas para siembra|Sementi|Semences|Ekim tohumu|بذور للزراعة|Sementes para plantio
+0602|pcs|Саженцы и посадочный материал|Seedlings and planting stock|苗木|Setzlinge und Pflanzgut|Plantones y material de plantación|Piantine e materiale vivaistico|Plants et matériel végétal|Fidan ve dikim materyali|شتلات ومواد زراعية|Mudas e material de plantio
+0102|pcs|Крупный рогатый скот|Cattle|牛|Rinder|Ganado bovino|Bovini|Bovins|Büyükbaş hayvan|أبقار|Bovinos
+0104|pcs|Овцы и козы|Sheep and goats|绵羊及山羊|Schafe und Ziegen|Ovinos y caprinos|Ovini e caprini|Ovins et caprins|Koyun ve keçi|أغنام وماعز|Ovinos e caprinos
+0105|pcs|Птица живая и суточный молодняк|Live poultry and day-old chicks|活禽及雏禽|Lebendgeflügel und Küken|Aves vivas y pollitos|Pollame vivo e pulcini|Volailles vivantes et poussins|Canlı kümes hayvanı ve civciv|دواجن حية وصيصان|Aves vivas e pintinhos
+## Мясо, рыба, молочная продукция|Meat, fish and dairy|肉类、鱼类及乳制品|Fleisch, Fisch und Milchprodukte|Carne, pescado y lácteos|Carne, pesce e latticini|Viande, poisson et produits laitiers|Et, balık ve süt ürünleri|اللحوم والأسماك ومنتجات الألبان|Carnes, pescado e laticínios
+0202||Говядина|Beef|牛肉|Rindfleisch|Carne de vacuno|Carne bovina|Viande bovine|Sığır eti|لحم بقري|Carne bovina
+0203||Свинина|Pork|猪肉|Schweinefleisch|Carne de cerdo|Carne suina|Viande porcine|Domuz eti|لحم خنزير|Carne suína
+0204||Баранина|Lamb and mutton|羊肉|Lammfleisch|Carne de ovino|Carne ovina|Viande ovine|Kuzu eti|لحم ضأن|Carne ovina
+0207||Мясо птицы|Poultry meat|禽肉|Geflügelfleisch|Carne de ave|Carne di pollame|Viande de volaille|Kanatlı eti|لحوم الدواجن|Carne de aves
+0303||Рыба мороженая|Frozen fish|冻鱼|Gefrorener Fisch|Pescado congelado|Pesce congelato|Poisson congelé|Dondurulmuş balık|سمك مجمد|Peixe congelado
+0306||Морепродукты|Seafood|海鲜|Meeresfrüchte|Mariscos|Frutti di mare|Fruits de mer|Deniz ürünleri|مأكولات بحرية|Frutos do mar
+040210||Молоко сухое обезжиренное|Skimmed milk powder|脱脂奶粉|Magermilchpulver|Leche desnatada en polvo|Latte scremato in polvere|Poudre de lait écrémé|Yağsız süt tozu|حليب مجفف منزوع الدسم|Leite em pó desnatado
+040221||Молоко сухое цельное|Whole milk powder|全脂奶粉|Vollmilchpulver|Leche entera en polvo|Latte intero in polvere|Poudre de lait entier|Yağlı süt tozu|حليب مجفف كامل الدسم|Leite em pó integral
+040410||Сыворотка молочная сухая|Whey powder|乳清粉|Molkenpulver|Suero de leche en polvo|Siero di latte in polvere|Lactosérum en poudre|Peynir altı suyu tozu|مسحوق مصل اللبن|Soro de leite em pó
+0405||Масло сливочное|Butter|黄油|Butter|Mantequilla|Burro|Beurre|Tereyağı|زبدة|Manteiga
+0406||Сыры|Cheese|奶酪|Käse|Queso|Formaggi|Fromage|Peynir|جبن|Queijo
+0407|pcs|Яйцо и яичный порошок|Eggs and egg powder|鸡蛋及蛋粉|Eier und Eipulver|Huevos y huevo en polvo|Uova e uova in polvere|Œufs et poudre d'œuf|Yumurta ve yumurta tozu|بيض ومسحوق البيض|Ovos e ovo em pó
+0409||Мёд|Honey|蜂蜜|Honig|Miel|Miele|Miel|Bal|عسل|Mel

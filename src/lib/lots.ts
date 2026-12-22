@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { ownerKey } from "@/lib/cart";
 import { landed } from "@/lib/tender";
 import type { Rates } from "@/lib/money";
+import { inCategory } from "@/lib/goods";
 
 export const LOT_TABS = ["all", "hot", "mine", "fav", "one", "archive"] as const;
 export type LotTab = (typeof LOT_TABS)[number];
@@ -67,7 +68,7 @@ export async function getLots(f: LotFilter, rates: Rates) {
     ...(f.tab === "mine" ? { OR: [{ buyerId: companyId ?? "-" }, { bids: { some: { supplierId: companyId ?? "-" } } }] } : {}),
     ...(f.tab === "fav" ? { id: { in: favs } } : {}),
     ...(f.excludeId ? { id: { not: f.excludeId } } : {}),
-    ...(f.categorySlug ? { category: { slug: f.categorySlug } } : {}),
+    ...(f.categorySlug ? { category: inCategory(f.categorySlug) } : {}),
     ...(f.q ? { OR: [{ title: { contains: f.q, mode: "insensitive" } }, { items: { some: { name: { contains: f.q, mode: "insensitive" } } } }] } : {}),
     ...(f.country ? { destCountry: f.country } : {}),
     ...(f.priceMin != null || f.priceMax != null ? { targetPrice: { gte: f.priceMin, lte: f.priceMax } } : {}),
