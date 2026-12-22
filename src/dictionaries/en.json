@@ -3040,7 +3040,7 @@
       "translated": "Translation",
       "translateExternal": "Translate in Google Translate ↗",
       "autoNote": "Messages in another language can be translated with one click.",
-      "noAutoNote": "Built-in translation turns on when the operator adds a model key (ANTHROPIC_API_KEY); until then the link opens Google Translate.",
+      "noAutoNote": "Built-in translation turns on when the operator adds a model key (OPENAI_API_KEY); until then the link opens Google Translate.",
       "about": {
         "PRODUCT": "Product",
         "RFQ": "Tender",

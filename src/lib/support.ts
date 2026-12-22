@@ -2,7 +2,7 @@ import "server-only";
 /**
  * Contact with site visitors: the chat widget's AI consultant, callback requests and hand-off to a manager.
  *
- * - The AI (Claude, ANTHROPIC_API_KEY; model SUPPORT_MODEL or ASSISTANT_MODEL) answers in the visitor's language,
+ * - The AI (ChatGPT, OPENAI_API_KEY, or Claude, ANTHROPIC_API_KEY; model SUPPORT_MODEL or ASSISTANT_MODEL) answers in the visitor's language,
  *   searches the catalog with the same public tools agents get, and hands the client to a manager when needed.
  * - Without a key the chat still works: it searches the catalog by the visitor's words and asks for a contact.
  * - Every new chat, lead and message after a hand-off is sent to Telegram (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID)
@@ -11,8 +11,7 @@ import "server-only";
  */
 import { createHash } from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
-import OpenAI from "openai";
-import type { ChatCompletionMessageParam, ChatCompletionTool } from "openai/resources/chat/completions";
+import { isOpenAI, modelFor, openaiLoop } from "@/lib/openai";
 import type { BetaContentBlockParam, BetaMessageParam, BetaTool, BetaToolResultBlockParam } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -39,19 +38,9 @@ export const telegramLink = (v?: string) => (v ? (/^https?:\/\//.test(v) ? v : `
 export const whatsappLink = (v?: string) => (v ? (/^https?:\/\//.test(v) ? v : `https://wa.me/${v.replace(/\D/g, "")}`) : undefined);
 
 export const aiOn = () => !!(process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY);
-const isOpenAI = (model: string) => /^(gpt|o\d|chatgpt)/i.test(model);
-const OPENAI_DEFAULT = () => process.env.OPENAI_MODEL || "gpt-6-luna";
 
 /** The model that answers: the admin's choice if its provider has a key, else whichever provider has one. */
-export function botModel(l: BotLimits): string | null {
-  const a = !!process.env.ANTHROPIC_API_KEY;
-  const o = !!process.env.OPENAI_API_KEY;
-  const chosen = l.model || process.env.SUPPORT_MODEL || "";
-  if (chosen && (isOpenAI(chosen) ? o : a)) return chosen;
-  if (o && (!a || !chosen)) return OPENAI_DEFAULT();
-  if (a) return "claude-haiku-5-5";
-  return null;
-}
+export const botModel = (l: BotLimits) => modelFor([l.model || process.env.SUPPORT_MODEL]);
 
 // ---------- bot limits (Admin → Chats) ----------
 
@@ -485,45 +474,18 @@ function toolDefs() {
   ];
 }
 
-let openai: OpenAI | null = null;
-
-/** The same consultant on OpenAI (ChatGPT) models: Chat Completions with function calling. */
+/** The same consultant on OpenAI (ChatGPT) models. */
 async function openaiReply(chatId: string, lang: Locale, limits: BotLimits, model: string): Promise<Reply> {
-  openai ??= new OpenAI({ timeout: 45_000, maxRetries: 1 });
   const turns = await historyOf(chatId);
   if (!turns.length) return null;
-  const tools: ChatCompletionTool[] = toolDefs().map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema as Record<string, unknown> } }));
-  const messages: ChatCompletionMessageParam[] = [{ role: "system", content: await systemPrompt(lang, limits) }, ...turns];
   let cost = 0;
-  let usedTools = false;
-  for (let turn = 0; turn < 6; turn++) {
-    const res = await openai.chat.completions.create({ model, messages, tools, max_completion_tokens: 4000 });
-    const u = res.usage;
-    if (u) {
-      const cached = u.prompt_tokens_details?.cached_tokens ?? 0;
-      cost += costOf(model, { input_tokens: u.prompt_tokens - cached, cache_read_input_tokens: cached, output_tokens: u.completion_tokens });
-    }
-    const msg = res.choices[0]?.message;
-    if (!msg) return null;
-    const calls = (msg.tool_calls ?? []).filter((c) => c.type === "function");
-    if (!calls.length) {
-      const text = (msg.content ?? "").trim();
-      return text ? { text, cost, tools: usedTools } : null;
-    }
-    usedTools = true;
-    messages.push({ role: "assistant", content: msg.content ?? null, tool_calls: calls });
-    for (const c of calls) {
-      let input: unknown = {};
-      try {
-        input = JSON.parse(c.function.arguments || "{}");
-      } catch {
-        input = {};
-      }
-      const r = await runTool(chatId, lang, { id: c.id, name: c.function.name, input });
-      messages.push({ role: "tool", tool_call_id: c.id, content: typeof r.content === "string" ? r.content : JSON.stringify(r.content) });
-    }
-  }
-  return null;
+  const r = await openaiLoop({
+    model, turns, system: await systemPrompt(lang, limits), maxTurns: 6, maxTokens: 4000, timeout: 45_000,
+    tools: toolDefs().map((t) => ({ name: t.name, description: t.description ?? "", schema: t.input_schema as Record<string, unknown> })),
+    run: async (name, input, id) => { const out = (await runTool(chatId, lang, { id, name, input })).content; return typeof out === "string" ? out : JSON.stringify(out); },
+    onUsage: (u) => { cost += costOf(model, u); },
+  });
+  return r.text ? { text: r.text, cost, tools: r.calls.length > 0 } : null;
 }
 
 async function aiReply(chatId: string, lang: Locale, limits: BotLimits, model: string): Promise<Reply> {

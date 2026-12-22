@@ -4,7 +4,7 @@ import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import { addPriceList, aiOn, approve, dismiss, runQueue } from "@/lib/ai";
-import { YANDEX_MODELS, getAiLimits, type AiLimits } from "@/lib/ai/llm";
+import { OPENAI_MODELS, YANDEX_MODELS, getAiLimits, type AiLimits } from "@/lib/ai/llm";
 import { EXAMPLES } from "@/lib/ai/selftest";
 import { filePages } from "@/lib/ai/text";
 import { countryCodes } from "@/lib/countries";
@@ -25,7 +25,7 @@ export async function saveAiLimits(fd: FormData) {
   await requireAdmin(lang);
   const usd = Number(s(fd, "monthlyUsd").replace(",", "."));
   const model = s(fd, "model", 60);
-  const v: AiLimits = { enabled: fd.get("enabled") === "on", model: model in YANDEX_MODELS ? model : "", monthlyUsd: usd >= 0 && usd <= 10_000 ? usd : (await getAiLimits()).monthlyUsd, rules: s(fd, "rules", 3000) };
+  const v: AiLimits = { enabled: fd.get("enabled") === "on", model: model in YANDEX_MODELS || model in OPENAI_MODELS ? model : "", monthlyUsd: usd >= 0 && usd <= 10_000 ? usd : (await getAiLimits()).monthlyUsd, rules: s(fd, "rules", 3000) };
   await setSetting("aiLimits", JSON.stringify(v));
   back(lang, "Настройки сохранены.");
 }
