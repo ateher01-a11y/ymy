@@ -4,25 +4,19 @@ import "server-only";
  * (ANTHROPIC_API_KEY) and switch by a setting. Costs use the same price table as the site chat (src/lib/support.ts).
  */
 import Anthropic from "@anthropic-ai/sdk";
-import OpenAI from "openai";
-import type { ChatCompletionMessageParam, ChatCompletionTool } from "openai/resources/chat/completions";
 import type { BetaContentBlockParam, BetaMessageParam, BetaTool, BetaToolResultBlockParam } from "@anthropic-ai/sdk/resources/beta/messages/messages";
+import { isOpenAI, modelFor, openaiLoop } from "@/lib/openai";
 import { costOf } from "@/lib/support";
 
 export type LlmTool = { name: string; description: string; schema: Record<string, unknown>; run: (input: unknown) => Promise<unknown> };
 export type Turn = { role: "user" | "assistant"; content: string };
 export type LlmResult = { text: string; cost: number; calls: string[] };
 
-export const isOpenAI = (model: string) => /^(gpt|o\d|chatgpt)/i.test(model);
-
 /** The admin's model if its provider has a key; else OpenAI when its key is set (Artem's choice), else Claude. */
 export function pickModel(chosen: string): string | null {
-  const a = !!process.env.ANTHROPIC_API_KEY;
-  const o = !!process.env.OPENAI_API_KEY;
-  if (chosen && (isOpenAI(chosen) ? o : a)) return chosen;
-  if (o) return process.env.MANAGER_MODEL && isOpenAI(process.env.MANAGER_MODEL) ? process.env.MANAGER_MODEL : process.env.OPENAI_MODEL || "gpt-6-luna";
-  if (a) return process.env.MANAGER_MODEL && !isOpenAI(process.env.MANAGER_MODEL) ? process.env.MANAGER_MODEL : "claude-haiku-5-5";
-  return null;
+  const own = process.env.MANAGER_MODEL;
+  // Without the admin's choice ChatGPT goes first, so a Claude name in MANAGER_MODEL counts only when there is no OpenAI key.
+  return modelFor([chosen, own && (isOpenAI(own) || !process.env.OPENAI_API_KEY) ? own : ""]);
 }
 
 const errText = (e: unknown) => (e instanceof Error ? e.message : "error");
@@ -36,7 +30,6 @@ async function call(t: LlmTool | undefined, input: unknown) {
   }
 }
 
-let openai: OpenAI | null = null;
 let anthropic: Anthropic | null = null;
 
 /** Runs the model with tools until it answers in text (at most `maxTurns` rounds). null = no answer. */
@@ -48,34 +41,12 @@ export async function runLlm(o: { model: string; system: string; turns: Turn[]; 
   if (!o.turns.length) return null;
 
   if (isOpenAI(o.model)) {
-    openai ??= new OpenAI({ timeout: 60_000, maxRetries: 1 });
-    const tools: ChatCompletionTool[] = o.tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.schema } }));
-    const messages: ChatCompletionMessageParam[] = [{ role: "system", content: o.system }, ...o.turns];
-    for (let i = 0; i < max; i++) {
-      const res = await openai.chat.completions.create({ model: o.model, messages, tools, max_completion_tokens: 6000 });
-      const u = res.usage;
-      if (u) {
-        const cached = u.prompt_tokens_details?.cached_tokens ?? 0;
-        cost += costOf(o.model, { input_tokens: u.prompt_tokens - cached, cache_read_input_tokens: cached, output_tokens: u.completion_tokens });
-      }
-      const msg = res.choices[0]?.message;
-      if (!msg) return null;
-      const fc = (msg.tool_calls ?? []).filter((c) => c.type === "function");
-      if (!fc.length) return { text: (msg.content ?? "").trim(), cost, calls };
-      messages.push({ role: "assistant", content: msg.content ?? null, tool_calls: fc });
-      for (const c of fc) {
-        let input: unknown = {};
-        try {
-          input = JSON.parse(c.function.arguments || "{}");
-        } catch {
-          input = {};
-        }
-        calls.push(c.function.name);
-        const out = await call(byName.get(c.function.name), input);
-        messages.push({ role: "tool", tool_call_id: c.id, content: JSON.stringify(out).slice(0, 30_000) });
-      }
-    }
-    return { text: "", cost, calls };
+    const r = await openaiLoop({
+      model: o.model, system: o.system, turns: o.turns, maxTurns: max, maxTokens: 6000, timeout: 60_000, tools: o.tools,
+      run: async (name, input) => JSON.stringify(await call(byName.get(name), input)).slice(0, 30_000),
+      onUsage: (u) => { cost += costOf(o.model, u); },
+    });
+    return { text: r.text, cost, calls: r.calls };
   }
 
   anthropic ??= new Anthropic({ timeout: 60_000, maxRetries: 1 });

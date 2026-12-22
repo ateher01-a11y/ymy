@@ -97,7 +97,9 @@ sudo -u ymy /opt/ymy/app/deploy/rollback.sh
 | `LEADS_EMAIL`, `SUPPORT_MODEL` | куда слать заявки письмом (иначе админам); модель ИИ-консультанта |
 | `COMTRADE_API_KEY` | ежемесячная статистика экспорта UN Comtrade |
 | `ATI_API_TOKEN`, `ATI_DEMO`, `ATI_CAR_TYPE` | ставки автоперевозок ATI.su |
-| `ANTHROPIC_API_KEY` (+ `ASSISTANT_MODEL`, `TRANSLATE_MODEL`) | ИИ-помощник и перевод сообщений в чате |
+| `OPENAI_API_KEY` | один ключ для всего ИИ на сайте: чат, менеджеры компаний, проверка данных, помощник, перевод сообщений |
+| `ANTHROPIC_API_KEY` | Claude вместо ChatGPT (кроме проверки данных) |
+| `ASSISTANT_MODEL`, `TRANSLATE_MODEL` | другая модель для помощника и перевода, обычно пусто |
 | `INSURANCE_API_KEY`, `INSURER_NAME` | страхование грузов (страховщик пока не подключён, сайт показывает только оценку) |
 | `OPENSANCTIONS_API_KEY` | проверка компаний по санкционным спискам |
 | `GOOGLE_SITE_VERIFICATION`, `YANDEX_VERIFICATION`, `BING_SITE_VERIFICATION`, `INDEXNOW_KEY` | подтверждение сайта в поисковиках и быстрая индексация |
@@ -212,8 +214,8 @@ sudo -u ymy /opt/ymy/app/deploy/update.sh
 Без ключа работает проверка кодом: новая редакция тарифа, где изменилось больше 15% общих ставок, ждёт подтверждения в админке.
 С ключом ИИ сверяет ставки с источником, читает прайсы партнёров, объясняет изменения страниц и предлагает починку загрузчиков.
 
-1. В Yandex Cloud создайте сервисный аккаунт с ролью `ai.languageModels.user` и API-ключ к нему.
-2. В `/opt/ymy/app/.env` впишите `YANDEX_AI_KEY` (ключ) и `YANDEX_AI_FOLDER` (идентификатор каталога), затем `pm2 reload ymy --update-env`.
-3. В админке задайте лимит на месяц и нажмите «Запустить примеры»: должны пройти все шесть.
+1. Нужен `OPENAI_API_KEY`, тот же, что для чата. Если его ещё нет, впишите в `/opt/ymy/app/.env` и выполните `pm2 reload ymy --update-env`.
+2. В админке задайте лимит на месяц и нажмите «Запустить примеры»: должны пройти все шесть.
 
-Другой сервис с API, совместимым с OpenAI (например, Cloud.ru с GigaChat): вместо этого `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`, `AI_PRICE_IN`, `AI_PRICE_OUT`.
+Только для этой проверки можно взять другой сервис, он важнее общего ключа. Yandex AI Studio: сервисный аккаунт с ролью `ai.languageModels.user`, его API-ключ в `YANDEX_AI_KEY`, идентификатор каталога в `YANDEX_AI_FOLDER`.
+Сервис с API, совместимым с OpenAI (например, Cloud.ru с GigaChat): вместо этого `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`, `AI_PRICE_IN`, `AI_PRICE_OUT`.

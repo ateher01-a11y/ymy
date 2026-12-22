@@ -1,6 +1,7 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { db } from "@/lib/db";
+import { isOpenAI, modelFor, openaiAsk } from "@/lib/openai";
 
 export const CONTEXT_TYPES = ["PRODUCT", "RFQ", "OFFER", "COMPANY", "DEAL", "FREIGHT"] as const;
 export type ContextType = (typeof CONTEXT_TYPES)[number];
@@ -66,19 +67,26 @@ export function guessLang(text: string): string | null {
   return null;
 }
 
-export const translatorOn = () => !!process.env.ANTHROPIC_API_KEY;
+const translateModel = () => modelFor([process.env.TRANSLATE_MODEL]);
+export const translatorOn = () => !!translateModel();
 
 let client: Anthropic | null = null;
 
 /** Machine translation of a chat message; null when no model key is configured or the call fails. */
 export async function translate(text: string, target: string): Promise<string | null> {
-  if (!translatorOn()) return null;
-  client ??= new Anthropic({ timeout: 15_000, maxRetries: 1 });
+  const model = translateModel();
+  if (!model) return null;
+  const system = `Translate the user's business message into the language with ISO code "${target}". Keep numbers, units, prices, product codes and names exactly. Reply with the translation only.`;
   try {
+    if (isOpenAI(model)) {
+      const r = await openaiAsk({ model, system, user: text.slice(0, 4000), maxTokens: 4000, timeout: 20_000 });
+      return r.cut ? null : r.text || null;
+    }
+    client ??= new Anthropic({ timeout: 15_000, maxRetries: 1 });
     const res = await client.messages.create({
-      model: process.env.TRANSLATE_MODEL ?? "claude-haiku-5-5",
+      model,
       max_tokens: 2000,
-      system: `Translate the user's business message into the language with ISO code "${target}". Keep numbers, units, prices, product codes and names exactly. Reply with the translation only.`,
+      system,
       messages: [{ role: "user", content: text.slice(0, 4000) }],
     });
     const out = res.content.map((b) => (b.type === "text" ? b.text : "")).join("").trim();

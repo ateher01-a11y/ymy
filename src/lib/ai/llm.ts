@@ -1,14 +1,15 @@
 import "server-only";
 /**
- * The one door to the language model for checks of data. Providers that serve Russian companies: Yandex AI Studio
- * (YANDEX_AI_KEY + YANDEX_AI_FOLDER) or any service with an OpenAI-compatible address (AI_BASE_URL + AI_API_KEY + AI_MODEL),
- * for example Cloud.ru with GigaChat, or a model on an own server. Every call is counted against the monthly budget first.
+ * The one door to the language model for checks of data. ChatGPT on the site's common key (OPENAI_API_KEY), unless another service is
+ * set for this check alone: Yandex AI Studio (YANDEX_AI_KEY + YANDEX_AI_FOLDER) or an OpenAI-compatible address (AI_BASE_URL +
+ * AI_API_KEY + AI_MODEL), for example Cloud.ru with GigaChat, or a model on an own server. Every call is counted against the monthly budget first.
  */
 import OpenAI from "openai";
 import { z } from "zod/v4";
 import { dbAll as db } from "@/lib/db";
 import { getSetting, setSetting } from "@/lib/settings";
-import { telegram } from "@/lib/support";
+import { isOpenAI, openaiAsk, openaiModel, openaiOn } from "@/lib/openai";
+import { BOT_MODELS, costOf, telegram } from "@/lib/support";
 import { SCHEMAS, systemPrompt, type Answer, type Task } from "./prompts";
 
 export type AiLimits = { enabled: boolean; model: string; monthlyUsd: number; rules: string };
@@ -26,9 +27,12 @@ export async function getAiLimits(): Promise<AiLimits> {
 export const YANDEX_MODELS: Record<string, [number, number]> = {
   "qwen4-35b-a3b": [1, 3], "deepseek-v4.1-flash": [3, 5], "yandexgpt-5.1": [8, 8], "aliceai-llm": [5, 12],
 };
+/** ChatGPT models for the admin's choice; dollars per million tokens come from the site's price table. */
+const openaiPrice = (m: string): [number, number] => [costOf(m, { input_tokens: 1e6 }), costOf(m, { output_tokens: 1e6 })];
+export const OPENAI_MODELS: Record<string, [number, number]> = Object.fromEntries(BOT_MODELS.filter(isOpenAI).map((m) => [m, openaiPrice(m)]));
 const MAX_OUT = 16_000;
 
-type Provider = { name: string; model: string; price: [number, number]; client: () => OpenAI; uri: string };
+type Provider = { name: string; model: string; price: [number, number]; client: () => OpenAI; uri: string; openai?: boolean };
 export function provider(chosen = ""): Provider | null {
   const env = process.env;
   if (env.YANDEX_AI_KEY && env.YANDEX_AI_FOLDER) {
@@ -38,7 +42,12 @@ export function provider(chosen = ""): Provider | null {
   }
   if (env.AI_BASE_URL && env.AI_API_KEY && env.AI_MODEL) {
     const n = (v: string | undefined, d: number) => (v && Number(v) >= 0 ? Number(v) : d);
-    return { name: new URL(env.AI_BASE_URL).host, model: env.AI_MODEL, price: [n(env.AI_PRICE_IN, 10), n(env.AI_PRICE_OUT, 30)], uri: env.AI_MODEL, client: () => new OpenAI({ apiKey: env.AI_API_KEY, organization: null, project: null, baseURL: env.AI_BASE_URL, timeout: 120_000, maxRetries: 1 }) };
+    const host = new URL(env.AI_BASE_URL).host;
+    return { name: host, openai: host === "api.openai.com", model: env.AI_MODEL, price: [n(env.AI_PRICE_IN, 10), n(env.AI_PRICE_OUT, 30)], uri: env.AI_MODEL, client: () => new OpenAI({ apiKey: env.AI_API_KEY, organization: null, project: null, baseURL: env.AI_BASE_URL, timeout: 120_000, maxRetries: 1 }) };
+  }
+  if (openaiOn()) {
+    const model = chosen in OPENAI_MODELS ? chosen : openaiModel();
+    return { name: "ChatGPT", model, price: openaiPrice(model), uri: model, openai: true, client: () => new OpenAI({ timeout: 120_000, maxRetries: 1 }) };
   }
   return null;
 }
@@ -59,6 +68,16 @@ const clean = (t: string) => {
 };
 export const jsonSchemaOf = (task: Task) => { const { $schema: _s, ...rest } = z.toJSONSchema(SCHEMAS[task]) as Record<string, unknown>; void _s; return rest; };
 
+/** Chat Completions, the interface that other services copy. */
+async function compatible(client: OpenAI, model: string, system: string, user: string, schema: { name: string; schema: Record<string, unknown> } | null) {
+  const res = await client.chat.completions.create({
+    model, temperature: 0, max_tokens: MAX_OUT, messages: [{ role: "system", content: system }, { role: "user", content: user }],
+    ...(schema ? { response_format: { type: "json_schema" as const, json_schema: { ...schema, strict: true } } } : {}),
+  });
+  const u = res.usage, c = res.choices[0];
+  return { text: c?.message.content ?? "", cut: c?.finish_reason === "length", usage: u ? { input_tokens: u.prompt_tokens, cache_read_input_tokens: 0, output_tokens: u.completion_tokens } : null };
+}
+
 /** One question to the model with an answer by the task's schema. A broken answer is asked for once more. */
 export async function ask<T extends Task>(task: T, user: string): Promise<{ data: Answer<T>; model: string }> {
   const l = await getAiLimits();
@@ -78,17 +97,17 @@ export async function ask<T extends Task>(task: T, user: string): Promise<{ data
       throw new AiUnavailable("budget");
     }
     try {
-      const res = await client.chat.completions.create({
-        model: p.uri, temperature: 0, max_tokens: MAX_OUT,
-        messages: [{ role: "system", content: system }, { role: "user", content: user + note }],
-        ...(strict ? { response_format: { type: "json_schema" as const, json_schema: { name: task.toLowerCase(), schema, strict: true } } } : {}),
-      });
-      const u = res.usage;
-      if (u) await db.aiCall.update({ where: { id }, data: { usd: (u.prompt_tokens * p.price[0] + u.completion_tokens * p.price[1]) / 1e6, tokensIn: u.prompt_tokens, tokensOut: u.completion_tokens } });
-      const c = res.choices[0];
-      if (c?.finish_reason === "length") throw new Error("ответ ИИ не поместился: слишком много данных за один раз");
+      const r = p.openai
+        ? await openaiAsk({ client, model: p.uri, system, user: user + note, effort: "medium", maxTokens: MAX_OUT, timeout: 120_000, ...(strict ? { schema: { name: task.toLowerCase(), schema } } : {}) })
+        : await compatible(client, p.uri, system, user + note, strict ? { name: task.toLowerCase(), schema } : null);
+      const u = r.usage;
+      if (u) {
+        const tokensIn = u.input_tokens + u.cache_read_input_tokens;
+        await db.aiCall.update({ where: { id }, data: { usd: (tokensIn * p.price[0] + u.output_tokens * p.price[1]) / 1e6, tokensIn, tokensOut: u.output_tokens } });
+      }
+      if (r.cut) throw new Error("ответ ИИ не поместился: слишком много данных за один раз");
       try {
-        return { data: SCHEMAS[task].parse(JSON.parse(clean(c?.message.content ?? ""))) as Answer<T>, model: p.model };
+        return { data: SCHEMAS[task].parse(JSON.parse(clean(r.text))) as Answer<T>, model: p.model };
       } catch (e) {
         last = `ответ ИИ не по схеме: ${String((e as Error).message).slice(0, 200)}`;
         note = "\n\nПрошлый ответ не был правильным JSON по схеме. Верни только объект JSON по схеме.";

@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --require ./tests/setup.cjs --import tsx --test tests/*.test.ts",
+    "test": "node --require ./tests/setup.cjs --import tsx --test --test-concurrency=1 tests/*.test.ts",
     "test:costs": "tsx --test scripts/test-costs.ts scripts/test-open-tariffs.ts",
     "seed": "tsx prisma/seed.ts",
     "db:migrate": "prisma migrate dev",

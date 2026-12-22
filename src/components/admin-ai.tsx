@@ -3,7 +3,7 @@ import type { AiReview } from "@prisma/client";
 import { decideReview, runAiNow, saveAiLimits, testAi, uploadPriceList } from "@/app/actions/ai";
 import { CityOptions } from "@/components/site/landed";
 import { familyName } from "@/lib/ai";
-import { YANDEX_MODELS, aiSpend, getAiLimits, provider } from "@/lib/ai/llm";
+import { OPENAI_MODELS, YANDEX_MODELS, aiSpend, getAiLimits, provider } from "@/lib/ai/llm";
 import { TASK_PROMPTS, systemPrompt, type Task } from "@/lib/ai/prompts";
 import type { PriceRow } from "@/lib/ai/tasks";
 import { countryCodes } from "@/lib/countries";
@@ -56,7 +56,7 @@ export async function AdminAi({ lang, sp }: { lang: Locale; sp: SP }) {
       <div className="space-y-2 text-sm">
         <p className="text-muted">ИИ предлагает, код проверяет каждую цифру по источнику, решаете вы. Без вашего подтверждения ни одна цена и ни одна сомнительная редакция тарифа в расчёт не попадает.</p>
         <div className="flex flex-wrap gap-2 text-xs">
-          <span className={`px-2 py-1 ${p && limits.enabled ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900"}`} data-testid="ai-state">ИИ: {!limits.enabled ? "выключен" : p ? `${p.model}, ${p.name}` : "нет ключа, работает только проверка кодом"}</span>
+          <span className={`px-2 py-1 ${p && limits.enabled ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900"}`} data-testid="ai-state">ИИ: {!limits.enabled ? "выключен" : p ? `${p.model}, ${p.name}` : "нет ключа OPENAI_API_KEY, работает только проверка кодом"}</span>
           <span className="bg-slate-50 px-2 py-1">Потрачено за месяц ${spend.toFixed(2)} из ${limits.monthlyUsd}</span>
         </div>
         {msg && <p className="bg-emerald-50 px-3 py-2 text-emerald-900" role="status" data-testid="ai-msg">{msg}</p>}
@@ -101,10 +101,10 @@ export async function AdminAi({ lang, sp }: { lang: Locale; sp: SP }) {
         {hidden}
         <h2 className="text-lg font-semibold sm:col-span-3">Настройки</h2>
         <label className="flex items-center gap-2"><input type="checkbox" name="enabled" defaultChecked={limits.enabled} /> ИИ включён</label>
-        <label>Модель Yandex AI Studio
+        <label>Модель
           <select name="model" defaultValue={limits.model} className={field}>
-            <option value="">обычная (qwen4-35b-a3b)</option>
-            {Object.entries(YANDEX_MODELS).map(([m, [i, o]]) => <option key={m} value={m}>{m}: ${i} / ${o} за 1 млн токенов</option>)}
+            <option value="">обычная{p ? ` (${provider()?.model})` : ""}</option>
+            {Object.entries(p?.name === "ChatGPT" ? OPENAI_MODELS : p?.name === "Yandex AI Studio" ? YANDEX_MODELS : {}).map(([m, [i, o]]) => <option key={m} value={m}>{m}: ${i} / ${o} за 1 млн токенов</option>)}
           </select>
         </label>
         <label>Лимит в месяц, $ (0 = не тратить)<input name="monthlyUsd" inputMode="decimal" defaultValue={limits.monthlyUsd} className={field} /></label>
