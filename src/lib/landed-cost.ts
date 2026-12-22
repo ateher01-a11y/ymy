@@ -405,8 +405,8 @@ export function costSheet(i: SheetInput): Sheet {
     const h = (i.hs ?? "").replace(/\D/g, "");
     if (h && EXCISE_HS.some((x) => h.startsWith(x))) add({ id: "import.excise", group: "import", amount: null, payer });
     // The official tariff already told about trade defence; the hand-made list is for the other importers.
-    // Of the official tariffs only those of the EU and the UK list trade defence duties, or the operator's file does.
-    const defenceKnown = d?.asOf && (EU_LIKE.includes(i.dest) || i.dest === "GB" || d.extras?.some((e) => e.kind === "antidumping"));
+    // Of the official tariffs those of the EU, the UK and the EAEU list trade defence duties, or the operator's file does.
+    const defenceKnown = d?.asOf && (EU_LIKE.includes(i.dest) || i.dest === "GB" || d.defence || d.extras?.some((e) => e.kind === "antidumping"));
     if (!defenceKnown && tradeDefence(i.dest, i.origin, i.hs)) add({ id: "import.antidumping", group: "import", amount: null, payer });
     if (d?.vatPct != null) vat = ((dutyValue + dutyTotal) * d.vatPct) / 100;
   }

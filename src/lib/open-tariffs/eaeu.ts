@@ -1,9 +1,10 @@
 /**
  * The Common Customs Tariff of the EAEU from the Commission's own publication: one PDF per chapter with 10-digit codes and
- * rates, and a PDF of notes (temporary and Russia-only rates). https://eec.eaeunion.org/comission/department/catr/ett/
+ * rates, and a PDF of notes (temporary and Russia-only rates). Lists published next to it are in eaeu-lists.ts. https://eec.eaeunion.org/comission/department/catr/ett/
  */
 import type { Leaf, Measure } from "../tariff-live";
 import { parseRate, type Rate } from "../tariff-rate";
+import { addExtra, findExtra, loadExtra } from "./eaeu-lists";
 import { getBytes, getText, type FeedResult, type Net } from "./net";
 
 export const EAEU_PAGE = "https://eec.eaeunion.org/comission/department/catr/ett/";
@@ -36,12 +37,16 @@ export async function pdfItems(data: Uint8Array): Promise<Item[]> {
 }
 
 export type Note = { rate: Rate; from?: string; to?: string; ru?: boolean };
-const iso = (d: string, m: string, y: string) => `${y}-${m}-${d}`;
-const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+export const iso = (d: string, m: string, y: string) => `${y}-${m}-${d}`;
+export const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
 
 /** "5 %", "15 % …, но не менее 0,09 евро за 1 кг", "10 плюс 0,2 евро за 1 кг": the tariff leaves the percent sign out. */
 export function eaeuRate(text: string): Rate | null {
   const t = text.replace(/\s+/g, " ").replace(/Ставка ввозной таможенной пошлины .*?США\)/g, "").replace(/ ,/g, ",").replace(/доллар\S* США/g, "USD").replace(/ пару/g, " шт").replace(/\(ноль\)/g, "").replace(/ от таможенной стоимости/g, "").trim();
+  // "13 или 0,5 евро за 1 л в зависимости, что ниже": never more than the percent. "0,5 евро за 1 см³, но не менее 15": at least it.
+  const part = (x: string) => /^(\d+(?:,\d+)?)(?: %)?$/.exec(x.replace(/ ?в зависимости.*$| ?что ниже.*$/, "").trim())?.[1];
+  const least = /что ниже/.test(t) ? t.split(" или ").map(part).find(Boolean) : /^[\d,]+ (?:евро|USD) за .*?не менее (\d+(?:,\d+)?)(?: %)?(?=$| и|,| ?но)/.exec(t)?.[1];
+  if (least) return { pct: Number(least.replace(",", ".")), unread: true };
   const m = /^(\d+(?:,\d+)?)(?: %)?(?=$|,(?!\d)| плюс| но)/.exec(t);
   return parseRate(m ? `${m[1]} %${t.slice(m[0].length).replace(/^,/, "")}`.replace("плюс", "+") : t);
 }
@@ -85,7 +90,7 @@ export function parseNotes(items: Item[]): Map<string, Note[]> {
 }
 
 /** Text items gathered into lines: the same page and height, raised note marks included. */
-function rows(items: Item[]) {
+export function rows(items: Item[]) {
   const out: { page: number; y: number; items: Item[] }[] = [];
   for (const i of [...items].sort((a, b) => a.page - b.page || b.y - a.y || a.x - b.x)) {
     const last = out[out.length - 1];
@@ -141,24 +146,28 @@ export function parseIndex(html: string): string[] {
   return [...new Set([...html.matchAll(/href="([^"]+\.pdf)"/gi)].map((m) => new URL(m[1].replace(/&amp;/g, "&"), EAEU_PAGE).href).filter((u) => /\/ett\/.*(ru\.\d\d_|%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%87)/i.test(u)))];
 }
 
-export async function loadEaeu(net: Net, previous?: string | null): Promise<FeedResult> {
+export async function loadEaeu(net: Net, previous?: string | null, loaded = false): Promise<FeedResult> {
   const listed = await getText(net, EAEU_PAGE).then(parseIndex).catch(() => []);
   const urls = listed.length >= 90 ? listed : KNOWN;
   const today = new Date().toISOString().slice(0, 10);
   // Temporary rates start and end by date: the tariff is read again every month even when the files are the same.
-  const version = `${urls.length} files, ${urls.map((u) => /(\d\d)\.(\d\d)\.(\d{4})\.pdf/.exec(u)).map((m) => (m ? iso(m[1], m[2], m[3]) : "")).sort().pop()} / ${today.slice(0, 7)}`;
+  const found = await findExtra(net, today);
+  const version = `${urls.length} files, ${urls.map((u) => /(\d\d)\.(\d\d)\.(\d{4})\.pdf/.exec(u)).map((m) => (m ? iso(m[1], m[2], m[3]) : "")).sort().pop()} / ${today.slice(0, 7)} / ${found.version}`;
   if (previous === version) return { version, leaves: null };
   const dated = (u: string) => { const m = /(\d\d)\.(\d\d)\.(\d{4})\.pdf/.exec(u); return m ? iso(m[1], m[2], m[3]) : ""; };
   const noteUrl = urls.filter((u) => /Примечания к ЕТТ/.test(decodeURIComponent(u))).sort((a, b) => dated(b).localeCompare(dated(a)))[0];
   const notes = noteUrl ? parseNotes(await pdfItems(await getBytes(net, noteUrl))) : new Map<string, Note[]>();
   const leaves: Leaf[] = [], bad: string[] = [];
   const queue = urls.filter((u) => /\/ru\.\d\d_/.test(u));
-  await Promise.all([0, 1, 2].map(async () => {
+  const [more] = await Promise.all([loadExtra(net, found, today), ...[0, 1, 2].map(async () => {
     for (let u = queue.shift(); u; u = queue.shift()) {
       const r = parseChapter(await pdfItems(await getBytes(net, u)), notes, today);
       leaves.push(...r.leaves);
       bad.push(...r.bad);
     }
-  }));
-  return { version, leaves, bad, note: listed.length >= 90 ? undefined : "index page closed, known list used" };
+  })]);
+  // Rates that were there must not vanish because a list did not open: the old tariff stays until everything is read.
+  if (more.missed.length && loaded) throw new Error(`not read: ${more.missed.join("; ")}`);
+  const note = [listed.length >= 90 ? "" : "index page closed, known list used", more.missed.length ? `not read: ${more.missed.join("; ")}` : ""].filter(Boolean).join("; ");
+  return { version, leaves: addExtra(leaves, more.extra), bad: [...bad, ...more.bad], note: note || undefined };
 }

@@ -7,6 +7,8 @@ import { fingerprint, robotsAllow } from "../src/lib/open-sources";
 import { checkLeaves } from "../src/lib/open-tariffs";
 import { parseCa } from "../src/lib/open-tariffs/america";
 import { eaeuRate, parseChapter, parseNote, parseNotes, type Item } from "../src/lib/open-tariffs/eaeu";
+import { addExtra, kzRates, listUrl, nearest, parseActions, parseList, prefRates } from "../src/lib/open-tariffs/eaeu-lists";
+import { getText } from "../src/lib/open-tariffs/net";
 import { parseAu, parseJp, parseNo, parseTr, parseTrSheet } from "../src/lib/open-tariffs/world";
 import type { Leaf } from "../src/lib/tariff-live";
 
@@ -43,6 +45,71 @@ test("EAEU: temporary rates by date, rates for Russia only, split numbers and ma
   assert.equal(dutyFor("RU", "CN", "3208209001", data([leaves[1]])).dutyPct, 5);
   assert.equal(dutyFor("KZ", "CN", "3208209001", data([leaves[1]])).dutyPct, 10);
   assert.deepEqual(parseNote("Примечание утратило силу."), []);
+});
+
+test("EAEU: Kazakhstan's own rates with footnotes on dates", () => {
+  const head = at(760, [441, "Ставка ввозной", 14]);
+  const list = [
+    ...head, ...at(634, [104, "9616 10 100 0", 14], [192, "– – распылители", 14], [478, "10", 14]), ...at(638, [492, "3", 9]),
+    ...at(600, [104, "9616 10 900 0", 14], [192, "– – насадки", 14], [476, "5", 14]), ...at(604, [490, "22", 9]),
+    ...at(570, [104, "2204 21 110 0", 14], [192, "Эльзас", 14], [450, "13 или 0,5 евро", 14]), ...at(554, [440, "за 1 л в зависимости,", 14]), ...at(538, [470, "что ниже", 14]),
+    ...at(500, [200, "_____________", 14]), ...at(480, [100, "3", 9]), ...at(470, [110, "Ставка ввозной таможенной пошлины применяется с 1 апреля 2023 г.", 14]),
+    ...at(450, [100, "22", 9]), ...at(440, [110, "Ставка ввозной таможенной пошлины Единого таможенного тарифа", 14]), ...at(424, [110, "Евразийского экономического союза применяется с 1 марта 2027 г.", 14]),
+  ];
+  const now = kzRates(list, "2026-12-22");
+  assert.deepEqual(now.bad, []);
+  assert.deepEqual([...now.rates], [["9616101000", { pct: 10 }], ["9616109000", { pct: 5 }], ["2204211100", { pct: 13, unread: true }]]);
+  assert.equal(kzRates(list, "2027-03-01").rates.has("9616109000"), false); // the common tariff again
+  assert.equal(kzRates(list, "2023-01-01").rates.has("9616101000"), false); // not yet
+  const [leaf] = addExtra([{ code: "9616101000", m: [{ k: "mfn", o: ["*"], r: { pct: 12 } }] }], { kz: now.rates, prefs: [] });
+  assert.equal(dutyFor("KZ", "CN", "9616101000", data([leaf])).dutyPct, 10);
+  assert.equal(dutyFor("RU", "CN", "9616101000", data([leaf])).dutyPct, 12);
+});
+
+test("EAEU: rates of trade agreements, the column of the year, goods outside the list", () => {
+  const years = [...at(500, [363, "на 2026", 12], [420, "на 2027", 12], [764, "на 2033", 12]), ...at(400, [46, "7208 51 200 1", 12], [139, "лист", 12], [380, "4,4", 12], [436, "3,8", 12], [775, "0", 12])];
+  assert.deepEqual([2026, 2027, 2040].map((y) => parseList(years, 135, y)[0].text), ["4,4", "3,8", "0"]);
+  const vn = prefRates([{ code: "0201", text: "ставка ЕТТ", refs: [] }, { code: "640399", text: "7,5", refs: [] }, { code: "0402", text: "скидка 25 % от ставки ЕТТ", refs: [] }], "VN").rates;
+  assert.equal(nearest(vn, "0201100001"), "common");
+  const line = (code: string) => addExtra([{ code, m: [{ k: "mfn", o: ["*"], r: { pct: 10 } }] }], { prefs: [{ country: "VN", rest0: true, rates: vn }] });
+  const duty = (code: string) => dutyFor("RU", "VN", code, data(line(code)));
+  assert.equal(duty("7208512001").prefPct, 0); // not in the list: free
+  assert.equal(duty("6403991100").prefPct, 7.5);
+  assert.equal(duty("0402101100").prefPct, 7.5);
+  assert.equal(duty("0201100001").prefPct, undefined); // the agreement gives nothing
+  assert.equal(duty("0201100001").fta, undefined);
+});
+
+test("EAEU: register of anti-dumping measures, the rate of other producers, whole and wide codes", () => {
+  const act = (n: string, countries: string[], tnved: string[], text: string, enddate = "2030-01-01T00:00:00Z", startdate = "2020-01-01T00:00:00Z") => ({ investigationnumber: n, investigationtype: "AD", actual: true, startdate, enddate, exportingcountrycode: countries, tnved, actiondescription: text });
+  const { defence, bad } = parseActions([
+    act("1", ["UA", "CN"], ["7210 49 000 1"], "<p>А. Антидемпинговая пошлина для проката из Китайской Народной Республики:</p><p>– для A Co., Ltd. — 12,69&nbsp;%;</p><p>– для прочих производителей — 17,00 %.</p><p>Б. Антидемпинговая пошлина для проката, происходящего из Украины:</p><p>– для прочих производителей — 23,90 %.</p><p>В. Ценовые обязательства компаний: A.</p>"),
+    act("2", ["CN", "MY"], ["7304"], "в размере 29,39 % от таможенной стоимости"),
+    act("3", ["CN"], ["7210 49 000 1"], "50 %", "2025-01-01T00:00:00Z"),
+    act("4", ["CN"], ["7210 49 000 1"], "60 %", undefined, "2027-01-14T00:00:00Z"),
+  ], "2026-12-22");
+  assert.deepEqual(bad, []);
+  assert.deepEqual(defence.map((d) => [d.id, d.m.o[0], d.m.r.pct, !!d.m.part]), [["1", "UA", 23.9, false], ["1", "CN", 17, false], ["2", "CN", 29.39, true], ["2", "MY", 29.39, true]]);
+  const leaves = addExtra([{ code: "7210490001", m: [{ k: "mfn", o: ["*"], r: { pct: 5 } }] }], { prefs: [], defence });
+  assert.deepEqual(dutyFor("RU", "CN", "7210490001", data(leaves)).extras, [{ kind: "antidumping", rate: { pct: 17 }, counted: true }]);
+  const pipe = addExtra([{ code: "7304410005", m: [{ k: "mfn", o: ["*"], r: { pct: 5 } }] }], { prefs: [], defence });
+  assert.deepEqual(dutyFor("KZ", "MY", "7304410005", data(pipe)).extras, [{ kind: "antidumping", rate: { pct: 29.39 }, counted: false }]);
+  const tr = dutyFor("RU", "TR", "7210490001", data(leaves));
+  assert.deepEqual([tr.extras, tr.defence], [[], true]);
+});
+
+test("EAEU: the newest list on the page, the known one when the page is closed", async () => {
+  const net = (html: string | null) => ({ fetch: (async () => (html == null ? new Response("", { status: 403 }) : new Response(html))) as typeof fetch });
+  const page = "https://eec.eaeunion.org/comission/department/catr/ttr/iran-pref.php";
+  assert.match(await listUrl(net('<a href="/x/решение 1.pdf"><a href="/x/перечень ИРАН на 01-07-2026.pdf"><a href="/x/перечень ИРАН на 01-02-2027.pdf">'), page, "k.pdf"), /01-02-2027\.pdf$/);
+  assert.match(await listUrl(net(null), page, "Preferences/k.pdf"), /ttr\/Preferences\/k\.pdf$/);
+});
+
+test("a download that breaks in the middle is read again", async () => {
+  let n = 0;
+  const broken = () => new Response(new ReadableStream({ start: (c) => c.error(new Error("terminated")) }));
+  assert.equal(await getText({ fetch: (async () => (n++ ? new Response("whole") : broken())) as typeof fetch }, "https://x.test/"), "whole");
+  assert.equal(n, 2);
 });
 
 test("Canada: general tariff for Russia, agreements by column, Canadian dollars", () => {

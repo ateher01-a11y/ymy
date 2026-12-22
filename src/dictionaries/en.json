@@ -2102,7 +2102,7 @@
     "duty": "Import duty ({country})",
     "totalWithDuty": "Total with delivery and duty",
     "vat": "Import VAT {p} (usually recoverable)",
-    "note": "Estimate. For the EU, the UK and the US the official tariff with additional duties is used where it is loaded for the code; for other countries, the general rate from WITS (World Bank) / UNCTAD TRAINS for the latest year available. Excises and fees are in the full cost below; 0% inside customs unions.",
+    "note": "Estimate. For the EU, the UK, the US, the EAEU countries, Canada, Brazil, Türkiye, Norway, Japan and Australia the official tariff is used where it is loaded for the code; for other countries, the general rate from WITS (World Bank) / UNCTAD TRAINS for the latest year available. Anti-dumping duties are shown for the EU, the UK and the EAEU. Excises and fees are in the full cost below; 0% inside customs unions.",
     "unions": {
       "EU": "EU",
       "EAEU": "EAEU",
@@ -3573,7 +3573,7 @@
       "worldExport": "World exporters",
       "worldTotal": "world export {v} M$",
       "duties": "Import duty and VAT",
-      "dutiesHint": "MFN rate from WITS for goods from China (from Germany for China); unions trade duty-free inside. “—” = tariff not loaded yet.",
+      "dutiesHint": "General rate for goods from China (from Germany for China): from the country’s official tariff where it is loaded, otherwise from WITS. Anti-dumping and other additional duties are not included. Unions trade duty-free inside. “—” = tariff not loaded yet.",
       "importer": "Importing country",
       "duty": "Duty",
       "vat": "VAT",

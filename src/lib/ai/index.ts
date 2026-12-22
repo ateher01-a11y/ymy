@@ -6,11 +6,12 @@ import "server-only";
 import type { AiReview, Prisma } from "@prisma/client";
 import { dbAll as db } from "@/lib/db";
 import type { SourceChange } from "@/lib/open-sources";
-import { FEEDS, isHeld, loadFeed, type Edition, type FeedHooks } from "@/lib/open-tariffs";
+import { FEEDS, brokenSpecial, isHeld, loadFeed, type Edition, type FeedHooks } from "@/lib/open-tariffs";
 import { AGENT } from "@/lib/open-tariffs/net";
 import { readPartnerRow } from "@/lib/partner-rates";
 import { knownPlaces } from "@/lib/partner-rates-server";
 import { getSetting, setSetting } from "@/lib/settings";
+import { countryName } from "@/lib/money";
 import { siteBase } from "@/lib/seo";
 import { telegram } from "@/lib/support";
 import { rateText } from "@/lib/tariff-rate";
@@ -79,7 +80,10 @@ export async function feedHooks(): Promise<FeedHooks> {
   };
 }
 
-type DataOutput = { hold: string | null; changed: number; common: number; top: { code: string; before: string; now: string }[]; samples: { n: number; code: string; rate: string; excerpt: string }[]; summary: string; items: unknown[]; proven: number[] };
+const FAMILY_RU: Record<string, string> = { antidumping: "Антидемпинговые пошлины", countervailing: "Компенсационные пошлины", additional: "Дополнительные пошлины" };
+export const familyName = (f: string) => FAMILY_RU[f] ?? (f.startsWith("mfn ") ? `Свои ставки, ${countryName(f.slice(4), "ru")}` : `Льготы, ${countryName(f.slice(5), "ru")}`);
+
+type DataOutput = { hold: string | null; changed: number; common: number; top: { code: string; before: string; now: string }[]; samples: { n: number; code: string; rate: string; excerpt: string }[]; summary: string; items: unknown[]; proven: number[]; special?: { family: string; before: number; now: number; changed: number; broken: boolean }[] };
 
 /** Why the edition must wait, or null. Without the model only the check by code works. */
 async function checkEdition(territory: string, e: Edition, files: Evidence[]): Promise<string | null> {
@@ -87,15 +91,25 @@ async function checkEdition(territory: string, e: Edition, files: Evidence[]): P
   const old = await db.aiReview.findUnique({ where: { key } });
   if (old?.status === "APPROVED") return null;
   if (old) return (old.output as DataOutput | null)?.hold ?? e.held;
-  let hold = e.held && `изменились ${e.changes.length} из ${e.common} общих ставок`;
-  const samples = await pickSamples(e.leaves, e.changes, files, territory).catch(() => []);
+  const special = e.special.map((f) => ({ ...f, broken: brokenSpecial(f) })), broken = special.filter((f) => f.broken);
+  let hold = e.held && [e.held.includes("general rates") ? `изменились ${e.changes.length} из ${e.common} общих ставок` : "", ...broken.map((f) => `${familyName(f.family)}: было кодов ${f.before}, стало ${f.now}, другая ставка у ${f.changed}`)].filter(Boolean).join("; ");
+  const samples: Awaited<ReturnType<typeof pickSamples>> = await pickSamples(e.leaves, e.changes, files, territory).catch(() => []);
+  // Kazakhstan's own rates come from another list with a layout of its own.
+  const kz = territory === "EAEU" && (e.first || special.some((f) => f.family === "mfn KZ")) ? (await pickSamples(e.leaves, [], files, "KZ", "KZ").catch(() => [])).map((x) => ({ ...x, n: x.n + 100 })) : [];
   let ai: Awaited<ReturnType<typeof checkRates>> | null = null;
   const problems: string[] = [];
   if (samples.length) {
     try {
       ai = await checkRates(territory, samples);
       problems.push(...ai.problems);
+      const own = kz.length ? await checkRates("KZ", kz) : null;
+      if (own?.bad) hold = [hold, `ИИ нашёл в перечне Казахстана другие ставки: ${own.proven.length} из ${kz.length} проверенных кодов`].filter(Boolean).join("; ");
       if (ai.bad) hold = [hold, `ИИ нашёл в источнике другие ставки: ${ai.proven.length} из ${samples.length} проверенных кодов`].filter(Boolean).join("; ");
+      if (own) {
+        problems.push(...own.problems.map((p) => `Казахстан: ${p}`));
+        ai = { ...ai, data: { summary: [ai.data.summary, own.data.summary && `Казахстан: ${own.data.summary}`].filter(Boolean).join(" "), items: [...ai.data.items, ...own.data.items] }, proven: [...ai.proven, ...own.proven] };
+        samples.push(...kz);
+      }
     } catch (x) {
       problems.push(`ИИ не проверил: ${errText(x)}`);
     }
@@ -104,7 +118,7 @@ async function checkEdition(territory: string, e: Edition, files: Evidence[]): P
   const output: DataOutput = {
     hold, changed: e.changes.length, common: e.common,
     top: [...e.changes].sort((a, b) => size(b) - size(a)).slice(0, 30).map((c) => ({ code: c.code, before: rateText(c.before), now: rateText(c.now) })),
-    samples: samples.map(({ n, code, rate, excerpt }) => ({ n, code, rate, excerpt })), summary: ai?.data.summary ?? "", items: ai?.data.items ?? [], proven: ai?.proven ?? [],
+    samples: samples.map(({ n, code, rate, excerpt }) => ({ n, code, rate, excerpt })), summary: ai?.data.summary ?? "", items: ai?.data.items ?? [], proven: ai?.proven ?? [], special: special.sort((a, b) => Number(b.broken) - Number(a.broken)).slice(0, 60),
   };
   const r = await add({ key, kind: "DATA", subject: territory, title: `${e.first ? "Первая загрузка" : "Новая редакция"}: ${nameOf(territory)}`, input: { version: e.version, mark: e.mark, lines: e.leaves.length }, output, problems, model: ai?.model ?? null, status: "READY", attention: !!hold });
   if (hold) await telegram(`🔎 YMY: ${nameOf(territory)}, новая редакция ждёт вашего решения: ${hold}. Пока действуют прежние ставки.\n${adminUrl(r.id)}`);

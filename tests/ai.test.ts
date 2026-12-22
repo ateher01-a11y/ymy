@@ -9,7 +9,7 @@ import { chunks } from "@/lib/ai/tasks";
 import { filePages, textDiff, withoutContacts } from "@/lib/ai/text";
 import { checkRepair, numbersIn, quoted } from "@/lib/ai/verify";
 import { sourceDiff } from "@/lib/open-sources";
-import { FEEDS, compareLeaves, isHeld, loadFeed } from "@/lib/open-tariffs";
+import { FEEDS, brokenSpecial, compareLeaves, compareSpecial, isHeld, loadFeed } from "@/lib/open-tariffs";
 import { setSetting } from "@/lib/settings";
 import type { Leaf } from "@/lib/tariff-live";
 import { db, uid } from "./helpers";
@@ -82,6 +82,23 @@ test("repair: only an address linked from the same site", () => {
 test("Kazakhstan's own rates do not count as a change of the general rate", () => {
   const a: Leaf[] = [{ code: "7208100000", m: [{ k: "mfn", o: ["*"], r: { pct: 5 } }] }];
   assert.equal(compareLeaves(a, [{ code: "7208100000", m: [{ k: "mfn", o: ["*"], i: ["KZ"], r: { pct: 0 } }, ...a[0].m] }]).changes.length, 0);
+});
+
+test("special rates: a vanished list and a spread duty are held, yearly steps and a first load are not", () => {
+  const line = (i: number, m: Leaf["m"]): Leaf => ({ code: String(7200000000 + i), m });
+  const many = (n: number, m: (i: number) => Leaf["m"]) => Array.from({ length: n }, (_, i) => line(i, m(i)));
+  const kz = (pct: number): Leaf["m"] => [{ k: "mfn", o: ["*"], i: ["KZ"], r: { pct } }];
+  const pref = (pct: number): Leaf["m"] => [{ k: "pref", o: ["AE"], r: { pct } }];
+  const ad = (pct: number): Leaf["m"] => [{ k: "antidumping", o: ["CN"], r: { pct } }];
+  const held = (a: Leaf[], b: Leaf[]) => compareSpecial(a, b).filter(brokenSpecial).map((f) => f.family);
+  assert.deepEqual(held([], many(3900, () => kz(5))), []);
+  assert.deepEqual(held(many(3900, () => kz(5)), many(1000, () => kz(5))), ["mfn KZ"]);
+  assert.deepEqual(held(many(3900, () => kz(5)), many(3900, (i) => kz(i % 4 ? 5 : 7))), ["mfn KZ"]);
+  assert.deepEqual(held(many(3900, () => kz(5)), many(3900, (i) => kz(i % 20 ? 5 : 7))), []);
+  assert.deepEqual(held(many(3000, () => pref(5)), many(3000, () => pref(4))), []);
+  assert.deepEqual(held(many(3000, () => pref(5)), many(3000, () => [])), ["pref AE"]);
+  assert.deepEqual(held(many(150, () => ad(20)), many(2000, () => ad(20))), ["antidumping"]);
+  assert.deepEqual(held(many(150, () => ad(20)), many(170, () => ad(25))), []);
 });
 
 // ---------- tariff editions ----------

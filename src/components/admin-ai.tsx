@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { AiReview } from "@prisma/client";
 import { decideReview, runAiNow, saveAiLimits, testAi, uploadPriceList } from "@/app/actions/ai";
 import { CityOptions } from "@/components/site/landed";
+import { familyName } from "@/lib/ai";
 import { YANDEX_MODELS, aiSpend, getAiLimits, provider } from "@/lib/ai/llm";
 import { TASK_PROMPTS, systemPrompt, type Task } from "@/lib/ai/prompts";
 import type { PriceRow } from "@/lib/ai/tasks";
@@ -26,7 +27,7 @@ const VERDICT_RU: Record<string, string> = { match: "совпадает", mismat
 
 type SP = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
-type Data = { hold: string | null; changed: number; common: number; top: { code: string; before: string; now: string }[]; samples: { n: number; code: string; rate: string; excerpt: string }[]; summary: string; items: { n: number; verdict: string; sourceRate: string; quote: string; why: string }[]; proven: number[] };
+type Data = { hold: string | null; changed: number; common: number; top: { code: string; before: string; now: string }[]; samples: { n: number; code: string; rate: string; excerpt: string }[]; summary: string; items: { n: number; verdict: string; sourceRate: string; quote: string; why: string }[]; proven: number[]; special?: { family: string; before: number; now: number; changed: number; broken: boolean }[] };
 type Change = { summary: string; importance: string; effectiveFrom: string; action: string; quotes: string[]; links: string[] };
 type Repair = { cause: string; summary: string; oldUrl: string; newUrl: string; columns: { need: string; was: string; now: string }[]; devTask: string; quotes: string[] };
 
@@ -157,6 +158,7 @@ function Review({ r, lang, day }: { r: AiReview; lang: Locale; day: Intl.DateTim
                   <td className="py-1"><span className={data.proven.includes(s.n) ? "font-medium text-red-700" : ""}>{VERDICT_RU[i?.verdict ?? ""] ?? "нет ответа"}{i?.verdict === "mismatch" ? `: в источнике ${i.sourceRate}` : ""}</span>{i?.why && <span className="block text-xs text-muted">{i.why}</span>}
                     <details className="text-xs text-muted"><summary className="cursor-pointer">строка источника</summary><pre className="max-w-xl whitespace-pre-wrap break-words">{s.excerpt}</pre></details></td></tr>); })}</tbody></table></div>
           )}
+          {!!data.special?.length && <details open={data.special.some((f) => f.broken)}><summary className="cursor-pointer">Льготы, ставки отдельных стран и защитные пошлины: {data.special.length}</summary><ul className="mt-1 text-xs" data-testid="ai-special">{data.special.map((f) => <li key={f.family} className={f.broken ? "text-red-700" : ""}>{familyName(f.family)}: было кодов {f.before}, стало {f.now}, другая ставка у {f.changed}</li>)}</ul></details>}
           {data.top.length > 0 && <details open={!!data.hold}><summary className="cursor-pointer">Самые большие изменения: {data.top.length}</summary><ul className="mt-1 columns-1 text-xs sm:columns-2">{data.top.map((t) => <li key={t.code} className="tabular-nums">{t.code}: было {t.before}, стало {t.now}</li>)}</ul></details>}
         </>
       )}

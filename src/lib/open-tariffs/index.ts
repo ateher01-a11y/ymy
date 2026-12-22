@@ -13,7 +13,7 @@ import type { FeedResult, Net } from "./net";
 import { AU_PAGE, JP_PAGE, NO_PAGE, TR_PAGE, loadAu, loadJp, loadNo, loadTr } from "./world";
 
 /** days: how often the page is looked at. */
-export const FEEDS: Record<string, { page: string; days: number; load: (net: Net, previous?: string | null) => Promise<FeedResult> }> = {
+export const FEEDS: Record<string, { page: string; days: number; load: (net: Net, previous?: string | null, loaded?: boolean) => Promise<FeedResult> }> = {
   EAEU: { page: EAEU_PAGE, days: 7, load: loadEaeu },
   US: { page: US_PAGE, days: 7, load: loadUs },
   TR: { page: TR_PAGE, days: 7, load: loadTr },
@@ -47,10 +47,41 @@ export function compareLeaves(old: Leaf[], now: Leaf[]): { common: number; chang
   return { common, changes, share: common ? changes.length / common : 0 };
 }
 const MAX_SHARE = 0.15, MIN_COMMON = 500;
-/** The same rates give the same mark on any day: the operator approves an edition by it. */
-export const editionMark = (leaves: Leaf[]) => createHash("sha256").update(leaves.map((l) => `${l.code}:${general(l) ? rateText(general(l)!) : ""}`).sort().join("\n")).digest("hex").slice(0, 16);
+/** The same measures give the same mark on any day: the operator approves an edition by it. */
+export const editionMark = (leaves: Leaf[]) => createHash("sha256").update(leaves.map((l) => `${l.code}:${JSON.stringify(l.m)}`).sort().join("\n")).digest("hex").slice(0, 16);
 
-export type Edition = { version: string; mark: string; leaves: Leaf[]; first: boolean; changes: RateChange[]; common: number; held: string | null };
+/** Rates besides the general one: own rates of a member of a union ("mfn KZ"), preferences by origin ("pref VN"), trade defence. */
+export type SpecialChange = { family: string; before: number; now: number; changed: number };
+const TOTAL = new Set(["antidumping", "countervailing", "additional"]);
+function families(leaves: Leaf[]) {
+  const out = new Map<string, Map<string, string>>();
+  const put = (family: string, code: string, r: string) => { const f = out.get(family) ?? new Map<string, string>(); f.set(code, `${f.get(code) ?? ""}${r};`); out.set(family, f); };
+  for (const l of leaves) for (const m of l.m) {
+    if (m.k === "mfn") for (const i of m.i ?? []) put(`mfn ${i}`, l.code, rateText(m.r));
+    else if (m.k === "pref") for (const o of m.o) put(`pref ${o}`, l.code, rateText(m.r));
+    else if (TOTAL.has(m.k)) put(m.k, l.code, `${m.o.join(" ")} ${rateText(m.r)}${m.part ? " part" : ""}`);
+  }
+  return out;
+}
+export function compareSpecial(old: Leaf[], now: Leaf[]): SpecialChange[] {
+  const a = families(old), b = families(now);
+  return [...new Set([...a.keys(), ...b.keys()])].map((family) => {
+    const x = a.get(family) ?? new Map<string, string>(), y = b.get(family) ?? new Map<string, string>();
+    return { family, before: x.size, now: y.size, changed: [...y].filter(([c, r]) => x.has(c) && x.get(c) !== r).length };
+  }).filter((f) => f.changed || f.before !== f.now);
+}
+/**
+ * A list read wrongly shows itself by rates that vanish, by many other own rates of a member, or by a trade defence duty that spreads
+ * over the tariff. Yearly steps of preferences are usual and are let through; a list that appears for the first time too.
+ */
+export function brokenSpecial(f: SpecialChange): boolean {
+  if (f.before < 20) return false;
+  if (f.now < f.before * 0.6) return true;
+  if (f.family.startsWith("mfn ")) return f.before >= MIN_COMMON && f.changed > f.before * MAX_SHARE;
+  return TOTAL.has(f.family) && f.now > f.before * 2 && f.now - f.before > 100;
+}
+
+export type Edition = { version: string; mark: string; leaves: Leaf[]; first: boolean; changes: RateChange[]; special: SpecialChange[]; common: number; held: string | null };
 /** Watchers of the loaders (src/lib/ai): the network with a record of what was read, a check before saving, a report of a failure. */
 export type FeedHooks = {
   net: (territory: string, net: Net) => Net;
@@ -80,7 +111,7 @@ async function save(db: PrismaClient, territory: string, leaves: Leaf[]) {
 export async function loadFeed(db: PrismaClient, territory: string, net: Net = { fetch }, hooks?: FeedHooks, accept?: string) {
   const old = await db.tariffFeed.findUnique({ where: { territory } });
   try {
-    const r = await FEEDS[territory].load(hooks?.net(territory, net) ?? net, old?.status === "OK" ? old.version : null);
+    const r = await FEEDS[territory].load(hooks?.net(territory, net) ?? net, old?.status === "OK" ? old.version : null, !!old?.lines);
     if (!r.leaves) {
       await db.tariffFeed.update({ where: { territory }, data: { checkedAt: new Date() } });
       await db.tariffMeasure.updateMany({ where: { territory, source: "OPEN" }, data: { fetchedAt: new Date() } });
@@ -91,7 +122,9 @@ export async function loadFeed(db: PrismaClient, territory: string, net: Net = {
     const diff = compareLeaves(inUse, r.leaves), mark = editionMark(r.leaves);
     if (accept !== mark) {
       let held = diff.common >= MIN_COMMON && diff.share > MAX_SHARE ? `${diff.changes.length} of ${diff.common} general rates have changed` : null;
-      if (hooks && (!inUse.length || diff.changes.length)) held = (await hooks.check(territory, { version: r.version, mark, leaves: r.leaves, first: !inUse.length, changes: diff.changes, common: diff.common, held })) ?? held;
+      const special = compareSpecial(inUse, r.leaves), broken = special.filter(brokenSpecial);
+      if (broken.length) held = [held, ...broken.map((f) => `${f.family}: ${f.before} codes before, ${f.now} now, ${f.changed} with another rate`)].filter(Boolean).join("; ");
+      if (hooks && (!inUse.length || diff.changes.length || special.length)) held = (await hooks.check(territory, { version: r.version, mark, leaves: r.leaves, first: !inUse.length, changes: diff.changes, special, common: diff.common, held })) ?? held;
       if (held) throw new Error(`${HELD}${held}`);
     }
     await save(db, territory, r.leaves);

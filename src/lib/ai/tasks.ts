@@ -15,7 +15,8 @@ import { checkRepair, currencyIn, numbersIn, provenMismatches, quoted, toNumber,
 export type Evidence = { url: string; status: number; type: string; bytes: Uint8Array | null };
 const SAMPLES = 15, PER_FILE = 5, FILES_TRIED = 6, FILE_CHARS = 12_000_000;
 const codeAt = (code: string) => new RegExp(`(?<![\\d.])${[...code].join("[\\s.\\-|]*")}(?!\\d)`);
-const general = (l: Leaf) => l.m.find((m) => m.k === "mfn" && !m.i && m.o.includes("*"))?.r;
+/** The rate to compare: the general one, or a member's own ("KZ" in the tariff of the EAEU). */
+const rateIn = (l: Leaf, member?: string) => l.m.find((m) => m.k === "mfn" && (member ? m.i?.includes(member) : !m.i) && m.o.includes("*"))?.r;
 
 /** Title lines of a table above a line: short lines at the top of the sheet and the nearest row of words in several columns. */
 function tableHead(lines: string[], at: number): string[] {
@@ -27,8 +28,9 @@ function tableHead(lines: string[], at: number): string[] {
 }
 
 /** A few codes with the lines of the source around them, from different files; codes with a changed rate go first. */
-export async function pickSamples(leaves: Leaf[], changes: { code: string; before: Rate; now: Rate }[], files: Evidence[], territory = "", random = Math.random): Promise<(Sample & { r: Rate })[]> {
-  const guide = FEED_GUIDE[territory];
+export async function pickSamples(leaves: Leaf[], changes: { code: string; before: Rate; now: Rate }[], files: Evidence[], guideKey = "", member?: string, random = Math.random): Promise<(Sample & { r: Rate })[]> {
+  const guide = FEED_GUIDE[guideKey];
+  const general = (l: Leaf) => rateIn(l, member);
   const changed = new Map(changes.map((c) => [c.code, c]));
   const shuffled = <T>(a: T[]) => a.map((x) => [random(), x] as const).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
   // One code can stand on several lines of the tariff: such codes can't be compared one to one.
@@ -36,7 +38,7 @@ export async function pickSamples(leaves: Leaf[], changes: { code: string; befor
   for (const l of leaves) count.set(l.code, (count.get(l.code) ?? 0) + 1);
   const pool = leaves.filter((l) => general(l) && count.get(l.code) === 1);
   const out: (Sample & { r: Rate })[] = [];
-  const list = shuffled(files.filter((f) => f.status === 200 && f.bytes && f.bytes.length > 2000));
+  const list = shuffled(files.filter((f) => f.status === 200 && f.bytes && f.bytes.length > 2000 && (!guide?.files || guide.files.test(f.url))));
   for (const f of list.slice(0, Math.max(FILES_TRIED, 1))) {
     if (out.length >= SAMPLES) break;
     const pages = await filePages(f.bytes!, decodeURIComponent(f.url.split("/").pop() || "файл"), f.type).then((ps) => ps.filter((p) => !guide?.skip?.test(p.lines.slice(0, 6).join(" ")))).catch(() => [] as Page[]);
