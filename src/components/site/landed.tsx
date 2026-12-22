@@ -65,7 +65,7 @@ export function modeLabel(e: Estimate, dict: Dictionary) {
 }
 
 /** One line on a product tile: price with delivery to the buyer's city and the transit time. */
-export async function LandedLine({ p, price, incoterm, lang, dict, to }: { p: Priced; price: number; incoterm?: string; lang: Locale; dict: Dictionary; to?: string | null }) {
+export async function LandedLine({ p, price, incoterm, lang, dict, to }: { p: Priced & Parameters<typeof supplyFor>[0]; price: number; incoterm?: string; lang: Locale; dict: Dictionary; to?: string | null }) {
   const l = dict.site.landed;
   const dest = await getDestination(to);
   if (!dest) return null;
@@ -74,7 +74,7 @@ export async function LandedLine({ p, price, incoterm, lang, dict, to }: { p: Pr
   const duty = await getDuty(dest.country, p.originCountry, p.hsCode);
   const ctx = await deliveryContext(to);
   // The full cost of the minimum lot on the price's Incoterms: freight, insurance, customs, bank, documents.
-  const sheet = ctx ? productSheet(p, { goods: price * e.lot.qty, incoterm: incoterm ?? "EXW", e, duty, rates: ctx.rates, cc: await costContext() }) : null;
+  const sheet = ctx ? productSheet(p, { goods: price * e.lot.qty, incoterm: incoterm ?? "EXW", e, duty, rates: ctx.rates, cc: await costContext(), supply: supplyFor(p, e.lot.qty) }) : null;
   const unitTotal = sheet ? sheet.total / e.lot.qty : price + e.perUnit;
   return (
     <div className="mt-1.5 border-t border-dashed border-line pt-1.5 text-xs" data-testid="landed">
@@ -199,7 +199,7 @@ export async function LandedBox({ p, price, incoterm, moq, lang, dict, want, sel
       )}
       {duty && duty.status !== "domestic" && e && <p className="mt-2 text-[11px] leading-4 text-muted" data-testid="duty-note">{dict.duty.note}</p>}
       <PairRate currency={p.currency} lang={lang} dict={dict} />
-      {sheet && e && <CostSheetView s={sheet} qty={e.lot.qty} unit={unitLabel(p.unit, dict)} lang={lang} dict={dict} open />}
+      {sheet && e && <CostSheetView s={sheet} place={["CPT", "CIP", "CFR", "CIF", "DAP", "DPU", "DDP"].includes(sheet.incoterm) ? cityName(e.city, lang) : from && cityName(from, lang)} qty={e.lot.qty} unit={unitLabel(p.unit, dict)} lang={lang} dict={dict} open />}
       {e && <CalcBreakdown e={e} unit={p.unit} lang={lang} dict={dict} />}
       {compare && <Link href={compare} className="mt-2 inline-block text-sm font-medium text-brand hover:underline" data-testid="compare-delivery">{dict.freight.compare} →</Link>}
     </div>

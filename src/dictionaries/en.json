@@ -2373,7 +2373,7 @@
     "vat": "Import VAT (usually recoverable, not in the total)",
     "note": "Estimates from typical tariffs, not quotes: the exact figures are agreed in the deal. Who pays what follows Incoterms 2020 for the term of the price.",
     "embargo": "Comprehensive embargo on one side: trade and payments are mostly prohibited. Check before going further.",
-    "restricted": "Sanctions between these countries: many goods, banks and payments are restricted. Check the goods and the counterparty.",
+    "restricted": "Sanctions between these countries: many goods, banks and payments are restricted. Check the goods and the counterparty. This is a hint by country, not a clearance: goods, companies and banks are checked separately.",
     "bankPrefix": "Bank:",
     "groups": {
       "transport": "Transport",
@@ -2418,7 +2418,8 @@
       "special.OVERSIZE": "Out-of-gauge surcharge {pct}%",
       "special.dgDocs": "Dangerous goods declaration and packing certificate",
       "special.permits": "Road permits and escort for oversize cargo",
-      "insurance": "Cargo insurance, all risks · {pct}% of 110% of goods and freight",
+      "insurance": "Cargo insurance · {pct}% of 110% of goods and freight",
+      "insurance.min": "Cargo insurance · minimum premium of ${min}, because {pct}% of 110% of goods and freight is less",
       "export.clearance": "Export customs declaration (broker and fee)",
       "export.duty": "Export duty {pct}%",
       "export.quota": "Export quota or floating duty: check the current rate",
@@ -2549,6 +2550,7 @@
     "possible": "Possible costs, not in the total: {n}",
     "possibleHint": "They do not happen in every deal. The amounts are a guide: check them before signing the contract.",
     "byCase": "by case",
+    "partial": "without items still to be checked: {n}",
     "notInTotal": "not in the total"
   },
   "legal": {

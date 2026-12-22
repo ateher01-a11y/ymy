@@ -39,3 +39,4 @@ jobs:
       - run: npx prisma generate
       - run: npx prisma migrate deploy
       - run: npm test
+      - run: npm run test:costs
