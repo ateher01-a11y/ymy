@@ -59,7 +59,7 @@ export async function resetPassword(_prev: ResetState, fd: FormData): Promise<Re
 
   const hash = await hashPassword(password);
   await db.$transaction([
-    db.user.update({ where: { id: row.userId }, data: { passwordHash: hash } }),
+    db.user.update({ where: { id: row.userId }, data: { passwordHash: hash, emailVerifiedAt: new Date() } }),
     db.passwordReset.updateMany({ where: { userId: row.userId, usedAt: null }, data: { usedAt: new Date() } }),
     db.session.deleteMany({ where: { userId: row.userId } }),
   ]);

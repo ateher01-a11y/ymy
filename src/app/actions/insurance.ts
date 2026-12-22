@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { costsEditable } from "@/lib/deal";
 import { db } from "@/lib/db";
+import { INSURER_CONNECTED } from "@/config/payments";
+import { sandboxFor } from "@/lib/payments/providers";
 import { getRates } from "@/lib/queries";
 import { insuranceFor } from "@/lib/trade-costs";
 
@@ -21,15 +23,18 @@ export async function insureCargo(fd: FormData) {
   const company = user?.memberships[0]?.company;
   if (!user || !company) redirect(`/${lang}/login`);
   const dealId = String(fd.get("dealId") ?? "");
-  const d = await db.deal.findUnique({ where: { id: dealId }, include: { bookings: { include: { offer: true } }, policies: true, tracking: { orderBy: { createdAt: "desc" }, take: 1 } } });
+  const d = await db.deal.findUnique({ where: { id: dealId }, include: { buyer: true, seller: true, bookings: { include: { offer: true } }, policies: true, tracking: { orderBy: { createdAt: "desc" }, take: 1 } } });
   if (!d || (d.buyerId !== company.id && d.sellerId !== company.id)) redirect(`/${lang}/account/deals`);
+  if (d.approval) redirect(`/${lang}/deals/${dealId}?err=approval`);
+  // No insurer behind it yet: a real deal gets the estimate only, never a policy that covers nothing.
+  if (!INSURER_CONNECTED && !sandboxFor(d)) redirect(`/${lang}/deals/${dealId}#insurance`);
   if (["CLOSED", "CANCELLED"].includes(d.status) || d.policies.some((p) => p.status === "ISSUED")) redirect(`/${lang}/deals/${dealId}#insurance`);
   const rates = await getRates();
   const mode = String(fd.get("mode") ?? "") || d.bookings[0]?.offer.mode || d.tracking[0]?.mode || "MULTIMODAL";
   const q = insuranceFor({ goods: Number(d.goodsTotal), freight: Number(d.freight ?? 0), currency: d.currency, mode, incoterm: d.incoterm, rates });
   const route = d.bookings[0] ? `${d.bookings[0].offer.origin} → ${d.bookings[0].offer.destination}` : null;
   const number = `INS-${new Date().toISOString().slice(2, 7).replace("-", "")}-${d.id.slice(-5).toUpperCase()}${Math.floor(Math.random() * 90 + 10)}`;
-  const sandbox = !process.env.INSURANCE_API_KEY;
+  const sandbox = !INSURER_CONNECTED;
   await db.insurancePolicy.create({
     data: { dealId, companyId: company.id, number, insurer: await insurerName(), sumInsured: q.insured, premium: q.premium, ratePct: q.ratePct, currency: d.currency, mode, route, sandbox },
   });

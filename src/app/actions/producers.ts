@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { CompanyType, ProducerStage } from "@prisma/client";
 import { siteBase } from "@/lib/agent/offers";
+import { LEGAL_EDITION } from "@/config/legal";
 import { createSession, hashPassword } from "@/lib/auth";
 import { requireAdmin } from "@/lib/admin";
 import { dbAll as db } from "@/lib/db";
@@ -107,8 +108,13 @@ async function takeOver(producerId: string, email: string, name: string | null, 
       },
     });
     let user = await tx.user.findUnique({ where: { email } });
-    if (!user) user = await tx.user.create({ data: { email, name, passwordHash, locale: lang } });
-    else if (passwordHash && !user.passwordHash) await tx.user.update({ where: { id: user.id }, data: { passwordHash } });
+    // The link came by e-mail, so the address is proven. An account opened earlier without that proof may belong to
+    // someone else who typed this address: the password set now replaces theirs and their sessions end.
+    if (!user) user = await tx.user.create({ data: { email, name, passwordHash, locale: lang, emailVerifiedAt: new Date(), termsVersion: LEGAL_EDITION, termsAcceptedAt: new Date() } });
+    else if (passwordHash) {
+      await tx.user.update({ where: { id: user.id }, data: { passwordHash, emailVerifiedAt: new Date() } });
+      await tx.session.deleteMany({ where: { userId: user.id } });
+    }
     await tx.membership.create({ data: { userId: user.id, companyId: company.id, role: "owner" } });
     await tx.producer.update({ where: { id: p.id }, data: { companyId: company.id, stage: "CLAIMED", stageAt: new Date() } });
     return { user, company, producer: p };
@@ -122,10 +128,11 @@ export async function confirmClaim(_prev: ClaimState, fd: FormData): Promise<Cla
   const claim = token ? await db.producerClaim.findUnique({ where: { tokenHash: sha256(token) }, include: { producer: true } }) : null;
   if (!claim || claim.kind !== "claim" || claim.status !== "pending" || (claim.expiresAt && claim.expiresAt < new Date())) return { error: "expired" };
   if (claim.producer.companyId) return { error: "taken" };
-  const existing = await db.user.findUnique({ where: { email: claim.email }, select: { passwordHash: true } });
+  const existing = await db.user.findUnique({ where: { email: claim.email }, select: { passwordHash: true, emailVerifiedAt: true } });
+  const proven = !!existing?.passwordHash && !!existing.emailVerifiedAt;
   const password = String(fd.get("password") ?? "");
-  if (!existing?.passwordHash && (password.length < 8 || password.length > 200)) return { error: "password" };
-  const hash = !existing?.passwordHash ? await hashPassword(password) : null;
+  if (!proven && (password.length < 8 || password.length > 200)) return { error: "password" };
+  const hash = !proven ? await hashPassword(password) : null;
   const { user, company } = await takeOver(claim.producerId, claim.email, claim.name, lang, hash);
   await db.producerClaim.update({ where: { id: claim.id }, data: { status: "done", doneAt: new Date(), tokenHash: null } });
   await createSession(user.id);

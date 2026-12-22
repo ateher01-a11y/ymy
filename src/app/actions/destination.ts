@@ -23,5 +23,17 @@ export async function setDestination(fd: FormData) {
       if (u.pathname.startsWith("/") && !u.pathname.startsWith("//")) back = u.pathname + (u.search || "");
     } catch {}
   }
+  // The product page's calculator sends the quantity and terms together with the city.
+  const self = String(fd.get("self") ?? "");
+  if (/^\/[a-z]{2}\/products\/[\w%.~-]+$/.test(self)) {
+    const q = new URLSearchParams();
+    if (Number(fd.get("qty")) > 0) {
+      q.set("qty", String(fd.get("qty")));
+      if (fd.get("qu")) q.set("qu", String(fd.get("qu")));
+    }
+    if (fd.get("pay")) q.set("pay", String(fd.get("pay")));
+    if (fd.get("insp") === "1") q.set("insp", "1");
+    back = `${self}${q.size ? `?${q}` : ""}`;
+  }
   redirect(back);
 }

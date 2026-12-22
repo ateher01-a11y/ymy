@@ -3,11 +3,14 @@ import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from "no
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
 import { db } from "@/lib/db";
+import { forgive, tooMany } from "@/lib/throttle";
 
 const scrypt = promisify(scryptCb) as (password: string, salt: Buffer, keylen: number) => Promise<Buffer>;
 
 const COOKIE = "ymy_session";
 const SESSION_DAYS = 30;
+// Platform staff sign in again every week.
+const STAFF_SESSION_DAYS = 7;
 
 // ---- passwords: scrypt with a per-user random salt, stored as "scrypt$salt$hash" (base64) ----
 
@@ -32,7 +35,8 @@ const sha256 = (value: string) => createHash("sha256").update(value).digest("hex
 
 export async function createSession(userId: string) {
   const token = randomBytes(32).toString("base64url");
-  const expiresAt = new Date(Date.now() + SESSION_DAYS * 86_400_000);
+  const staff = await db.user.findUnique({ where: { id: userId }, select: { isAdmin: true } });
+  const expiresAt = new Date(Date.now() + (staff?.isAdmin ? STAFF_SESSION_DAYS : SESSION_DAYS) * 86_400_000);
   await db.session.create({ data: { tokenHash: sha256(token), userId, expiresAt } });
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
@@ -48,6 +52,24 @@ export async function deleteSession() {
   const token = store.get(COOKIE)?.value;
   if (token) await db.session.deleteMany({ where: { tokenHash: sha256(token) } });
   store.delete(COOKIE);
+}
+
+/** Signs the user out everywhere except this browser. */
+export async function endOtherSessions(userId: string) {
+  const token = (await cookies()).get(COOKIE)?.value;
+  await db.session.deleteMany({ where: { userId, ...(token ? { tokenHash: { not: sha256(token) } } : {}) } });
+}
+
+/** Checks the current password, saves the new one and ends the user's other sessions. */
+export async function changePassword(userId: string, current: string, next: string): Promise<boolean> {
+  const row = await db.user.findUnique({ where: { id: userId }, select: { passwordHash: true } });
+  // A stolen browser session must not become a way to guess the password.
+  if (await tooMany([{ key: ["password", userId], max: 8, minutes: 15 }])) return false;
+  if (!(await verifyPassword(current, row?.passwordHash ?? null))) return false;
+  await db.user.update({ where: { id: userId }, data: { passwordHash: await hashPassword(next) } });
+  await endOtherSessions(userId);
+  await forgive(["password", userId]);
+  return true;
 }
 
 /** The signed-in user with their companies, or null. Reads cookies: render callers inside <Suspense>. */

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile";
 import { RefNav } from "@/components/site/ref-nav";
 import { hsChapterName } from "@/data/hs-chapters";
-import { db } from "@/lib/db";
+import { db, visibleProductSql } from "@/lib/db";
 import { getDuty } from "@/lib/duties-server";
 import { countryExport } from "@/lib/export-stats";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
@@ -59,9 +59,10 @@ async function HsCodePageBody({ params }: PageProps<"/[lang]/hs/[code]">) {
 
 async function Body({ lang, dict, c }: { lang: Locale; dict: Dictionary; c: string }) {
   const r = dict.bx.ref;
+  const visible = await visibleProductSql();
   const [products, sub, origins] = await Promise.all([
     db.product.findMany({ where: { published: true, hsCode: { startsWith: c }, company: { blocked: false } }, include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } }, take: 12, orderBy: { updatedAt: "desc" } }),
-    c.length < 6 ? db.$queryRaw<{ code: string; n: bigint }[]>`SELECT substr("hsCode", 1, ${c.length + 2}::int) AS code, count(*) AS n FROM "Product" WHERE published AND "hsCode" LIKE ${c + "%"} AND length("hsCode") >= ${c.length + 2}::int GROUP BY 1 ORDER BY 1` : Promise.resolve([]),
+    c.length < 6 ? db.$queryRaw<{ code: string; n: bigint }[]>`SELECT substr("hsCode", 1, ${c.length + 2}::int) AS code, count(*) AS n FROM "Product" WHERE published AND ${visible} AND "hsCode" LIKE ${c + "%"} AND length("hsCode") >= ${c.length + 2}::int GROUP BY 1 ORDER BY 1` : Promise.resolve([]),
     db.product.groupBy({ by: ["originCountry"], where: { published: true, hsCode: { startsWith: c } }, _count: true, orderBy: { _count: { originCountry: "desc" } }, take: 10 }),
   ]);
   const tree = await goodsTree();

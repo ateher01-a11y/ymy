@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { WORLD_LAND } from "@/data/world-land";
 import { MAP_H, MAP_W, ROUTES, fleetAt, project, routePaths, type ShipPosition, type ShipType } from "@/lib/fleet";
 
@@ -19,6 +19,7 @@ const flagEmoji = (cc: string) => String.fromCodePoint(...[...cc.toUpperCase()].
 
 /** World map with the demo fleet moving along shipping lanes; click a ship for its card. */
 export function VesselMap({ lang, tx }: { lang: string; tx: VesselMapText }) {
+  const box = useRef<HTMLElement>(null);
   const [now, setNow] = useState<number | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
@@ -33,8 +34,19 @@ export function VesselMap({ lang, tx }: { lang: string; tx: VesselMapText }) {
       }
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    // Ships move only while the map is on screen; with "reduce motion" on they stand where they are.
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const watch = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      if (!e.isIntersecting) return;
+      if (still) setNow(Date.now());
+      else raf = requestAnimationFrame(tick);
+    });
+    if (box.current) watch.observe(box.current);
+    return () => {
+      cancelAnimationFrame(raf);
+      watch.disconnect();
+    };
   }, []);
 
   const fleet = useMemo(() => (now === null ? [] : fleetAt(now)), [now]);
@@ -45,7 +57,7 @@ export function VesselMap({ lang, tx }: { lang: string; tx: VesselMapText }) {
   const types = Object.keys(COLOR) as ShipType[];
 
   return (
-    <section className="relative mt-14 overflow-hidden border border-black bg-[radial-gradient(ellipse_at_30%_20%,#1d3a78_0%,#0e1f48_55%,#081534_100%)] text-white">
+    <section ref={box} className="relative mt-14 overflow-hidden border border-black bg-[radial-gradient(ellipse_at_30%_20%,#1d3a78_0%,#0e1f48_55%,#081534_100%)] text-white">
       <div className="flex flex-wrap items-end justify-between gap-4 px-6 pt-6 sm:px-10 sm:pt-8">
         <div>
           <h2 className="font-hull font-bold text-[34px] uppercase leading-none tracking-[0.08em] sm:text-[48px]">{tx.title}</h2>

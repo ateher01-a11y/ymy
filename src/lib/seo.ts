@@ -50,7 +50,7 @@ export function pageMeta(o: { lang: Locale; path: string; title: string; descrip
   return {
     title: o.absoluteTitle ? { absolute: o.title } : o.title,
     description: description || undefined,
-    alternates: { canonical: url, languages: languageAlternates(o.path), types: { "text/markdown": `/md${url}` } },
+    alternates: { canonical: url, languages: languageAlternates(o.path), types: { "text/markdown": `/md${url.split("?")[0]}` } },
     openGraph: {
       // Next.js has no og:type "product": product pages add it in products/[slug]/layout.tsx.
       ...(o.type === "product" ? {} : { type: o.type ?? "website" }),
@@ -67,6 +67,12 @@ export function pageMeta(o: { lang: Locale; path: string; title: string; descrip
   };
 }
 
+/** The next pages of a list are pages of their own (?page=2): each one names itself as canonical. */
+export function pagedPath(path: string, page: unknown) {
+  const n = typeof page === "string" ? Math.floor(Number(page)) : 1;
+  return n > 1 && n < 10_000 ? `${path}?page=${n}` : path;
+}
+
 /** generateMetadata for a section page whose title and description come from the dictionary's "seo" block. */
 export function sectionMeta(path: string, pick: (d: Dictionary) => { title: string; description?: string }) {
   return async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -74,6 +80,16 @@ export function sectionMeta(path: string, pick: (d: Dictionary) => { title: stri
     if (!hasLocale(lang)) return {};
     const m = pick(await getDictionary(lang));
     return pageMeta({ lang, path, ...m });
+  };
+}
+
+/** The same for a list with pages. */
+export function listMeta(path: string, pick: (d: Dictionary) => { title: string; description?: string }) {
+  return async function generateMetadata({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
+    const { lang } = await params;
+    if (!hasLocale(lang)) return {};
+    const m = pick(await getDictionary(lang));
+    return pageMeta({ lang, path: pagedPath(path, (await searchParams).page), ...m });
   };
 }
 

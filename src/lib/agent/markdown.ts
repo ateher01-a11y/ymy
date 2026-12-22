@@ -5,7 +5,7 @@ import { urlKey } from "@/lib/slug";
  * and /md/{lang}/… copies of product, supplier, tender and catalog pages — no menus or scripts, facts first,
  * every number with its unit and currency.
  */
-import { db } from "@/lib/db";
+import { db, demoHidden } from "@/lib/db";
 import { site } from "@/config/site";
 import { locales, t, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
@@ -22,16 +22,16 @@ const line = (k: string, v: unknown) => (v == null || v === "" ? "" : `- **${k}:
 export async function llmsTxt() {
   const base = siteBase();
   const [cats, suppliers, products, companies] = await Promise.all([
-    db.category.findMany({ where: { parentId: null }, orderBy: { sort: "asc" }, include: { _count: { select: { products: true } } } }),
+    db.category.findMany({ where: { parentId: null }, orderBy: { sort: "asc" }, include: { _count: { select: { products: { where: { published: true, company: { blocked: false, ...((await demoHidden()) ? { demo: false } : {}) } } } } } } }),
     db.company.findMany({ where: { blocked: false, products: { some: { published: true } } }, orderBy: [{ verified: "desc" }, { dealsDone: "desc" }], take: 25 }),
     db.product.count({ where: { published: true } }),
     db.company.count({ where: { blocked: false } }),
   ]);
   return `# ${site.brand}
 
-> ${site.tagline.en}. Manufacturers, suppliers, buyers, carriers and terminals of many countries trade wholesale and large wholesale here: prices by volume, the full delivered price to the buyer's city (freight, duties, port, bank and trade costs), tenders and reverse auctions, safe deals (escrow) and freight search. ${n(products, "en")} products from ${n(companies, "en")} companies, 10 languages.
+> ${site.tagline.en}. Manufacturers, suppliers, buyers, carriers and terminals of many countries trade wholesale and large wholesale here: prices by volume, the full delivered price to the buyer's city (freight, duties, port, bank and trade costs), tenders and reverse auctions, deals with documents and freight search. ${n(products, "en")} products from ${n(companies, "en")} companies, 10 languages.
 
-Русский: ${site.tagline.ru}. Цена «под ключ» до города покупателя, тендеры, безопасная сделка, поиск перевозки.
+Русский: ${site.tagline.ru}. Цена «под ключ» до города покупателя, тендеры, сделки с документами, поиск перевозки.
 
 Prices shown are the sellers' prices; delivered totals are the portal's estimates (VAT shown apart). Paying and signing contracts are done by people; AI agents can search, compare and prepare orders and tenders within limits set by the company.
 
@@ -55,7 +55,7 @@ Prices shown are the sellers' prices; delivered totals are the portal's estimate
 - [HS codes](${base}/en/hs), [ports](${base}/en/ports), [countries](${base}/en/countries), [Incoterms 2020](${base}/en/incoterms), [calculators](${base}/en/tools)
 - [Pricing](${base}/en/pricing), [trade finance](${base}/en/finance), [cargo insurance](${base}/en/insurance)
 - [World prices](${base}/en/exchanges): exchange prices of commodities vs sellers' prices
-- [FAQ](${base}/en/faq): how buying, selling, safe deal, delivery and commission work
+- [FAQ](${base}/en/faq): how buying, selling, payment, delivery and commission work
 - [How to sell](${base}/en/info/how): for suppliers
 
 ## Guides and articles

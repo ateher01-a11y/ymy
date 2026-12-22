@@ -36,7 +36,7 @@ export default async function LogisticsPage({ params, searchParams }: PageProps<
 async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/logistics">["searchParams"] }) {
   const sp = await searchParams;
   const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
-  const f = { mode: str(sp.mode), from: str(sp.from), to: str(sp.to), hotOnly: sp.hot === "1" };
+  const f = { mode: str(sp.mode), from: str(sp.from), to: str(sp.to), hotOnly: sp.hot === "1", q: str(sp.q) };
   const [offers, countries] = await Promise.all([getLogisticsOffers(f), getRouteCountries()]);
   const l = dict.logistics;
   const field = "rounded-md border border-slate-300 bg-white px-3 py-2 text-sm";
@@ -44,6 +44,7 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
   return (
     <>
       <form action={`/${lang}/logistics`} className="mb-4 flex flex-wrap items-center gap-2">
+        <input name="q" type="search" defaultValue={f.q} placeholder={dict.launch.city} aria-label={dict.launch.city} className={field} />
         <select name="mode" defaultValue={f.mode ?? ""} className={field}>
           <option value="">{l.filters.mode}</option>
           {Object.entries(l.mode).map(([k, v]) => <option key={k} value={k}>{v}</option>)}

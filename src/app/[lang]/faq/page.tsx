@@ -26,7 +26,7 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
       <section className="mt-12 max-w-3xl border border-line bg-tile-light/50 p-6">
         <h2 className="mb-1 text-[24px] text-navy">{dict.content.askTitle}</h2>
         <p className="mb-4 text-sm text-muted">{dict.content.askText}</p>
-        <InquiryForm kind="QUESTION" lang={lang} t={dict.content.form} />
+        <Suspense fallback={<div className="h-80" />}><InquiryForm kind="QUESTION" lang={lang} t={dict.content.form} /></Suspense>
       </section>
     </div>
   );

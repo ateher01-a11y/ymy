@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { requireCompany, formOptions } from "@/lib/seller";
 import { saveTerms } from "@/app/actions/terms";
-import { PAYMENT_METHODS, parseDiscounts } from "@/lib/pricing";
+import { OFFERED_PAYMENTS, parseDiscounts } from "@/lib/pricing";
 import { weekdayNames } from "@/lib/weekdays";
 import { site } from "@/config/site";
 
@@ -50,7 +50,9 @@ async function Form({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
       <section className={box}>
         <h2 className="font-semibold">{t.payment}</h2>
         <div className="flex flex-wrap gap-3">
-          {PAYMENT_METHODS.map((p) => (
+          {/* Not offered today, but the supplier's wish is kept for the day the safe deal opens. */}
+          {c.paymentMethods.includes("SAFE_DEAL") && !OFFERED_PAYMENTS.includes("SAFE_DEAL") && <input type="hidden" name="paymentMethods" value="SAFE_DEAL" />}
+          {OFFERED_PAYMENTS.map((p) => (
             <label key={p} className="flex items-center gap-2 border border-line px-3 py-2 text-sm">
               <input type="checkbox" name="paymentMethods" value={p} defaultChecked={c.paymentMethods.includes(p)} /> {dict.cart.paymentMethods[p]}
             </label>

@@ -32,11 +32,11 @@ async function Confirm({ lang, searchParams }: { lang: Locale; searchParams: Pag
   if (claim.kind === "remove") {
     return (<><h1 className="mb-4 text-2xl font-bold">{t.removeHeading.replace("{name}", claim.producer.name)}</h1><ConfirmRemovalForm lang={lang} token={token} t={t} /></>);
   }
-  const user = await db.user.findUnique({ where: { email: claim.email }, select: { passwordHash: true } });
+  const user = await db.user.findUnique({ where: { email: claim.email }, select: { passwordHash: true, emailVerifiedAt: true } });
   return (
     <>
       <h1 className="mb-4 text-2xl font-bold">{t.claimHeading.replace("{name}", claim.producer.name)}</h1>
-      <ConfirmClaimForm lang={lang} token={token} t={t} needPassword={!user?.passwordHash} email={claim.email} />
+      <ConfirmClaimForm lang={lang} token={token} t={t} needPassword={!user?.passwordHash || !user.emailVerifiedAt} email={claim.email} />
     </>
   );
 }

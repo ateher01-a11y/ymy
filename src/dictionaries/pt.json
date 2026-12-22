@@ -13,7 +13,7 @@
   },
   "home": {
     "title": "Compre e venda no atacado entre países, com entrega incluída",
-    "subtitle": "Fabricantes, fornecedores, transportadoras e terminais em um só lugar. Cada oferta vem com rota de entrega e pagamento seguro.",
+    "subtitle": "Fabricantes, fornecedores, transportadoras e terminais em um só lugar. Cada oferta tem uma rota de entrega e uma estimativa do custo total.",
     "ctaRfq": "Publicar pedido de fornecimento",
     "ctaSupplier": "Anunciar produtos",
     "stats": {
@@ -39,7 +39,7 @@
       },
       {
         "title": "Pague com segurança",
-        "text": "Custódia, carta de crédito ou agente de pagamento. O vendedor recebe após o aceite."
+        "text": "Transferência bancária conforme o contrato, com documentos e aceitação no negócio. O pagamento por conta de garantia está planejado."
       },
       {
         "title": "Acompanhe até a porta",
@@ -160,7 +160,8 @@
       "emailTaken": "Este e-mail já está cadastrado. Entre na sua conta.",
       "badCredentials": "E-mail ou senha incorretos.",
       "unauthorized": "Você não tem permissão para alterar esta empresa.",
-      "blocked": "O acesso desta empresa está suspenso. Fale com o suporte da plataforma."
+      "blocked": "O acesso desta empresa está suspenso. Fale com o suporte da plataforma.",
+      "tooMany": "Muitas tentativas. Tente novamente em 15 minutos."
     },
     "logout": "Sair",
     "reset": {
@@ -1083,7 +1084,7 @@
       },
       {
         "q": "Como os pagamentos são protegidos?",
-        "a": "Negócio seguro: o dinheiro fica retido até o comprador aceitar a mercadoria. Também há transferência bancária, carta de crédito e pagamento a prazo."
+        "a": "Por transferência bancária conforme o contrato entre as empresas; é possível combinar carta de crédito ou pagamento a prazo. O pagamento por conta de garantia, em que o dinheiro fica retido até a aceitação, está planejado e ainda não está disponível."
       }
     ],
     "banner": {
@@ -1219,7 +1220,7 @@
       "body": [
         "O YMY é um marketplace B2B para atacado e grandes volumes. Ele conecta diretamente fabricantes, fornecedores e compradores de diferentes países, sem cadeias de intermediários.",
         "A logística está integrada ao marketplace: cada oferta pode ser entregue por mar, ferrovia, ar ou estrada, por qualquer porto, estação ou aeroporto. O comprador vê o preço até a porta.",
-        "Negócio seguro, cartas de crédito e pagamento a prazo protegem os dois lados. A avaliação das empresas se baseia apenas em negócios concluídos."
+        "O negócio reúne contrato, documentos e aceitação. A avaliação das empresas se baseia apenas em negócios concluídos."
       ]
     },
     "contacts": {
@@ -1256,7 +1257,7 @@
       "title": "Política de devolução",
       "body": [
         "Cada fornecedor define suas próprias condições de devolução; elas aparecem na página do fornecedor.",
-        "No negócio seguro o dinheiro fica retido até o comprador aceitar a mercadoria. Se a mercadoria não corresponder ao pedido, abra uma disputa no negócio."
+        "Se a mercadoria não corresponder ao pedido, registre na aceitação e abra uma disputa no negócio. O reembolso é feito pelo vendedor conforme o contrato."
       ]
     },
     "blog": {
@@ -1590,7 +1591,7 @@
         },
         {
           "title": "Reduza as contas a receber",
-          "text": "Negócio seguro, carta de crédito e pagamento a prazo: o dinheiro fica protegido para ambos os lados."
+          "text": "Condições de pagamento, documentos e aceitação ficam registrados no negócio: transferência bancária, carta de crédito ou pagamento a prazo."
         },
         {
           "title": "Otimize o atendimento",
@@ -1979,7 +1980,7 @@
     "home": {
       "title": "Marketplace B2B de atacado: indústria, comércio, logística",
       "h1": "Marketplace B2B de atacado de bens industriais e frete",
-      "description": "Fabricantes, fornecedores, compradores e transportadoras de vários países. Preços por volume, preço entregue, licitações e pagamento seguro."
+      "description": "Fabricantes, fornecedores, compradores e transportadoras de muitos países. Preços por volume, preço com frete e impostos, licitações e negócios com documentos."
     },
     "catalog": {
       "title": "Catálogo de atacado de bens industriais dos fabricantes",
@@ -2113,7 +2114,7 @@
     "claimPoints": [
       "Corrija os dados e adicione um logotipo",
       "Adicione produtos e preços ou envie uma lista de preços",
-      "Receba pedidos e negócios com pagamento seguro",
+      "Receba pedidos e feche negócios com documentos em um só lugar",
       "Comissão de 2% apenas sobre negócios concluídos"
     ],
     "claimCta": "Confirmar a página",
@@ -2181,5 +2182,85 @@
     "pickNone": "Nada encontrado, tente outra palavra",
     "seoTitle": "{name} no atacado: tipos de produtos, matérias-primas e códigos SH",
     "seoDescription": "{name}: subcategorias e produtos do catálogo com códigos SH. Publique uma solicitação com o volume necessário ou ofereça seus produtos."
+  },
+  "security": {
+    "title": "Acesso e segurança",
+    "confirmed": "E-mail confirmado",
+    "notConfirmed": "E-mail ainda não confirmado",
+    "resend": "Enviar e-mail de confirmação",
+    "password": "Alterar senha",
+    "current": "Senha atual",
+    "next": "Nova senha (mínimo de 8 caracteres)",
+    "change": "Alterar senha",
+    "sessions": "Dispositivos",
+    "sessionsHint": "Se você entrou no computador de outra pessoa ou perdeu um telefone, saia de todos os lugares, exceto deste dispositivo.",
+    "signOut": "Sair dos outros dispositivos",
+    "okMail": "E-mail enviado. O link vale por 48 horas.",
+    "okPassword": "Senha alterada. Os outros dispositivos foram desconectados.",
+    "okSessions": "Os outros dispositivos foram desconectados.",
+    "errMail": "Não foi possível enviar o e-mail. Tente em uma hora ou escreva para o suporte.",
+    "errShort": "A nova senha precisa de pelo menos 8 caracteres.",
+    "errCurrent": "A senha atual está incorreta.",
+    "verifyTitle": "Confirmar e-mail",
+    "verifyText": "Pressione o botão para confirmar que este e-mail é seu.",
+    "verifyButton": "Confirmar",
+    "verifyDone": "Seu e-mail está confirmado.",
+    "verifyFailed": "O link expirou ou já foi usado. Solicite um novo na sua conta.",
+    "mailSubject": "Confirme seu e-mail na YMY",
+    "mailBody": "Olá! Abra este link para confirmar seu e-mail. Ele vale por 48 horas:",
+    "mailIgnore": "Se você não se cadastrou na YMY, ignore esta mensagem."
+  },
+  "launch": {
+    "insurance": "Isto é uma estimativa, não uma apólice. As seguradoras ainda não estão conectadas: contrate a apólice com sua seguradora ou agente de carga.",
+    "escrow": "O pagamento por conta de garantia na YMY está planejado e ainda não está disponível. Por enquanto as empresas pagam por transferência bancária conforme o contrato.",
+    "product": "Do que você precisa",
+    "quantity": "Quantidade",
+    "city": "Cidade de entrega",
+    "send": "Solicitar ofertas",
+    "emptyCatalog": "Os fornecedores estão apenas começando a publicar produtos. Descreva o que precisa e receba ofertas.",
+    "emptyCta": "Solicitar ofertas",
+    "departed": "Esta viagem já partiu, a reserva está encerrada.",
+    "directory": "Diretório de fabricantes",
+    "inDirectory": "fabricantes de fontes públicas",
+    "goodsOnly": "Mercadoria sem entrega",
+    "remainder": "Esta oferta é maior do que resta no lote. Peça ao fornecedor para reduzir a quantidade e escolha-a novamente.",
+    "contracts": "Contratos separados por condições de entrega: {n}",
+    "tiers": "Preços por volume",
+    "heroTitle": "Diga o que precisa, os fornecedores enviarão ofertas",
+    "find": "Encontrar transporte"
+  },
+  "agents": {
+    "reasons": {
+      "unknown_amount": "não foi possível calcular o valor",
+      "price_changed": "o preço mudou"
+    },
+    "statuses": {
+      "RUNNING": "em andamento"
+    }
+  },
+  "dealX": {
+    "payTerms": "Ao pagar, você aceita as regras da plataforma: aceitação da mercadoria e comissão do operador.",
+    "errors": {
+      "approval": "O pedido aguarda a decisão do responsável da sua empresa. Até lá só pode ser visualizado ou retirado."
+    }
+  },
+  "legal": {
+    "docs": {
+      "terms": {}
+    }
+  },
+  "bx": {
+    "pricing": {
+      "intro": "Cadastro, busca e pedidos de compra são gratuitos. Vendedores e transportadoras pagam comissão apenas sobre negócios concluídos; os planos pagos acrescentam ferramentas de crescimento.",
+      "audiences": {
+        "seller": {
+          "hint": "Comissão de {rate} sobre a mercadoria aceita em um negócio concluído; publicar é grátis."
+        }
+      },
+      "plans": {
+        "seller.start": {},
+        "buyer.free": {}
+      }
+    }
   }
 }

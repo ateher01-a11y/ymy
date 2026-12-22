@@ -228,23 +228,29 @@ model Company {
 }
 
 model User {
-  id             String          @id @default(cuid())
-  email          String          @unique
-  name           String?
-  passwordHash   String?
-  locale         String          @default("en")
-  currency       String          @default("USD")
+  id              String          @id @default(cuid())
+  email           String          @unique
+  name            String?
+  passwordHash    String?
+  locale          String          @default("en")
+  currency        String          @default("USD")
   // Platform staff: verification, moderation, disputes.
-  isAdmin        Boolean         @default(false)
-  createdAt      DateTime        @default(now())
-  memberships    Membership[]
-  sessions       Session[]
-  passwordResets PasswordReset[]
-  dealEvents     DealEvent[]
-  dealMessages   DealMessage[]
-  crmManaged     CrmContact[]    @relation("CrmManager")
-  crmActivities  CrmActivity[]   @relation("CrmActivityUser")
-  crmTasks       CrmTask[]       @relation("CrmTaskAssignee")
+  isAdmin         Boolean         @default(false)
+  // Set when the person opened a link mailed to this address; platform rights are never given without it.
+  emailVerifiedAt DateTime?
+  // Which edition of the terms and the privacy policy the person agreed to, and when.
+  termsVersion    String?
+  termsAcceptedAt DateTime?
+  createdAt       DateTime        @default(now())
+  memberships     Membership[]
+  sessions        Session[]
+  passwordResets  PasswordReset[]
+  emailTokens     EmailToken[]
+  dealEvents      DealEvent[]
+  dealMessages    DealMessage[]
+  crmManaged      CrmContact[]    @relation("CrmManager")
+  crmActivities   CrmActivity[]   @relation("CrmActivityUser")
+  crmTasks        CrmTask[]       @relation("CrmTaskAssignee")
 }
 
 // "Forgot password": a one-time link by e-mail; the database stores only the token's SHA-256 hash.
@@ -258,6 +264,38 @@ model PasswordReset {
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+// "Confirm your e-mail": a one-time link, stored as a SHA-256 hash.
+model EmailToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Attempts counted by the throttle (src/lib/throttle.ts): sign-in, registration. Keys are hashes, rows live a day.
+model RateHit {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+  @@index([createdAt])
+}
+
+// Who got or lost platform staff rights, when and how.
+model StaffEvent {
+  id        String   @id @default(cuid())
+  email     String
+  action    String // grant | revoke
+  via       String // deploy | cli
+  createdAt DateTime @default(now())
 }
 
 // Database sessions: the browser cookie holds a random token, the database stores only its SHA-256 hash.
@@ -646,6 +684,32 @@ model Payment {
   @@index([dealId])
 }
 
+// Every accepted or refused message of a payment provider. A provider's event id is applied once.
+model PaymentEvent {
+  id        String   @id @default(cuid())
+  provider  String
+  eventId   String
+  paymentId String?
+  status    String
+  amount    Decimal? @db.Decimal(18, 2)
+  currency  String?
+  outcome   String // applied | ignored | mismatch
+  createdAt DateTime @default(now())
+
+  @@unique([provider, eventId])
+  @@index([paymentId])
+}
+
+// Money set aside for a model call that is still running, so parallel calls cannot pass a spending limit together.
+model SpendHold {
+  id        String   @id @default(cuid())
+  kind      String
+  usd       Float
+  createdAt DateTime @default(now())
+
+  @@index([kind, createdAt])
+}
+
 // A company asks the platform to check its registration and documents.
 model VerificationRequest {
   id         String       @id @default(cuid())
@@ -790,10 +854,12 @@ model AgentAction {
   tool        String
   input       Json?
   amountUsd   Decimal?  @db.Decimal(18, 2)
-  status      String    @default("DONE") // DONE | PENDING | APPROVED | REJECTED | FAILED | DENIED
+  status      String    @default("DONE") // RUNNING | DONE | PENDING | APPROVED | REJECTED | FAILED | DENIED
   reason      String? // why it waits or was denied: over_order_limit, over_daily_limit, no_limit, scope
   result      Json?
   client      String? // user agent / MCP client name
+  // Repeat of the same request returns the first result instead of a second order.
+  requestKey  String?
   decidedById String?
   decidedAt   DateTime?
   createdAt   DateTime  @default(now())
@@ -801,6 +867,7 @@ model AgentAction {
   company Company? @relation(fields: [companyId], references: [id], onDelete: Cascade)
   key     ApiKey?  @relation(fields: [keyId], references: [id], onDelete: SetNull)
 
+  @@unique([keyId, requestKey])
   @@index([companyId, createdAt])
   @@index([status])
 }

@@ -18,14 +18,14 @@ export const INSURANCE_MIN_USD = 50;
 /** Terms where the seller must insure the goods for the buyer (insurance is inside the price). */
 export const SELLER_INSURES = ["CIF", "CIP"];
 
-export type InsuranceQuote = { premium: number; insured: number; ratePct: number; bySeller: boolean };
+export type InsuranceQuote = { premium: number; insured: number; ratePct: number; minimum: boolean; bySeller: boolean };
 
 export function insuranceFor(o: { goods: number; freight: number; currency: string; mode?: string | null; incoterm?: string | null; rates: Rates; ratePct?: number }): InsuranceQuote {
   const ratePct = o.ratePct ?? INSURANCE_RATES[o.mode ?? "MULTIMODAL"] ?? INSURANCE_RATES.MULTIMODAL;
   const insured = (o.goods + o.freight) * INSURED_SHARE;
   const min = convert(INSURANCE_MIN_USD, "USD", o.currency, o.rates);
   const premium = Math.max((insured * ratePct) / 100, min);
-  return { premium: round2(premium), insured: round2(insured), ratePct, bySeller: SELLER_INSURES.includes(o.incoterm ?? "") };
+  return { premium: round2(premium), insured: round2(insured), ratePct, minimum: premium === min, bySeller: SELLER_INSURES.includes(o.incoterm ?? "") };
 }
 
 // ---------- Bank services ----------

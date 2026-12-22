@@ -76,6 +76,7 @@ async function Account({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               <dd>{c.rating ? `${Number(c.rating).toFixed(1)} · ${c.dealsDone} ${a.deals}` : a.noRating}</dd>
             </div>
           </dl>
+          <Link href={`/${lang}/account/security`} className="mt-4 inline-block text-blue-700">{dict.security.title}{!user.emailVerifiedAt && <span className="text-amber-700"> · {dict.security.notConfirmed}</span>}</Link>
           {!c.verified && (
             <div className="mt-4 rounded bg-amber-50 p-3 text-xs text-amber-800">
               {a.pendingHint}{" "}

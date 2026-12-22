@@ -6,7 +6,7 @@ import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { hasLocale } from "@/lib/i18n";
-import { availableProviders, providers } from "@/lib/payments/providers";
+import { railsFor } from "@/lib/payments/providers";
 import type { CryptoQuote } from "@/lib/payments/types";
 import { paymentEvent } from "@/lib/webhooks";
 import { dealTotal } from "@/lib/deal";
@@ -21,6 +21,7 @@ async function dealFor(fd: FormData) {
   const company = user.memberships[0]?.company;
   const deal = await db.deal.findUnique({ where: { id: String(fd.get("dealId")) }, include: { buyer: true, seller: true } });
   if (!deal || !company || (deal.buyerId !== company.id && deal.sellerId !== company.id)) redirect(`/${lang}/account/deals`);
+  if (deal.approval) redirect(`/${lang}/deals/${deal.id}?err=approval`);
   return { user, deal, isBuyer: deal.buyerId === company.id, back: `/${lang}/deals/${deal.id}` };
 }
 
@@ -29,7 +30,7 @@ export async function startPayment(fd: FormData) {
   const { user, deal, isBuyer, back } = await dealFor(fd);
   const amount = z.coerce.number().positive().max(1e12).safeParse(fd.get("amount"));
   const providerId = String(fd.get("provider") ?? "manual");
-  const provider = availableProviders(deal.currency).find((p) => p.id === providerId);
+  const provider = railsFor(deal).find((r) => r.id === providerId)?.provider;
   const reference = String(fd.get("reference") ?? "").trim().slice(0, 200) || null;
   if (!isBuyer || !amount.success || !provider || ["CLOSED", "CANCELLED"].includes(deal.status)) redirect(back);
   const crypto = provider.kind === "crypto" ? await cryptoQuote(String(fd.get("asset") ?? PAY_ASSETS[0].id), amount.data, deal.currency) : undefined;
@@ -106,8 +107,10 @@ export async function confirmPayment(fd: FormData) {
   const { user, deal, isBuyer, back } = await dealFor(fd);
   const payment = await db.payment.findFirst({ where: { id: String(fd.get("paymentId")), dealId: deal.id, status: "PENDING", provider: "manual" } });
   if (!isBuyer && payment) {
+    // Conditional, so a second click or a cancelled payment changes nothing.
+    const set = await db.payment.updateMany({ where: { id: payment.id, status: "PENDING" }, data: { status: "CONFIRMED" } });
+    if (set.count !== 1) redirect(back);
     await db.$transaction([
-      db.payment.update({ where: { id: payment.id }, data: { status: "CONFIRMED" } }),
       db.dealEvent.create({ data: { dealId: deal.id, userId: user.id, note: `paymentReceived|${payment.amount} ${payment.currency}` } }),
     ]);
     await paymentEvent(payment.id);
@@ -119,8 +122,9 @@ export async function confirmPayment(fd: FormData) {
 export async function simulateProvider(fd: FormData) {
   const { user, deal, isBuyer, back } = await dealFor(fd);
   const payment = await db.payment.findFirst({ where: { id: String(fd.get("paymentId")), dealId: deal.id, status: "PENDING" } });
-  const provider = payment ? providers[payment.provider] : undefined;
-  if (isBuyer && payment && provider?.sandbox() && provider.enabled()) {
+  const rail = payment ? railsFor(deal).find((r) => r.id === payment.provider) : undefined;
+  if (isBuyer && payment && rail?.sandbox) {
+    const provider = rail.provider;
     const status = provider.kind === "escrow" ? "HELD" : "CONFIRMED";
     await db.$transaction([
       db.payment.update({ where: { id: payment.id }, data: { status } }),

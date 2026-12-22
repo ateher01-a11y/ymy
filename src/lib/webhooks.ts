@@ -1,8 +1,7 @@
 import "server-only";
 import { createHmac } from "node:crypto";
-import { lookup } from "node:dns/promises";
-import { isIP } from "node:net";
 import { db } from "@/lib/db";
+import { egress } from "@/lib/egress";
 
 export const WEBHOOK_EVENTS = [
   "bid.received", // buyer: a supplier sent or updated an offer
@@ -24,35 +23,6 @@ export const WEBHOOK_EVENTS = [
 ] as const;
 export type WebhookEvent = (typeof WEBHOOK_EVENTS)[number];
 
-const allowPrivate = () => process.env.WEBHOOKS_ALLOW_PRIVATE === "1" || process.env.NODE_ENV !== "production";
-
-function privateAddress(ip: string) {
-  if (ip === "::1" || ip.startsWith("fc") || ip.startsWith("fd") || ip.startsWith("fe80")) return true;
-  const v4 = ip.startsWith("::ffff:") ? ip.slice(7) : ip;
-  const [a, b] = v4.split(".").map(Number);
-  return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127);
-}
-
-/** Webhook targets must be public http(s) URLs: no calls into our own network. */
-export async function safeOutboundUrl(raw: string) {
-  let url: URL;
-  try {
-    url = new URL(raw);
-  } catch {
-    return false;
-  }
-  if (!["https:", "http:"].includes(url.protocol)) return false;
-  if (allowPrivate()) return true;
-  if (url.protocol !== "https:") return false;
-  try {
-    const host = url.hostname.replace(/^\[|\]$/g, "");
-    const addrs = isIP(host) ? [{ address: host }] : await lookup(host, { all: true });
-    return addrs.length > 0 && addrs.every((a) => !privateAddress(a.address));
-  } catch {
-    return false;
-  }
-}
-
 export function sign(secret: string, body: string) {
   return `sha256=${createHmac("sha256", secret).update(body).digest("hex")}`;
 }
@@ -61,17 +31,15 @@ async function deliver(deliveryId: string, url: string, secret: string, event: s
   let code: number | null = null;
   let ok = false;
   try {
-    if (await safeOutboundUrl(url)) {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-ymy-event": event, "x-ymy-signature": sign(secret, body), "x-ymy-delivery": deliveryId },
-        body,
-        redirect: "manual",
-        signal: AbortSignal.timeout(5000),
-      });
-      code = res.status;
-      ok = res.ok;
-    }
+    const res = await egress(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-ymy-event": event, "x-ymy-signature": sign(secret, body), "x-ymy-delivery": deliveryId },
+      body,
+      timeoutMs: 5000,
+      maxBytes: 64_000,
+    });
+    code = res.status;
+    ok = res.status >= 200 && res.status < 300;
   } catch {
     ok = false;
   }

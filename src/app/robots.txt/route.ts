@@ -4,7 +4,7 @@ import { siteBase } from "@/lib/seo";
 /**
  * robots.txt: open for search engines and AI search/answer bots (the goal is to be found and quoted),
  * private areas closed. AI_TRAINING_BOTS=block closes the site to bots that only collect training data.
- * Clean-param tells Yandex that sort/page parameters don't change the content.
+ * Clean-param tells Yandex that sort parameters don't change the content.
  */
 const SEARCH_AND_ANSWER_BOTS = [
   "Googlebot", "Bingbot", "YandexBot", "YandexAdditionalBot", "Applebot", "DuckDuckBot", "DuckAssistBot",
@@ -13,7 +13,7 @@ const SEARCH_AND_ANSWER_BOTS = [
 ];
 const TRAINING_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "meta-externalagent", "MistralAI-Training", "Amazonbot", "Bytespider"];
 
-const PRIVATE = ["account", "admin", "crm", "cart", "deals", "favorites", "login", "register", "invite", "search"];
+const PRIVATE = ["account", "admin", "crm", "cart", "deals", "favorites", "login", "register", "verify", "reset", "forgot", "invite", "search"];
 
 export async function GET() {
   await connection();
@@ -30,7 +30,7 @@ export async function GET() {
   const body = [
     `# ${base} — B2B marketplace. AI agents: see ${base}/llms.txt and the MCP server ${base}/api/mcp`,
     ...groups.map((g) => g.join("\n")),
-    "Clean-param: sort&per&page&view /",
+    "Clean-param: sort&per&view /",
     `Sitemap: ${base}/sitemap.xml`,
     "",
   ].join("\n\n");

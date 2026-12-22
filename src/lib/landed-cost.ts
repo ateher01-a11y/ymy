@@ -4,7 +4,8 @@ import { rateText } from "@/lib/tariff-rate";
 import { EU as EU_LIKE } from "@/lib/eu";
 import { EXTRA_DEFAULTS, extraCosts } from "@/lib/extra-costs";
 import { partnerPrice, type PartnerKind, type PartnerTariff } from "@/lib/partner-rates";
-import { BANK_SERVICES, bankFeesFor, insuranceFor, type BankService } from "@/lib/trade-costs";
+import { SAFE_DEAL_LIVE } from "@/config/payments";
+import { BANK_SERVICES, INSURANCE_MIN_USD, bankFeesFor, insuranceFor, type BankService } from "@/lib/trade-costs";
 
 /**
  * Full cost sheet of a cross-border purchase: everything a buyer pays on top of the producer's price, split
@@ -347,11 +348,15 @@ export function costSheet(i: SheetInput): Sheet {
 
   // Insurance: the party carrying the risk on the main carriage insures it.
   const freightTotal = i.freight?.total ?? 0;
+  // Freight the buyer pays on top of the price; what the seller pays is inside the price of the goods already.
+  const buyerFreight = legs.reduce((s, _l, k) => s + ((k < mainIx ? scope.preCarriage : k === mainIx ? scope.main : scope.onCarriage) ? 0 : share(k)), 0);
+  let premium = 0;
   if (legs.length) {
-    const ins = insuranceFor({ goods: i.goods, freight: freightTotal, currency: i.currency, mode: mainMode, incoterm: i.incoterm, rates: i.rates });
+    const ins = insuranceFor({ goods: i.goods, freight: buyerFreight, currency: i.currency, mode: mainMode, incoterm: i.incoterm, rates: i.rates });
     const q = quote("INSURANCE", i.dest, ins.insured) ?? quote("INSURANCE", i.origin, ins.insured);
+    if (!(scope.insurance || scope.onCarriage)) premium = q ? q.amount : ins.premium;
     if (q) add({ id: "insurance.partner", group: "insurance", amount: q.amount, payer: by(scope.insurance || scope.onCarriage), partner: q.partner });
-    else add({ id: "insurance", group: "insurance", amount: ins.premium, payer: by(scope.insurance || scope.onCarriage), args: { pct: ins.ratePct } });
+    else add({ id: ins.minimum ? "insurance.min" : "insurance", group: "insurance", amount: ins.premium, payer: by(scope.insurance || scope.onCarriage), args: { pct: ins.ratePct, min: INSURANCE_MIN_USD } });
   }
 
   // Export side.
@@ -366,8 +371,10 @@ export function costSheet(i: SheetInput): Sheet {
     add({ id: "export.vatRefund", group: "export", amount: null, payer: "seller", info: true });
   }
 
-  // Import side: customs value = goods + transport to the border (CIF basis); goods only where the law takes FOB (US…).
-  const dutyValue = i.goods + freightTotal;
+  // Import side: customs value = price + what the buyer pays for transport and insurance up to the border (CIF basis);
+  // delivery inside the buyer's country is not part of it. Goods only where the law takes FOB (US…).
+  const inland = legs.reduce((s, _l, k) => s + (k > mainIx && !scope.onCarriage ? share(k) : 0), 0);
+  const dutyValue = i.goods + buyerFreight - inland + premium;
   let vat = 0, dutyTotal = 0;
   if (customs) {
     const payer = by(scope.importClear);
@@ -433,7 +440,7 @@ export function costSheet(i: SheetInput): Sheet {
   }
 
   // Bank services of the payment method, on the amount paid to the seller.
-  const method = i.payment ?? "SAFE_DEAL";
+  const method = i.payment ?? (SAFE_DEAL_LIVE ? "SAFE_DEAL" : "BANK_TRANSFER");
   const bank = bankFeesFor({ method, amount: i.goods, currency: i.currency, rates: i.rates, crossBorder: cross, days: Math.max(90, (i.supplyDays ?? 0) + (i.freight?.days ?? 0)), services: i.bank ?? BANK_SERVICES });
   const SELLER_BANK = ["lcAdvising", "lcConfirmation", "lcDocuments", "performanceGuarantee"];
   for (const f of bank.fees) add({ id: `bank.${f.id}`, group: "bank", amount: f.amount, payer: SELLER_BANK.includes(f.id) ? "seller" : "buyer" });
