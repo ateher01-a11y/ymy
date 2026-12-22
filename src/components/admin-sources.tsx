@@ -22,7 +22,7 @@ export async function AdminSources({ lang, dict, result, country }: { lang: Loca
   ]);
   const day = new Intl.DateTimeFormat(lang, { dateStyle: "medium" });
   const names = new Intl.DisplayNames([lang], { type: "region", fallback: "code" });
-  const name = (c: string) => (c === "*" ? s.common : /^[A-Z]{2}$/.test(c) ? names.of(c) ?? c : c);
+  const name = (c: string) => (c === "*" ? s.common : (s.unions as Record<string, string>)[c] ?? (/^[A-Z]{2}$/.test(c) ? names.of(c) ?? c : c));
   const n = (st: string) => String(counts.find((c) => c.status === st)?._count ?? 0);
   const total = counts.reduce((a, c) => a + c._count, 0);
 
@@ -55,7 +55,7 @@ export async function AdminSources({ lang, dict, result, country }: { lang: Loca
       <h3 className="mt-4 text-sm font-medium">{s.feeds}</h3>
       <div className="overflow-x-auto">
         <table className="mt-1 w-full text-start text-sm">
-          <thead className="text-xs text-muted"><tr>{[s.territory, s.lines, s.unread, s.loaded, s.checked, s.edition].map((h) => <th key={h} className="pe-4 py-1 text-start font-normal">{h}</th>)}</tr></thead>
+          <thead className="text-xs text-muted"><tr>{[s.territory, s.lines, s.unread, s.loaded, s.checked, s.edition].map((h) => <th key={h} className="py-1 pe-4 text-start font-normal">{h}</th>)}</tr></thead>
           <tbody>
             {OFFICIAL.map((t) => {
               const f = feeds.find((x) => x.territory === t), a = api.find((x) => x.territory === t);
@@ -63,11 +63,11 @@ export async function AdminSources({ lang, dict, result, country }: { lang: Loca
               return (
                 <tr key={t} className="border-t border-slate-100 align-top" data-testid={`feed-${t}`}>
                   <td className="py-1 pe-4 font-medium">{name(t)}</td>
-                  <td className="pe-4 tabular-nums">{f?.lines || a?._count || "—"}</td>
-                  <td className="pe-4 tabular-nums">{f ? f.unread : "—"}</td>
-                  <td className="pe-4 whitespace-nowrap">{f?.loadedAt ? day.format(f.loadedAt) : a?._max.fetchedAt ? day.format(a._max.fetchedAt) : s.never}</td>
-                  <td className="pe-4 whitespace-nowrap">{checked ? day.format(checked) : "—"}</td>
-                  <td className="text-xs text-muted">{f?.status === "ERROR" ? <span className="text-red-700">{s.error}: {f.error}</span> : f?.version ?? "Trade Tariff API"}</td>
+                  <td className="py-1 pe-4 tabular-nums">{f?.lines || a?._count || "—"}</td>
+                  <td className="py-1 pe-4 tabular-nums">{f ? f.unread : "—"}</td>
+                  <td className="py-1 pe-4 whitespace-nowrap">{f?.loadedAt ? day.format(f.loadedAt) : a?._max.fetchedAt ? day.format(a._max.fetchedAt) : s.never}</td>
+                  <td className="py-1 pe-4 whitespace-nowrap">{checked ? day.format(checked) : "—"}</td>
+                  <td className="py-1 text-xs text-muted">{f?.status === "ERROR" ? <span className="text-red-700">{s.error}: {f.error}</span> : f?.version ?? "Trade Tariff API"}</td>
                 </tr>
               );
             })}

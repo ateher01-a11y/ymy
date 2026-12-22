@@ -177,6 +177,7 @@ const TRADE_DEFENCE: { importers: string[]; exporters: string[]; hs: string[] }[
   { importers: EAEU, exporters: ["UA", "IN"], hs: ["7304", "8545"] },
   { importers: ["IN"], exporters: ["CN"], hs: ["2914", "2917", "2933", "3902", "3907", "7019", "7304", "8541"] },
   { importers: ["TR"], exporters: ["CN", "IN", "VN"], hs: ["5402", "5509", "7208", "7304", "8516", "6907"] },
+  { importers: ["CA", "AU"], exporters: ["CN"], hs: ["7208", "7210", "7304", "7306", "7604"] },
   { importers: ["BR", "AR", "MX"], exporters: ["CN"], hs: ["7208", "7304", "7306", "6907", "7019"] },
 ];
 export function tradeDefence(importer: string, exporter: string, hs: string | null | undefined) {
@@ -404,7 +405,9 @@ export function costSheet(i: SheetInput): Sheet {
     const h = (i.hs ?? "").replace(/\D/g, "");
     if (h && EXCISE_HS.some((x) => h.startsWith(x))) add({ id: "import.excise", group: "import", amount: null, payer });
     // The official tariff already told about trade defence; the hand-made list is for the other importers.
-    if (!d?.asOf && tradeDefence(i.dest, i.origin, i.hs)) add({ id: "import.antidumping", group: "import", amount: null, payer });
+    // Of the official tariffs only those of the EU and the UK list trade defence duties, or the operator's file does.
+    const defenceKnown = d?.asOf && (EU_LIKE.includes(i.dest) || i.dest === "GB" || d.extras?.some((e) => e.kind === "antidumping"));
+    if (!defenceKnown && tradeDefence(i.dest, i.origin, i.hs)) add({ id: "import.antidumping", group: "import", amount: null, payer });
     if (d?.vatPct != null) vat = ((dutyValue + dutyTotal) * d.vatPct) / 100;
   }
 

@@ -895,6 +895,16 @@
         "insurance": "insurance",
         "fees": "customs fees",
         "exportDuty": "export duties"
+      },
+      "unions": {
+        "EAEU": "EAEU",
+        "EU": "European Union",
+        "GCC": "Gulf states (GCC)",
+        "ASEAN": "ASEAN",
+        "EAC": "East Africa (EAC)",
+        "AFCFTA": "Africa (AfCFTA)",
+        "SADC": "Southern Africa (SADC)",
+        "LATAM": "Latin America"
       }
     }
   },

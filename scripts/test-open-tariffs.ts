@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { dutyFor, type TariffData } from "../src/lib/duties";
+import { costSheet } from "../src/lib/landed-cost";
 import { fingerprint, robotsAllow } from "../src/lib/open-sources";
 import { checkLeaves } from "../src/lib/open-tariffs";
 import { parseCa } from "../src/lib/open-tariffs/america";
@@ -79,7 +80,7 @@ test("Australia: general rate out of the list of schemes, 35% on Russian goods, 
 });
 
 test("Turkey: columns by number and by name, codes without the leading zero", () => {
-  const rows = [{ A: "GTİP", B: "DİPNOT", C: "GÜMRÜK VERGİSİ ORANI" }, { C: "1", D: "2", E: "3", F: "GTS ÜLKELERİ", I: "7" }, { F: "4", G: "5", H: "6" }, { A: "7208.10.00.10.00", C: "0", D: "0", E: "15", F: "15", G: "15", H: "12", I: "15(1)" }];
+  const rows: Record<string, string>[] = [{ A: "GTİP", B: "DİPNOT", C: "GÜMRÜK VERGİSİ ORANI" }, { C: "1", D: "2", E: "3", F: "GTS ÜLKELERİ", I: "7" }, { F: "4", G: "5", H: "6" }, { A: "7208.10.00.10.00", C: "0", D: "0", E: "15", F: "15", G: "15", H: "12", I: "15(1)" }];
   const [x] = parseTrSheet(rows);
   assert.equal(x.code, "720810001000");
   assert.equal(x.cells.find((c) => c.o[0] === "*")?.r?.pct, 15);
@@ -107,4 +108,11 @@ test("registry: robots.txt and what counts as a change", () => {
   const page = (d: string, f: string) => fingerprint(Buffer.from(`<p>${d}</p><a href="/t/${f}">Tariff</a>`), "text/html");
   assert.equal(page("22.12.2026", "a.pdf"), page("news", "a.pdf"));
   assert.notEqual(page("x", "a.pdf"), page("x", "b.pdf"));
+});
+
+test("official tariffs without trade defence duties keep the warning about them", () => {
+  const tariff = data([{ code: "72083700", m: [{ k: "mfn", o: ["*"], r: { pct: 10.8 } }] }]);
+  const sheet = (dest: string) => costSheet({ goods: 100_000, currency: "USD", rates: { USD: 1, RUB: 80, EUR: 0.9 }, incoterm: "FOB", origin: "CN", dest, hs: "720837", qty: 100, unit: "t", tons: 100, now: new Date("2026-12-22"), duty: dutyFor(dest, "CN", "720837", tariff) } as Parameters<typeof costSheet>[0]);
+  assert.ok(sheet("BR").lines.some((l) => l.id === "import.antidumping"));
+  assert.ok(!sheet("DE").lines.some((l) => l.id === "import.antidumping"));
 });
