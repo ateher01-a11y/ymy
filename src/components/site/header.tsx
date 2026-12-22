@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { UserMenu } from "@/components/user-menu";
 import { Logo } from "@/components/site/logo";
 import { RegionPicker } from "@/components/site/landed";
+import { AccountIcon, BarsIcon, CartIcon, HitIcon, NewIcon, PromoIcon, SearchIcon, StarIcon } from "@/components/site/header-icons";
 import { CurrencyPicker } from "@/components/site/fx";
 import { categoryChildren, goodsTree, productCounts } from "@/lib/goods";
 import { getCounts } from "@/lib/cart";
@@ -76,7 +77,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <div className="mx-auto flex max-w-[1150px] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 md:gap-6 md:py-5">
           <Logo href={`/${lang}`} tagline={s.brandTagline} compact />
           <form action={`/${lang}/search`} className="relative order-3 flex w-full md:order-none md:w-auto md:flex-1 md:max-w-[520px]">
-            <img src="/img/lupa.png" alt="" className="pointer-events-none absolute start-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2" />
+            <SearchIcon className="pointer-events-none absolute start-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2" />
             <input
               name="q"
               type="search"
@@ -94,7 +95,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               <HeaderCounts lang={lang} dict={dict} />
             </Suspense>
             <Link href={`/${lang}/account`} title={s.cabinet}>
-              <img src="/img/accaunt.png" alt={s.cabinet} className="w-[27px]" />
+              <AccountIcon label={s.cabinet} className="w-[27px]" />
             </Link>
           </div>
         </div>
@@ -105,22 +106,22 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <div className="mx-auto flex max-w-[1150px] items-center gap-5 px-4 md:gap-8">
           <details className="group shrink-0">
             <summary className="flex cursor-pointer list-none items-center gap-3 py-[15px] text-[18px] font-bold md:w-[200px]">
-              <img src="/img/bars.png" alt="" className="w-[22px]" />
+              <BarsIcon className="w-[22px]" />
               {s.catalogButton}
             </summary>
             <div className="absolute inset-x-0 top-full z-40 max-h-[75vh] overflow-y-auto border-b border-line bg-white text-slate-900 shadow-xl">
               <div className="mx-auto flex max-w-[1150px] flex-col gap-6 px-4 py-5 md:flex-row md:gap-10 md:py-6">
                 <div className="grid shrink-0 grid-cols-2 gap-3 md:flex md:w-[200px] md:flex-col">
-                  {[
-                    [`/${lang}/hits`, "/img/m1.png", s.menu.hits],
-                    [`/${lang}/promos`, "/img/m2.png", s.menu.promos],
-                    [`/${lang}/novelties`, "/img/m3.png", s.menu.novelties],
-                    [`/${lang}/compare`, "/img/m1.png", dict.bx.compare.title],
-                    [`/${lang}/cart/quick`, "/img/m2.png", dict.bx.quick.title],
-                    [`/${lang}/hs`, "/img/m3.png", dict.bx.ref.hsTitle],
-                  ].map(([href, icon, label]) => (
+                  {([
+                    [`/${lang}/hits`, HitIcon, s.menu.hits],
+                    [`/${lang}/promos`, PromoIcon, s.menu.promos],
+                    [`/${lang}/novelties`, NewIcon, s.menu.novelties],
+                    [`/${lang}/compare`, HitIcon, dict.bx.compare.title],
+                    [`/${lang}/cart/quick`, PromoIcon, dict.bx.quick.title],
+                    [`/${lang}/hs`, NewIcon, dict.bx.ref.hsTitle],
+                  ] as const).map(([href, Icon, label]) => (
                     <Link key={href} href={href} className="flex items-center gap-3 font-medium hover:text-brand">
-                      <img src={icon} alt="" className="h-6 w-6" /> {label}
+                      <Icon className="h-6 w-6" /> {label}
                     </Link>
                   ))}
                 </div>
@@ -139,7 +140,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             ))}
             <Link href={`/${lang}/rfq`} className="relative flex shrink-0 items-center gap-1 py-[15px] hover:text-sky">
               {s.menu.auction}
-              <img src="/img/star2.png" alt="" className="h-4 w-4" />
+              <NewIcon tilted className="h-4 w-4" />
             </Link>
             {more.map(([href, label]) => (
               <Link key={href} href={href} className="shrink-0 py-[15px] hover:text-sky md:hidden">{label}</Link>
@@ -199,11 +200,11 @@ function CountIcons({ lang, dict, cart = 0, favorites = 0, messages = 0 }: { lan
         {messages > 0 && <span className="absolute -end-2 -top-1.5 h-[15px] min-w-[15px] rounded-full bg-ymyred px-1 text-center text-[11px] font-bold leading-[15px] text-white">{messages}</span>}
       </Link>
       <Link href={`/${lang}/favorites`} className="relative" title={s.favorites} data-testid="fav-count">
-        <img src="/img/star1.png" alt={s.favorites} className="w-[29px]" />
+        <StarIcon label={s.favorites} className="w-[29px]" />
         {favorites > 0 && <span className="absolute inset-x-0 top-[9px] text-center text-[11px] font-bold leading-none text-white">{favorites}</span>}
       </Link>
       <Link href={`/${lang}/cart`} className="relative" title={s.cart} data-testid="cart-count">
-        <img src="/img/cart.png" alt={s.cart} className="w-[27px]" />
+        <CartIcon label={s.cart} className="w-[27px]" />
         <span className="absolute -end-1.5 -top-1.5 h-[15px] min-w-[15px] rounded-full bg-sky px-1 text-center text-[11px] font-bold leading-[15px] text-white">{cart}</span>
       </Link>
     </>
