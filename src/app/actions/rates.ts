@@ -109,9 +109,10 @@ export async function checkOpenSources(fd: FormData) {
   await requireAdmin(lang);
   const { loadDueFeeds } = await import("@/lib/open-tariffs");
   const { checkSources, syncSources } = await import("@/lib/open-sources");
+  const { feedHooks, sourceChanged } = await import("@/lib/ai");
   await syncSources(db);
-  const feeds = await loadDueFeeds(db, 120_000);
-  const s = await checkSources(db, 60_000);
+  const feeds = await loadDueFeeds(db, 120_000, undefined, await feedHooks());
+  const s = await checkSources(db, 60_000, { onChange: sourceChanged });
   revalidatePath(`/${lang}`, "layout");
   const list = [...feeds.map((f) => `${f.territory}: ${f.lines}${"error" in f ? ` (${f.error})` : ""}`), `+${s.checked}`];
   redirect(`/${lang}/admin?tab=stats&sources=${encodeURIComponent(list.join("; ").slice(0, 500))}#open-sources`);

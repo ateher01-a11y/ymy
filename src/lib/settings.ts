@@ -12,6 +12,10 @@ export const DEFAULTS = {
   botAlert: "",
   managerLimits: "", // JSON ManagerLimits (src/lib/manager): AI account managers' budget, limits, mode, rules; Admin → AI managers
   managerAlert: "", // last budget alert of the account managers sent to Telegram
+  aiLimits: "", // JSON AiLimits (src/lib/ai/llm.ts): budget, model and rules of the data assistant; Admin → AI data check
+  aiAlert: "", // last budget alert of the data assistant sent to Telegram
+  aiSelftest: "", // JSON result of the last run of the assistant's examples
+  feedRedirects: "", // JSON { "old address": "new address" }: approved repairs of tariff readers
   producersIndex: "", // "index": unclaimed producer pages (/producers/...) open to search engines; empty = noindex
   demoMode: "", // "hide" | "show": invented demo companies for visitors (src/lib/db.ts); empty = DEMO_MODE env or "hide" // last budget alert sent to Telegram ("day:2026-12-19" / "month:2026-12"), so it goes once
 } as const;
