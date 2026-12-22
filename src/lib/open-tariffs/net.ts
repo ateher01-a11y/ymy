@@ -8,20 +8,23 @@ export type Net = { fetch: typeof fetch };
 /** Our own name in requests: sources can see who reads them and ask us to stop. */
 export const AGENT = "ymy-tariff-reader/1.0";
 
-export async function get(net: Net, url: string) {
+/** Three attempts, also after 404: some sites answer it now and then for pages that exist. */
+async function attempts<T>(net: Net, url: string, read: (res: Response) => T | Promise<T>): Promise<T> {
   for (let attempt = 0; ; attempt++) {
     try {
       const res = await net.fetch(url, { cache: "no-store", headers: { "user-agent": AGENT }, signal: AbortSignal.timeout(90_000) });
-      if (res.ok) return res;
-      if (attempt >= 2 || (res.status < 500 && res.status !== 429)) throw new Error(`HTTP ${res.status}`, { cause: "final" });
+      if (res.ok) return await read(res);
+      if (attempt >= 2 || (res.status < 500 && ![404, 429].includes(res.status))) throw new Error(`HTTP ${res.status}`, { cause: "final" });
     } catch (e) {
       if (attempt >= 2 || (e as Error).cause === "final") throw new Error(`${(e as Error).message} ${url}`);
     }
     await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
   }
 }
-export const getText = async (net: Net, url: string) => (await get(net, url)).text();
-export const getBytes = async (net: Net, url: string) => new Uint8Array(await (await get(net, url)).arrayBuffer());
+export const get = (net: Net, url: string) => attempts(net, url, (res) => res);
+/** The whole body, read again when the connection breaks in the middle. */
+export const getBytes = (net: Net, url: string) => attempts(net, url, async (res) => new Uint8Array(await res.arrayBuffer()));
+export const getText = (net: Net, url: string) => attempts(net, url, (res) => res.text());
 
 /** Preferences: one record per rate, without those that are no better than the general rate. */
 export function prefs(list: { o: string[]; r: Rate | null }[], general: Rate): Measure[] {

@@ -46,7 +46,7 @@ const FOB_VALUE = ["US", "CA", "AU", "NZ", "ZA"];
 export const dutyBase = (importer: string): "FOB" | "CIF" => (FOB_VALUE.includes(importer) ? "FOB" : "CIF");
 
 /** Free-trade agreements where a certificate of origin may bring the duty to zero: a hint for tariffs without preference data. */
-const EAEU_FTA = ["AZ", "TJ", "TM", "UZ", "MD", "RS", "VN", "IR"];
+const EAEU_FTA = ["AZ", "TJ", "TM", "UZ", "MD", "RS", "VN", "IR", "AE"];
 const FTA_GROUPS: string[][] = [
   ["US", "CA", "MX"],
   ["CN", "JP", "KR", "AU", "NZ", "ID", "MY", "TH", "VN", "SG", "PH"],
@@ -86,6 +86,7 @@ export type Duty = {
   prefPct?: number; // rate with a certificate of origin
   fta?: boolean; // an agreement exists, the rate is not known
   banned?: boolean;
+  defence?: boolean; // the tariff lists trade defence measures: none in extras means that there are none
   vatPct: number | null;
   status: "union" | "ok" | "pending" | "nodata" | "nohs" | "domestic";
 };
@@ -148,19 +149,21 @@ export function dutyFor(importer: string, exporter: string, hsCode: string | nul
 
   // Duties on top, by origin. Counted when every line under the code has them, a warning when only some do.
   for (const kind of ["antidumping", "countervailing", "additional", "overQuota"] as const satisfies MeasureKind[]) {
-    const per = leaves.map((l) => l.m.filter((m) => m.k === kind && applies(m, exporter) && weight(m.r) > 0).map((m) => m.r)).filter((r) => r.length).map(top);
+    const per = leaves.map((l) => l.m.filter((m) => m.k === kind && applies(m, exporter, importer) && weight(m.r) > 0)).filter((r) => r.length);
     if (!per.length) continue;
-    const all = per.length === leaves.length;
-    d.extras.push({ kind, rate: top(per), counted: all && kind !== "overQuota" });
+    const all = per.length === leaves.length && per.every((r) => r.some((m) => !m.part));
+    const sure = per.flatMap((r) => { const l = r.filter((m) => !all || !m.part); return l.length ? [top(l.map((m) => m.r))] : []; });
+    d.extras.push({ kind, rate: top(sure), counted: all && kind !== "overQuota" });
   }
+  if (leaves.length && leaves.every((l) => l.notes?.includes("defence"))) d.defence = true;
   if (importer === "US") d.extras.push(...extrasUS(exporter, hs, d.dutyPct, leaves.length ? leaves : null));
-  d.banned = leaves.length > 0 && leaves.every((l) => l.m.some((m) => m.k === "ban" && applies(m, exporter))) ? true : undefined;
-  const quotas = leaves.map((l) => l.m.filter((m) => m.k === "quota" && applies(m, exporter)).map((m) => m.r.pct));
+  d.banned = leaves.length > 0 && leaves.every((l) => l.m.some((m) => m.k === "ban" && applies(m, exporter, importer))) ? true : undefined;
+  const quotas = leaves.map((l) => l.m.filter((m) => m.k === "quota" && applies(m, exporter, importer)).map((m) => m.r.pct));
   if (leaves.length && quotas.every((p) => p.length)) {
     const pct = Math.max(...quotas.map((p) => Math.min(...p)));
     if (d.dutyPct != null && pct < d.dutyPct) d.quotaPct = pct;
   }
-  const prefs = leaves.map((l) => l.m.filter((m) => m.k === "pref" && applies(m, exporter)).map((m) => m.r.pct));
+  const prefs = leaves.map((l) => l.m.filter((m) => m.k === "pref" && applies(m, exporter, importer)).map((m) => (m.r.pct || (!m.r.sp && !m.r.unread) ? m.r.pct : Infinity))); // an amount per kg alone is no percent
   if (leaves.length && prefs.every((p) => p.length)) {
     const pct = Math.max(...prefs.map((p) => Math.min(...p)));
     if (d.dutyPct != null && pct < d.dutyPct) d.prefPct = pct;
