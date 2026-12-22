@@ -293,8 +293,14 @@ model Category {
   parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
   children Category[] @relation("CategoryTree")
   sort     Int        @default(0)
+  // Goods of the tree (prisma/data/goods): HS codes (the first is the main one), usual unit, raw materials it is made from (category slugs).
+  hsCodes  String[]   @default([])
+  unit     String?
+  madeFrom String[]   @default([])
   products Product[]
   rfqs     Rfq[]
+
+  @@index([parentId])
 }
 
 model Product {

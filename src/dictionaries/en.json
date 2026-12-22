@@ -3874,6 +3874,23 @@
       "unhide": "Show"
     }
   },
+  "goods": {
+    "sections": "Catalog sections",
+    "sectionsHint": "Raw materials, semi-finished goods, components and finished products: {n} kinds",
+    "madeFrom": "Made from",
+    "usedFor": "Used to make",
+    "hs": "HS code",
+    "unit": "Usually sold in",
+    "noOffers": "No offers for this product yet. Post a request with the volume you need: suppliers will see it among the tenders.",
+    "post": "Post a request",
+    "sell": "I sell this product",
+    "matches": "Found in the catalog",
+    "also": "More in this group",
+    "pickPh": "Start typing: rebar, rubber, wheat…",
+    "pickNone": "Nothing found, try another word",
+    "seoTitle": "{name} wholesale: product types, raw materials and HS codes",
+    "seoDescription": "{name}: subcategories and goods of the catalog with HS codes. Post a request for the volume you need or offer your own goods."
+  },
   "partnerRates": {
     "title": "Service prices for deals",
     "hint": "Enter the prices of your services: customs broker, port, certification, insurance, unloading. After the platform's check they replace average estimates in buyers' full cost, with your company's name.",
