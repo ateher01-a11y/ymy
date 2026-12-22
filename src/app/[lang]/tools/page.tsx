@@ -29,6 +29,7 @@ export default async function ToolsPage({ params }: PageProps<"/[lang]/tools">) 
           <Link href={`/${lang}/freight`} className="text-brand hover:underline">{t.freightLink} →</Link>
           <Link href={`/${lang}/insurance`} className="text-brand hover:underline">{dict.bx.insurance.title} →</Link>
           <Link href={`/${lang}/catalog?calc=1`} className="text-brand hover:underline">{t.landedLink} →</Link>
+          <Link href={`/${lang}/export`} className="text-brand hover:underline">{dict.bx.export.menu} →</Link>
           <Link href={`/${lang}/hs`} className="text-brand hover:underline">{dict.bx.ref.hsTitle} →</Link>
         </p>
       </div>

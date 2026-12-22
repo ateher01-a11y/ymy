@@ -63,11 +63,12 @@ export function websiteLd(lang: Locale) {
   };
 }
 
-export function breadcrumbLd(items: { name: string; url: string }[]) {
+/** The last item (the page itself) may go without a URL. */
+export function breadcrumbLd(items: { name: string; url?: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: abs(x.url) })),
+    itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: x.url && abs(x.url) })),
   };
 }
 
@@ -149,7 +150,7 @@ export function productLd(p: P, lang: Locale, dict: Dictionary, reviews: { score
   };
 }
 
-type C = { id: string; slug: string | null; name: string; type: string; country: string; city: string | null; website: string | null; description: unknown; logoUrl: string | null; verified: boolean; rating: unknown; dealsDone: number; createdAt: Date; awards: string[]; paymentMethods: string[]; deliveryRegions: string[] };
+type C = { id: string; slug: string | null; name: string; country: string; city: string | null; website: string | null; description: unknown; logoUrl: string | null; rating: unknown; awards: string[]; deliveryRegions: string[] };
 
 export function companyLd(c: C, lang: Locale, o: { products: number; reviewCount: number; categories: string[] }) {
   const url = abs(`/${lang}/companies/${urlKey(c)}`);
@@ -166,13 +167,7 @@ export function companyLd(c: C, lang: Locale, o: { products: number; reviewCount
     areaServed: c.deliveryRegions.length ? c.deliveryRegions : undefined,
     award: c.awards.length ? c.awards : undefined,
     knowsAbout: o.categories.length ? o.categories : undefined,
-    additionalProperty: [
-      { "@type": "PropertyValue", name: "Company type", value: c.type },
-      { "@type": "PropertyValue", name: "Verified by platform", value: c.verified },
-      { "@type": "PropertyValue", name: "Completed deals", value: c.dealsDone },
-      { "@type": "PropertyValue", name: "Products listed", value: o.products },
-      ...(c.paymentMethods.length ? [{ "@type": "PropertyValue", name: "Payment methods", value: c.paymentMethods.join(", ") }] : []),
-    ],
+    hasOfferCatalog: o.products ? { "@type": "OfferCatalog", name: c.name, numberOfItems: o.products } : undefined,
     ...(c.rating != null && o.reviewCount > 0 ? { aggregateRating: { "@type": "AggregateRating", ratingValue: Number(c.rating), reviewCount: o.reviewCount, bestRating: 5, worstRating: 1 } } : {}),
   };
 }
@@ -235,5 +230,129 @@ export function itemListLd(name: string, items: { name: string; url: string }[])
     name,
     numberOfItems: items.length,
     itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, url: abs(x.url) })),
+  };
+}
+
+export type PageType = "WebPage" | "CollectionPage" | "AboutPage" | "ContactPage";
+
+/** A section page as part of the site. `about`: the kind of goods a catalog page describes, with its HS codes. */
+export function webPageLd(o: { lang: Locale; path: string; name: string; description?: string; type?: PageType; about?: { name: string; hsCodes: string[] } }) {
+  const url = abs(`/${o.lang}${o.path}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": o.type ?? "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: o.name,
+    description: o.description || undefined,
+    inLanguage: o.lang,
+    isPartOf: { "@id": `${siteBase()}/#website` },
+    publisher: { "@id": `${siteBase()}/#organization` },
+    about: o.about ? { "@type": "Thing", name: o.about.name, identifier: o.about.hsCodes.length ? o.about.hsCodes.map((c) => ({ "@type": "PropertyValue", propertyID: "HS", value: c })) : undefined } : undefined,
+  };
+}
+
+/** The operator's contacts shown on the contacts page, added to the organization of the layout (same @id). */
+export function contactsLd(c: { phone?: string; email?: string; telegram?: string; whatsapp?: string }) {
+  const links = [c.telegram, c.whatsapp].filter(Boolean);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${siteBase()}/#organization`,
+    name: site.brand,
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", telephone: c.phone || undefined, email: c.email || undefined, url: links.length ? links : undefined },
+  };
+}
+
+/** A manufacturer that has not joined yet: only the public facts its page shows, no offers. */
+export function producerLd(p: { slug: string; name: string; nativeName: string | null; country: string; city: string | null; founded: number | null }, lang: Locale, o: { site: string | null; about?: string; industries: string[]; wikidata: string | null }) {
+  const url = abs(`/${lang}/producers/${p.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${url}#org`,
+    name: p.name,
+    alternateName: p.nativeName && p.nativeName !== p.name ? p.nativeName : undefined,
+    url: o.site ?? url,
+    mainEntityOfPage: url,
+    description: o.about || undefined,
+    foundingDate: p.founded ? String(p.founded) : undefined,
+    address: { "@type": "PostalAddress", addressCountry: p.country, addressLocality: p.city ?? undefined },
+    knowsAbout: o.industries.length ? o.industries : undefined,
+    sameAs: o.wikidata ? [`https://www.wikidata.org/wiki/${o.wikidata}`] : undefined,
+  };
+}
+
+const place = (name: string, country: string) => ({ "@type": "Place", name, address: { "@type": "PostalAddress", addressCountry: country, addressLocality: name } });
+
+/** A carrier's trip with free space: a freight service with its price per unit. At a space auction the price is still open, so none is given. */
+export function freightOfferLd(o: { id: string; mode: string; origin: string; originCountry: string; destination: string; destCountry: string; price: unknown; currency: string; capacity: unknown; capacityUnit: string; auctionEndsAt: Date | null; carrier: { id: string; slug: string | null; name: string } }, lang: Locale, mode: string) {
+  const url = abs(`/${lang}/logistics/${o.id}`);
+  const carrier = abs(`/${lang}/companies/${urlKey(o.carrier)}`);
+  // Containers and pallets have no weight or volume code: the unit goes as text.
+  const unit = UNIT_CODE[o.capacityUnit] ? { unitCode: UNIT_CODE[o.capacityUnit] } : { unitText: o.capacityUnit };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: `${o.origin} → ${o.destination}`,
+    serviceType: mode,
+    url,
+    provider: { "@type": "Organization", "@id": `${carrier}#org`, name: o.carrier.name, url: carrier },
+    areaServed: [place(o.origin, o.originCountry), place(o.destination, o.destCountry)],
+    offers: {
+      "@type": "Offer",
+      url,
+      ...(o.auctionEndsAt ? { availabilityEnds: o.auctionEndsAt.toISOString() } : { priceSpecification: { "@type": "UnitPriceSpecification", price: Number(o.price), priceCurrency: o.currency, ...unit } }),
+      inventoryLevel: { "@type": "QuantitativeValue", value: Number(o.capacity), ...unit },
+    },
+  };
+}
+
+/** A shipper's open transport tender: demand for a freight service. */
+export function freightTenderLd(r: { id: string; origin: string; originCountry: string; destination: string; destCountry: string; cargo: string; deadline: Date; createdAt: Date; maxPrice: unknown; currency: string }, lang: Locale, name: string) {
+  const url = abs(`/${lang}/freight/tenders/${r.id}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Demand",
+    "@id": `${url}#demand`,
+    name,
+    description: r.cargo,
+    url,
+    availabilityStarts: r.createdAt.toISOString(),
+    availabilityEnds: r.deadline.toISOString(),
+    validThrough: r.deadline.toISOString(),
+    areaServed: [place(r.origin, r.originCountry), place(r.destination, r.destCountry)],
+    ...(r.maxPrice != null ? { priceSpecification: { "@type": "PriceSpecification", maxPrice: Number(r.maxPrice), priceCurrency: r.currency } } : {}),
+  };
+}
+
+export function portLd(p: { id: string; country: string; lat: number; lon: number }, lang: Locale, name: string) {
+  const url = abs(`/${lang}/ports/${p.id}`);
+  return { "@context": "https://schema.org", "@type": "Place", "@id": `${url}#place`, name, url, address: { "@type": "PostalAddress", addressCountry: p.country }, geo: { "@type": "GeoCoordinates", latitude: p.lat, longitude: p.lon } };
+}
+
+export function countryLd(code: string, lang: Locale, name: string) {
+  const url = abs(`/${lang}/countries/${code.toLowerCase()}`);
+  return { "@context": "https://schema.org", "@type": "Country", "@id": `${url}#country`, name, url, identifier: { "@type": "PropertyValue", propertyID: "ISO 3166-1 alpha-2", value: code } };
+}
+
+/** One HS code: a term of the HS nomenclature. */
+export function hsCodeLd(code: string, lang: Locale, name: string, setName: string) {
+  const url = abs(`/${lang}/hs/${code}`);
+  return { "@context": "https://schema.org", "@type": "DefinedTerm", "@id": `${url}#term`, termCode: code, name, url, inDefinedTermSet: { "@type": "DefinedTermSet", "@id": abs(`/${lang}/hs#terms`), name: setName, url: abs(`/${lang}/hs`) } };
+}
+
+/** A reference table of terms on one page (HS chapters, Incoterms rules). */
+export function termSetLd(path: string, lang: Locale, name: string, terms: { code: string; name: string; description?: string; url: string }[]) {
+  const url = abs(`/${lang}${path}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    "@id": `${url}#terms`,
+    name,
+    url,
+    inLanguage: lang,
+    hasDefinedTerm: terms.map((x) => ({ "@type": "DefinedTerm", termCode: x.code, name: x.name, description: x.description, url: abs(x.url) })),
   };
 }

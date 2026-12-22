@@ -10,6 +10,7 @@ import { countryName } from "@/lib/money";
 import { getFavoriteIds } from "@/lib/cart";
 import { applyPromo, tierFor } from "@/lib/pricing";
 import { ProductTile, TileGrid } from "@/components/site/product-tile";
+import { CatalogLd } from "@/components/site/page-ld";
 import { EmptyNote } from "@/components/site/blocks";
 import { costContext, productSheet } from "@/lib/landed-cost-server";
 import { CalcTable, CityOptions, QtyFields, unitLabel } from "@/components/site/landed";
@@ -273,6 +274,7 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
           )}
         </>
       )}
+      <CatalogLd lang={lang} dict={dict} category={active} page={page} products={!filtered && sort === "new" ? products.slice((page - 1) * PER_PAGE, page * PER_PAGE) : null} />
     </>
   );
 }

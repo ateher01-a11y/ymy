@@ -11,6 +11,8 @@ import { getSetting } from "@/lib/settings";
 import { flag } from "@/components/site/blocks";
 import { pageMeta, sentences } from "@/lib/seo";
 import { urlKey } from "@/lib/slug";
+import { JsonLd } from "@/components/site/json-ld";
+import { producerLd } from "@/lib/structured-data";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
@@ -87,6 +89,7 @@ function View({ lang, dict, p, similar, letterKey }: { lang: Locale; dict: Dicti
   const k = letterKey ? `?k=${letterKey}` : "";
   return (
     <div data-testid="producer-page">
+      <JsonLd data={producerLd(p, lang, { site, about, industries: p.industries.map((x) => industryName(x, lang)), wikidata: qid })} />
       <Breadcrumbs className="mb-4" items={[
         { name: dict.supplier.home, url: `/${lang}` },
         { name: t.title, url: `/${lang}/producers` },

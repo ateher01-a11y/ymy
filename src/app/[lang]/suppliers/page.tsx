@@ -12,6 +12,7 @@ import { sectionMeta } from "@/lib/seo";
 import { db } from "@/lib/db";
 import { connection } from "next/server";
 import { formatNumber } from "@/lib/money";
+import { ListLd, PageLd } from "@/components/site/page-ld";
 
 export const generateMetadata = sectionMeta("/suppliers", (d) => d.seo.suppliers);
 
@@ -21,6 +22,7 @@ export default async function Suppliers({ params, searchParams }: PageProps<"/[l
   const dict = await getDictionary(lang);
   return (
     <div>
+      <PageLd lang={lang} dict={dict} path="/suppliers" name={dict.site.suppliersTitle} type="CollectionPage" />
       <PageTitle>{dict.site.suppliersTitle}</PageTitle>
       <Suspense fallback={null}><ProducersLink lang={lang} dict={dict} /></Suspense>
       <Suspense fallback={<div className="h-40" />}><List lang={lang} dict={dict} searchParams={searchParams} /></Suspense>
@@ -35,6 +37,7 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
   if (!list.length) return <EmptyNote dict={dict} invite={lang} />;
   return (
     <div className="divide-y divide-line border-y border-line">
+      {!q && <ListLd lang={lang} name={dict.site.suppliersTitle} items={list.map((c) => ({ path: `/companies/${urlKey(c)}`, name: c.name }))} />}
       {list.map((c) => (
         <Link key={c.id} href={`/${lang}/companies/${urlKey(c)}`} className="flex flex-wrap items-center gap-6 px-2 py-5 hover:bg-tile-light">
           <div className="flex h-16 w-28 shrink-0 items-center justify-center border border-line bg-white p-2 text-center text-sm font-bold text-navy">

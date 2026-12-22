@@ -11,6 +11,8 @@ import { getDictionary, hasLocale, t as tr, type Dictionary, type Locale } from 
 import { countryName, formatNumber } from "@/lib/money";
 import { countryFacts } from "@/lib/reference";
 import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { countryLd } from "@/lib/structured-data";
 
 const valid = (code: string) => /^[a-z]{2}$/.test(code) && countryCodes.includes(code.toUpperCase());
 
@@ -40,9 +42,11 @@ async function CountryPageBody({ params }: PageProps<"/[lang]/countries/[code]">
   return (
     <div className="space-y-6">
       <RefNav lang={lang} dict={dict} trail={[{ href: "/countries", label: r.countriesTitle }, { label: name }]} />
+      <JsonLd data={countryLd(C, lang, name)} />
       <div>
         <h1 className="text-2xl font-bold text-navy">{r.countryTitle.replace("{name}", name)}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{r.countryIntro.replace("{name}", name)}</p>
+        <Link href={`/${lang}/export/${code}`} className="mt-2 inline-block text-sm text-brand hover:underline">{dict.bx.export.menu}: {name} →</Link>
       </div>
       <Suspense fallback={<div className="h-64 animate-pulse bg-slate-200" />}>
         <Body lang={lang} dict={dict} C={C} />

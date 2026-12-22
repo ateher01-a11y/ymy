@@ -11,6 +11,7 @@ import { getRateCard } from "@/lib/rate-card";
 import { RATE_MODES } from "@/lib/rates";
 import { PageTitle } from "@/components/site/blocks";
 import { sectionMeta } from "@/lib/seo";
+import { PageLd } from "@/components/site/page-ld";
 
 export const generateMetadata = sectionMeta("/freight", (d) => d.seo.freight);
 
@@ -25,6 +26,7 @@ export default async function FreightPage({ params, searchParams }: PageProps<"/
   const dict = await getDictionary(lang);
   return (
     <div>
+      <PageLd lang={lang} dict={dict} path="/freight" name={dict.freight.title} description={dict.freight.subtitle} />
       <PageTitle>{dict.freight.title}</PageTitle>
       <p className="-mt-4 mb-6 max-w-3xl text-muted">{dict.freight.subtitle}</p>
       <div className="mb-6 flex flex-wrap gap-2 text-sm" data-testid="freight-links">

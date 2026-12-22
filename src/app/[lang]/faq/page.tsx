@@ -8,6 +8,7 @@ import { InquiryForm } from "@/components/inquiry-form";
 import { JsonLd } from "@/components/site/json-ld";
 import { faqLd } from "@/lib/structured-data";
 import { sectionMeta } from "@/lib/seo";
+import { PageLd } from "@/components/site/page-ld";
 
 export const generateMetadata = sectionMeta("/faq", (d) => d.seo.faq);
 
@@ -18,6 +19,7 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
   const dict = await getDictionary(lang);
   return (
     <div>
+      <PageLd lang={lang} dict={dict} path="/faq" name={dict.site.faqTitle} />
       <nav className="mb-4 text-sm text-muted"><Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {dict.site.faqTitle}</nav>
       <PageTitle>{dict.site.faqTitle}</PageTitle>
       <Suspense fallback={<div className="h-80" />}>

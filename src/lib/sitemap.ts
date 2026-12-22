@@ -11,11 +11,13 @@ import { openTrips } from "@/lib/trips";
 import { locales, type Locale } from "@/lib/i18n";
 import { siteBase } from "@/lib/seo";
 import { HS_CHAPTERS } from "@/data/hs-chapters";
+import { countryCodes } from "@/lib/countries";
+import { countriesWithTariff } from "@/lib/export-market";
 import { CITIES } from "@/lib/geo";
 import { goodsTree, productCounts } from "@/lib/goods";
 
 export const PER_FILE = 5000;
-const SECTIONS = ["", "/catalog", "/suppliers", "/producers", "/brands", "/rfq", "/logistics", "/freight", "/exchanges", "/blog", "/faq", "/hits", "/novelties", "/promos", "/developers", "/assistant", "/info/about", "/info/contacts", "/info/how", "/info/terms", "/info/privacy", "/info/returns", "/pricing", "/check", "/tools", "/schedules", "/track", "/freight/index", "/freight/tenders", "/insurance", "/finance", "/hs", "/ports", "/countries", "/incoterms"];
+const SECTIONS = ["", "/catalog", "/suppliers", "/producers", "/brands", "/rfq", "/logistics", "/freight", "/exchanges", "/blog", "/faq", "/hits", "/novelties", "/promos", "/developers", "/assistant", "/info/about", "/info/contacts", "/info/how", "/info/terms", "/info/privacy", "/info/returns", "/pricing", "/check", "/tools", "/export", "/schedules", "/track", "/freight/index", "/freight/tenders", "/insurance", "/finance", "/hs", "/ports", "/countries", "/incoterms"];
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -41,7 +43,7 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
   });
   if (page > 1) return products.map((p) => ({ path: `/products/${p.slug}`, lastmod: p.updatedAt, priority: 0.8, changefreq: "daily", images: p.images }));
   const visible = await visibleProductSql();
-  const [companies, posts, rfqs, cats, brands, lanes, hs4, producerCountries] = await Promise.all([
+  const [companies, posts, rfqs, cats, brands, lanes, hs4, producerCountries, tariffs] = await Promise.all([
     db.company.findMany({ where: { blocked: false, demo: false, OR: [{ products: { some: { published: true } } }, { type: { in: ["CARRIER", "TERMINAL"] } }] }, select: { id: true, slug: true, updatedAt: true } }),
     db.post.findMany({ where: { published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] }, select: { slug: true, updatedAt: true, cover: true, topic: true } }),
     db.rfq.findMany({ where: { status: "OPEN", closesAt: { gt: new Date() }, buyer: { demo: false } }, select: { id: true, slug: true, createdAt: true } }),
@@ -51,6 +53,7 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
     db.$queryRaw<{ code: string }[]>`SELECT DISTINCT substr("hsCode", 1, 4) AS code FROM "Product" WHERE published AND ${visible} AND length("hsCode") >= 4`,
     // Producer directory: the list per country is indexed; unclaimed company pages are noindex and stay out.
     db.producer.groupBy({ by: ["country"], where: { hidden: false, companyId: null } }),
+    db.tariffImport.findMany({ where: { status: "OK" }, select: { territory: true } }),
   ]);
   const countries = [...new Set(CITIES.map((c) => c.country))];
   return [
@@ -68,6 +71,7 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
     ...CITIES.filter((c) => c.port).map((c) => ({ path: `/ports/${c.id}`, priority: 0.4, changefreq: "weekly" })),
     ...producerCountries.map((c) => ({ path: `/producers?country=${c.country.toLowerCase()}`, priority: 0.5, changefreq: "weekly" })),
     ...countries.map((c) => ({ path: `/countries/${c.toLowerCase()}`, priority: 0.5, changefreq: "weekly" })),
+    ...countriesWithTariff(countryCodes, tariffs.map((x) => x.territory)).map((c) => ({ path: `/export/${c.toLowerCase()}`, priority: 0.5, changefreq: "weekly" })),
     ...lanes.filter((l) => l.originCountry !== l.destCountry).map((l) => ({ path: `/routes/${l.originCountry.toLowerCase()}-${l.destCountry.toLowerCase()}`, priority: 0.5, changefreq: "weekly" })),
   ];
 }

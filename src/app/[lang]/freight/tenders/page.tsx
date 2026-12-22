@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
+import { ListLd, PageLd } from "@/components/site/page-ld";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/freight/tenders">) {
   const { lang } = await params;
@@ -23,6 +24,7 @@ export default async function TendersPage({ params, searchParams }: PageProps<"/
   const f = dict.bx.ft;
   return (
     <div className="space-y-6">
+      <PageLd lang={lang} dict={dict} path="/freight/tenders" name={f.title} description={f.intro} type="CollectionPage" parents={[{ path: "/freight", name: dict.freight.title }]} />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-[30px] leading-tight text-black">{f.title}</h1>
@@ -59,6 +61,7 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
           <Link key={k} href={`/${lang}/freight/tenders${k === "open" ? "" : `?tab=${k}`}`} className={`border px-3 py-1.5 ${tab === k ? "border-brand bg-brand text-white" : "border-line"}`}>{f.tabs[k]}</Link>
         ))}
       </nav>
+      {tab === "open" && <ListLd lang={lang} name={f.title} items={rows.map((t) => ({ path: `/freight/tenders/${t.id}`, name: `${t.origin} → ${t.destination}` }))} />}
       {rows.length === 0 && <p className="text-sm text-muted" data-testid="ft-empty">{f.empty}</p>}
       <div className="overflow-x-auto">
         <table className="w-full text-sm" data-testid="ft-list">
