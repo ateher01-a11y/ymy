@@ -125,7 +125,7 @@ function RequestForm({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <button className="bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#003eff]">{l.send}</button>
       </form>
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        <Link href={`/${lang}/info/how`} className="underline">{dict.goods.sell}</Link>
+        <Link href={`/${lang}/info/how`} className="underline">{dict.site.footer.becomeSupplier}</Link>
         <Link href={`/${lang}/logistics`} className="underline">{l.find}</Link>
       </div>
     </section>

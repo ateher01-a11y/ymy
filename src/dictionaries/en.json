@@ -3117,7 +3117,7 @@
         "price": "Price and total.",
         "priceText": "The total contract value is {total} ({currency}) on {incoterm} terms.",
         "payment": "Payment.",
-        "paymentText": "Payments go through the YMY deal; bank charges are split as agreed in the deal.",
+        "paymentText": "The buyer pays the seller by the details in the deal, and payments are recorded there; bank charges are split as agreed in the deal.",
         "delivery": "Delivery.",
         "deliveryText": "Delivery on {incoterm} terms by {date} to {address}. Risk passes as defined by the Incoterms rule.",
         "acceptance": "Acceptance and claims.",

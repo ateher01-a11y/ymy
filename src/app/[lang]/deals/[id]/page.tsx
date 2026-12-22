@@ -430,7 +430,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
                 })}
               </ul>
               <p className="mt-1 break-all font-mono text-[10px] text-slate-400">SHA-256 {hash}</p>
-              {!sigs[side]?.valid && !["CANCELLED", "CLOSED"].includes(d.status) && (
+              {!sigs[side]?.valid && !d.approval && !["CANCELLED", "CLOSED"].includes(d.status) && (
                 <form action={signContract} className="mt-2">{hidden}<button className="rounded-md bg-[#364F9D] px-3 py-1.5 text-sm font-semibold text-white" data-testid="sign-contract">{x.sign}</button></form>
               )}
             </div>
@@ -582,7 +582,7 @@ async function Deal({ params, searchParams }: { params: PageProps<"/[lang]/deals
                 </div>
               );
             })}
-            {side === "buyer" && !["CLOSED", "CANCELLED"].includes(d.status) && payable > 0.005 && (
+            {side === "buyer" && !d.approval && !["CLOSED", "CANCELLED"].includes(d.status) && payable > 0.005 && (
               <form key={`pay-${d.payments.length}-${paid}`} action={startPayment} className="group mt-3 space-y-2">
                 {hidden}
                 <fieldset className="space-y-1">
