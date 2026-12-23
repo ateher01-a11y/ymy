@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 60.2,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok; Advego water 60.2, nausea 3.46. Confirmed this run: GOST 2-2013 (8.1 all modes except air, covered wagons, grade Б in gondolas in soft containers, hoppers for А and Б, export per contract; 3.5.5 max 50 °C before packing; 8.2 water transport; 3.4.2-3.4.7 marking, 5.1, 5113, UN 1942, card 509, GOST 19433, OVER PACK); GOST 4568-95 (7.12 self-unloading wagons and river holds with closed hatches, 7.10.1 two rows two tiers, 8.2 shelf life 6 months, 7.5 containers and МКР-1,0 М April-October); IRClass circular 076/2018 (groups B/C, INTERCARGO report, precautionary principle, temperature records, intrinsically safe lamps per DoC, CO2 will not work, water and ventilation, hot work, 'No bunkering in accordance with IMSBC', test results)."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

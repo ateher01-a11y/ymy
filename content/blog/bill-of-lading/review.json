@@ -7,7 +7,7 @@
   "langs": {
     "ru": {
       "verdict": "pass",
-      "notes": "Confirmed this run: KTM 142, 143, 144 (11 items, p.2 on-board), 145, 146, 147, 148, 149 on sudact; Hague-Visby III(3), (4), (6) one-year bar, (7) on legislation.gov.uk. Prose rewritten into full sentences; categorical claim softened to 'обычно удобен ордерный'; unsourced claim about banks rejecting claused B/L removed. Lint ok, water 62.7."
+      "notes": "Lint ok; Advego water 62.7, nausea 4.12. Confirmed this run on sudact: KTM 142 (application, shipper guarantee), 143 (sea waybill, excluded 144 p.2 para 2, 146-148, 149 p.2), 144 (11 items; p.2 on-board bill and exchange), 145 (reservations; no note = good condition), 146, 147, 148, 149 p.2 (all originals or security); legislation.gov.uk Hague-Visby III(3), III(4), III(6) one-year bar, III(7). Minor style fix for next pass: FAQ 1 reads ambiguously ('индоссаментом, именной или бланковой передаточной надписью'), better 'ордерный передают именной или бланковой передаточной надписью (индоссаментом)'."
     },
     "en": {
       "verdict": "fail",
