@@ -13,3 +13,13 @@ Work only inside /home/user/ymy/content/blog/<slug>/. Do not run git, do not edi
    every ✗. For Russian run `node scripts/advego.cjs <slug> ru` and rework until water ≤ 65% (target 60%) and classic nausea ≤ 4.5.
 6. Reply: slug, lint result per language, Advego numbers, and the facts you checked with their URLs.
 After you, the control agent (REVIEW-TASK.md) checks the topic; only languages it passes are published.
+
+## Lessons from the control rounds (2026-12-23)
+
+- Every number must be in a source you actually opened and that opens without a login or bot wall. spglobal.com/Platts, AMSA and laws.justice.gc.ca block agents: use imo.org / wwwcdn.imo.org PDFs, meganorm.ru, docs.cntd.ru, eec.eaeunion.org, alta.ru instead. A catalogue card is not a source for a rule's content.
+- A garbled table read by a summary is not confirmation: if the cell is unclear, leave the number out.
+- Per-grade standards (высший/первый сорт, classes 0–4, DMA/DMZ/DMB): give the number for each grade or say which grade it is.
+- Name the edition you quote and check whether it was replaced (ГОСТ 32513-2023, ГОСТ Р 52056-2025, ГОСТ 1510-2022 …).
+- Never paste the search query as a quoted phrase or "Ответ на запрос…". If it can't sit in a grammatical sentence, reword `ru_query` in plan.tsv to how a person would search and say so.
+- Sentence-length CV ≥0.40 (the lint enforces it), no meta lead-ins ("Ниже собраны…"), no «представляет собой»/«является».
+- One method, stated once, used the same way in body, figures and FAQ.
