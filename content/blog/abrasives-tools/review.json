@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "figure 1 (compare): the renderer uses columns[0] as the header of the row-label column and shows only columns.length-1 values per row, so columns [\"Связка или основа\", \"Гарантийный срок\"] show only the bond codes, and the key data (unlimited, 6 or 12 months) is dropped. Make it columns [\"Связка или основа\", \"Обозначение\", \"Гарантийный срок\"]. The main query is «виды абразивов», but the H2 «Виды абразивов: материал зерна» has only two sentences, and it takes the «two groups A and C» from the scope of a hardness-test standard (ГОСТ Р 52587-2006). That reads as if only two kinds of abrasive exist. Either widen the section with a sourced list of abrasive materials (электрокорунд, карбид кремния, алмаз, эльбор/CBN and their marks) or narrow the claim and the query wording. «Так делать нельзя.» is a moralising stub: drop it and give the reason in the previous sentence. Everything else checks out against ГОСТ Р 52588-2011: the bonds, the 16 m/s scope, storage of V unlimited / 6 / 12 months, re-testing after expiry (п. 6.10), table 11 colours of 50/63/80/100/125 m/s, stripe width 5–20 mm, the marking list, idling for 2 or 3 min, and 230 mm at 80 m/s = 6650 min⁻¹. The hardness letters F–Z match ГОСТ Р 52587-2006."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: «виды абразивов» section now lists электрокорунд нормальный 13А/14А и белый 25А (ГОСТ 28818-90), карбид кремния зелёный 64С/63С и чёрный 54С/53С (ГОСТ 26327-84), алмаз и эльбор outside ГОСТ Р 52381-2005; «Так делать нельзя.» replaced by the reason; sources added; compare table checked."
     },
     "tr": {
       "verdict": "fail",

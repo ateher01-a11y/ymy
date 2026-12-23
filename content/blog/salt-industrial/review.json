@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "The numbers check out: 97.0% / 99.7% NaCl, the definitions of самосадочная and садочная salt and the halite figures (2.16 g/cm³, 800.8 °C) in ГОСТ Р 58008-2017; and in ГОСТ 33387-2015 the scope, the 08.09.2016 date, table 2 (moisture ≤5%, insoluble residue ≤2.5%, ≤ −10 °C, ≥4.0 g/g, 1.1, 20 blows, 25%), table 3 (5–95%), sand Mк ≥1.5 / ≤5%, CaCl₂/MgCl₂ wetting and sealed packaging. Three problems remain. (1) The «typical mistake» reasoning is wrong: «При содержании NaCl от 97,0% на примеси приходится до 3%, а стандарт допускает только 2,5% нерастворимого остатка». Impurities include soluble salts and moisture, so 3% impurities do not mean the insoluble residue is over 2.5%. Rewrite it as: impurity content is not regulated by the definition, so the insoluble residue and moisture must be stated in the quality document for each batch. (2) «Стандарт терминологический и написан для пищевого продукта. Деление по происхождению для технической продукции то же.» is chopped, and the second sentence is an unsupported claim. Merge them into one sentence that says the definitions are taken from the food-salt terminology standard because there is no separate technical one. (3) «…единого межгосударственного стандарта на техническую соль для других отраслей мы не нашли» in the lead is a hedge. State it plainly («…для других отраслей нормы задают ТУ изготовителя») or cut it, and also tighten the staccato chain «Хлориды стандарт относит к химическим реагентам. Значит, NaCl…»."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: 3% impurities vs insoluble residue reasoning rewritten (definition sets only NaCl min, residue ≤2.5% and moisture ≤5% required in the quality document); ГОСТ Р 58008-2017 sentences merged without the unsupported claim; «мы не нашли» replaced by ТУ изготовителя; staccato chain merged."
     },
     "tr": {
       "verdict": "fail",

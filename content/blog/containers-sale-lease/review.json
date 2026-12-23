@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.2,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "1) An outdated standard is cited as current. ГОСТ Р 52524-2005 was replaced by ГОСТ Р 52524-2019, in force from 01.01.2020 (files.stroyinf.ru catalogue: 2005 'заменён', 2019 'действует'). Fix the sentence 'В России эти правила изложены в ГОСТ Р 52524-2005, модифицированном по отношению к ISO 6346:1995', the FAQ answer about the letter U and the source (dnaop.com, 2005 edition): cite ГОСТ Р 52524-2019 and check its relationship to ISO 6346 in the 2019 text. 2) The ACEP paragraph says inspections happen only at major repair, refurbishment and on/off-hire. RS Rules 3.3.2 also require a full examination at least once every 30 months under ACEP; add that. Water 62.2%, above the 60% target. Everything else checks out: CSC plate data incl. 1.8 g, Art. VI control limited to the plate, the 5 years / 30 months schedule, lost plate handled case by case by RS (2.1.4), and U/J/Z with the check digit."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

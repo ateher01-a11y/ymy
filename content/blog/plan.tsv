@@ -146,11 +146,11 @@ mro-procurement	industry	закупки ТМЦ MRO	MRO procurement	как орг
 industrial-goods-china-sourcing	industry	промышленные товары из Китая оптом	sourcing industrial goods from China	как найти поставщика промышленных товаров в Китае	ru zh
 industrial-goods-turkey-sourcing	industry	промышленные товары из Турции	sourcing industrial goods from Turkey	как найти поставщика в Турции	ru tr
 metals-export-documents	industry	экспорт металлопроката документы	steel export documentation	документы для экспорта металлопроката	ru en
-quality-certificates-materials	industry	сертификат качества 3.1 EN 10204	EN 10204 3.1 material certificate	сертификат 3.1 по EN 10204 что это	ru en
+quality-certificates-materials	industry	сертификат качества 3.1 EN 10204	EN 10204 3.1 material certificate	что такое сертификат 3.1 по EN 10204	ru en
 supplier-audit-factory	industry	аудит поставщика на заводе	factory supplier audit	как провести аудит поставщика на заводе	ru en
 incoterms-2020-guide	trade	Инкотермс 2020 простыми словами	Incoterms 2020 explained	Инкотермс 2020 простыми словами	ru en
-fob-cif-cfr-difference	trade	разница FOB CIF CFR	FOB vs CIF vs CFR	разница FOB CIF CFR	ru en
-dap-ddp-door-delivery	trade	DAP и DDP поставка до двери	DAP vs DDP	DAP и DDP в чём разница	ru en
+fob-cif-cfr-difference	trade	разница FOB CIF CFR	FOB vs CIF vs CFR	чем отличаются FOB, CFR и CIF	ru en
+dap-ddp-door-delivery	trade	DAP и DDP поставка до двери	DAP vs DDP	чем отличается DAP от DDP	ru en
 letter-of-credit	trade	аккредитив во внешней торговле	letter of credit in trade	как работает аккредитив во внешней торговле	ru en
 escrow-safe-deal-b2b	trade	безопасная сделка эскроу B2B	escrow safe deal B2B	DROP: портал не даёт эскроу, статья создаёт ложные ожидания	-
 reverse-auction-procurement	trade	реверсивный аукцион закупки	reverse auction procurement	как работает реверсивный аукцион в закупках	ru en

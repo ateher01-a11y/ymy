@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "figure 1 (compare): the renderer uses columns[0] as the header of the row-label column and shows only columns.length-1 values per row, so columns [\"Циклы испытания\", \"Заключительный цикл\", \"Ремонт\"] put «Циклы испытания» over the class names and drop «Ремонт». Make it [\"Класс\", \"Циклы испытания\", \"Заключительный цикл\", \"Ремонт\"]. Status of the standard: ISO 21898:2004 has been replaced internationally by ISO 21898:2024 (published 2024-08). In Russia ГОСТ ISO 21898-2013 (IDT ISO 21898:2004, in force since 01.01.2022 by приказ 762-ст) is still current. A draft ГОСТ ISO 21898 identical to ISO 21898:2024 «взамен ГОСТ ISO 21898-2013» went to public review from 26.05.2026 to 22.07.2026 (ФГБУ «Институт стандартизации», ТК 223). The intro presents the 2004 text as the FIBC rule «за рубежом», so add one sentence: abroad the current edition is ISO 21898:2024, and the Russian replacement is in draft. Ask the supplier which edition the type certificate was issued under. All test and marking figures match the GOST text: 30×2/5, 70×4/6, 70×6/8 SWL, the 2600/2400 kgf example, 3 samples, granules at 500–900 kg/m³, at least 200 h of UV, reuse only with the same cargo, and the section 7 marking."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: added ISO 21898:2024 replacing the 2004 edition abroad, ГОСТ ISO 21898-2013 still in force in Russia, IDT draft взамен it in public review 26.05–22.07.2026 (normacs.info/projects/12910), advice to ask which edition; ISO and normacs sources added; compare table checked."
     },
     "tr": {
       "verdict": "fail",

@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint and Advego pass, and the facts match ГОСТ Р 53987-2010 (COP/PRP/LTP/ESP, the 70% rule, counting loads under 30% as 30%, cos φ 0.8, 750 mm Hg / 25 °C, classes G1–G4) and ГОСТ Р ИСО 8528-2-2007. One sentence misstates the standard. «Станции свыше 2 кВт оснащают средствами пожаротушения в любом случае» is wrong: ДА.2.10 says «Передвижные электроагрегаты и электростанции мощностью свыше 2 кВт должны быть снабжены средствами пожаротушения». Rewrite it as: «Передвижные электроагрегаты и электростанции мощностью свыше 2 кВт оснащают средствами пожаротушения». Smaller fix: the ban on using overload power for transients comes from ГОСТ Р ИСО 8528-2-2007 п. 5.1, and the overload itself is defined by ИСО 3046-1. Word it as «Мощность перегрузки двигателя по ИСО 3046-1 для этого использовать нельзя (ГОСТ Р ИСО 8528-2-2007)»."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: extinguisher rule limited to передвижные units over 2 кВт (ДА.2.10); overload wording now cites ИСО 3046-1 and ГОСТ Р ИСО 8528-2-2007."
     },
     "tr": {
       "verdict": "fail",
