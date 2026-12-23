@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T12:43:41.125337+00:00",
+  "advego": {
+    "water": 59.3,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: сроки пробы по пп. 6.7/6.9 (45 сут, 4 месяца по п. 6.9, 3 мес п. 6.7), п. 6.2 только деление на 5 частей, фраза о «внутренних поставках» убрана; ст. 116 ТК ЕАЭС: 2 месяца по подп. 2 п. 6 в теле и FAQ 3, фраза об отдельной полной декларации и ссылка на п. 7 убраны. Lint ru ok, Адвего 59,4% / 3,74."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

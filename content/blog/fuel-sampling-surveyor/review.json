@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T12:43:41.125337+00:00",
+  "advego": {
+    "water": 61.2,
+    "classicNausea": 3.16
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: срок экспортной пробы 4 месяца по п. 6.9 с оговоркой о 3 мес п. 6.7 в теле, FAQ 1, fig:1 «Хранение», fig:2 «Срок хранения»; 45 сут по п. 6.7; две части по п. 6.2 как общее правило, при перевозке судами по числу получателей (тело и FAQ 3). Lint ru ok, Адвего 62,1% / 3,32."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

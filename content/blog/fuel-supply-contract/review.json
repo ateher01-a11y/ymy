@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61.8,
+    "classicNausea": 3.0
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok. Checked against full texts: ст. 513 (осмотр, проверка количества и качества, незамедлительное письменное уведомление, сверка с транспортными документами) and ст. 523 (существенные нарушения обеих сторон, расторжение с момента получения уведомления) on pravo.ppt.ru; ст. 516/521 claims are subject-level and match the chapter 30 article titles; ГОСТ 2517-2012 п. 6.2/6.7 (две части, 45 сут со дня отгрузки); ГОСТ 32511-2013 зимнее = классы 0–3, ПТФ −20…−38 °C; Measurement Canada VCF table about 0,08%/°C, so 'примерно 0,85% на 10 °C' holds. Payment wording matches platform-facts. Optional: the claim that courts read «незамедлительно» in different ways has no source; soften it or cite a source."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

@@ -39,14 +39,14 @@ technical-regulation-tr-ts-013	oil	технический регламент Т�
 fuel-storage-tanks-rules	oil	хранение нефтепродуктов в резервуарах	petroleum storage tank rules	правила хранения нефтепродуктов в резервуарах	ru
 fuel-losses-natural-shrinkage	oil	естественная убыль нефтепродуктов	natural loss of petroleum products	нормы естественной убыли нефтепродуктов	ru
 fuel-exchange-spimex	oil	биржевая торговля нефтепродуктами СПбМТСБ	petroleum products exchange trading	как купить нефтепродукты на бирже СПбМТСБ	ru
-platts-argus-price-benchmarks	oil	котировки Platts и Argus нефтепродукты	Platts Argus petroleum benchmarks	как устроены котировки Platts и Argus	ru en
+platts-argus-price-benchmarks	oil	котировки Argus нефтепродукты	Platts Argus petroleum benchmarks	как устроены котировки Argus на нефтепродукты	ru en
 fuel-excise-tax-russia	oil	акцизы на нефтепродукты	excise duties on petroleum products	как начисляется акциз на нефтепродукты	ru
 fuel-damper-mechanism	oil	демпфер на топливо	fuel damper mechanism	что такое демпфер на топливо	ru
 fuel-cards-corporate	oil	топливные карты для юрлиц	corporate fuel cards	как выбрать топливные карты для юрлиц	ru
 fuel-for-agriculture-season	oil	дизель для сельхозпредприятий	diesel supply for agriculture	как закупить дизель на посевную и уборку	ru
 fuel-for-mining-remote-sites	oil	топливо для карьеров и удалённых объектов	fuel supply for mines remote sites	DROP: сливается с северным завозом (fuel-logistics-northern-delivery)	-
 fuel-for-construction-companies	oil	топливо для строительной техники оптом	fuel for construction fleets	DROP: та же тема, что закупка дизеля для техники; проверку подменой не пройдёт	-
-fuel-tender-procurement	oil	тендер на поставку топлива	fuel supply tender	как провести тендер на поставку топлива	ru
+fuel-tender-procurement	oil	тендер на поставку топлива	fuel supply tender	как подготовить тендер на поставку топлива	ru
 fuel-supply-contract	oil	договор поставки нефтепродуктов	petroleum supply contract	что прописать в договоре поставки нефтепродуктов	ru
 fuel-fraud-red-flags	oil	мошенничество при покупке топлива	fuel trading scams red flags	признаки мошенничества при покупке топлива	ru
 fuel-export-turkey	oil	экспорт нефтепродуктов в Турцию	petroleum exports to Turkey	как экспортировать нефтепродукты в Турцию	ru en tr
@@ -54,12 +54,12 @@ oil-products-export-documents	oil	документы для экспорта н�
 fuel-hs-codes-2710	oil	код ТН ВЭД 2710 нефтепродукты	HS code 2710 petroleum	коды ТН ВЭД 2710 для нефтепродуктов	ru en
 fuel-sampling-surveyor	oil	независимый сюрвейер нефтепродукты	independent petroleum surveyor	зачем нужен независимый сюрвейер при отгрузке нефтепродуктов	ru en
 fuel-density-temperature-volume	oil	пересчёт литров в тонны дизель	litres to tonnes diesel density	как пересчитать литры дизеля в тонны	ru
-biodiesel-blends	oil	биодизель и смесевое топливо	biodiesel blends B7 B20	биодизель B7 B10 что это	ru en
+biodiesel-blends	oil	биодизель и смесевое топливо	biodiesel blends B7 B20	что такое биодизель B7 и B10	ru en
 used-oil-recycling	oil	отработанное масло сбор и переработка	used oil recycling	сбор и сдача отработанного масла	ru
-marine-lubricants-cylinder-oil	oil	судовые масла цилиндровые	marine lubricants cylinder oil	цилиндровое масло для судовых двигателей BN	ru en
+marine-lubricants-cylinder-oil	oil	судовые масла цилиндровые	marine lubricants cylinder oil	как выбрать BN цилиндрового масла для судового двигателя	ru en
 asphalt-plants-bitumen-supply	oil	поставка битума на АБЗ	bitumen supply asphalt plants	DROP: сливается с приёмкой битума на АБЗ (road-bitumen-wholesale)	-
-bitumen-emulsion	oil	битумная эмульсия оптом	bitumen emulsion bulk	битумная эмульсия ЭБК виды и применение	ru
-oil-terminal-services	oil	услуги нефтяного терминала	oil terminal services	какие услуги оказывает нефтяной терминал	ru en
+bitumen-emulsion	oil	битумная эмульсия оптом	bitumen emulsion bulk	виды битумной эмульсии ЭБК и их применение	ru
+oil-terminal-services	oil	услуги нефтяного терминала	oil terminal services	услуги нефтяного терминала для грузовладельца	ru en
 fuel-blending-gasoline-components	oil	компоненты бензина МТБЭ	gasoline blending components MTBE	компоненты бензина МТБЭ и алкилат	ru
 aviation-fuel-airport-supply	oil	заправка аэропортов авиатопливом	airport aviation fuel supply	DROP: узкая регулируемая тема, пересекается с ТС-1 и Jet A-1	-
 fuel-price-seasonality	oil	сезонность цен на дизель	diesel price seasonality	почему дизель дорожает осенью	ru
@@ -67,21 +67,21 @@ fuel-hedging-for-companies	oil	хеджирование цен на топлив
 crude-oil-grades-urals-brent	oil	сорта нефти Urals Brent	crude oil grades Urals Brent	чем отличаются сорта нефти Urals и Brent	ru en
 refinery-products-yield	oil	что производит НПЗ	refinery product yields	что производит НПЗ из нефти	ru en
 mini-refinery-products	oil	продукция мини-НПЗ	mini refinery products	DROP: сливается с «что производит НПЗ»	-
-fuel-additives-octane	oil	октаноповышающие присадки	octane booster additives	октаноповышающие присадки допустимы ли	ru
+fuel-additives-octane	oil	октаноповышающие присадки	octane booster additives	допустимы ли октаноповышающие присадки в бензине	ru
 ship-fuel-sulphur-imo-2020	oil	сера в судовом топливе IMO 2020	IMO 2020 sulphur cap	требования к сере в судовом топливе в зоне SECA	ru en
 diesel-storage-shelf-life	oil	срок хранения дизельного топлива	diesel storage shelf life	сколько можно хранить дизельное топливо	ru
 fuel-metering-flowmeters	oil	учёт топлива расходомеры	fuel metering flowmeters	как вести учёт топлива на предприятии	ru
-petroleum-safety-hazmat-transport	oil	перевозка опасных грузов ДОПОГ	ADR dangerous goods fuel transport	перевозка нефтепродуктов по ДОПОГ требования	ru
+petroleum-safety-hazmat-transport	oil	перевозка опасных грузов ДОПОГ	ADR dangerous goods fuel transport	требования к перевозке нефтепродуктов по ДОПОГ	ru
 oil-products-insurance-cargo	oil	страхование груза нефтепродуктов	cargo insurance petroleum	как застраховать груз нефтепродуктов	ru en
 gas-oil-heating-boilers	oil	топливо для котельных	fuel for boiler houses	DROP: сливается с печным топливом для котельной	-
 fuel-supply-for-railways	oil	поставка топлива для ж/д	fuel supply railways	DROP: тонкий сегмент, повторяет закупку дизеля	-
-lubricants-oem-approvals	oil	допуски масел OEM	lubricant OEM approvals	что такое допуски масел OEM	ru en
-oil-sludge-waste	oil	нефтешлам утилизация	oil sludge disposal	утилизация нефтешлама порядок	ru
+lubricants-oem-approvals	oil	допуски масел OEM	lubricant OEM approvals	как проверить допуск масла OEM	ru en
+oil-sludge-waste	oil	нефтешлам утилизация	oil sludge disposal	порядок утилизации нефтешлама	ru
 fuel-logistics-northern-delivery	oil	северный завоз топлива	northern fuel delivery logistics	как организовать северный завоз топлива	ru
 fuel-market-review-2026	oil	рынок нефтепродуктов 2026 обзор	petroleum products market 2026	DROP: обзор рынка устаревает, свежие цифры проверить нельзя	-
-rebar-a500c-wholesale	industry	арматура А500С оптом	rebar A500C wholesale	арматура А500С характеристики и приёмка	ru
+rebar-a500c-wholesale	industry	арматура А500С оптом	rebar A500C wholesale	характеристики и приёмка арматуры А500С	ru
 steel-pipes-wholesale	industry	трубы стальные оптом	steel pipes wholesale	как выбрать стальные трубы по ГОСТ	ru
-large-diameter-pipes	industry	трубы большого диаметра	large diameter pipes	трубы большого диаметра стандарты и применение	ru en
+large-diameter-pipes	industry	трубы большого диаметра	large diameter pipes	стандарты и применение труб большого диаметра	ru en
 steel-sheet-hot-cold-rolled	industry	лист горячекатаный и холоднокатаный	hot and cold rolled steel sheet	чем отличается горячекатаный лист от холоднокатаного	ru
 steel-beams-channels	industry	балка и швеллер оптом	steel beams and channels	как подобрать балку и швеллер по ГОСТ	ru
 stainless-steel-aisi	industry	нержавеющая сталь AISI 304 316 оптом	stainless steel AISI 304 316 bulk	чем отличается нержавейка AISI 304 от 316	ru en

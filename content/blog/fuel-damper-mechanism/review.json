@@ -1,19 +1,19 @@
 {
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-23T12:00:00+00:00",
   "advego": {
-    "water": 63.2,
+    "water": 63.9,
     "classicNausea": 3.46
   },
   "langs": {
-    "ru": {
-      "verdict": "fail",
-      "notes": "Formula and numbers match art. 200 p.27 (saved consultant copy, ред. 30.11.2026): ×2, 0,68/0,65, Д = (Цэксп − Цвр) × Квр with Квр = 1 since 01.10.2023, the Ц ДТэксп formula, А ДТ 10 425, В СПР ×7,3 with zero from 2029, Цвр 62 300/64 200/66 100 and 58 950/60 750/62 600, 20%/30% thresholds, 10 days, middle distillates in V ДТ 01.07.2026–30.06.2027 (363-ФЗ). Fix: 1) The intro and the FAQ 'Кто получает демпфер?' say the damper goes to the refinery with a certificate only. Since 01.06.2026 p.27.5 art. 200 adds a damper for imported AI-92, based on an import alternative (India price), calculated by an authorised organisation. Mention it, or limit the article explicitly to p.27. 2) 'Экспортную альтернативу и средние показатели внутреннего рынка рассчитывает ФАС России' is inaccurate. FAS calculates and publishes Ц АБэксп/Ц ДТэксп; for average wholesale prices the law gives FAS only the calculation procedure. 3) The law uses 'North Sea Dated', not 'Brent Dated'. 4) The recommendation 'привязывать сумму к биржевому индексу …, потому что так изменения выплаты попадают в расчёт' is unsupported (the payment affects the index only indirectly), and 'сумму' reads like avoiding 'цену'. Give a reason that can be checked, or soften it. Water 63.2% is above the 60% target."
-    },
-    "en": {
+    "ar": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
     "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
@@ -33,11 +33,11 @@
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
-    "tr": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+    "ru": {
+      "verdict": "pass",
+      "notes": "All formula elements confirmed in п.27 ст.200 (ред. 30.11.2026): 0,68/0,65, К вр=1 since 01.10.2023, А ДТ 10 425, В СПР ×7,3 and zero from 2029, Ц вр 2026–2028, thresholds 20%/30%, middle distillates 01.07.2026–30.06.2027 by 363-ФЗ of 30.11.2026, 10-day publication; thresholds arithmetic correct. Water 63.9% near the limit; «цена» used 7 times (at the cap)."
     },
-    "ar": {
+    "tr": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },

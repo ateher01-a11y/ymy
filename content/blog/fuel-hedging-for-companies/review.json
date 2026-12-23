@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 55.4,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint ok, Адвего 55,4/3,61. МОЕХ one-pager подтверждает BR 10 барр., BRM 1 барр., расчётный, USD за баррель, ежемесячно, от 6 сроков; EIA 51% (2004–2025) подтверждено. Fail: 1) «в России структура цены иная (акцизы, НДС, демпфер)» — без источника и неточно (демпфер не компонент цены, а выплата НПЗ): убрать или дать источник; 2) «Доступ российских компаний к CME через российских брокеров сейчас ограничен» — без источника, сформулировать общо или подтвердить; 3) CME HO (42 000 галлонов, центы за галлон) в этом раунде не открыт — подтвердить по cmegroup.com или убрать; 4) dp.ru 15.06.2026 (индекс летнего дизеля по европейской части) не перепроверен, а Коммерсант 07.10.2026 даёт индекс только для зимнего и межсезонного."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

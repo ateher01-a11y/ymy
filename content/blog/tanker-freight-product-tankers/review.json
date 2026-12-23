@@ -1,14 +1,10 @@
 {
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-23T12:00:00+00:00",
   "advego": {
-    "water": 59.4,
-    "classicNausea": 3.61
+    "water": 59.2,
+    "classicNausea": 3.46
   },
   "langs": {
-    "ru": {
-      "verdict": "fail",
-      "notes": "Unconfirmed fact: the first sentence «на FOB судно назначает покупатель, на CFR и CIF фрахт до порта назначения платит продавец». The ICC source page (iccwbo.org …/incoterms-2020/) does not say how FOB, CFR or CIF split freight. Cite a page that quotes the FOB/CFR/CIF rule text, or drop the allocation from the article. Everything else is confirmed: Baltic Exchange (freight payable on completion of discharge; 72 h SHINC; no despatch; laydays/cancelling 2–3 days; WS100, 1 January, 75 000 t); BIMCO (revised 2025 with ASBA); ASBATANKVOY 1977 cl. 3, 6 (6 h), 7, 8 (half rate). Lint ok; water 59.4%."
-    },
     "ar": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
@@ -36,6 +32,10 @@
     "pt": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Baltic Exchange facts confirmed (freight after discharge, 72 h SHINC, no despatch, 2–3 day laycan, WS100, 1 January revision, 75 000 t notional tanker, time charter trip/period); ASBATANKVOY 1977 clauses (6 h after NOR or berth, half demurrage, deadfreight) consistent with the form. Minor: «в течение года ассоциации могут поправить отдельные ставки» not stated in Baltic text; time-charter paragraph could say what differs (daily hire)."
     },
     "tr": {
       "verdict": "fail",

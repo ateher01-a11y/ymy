@@ -1,14 +1,10 @@
 {
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-23T13:00:00+00:00",
   "advego": {
-    "water": 60.9,
-    "classicNausea": 3.61
+    "water": 61.2,
+    "classicNausea": 3.74
   },
   "langs": {
-    "ru": {
-      "verdict": "fail",
-      "notes": "1) Unconfirmed: «Пожарные требования к складам собраны в СП 155.13130.2014». СП 155 is not among the sources and was not checked. Add it as a source or delete the sentence. 2) Imprecise: «оборудование под давлением более 0,07 МПа». 116-ФЗ прил. 1 п. 2 limits this to equipment under pressure of steam or gas (and water above 115 °C). Add that qualifier. 3) Imprecise: «Металлические резервуары для топлива должны иметь внутреннее антикоррозионное покрытие». ГОСТ 1510-2022 п. 8.3 covers only the fuels in пп. 3–6 of табл. А.1 (авиа- и автобензины, реактивное и дизельное топливо). Name them. Everything else is confirmed, including п. 109 ФНП (1 м/с into an empty tank until the inlet pipe is covered or the pontoon floats), пп. 3, 77, 85, 95–99, 200 (100 Ом), 244, 246, 261, the cleaning schedule, ГОСТ пп. 8.2, 8.5, 8.6, 8.9, 8.11, 8.12, 8.14, the 116-ФЗ thresholds 1000/50 000/500 000 т, 500 м and примечание 4, and приказ № 62. Lint ok; water 60.9%."
-    },
     "ar": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
@@ -36,6 +32,10 @@
     "pt": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: aviation detergents claim removed; cleaning-interval sentence now cites п. 249 with its exceptions (≥1/year with inlet filtration ≤40 µm, ≥1 per 3 years with that plus internal anticorrosion coating), fig:2 label adjusted. Lint ru ok, Advego water 61.2%, nausea 3.74."
     },
     "tr": {
       "verdict": "fail",
