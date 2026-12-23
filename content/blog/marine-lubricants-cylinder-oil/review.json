@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.1,
+    "classicNausea": 4.0
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Все цифры сверены с SL2023-737 (BN 40/70/100–140+, Cat I/II, SAE 50 18,5 мм²/с, подача 0,60/0,6–0,8/0,8/1,2/1,5/1,7, ACOM ~120, 80–140+, 1500 ч, июнь 2023). Мелочь: 1500 ч в письме указаны в схеме для HSFO, а не как общее правило; второй источник (man-es.com) тот же PDF, можно заменить на SL2022-728."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.4,
+    "classicNausea": 4.12
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Примечания к группе 27 (210/250/350 °C, 70 мас.%, доп. примечание 1 о мазутах, 2710 20, 2710 91/99) и путь 2710 19 42 → 2710 19 421 0 подтверждены. Не подтверждены источниками статьи коды в абзаце «Подсубпозиция 2710 19 включает…»: «Топливо для реактивных двигателей керосинового типа идёт по коду 2710 19 210 0», «2710 19 46», «у газойлей 2710 19 310 0 и 2710 19 350 0, у жидких топлив 2710 19 510 1 и 2710 19 550 1 для мазутов, 2710 19 510 9 и 2710 19 550 9 для прочих». Добавьте в sources страницы этих кодов (alta.ru/tnved/code/…) или уберите конкретные коды. Страницы 2710 19 620 1/640 1/660 1/680 1 и 480 0 при проверке не открылись (alta.ru обрывал соединение): перепроверить ссылки при следующем ревью."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

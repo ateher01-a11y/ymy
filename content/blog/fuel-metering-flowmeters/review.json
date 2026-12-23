@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 57.2,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "102-ФЗ (ст. 1 ч. 3 п. 7–8, ст. 9, ст. 13) и ГОСТ 8.587-2019 табл. 1 (±0,25/0,35, 0,40/0,50, 0,50/0,60 от 200 т, 0,65/0,75, с 30.04.2020 вместо ГОСТ Р 8.595-2004) сверены; пример 75 кг и 195 кг на 30 т посчитан верно. Мелочь: в рекомендации довод «принимаются в споре с поставщиком» к внутренней выдаче не относится, лучше «при проверке списания и в споре о недостаче»."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
