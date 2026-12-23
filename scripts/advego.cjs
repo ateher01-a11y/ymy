@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- plain Node script run with node, not bundled */
 /**
  * Real Advego SEO analysis of an article (water, nausea, keyword frequencies) through advego.com/text/seo/
  * in a headless browser. Used by the control agent (content/blog/REVIEW-TASK.md); needs Playwright + Chromium.
