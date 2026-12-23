@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T12:00:00+00:00",
+  "advego": {
+    "water": 58.9,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Fact error vs source (Moscow Times 21.07.2026): sentence «С заводов бензин продают на базисе «франко-вагон, станция отправления ОТП», то есть с отгрузкой в цистернах на станции у НПЗ.» — the source says only Lukoil and ZSK traded on the OTP basis that day and most sellers sold outside OTP; the standard basis is «франко-вагон, станция отправления», OTP is one variant. Rewrite: refinery fuel goes on «франко-вагон, станция отправления»; the 21.07.2026 end-consumer priority applies only to its OTP variant (fix also fig:1 label if needed). Also «Факт сделки подтверждают сводные выписки из реестра договоров» is not in any listed source: cite it or remove. All other facts (rename 27.02.2025, 30.09.2024 нефтебазы pilot and regions, broker liability, clearing, п.8 ст.193, ×2 in п.27 ст.200) confirmed."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

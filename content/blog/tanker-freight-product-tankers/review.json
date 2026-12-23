@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T12:00:00+00:00",
+  "advego": {
+    "water": 59.2,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Baltic Exchange facts confirmed (freight after discharge, 72 h SHINC, no despatch, 2–3 day laycan, WS100, 1 January revision, 75 000 t notional tanker, time charter trip/period); ASBATANKVOY 1977 clauses (6 h after NOR or berth, half demurrage, deadfreight) consistent with the form. Minor: «в течение года ассоциации могут поправить отдельные ставки» not stated in Baltic text; time-charter paragraph could say what differs (daily hire)."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

@@ -39,14 +39,14 @@ technical-regulation-tr-ts-013	oil	технический регламент Т�
 fuel-storage-tanks-rules	oil	хранение нефтепродуктов в резервуарах	petroleum storage tank rules	правила хранения нефтепродуктов в резервуарах	ru
 fuel-losses-natural-shrinkage	oil	естественная убыль нефтепродуктов	natural loss of petroleum products	нормы естественной убыли нефтепродуктов	ru
 fuel-exchange-spimex	oil	биржевая торговля нефтепродуктами СПбМТСБ	petroleum products exchange trading	как купить нефтепродукты на бирже СПбМТСБ	ru
-platts-argus-price-benchmarks	oil	котировки Platts и Argus нефтепродукты	Platts Argus petroleum benchmarks	как устроены котировки Platts и Argus	ru en
+platts-argus-price-benchmarks	oil	котировки Argus нефтепродукты	Platts Argus petroleum benchmarks	как устроены котировки Argus на нефтепродукты	ru en
 fuel-excise-tax-russia	oil	акцизы на нефтепродукты	excise duties on petroleum products	как начисляется акциз на нефтепродукты	ru
 fuel-damper-mechanism	oil	демпфер на топливо	fuel damper mechanism	что такое демпфер на топливо	ru
 fuel-cards-corporate	oil	топливные карты для юрлиц	corporate fuel cards	как выбрать топливные карты для юрлиц	ru
 fuel-for-agriculture-season	oil	дизель для сельхозпредприятий	diesel supply for agriculture	как закупить дизель на посевную и уборку	ru
 fuel-for-mining-remote-sites	oil	топливо для карьеров и удалённых объектов	fuel supply for mines remote sites	DROP: сливается с северным завозом (fuel-logistics-northern-delivery)	-
 fuel-for-construction-companies	oil	топливо для строительной техники оптом	fuel for construction fleets	DROP: та же тема, что закупка дизеля для техники; проверку подменой не пройдёт	-
-fuel-tender-procurement	oil	тендер на поставку топлива	fuel supply tender	как провести тендер на поставку топлива	ru
+fuel-tender-procurement	oil	тендер на поставку топлива	fuel supply tender	как подготовить тендер на поставку топлива	ru
 fuel-supply-contract	oil	договор поставки нефтепродуктов	petroleum supply contract	что прописать в договоре поставки нефтепродуктов	ru
 fuel-fraud-red-flags	oil	мошенничество при покупке топлива	fuel trading scams red flags	признаки мошенничества при покупке топлива	ru
 fuel-export-turkey	oil	экспорт нефтепродуктов в Турцию	petroleum exports to Turkey	как экспортировать нефтепродукты в Турцию	ru en tr
@@ -54,7 +54,7 @@ oil-products-export-documents	oil	документы для экспорта н�
 fuel-hs-codes-2710	oil	код ТН ВЭД 2710 нефтепродукты	HS code 2710 petroleum	коды ТН ВЭД 2710 для нефтепродуктов	ru en
 fuel-sampling-surveyor	oil	независимый сюрвейер нефтепродукты	independent petroleum surveyor	зачем нужен независимый сюрвейер при отгрузке нефтепродуктов	ru en
 fuel-density-temperature-volume	oil	пересчёт литров в тонны дизель	litres to tonnes diesel density	как пересчитать литры дизеля в тонны	ru
-biodiesel-blends	oil	биодизель и смесевое топливо	biodiesel blends B7 B20	биодизель B7 B10 что это	ru en
+biodiesel-blends	oil	биодизель и смесевое топливо	biodiesel blends B7 B20	что такое биодизель B7 и B10	ru en
 used-oil-recycling	oil	отработанное масло сбор и переработка	used oil recycling	сбор и сдача отработанного масла	ru
 marine-lubricants-cylinder-oil	oil	судовые масла цилиндровые	marine lubricants cylinder oil	цилиндровое масло для судовых двигателей BN	ru en
 asphalt-plants-bitumen-supply	oil	поставка битума на АБЗ	bitumen supply asphalt plants	DROP: сливается с приёмкой битума на АБЗ (road-bitumen-wholesale)	-
