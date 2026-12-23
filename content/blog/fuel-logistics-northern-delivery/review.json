@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.9,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint ok, Advego 63.9% / 3.87 (passes 65%, above 60% target). GOST 32511 table 3 values are confirmed: CFPP -32/-38/-44, cloud point -22/-28/-34, flash ≥30 for classes 3-4, density 800-840. ADR 9.1.1.2 and LGBF are confirmed. To fix: (1) The acceptance section is unsourced: 'Количество принимают по массе или по объёму, приведённому к 15 °C...' and 'В акте приёмки фиксируют фактическую температуру топлива, плотность при 15 °C из паспорта качества, пересчёт литров в тонны и номера пломб пробы', plus the arbitration sample. Cite the documents (e.g. ГОСТ 2517 for sampling, ГОСТ Р 8.595 / ГОСТ 1510 for quantity and acceptance) or phrase this as a recommendation without implying a norm. (2) Invented experience in the blockquote: 'Мы закрепляем основной и резервный маршрут при закупке' (the editorial team does not run northern deliveries). Rephrase as advice ('закрепите основной и резервный маршрут ...'). (3) UN 1202 PG III is confirmed only by the IHK PDF, which blocks direct access (only a stored copy was readable). Add an accessible source for the UN 1202 Table A row."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

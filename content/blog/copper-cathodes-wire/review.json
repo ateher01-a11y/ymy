@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 57.1,
+  "classicNausea": 3.46
+ },
+ "langs": {
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ru": {
+   "verdict": "fail",
+   "notes": "1) Wrong fact. The article uses ГОСТ 546-2001 with Изменение № 1 (from 1 Mar 2015), and in that edition п. 4.1 allows only М00к, М0к and М1к; М2к was removed, and the 'по разности' rule is for М0к and М1к. The intro section ('из меди марок М00к, М0к, М1к и М2к', 'Для марок М0к, М1к и М2к'), FAQ 1 ('М0к–М2к') and fig:1 ('4 марки … М2к') are all wrong; change them to three grades. 2) ГОСТ 546 п. 4.6 says 'пакеты', not 'пачки'; use the standard's term in the text and in fig:1. It also allows heavier packs or packs strapped for remelting by agreement; mention this or say 'по умолчанию'. 3) ГОСТ Р 53803 п. 5.4: 0.01707 applies to М001 and М001б, but the text says 'из меди М001' only, and the КМб row in fig:2 gives only the М0б value; add М001б. 4) Chopped staccato that breaks WRITING §5: 'Поэтому в сертификате читают строки примесей. Одной цифры «Cu» мало.', 'Документ без номера партии к металлу не привязать. Претензию по нему доказать трудно.', 'Партия состоит из катодов одной марки. Общая масса партии стандартом не ограничена.' Join each pair into one sentence with a stated cause."
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

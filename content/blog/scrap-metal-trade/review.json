@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 63.5,
+  "classicNausea": 3.32
+ },
+ "langs": {
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ru": {
+   "verdict": "fail",
+   "notes": "Confirmed: ГОСТ 2787-2024 (in force 01.01.2025, replaces -2019, corrections of 14.11.2025 and 20.04.2026; classes С/Ч/П, types 1–34, categories А/Б/АБ, groups Б0 and Б1–Б67). Table 3 was read column by column (Класс | Вид | Состав | Размеры | Масса | Засоренность | code А | code Б): the codes are the last two columns, and 3А 1.5%, 3А-1 1500×500×500 / ≥4 mm, 5А 3%, 5А-1 1%, 13А 6%, 16А 3%, 16А-1 5%, 17А 2% and 0.5–20 kg all match. Also confirmed: п. 5.1.3, appendices Г/Д/Е, decree № 980 in force 01.09.2022–01.09.2028. Fails: 1) The documents section misses what п. 6.1.3 requires: documents (удостоверения) on explosion safety AND radiation safety (and chemical safety for scrap from chemical plants), issued in two copies. The text says only that the radiation procedure is 'agreed'. Add this, because it is the main sub-question of 'документы для продажи металлолома'. 2) 'Площадка или завод, принимающие металл у других компаний, ведут заготовку по лицензии из этого Положения': the klerk.ru source has only the decree, not the Положение, so this is unconfirmed. Add the text of the Положение as a source or state it more generally. 3) Platform framing: the section 'Где найти покупателя на лом' sends a seller to the catalog of supplier offers and to '/rfq' to 'выставить партию тендером'. On YMY, /rfq is tenders and reverse auctions run by buyers (platform-facts), so do not present it as a way to sell scrap; reword (for example, find buyers' tenders on /rfq, check the buyer on /check). 4) Staccato: 'Превышение нормы сразу превращается в спор о массе. Способ замера записывают в договор заранее.'; 'Долгий договор сверяют с этим сроком.' as a separate sentence."
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

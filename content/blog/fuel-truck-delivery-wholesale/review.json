@@ -7,7 +7,7 @@
   "langs": {
     "ru": {
       "verdict": "pass",
-      "notes": "Lint ok. Confirmed: ГОСТ 1510-2022 пп. 5.14, 7.9 (95%, отбор проб), 7.22, 9.10; ФНП № 529 пп. 39 (200 мм), 48 (20% НКПРП), 51 (блокировка насосов); приказ № 62; consultant.ru note: rules from № 2200 not applied from 01.09.2026, replaced by приказ Минтранса от 15.10.2026 № 433. UN 1202/1203 do appear in the rta.government.bg PDF (q. 15), but that PDF is a list of ADR exam questions. Optional: replace it with the ADR Table A text."
+      "notes": "Lint ok. Confirmed: ГОСТ 1510-2022 пп. 5.14, 7.9 (95%, отбор проб), 7.22, 9.10; ФНП № 529 пп. 39 (200 мм), 48 (20% НКПРП), 51 (блокировка насосов); приказ № 62; consultant.ru note: rules from № 2200 not applied from 01.09.2026, replaced by приказ Минтранса от 15.10.2026 № 433. UN 1202/1203 do appear in the rta.government.bg PDF (q. 15), but that PDF is a list of ADR exam questions. Optional: replace it with the ADR Table A text. ADR FL/AT re-check 2026-12-23: the ru text makes no FL/AT/flash-point claim, nothing wrong on this point."
     },
     "ar": {
       "verdict": "fail",
