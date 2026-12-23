@@ -39,7 +39,7 @@
     },
     "tr": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "1) Decision of EEC Council No. 36 of 13.03.2026 (in force 01.09.2026) and the new art. 5 p. 11 wording are NOT confirmed: zakon.uchet.kz/rus/docs/H26EV000036 was unreachable in this run (curl timeout, WebFetch client_error); the meganorm text still shows the 2016 edition (manual in Russian, art. 5 p. 11). Add a reachable source or soften the sentences 'Düzenleme ... 1 Eylül 2026'dan itibaren ... 36 sayılı kararıyla değişen haliyle uygulanıyor' and 'yeni metnin 5. maddesi 11. fıkrasının istediği Rusça kullanım belgeleri'. 2) 'TR TS 010/2011' is a calque from Cyrillic ТР ТС and clashes with Turkish 'TS' (Türk Standardı); Turkish exporters say 'TR CU 010/2011' / 'EAC sertifikası (Gümrük Birliği teknik düzenlemesi)': fix in H2, keywords, metaTitle, FAQ, sources. 3) metaTitle 'Sanayide tedarikçi bulma rehberi: MERSİS, EN 10204 ve TR TS' omits Türkiye although the query is about Turkey; use e.g. keywords[0] 'Türkiye'de tedarikçi bulma' and put it in metaTitle. 4) Source title 'Gümrük Birliği Komisyonu' reads as the EU-Turkey Customs Union: write 'Avrasya Gümrük Birliği Komisyonu'. Confirmed this run: MERSİS page (E-İlan, publication within two hours), SSS (16 digits, vergi/T.C. kimlik numarası, Firma Sorgu for logged-in users), ТР ТС 010/2011 (annex 3 cert/decl., applicant incl. seller), Decision 823 (in force 15.02.2013), EN 10204 (3.1 validated by inspection rep. independent of manufacturing; intermediary passes on without alteration). Lint tr ok."
     },
     "zh": {
       "verdict": "fail",

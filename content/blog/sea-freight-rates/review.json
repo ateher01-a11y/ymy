@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "notes": "Confirmed: Maersk BAF (0.5% sulphur), OHC/DHC and documentation fee definitions, EMS/ESS (31-day rule, EU/EEA ports, Q1 2026 WCSA-Europe USD 108/215, ETS 70% in 2025 -> 100% from 2026), Merchant Shipping Code art. 115. NOT confirmed: both Hapag-Lloyd pages returned 403, so 'MFR applies on all trades, separate line on invoice and bill of lading, set per quarter, Q3 2026 level from 1 July 2026' and 'Hapag-Lloyd combines EU ETS and FuelEU Maritime costs in one EU ETS surcharge' are unverified; '40% in 2024' and 'half of emissions on voyages between EU and non-EU ports' appear in no opened source. Add a reachable source (e.g. EU Commission ETS maritime page) or cut these sentences."
     },
     "es": {
       "verdict": "fail",

@@ -43,7 +43,7 @@
     },
     "zh": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Confirmed this run: Tochka knowledge page (additional agreement for rubles, exchange or bank rate, 3 млн ₽ registration, friendly-country banks check more strictly, SWIFT almost impossible, ТН ВЭД restrictions, agent option); Tochka /foreignpayments/kitaj (no documents under 1 млн ₽, above it договор, счёт, спецификация; banks may return yuan payments); 173-FZ ст. 19 (consultant). NOT confirmed: 173-FZ ст. 11 ч. 1 in the first paragraph and FAQ (alta.ru unreachable). Must fix: (1) '俄罗斯银行自己就提示' and the FAQ '俄罗斯银行提示' read as the Bank of Russia (central bank); the source is a commercial bank, write '俄罗斯商业银行（如Точка银行）提示'. (2) Remove the sentence on paying through agents ('如果银行不建议直接付款、而是提供通过代理付款的方案，可以考虑采用…'): it is not in ru and points to a route around payment restrictions, which WRITING §6 rules out. (3) The paragraph on how Russian buyers check the USCC repeats the industrial-goods article and has no source here; cut it to one sentence that the payee must match the seller in the contract."
     }
   }
 }

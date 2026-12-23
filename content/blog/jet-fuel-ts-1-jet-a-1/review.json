@@ -18,8 +18,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint clean; main query 'jet a vs jet a-1' in metaTitle. Confirmed this run: IATA TFWG note 5 May 2026 (-40/-47 °C, SDA permitted vs required, NOTAMs, fuel ticket), AOPA (38 °C flash for both, Jet A seldom outside US/Canada), Exolum DEF STAN 91-091 Issue 16 (205/300 °C, 775-840 kg/m3, 8 mm2/s at -20, S 0.30, mercaptan 0.0030/Doctor, smoke 25 or 18+naphthalenes 3.00, 42.80 MJ/kg, 50-600 pS/m, FAME <5 mg/kg, RCQ additives), GOST 10227-86 (flash 28, -60/-50 with -30 °C/24 h rule, 165/250 °C, S 0.20, mercaptan 0.003/0.005, 780/775 at 20 °C, 8 mm2/s at -40, 43120/42900, 5-year warranty, >3 years 0.1 mg KOH, GOST 2517 sampling, 2 dm3). Recommendation and mistake present, payment wording matches platform-facts."
     },
     "es": {
       "verdict": "fail",

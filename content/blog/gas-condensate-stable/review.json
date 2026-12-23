@@ -14,8 +14,9 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "GOST R 54389-2011 (01.07.2012, scope, 11 properties, 66.7/93.3 kPa, 0.5%, 0.05%, group limits, group rule, designation with group, unlimited and on-request properties), EAEU 2709 00 100 1 (650–850 kg/m³, S ≤ 1.0%) and GOST 2517-2012 (40 kPa, 90%, five parts, 3/4 months) confirmed.",
+      "checkedAt": "2026-12-23"
     },
     "es": {
       "verdict": "fail",

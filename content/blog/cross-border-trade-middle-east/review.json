@@ -10,8 +10,8 @@
       "notes": "Lint clean. Confirmed: u.ae (5% of value plus cost, freight and insurance; Unified Customs Tariff for GCC States 2022; VAT is mentioned without a rate, which matches the text), trade.gov SABER (customs clears only products logged in SABER, it replaced CoC/PSI, a SASO-approved body issues the CoC, the importer gets the shipment certificate, self-declaration for unregulated goods), ALTA (EAEU-Iran FTA in force 15.05.2025, replaces the 2019 interim deal, 90% of the nomenclature, average duty 20% to 4.5%)."
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Facts confirmed in this run: u.ae (0-5%, Dubai 5% of CIF, alcohol 50%, cigarettes 100%), VAT Decree-Law 8/2017 Art. 3 (5%), Art. 4 (importer), Art. 35 (insurance, freight, customs fees, excise), trade.gov SABER (links importers, SASO bodies, customs; replaces CoC and pre-shipment inspection; regulated/unregulated flow; clearance only via Saber after December 2018), ALTA (FTA in force 15.05.2025, replaces 2019 interim deal, 90% of tariff lines, 20% -> 4.5%). Was the only blocker: the opening sentence is ungrammatical keyword insertion: 'Before an export to UAE, Saudi or Iranian buyers is priced, ...'. Rewrite naturally (e.g. 'Before you price an export to buyers in the UAE, Saudi Arabia or Iran, ...') keeping 'export to UAE' once in the first paragraph. Fixed by the editor: opening rewritten as suggested (\"Before you price an export to UAE importers or to buyers in Saudi Arabia and Iran, ...\"); no facts changed."
     },
     "de": {
       "verdict": "fail",
@@ -38,8 +38,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ar": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Lint ar ok (query 'الاستيراد من روسيا' in metaTitle). Confirmed this run: u.ae rate page (5% of goods value plus cost, freight, insurance; 50% alcohol, 100% cigarettes; GCC Unified Tariff 2022); MoF Decree-Law 8/2017 (art. 3 5% rate, art. 4 importer liable, art. 35 import value incl. insurance, freight, customs fees and excise); trade.gov SABER (customs only clears products logged in Saber, replaces CoC/PSI, SASO-approved body, shipment certificate to importer, self-declaration for unregulated); ALTA (in force 15.05.2025, replaces 2019 interim deal, 90% of nomenclature, 20% to 4.5%). Natural MSA, importer framing suits Arab buyers, consistent with ru (VAT rate added with its own source). Nits: intro says 'إلى دول الخليج' and then includes Iran, which in Arabic usage is not one of دول الخليج (GCC); consider 'دول الخليج وإيران' or 'المنطقة'. 'السبب بسيط.' is a stand-alone short sentence."
     },
     "zh": {
       "verdict": "fail",

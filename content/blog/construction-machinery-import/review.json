@@ -43,7 +43,7 @@
     },
     "zh": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Good reframing for a Chinese exporter; ifcg confirms 8429 52 100 9 at 5% duty and 22% VAT; TR TS 010 text (meganorm) confirms the applicant rule and Russian-language manuals. NOT confirmed in this run: everything from Решение Совета ЕЭК № 36 (certification from 1.9.2026, annex 4 list, validity of old documents until 1.9.2031): zakon.uchet.kz failed for both curl and WebFetch; and пост. № 81/№ 120 on the recycling fee (alta.ru unreachable). Recheck those sources. Text fixes: per TR TS 010 ст. 11 the seller registered in the EAEU can also be the applicant under scheme 3с; '制造商或按合同履行外国制造商职能的组织' omits it. Chinese exporters search 'EAC认证' or 'TR CU 010认证', not 'ТР ТС 010认证': use the Latin/EAC form in metaTitle and keywords."
     }
   }
 }

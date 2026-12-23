@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint clean; KTM 114.4 (3 months, 4 days, free online schedule), 142, 144, 170(2) and 170(4), Hague-Visby IV 5(c), EAEU Customs Code art. 140 and ICC 7+4 rules / FCA on-board B/L confirmed in this run."
     },
     "es": {
       "verdict": "fail",
@@ -38,7 +38,7 @@
     },
     "tr": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "1) Facts not confirmable from the listed sources: the source 'sudact.ru/law/ktm-rf/glava-viii/' is only a table of contents, so KTM art. 142, 144, 152, 160, 164 and 170 (delay liability capped at freight; 170(4) container = one package) cannot be checked there; and KTM 114.1 (definition, registration) and the unified register of sea lines are not on the 114.4 page. Replace with per-article URLs (e.g. sudact.ru/law/ktm-rf/glava-viii/ss-8/statia-170/, ss-4_1/statia-152/, ss-3_2/statia-144/, ss-6/statia-160/, ss-7/statia-164/, ss-3_2/statia-142/ and glava-vii.1/statia-114.1/) or drop the article numbers. 2) keywords[0] 'konteyner taşımacılığı' is the generic commercial head term of forwarders' landing pages, not this route's informational query; make keywords[0] 'Rusya'dan Türkiye'ye konteyner taşımacılığı' or 'St. Petersburg Türkiye konteyner' (already close to metaTitle). Confirmed this run: KTM 114.4 (3 months, ports/sequence/dates, 4 days, free online schedule and max unit rate), Hague-Visby IV 5(c), EAEU Customs Code art. 140, ICC (7+4 rules, FOB on board, FCA on-board B/L A6/B6). Language is natural Turkish; lint tr ok."
     },
     "zh": {
       "verdict": "fail",

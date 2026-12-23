@@ -69,7 +69,7 @@ function passedLangs(topic: Topic, arts: Record<Lang, Article>, wasLive: boolean
 }
 
 function lintOk(topic: Topic, arts: Record<Lang, Article>, l: Lang) {
-  const siblings = new Set(readPlan().filter((t) => !t.drop).map((t) => t.slug));
+  const siblings = new Set(readPlan().filter((t) => !t.drop && (l === "ru" || !t.langs || t.langs.includes(l))).map((t) => t.slug));
   return lintArticle(arts[l] as never, l, { query: l === "ru" ? topic.query : undefined, siblings }).errors.length === 0;
 }
 

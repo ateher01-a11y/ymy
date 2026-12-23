@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "notes": "1) Argus source as opened today (methodology LAST UPDATED October 2026, '3Q26 qualities used in 4Q26') gives Urals 29.81-30.89 API and sulphur 1.68-1.73% (Druzhba/Urals Belorussia 1.75%), not '29.91-30.95 API and 1.73-1.75%' from an 'October 2025' edition: fix intro, FAQ ('third-quarter 2025 qualities'), fig 1 and the derived 870-876 kg/m3 range and the class/type sentences. 2) EIA pages 30292 and 50537 returned 403 in this run, so BFOE/Troll, 948,000 b/d, 1.2 mb/d and the Mars $4.92 spread are unconfirmed; BP assay (38.0 API, 0.42%), MOEX BR/BRM and ConsultantPlus Urals data were not confirmed either. Confirmed: GOST R 51858-2020 order 726-st, sulphur classes and Table 2 density limits at 20/15 C, letter 'э' for export."
     },
     "de": {
       "verdict": "fail",

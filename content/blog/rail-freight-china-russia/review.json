@@ -41,8 +41,8 @@
    "notes": "old draft, not rewritten yet"
   },
   "zh": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
+   "verdict": "pass",
+   "notes": "Lint ok. All facts confirmed this run in the OSJD SMGS PDF (edition 1.7.2026): ст. 14-16 (one contract, required fields, waybill in Chinese for shipments from China, translation allowed, paper or electronic), ст. 24 (150/200 km per day, +1 day, +2 days per gauge change, start at 0:00 next day, ends at arrival notice, extension for delays), ст. 27 (search after 10 days, lost after 30), ст. 30-31 (payer split, third party in the waybill with a contract, prepayment, shift to sender), ст. 45 (6/18/30%). The zh additions (ст. 27, ст. 45) are correct. Minor for a later edit: '每开始计算的150 km' is a calque of 'каждые начатые'; '每150 km（不足150 km按150 km计）计1昼夜' reads natively."
   }
  }
 }

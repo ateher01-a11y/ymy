@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint ok. CL433 clauses 4.2, 4.3, 8.1 (30 days), 15.1, 15.3-15.7 (20% excess uplift by weight) confirmed in the EFU wording; CIF clause C / CIP clause A confirmed on ICC Academy. Agrees with platform-facts (insurance only an estimate)."
     },
     "es": {
       "verdict": "fail",

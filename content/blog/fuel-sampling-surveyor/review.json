@@ -14,8 +14,9 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "GOST 2517-2012 (in force 01.03.2014, amendment 2018, levels 250 mm, cl. 6.2 five parts, 6.7 45 days/3 months, 6.9 4 months, 3,000 cm³, label), MSC-MEPC.2/Circ.18 (11.07.2024, replaces MEPC.182(59), manifold, 600 ml, 90 ± 5%, seal, BDN, 12 months) and Measurement Canada VCF 0.9915 confirmed; 30,000 L → 29,745 L → 24.99 t checks out.",
+      "checkedAt": "2026-12-23"
     },
     "es": {
       "verdict": "fail",

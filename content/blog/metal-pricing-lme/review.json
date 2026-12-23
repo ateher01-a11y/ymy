@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint clean; 'lme metal prices' in metaTitle. Confirmed this run: LME Benchmark Methodology v2.0 (Ring 2, cobalt Ring 1, committee bid/offer, spread adjustment, provisional in green after ~5 min, 5-min oral objections, official in red, settlement = cash offer), Guide to the LME 2022 (12:30-13:25, unofficial 15:00-15:35, closing 17:50 USD and JPY/GBP/EUR, Asian reference VWAP 3-month, daily/weekly/monthly to 123 months, lot sizes 25/25/25/25/6/5 t with purities), LME Insight (premium by location, grade, impurities, delivery terms)."
     },
     "es": {
       "verdict": "fail",
