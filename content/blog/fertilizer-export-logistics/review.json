@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 59.6,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "1) «Разовый мягкий контейнер МКР-1,0 М этот стандарт допускает только с апреля по октябрь» and the FAQ answer «Нет…»: ГОСТ 4568-95 п. 7.5 sets this only for potash carried in mixed rail-water traffic. State that condition or remove it, and rewrite the FAQ. 2) «Калий по ГОСТ 4568-95 по воде везут в трюмах с закрытыми люками»: п. 7.12 says речным транспортом. Do not present it as a sea rule. 3) «мешки грузят в крытые вагоны в два ряда и два яруса»: the standard (п. 7.10.1) says пакеты. 4) «Знак опасности ставят на каждое грузовое место и каждый поддон, а экспортные поддоны дополнительно маркируют надписью «OVERPACK / TRANSPORT PACKAGE»»: ГОСТ 2-2013 requires marking on each грузовое место. It only notes that international DG rules provide for marking транспортные пакеты «OVER PACK/ТРАНСПОРТНЫЙ ПАКЕТ». Poddons are not mentioned and the English wording differs. 5) «Циркуляр № 076/2018 требует…»: the IRClass circular gives recommendations (points of emphasis from IMSBC/CCC.1/Circ.4); write «рекомендует обратить внимание», and the equipment point is about intrinsically safe electrical equipment. 6) The bulk-cargo and AN storage overlap with /blog/ammonium-nitrate and /blog/bulk-cargo-shipping is acceptable, but add a link to bulk-cargo-shipping for IMSBC."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

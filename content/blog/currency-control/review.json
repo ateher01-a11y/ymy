@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 64.1,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "1) «По пункту 5.7.4 Инструкции № 181-И импортный контракт ставят на учёт, когда сумма обязательств достигает эквивалента 3 млн рублей, экспортный при 10 млн рублей»: п. 5.7.4 covers contracts where the sum of obligations is not defined. The 3/10 млн thresholds for contracts subject to registration are set in глава 4. Cite the correct point, or drop the point number and keep the thresholds, which are confirmed. 2) «закон № 173-ФЗ… (редакция от 04.08.2026)»: not confirmed by any listed source. Remove the date or add a source that shows it. The 181-И edition of 31.03.2026 and 7333-У are confirmed on consultant.ru. 3) Water 64.1% is right at the limit (target 60%); trim it, e.g. «По этому номеру банк учитывает каждый платёж и поставку.» and the repeated «срок… 15 рабочих дней» phrasing in section 3. 4) The rest is confirmed: 5.5 next working day, 5.7.1/5.7.2 deadlines, 8.2.1/8.2.2, 8.8 (SPD for import only after prepayment, bank fills the ledger from customs data), 8.9 (services)."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
