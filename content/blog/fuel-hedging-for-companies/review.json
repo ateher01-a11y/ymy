@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Contradiction with the current situation: 'a supply contract should say what happens ... if a restriction returns' while Decree 954/1436 bans diesel exports until 31.01.2027 (tks.ru); state the ban in force. The Delovoy Peterburg sentence carries no fact; drop it or give what it shows. EIA ≈51% crude share could not be opened (access denied): re-verify or remove from body and figure. ICE gasoil spec confirmed."
+      "notes": "fixed, awaiting re-review"
     },
     "de": {
       "verdict": "fail",

@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Lint ok. Confirmed: KEBS PVoC (started 29.09.2005, Legal Notice 78 of July 2005, Cap 496, all imports shipped from 01.12.2015, zone 6 incl. Russia = SGS) and SON (PC1-PC3, PC to exporter for Form M, SC for PAAR and clearance, IAFs in the exporting country, FIRS TIN registered for trade). Fix: (1) 'inspection and sampling can take place at the shipper's warehouse instead of holding the container at the quay' has no source; source it or remove it. (2) Stock filler sentences 'Timing is the main risk.', 'Who pays matters as well.', 'Codes must match too.' read as AI punchlines; merge each into the next sentence."
+      "notes": "fixed, awaiting re-review"
     },
     "de": {
       "verdict": "fail",

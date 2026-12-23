@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Lint ok; KTM Art. 143 and 144 confirmed this run. Fix: (1) 'International shipments follow the Hague-Visby Rules' is wrong as a general statement (Hague, Hamburg and national COGSA regimes also apply); say that Russia applies Hague-Visby-based rules and that the contract or law picks the regime. (2) KTM Art. 142, 145, 146, 147, 148, 149 and the legislation.gov.uk Hague-Visby text were not opened in this run (fetch budget), so the transfer rules, clauses, originals, 'right of disposal' and one-year time bar stay unconfirmed; recheck each against its source. (3) 'Rule III(3)/(4)/(7)' should read 'Article III, rule 3' etc. (4) 'Oil products and metals are often resold while the vessel is still on its way' is an unsourced claim; soften it or source it."
+      "notes": "fixed, awaiting re-review"
     },
     "de": {
       "verdict": "fail",

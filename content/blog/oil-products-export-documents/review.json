@@ -15,8 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Main query 'oil export documents' (documented change; 'export documents' is taken by trade-documents-checklist) in metaTitle. 181-I thresholds, Art. 116 (31 days, 2 months), Art. 165 (180 days, 30 days, register) and GOST 2517 cl. 6.2/6.7/6.9 confirmed. Fix: figure 1 row 'CT-1 certificate / Chamber of commerce' names a CIS-only form that the text does not mention or source; use 'Certificate of origin' (figure data is shared, change all langs). The sentence on temporary fuel export bans has no source; cite a government decree or keep it generic.",
-      "checkedAt": "2026-12-23"
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

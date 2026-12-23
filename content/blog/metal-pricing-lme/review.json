@@ -15,8 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Methodology v2.0 (Ring 2, cobalt Ring 1, green/red, objection window, fallbacks, settlement = cash offer), Guide 2022 times/lots/purities/prompt dates and the 2018 note confirmed. Not confirmed in the cited sources: cash = delivery two business days ahead; LME regional aluminium premiums for US, West Europe, East Asia, South-East Asia (2018 note does not mention them); table cells 'Trading committee estimate on LMEselect' (unofficial) and 'Margining at LME Clear' (closing). Source or remove each.",
-      "checkedAt": "2026-12-23"
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

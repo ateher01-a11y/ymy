@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Lint ok; KTM Art. 130 (incl. para. 3) confirmed. Fail: (1) Intent: the main query 'ship to ship transfer' is in the metaTitle, but STS gets only the last section, while the H1 and body are about terminal transshipment; pick an EN query that matches the terminal topic (e.g. 'oil products transshipment terminal') or make STS the subject. (2) 'temporary storage under Article 98 of the EAEU Customs Code does not apply' has no source. (3) PNT figures (338.84 thousand t, 7 berths, 15 Mt, berths 3-4 11/240/45) are right in the seaport register, but the register is not in this article's sources; add it. (4) GOST 1510-2022, GOST 2517-2012, KTM 129, the Federal Register MARPOL page and MSN 1829 were not opened this run (fetch budget), so the sampling times and ratios, clauses 7.x, 48 h notice, 150 GT, 1 Jan 2011 and the UK prohibition stay unconfirmed; recheck."
+      "notes": "fixed, awaiting re-review"
     },
     "de": {
       "verdict": "fail",

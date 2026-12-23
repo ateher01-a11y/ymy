@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "notes": "Lint ok, metaTitle has 'buy used shipping container'. Confirmed: BIC (ISO 6346 parts, U/J/Z, check digit), RS rules 2015 (first exam ≤5 years, then ≤30 months; ACEP thorough exam at major repair, refurbishment, on/off-hire, cl. 3.3.2 at least every 30 months), CSI (CW generally implies a valid CSC plate, third-party surveyor, WWT not safe for cargo unless it meets CSC, IICL the strictest). Fix: (1) first sentence 'Anyone planning to buy used shipping container equipment' is a keyword forced into the sentence and reads ungrammatical; rewrite it naturally (e.g. 'Before you buy a used shipping container for sea freight, check…'); (2) not confirmed in this run, re-verify or soften: CSC plate contents (1.8 g stacking load, racking test load, kg and lb), 'port control … limited to checking for a valid plate', BIC register adopted by ISO in 1972 and 'only a registered code may serve…', GOST R 52524-2019 in force 01.01.2020 MOD ISO 6346:1995 + Amd 3:2012."
     },
     "es": {
       "verdict": "fail",

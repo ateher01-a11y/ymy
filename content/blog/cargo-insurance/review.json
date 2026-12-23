@@ -1,49 +1,49 @@
 {
- "checkedAt": "2026-12-23",
- "advego": {
-  "water": 62.1,
-  "classicNausea": 3.74
- },
- "langs": {
-  "ru": {
-   "verdict": "pass",
-   "notes": "Confirmed against the ICC (A) and (C) 1/1/09 texts: clause 4 exclusions, 4.7 only in (B)/(C), war cl.6, strikes cl.7, transit cl.8 with 60 days, cl.16. Insurance on the portal is described as an estimate only, matching platform-facts. ГК 930/947/961 are cited but not in sources: add them. Water 62.1%."
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.1,
+    "classicNausea": 3.74
   },
-  "en": {
-   "verdict": "fail",
-   "notes": "Main query 'institute cargo clauses' (openseo-en-keywords.tsv) is not in metaTitle ('Marine cargo insurance: ICC (A), (B), (C)...'): put 'Institute Cargo Clauses' near the start. Cannibalisation: the text targets 'marine cargo insurance' (3 exact uses, H2 'Who arranges marine cargo insurance...', 'Claims under a marine cargo insurance policy', keywords[0]), which is the main query of oil-products-insurance-cargo; rebuild H2/keywords/intro around 'institute cargo clauses' / 'ICC A B C difference' and drop the exact 'marine cargo insurance' phrase. Facts not re-checked in this run because of the SEO failure; re-verify Clauses 1, 4-8, 16 against the EFU PDFs after the rewrite."
-  },
-  "de": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "fr": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "es": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "it": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "pt": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "tr": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "ar": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "zh": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Confirmed against the ICC (A) and (C) 1/1/09 texts: clause 4 exclusions, 4.7 only in (B)/(C), war cl.6, strikes cl.7, transit cl.8 with 60 days, cl.16. Insurance on the portal is described as an estimate only, matching platform-facts. ГК 930/947/961 are cited but not in sources: add them. Water 62.1%."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "fixed, awaiting re-review"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
   }
- }
 }

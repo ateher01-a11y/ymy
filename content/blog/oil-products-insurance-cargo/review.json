@@ -15,8 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "CL433 wording (insuring clause, 4.2, 4.3, 8.1 30 days, 15.1-15.7 incl. 20% weight uplift) confirmed. Cannibalisation: metaTitle opens with 'Marine cargo insurance', the main query and keywords[0] of /blog/cargo-insurance; lead the metaTitle with this article's own query 'petroleum cargo insurance' (keywords[0]) and keep 'marine cargo insurance' out of the title. ICC Academy CIF (C) / CIP (A) source not re-opened in this run.",
-      "checkedAt": "2026-12-23"
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

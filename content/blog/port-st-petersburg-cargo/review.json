@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Lint ok. Register (rulaws, version 24.07.2023) confirms 30 operators, 147 berths, 21,713.63 m, 13/347/50 m, 111,004 thousand t with 19,780/37,232.8/750 and 4,312.6 thousand TEU, tanks 341.6/251.5, year-round with icebreakers; PKT berths 82-87, 5 berths, 1,250 thousand TEU, 547.7 thousand m2; Petrolesport 13 berths, 14,016 t, 1,000 TEU, 2,016 dry; PNT 7 berths, 15,000, 338.84, berths 3-4 11/240/45; Gazpromneft 800 and 6.3 m; TRANSOIL 240 and 6.5 m; Sea Port SPb 29 berths, 9,734.6/9,399.8; BBT 2 berths, 8,200, 11 m, chemicals 251. Fix: (1) 'Its deepest quays take vessels with up to 11 m draught and 294.05 m length' is wrong: berth 85 takes 294.05 m at 10.9 m draught, and the 11 m berths take at most 268.8 m; state the limits per berth. (2) The first sentence needs a comma after 'Port of Saint Petersburg', and 'order of 24 July 2023' should be 'order AD-39-r of 12.03.2010 as amended on 24.07.2023'."
+      "notes": "fixed, awaiting re-review"
     },
     "de": {
       "verdict": "fail",

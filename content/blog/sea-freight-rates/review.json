@@ -1,48 +1,48 @@
 {
- "checkedAt": "2026-12-23",
- "advego": {
-  "water": 59.1,
-  "classicNausea": 3.61
- },
- "langs": {
-  "ar": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 59.1,
+    "classicNausea": 3.61
   },
-  "de": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "en": {
-   "verdict": "fail",
-   "notes": "Confirmed: KTM 114.4 (max charge per unit published); Hapag-Lloyd MFR Q3 2026 (all trades, separate line on invoice and B/L, sailings from 1 July 2026). NOT confirmed: KTM Arts. 115, 120, 130-132, 163, 164 (source glava-viii is a table of contents only; cite article pages), incl. 'counted in working days, hours and minutes from the day after notice of readiness' and 'demurrage time, counted in calendar days'. Hapag trade-surcharges page blocked (bot check), so ETS 'depends on the trade, reviewed regularly' and THC/security 'published by region' unconfirmed. 'Its levels are announced quarterly': the notice does not say quarterly; write 'for each quarter, e.g. Q3 from 1 July 2026'. Intent: for EN 'container shipping rates' the Russian-code framing dominates (3 of 5 sections); add how rate indices/quotes are read in practice or keep the code to one section."
-  },
-  "es": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "fr": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "it": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "pt": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "ru": {
-   "verdict": "pass"
-  },
-  "tr": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "zh": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "fixed, awaiting re-review"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
   }
- }
 }

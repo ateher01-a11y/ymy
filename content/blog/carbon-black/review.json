@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "notes": "Lint ok, metaTitle has 'carbon black'. GOST 7885-86 (meganorm) confirms the ten grades, Amendment 4 from 01.01.2009, process letters, activity classes, iodine and DBP values, pH 7–9 for P234/P514 for mechanical rubber goods, ≤10 m²/g gap, pellet/powder forms, powder DBP 120 ± 5/93 ± 7 and ash 0.20%, lot ≤60 t, 2%/5 bags, 0.5 kg, 12 months, hard to ignite, >250 °C, steam or water and 48 h. Fix: the ASTM D1765-23b source URL (cdn.standards.iteh.ai sample PDF) returns 'BlobNotFound', so all ASTM statements are unconfirmed: N/S letter meaning, nitrogen surface area groups (2 = 100–120, 3 = 70–99, 5 = 40–49 m²/g), N330 82/102, N234 120/125, N550 43/121, 'oil absorption by D2414', and the P234 vs N234 mistake that depends on them. Replace the source with a working one (ASTM page or another official copy), check each number against it and keep only what it shows."
     },
     "es": {
       "verdict": "fail",

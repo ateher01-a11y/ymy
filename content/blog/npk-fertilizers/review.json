@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "notes": "Lint ok, metaTitle has 'npk fertilizer'. GOST 19691-84 (stroyinf PDF) confirms grades A/B, nutrient limits, 'upper limits may be exceeded', water 0.8%, granules 94%/3%, 3 MPa, MKR-1.0, 50 kg ±1 kg, 40 °C, 10 tiers, hazard class 3, 6/18 months; Cornell confirms N-P2O5-K2O label convention; rate maths correct. Fix: (1) sentence 'Take the nutrient content from the quality certificate of the actual lot: it lists the grade, nitrogen, total and water-soluble phosphates, K₂O, water, granule size, static strength, lot number and production date' is not in GOST 19691-84 (acceptance refers to GOST 23954; cl. 3.2 says water-soluble phosphates, granule strength and flowability are tested by the producer only quarterly), so rewrite it without the list or cite GOST 23954 after checking it; (2) urea ≥46.2% N (GOST 2081-2010) and KCl ≥60% K₂O first grade (GOST 4568-95) were not re-opened in this review, so verify them against the listed sources before resubmitting."
     },
     "es": {
       "verdict": "fail",

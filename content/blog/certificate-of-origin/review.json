@@ -19,7 +19,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Confirmed: CIS Rules 2009 clauses 2.2, 5.1 (via 6.x), 6.2 (USD 5,000 declaration), 6.3, 6.4 (one consignment, 12 months), box 9 criteria П/Д+HS heading; EEC Decision 60 clauses 29 (12 months), 32-34 (EUR 5,000 declaration), 39, 65. NOT confirmed in any listed source: 'According to the ICC, chambers of commerce issue millions of them every year' (statistic; ICC page not verified) and 'In Russia these are chambers of commerce and industry authorised by the Chamber of Commerce and Industry of the Russian Federation' (not in the CIS Rules): add the CCI RF / ICC source with the sentence or cut. Intent: EN query 'certificate of origin' (4,400) is generic; H1 and intro are EAEU-only, add one paragraph on non-preferential COs issued by chambers (ICC guidelines) so the page answers the query."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Fix: 'resistivity at 20 °C' (body, FAQ, figure) is not in GOST R 53803-2010 clause 5.4.1, which says limits apply to rod or annealed wire drawn from it; drop '20 °C' or cite the test method that sets it. All other GOST 546, GOST R 53803 and LME Grade A figures confirmed."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

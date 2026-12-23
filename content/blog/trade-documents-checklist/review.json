@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Main query in metaTitle; lint ok. Confirmed on tks.ru: EAEU Customs Code Art. 108 (14 sub-paragraphs; sub-paras 1, 4, 5, 6, 10; para. 2; para. 3 with exceptions) and Art. 89 (road and rail data, code of at least 6 digits, gross weight in kg, container numbers; ship general and cargo declaration, crew list; rail rolling stock handover list); KTM 143 and 144 confirmed on sudact. Fix: (1) FAQ 3 says a bill of lading is 'transferred by handing over the document (Articles 146-148)': only a bearer bill passes by handover, an order bill needs an endorsement, and Art. 146-148 are not in the sources; correct the wording and add the source. (2) CMR and SMGS are named with no source; add the conventions or a source. (3) 'quality passport or certificate of analysis ... technical description ... mill certificate' has no source. (4) The intro clause 'although the packing list may not show it at all' is unclear; rewrite it."
+      "notes": "fixed, awaiting re-review"
     },
     "de": {
       "verdict": "fail",

@@ -17,8 +17,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint ok, metaTitle has 'PVC resin'. GOST 14332-78 confirms code structure (K lower limit, Tables 3–5 incl. digit 9 = 90–100%), the PVC-S-7059-M example, all K ranges and uses, lot ≥4 t, each tank/wagon a lot, 1-year guarantee with retest. GOST 14039-78 confirms E/EP grades, K ranges, paste viscosity 3.6–5.6/3.6–7.5 Pa·s at 50 s⁻¹, alkali none/0.1%, VC ≤10 ppm by GOST 25737-91, 1-year guarantee. ISO 1628-2 (iTeh) confirms cyclohexanone, 5 kg/m³, comparability only at identical concentration. Optional: mention the 5-year guarantee for long-term-storage suspension resin (cl. 5.3)."
     },
     "es": {
       "verdict": "fail",

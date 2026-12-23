@@ -1,48 +1,48 @@
 {
- "checkedAt": "2026-12-23",
- "advego": {
-  "water": 61.7,
-  "classicNausea": 3.61
- },
- "langs": {
-  "ar": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61.7,
+    "classicNausea": 3.61
   },
-  "de": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "en": {
-   "verdict": "fail",
-   "notes": "Confirmed: KTM Art. 114.4 (schedule >= 3 months, deviation <= 4 days, schedule and max charge per cargo unit on operator site, free); EAEU CC Art. 140; ICC 7+4 groups and on-board B/L under FCA. NOT confirmed: source https://sudact.ru/law/ktm-rf/glava-viii/ is only a table of contents, so Arts. 142, 144, 152, 160, 164, 170 and 170(4) ('the whole box then counts as one package'; 'liability for delay is capped at the amount of freight') are unsupported: cite article-level pages. 'Article 114.1 defines a sea line... has to be registered' is not on the cited 114.4 page. Applicability: Chapter VII.1 registered-line rules are presented as governing an international SPb-Turkey service ('A Turkish buyer should therefore take the voyage time from the schedule...'); show that the line is registered under Russian law or restate generally. Vague 'register... published by the body that registers them': name the register or cut."
-  },
-  "es": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "fr": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "it": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "pt": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "ru": {
-   "verdict": "pass"
-  },
-  "tr": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "zh": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "fixed, awaiting re-review"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
   }
- }
 }

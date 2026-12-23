@@ -15,8 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "1) The cited ACEA General requirements (Dec 2026) list a heavy-duty 2027 revision dated 1 January 2027; 'from 1 October 2025 new claims may be made only against [the 2024] edition', the FAQ and the facts figure must be updated to the edition in force. 2) ACEA defines the year code as the year the severity level was introduced (e.g. A3/B4-21), not 'the year of the edition' (FAQ). 3) ACEA says 'accredited test laboratories', not 'registered laboratories'. 4) Only 5/10 paragraphs carry a figure or document.",
-      "checkedAt": "2026-12-23"
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

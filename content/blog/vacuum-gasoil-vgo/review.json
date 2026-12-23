@@ -19,7 +19,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "metaTitle 'VGO explained: vacuum distillation, FCC and hydrocracker feed' lacks the main query 'vacuum gas oil' (lint warning too). Put it near the start, e.g. 'Vacuum gas oil uses: FCC and hydrocracker feed explained'. Also: 'The methods give different numbers.' is a clipped tail; merge it into the previous sentence. The second-person blockquote breaks the article's voice; make it a normal paragraph. The products in the FCC and hydrocracking table (slurry, gases, naphtha) and the 60-70% / 20-30% / 5-7% composition have no source a reader can open: cite them from neftegaz.ru or a refining reference, or cut them."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

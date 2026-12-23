@@ -17,8 +17,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint ok, metaTitle has 'hdpe vs ldpe'. Checked against GOST 16337-2022 (in force 01.04.2023, replaces 16337-77; code digits, density groups, 21.19 N, 11503-070 and 102-03 examples, 10803-020 spread ±5/8/12% and inclusions 2/5/15, pressure pipe only as compounds, lot ≥1 t, not a dangerous good, bags/PP big bags) and GOST 16338-85 (first digit 2, cold blending = 0, density groups 6–9, 21008-075, gas-phase 271-70/273-79/277-73, 273-79 alpha-butylene, 49 N (5 kgf), 20308-005 recipe 20 for pressure pipe, spot samples 6/8/10/15, gas-phase premium/first and slurry first/second for pipe and film). Minor note: the article covers code decoding rather than general property differences; it is acceptable for a supplier portal."
     },
     "es": {
       "verdict": "fail",

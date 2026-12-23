@@ -19,7 +19,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "GOST 26002-83 facts confirmed (ports, grades 1-5, unsorted 1-3, 15% fir, sizes, tolerances, 25%, 20%/22% moisture). Not confirmed: 'For wetter lumber, Government Resolution No. 2204 of 29.12.2025 extended higher rates until 31 December 2028. Beams ... pay 200 euro per m3, and other softwood lumber pays 10%, but not less than 13 euro per m3.' The alta 21ps2068 table opened this run shows 0 in the 4407 11-19 rows, with footnotes <6С>/<7С> that hold the real rates and dates. Quote those footnotes and the 2204 wording, or state the rates generally. The FAQ and the facts figure (200 €/m3, >=13 €/m3) need the same check. The Forest Code 50.5 deadlines (5 days / 2 days) and 206-FZ arts 25/29 (free of charge, 3 working days) were not verified: re-check them against the sources."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

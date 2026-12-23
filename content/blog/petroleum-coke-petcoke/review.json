@@ -11,8 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "1) Main query 'petroleum coke' is not in metaTitle ('Petcoke grades: ...'); also a colon-list title. 2) Typo 'designed for that feed,.' 3) 'Fuel grades carry more sulfur and less volatile matter than coal' and 'aluminium, steel and titanium smelting and synthetic graphite' are not in the listed sources; add a source or cut. 4) Body limits come from GOST 22898-78, replaced 1 Dec 2026; already disclosed, but re-check against GOST 22898-2025 once available. GOST 22898 figures were not re-verified in this run.",
-      "checkedAt": "2026-12-23"
+      "notes": "fixed, awaiting re-review"
     },
     "de": {
       "verdict": "fail",

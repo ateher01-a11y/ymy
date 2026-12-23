@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint ok, metaTitle has 'euro pallet dimensions'. EPAL data sheet confirms 1200×800×144 mm, ~25 kg, 1500 kg SWL, 5500 kg bottom of stack, 11 boards/9 blocks/78 nails, the block marks and the repair nail. GOST 33757-2016 confirms in force 01.05.2017, replaces 9078-84/9557-87, types and sizes, heights 100/150/180, ±5 mm, 40/45 kg, gross 1000/1250/1350 kg at 85%, moisture 22%, grade 2 (3 by agreement) lumber, 150/300 cycles, cl. 3.8 designation, branding on the long sides of the blocks, 3 m stacks, strapped bundles, AQL 6.5 sampling (8: Ac0/Re3, 16: Ac3/Re4; 20: Ac2/Re5, 40: Ac6/Re7). ISPM 15 confirms HT 56 °C/30 min, DH 60 °C/1 min, bark tolerance, 6 mm and plywood/OSB exemption."
     },
     "es": {
       "verdict": "fail",

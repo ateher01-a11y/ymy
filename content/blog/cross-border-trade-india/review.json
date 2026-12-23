@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Lint ok; main query in metaTitle. Confirmed: RBI Circular No. 10 of 11.07.2022 (INR invoicing, market-determined rate, Regulation 7(1) FEMA Deposit Regulations, advance, set-off, UCPDC and Incoterms, surplus in T-bills and G-secs), RBI FAQ updated 30.07.2026 (multiple SRVAs, investments), CBIC Circular 08/2021 (day before arrival, latest end of arrival day, the 5 neighbouring countries at seaports, ICD all imports, late charges, HBL enough, MBL amendment 'proposed'). Fix: (1) 'weekends included': Section 46 says 'including holidays'. (2) 'import documents in India are filed electronically through the ICEGATE portal' is not stated in the sources (the circular names ICEGATE only for the MBL amendment option); source it or rephrase."
+      "notes": "fixed, awaiting re-review"
     },
     "de": {
       "verdict": "fail",

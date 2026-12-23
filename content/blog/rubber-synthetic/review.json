@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint ok, metaTitle has 'synthetic rubber'. TKS explanatory notes to 4002 confirm all subheadings (4002 11/19/20/31/39/41/49/51/59/60/70/91/99), oil-extended grades with up to 50% oil, Note 5(A) → 4005/4006, Note 4 criteria and the excluded additives, thioplasts (TM) with solvent resistance, NBR+PVC blends staying in 4002, XNBR/NIR/factice in 4002 99 900 0, failing elastomers usually in group 39. IFCG confirms 4002 19 200 0 for solution SBS in pellets, crumb or powder. The ten-digit BR code 4002 20 000 0 in the FAQ was not opened separately; the subheading is confirmed."
     },
     "es": {
       "verdict": "fail",
