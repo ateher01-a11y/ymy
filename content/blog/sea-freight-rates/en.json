@@ -1,34 +1,108 @@
 {
-  "title": "Sea Freight Rates: What Makes Up the Price and How to Compare Quotes",
-  "description": "Sea freight rates explained: base ocean freight, BAF, THC and PSS surcharges, the SCFI, WCI and Baltic Dry indices, spot vs contract, and how to get a true all-in rate.",
-  "keywords": ["sea freight rates", "ocean freight rates", "container shipping rates", "freight surcharges BAF THC", "SCFI index", "Baltic Dry Index", "spot vs contract freight"],
-  "body": "Sea freight rates are the price of moving cargo by sea, and for an importer or exporter they often matter as much as the supplier's discount. The same trade lane can double or halve in price within a few months, and quotes from different carriers are hard to compare because of a dozen surcharges hidden behind acronyms. Here is what a rate really consists of, which indices track the market and how to compare offers on a full-cost basis.\n\n## How sea freight rates are quoted\n\nThe unit of the rate depends on the type of shipment:\n\n- **containers (FCL)** — per unit: a 20-foot (TEU) or 40-foot (FEU) box, in US dollars;\n- **groupage (LCL)** — per freight ton W/M: 1 tonne or 1 m³, whichever is greater;\n- **dry bulk** — per tonne of cargo on a voyage charter, or dollars per day on a time charter;\n- **tankers** — in Worldscale points, per tonne or as a lump sum per voyage; see our guide to [product tanker freight](/blog/tanker-freight-product-tankers).\n\n[[fig:1]]\n\n## What an ocean freight rate is made of\n\nThe base ocean freight (O/F) is only part of the bill. Carriers add surcharges that can make up a significant share of the total:\n\n| Surcharge | Meaning |\n|---|---|\n| BAF / LSS | Bunker adjustment for fuel, including low-sulphur fuel (IMO 2020) |\n| THC | Terminal handling of the container at origin and destination |\n| PSS | Peak season surcharge |\n| GRI | General rate increase announced in advance by the line |\n| CAF | Currency adjustment factor |\n| ETS | Surcharge for CO₂ emissions on voyages to and from EU ports |\n\nOn top come the bill of lading fee, ISPS (port security) and, in special circumstances, war risk and port congestion surcharges. That is why you should compare the all-in rate — the full price port to port or door to door — and not just the base figure.\n\n[[fig:2]]\n\n## Freight indices: how to follow the market\n\nContainer rates are tracked by several indices: the SCFI (Shanghai Shipping Exchange, weekly), Drewry's WCI (weekly, per 40-foot container) and the Freightos FBX. For dry bulk the benchmark is the Baltic Exchange's Baltic Dry Index; for tankers, the same exchange's route assessments. An index shows the direction and speed of change, not your rate: a real quote depends on the carrier, volume, port and available equipment.\n\n## Why freight rates move\n\n- **bunker prices** — feed directly into the BAF;\n- **fleet vs demand** — new ship deliveries push rates down, import surges push them up;\n- **season** — rates usually rise before Chinese New Year and in the summer–autumn peak season;\n- **chokepoints** — diverting around Africa instead of the Red Sea adds roughly 1–2 weeks to an Asia–Europe voyage and absorbs tonnage; Panama Canal restrictions work in a similar way;\n- **equipment imbalance** — on the backhaul direction rates are often several times lower than on the headhaul.\n\n> A carrier's quote is usually valid for a limited time — often until the end of the month or for two weeks. Book within the validity and check which date sets the rate: the vessel's sailing date or the date the cargo is received.\n\n[[fig:3]]\n\n## Spot or contract\n\nA spot rate is taken for a specific shipment at the current market. A contract rate is fixed for a quarter or a year against a committed volume — it protects you from spikes, but when the market falls you overpay. A middle way is an index-linked contract. Also watch the related costs: demurrage and detention for keeping a container beyond the free time are charged per day and, if customs clearance is delayed, can easily exceed what you saved on the rate. Who pays the freight is set by the Incoterms rule: under FOB it is the buyer, under CFR and CIF the seller.\n\n## How to get a sea freight rate on the portal\n\nDescribe the cargo, ports, dates and volume in the [sea freight](/freight) section — forwarders and carriers will send quotes with a full breakdown of surcharges. For regular shipments, post a [freight tender](/rfq): carriers compete for your volume and you compare all-in rates. Goods with sea delivery can be found in the [catalog](/catalog?q=sea+freight).",
+  "title": "What makes up a sea freight rate and how to compare carrier quotes",
+  "metaTitle": "Container shipping rates: base freight, surcharges, local fees",
+  "description": "How an ocean freight quote is built: base rate, fuel and emissions surcharges, terminal charges and free time, how liner and charter freight differ, and how to compare carriers.",
+  "keywords": [
+    "container shipping rates",
+    "sea freight rates",
+    "ocean freight rates",
+    "freight surcharges",
+    "liner vs charter freight"
+  ],
+  "body": "Container shipping rates are easiest to read on a carrier's quote or invoice, where each charge has its own line: the base ocean freight per container, the fuel and emissions surcharges, terminal handling at the ports of loading and discharge, and charges for keeping the box beyond its free days. Two quotes can only be compared once every one of these lines is visible in both, together with the sailing date the surcharges are tied to.\n\n## How a container shipping rate quote is built\n\nThe base rate covers carriage from port to port and is quoted per 20-foot or 40-foot container on a named service. On top of it the line adds surcharges. Their names and amounts differ from carrier to carrier, so a lower base rate tells you little by itself. Which of the port charges falls on you depends on the delivery rule agreed with your seller, set out in the [Incoterms reference](/incoterms).\n\nWhen a forwarder sends an \"all-in\" figure, we would still ask for the breakdown behind it, because without it you cannot see whether the terminal charges at discharge, the documentation fee or the emissions surcharge are in the total or will arrive as a separate invoice after the vessel sails.\n\n[[fig:2]]\n\n## Fuel surcharges in container shipping rates\n\nFuel is the line that moves most often between quotes. At Hapag-Lloyd the fuel surcharge is called Marine Fuel Recovery (MFR). It applies on all trades and appears as a separate line on the invoice and the bill of lading. Its level is set for each quarter, and the Q3 2026 level, for example, applies to sailings from 1 July 2026. A quote made in June for a July sailing can therefore change even if the base rate stays the same. Every quote should state the date its surcharges are calculated for.\n\n> A typical mistake is comparing quotes on base freight alone. A line with a low base rate and a high fuel surcharge can end up more expensive than its competitor, and the difference only shows once the surcharges for the same sailing date are added up.\n\n## Liner and charter freight under the Russian code\n\nFor cargo booked out of St Petersburg the Russian Merchant Shipping Code applies. Article 115 defines freight as the payment for carriage made by the shipper or charterer. It also separates contracts that provide a whole vessel, part of it or certain spaces (a charter) from contracts without that condition. Containers normally move without a charter, on a liner service where the operator sets the tariff. For a registered sea line Article 114.4 requires the operator to publish the schedule and the maximum charge for carrying a unit of cargo on its website.\n\n[[fig:1]]\n\nA bulk or liquid parcel is priced differently, per voyage on a draft charter where freight, laytime and demurrage are negotiated together. The tanker market is explained in the article on [product tanker freight](/blog/tanker-freight-product-tankers).\n\n## Free days, demurrage and detention on containers\n\nLiner quotes also differ in free days. That is how long the box may stay at the terminal or with the consignee before charges start. A quote with a lower rate and fewer free days can cost more if customs release usually takes a week at your discharge port. Free time and the charges beyond it are covered in the article on [demurrage and detention](/blog/demurrage-detention).\n\n## How to compare sea freight rates from different carriers\n\nWe recommend asking each carrier or forwarder for a quote in the same format: base rate, every surcharge on its own line, charges at both ports, free days and the sailing date the surcharges apply to. Quotes are then brought to one delivery point, and the full figure with delivery to your city is worked out in the [calculator](/tools). A container for a particular shipment can be found in the [catalog of shipping containers](/catalog?q=shipping+containers).",
   "faq": [
-    {"q": "What is included in a sea freight rate?", "a": "Base ocean freight plus surcharges: bunker BAF/LSS, terminal handling THC, peak season PSS, currency CAF, bill of lading and port security fees. Ask the carrier for an all-in rate with a breakdown."},
-    {"q": "Which index shows container shipping rates?", "a": "The most watched are the SCFI, Drewry WCI and Freightos FBX. For dry bulk the Baltic Dry Index is used. An index shows the trend, but a specific rate has to be quoted."},
-    {"q": "Why are backhaul rates lower?", "a": "On many trades there is more cargo in one direction than the other, and empty containers have to be repositioned anyway. So carriers cut rates in the weaker direction."},
-    {"q": "What are demurrage and detention?", "a": "Charges for using a container beyond the free time: demurrage while it stays at the port terminal, detention while it is with the customer. They grow per day, so agree the free time in advance."}
+    {
+      "q": "What does a container shipping rate include?",
+      "a": "The base ocean freight per container plus the line's surcharges, such as the fuel surcharge, and the local charges at the ports of loading and discharge. Ask for each of them on a separate line."
+    },
+    {
+      "q": "Why does a freight quote change after booking?",
+      "a": "Surcharges such as the fuel surcharge are set for a period and apply to sailings from a set departure date. That is why a quote should state which date its surcharges are calculated for."
+    },
+    {
+      "q": "How does liner freight differ from charter freight?",
+      "a": "Under Article 115 of the Russian Merchant Shipping Code a charter provides a whole vessel, part of it or certain spaces, while liner carriage has no such condition and follows the operator's tariff."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Russian Merchant Shipping Code, Art. 115: contract of carriage, freight and charter (in Russian)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-1_3/statia-115/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Art. 114.4: carriage on a sea line (in Russian)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-vii.1/statia-114.4/"
+    },
+    {
+      "title": "Hapag-Lloyd: Marine Fuel Recovery (MFR) Q3 2026",
+      "url": "https://www.hapag-lloyd.com/en/services-information/news/2026/06/marine-fuel-recovery-mfr-q32026.html"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Rate units by type of shipment", "columns": ["Shipment type", "Rate unit", "Market benchmark"], "rows": [
-      {"label": "Containers FCL", "values": ["$ per TEU / FEU", "SCFI, WCI, FBX"]},
-      {"label": "Groupage LCL", "values": ["$ per W/M (t or m³)", "Consolidator tariffs"]},
-      {"label": "Dry bulk", "values": ["$ per tonne or $ per day", "Baltic Dry Index"]},
-      {"label": "Tankers", "values": ["Worldscale, $ per tonne", "Route assessments"]}
-    ]},
-    {"type": "steps", "title": "How the all-in freight rate is built", "steps": [
-      {"title": "Base freight", "text": "Ocean rate port to port"},
-      {"title": "Fuel", "text": "BAF / LSS linked to bunker prices"},
-      {"title": "Terminals", "text": "THC at origin and destination"},
-      {"title": "Season and market", "text": "PSS, GRI, CAF, ETS"},
-      {"title": "Fees", "text": "Bill of lading, ISPS, other"},
-      {"title": "All-in rate", "text": "Compare offers on this figure"}
-    ]},
-    {"type": "facts", "title": "What to check in a freight quote", "items": [
-      {"value": "All-in", "label": "Full rate with all surcharges"},
-      {"value": "2–4 weeks", "label": "Typical quote validity"},
-      {"value": "Free time", "label": "Free days for the container"},
-      {"value": "W/M", "label": "Tonne or m³ for groupage"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Liner and charter freight under the Merchant Shipping Code",
+      "columns": [
+        "Term",
+        "Liner service",
+        "Charter"
+      ],
+      "rows": [
+        {
+          "label": "Who sets the rate",
+          "values": [
+            "Line operator",
+            "Agreement of the parties"
+          ]
+        },
+        {
+          "label": "Document",
+          "values": [
+            "Bill of lading",
+            "Charter and bill of lading"
+          ]
+        },
+        {
+          "label": "Published or stated",
+          "values": [
+            "Schedule, maximum charge",
+            "Terms set in the charter"
+          ]
+        },
+        {
+          "label": "Delay",
+          "values": [
+            "Container free days",
+            "Laytime, demurrage"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Comparing sea freight quotes",
+      "steps": [
+        {
+          "title": "One format",
+          "text": "Base rate and each surcharge separately"
+        },
+        {
+          "title": "Ports",
+          "text": "Terminal charges at loading and discharge"
+        },
+        {
+          "title": "Date",
+          "text": "Sailing date the surcharges are set for"
+        },
+        {
+          "title": "Delay",
+          "text": "Free days or laytime"
+        },
+        {
+          "title": "Delivery point",
+          "text": "Bring quotes to one Incoterms rule"
+        }
+      ]
+    }
   ]
 }

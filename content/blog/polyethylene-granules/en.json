@@ -1,33 +1,111 @@
 {
-  "title": "Polyethylene Granules Wholesale: HDPE, LDPE and LLDPE Buyer's Guide",
-  "description": "Polyethylene granules wholesale: how HDPE, LDPE and LLDPE differ, how to read MFI and density, which documents to ask for and how to compare delivered prices.",
-  "keywords": ["polyethylene granules wholesale", "HDPE granules bulk", "LDPE pellets supplier", "polyethylene price per ton", "virgin polyethylene resin", "recycled PE granules"],
-  "body": "Polyethylene granules wholesale are the main raw material for makers of film, bags, pipes, jerrycans, crates and injection-moulded parts. Resin is the largest share of the cost of these products, so the wrong grade or an overpayment on every tonne quickly eats the margin. This guide explains the types of polyethylene, which numbers to check in the certificate, how the price is built and how to avoid receiving unknown recycled material instead of virgin resin.\n\n## Types of polyethylene pellets sold in bulk\n\nThere are three main families, and they are not interchangeable:\n\n- **LDPE (low-density polyethylene)** — in Russia made to GOST 16337-77 (e.g. grade 15803-020); soft and clear, used for film, bags and coatings.\n- **LLDPE (linear low-density polyethylene)** — stronger in puncture and stretch, the base of stretch film and thin packaging film; often blended with LDPE.\n- **HDPE (high-density polyethylene)** — in Russia GOST 16338-85; stiff and dense, used for pipes (PE 80, PE 100), jerrycans, crates, blow-moulded and injection-moulded goods.\n\n**Recycled polyethylene** is sold separately — granules made from processed waste. It is cheaper than virgin resin, but its properties vary from lot to lot, and it is usually unsuitable for pressure pipes, food packaging and critical parts. A similar logic applies to the other high-volume polymer — see our guide to [polypropylene granules](/blog/polypropylene-granules).\n\n[[fig:1]]\n\n## Which numbers to check in the certificate of analysis\n\nA polyethylene grade is not just a name but a set of figures that must fit your process:\n\n| Parameter | What it means | Typical range |\n|---|---|---|\n| MFI (MFR), g/10 min | Melt flow at 190 °C / 2.16 kg (ISO 1133, ASTM D1238) | 0.1–1 for pipe and blow moulding, 1–8 for film, 5–30 for injection |\n| Density, g/cm³ | Type and stiffness of the PE | 0.910–0.930 LDPE, 0.941–0.965 HDPE |\n| Moisture, % | Causes bubbles and defects | usually not more than 0.05–0.1 |\n| Additives | UV stabiliser, slip, antiblock | per grade specification |\n\nBefore buying a new grade, ask the supplier for the technical data sheet (TDS) and safety data sheet (SDS), and run a small first lot on your own line.\n\n## What makes up the wholesale polyethylene price\n\nThe price of granules depends on ethylene and oil and gas feedstock costs, petrochemical plant utilisation, imports and the season: in spring and summer, demand for agricultural and packaging film is usually higher. Buyers often follow ICIS or Platts polymer assessments as a benchmark. The final price for a buyer has several parts:\n\n1. **Producer or distributor price** — ex works or ex warehouse (Incoterms EXW, FCA).\n2. **VAT and duties** — imports add customs payments; the HS code depends on density (3901.10, 3901.20, 3901.40), check it in the [HS code directory](/hs).\n3. **Reseller margin** — lower with an official producer distributor.\n4. **Logistics** — truck, container or hopper rail car, plus loading and storage.\n\nCompare offers by the price delivered to your plant — the [delivered-price calculator](/tools) does this quickly.\n\n[[fig:2]]\n\n## How to choose a granules supplier\n\nLarge volumes (a rail car and up) are cheaper from official distributors of petrochemical producers; small volumes from a trader's warehouse. Check that the seller provides:\n\n- the producer's certificate with a lot number for every delivery, not a generic certificate for the grade;\n- original factory marking on the bags: grade, lot number, production date;\n- a clean company history, court cases and tax record — use the [counterparty check](/check);\n- willingness to accept a claim and replace a non-conforming lot.\n\n> If \"virgin HDPE\" is offered well below the market, in unmarked bags and without a producer certificate, it is almost certainly recycled or mixed material. Take a sample and test MFI and density in a laboratory before paying.\n\n## Packaging, shipping and documents\n\nStandard packing is 25 kg bags on pallets (usually 1–1.5 t per pallet); jumbo bags of about 1 t and bulk shipment in hopper cars are also common. A 40-foot container holds about 24–26 t of granules. For every delivery you should get a contract with a specification annex, an invoice, a delivery note, the certificate of analysis and a transport document; imports add a customs declaration, commercial invoice, packing list and certificate of origin. Store granules in a dry place away from direct sunlight.\n\n[[fig:3]]\n\n## How to buy polyethylene in bulk on a B2B marketplace\n\nFind suppliers of the grade you need in the [polymer catalog](/catalog?q=polyethylene+granules), compare delivered prices to your city and place your order; payment is made by bank transfer under your contract with the supplier, and a letter of credit or deferred payment can be agreed with them. For regular purchases or several grades at once, post a [tender](/rfq): suppliers send offers and a reverse auction pushes the price down.",
+  "title": "How to Choose HDPE and LDPE Grades Under Russian GOST Standards",
+  "metaTitle": "HDPE vs LDPE: Russian polyethylene grade codes and MFR",
+  "description": "How Russian LDPE and HDPE grade codes encode process, density and melt flow rate, why their MFR figures are not comparable, and what to write into a pellet contract.",
+  "keywords": [
+    "hdpe vs ldpe",
+    "polyethylene pellets",
+    "hdpe granules",
+    "LDPE GOST 16337-2022",
+    "polyethylene melt flow rate"
+  ],
+  "body": "HDPE vs LDPE is first a question of how the polymer is made, and Russian grade codes spell that out in digits: the code gives the process, the density group and the melt flow rate (MFR). Low-density polyethylene from high-pressure plants (LDPE, PEVD in Russian) is made to GOST 16337-2022, and high-density polyethylene from low-pressure plants (HDPE, PEND) to GOST 16338-85. The two codes follow a similar logic, but MFR is measured under different loads, and that is the main source of error when buyers compare polyethylene pellets from different offers.\n\n## HDPE and LDPE in Russian standards\n\nGOST 16337-2022 covers low-density polyethylene made by high-pressure polymerisation of ethylene with free-radical initiators. It has applied since 1 April 2023 in place of GOST 16337-77, so a fresh certificate that still cites the 1977 edition points to an outdated document template at the supplier. GOST 16338-85 covers high-density polyethylene made at low pressure on organometallic catalysts by the slurry or gas-phase process.\n\nDensity separates the two materials with almost no overlap, which is also the simplest answer to how to tell HDPE from LDPE in a certificate. LDPE density groups span 0.9000–0.9399 g/cm³ and HDPE groups 0.931–0.970 g/cm³. For pressure pipe the LDPE standard allows only compounds with additives, while the HDPE standard names slurry grade 20308-005 with additive recipe 20 and no other slurry pipe option.\n\n[[fig:1]]\n\n## Decoding an LDPE grade under GOST 16337-2022\n\nThe base LDPE code has eight digits. The first digit, 1, means high-pressure polymerisation, the second and third are the grade's serial number, and the fourth shows homogenisation (0 without melt homogenisation, 1 with it). The fifth digit is the density group: 1 from 0.9000 to 0.9099 g/cm³, 2 up to 0.9169, 3 up to 0.9219, 4 up to 0.9269, 5 up to 0.9309 and 6 up to 0.9399. After the hyphen comes ten times the MFR.\n\nSo 11503-070 reads as grade No. 15, not homogenised, density group 3, with a nominal MFR of 7 g/10 min. A compound with additives takes the first three digits of the base grade and a recipe number: \"Polyethylene 102-03\" means 10204-003 with additive recipe 03. Colour gets its own number.\n\nLDPE MFR is measured at 190 °C under 21.19 N, that is a 2.16 kg weight. The standard has premium, first and second quality classes. They differ in lot uniformity. For 10803-020 the MFR spread within a lot is no more than ±5% in premium class, ±8% in first and ±12% in second, with no more than 2, 5 and 15 inclusions.\n\n## Decoding HDPE granules under GOST 16338-85\n\nThe base HDPE code also has eight digits, but the first digit, 2, means low-pressure polymerisation on complex catalysts. The fourth digit is always 0. HDPE is averaged by cold blending. The fifth is the density group: 6 from 0.931 to 0.939 g/cm³, 7 from 0.940 to 0.947, 8 from 0.948 to 0.959 and 9 from 0.960 to 0.970. The standard's own example, 21008-075, is grade No. 10 in density group 8 with an average MFR of 7.5 g/10 min.\n\nGas-phase HDPE carries shorter codes such as 271-70, 273-79 or 277-73, and 273-79 is modified with alpha-butylene. For pipe and film GOST 16338-85 assigns gas-phase compounds in premium and first class and slurry compounds in first and second class.\n\n## Comparing MFR of HDPE vs LDPE offers\n\nGOST 16338-85 measures HDPE MFR at 190 °C under 49 N (5 kgf), while LDPE is tested at the same temperature with a 2.16 kg weight. The figure after the hyphen is therefore obtained under different conditions for the two materials and cannot be compared directly. The same applies to a foreign data sheet, because a Russian HDPE value at 5 kg can be set against another figure only when that sheet names the same temperature and load. If an offer shows one number without temperature and load, ask the supplier for the test condition before you sign the specification.\n\nWrite the full designation into the contract: grade, quality class and GOST number, plus the additive recipe for a compound. Without the class the contract is formally met by second class with its wider MFR spread, and the extruder will need resetting for every lot.\n\n[[fig:2]]\n\n## Lot, quality certificate and packing\n\nBoth standards define a lot as polyethylene of one grade and one class, weighing at least 1 t, with one quality certificate. Under GOST 16337-2022 the certificate gives the producer, grade and class, standard, production date, lot number, net weight and test results or a statement of conformity. Under GOST 16338-85 the MFR spread is checked on spot samples: six for a lot of up to 15 t, eight up to 25 t, ten up to 50 t and fifteen up to 100 t.\n\nLDPE is packed in polyethylene or valve bags or in big bags of woven polypropylene, and GOST 16337-2022 does not class it as a dangerous good. Supplier offers are in the [polyethylene catalog](/catalog?q=polyethylene), delivery to your warehouse is worked out in the [delivered price calculator](/tools), and a seller is checked before payment on the [counterparty check](/check) page. A similar code system applies to [polypropylene pellets](/blog/polypropylene-granules), where MFR is measured at 230 °C.",
   "faq": [
-    {"q": "What volume counts as wholesale for polyethylene granules?", "a": "Wholesale usually starts with one pallet, about 1–1.5 t. Large wholesale starts with a full truck (about 20 t) or a hopper rail car, where the price per tonne is noticeably lower."},
-    {"q": "What is the difference between HDPE and LDPE?", "a": "HDPE is denser (0.941–0.965 g/cm³) and stiffer and is used for pipes, jerrycans and crates. LDPE is softer and clearer (0.910–0.930 g/cm³) and goes mainly into film and bags."},
-    {"q": "What is MFI and why does it matter?", "a": "MFI (melt flow index) is how many grams of melt pass through a standard die in 10 minutes. It must fit your equipment: pipe extrusion needs a low MFI, injection moulding a high one."},
-    {"q": "Can recycled granules replace virgin polyethylene?", "a": "For technical film, sacks and non-critical parts, often yes, blended with virgin resin. Pressure pipes and food packaging usually require virgin polyethylene with a producer certificate."}
+    {
+      "q": "What do the digits in LDPE grade 15803-020 mean?",
+      "a": "Under GOST 16337-2022, 1 means high-pressure polyethylene, 58 is the serial number, 0 means no melt homogenisation and 3 is density group 0.9170–0.9219 g/cm³. The 020 stands for an MFR of 2 g/10 min."
+    },
+    {
+      "q": "How can I tell HDPE from LDPE in a certificate?",
+      "a": "By density and code. LDPE groups span 0.9000–0.9399 g/cm³ and its code starts with 1; HDPE groups span 0.931–0.970 g/cm³ and its code starts with 2."
+    },
+    {
+      "q": "Why can't HDPE and LDPE MFR be compared?",
+      "a": "Russian LDPE is tested at 190 °C with 2.16 kg and HDPE at 190 °C with 5 kgf, so the values come from different conditions."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 16337-2022 High-pressure polyethylene. Specifications",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_16337-2022_mezhgosudarstvennyy_standart_polietilen.html"
+    },
+    {
+      "title": "GOST 16338-85 Low-pressure polyethylene. Specifications",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/8/gost_16338-85_mezhgosudarstvennyy_standart_polietilen.html"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Types of polyethylene granules", "columns": ["Type", "Density, g/cm³", "Main uses"], "rows": [
-      {"label": "LDPE", "values": ["0.910–0.930", "Film, bags, coatings"]},
-      {"label": "LLDPE", "values": ["0.915–0.940", "Stretch film, packaging"]},
-      {"label": "HDPE", "values": ["0.941–0.965", "Pipes, jerrycans, moulding"]},
-      {"label": "Recycled PE", "values": ["depends on feed", "Sacks, technical goods"]}
-    ]},
-    {"type": "steps", "title": "How to buy polyethylene granules wholesale", "steps": [
-      {"title": "Grade", "text": "Match MFI and density to your line"},
-      {"title": "Documents", "text": "Request TDS, SDS and lot certificate"},
-      {"title": "Price", "text": "Compare offers delivered to your plant"},
-      {"title": "Sample", "text": "Test MFI and density of the first lot"},
-      {"title": "Deal", "text": "Bank transfer under the contract"}
-    ]},
-    {"type": "facts", "title": "Packing and shipping of granules", "items": [
-      {"value": "25 kg", "label": "Standard bag"},
-      {"value": "1–1.5 t", "label": "Pallet of bags"},
-      {"value": "≈ 1 t", "label": "Jumbo bag"},
-      {"value": "24–26 t", "label": "40 ft container"}
-    ]}
+    {
+      "type": "compare",
+      "title": "LDPE and HDPE under GOST",
+      "columns": [
+        "Parameter",
+        "LDPE",
+        "HDPE"
+      ],
+      "rows": [
+        {
+          "label": "Standard",
+          "values": [
+            "GOST 16337-2022",
+            "GOST 16338-85"
+          ]
+        },
+        {
+          "label": "First digit of code",
+          "values": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "label": "Density, g/cm³",
+          "values": [
+            "0.9000–0.9399",
+            "0.931–0.970"
+          ]
+        },
+        {
+          "label": "MFR load",
+          "values": [
+            "2.16 kg, 190 °C",
+            "5 kgf, 190 °C"
+          ]
+        },
+        {
+          "label": "Lot",
+          "values": [
+            "from 1 t",
+            "from 1 t"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Decoding LDPE grade 11503-070",
+      "steps": [
+        {
+          "title": "1",
+          "text": "High pressure"
+        },
+        {
+          "title": "15",
+          "text": "Grade serial number"
+        },
+        {
+          "title": "0",
+          "text": "No melt homogenisation"
+        },
+        {
+          "title": "3",
+          "text": "Density 0.9170–0.9219 g/cm³"
+        },
+        {
+          "title": "070",
+          "text": "MFR 7 g/10 min"
+        }
+      ]
+    }
   ]
 }

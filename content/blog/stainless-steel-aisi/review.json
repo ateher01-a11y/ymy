@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Confirmed in ISO 15510:2010 Table 1 (all 5 grades: C, Cr, Ni, Mo; numbering note), Feltzin/Becht 2022 (CPT 40 °C 304 at 300 ppm, 70 °C 316 at 500 ppm, SCC 50 °C >100 ppm for both), GOST 5632-2014 (in force 01.01.2015; 08Kh18N10, 03Kh18N11, 03Kh17N14M3, 12Kh18N10T compositions; Annex A uses of 10Kh17N13M2T, 03Kh17N14M3, 03Kh18N11). Some clipped sentences ('Receipt is simpler.', 'Two examples show it.') worth smoothing."
     },
     "es": {
       "verdict": "fail",

@@ -1,35 +1,92 @@
 {
-  "title": "Landed Cost Calculation: Formula, Worked Example and Hidden Costs",
-  "description": "Landed cost calculation explained: the formula, a worked example with freight, duty and import VAT, hidden costs and how to compare supplier offers fairly.",
-  "keywords": ["landed cost calculation", "landed cost formula", "how to calculate landed cost", "total landed cost of imported goods", "landed cost calculator", "import cost per unit"],
-  "body": "A landed cost calculation shows what a product really costs once it is in your warehouse: the supplier price plus freight, insurance, customs payments, port charges and bank fees. Two offers that differ by 3% per tonne can easily swap places once logistics and fees are added. Below is the formula, a step-by-step worked example and the costs buyers most often forget.\n\n## What goes into the total landed cost\n\nLanded cost is all the money you spend until the goods are in your warehouse and ready to sell or use:\n\n- **product price** under the contract on a specific Incoterms 2020 rule (EXW, FCA, FOB, CIF, DAP, etc.);\n- **international transport** — ocean freight, rail tariff or trucking to the border;\n- **cargo insurance** — usually a fraction of a percent of the value;\n- **customs payments** — import duty, import VAT, excise where it applies and the customs processing fee;\n- **port and border costs** — terminal handling, storage at a temporary storage warehouse, broker fees, certification;\n- **inland delivery** — from the port or rail station to your site, plus unloading;\n- **financial costs** — bank fees, currency conversion and the cost of money while the goods are in transit.\n\n[[fig:1]]\n\n## The landed cost formula\n\nIt is easiest to work in one currency and step by step. First comes the customs value: in the Eurasian Economic Union (EAEU: Russia, Kazakhstan, Belarus, Armenia, Kyrgyzstan) it is the price of the goods plus transport and insurance costs up to the point of entry into the Union, similar to a CIF basis. Duty is calculated on that value, and import VAT on the sum of customs value, duty and excise. How to find the duty rate and the HS code is covered in our article on [import duty calculation](/blog/import-duties-calculation).\n\n| Step | What you calculate | Base |\n|---|---|---|\n| 1 | Customs value | Price + freight and insurance to the border |\n| 2 | Import duty | % of customs value or a rate per unit |\n| 3 | Import VAT | Customs value + duty + excise |\n| 4 | Post-border costs | Broker, storage, delivery, unloading |\n| 5 | Landed cost | Sum of steps 1–4 minus recoverable VAT |\n\nOne key point: if your company is VAT-registered, import VAT is usually recoverable as input VAT. It ties up cash but does not raise your cost of goods — so leave it out of the unit cost, but always include it in your cash-flow plan.\n\n## Landed cost calculation: a worked example\n\nIllustrative example: 20 tonnes at USD 5,000/t FOB, shipped by sea to St Petersburg. The rates are for illustration only — yours depend on the HS code, route and date.\n\n1. FOB price: USD 100,000.\n2. Freight to the port of entry: USD 6,000; insurance at about 0.3%: USD 320. Customs value: USD 106,320.\n3. Duty at 5%: USD 5,316.\n4. VAT at 22% (the Russian standard rate) on 106,320 + 5,316: about USD 24,560 — paid at customs, then reclaimed.\n5. Broker, fees, terminal and storage: USD 1,500; delivery to the warehouse: USD 2,000; bank and conversion: USD 1,000.\n\nIn total you need about USD 140,700 in cash on the way, while the landed cost without recoverable VAT is about USD 116,140, or roughly USD 5,807 per tonne. That is 16% above the FOB price.\n\n[[fig:2]]\n\n## How the Incoterms rule changes the calculation\n\nThe further the delivery point, the more costs are already in the supplier price. Under EXW you pay almost everything yourself; under CIF the seller pays freight and insurance to the port of destination; under DAP delivery to the named place; and under DDP also the import duties and taxes. To compare offers on different terms, bring them all to one point — your warehouse. The difference between DAP and DDP is explained in [DAP vs DDP](/blog/dap-ddp-door-delivery).\n\n[[fig:3]]\n\n## Hidden costs buyers forget\n\n- **Demurrage and detention** — extra time for the vessel or container if documents or clearance are delayed.\n- **Storage** beyond the free period at the terminal or bonded warehouse.\n- **Exchange-rate difference** — customs use the official central bank rate on the day the declaration is filed, not the rate at which you paid the supplier.\n- **Certification and lab tests**, labelling, and recycling fees for machinery and vehicles.\n- **Natural loss and shortages** — for petroleum products and bulk cargo.\n- **Cost of money** — a prepayment made 30–60 days before arrival costs interest too.\n\n> Add a 2–5% contingency to your estimate and recalculate the actual landed cost after every shipment — that is how you see where the plan and reality diverge.\n\n## How to allocate costs per unit\n\nWhen one shipment carries several items, shared costs are allocated proportionally: freight by weight or volume, insurance and duty by value. Petroleum products are costed per tonne and converted to litres using density, steel per tonne, piece goods per unit. The final figure feeds your selling price and margin.\n\n## How to calculate the delivered cost on the portal\n\nOn ymy.ru the [delivered-price calculator](/tools) shows the supplier price, freight and fees to your city as one figure. Find goods in the [catalog](/catalog?q=wholesale+import), compare offers on different terms at the same point, and for large volumes post a tender or reverse auction. Payment can go through an escrow safe deal: the seller is paid after acceptance. Confirm final duty and VAT rates with your customs broker.",
+  "title": "How to calculate the landed cost of an imported shipment",
+  "metaTitle": "Landed cost formula for imports, with a worked example",
+  "description": "A five-block method for import landed cost, from the Incoterms rule to charges at your warehouse, how customs value treats freight, and a worked example on a 100 t lot.",
+  "keywords": [
+    "landed cost",
+    "landed cost calculation",
+    "how to calculate landed cost",
+    "comparing supplier offers on different Incoterms"
+  ],
+  "body": "Landed cost is what a shipment really takes from your budget by the time it stands in your warehouse: the contract amount on its Incoterms rule, plus freight and insurance to the border, import duties and fees, charges after the border and the finance expenses, divided by the quantity in the units you sell. Offers quoted FCA, CIF and DAP cover different parts of the route, so suppliers can only be compared on this final figure.\n\n## Five blocks of a landed cost calculation\n\nThe formula has five blocks. The first is the contract amount on the agreed rule, nothing more. The second covers carriage, loading and insurance up to the place of importation, if the seller has not paid for them. The third holds the payments at import: duty, excise where it applies, import VAT or GST and the clearance fees. The fourth collects everything after the border, such as temporary storage, the customs broker, the truck or rail leg to your site and unloading. The fifth is the money side: bank charges, currency conversion and the cash tied up while the goods travel.\n\n[[fig:1]]\n\n## Incoterms rule and the charges up to the border\n\nThe rule tells you which legs the seller has already paid. Under Incoterms 2020 the CIF seller insures the goods on Institute Cargo Clauses (C), the minimum cover, while the CIP seller must buy cover on Clauses (A). Need wider protection on a CIF purchase? Then write it into the contract or take out your own policy, and the premium goes into the second block. The split of charges by rule is laid out in the [Incoterms reference](/incoterms), and the choice of cover is explained in our article on [marine cargo insurance and the ICC clauses](/blog/cargo-insurance).\n\nWhere the second block ends depends on the importing country. Article 8.2 of the WTO Customs Valuation Agreement lets each member decide whether the transport to the port or place of importation, the loading and handling charges on that leg and the insurance are included in the customs value, in whole or in part. So in some countries the sea freight raises the duty base. In others it does not. The starting point everywhere is the transaction value under Article 1, the price actually paid or payable for the goods when sold for export to the country of importation.\n\n## Import duties in the landed cost figure\n\nDuty is the tariff rate for the product's HS code applied to that customs value, so the code and the valuation rule have to be settled before the contract is signed. Import VAT or GST, where your country charges it, goes in a separate line, because whether it ends up as a real expense depends on your tax status, which your accountant should confirm. The exact rates for a given code are checked with a licensed customs broker in the country of import.\n\n## Worked example for a 100 t lot\n\nThe amounts below are illustrative. The contract is 5,000,000 in the contract currency, freight to the border 400,000, insurance 10,000, and duty at an assumed 5% of 5,410,000 comes to 270,500, with clearance fees of 21,344. After the border we add 150,000 for the leg to the warehouse and 60,000 for the broker and storage. Without import VAT the lot comes to 5,911,844. That is 59,118 per tonne.\n\n[[fig:2]]\n\nA common mistake is to set one supplier's FOB offer against another's DAP offer and choose the first because the number is smaller. We recommend bringing every offer to the same place of delivery, your own warehouse, before comparing anything, because otherwise the freight, the import payments and the charges after the border, about 18% of the contract amount in the example above, simply drop out. How the main rules divide the sea leg is covered in the article on [FOB, CFR and CIF](/blog/fob-cif-cfr-difference).\n\n## Delivered figures on YMY\n\nOffers in the [catalog of imported equipment](/catalog?q=equipment+import) are shown with delivery to your city, and the [delivery calculator](/tools) works out the route and the freight tariff. Duty, import VAT and clearance charges are then added with the formula above, and the result for a specific HS code is confirmed with your customs broker.",
   "faq": [
-    {"q": "What is landed cost in simple terms?", "a": "It is the full cost of a product in your warehouse: the supplier price plus transport, insurance, customs payments, port, bank and other costs until the goods are ready to sell."},
-    {"q": "Should import VAT be included in landed cost?", "a": "Usually not in the unit cost if your company is VAT-registered and reclaims it. It must be in your cash-flow plan, because VAT is paid at customs before the goods are released."},
-    {"q": "What is import duty calculated on?", "a": "On the customs value. In the EAEU it usually includes the price of the goods plus transport and insurance to the point of entry into the Union. Confirm the exact calculation with a customs broker."},
-    {"q": "How do I compare an FOB offer with a DAP offer?", "a": "Bring both to your warehouse: add freight, insurance, customs payments and delivery to FOB, and clearance and unloading to DAP. Compare the final amount per unit."}
+    {
+      "q": "Is import VAT part of landed cost?",
+      "a": "It belongs in the shipment budget because it is usually paid before release. In the calculation keep it as a separate line, since whether it is a real expense depends on your tax status."
+    },
+    {
+      "q": "Does sea freight increase the duty I pay?",
+      "a": "It depends on the importing country. Article 8.2 of the WTO Customs Valuation Agreement lets each member include or exclude the transport, handling and insurance up to the place of importation in the customs value."
+    },
+    {
+      "q": "How do I compare offers on different Incoterms rules?",
+      "a": "Bring each one to the price at your warehouse: add the missing transport legs, insurance, import payments and charges after the border, then divide by the quantity."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WTO Agreement on Implementation of Article VII of GATT 1994 (Customs Valuation), Articles 1 and 8",
+      "url": "https://www.wto.org/english/docs_e/legal_e/cv_e.htm"
+    },
+    {
+      "title": "ICC Academy: Incoterms 2020, CIP or CIF (insurance on Clauses A and C)",
+      "url": "https://academy.iccwbo.org/incoterms/article/incoterms-2020-cip-or-cif/"
+    }
   ],
   "figures": [
-    {"type": "steps", "title": "What makes up landed cost", "steps": [
-      {"title": "Product price", "text": "Under the contract on an Incoterms rule"},
-      {"title": "Freight and insurance", "text": "Up to the point of entry into the customs territory"},
-      {"title": "Duty and VAT", "text": "On the customs value, by HS code"},
-      {"title": "Port and broker", "text": "Terminal, storage, clearance, certificates"},
-      {"title": "Delivery to warehouse", "text": "Last mile and unloading"}
-    ]},
-    {"type": "facts", "title": "Example: 20 t at USD 5,000/t FOB", "items": [
-      {"value": "$106,320", "label": "Customs value"},
-      {"value": "$5,316", "label": "Duty 5%"},
-      {"value": "≈$24,560", "label": "VAT 22% (reclaimable)"},
-      {"value": "≈$116,140", "label": "Landed cost excl. VAT"},
-      {"value": "+16%", "label": "Above FOB price"}
-    ]},
-    {"type": "compare", "title": "What to add to the price under each rule", "columns": ["", "Already in the price", "Buyer adds"], "rows": [
-      {"label": "EXW", "values": ["Goods at seller's premises", "Loading, freight, insurance, customs, delivery"]},
-      {"label": "FOB / FCA", "values": ["Export clearance", "Freight, insurance, customs, delivery"]},
-      {"label": "CIF / CIP", "values": ["Freight and insurance", "Port, customs, delivery to warehouse"]},
-      {"label": "DAP", "values": ["Delivery to named place", "Import clearance and unloading"]},
-      {"label": "DDP", "values": ["Delivery and customs", "Unloading, check VAT recovery"]}
-    ]}
+    {
+      "type": "steps",
+      "title": "Five blocks of landed cost",
+      "steps": [
+        {
+          "title": "Contract amount",
+          "text": "Price on FCA, FOB, CIF or DAP"
+        },
+        {
+          "title": "Up to the border",
+          "text": "Freight, loading, insurance to the place of import"
+        },
+        {
+          "title": "Import payments",
+          "text": "Duty, excise, import VAT, clearance fees"
+        },
+        {
+          "title": "After the border",
+          "text": "Storage, broker, leg to the warehouse"
+        },
+        {
+          "title": "Finance",
+          "text": "Bank charges, conversion, cash in transit"
+        }
+      ]
+    },
+    {
+      "type": "bars",
+      "title": "Illustrative example: 100 t lot without import VAT",
+      "unit": "thousand, contract currency",
+      "note": "Amounts are illustrative, the 5% duty rate is assumed for the example",
+      "bars": [
+        {
+          "label": "Goods",
+          "value": 5000,
+          "display": "5,000"
+        },
+        {
+          "label": "Freight and insurance",
+          "value": 410,
+          "display": "410"
+        },
+        {
+          "label": "Duty and fees",
+          "value": 291.8,
+          "display": "291.8"
+        },
+        {
+          "label": "After the border",
+          "value": 210,
+          "display": "210"
+        }
+      ]
+    }
   ]
 }

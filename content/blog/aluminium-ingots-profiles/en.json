@@ -1,33 +1,113 @@
 {
-  "title": "Aluminium Ingots and Profiles: Grades, Standards and Bulk Buying",
-  "description": "Buying aluminium ingots and profiles in bulk: P1020A and A7 grades, 6063 and 6060 extrusions, how the price is built from LME plus premium and which certificates to demand.",
-  "keywords": ["aluminium ingots and profiles", "aluminium ingots wholesale", "P1020A aluminium ingot", "aluminium extrusion profiles bulk", "6063 aluminium profile supplier", "aluminium ingot price per ton"],
-  "body": "Aluminium ingots and profiles are bought by two different kinds of customers: foundries and rolling mills take primary metal and alloy ingots, while window, façade, furniture and shopfitting manufacturers take finished extruded profiles. The buying logic is the same for both: the price is tied to an exchange quotation, and quality is proven by the grade, the standard and a certificate for each lot. This guide covers the grades you will meet in bulk trade, how to read a supplier's offer and where buyers lose money.\n\n## Aluminium ingots: primary grades and alloys\n\nRussian primary aluminium is produced under GOST 11069-2019. The grade is set by the minimum aluminium content and the maximum impurities (iron, silicon, copper):\n\n- **A85, A8** — 99.85% and 99.8% Al, for conductor products, foil and demanding rolled products;\n- **A7** — 99.7% Al, the most traded grade; its international equivalent is **P1020A**, the basis of the LME aluminium contract;\n- **A5, A0** — 99.5% and 99.0% Al, for steel deoxidation and general casting;\n- **foundry alloy ingots** under GOST 1583-93 (AK12, AK7, AK5M2 and others; international equivalents EN AC-44100, A356) — for die casting and permanent-mould casting.\n\nA standard ingot weighs about 15–22.5 kg, and ingots are strapped into bundles of roughly 0.5–1 t. Besides ingots, smelters ship extrusion billets (6060/6063) and rolling slabs — separate products with their own premium over the metal price.\n\n[[fig:1]]\n\n## Aluminium extrusion profiles in bulk: alloy, temper and finish\n\nExtruded profiles are made under GOST 8617-2018 and GOST 22233-2018 (for building envelopes) in Russia, and under EN 755 and EN 12020 in export contracts. Three alloys dominate bulk trade:\n\n| Alloy (GOST) | EN/AA equivalent | Typical use |\n|---|---|---|\n| AD31 | 6063 / 6060 | windows, doors, façades, furniture, decorative trims |\n| AD33 | 6061 | loaded structures, transport |\n| AD35 | 6082 | load-bearing parts, scaffolding, engineering |\n\nAn order specifies not only the alloy but also the temper (in EN terms usually T5 or T6), the length (typically 6 m, sometimes 3–7 m), section tolerances and the finish: mill finish, anodising (usually 10–25 µm) or RAL powder coating (about 60–120 µm). The finish drives both price and lead time.\n\n[[fig:2]]\n\n## How the aluminium price is built\n\nIngots and profiles are priced differently, but both start from the exchange:\n\n1. **LME aluminium quotation** — the base for primary metal; see our explainer on [LME metal prices](/blog/metal-pricing-lme).\n2. **Regional premium** — the premium for delivery into a given region, including duties.\n3. **Shape and grade premium** — alloys, extrusion billets and high-purity grades cost more than base P1020A.\n4. **Conversion cost** — for profiles: extrusion, ageing, cutting; complex sections and small runs cost more.\n5. **Finish and packing** — anodising, powder coating, film, crating.\n6. **Logistics** — from the mill to your warehouse on the agreed Incoterms basis.\n\nCompare offers on a delivered basis and with identical specifications, not by the price per tonne on a list. The [delivered-price calculator](/tools) shows the full cost to your city.\n\n[[fig:3]]\n\n## Documents and lot inspection\n\nFor every lot ask for a mill test certificate with the chemical composition and cast number (for export, EN 10204 type 3.1), a packing list with bundle weights, and marking on the ingots or profile bundles. For profiles also check geometry, coating thickness and mechanical properties against the test report. Customs classification: HS 7601 for unwrought aluminium and HS 7604 for bars, rods and profiles; more in our article on [metal export documents](/blog/metals-export-documents). Confirm duty rates and origin rules with your customs broker.\n\n> Remelted secondary metal with high iron and silicon is sometimes sold as primary P1020A. Compare the chemistry on the certificate with the grade standard and, for large lots, order an independent sample analysis.\n\n## How to buy aluminium in bulk on the portal\n\nFind offers in the [aluminium catalog](/catalog?q=aluminium+ingot) and among profile suppliers, compare delivered prices to your warehouse and screen the seller with a [counterparty check](/check). For regular purchases or a custom profile made to your drawing, post a [tender](/rfq): mills and traders send their offers, and escrow payment reaches the seller only after you accept the lot.",
+  "title": "Aluminium ingot grades and alloys for extruded profiles",
+  "metaTitle": "Primary aluminium ingots and AD31 profile alloys by GOST and LME",
+  "description": "Grades of primary aluminium ingots under GOST 11070-2019 and the LME P1020A limits, ingot acceptance rules, and AD31, AD33 and AD35 profile alloys with EN AW equivalents.",
+  "keywords": [
+    "aluminium ingot",
+    "P1020A aluminium",
+    "primary aluminium ingots GOST 11070",
+    "AD31 EN AW-6060 equivalent",
+    "aluminium profile alloys"
+  ],
+  "body": "An aluminium ingot for remelting is specified by its chemical grade, and with Russian producers three documents set the grades. GOST 11069 governs the composition of primary aluminium, GOST 11070-2019 the ingots themselves, and GOST 4784-2019 the wrought alloys used for extruded profiles (AD31, AD33, AD35 and others) with their nearest EN and Aluminum Association equivalents. On the international market the reference is the LME specification, which accepts metal to P1020A or to GB/T 1196-2017 Al99.70.\n\n## Primary aluminium ingots under GOST 11070-2019 and GOST 11069\n\nGOST 11070-2019 has applied in Russia since 1 December 2019 in place of GOST 11070-74. It covers ingots of primary metal of all high-purity and commercial-purity grades intended for remelting, and their composition must comply with GOST 11069. The contract therefore names the GOST 11069 grade rather than just a percentage of aluminium.\n\nFor wrought semi-finished products, commercial-purity ingots are cast with an iron-to-silicon ratio of at least 1.2:1.0. The letter P is added to the grade designation, and the colour marking gains a slanting stripe in the same colour as the vertical ones. Anyone casting billet for extrusion should ask for that letter in the order.\n\n## LME P1020A and Al99.70 composition limits\n\nThe LME accepts three alternatives, and the first is P1020A. This specification from the North American and International Registration Record (revised January 2018) caps silicon at 0.10%, iron at 0.20%, zinc at 0.03%, gallium at 0.04% and vanadium at 0.03%, with each other element at 0.03% and others in total at 0.10%. The Chinese grade Al99.70 under GB/T 1196-2017 requires at least 99.70% aluminium, the same silicon and iron limits, and total impurities of no more than 0.30%. A legacy specification with 99.70% aluminium applies only to warrants issued before 1 January 2010.\n\n## Ingot shape, weight and batch acceptance\n\nBy cross-section, ingots are trapezoidal or T-shaped, and by weight small (up to 30 kg) or large. Dimensions and weight follow the producer's mould, so they are agreed with the supplier, and geometry is not a ground for rejection. Small ingots are strapped into bundles, with the number per bundle also set by agreement.\n\nA batch consists of ingots of one type and grade from one or more melts and travels with a quality and weight certificate. The producer samples every melt for composition. Surface is checked on three ingots per batch of small ones and on one ingot per batch of large ones. A failed result is retested on a double sample, and the retest applies to the whole batch.\n\n[[fig:1]]\n\nThe shipping label on each unit shows the grade, melt number, bundle number, number of ingots, net and gross weight and the producer. The melt number is marked on every ingot or, by agreement, on 80% of them, in characters at least 10 mm high. Before charging into the furnace, metal is preheated at no less than 110 °C for at least 2 hours to prevent molten metal ejection.\n\n## Aluminium alloys for extruded profiles under GOST 4784-2019\n\nGOST 4784-2019 replaced GOST 4784-97. The current text includes Amendment No. 1 (Rosstandart order No. 123-st of 13 March 2023) and Amendment No. 2, which Rosstandart order No. 601-st of 23 June 2025 brought into effect from 1 September 2025 and which added new grades. The AD31, AD33 and AD35 lines and their equivalents in Annex B stayed unchanged. Profiles are most often ordered in aluminium-magnesium-silicon alloys, and Annex B gives their nearest foreign equivalents.\n\n| Grade | EN equivalents | Silicon, % | Magnesium, % | Density, kg/dm³ |\n|---|---|---|---|---|\n| AD31 | EN AW-6060, EN AW-6063 | 0.20–0.6 | 0.45–0.9 | 2.71 |\n| AD33 | EN AW-6061, EN AW-6061A | 0.40–0.8 | 0.8–1.2 | 2.70 |\n| AD35 | EN AW-6082, EN AW-6351 | 0.7–1.3 | 0.6–1.2 | 2.70 |\n\nAD33 has copper of 0.15–0.40% and chromium of 0.04–0.35%, and AD35 has manganese of 0.40–1.0%. Annex B maps each of the three grades to two European alloys, so in an export contract we advise naming the specific EN AW alloy rather than \"AD31\" alone.\n\n[[fig:2]]\n\n## AD31 composition for anodised and powder-coated profiles\n\nA note to Table 6 of GOST 4784 gives a recommended AD31 composition, agreed between the parties, for profiles to be powder-coated or anodised, including those for glazed building envelopes. It sets silicon at 0.30–0.55%, iron at 0.10–0.30%, copper at no more than 0.03%, magnesium at 0.35–0.60%, and chromium and zinc at no more than 0.05% and 0.03%.\n\nA typical ordering mistake is \"AD31 profile\" with no reference to that note when the profile is going to be anodised. The supplier may then ship metal anywhere within the full grade range, and colour or coating defects have to be argued without support from the standard.\n\n## Aluminium ingot and profile offers on YMY\n\nOffers of ingots and profiles in the [aluminium catalog](/catalog?q=aluminium+ingot) can be compared with [delivery to your city](/tools). How the exchange quote feeds into the metal's value is explained in the article on [LME metal prices](/blog/metal-pricing-lme), and copper cathode is covered in the article on [copper cathodes and wire rod](/blog/copper-cathodes-wire). Payment is by bank transfer under the contract with the supplier, and a letter of credit or deferred payment is agreed with them.",
   "faq": [
-    {"q": "What is the difference between A7 and P1020A aluminium?", "a": "Both mean the same purity, 99.7% aluminium. A7 is the grade in Russian GOST 11069-2019, P1020A is the international designation traded on the LME; their impurity limits are close."},
-    {"q": "What volume counts as wholesale for aluminium?", "a": "For ingots, wholesale usually starts at one bundle or a few tonnes, large wholesale at a rail car or container load of about 20–25 t. Extruders usually set a minimum run per profile and coating colour."},
-    {"q": "Which alloy is best for window and façade profiles?", "a": "6063 or 6060 (AD31 in GOST) is the usual choice — it extrudes well and anodises cleanly. For loaded structures, 6061 or 6082 (AD33, AD35) are used."},
-    {"q": "Why do profiles cost so much more than ingots?", "a": "The metal price is topped up by conversion (extrusion, ageing), finish, packing and process scrap. The more complex the section and the smaller the run, the larger the conversion share."}
+    {
+      "q": "What does the letter P in a Russian aluminium grade mean?",
+      "a": "Under GOST 11070-2019 it marks commercial-purity ingots for wrought products with an iron-to-silicon ratio of at least 1.2:1.0."
+    },
+    {
+      "q": "What is the EN equivalent of AD31?",
+      "a": "Annex B of GOST 4784-2019 names EN AW-6060 and EN AW-6063 as the nearest equivalents, 6060 and 6063 in the Aluminum Association system."
+    },
+    {
+      "q": "What is P1020A aluminium?",
+      "a": "A registered grade of unalloyed aluminium accepted for LME delivery: silicon max 0.10%, iron max 0.20%, zinc max 0.03%, gallium max 0.04%, vanadium max 0.03%, other elements 0.03% each and 0.10% in total."
+    },
+    {
+      "q": "How much does an aluminium ingot weigh?",
+      "a": "GOST 11070-2019 divides ingots into small ones up to 30 kg and large ones; the exact weight follows the producer's mould and is agreed in the contract."
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Aluminium ingot grades", "columns": ["Grade", "Al content", "Use"], "rows": [
-      {"label": "A85", "values": ["≥ 99.85%", "Conductors, foil"]},
-      {"label": "A7 / P1020A", "values": ["≥ 99.7%", "Rolling, alloys, LME basis"]},
-      {"label": "A5", "values": ["≥ 99.5%", "Casting, steel deoxidation"]},
-      {"label": "AK12 (alloy)", "values": ["Al + 10–13% Si", "Die casting"]}
-    ]},
-    {"type": "facts", "title": "Aluminium profiles: typical parameters", "items": [
-      {"value": "6063/AD31", "label": "Most common alloy"},
-      {"value": "6 m", "label": "Standard length"},
-      {"value": "10–25 µm", "label": "Anodising"},
-      {"value": "60–120 µm", "label": "Powder coating"}
-    ]},
-    {"type": "steps", "title": "How the price of aluminium profiles is built", "steps": [
-      {"title": "LME quotation", "text": "Base price of primary aluminium"},
-      {"title": "Premium", "text": "Regional delivery premium and duties"},
-      {"title": "Conversion", "text": "Extrusion, ageing, cutting"},
-      {"title": "Finish", "text": "Anodising or powder coating"},
-      {"title": "Delivery", "text": "To the buyer's warehouse per Incoterms"}
-    ]}
+    {
+      "type": "steps",
+      "title": "Acceptance of an ingot batch under GOST 11070-2019",
+      "steps": [
+        {
+          "title": "Document",
+          "text": "Quality and weight certificate per batch"
+        },
+        {
+          "title": "Label",
+          "text": "Grade, melt, bundle, net weight"
+        },
+        {
+          "title": "Surface",
+          "text": "3 small ingots or 1 large"
+        },
+        {
+          "title": "Composition",
+          "text": "Samples from every melt"
+        },
+        {
+          "title": "Retest",
+          "text": "Double sample for the whole batch"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Profile alloys under GOST 4784-2019",
+      "columns": [
+        "Grade",
+        "EN equivalent",
+        "Magnesium, %",
+        "Silicon, %"
+      ],
+      "rows": [
+        {
+          "label": "AD31",
+          "values": [
+            "EN AW-6060/6063",
+            "0.45–0.9",
+            "0.20–0.6"
+          ]
+        },
+        {
+          "label": "AD33",
+          "values": [
+            "EN AW-6061/6061A",
+            "0.8–1.2",
+            "0.40–0.8"
+          ]
+        },
+        {
+          "label": "AD35",
+          "values": [
+            "EN AW-6082/6351",
+            "0.6–1.2",
+            "0.7–1.3"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 11070-2019 Primary aluminium ingots. Specifications",
+      "url": "https://meganorm.ru/Data/719/71910.pdf"
+    },
+    {
+      "title": "GOST 4784-2019 Aluminium and wrought aluminium alloys. Grades (as amended 23.06.2025, Amendments No. 1 and No. 2)",
+      "url": "https://meganorm.ru/mega_doc/norm_update_01112025/gost_gosudarstvennyj-standart/0/gost_4784-2019_mezhgosudarstvennyy_standart_alyuminiy_i.html"
+    },
+    {
+      "title": "GOST 4784-2019, text of the standard with Annex B (equivalents)",
+      "url": "https://meganorm.ru/Data2/1/4293728/4293728395.pdf"
+    },
+    {
+      "title": "LME: chemical composition of aluminium (P1020A, GB/T 1196-2017 Al99.70)",
+      "url": "https://www.lme.com/-/media/Files/Physical-services/Brands/Chemical-composition/Chemical-composition-Aluminium.pdf"
+    }
   ]
 }

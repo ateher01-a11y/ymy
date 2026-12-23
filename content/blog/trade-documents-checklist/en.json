@@ -1,37 +1,113 @@
 {
-  "title": "Trade Documents Checklist: Export and Import Paperwork by Deal Stage",
-  "description": "A trade documents checklist for export and import: contract, commercial invoice, packing list, bill of lading, certificates, customs entry and bank files, stage by stage.",
-  "keywords": ["trade documents checklist", "export documents list", "import documents required", "shipping documents for international trade", "commercial invoice and packing list", "documents for customs clearance"],
-  "body": "International trade runs on a set of documents, not a single form: the seller, the carrier, the bank, the insurer and customs each issue or check part of it. This trade documents checklist walks through the paperwork stage by stage — what each party prepares, when it is needed and where mismatches usually appear. It works for export and import of petroleum products, metals, chemicals and equipment.\n\n## Core trade documents checklist for every deal\n\nNo cross-border shipment moves without these:\n\n- **sales contract** — parties, goods, Incoterms 2020 rule, price and currency, delivery dates, payment terms, quality requirements, governing law and arbitration;\n- **specification or annex** — exact product name, quantity, tolerance (for example ±5–10% for liquid bulk), standards such as EN 590, ISO 8217 or GOST;\n- **commercial invoice** — the seller's bill with price, Incoterms, HS code and contract reference;\n- **packing list** — packages, net and gross weight, marks, container or tank numbers;\n- **proforma invoice** — used for prepayment, opening a letter of credit and estimating duties.\n\n[[fig:1]]\n\n## Transport documents: which one fits your mode\n\nThe transport document proves the cargo was taken in charge; in sea freight it also gives the right to dispose of the goods.\n\n| Mode | Document | Key point |\n|---|---|---|\n| Sea | Bill of lading (B/L) | Document of title, usually 3 originals |\n| Road | CMR | International consignment note, not a document of title |\n| Rail | SMGS or CIM/SMGS | Waybill for trains across CIS, China, Europe |\n| Air | AWB | Air waybill issued by carrier or agent |\n\nHow to read and check the sea document is covered in [Bill of lading explained](/blog/bill-of-lading). For dangerous goods (fuels, many chemicals) add a dangerous goods declaration and a safety data sheet (SDS/MSDS).\n\n## Quality, origin and insurance documents\n\n- **quality certificate or certificate of analysis (CoA)** — per batch, with tank or heat number; for metals an EN 10204 3.1 certificate;\n- **certificate of origin** — for preferential duty and importing-country rules, see our guide to the [certificate of origin](/blog/certificate-of-origin);\n- **conformity certificate or declaration** — for example EAEU technical regulations (TR CU) when importing regulated goods into Russia and the EAEU;\n- **independent inspection report** — a surveyor's quantity and quality report at loading;\n- **insurance policy or certificate** — under CIF or CIP the seller must arrange it.\n\nSome goods need permits on top: phytosanitary certificates, dual-use licences, veterinary papers. The list depends on the HS code — confirm it with your customs broker.\n\n[[fig:2]]\n\n## Customs entry and currency control\n\nTo release goods you file a **customs declaration** supported by the contract, invoice, transport documents, certificates and proof of payment. Customs value is backed by payment records and, where relevant, freight and insurance invoices.\n\nIn Russia, under currency control rules, an import contract is registered with the authorised bank when it is worth RUB 3 million or more, an export contract from RUB 10 million; the contract receives a unique number (UNK). The bank also expects supporting shipment documents within set deadlines. For zero-rated export VAT the package (contract, declaration, transport documents) usually has to be collected within 180 days. Thresholds and deadlines change — check current rules with your bank and tax adviser.\n\n[[fig:3]]\n\n## How to avoid bank refusals and customs delays\n\nMost document problems are not missing papers but discrepancies between them. Make sure these match:\n\n1. product description and HS code across invoice, packing list, certificate of origin and declaration;\n2. weight and number of packages in invoice, packing list and bill of lading;\n3. party names and addresses, contract number and date;\n4. Incoterms rule and port or place of delivery.\n\n> Under a letter of credit governed by UCP 600 the bank examines documents on their face only: a typo in the goods description or an extra clause on the bill of lading can be grounds for refusal. Agree draft documents with the buyer and the bank before shipment.\n\n## How to build the document set on the portal\n\nIn the [catalog](/catalog?q=petroleum+products+export) each listing shows which documents the supplier can provide: quality certificate, certificate of origin, surveyor report. If you need a non-standard set, post a [request for quotation](/rfq) and list the documents in the terms. When you pay through an escrow safe deal, the seller is paid only after you have received and checked the documents.",
+  "title": "Documents for a Cross-Border Trade Deal, Stage by Stage",
+  "metaTitle": "Trade documents checklist: contract, transport, customs set",
+  "description": "Which papers a cross-border deal needs at each stage, from contract and invoice to the transport document and the EAEU customs set, and how to cross-check them before shipment.",
+  "keywords": [
+    "trade documents checklist",
+    "export documentation checklist",
+    "commercial invoice and packing list",
+    "transport documents by mode",
+    "EAEU customs declaration documents"
+  ],
+  "body": "A trade documents checklist is easiest to build by stage: the contract and commercial papers, the transport document, the papers about the goods and, last, the set that supports the customs declaration. The description, quantity, weight and parties pass through several papers of one set. For goods arriving in the Eurasian Economic Union (EAEU) by road or rail the carrier's arrival data include the commodity code to at least 6 digits, so the code in the transport papers has to agree with the invoice and the contract. A mismatch between them can hold up release at customs or payment at the bank.\n\n## Trade contract, invoice and packing list documents\n\nThe core of the set is the sales contract with its specification: goods, quantity with tolerance, Incoterms rule, delivery period, payment terms and quality requirements. The Incoterms rule decides who handles export clearance, import clearance and carriage, so the term is checked in the [Incoterms reference](/incoterms) before signing. The seller's invoice repeats the amount, the delivery rule and the contract details. The packing list gives the number of packages, net and gross weight and the marks.\n\nWhen goods are declared in the EAEU, sub-paragraph 1 of Article 108 of the EAEU Customs Code names the papers confirming the transaction and the declarant's other commercial papers. Sub-paragraph 10 requires proof of the declared customs value, its amount and the valuation method. That is why the contract, invoice and payment orders are kept together from the start of the deal.\n\n## Transport documents by mode of carriage\n\nThe carriage paper depends on the mode: a bill of lading or sea waybill at sea, a consignment note by road, a rail waybill by rail. For international road carriage between two countries at least one of which is a party to the CMR Convention, Article 4 of the Convention confirms the contract by a consignment note, the CMR. The Russian Merchant Shipping Code treats the bill of lading as conferring title, while under its Article 143 the title rules do not apply to a sea waybill. The bill of lading particulars under Article 144 (ports, shipper, consignee, marks, number of packages, weight, number of originals) are checked against the invoice and the packing list.\n\nWhen goods arrive in the Union, the carrier submits the set described in Article 89 of the EAEU Customs Code. By road this means the vehicle papers, the transport and available commercial papers, and data on the consignor, consignee, seller, buyer, number of packages, a code of at least 6 digits and gross weight. A ship presents the general declaration, the cargo declaration and the crew list. By rail the carrier presents the waybill and the rolling stock handover list. Its data include the stations of departure and destination, a code of at least 6 digits, gross weight in kilograms and container numbers.\n\n[[fig:1]]\n\n## Quality, origin and HS code documents\n\nArticle 108 separately names proof of the origin of goods (sub-paragraph 5), on the characteristics needed for tariff classification (sub-paragraph 6) and on compliance with prohibitions and restrictions (sub-paragraph 4). Which paper proves these characteristics depends on the goods and is agreed with the customs broker before shipment. The code is checked in the [HS code reference](/hs) before the contract is signed, because the duty rate, prohibitions and licences all depend on it.\n\nIndustry sets differ. An export lot of rolled steel usually travels with a quality certificate, as described in the article on [metals export documents](/blog/metals-export-documents). Oil products add the batch quality passport and samples, covered in the piece on [oil export documents](/blog/oil-products-export-documents).\n\n## Customs declaration set under Article 108 of the EAEU Code\n\nThe Article 108 list has 14 sub-paragraphs: the transaction, carriage, the declarant's authority, prohibitions and restrictions, origin, classification, payment of customs duties or security, exemptions, deferral of payment, customs value, conditions of the procedure and special cases. The declarant must hold this set when the declaration is filed (paragraph 3), unless the Code expressly allows some of them to come later. If a paper listed in paragraph 1 lacks the necessary data, they are confirmed by other papers (paragraph 2). The broker checks this before filing.\n\n[[fig:2]]\n\n## How to check a trade documents checklist before shipment\n\nBefore shipment we recommend putting the description, quantity, net and gross weight, HS code, Incoterms rule and parties from the contract, invoice, packing list and bill of lading or CMR into one table. Discrepancies then show up at once. A typical mistake is taking the weight in the CMR or bill of lading from the scales at loading while the invoice keeps the weight from the specification, and customs sees the mismatch on arrival. Check the counterparty before signing with the [counterparty check](/check), and find supplier offers in the [catalog](/catalog?q=industrial+equipment).",
   "faq": [
-    {"q": "What documents are required for import?", "a": "Usually a contract, commercial invoice, packing list, transport document, certificate of origin, any permits or conformity certificates and the customs declaration. The exact list depends on the HS code and the destination country."},
-    {"q": "What is the difference between a proforma and a commercial invoice?", "a": "A proforma is a preliminary invoice for prepayment, a letter of credit or cost estimates; the commercial invoice covers goods actually shipped. Customs needs the commercial invoice."},
-    {"q": "Who prepares export documents, the seller or the buyer?", "a": "The Incoterms rule and the contract decide. Typically the seller prepares the invoice, packing list, certificates and export declaration, and the buyer handles import clearance and permits in its country."},
-    {"q": "How long should trade documents be kept?", "a": "Customs, tax and currency rules set the period, usually several years after the deal is closed. Confirm the exact term with your accountant or lawyer."}
+    {
+      "q": "Which documents support the data in an EAEU customs declaration?",
+      "a": "Article 108 of the EAEU Customs Code lists them in 14 sub-paragraphs: the transaction, transport documents, the declarant's authority, prohibitions and restrictions, origin, classification, payment of duties, customs value and others."
+    },
+    {
+      "q": "Can a declaration be filed without some of the documents?",
+      "a": "Under Article 108(3) the declarant must hold the documents when filing, except where the Code expressly allows them to be missing, for example in certain kinds of declaration."
+    },
+    {
+      "q": "Which transport document gives control of the cargo in sea carriage?",
+      "a": "The bill of lading. Under Article 148 of the Russian Merchant Shipping Code a bearer bill passes by simple handover, an order bill by named or blank endorsement, and a named bill by named endorsement or by assignment. A sea waybill has no such effect under Article 143."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EAEU Customs Code, Chapter 17, Article 108. Documents supporting the data in the customs declaration",
+      "url": "https://www.tks.ru/codex_eaes/1000000017/"
+    },
+    {
+      "title": "EAEU Customs Code, Chapter 14, Article 89. Documents and data on arrival of goods",
+      "url": "https://www.tks.ru/codex_eaes/1000000014/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 144. Contents of a bill of lading",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-144/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 143. Other documents instead of a bill of lading",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-143/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 148. Transfer of a bill of lading",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-148/"
+    },
+    {
+      "title": "Convention on the Contract for the International Carriage of Goods by Road (CMR), consolidated text",
+      "url": "https://jus.uio.no/english/services/library/treaties/07/7-02/cmr-consolidated.html"
+    }
   ],
   "figures": [
-    {"type": "steps", "title": "Trade documents by deal stage", "steps": [
-      {"title": "Contract", "text": "Contract, specification, proforma invoice"},
-      {"title": "Payment", "text": "L/C, escrow or transfer, bank registration"},
-      {"title": "Shipment", "text": "Invoice, packing list, B/L or CMR"},
-      {"title": "Quality", "text": "Quality certificate, origin, surveyor"},
-      {"title": "Customs", "text": "Customs declaration and permits"},
-      {"title": "Closing", "text": "Files for the bank and VAT refund"}
-    ]},
-    {"type": "compare", "title": "Who issues the key documents", "columns": ["Document", "Issued by", "Purpose"], "rows": [
-      {"label": "Commercial invoice", "values": ["Seller", "Price, payment, customs value"]},
-      {"label": "Packing list", "values": ["Seller", "Weight, packages, marks"]},
-      {"label": "Bill of lading / CMR", "values": ["Carrier", "Cargo taken for carriage"]},
-      {"label": "Certificate of origin", "values": ["Chamber of commerce", "Duty and import rules"]},
-      {"label": "Quality certificate", "values": ["Plant or laboratory", "Meets the specification"]},
-      {"label": "Insurance policy", "values": ["Insurer", "Cover for cargo in transit"]},
-      {"label": "Customs declaration", "values": ["Declarant or broker", "Release by customs"]}
-    ]},
-    {"type": "facts", "title": "Numbers worth knowing", "items": [
-      {"value": "3 originals", "label": "Typical full set of a sea bill of lading"},
-      {"value": "21 days", "label": "Latest presentation under a letter of credit (UCP 600)"},
-      {"value": "RUB 3m+", "label": "Import contract registered with the bank in Russia"},
-      {"value": "RUB 10m+", "label": "Export contract registered with the bank in Russia"}
-    ]}
+    {
+      "type": "steps",
+      "title": "Trade deal documents by stage",
+      "steps": [
+        {
+          "title": "Contract",
+          "text": "Specification, Incoterms rule, payment"
+        },
+        {
+          "title": "Commercial",
+          "text": "Invoice and packing list"
+        },
+        {
+          "title": "Transport",
+          "text": "Bill of lading, CMR or rail waybill"
+        },
+        {
+          "title": "Goods",
+          "text": "Quality, origin, permits"
+        },
+        {
+          "title": "Declaration",
+          "text": "Set under Article 108 EAEU Code"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Documents on arrival of goods, Article 89 EAEU Customs Code",
+      "columns": [
+        "Mode",
+        "Transport document",
+        "What else the carrier submits"
+      ],
+      "rows": [
+        {
+          "label": "Sea",
+          "values": [
+            "Bill of lading or sea waybill",
+            "General declaration, cargo declaration, crew list"
+          ]
+        },
+        {
+          "label": "Road",
+          "values": [
+            "CMR",
+            "Vehicle documents"
+          ]
+        },
+        {
+          "label": "Rail",
+          "values": [
+            "Rail waybill",
+            "Rolling stock handover list"
+          ]
+        }
+      ]
+    }
   ]
 }

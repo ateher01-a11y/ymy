@@ -1,34 +1,114 @@
 {
-  "title": "PVC Resin Wholesale: Grades, K-Value, Pricing and Sourcing",
-  "description": "PVC resin wholesale for pipe, profile, cable and flooring plants: how to pick a grade by K-value, which COA figures to check and what drives the price per ton.",
-  "keywords": ["PVC resin wholesale", "suspension PVC resin", "PVC resin SG-5", "PVC K67 supplier", "bulk PVC resin price per ton", "emulsion PVC paste resin", "PVC resin import"],
-  "body": "PVC resin wholesale is the raw-material base for plants that make pipes, window profiles, siding, fittings, cable compounds, vinyl flooring and film. In rigid products the resin makes up most of the formulation weight, so a wrong K-value shows up straight away on the extrusion line, and every extra dollar per ton cuts into margin. This guide explains the main polyvinyl chloride grades, the figures to check on a certificate of analysis, what drives the price and how to organise supply from a producer or an importer.\n\n## What PVC resin is and which types are traded\n\nPVC resin is a white free-flowing powder, not pellets. Pellets are made later from finished compounds — flexible PVC and rigid compounds with plasticisers, stabilisers and fillers. The resin itself comes in three types:\n\n- **Suspension PVC (S-PVC)** — the bulk of the market. Russian grades follow GOST 14332-78 (for example S-7059-M, S-6768-M, S-5868-PZh); Chinese grades are labelled SG-3, SG-5, SG-8.\n- **Emulsion PVC (E-PVC)**, including paste resin — mixed into plastisols for flooring, synthetic leather, wallcoverings and tarpaulins.\n- **Bulk (mass) PVC** — less common, valued for clarity.\n\nThe production route matters as well. Vinyl chloride monomer is made either from ethylene and chlorine or from acetylene based on calcium carbide, a route widespread in China. Many processors find ethylene-based resin more consistent in whiteness and impurities, so for white window profile test the grade and origin on a trial lot first.\n\n[[fig:1]]\n\n## K-value and the figures on the certificate of analysis\n\nThe key property is the K-value (Fikentscher constant), which reflects molecular weight. The lower it is, the easier the melt flows: K 57–60 suits injection moulding and bottles, K 65–68 suits pipe, profile and siding, and K 70 or more suits flexible products with plasticiser. Check the other figures on the COA for each lot:\n\n| Parameter | What it affects | Typical guide |\n|---|---|---|\n| K-value / viscosity number | Processing, strength | per grade, ±1 unit |\n| Bulk density | Extruder output | about 0.45–0.60 g/cm³ |\n| Volatile matter | Bubbles, surface defects | usually ≤ 0.3–0.4% |\n| Residual vinyl chloride | Food-contact approval | ≤ 1 mg/kg for food use |\n| Foreign particles | Black specks, profile rejects | per producer spec |\n| Whiteness, heat stability | Colour of the product | per producer spec |\n\nInternational contracts usually refer to ISO 1060 (PVC designation) and ISO 1628-2 (viscosity number); Chinese grades follow GB/T 5761.\n\n[[fig:2]]\n\n## What drives the price of PVC resin\n\nThe wholesale price per ton depends on:\n\n1. **Feedstock** — ethylene, chlorine and energy. Chlorine is produced together with caustic soda, so the two markets are linked: see our guide to [caustic soda wholesale](/blog/caustic-soda).\n2. **Asian export offers** — large volumes from China and other Asian producers set the benchmark for imports.\n3. **Construction season** — demand for pipe and profile rises in spring and summer and usually eases in winter.\n4. **Packaging** — 25 kg bags on pallets or big bags of roughly 0.5–1 t.\n5. **Freight and import charges** — covered rail wagon, container or truck, plus duty and VAT.\n\nCompare offers on a delivered-to-your-plant basis, not on the seller's ex-warehouse price.\n\n## Importing PVC resin: what to check\n\nAsk for the technical data sheet (TDS) and a certificate of analysis (COA) per lot number, confirm the production route and agree the Incoterms basis — usually FOB, CFR or CIF. Pure PVC not mixed with other substances is classified under HS subheading 3904 10; compounds and plasticised mixes fall under other subheadings. Check the duty rate and any trade-defence measures with your customs broker before signing.\n\n> Do not accept a whole shipment on paperwork alone: run one or two bags on your line, match the lot number on the bags with the COA and keep a sealed retention sample. PVC powder is dusty, so earth the equipment and ventilate the area when you discharge it.\n\n## Storage and receiving\n\nKeep the resin in a dry covered warehouse, on pallets, away from heaters and direct sunlight. Damp resin causes bubbles and defects, so set damaged bags aside. Take the guarantee period and maximum stacking height from the producer's documents. If you also buy polyolefins, receiving works in a similar way — see [polyethylene granules wholesale](/blog/polyethylene-granules).\n\n[[fig:3]]\n\n## How to buy PVC resin wholesale on the portal\n\nFind suppliers and grades in the [PVC resin catalog](/catalog?q=PVC+resin), compare the delivered price to your city and pay through an escrow deal — the seller is paid only after you accept the lot. For regular volumes, post a [tender](/rfq): producers and traders will quote, and a reverse auction helps bring the price down.",
+  "title": "Suspension and Emulsion PVC Resin Grades Under GOST 14332 and 14039",
+  "metaTitle": "PVC resin grades: K-value, suspension and emulsion types",
+  "description": "How Russian suspension and emulsion PVC grades are coded, what the K-value in the code means under ISO 1628-2, and which grade the standards assign to pipe, cable, film and paste.",
+  "keywords": [
+    "pvc resin",
+    "pvc resin k value",
+    "suspension PVC GOST 14332-78",
+    "emulsion PVC paste grade",
+    "PVC-S-7059-M"
+  ],
+  "body": "Russian PVC resin comes in suspension and emulsion types that differ in how vinyl chloride is polymerised and in how the resin is processed. Suspension PVC is made to GOST 14332-78 for extrusion, calendering, pressing, milling and injection moulding. Emulsion PVC follows GOST 14039-78, and its paste-forming grades make pastes for coating, impregnation and dipping. In both standards the first two digits of the grade equal the lower limit of the K-value, which is how grades are matched to a job.\n\n## Reading a suspension PVC resin code under GOST 14332-78\n\nA GOST 14332-78 code consists of the letters PVC and S (suspension polymerisation), four digits and a use letter. The first two digits are the lower end of the K-value range, the third gives the bulk density group and the fourth the group for residue on sieve No. 0063. The final letter shows processing: Zh for rigid products without plasticisers, M for plasticised products, U for either.\n\nThe standard decodes PVC-S-7059-M itself. It has a K-value of 70 to 73, bulk density of 0.45 to 0.55 g/cm³ (group 5) and residue on sieve No. 0063 in group 9, which is 90–100%, and it is meant for plasticised products. The quality class follows the grade.\n\n## PVC resin K-value and what the number measures\n\nThe K-value is a viscosity measure of the resin in solution, and internationally it is determined under ISO 1628-2:2020, which covers PVC homopolymers and copolymers dissolved in cyclohexanone at a concentration of 5 g/L. The same standard warns that viscosity values are comparable only at identical solution concentrations. When a foreign data sheet gives K67 and a Russian certificate gives K 66–69, ask how each was tested before treating them as the same resin.\n\n## Suspension PVC grades and their uses\n\nThe K-value sorts the GOST grades by purpose. PVC-S-7459-M has 74–76, grades 7059-M, 7058-M and 7056-M have 70–73, the group 6359-M, 6358-M, 6346-M, 6388-Zh and 6370-Zh has 63–65, and 5868-PZh has 58–60. Two grades stand apart: PVC-S-8939-M with K 89–91 for special cable compound and PVC-S-4700-Zh with K 47–50, a low-viscosity chlorinated PVC.\n\nFor demanding plasticised products, light- and heat-stable cable compound, medical compound, artificial leather and high-strength pipe the standard names 7059-M. Linoleum and plasticised films use the K 63–65 grades with the letter M. Rigid products, known in Russia as viniplast, are designed around 6388-Zh and 6370-Zh, and food films and containers are made from 5868-PZh.\n\n[[fig:1]]\n\nFor food film made from 5868-PZh, agree in the contract that the quality certificate of each lot states the residual vinyl chloride content and the method by which it was measured.\n\n## Emulsion PVC grades under GOST 14039-78\n\nEmulsion PVC falls into two groups. PVC-E-7050-M (K 70–73) and E-6650-M (K 66–69) go into plasticised products by milling, extrusion and calendering. E-6250-Zh, E-5850-Zh and E-5450-Zh, with K from 62–65 down to 54–57, are meant for rigid products that are milled, calendered and pressed.\n\nThe paste-forming grades PVC-EP-7002-S, EP-6602-S and EP-6202-S, with K 70–73, 66–69 and 62–65, are processed through medium-viscosity pastes. Paste viscosity at a shear rate of 50 s⁻¹ is limited to 3.6–5.6 Pa·s in premium class and 3.6–7.5 Pa·s in first class. Premium class must contain no alkali as NaOH, while first class may hold up to 0.1%. In every emulsion and paste grade, in both classes, vinyl chloride is limited to 10 ppm, measured by gas chromatography under GOST 25737-91.\n\n[[fig:2]]\n\n## Why comparing by K-value alone fails\n\nComparing offers by K-value alone is risky. Suspension 7059-M and emulsion E-7050-M share K 70–73, yet they come from different polymerisation routes, with different limits and different processing. For a coating or dipping paste GOST 14039-78 provides the EP grades, and no suspension resin is intended for pastes.\n\nPut the full grade with its use letter, the class and the standard number into the contract. The letter M or Zh says whether the resin is designed for plasticiser, and without it a rigid grade formally meets the specification even though your product is plasticised.\n\n## Lot, quality certificate and shelf life\n\nUnder GOST 14332-78 a lot of suspension PVC in bags and big bags is at least 4 t of one grade and class with one quality certificate. In tank trucks and polymer hopper wagons each tank or wagon is a lot. The shelf-life guarantee for both suspension and emulsion resin is one year from production. Suspension resin past that date is retested against the standard before use.\n\nSupplier offers are in the [PVC catalog](/catalog?q=PVC), delivery to your plant is calculated in the [delivered price calculator](/tools), and a seller can be screened with the [counterparty check](/check). Codes for other bulk polymers are explained in the article on [HDPE and LDPE grades](/blog/polyethylene-granules).",
   "faq": [
-    {"q": "Which K-value of PVC resin is used for pipes and window profiles?", "a": "Pressure and sewer pipe, window profile and siding usually use suspension PVC with a K-value of about 65–68, such as SG-5. Confirm the exact grade with your formulation and a trial run."},
-    {"q": "What is the difference between suspension and emulsion PVC?", "a": "Suspension PVC is a coarse powder for extrusion and moulding of rigid and flexible products. Emulsion (paste) PVC is mixed with plasticiser into a plastisol for flooring, synthetic leather and coatings."},
-    {"q": "How is PVC resin packed for bulk shipments?", "a": "Usually in 25 kg bags on pallets or in big bags of roughly 0.5–1 t, shipped by covered rail wagon, container or truck. PVC resin is generally not classed as dangerous goods."},
-    {"q": "Can carbide-based PVC replace ethylene-based PVC?", "a": "Often yes, if the K-value and bulk density match, but carbide-based resin can differ in whiteness and impurities. Run a trial lot on your own line before switching."}
+    {
+      "q": "What does PVC-S-7059-M mean?",
+      "a": "Under GOST 14332-78 it is suspension PVC with K 70–73, bulk density 0.45–0.55 g/cm³ and residue on sieve No. 0063 of 90–100%. The letter M means processing with plasticisers."
+    },
+    {
+      "q": "What is the K-value of PVC resin?",
+      "a": "A viscosity measure of the resin in solution, determined internationally under ISO 1628-2 in cyclohexanone. In Russian grade codes the first two digits give the lower end of the K-value range."
+    },
+    {
+      "q": "How long can PVC resin be stored?",
+      "a": "Both standards guarantee one year from production. Suspension PVC past that date is checked against GOST 14332-78 before use."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 14332-78 Suspension polyvinyl chloride. Specifications",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/22/gost_14332-78_gosudarstvennyy_standart_soyuza_ssr.html"
+    },
+    {
+      "title": "GOST 14039-78 Emulsion polyvinyl chloride. Specifications",
+      "url": "https://meganorm.ru/Data2/1/4294837/4294837365.htm"
+    },
+    {
+      "title": "ISO 1628-2:2020 Viscosity number and K-value of PVC resins (iTeh preview)",
+      "url": "https://standards.iteh.ai/catalog/standards/iso/205ae251-defe-44d2-9800-2ff08556b7d8/iso-1628-2-2020"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "PVC resin grades by K-value", "columns": ["Resin type", "K-value", "Main uses"], "rows": [
-      {"label": "SG-8, S-5868", "values": ["about 55–60", "Moulding, bottles, rigid film"]},
-      {"label": "SG-5, S-6768", "values": ["about 65–68", "Pipe, profile, siding"]},
-      {"label": "SG-3, S-7059", "values": ["about 70–72", "Cable, flexible film, hoses"]},
-      {"label": "Emulsion (paste)", "values": ["per grade", "Flooring, leatherette, wallpaper"]}
-    ]},
-    {"type": "facts", "title": "Guide figures for suspension PVC", "items": [
-      {"value": "65–68", "label": "K-value for pipe and profile"},
-      {"value": "0.45–0.60", "label": "Bulk density, g/cm³"},
-      {"value": "≤ 0.3–0.4%", "label": "Volatile matter"},
-      {"value": "25 kg", "label": "Standard bag"},
-      {"value": "3904 10", "label": "HS code"}
-    ]},
-    {"type": "steps", "title": "How to buy PVC resin wholesale", "steps": [
-      {"title": "Grade", "text": "K-value and resin type for your product"},
-      {"title": "Sample", "text": "TDS, COA and a trial run on your line"},
-      {"title": "Contract", "text": "Incoterms, packing, quality tolerances"},
-      {"title": "Shipment", "text": "Bags or big bags, wagon or container"},
-      {"title": "Receiving", "text": "Lot check and retention sample"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Suspension PVC under GOST 14332-78",
+      "columns": [
+        "Grade",
+        "K-value",
+        "Use"
+      ],
+      "rows": [
+        {
+          "label": "PVC-S-7059-M",
+          "values": [
+            "70–73",
+            "Cable and medical compound, pipe"
+          ]
+        },
+        {
+          "label": "PVC-S-6346-M",
+          "values": [
+            "63–65",
+            "Linoleum, artificial leather, film"
+          ]
+        },
+        {
+          "label": "PVC-S-6370-Zh",
+          "values": [
+            "63–65",
+            "Rigid products"
+          ]
+        },
+        {
+          "label": "PVC-S-5868-PZh",
+          "values": [
+            "58–60",
+            "Food film and containers"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Emulsion PVC under GOST 14039-78",
+      "columns": [
+        "Grade",
+        "K-value",
+        "Processing"
+      ],
+      "rows": [
+        {
+          "label": "PVC-E-7050-M",
+          "values": [
+            "70–73",
+            "Milling, extrusion, calendering"
+          ]
+        },
+        {
+          "label": "PVC-E-6250-Zh",
+          "values": [
+            "62–65",
+            "Milling, calendering, pressing"
+          ]
+        },
+        {
+          "label": "PVC-EP-6602-S",
+          "values": [
+            "66–69",
+            "Pastes: coating, impregnation, dipping"
+          ]
+        }
+      ]
+    }
   ]
 }

@@ -1,35 +1,101 @@
 {
-  "title": "Trade with the Middle East: shipping to the UAE, Saudi Arabia and Oman",
-  "description": "Trade with the Middle East without surprises: ports and routes, GCC import duty and VAT, SABER and ECAS certification, document legalisation and payment terms.",
-  "keywords": ["trade with the Middle East", "export to UAE", "export to Saudi Arabia", "shipping to Dubai", "GCC import duty", "Middle East logistics"],
-  "body": "Trade with the Middle East is one of the fastest-growing directions for exporters of petroleum products, steel, fertilisers, timber and industrial equipment. The region is not one market: the UAE, Saudi Arabia, Oman and Qatar each have their own rules on certification, tax and paperwork, and one missing stamp can hold a cargo in port for weeks. Here is how logistics, customs and payment work when you ship to the Gulf states.\n\n## Where the cargo goes: countries and ports\n\nMost of the volume goes to the Gulf Cooperation Council (GCC) states: the UAE, Saudi Arabia, Oman, Qatar, Kuwait and Bahrain. They share a common external customs tariff but keep their own VAT, conformity and labelling rules.\n\n- **UAE** — the regional hub. Jebel Ali port in Dubai and the JAFZA free zone are used for storage and re-export to neighbouring countries, East Africa and South Asia.\n- **Saudi Arabia** — the largest market by volume, with Dammam on the Gulf and Jeddah on the Red Sea.\n- **Oman** — Sohar and Salalah ports, a useful alternative to routing through the Strait of Hormuz.\n- **Qatar, Kuwait, Bahrain** — smaller markets, often supplied through UAE hubs.\n\n[[fig:1]]\n\n## Routes and transit times\n\nFrom Russia, cargo to the Middle East moves mostly by sea. A container from St Petersburg usually sails via Gibraltar and the Suez Canal, with transit to Jebel Ali of roughly 25–40 days including transhipment. From Novorossiysk on the Black Sea it is shorter, about 15–25 days. Liquid cargo (diesel, fuel oil, naphtha) goes by tanker, dry bulk (fertilisers, steel, grain) by bulk carrier, and equipment and small lots in containers.\n\nTransit depends heavily on the situation in the Red Sea and the Suez Canal: a diversion around Africa adds 10–20 days, and freight and insurance rise. Build a time buffer into the contract and agree an alternative route with your forwarder.\n\n[[fig:2]]\n\n## GCC import duty, VAT and certification\n\nFor most goods the GCC applies a common import duty of about 5% of the CIF customs value, with exceptions: many foodstuffs are duty-free, while tobacco and some protected goods carry higher rates. Goods are classified under the Harmonized System (HS); the first six digits match the Russian TN VED / EAEU code.\n\nVAT differs by country and can change, so check the rate on the date of import:\n\n| Country | VAT | What to check |\n|---|---|---|\n| UAE | 5% | ECAS/EQM for regulated goods |\n| Saudi Arabia | 15% | certificates via the SABER platform (SASO) |\n| Oman | 5% | rules for the product group |\n| Qatar, Kuwait | no VAT yet | import permits for some groups |\n\nMost industrial goods can enter Saudi Arabia only with a Product Certificate of Conformity (PCoC) and a Shipment Certificate (SC) issued through SABER. In the UAE several product groups need registration under the ECAS or EQM conformity schemes. Labels often have to be duplicated in Arabic.\n\n## Documents and legalisation\n\nThe standard set for Middle East shipments: contract, commercial invoice, packing list, bill of lading, [certificate of origin](/blog/certificate-of-origin), quality certificate or certificate of analysis, and a safety data sheet (SDS) for chemicals. Many countries want the invoice and certificate of origin certified by a chamber of commerce, and for some countries and amounts legalised at a consulate or through the destination country's attestation system. Rules change, so confirm the list with the buyer's customs broker before loading.\n\n> Banks in the UAE and other Gulf states run strict compliance checks on the origin of goods, the vessel, the consignee and the end user. Incomplete documents or mismatches between invoice and bill of lading lead to delayed or returned payments. Prepare documents early and screen counterparties as part of your [sanctions compliance](/blog/sanctions-compliance-trade).\n\n## Payment and currency\n\nThe UAE dirham and the Saudi riyal are pegged to the US dollar, so prices are usually fixed in dollars or in local currency at the peg rate. For first deals and large lots, sellers use a letter of credit or a bank guarantee; with regular partners, a partial prepayment and payment against documents. Mind the working week: the UAE weekend is Saturday–Sunday, while Saudi Arabia and Oman rest on Friday–Saturday. During Ramadan banks, customs and ports work more slowly.\n\n[[fig:3]]\n\n## How to arrange a shipment on the portal\n\nFind buyers and suppliers in the [catalogue](/catalog?q=export+UAE) and compare offers including freight and Incoterms (CFR and CIF to the destination port are the most common in the region). For regular shipments, post a [request for quotation](/rfq) — forwarders and suppliers will propose a price and a route. Paying through an escrow safe deal protects both sides: the seller is paid once shipment or acceptance is confirmed.",
+  "title": "Trade with the Middle East under UAE, Saudi and Iranian Import Rules",
+  "metaTitle": "Export to the UAE and the Gulf: duty base, SABER, Iran FTA",
+  "description": "How to export to the UAE, Saudi Arabia and Iran from Russia: what to agree on the UAE duty base, how SABER clears regulated goods and what the EAEU and Iran FTA changes.",
+  "keywords": [
+    "export to uae",
+    "uae customs duty cif",
+    "saber saudi arabia registration",
+    "eaeu iran free trade agreement",
+    "trade with the middle east"
+  ],
+  "body": "A Russian company that wants to export to UAE-based importers and to the rest of the Middle East does best to split the countries by import rules first. In the UAE the importer pays duty on a value that has to be agreed before the price is quoted, Saudi Arabia clears regulated products only through the SABER platform, and a free trade agreement between the EAEU and Iran has been in force since 15 May 2025. These three conditions decide the delivery rule, the document set and which party answers for getting the cargo admitted.\n\n## Import duty and its base when you export to the UAE\n\nThe duty rate for the HS code, the value it is charged on and the import VAT are confirmed with the importer or a customs broker in the UAE before the offer goes out, because the exporter has no way to change them after shipment. A typical exporter mistake is selling FOB and quoting the importer clearance charges calculated on the FOB amount. If the customs value includes freight and insurance, the difference surfaces only when the goods arrive. So when selling FOB or FCA, the offer states which value the buyer's duty estimate was based on. How charges and risks are split between the parties is shown in the [Incoterms reference](/incoterms).\n\n[[fig:1]]\n\n## Shipping regulated goods to Saudi Arabia through SABER\n\nSince SABER was launched, Saudi customs release only products registered in the system, and the platform replaced the earlier certificate of conformity and pre-shipment inspection. For a regulated product the importer obtains a product certificate of conformity from a certification body approved by SASO. A shipment certificate is then issued to the importer and passed to Saudi customs. For non-regulated goods the importer submits a self-declaration of conformity. SASO states on the SABER site that the platform has been linked with the FASAH customs platform since 1 July 2020, and that the required certificates of conformity and the shipment certificate must be registered in SABER to avoid the shipment being re-exported.\n\nWe recommend agreeing in writing with the importer, before the contract is signed, whether the product is regulated and who registers it in SABER. Without a record in the system the cargo will not be released. The Harmonized System code is worth checking early in the [HS code reference](/hs), because both regulation and the duty rate depend on it.\n\n[[fig:2]]\n\n## The EAEU and Iran free trade agreement\n\nThe full free trade agreement between the EAEU, its member states and Iran entered into force on 15 May 2025. It replaced the interim agreement that had applied since 2019 to a limited list of goods. According to ALTA, it gives mutual preferential access for 90% of tariff lines, and Iran's average import duty on goods from the EAEU falls from 20% to 4.5%.\n\nThe preference applies only to goods whose origin is proven under the agreement's rules. Without such proof there is no reduced rate. Which origin document a given item needs is checked against the agreement text and confirmed with a customs broker, and the general rules on origin certificates are explained in the article on the [certificate of origin](/blog/certificate-of-origin). For Iran sanctions screening comes first. The counterparty and its bank are checked before the contract is signed, not after shipment.\n\n## Documents and payment when you export to the UAE and the Gulf\n\nThe basic set for a sea shipment is the same across the region: a contract with an Incoterms 2020 rule, an invoice, a packing list, a bill of lading and a document of origin. Destination requirements such as SABER come on top. The list is best attached to the contract as a separate schedule, with the responsible party named against each line, and the full list for a cross-border deal is in our [trade documents checklist](/blog/trade-documents-checklist).\n\nOn YMY, payment is made by bank transfer under the contract between the buyer and the supplier, and a letter of credit or deferred payment is agreed between them. Before a first deal with a new buyer from the region, the [counterparty check](/check) shows the company's profile and verification level on YMY, its deal and dispute history, the sanctions-list result and links to official registers. For regular volumes an importer can post a tender or reverse auction and compare offers on equal terms for volume, delivery rule and schedule. Current export offers are listed in the [catalog](/catalog?q=export).",
   "faq": [
-    {"q": "How long does shipping from Russia to Dubai take?", "a": "By sea from Novorossiysk it is usually 15–25 days, from St Petersburg about 25–40 days including transhipment. A diversion around Africa instead of the Suez Canal adds another 10–20 days."},
-    {"q": "What is the import duty in the GCC countries?", "a": "The GCC uses a common tariff: about 5% of the CIF value for most goods, with zero or higher rates for some items. The exact rate depends on the HS code, so check with a customs broker."},
-    {"q": "What is SABER and who needs it?", "a": "SABER is Saudi Arabia's online platform for SASO conformity certificates. Without a product certificate and a shipment certificate most industrial goods will not clear Saudi customs."},
-    {"q": "Why ship goods through a UAE free zone?", "a": "In free zones such as JAFZA goods can be stored without paying duty or VAT and re-exported to neighbouring countries. Duty is paid only when goods enter the UAE domestic market."}
+    {
+      "q": "On what value is UAE import duty calculated?",
+      "a": "Confirm the rate for your HS code and the customs value it applies to with the importer or a UAE customs broker before quoting. When selling FOB or FCA, state in the offer which value the duty estimate assumes."
+    },
+    {
+      "q": "What is SABER and who registers the goods in it?",
+      "a": "SABER is Saudi Arabia's electronic conformity platform, and customs release only products recorded in it. The shipment certificate is issued to the importer, so the contract states which party prepares the SABER documents."
+    },
+    {
+      "q": "What duties does Iran apply to goods from Russia?",
+      "a": "Since 15 May 2025 the EAEU and Iran free trade agreement has been in force: preferences cover 90% of tariff lines, and Iran's average duty on EAEU goods fell from 20% to 4.5%. The rate for a specific code is checked in the agreement text."
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. International Trade Administration: Saudi Arabia, testing, inspection and certification (SABER)",
+      "url": "https://www.trade.gov/saudi-arabia-testing-inspection-and-certification"
+    },
+    {
+      "title": "ALTA: the full EAEU and Iran free trade agreement entered into force (in Russian)",
+      "url": "https://www.alta.ru/ts_news/119082/"
+    },
+    {
+      "title": "SASO: SABER conformity platform (linking with FASAH from 1 July 2020, in Arabic)",
+      "url": "https://saber.sa/"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Gulf states: key differences", "columns": ["", "UAE", "Saudi Arabia", "Oman"], "rows": [
-      {"label": "Main ports", "values": ["Jebel Ali", "Dammam, Jeddah", "Sohar, Salalah"]},
-      {"label": "Import duty", "values": ["usually 5%", "usually 5%", "usually 5%"]},
-      {"label": "VAT", "values": ["5%", "15%", "5%"]},
-      {"label": "Certification", "values": ["ECAS / EQM", "SABER (SASO)", "by product group"]},
-      {"label": "Weekend", "values": ["Sat–Sun", "Fri–Sat", "Fri–Sat"]}
-    ]},
-    {"type": "route", "title": "Sea route St Petersburg — Jebel Ali", "mode": "sea", "points": [
-      {"name": "St Petersburg", "note": "loading, export clearance"},
-      {"name": "Gibraltar", "note": "into the Mediterranean"},
-      {"name": "Suez Canal", "note": "into the Red Sea"},
-      {"name": "Bab el-Mandeb", "note": "into the Gulf of Aden"},
-      {"name": "Jebel Ali", "note": "25–40 days in transit"}
-    ]},
-    {"type": "steps", "title": "Shipping to the Middle East step by step", "steps": [
-      {"title": "HS code and rules", "text": "Duty, VAT, country certification"},
-      {"title": "Certificates", "text": "SABER, ECAS or local permits"},
-      {"title": "Contract and payment", "text": "CFR/CIF, L/C or guarantee"},
-      {"title": "Documents", "text": "Invoice, B/L, origin, legalisation"},
-      {"title": "Shipment and release", "text": "Freight, insurance, port customs"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Import rules in three countries of the region",
+      "columns": [
+        "Country",
+        "Main import condition",
+        "What to put in the contract"
+      ],
+      "rows": [
+        {
+          "label": "UAE",
+          "values": [
+            "Duty rate and value per HS code",
+            "Which value the duty estimate uses"
+          ]
+        },
+        {
+          "label": "Saudi Arabia",
+          "values": [
+            "Release only through SABER",
+            "Who registers product and shipment"
+          ]
+        },
+        {
+          "label": "Iran",
+          "values": [
+            "FTA with EAEU from 15.05.2025",
+            "Proof of origin of the goods"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "A regulated product into Saudi Arabia through SABER",
+      "steps": [
+        {
+          "title": "Registration",
+          "text": "The product is entered in SABER"
+        },
+        {
+          "title": "SASO body",
+          "text": "An approved body assesses conformity"
+        },
+        {
+          "title": "Certificate",
+          "text": "A product certificate of conformity is issued"
+        },
+        {
+          "title": "Shipment",
+          "text": "The importer gets a shipment certificate"
+        },
+        {
+          "title": "Customs",
+          "text": "Release based on SABER data"
+        }
+      ]
+    }
   ]
 }

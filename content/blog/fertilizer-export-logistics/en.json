@@ -1,35 +1,108 @@
 {
-  "title": "Fertilizer Export Logistics: From Plant to Discharge Port",
-  "description": "Fertilizer export logistics explained: rail to port, bulk vs big bags vs containers, terminal handling, caking risk, export documents and FOB/CFR terms.",
-  "keywords": ["fertilizer export logistics", "fertilizer shipping", "bulk fertilizer transport", "fertilizer port terminal", "fertilizer export documents", "big bag fertilizer shipping"],
-  "body": "Fertilizer export logistics decides whether a deal makes money: the product is cheap per tonne but moves in large lots, so every extra day of rail car or vessel waiting time eats into the margin. Between the plant and the buyer the cargo changes transport mode two or three times, and each hand-over carries risks — caking, weight shortages, demurrage. Here is how fertilizer exports from Russia and the CIS are usually organised and where exporters most often lose money.\n\n## The fertilizer export route: plant, rail car, port, vessel\n\nA typical seaborne chain looks like this: the plant loads covered hopper cars built for mineral fertilizers (usually 60–70 t per car), the train runs to the port station, the terminal unloads the cars into a closed warehouse, builds up the ship lot and loads it onto a bulk carrier. The main Russian outlets are the Baltic ports (St Petersburg, Ust-Luga), the Black Sea and Sea of Azov, and the Far East. To CIS countries, China and Central Asia fertilizers often go all the way by rail under an SMGS consignment note, with no sea leg.\n\n[[fig:1]]\n\nThe bottlenecks are rail car arrivals at the port and terminal storage capacity. If cars arrive faster than the terminal can unload them, car hire and idle charges pile up; if slower, the vessel waits at berth for cargo.\n\n## Bulk, big bags or containers\n\nThe packing choice drives both the route and the handling cost:\n\n- **bulk** — the cheapest option for lots of several thousand tonnes; needs a dedicated terminal and dry holds;\n- **big bags (FIBCs) of 500–1,000 kg** — for buyers without bulk storage, river-sea and coastal vessels, ports without bulk terminals;\n- **25–50 kg bags** — retail markets in Africa and Asia, manual discharge;\n- **20 ft containers** — small lots and long-haul destinations, typically 24–27 t per box depending on carrier and road weight limits.\n\n[[fig:2]]\n\nFor chartering, laytime and demurrage on the sea leg, see our guide to [dry bulk shipping](/blog/bulk-cargo-shipping).\n\n## Cargo properties: caking, moisture, hazard classes\n\nMost fertilizers are hygroscopic: urea, ammonium nitrate and NPK absorb moisture and cake into a solid mass if loaded in rain or into wet holds. Charter parties and sales contracts therefore include rain clauses that stop loading, a hold cleanliness and dryness certificate, and ventilation requirements on long voyages. Under the IMSBC Code urea and potassium chloride are Group C — not hazardous, but with moisture-related requirements. Ammonium nitrate and AN-based fertilizers can be Class 5.1 dangerous goods (UN 2067): they need terminal approvals, special stowage rules and extra documents — see our article on [ammonium nitrate](/blog/ammonium-nitrate).\n\n> Never accept loading without a hold inspection by an independent surveyor. Residues of coal or grain from the previous voyage are a common cause of buyer quality claims.\n\n## Fertilizer export documents\n\nFor each ship lot the exporter prepares a set of papers:\n\n| Document | Issued by |\n|---|---|\n| Contract, commercial invoice, packing list | Exporter |\n| Certificate of quality (analysis) | Producer |\n| Export customs declaration | Customs broker |\n| Certificate of origin | Chamber of Commerce |\n| Bill of lading, cargo manifest | Carrier / agent |\n| Surveyor's weight and quality report | Independent inspection |\n\nThe declaration uses HS headings 3102 (nitrogen), 3103 (phosphate), 3104 (potash) and 3105 (compound NPK fertilizers). Some importing countries require the fertilizer to be registered or the buyer to hold an import permit. The Russian government periodically sets export quotas for certain fertilizers, so check the current regime and the 0% export VAT treatment with your customs broker.\n\n## Delivery terms and risk allocation\n\nFertilizers are most often sold FOB load port or CFR discharge port (Incoterms 2020); by rail, DAP border station or FCA departure station. Under FOB the seller handles inland delivery and loading while the buyer charters the vessel, so the key contract terms are the laycan (vessel arrival window) and the loading rate in tonnes per day. Quantity is usually set by draft survey, with a tolerance of about ±5–10% at seller's or owner's option.\n\n[[fig:3]]\n\n## How to arrange fertilizer exports on the portal\n\nOn the portal you can find producers and traders in the [fertilizer catalog](/catalog?q=fertilizer+export), compare FOB and CFR offers and calculate delivery to the discharge port. If you need port handling, freight or regular rail shipments, post a [logistics tender](/rfq): terminals, forwarders and shipowners will quote, and the cargo can be paid through a safe deal backed by a letter of credit or escrow.",
+  "title": "Fertilizer export logistics from the rail wagon to the ship's hold",
+  "metaTitle": "Fertilizer export by rail and sea under GOST and IMSBC rules",
+  "description": "How Russian ammonium nitrate and potash reach the ship: wagons and packing under GOST, IMSBC schedules and groups, temperature control at loading, marking and the shipper's documents.",
+  "keywords": [
+    "fertilizer export",
+    "fertilizer export logistics",
+    "imsbc ammonium nitrate based fertilizer",
+    "potash shipping by rail",
+    "fertilizer cargo marking"
+  ],
+  "body": "Fertilizer export logistics differs from domestic haulage because sea carriage rules sit on top of the product standard. Ammonium nitrate based fertilizers in bulk are loaded under the schedules of the IMSBC Code, and the shipper's marking and documents must match what the vessel will check. Properties and grades of potassium chloride are covered separately in the article on [potash fertilizer](/blog/potash-fertilizer); here the lot is followed from wagon to hold.\n\n## Rail delivery of fertilizers to the export port under GOST\n\nUnder GOST 2-2013, ammonium nitrate may be carried by any mode of transport except air, and bags and flexible bulk containers travel by rail in covered wagons. Grade B is allowed in open gondola wagons in flexible containers, while bulk grades A and B travel in hopper wagons. For export by rail the standard refers to the contract and to international rules. Potassium chloride follows a different standard, GOST 4568-95. In bulk it travels in self-discharging wagons, and its bags are made into unit loads, which in a covered wagon are stacked two rows across and two tiers high.\n\nAt a warehouse near the port, shelf life matters for potash. GOST 4568-95 guarantees 6 months of storage. The period runs from the date of manufacture, so the remainder is checked before loading if the lot waits for a ship. For mixed rail and water carriage GOST 4568-95 requires MK-L, MKO-S or MKR-1.0 S containers and allows the single-use MKR-1.0 M only from April to October inclusive. Carrying the summer packing pattern over to a winter shipment on such a route is a typical exporter's mistake.\n\n## IMSBC group of a fertilizer for sea export\n\nThe IMSBC Code has three schedules for bulk ammonium nitrate based fertilizers: UN 2067, UN 2071 and non-hazardous. As Indian Register of Shipping Technical Circular No. 076/2018 recalls, schedules UN 2067 and UN 2071 belong to Group B, cargoes with a chemical hazard that could give rise to a dangerous situation on a ship. The non-hazardous product is in Group C. Such cargo neither liquefies nor has a chemical hazard.\n\nThe circular was issued after an INTERCARGO report on an incident with a cargo declared as non-hazardous. Where there is doubt it advises a precautionary approach, loading under Group B conditions until the shipper confirms otherwise. We recommend settling the schedule early, before the vessel is nominated. An exporter that declares Group C without the manufacturer's documents risks the ship demanding Group B carriage, which pushes the loading schedule back.\n\n[[fig:1]]\n\n## Port loading and cargo temperature control\n\nUnder GOST 2-2013 the temperature of ammonium nitrate before bagging must not exceed 50 °C. Packed product goes by water in closed-deck vessels, or on deck if the stack is stowed, secured and fully covered. For bulk potash GOST 4568-95 describes only river transport, without transshipment en route and in holds with closed hatches, and the sea leg follows the IMSBC rules discussed in the article on [bulk cargo shipping](/blog/bulk-cargo-shipping). Circular No. 076/2018 recommends checking whether cargo temperature is measured and recorded regularly. It also points to the hold's electrical equipment. Lights and other devices there must be intrinsically safe and match the list in the ship's Document of Compliance.\n\nHeating of the cargo calls for a separate written plan. When ammonium nitrate based cargo heats strongly, a CO2 fire-extinguishing system does not work, as the same circular notes with reference to the IMSBC emergency procedures. Large volumes of water and maximum ventilation are needed, hot work is restricted and bunkering is not allowed under IMSBC requirements. That is why the terminal and the ship agree in writing, in advance, on the loading sequence and on what to do if the cargo heats up.\n\n[[fig:2]]\n\n## Marking and documents for a fertilizer export lot\n\nTransport marking of ammonium nitrate under GOST 2-2013 follows GOST 14192 with the handling marks Keep away from sunlight and Keep dry. It includes hazard class 5.1, classification code 5113 and UN number 1942, and on the railway emergency card No. 509 applies. The standard requires a GOST 19433 hazard label on every package. It also notes that international dangerous goods rules provide for the inscription OVER PACK on overpacks, which shows that all packages inside are marked.\n\nFor bulk cargo, Circular No. 076/2018 suggests the crew check whether the description in the shipper's or manufacturer's papers matches the IMSBC schedule and, if necessary, ask for cargo test results. The export contract therefore states the product standard and grade, the IMSBC schedule with its group and the party that hands test results to the vessel. The commercial set (contract, invoice, packing list, bill of lading, origin document) is the same as for any cross-border deal. Offers from producers and traders are in the [portal catalog](/catalog?q=fertilizers), and payment is made by bank transfer under the contract with the supplier, with a letter of credit or deferred payment agreed with that supplier.",
   "faq": [
-    {"q": "Which port is best for fertilizer exports?", "a": "Choose by sales destination and the availability of a dedicated terminal: the Baltic for Europe, Latin America and Africa; the Black Sea and Azov for the Mediterranean, Middle East and India; the Far East for Asia. Compare the full cost: rail to port plus handling and freight."},
-    {"q": "Is bulk or big bag shipping cheaper?", "a": "Bulk is cheaper per tonne for lots of several thousand tonnes when both ports have bulk terminals. Big bags cost more but suit small lots, river-sea vessels and buyers without bulk storage."},
-    {"q": "Do mineral fertilizers need a phytosanitary certificate?", "a": "Usually not for mineral fertilizers, but rules vary by destination country. Agree the full document list with the buyer before signing the contract."},
-    {"q": "How do you prevent fertilizer caking in transit?", "a": "Load only into clean, dry holds, stop loading in rain, check product moisture on the quality certificate and agree anti-caking conditioning with the producer."}
+    {
+      "q": "Which IMSBC group applies to ammonium nitrate based fertilizers?",
+      "a": "Schedules UN 2067 and UN 2071 belong to Group B, cargoes with a chemical hazard. The non-hazardous ammonium nitrate based fertilizer is in Group C; where in doubt, IRClass Circular No. 076/2018 advises loading under Group B conditions."
+    },
+    {
+      "q": "What marking does a bagged export lot of ammonium nitrate need?",
+      "a": "Under GOST 2-2013 every package carries a hazard label with class 5.1, classification code 5113 and UN number 1942. Overpacks are marked OVER PACK under international dangerous goods rules."
+    },
+    {
+      "q": "Can potash be shipped in MKR-1.0 M bags in winter?",
+      "a": "Not by combined rail and water transport: GOST 4568-95 allows the single-use MKR-1.0 M container only from April to October inclusive, and in winter MK-L, MKO-S or MKR-1.0 S are used."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 2-2013 Ammonium nitrate. Specifications, with amendments No. 1 and 2 (in Russian)",
+      "url": "https://meganorm.ru/Data/560/56059.pdf"
+    },
+    {
+      "title": "GOST 4568-95 Potassium chloride. Specifications (in Russian)",
+      "url": "https://meganorm.ru/Data2/1/4294823/4294823808.htm"
+    },
+    {
+      "title": "Indian Register of Shipping, Technical Circular No. 076/2018: Carriage of Ammonium Nitrate Based Fertilizer",
+      "url": "https://www.irclass.org/media/3858/technical-circular-no76.pdf"
+    }
   ],
   "figures": [
-    {"type": "route", "title": "Seaborne fertilizer export route", "mode": "sea", "points": [
-      {"name": "Plant", "note": "Loading into hopper cars"},
-      {"name": "Port station", "note": "Car arrival and unloading"},
-      {"name": "Terminal", "note": "Closed storage, ship lot"},
-      {"name": "Bulk carrier", "note": "Loading, draft survey"},
-      {"name": "Discharge port", "note": "Discharge, buyer acceptance"}
-    ]},
-    {"type": "compare", "title": "Bulk, big bags or containers", "columns": ["", "Bulk", "Big bags", "20' container"], "rows": [
-      {"label": "Typical lot", "values": ["5–60k t", "1–10k t", "25–500 t"]},
-      {"label": "Handling per tonne", "values": ["Low", "Medium", "High"]},
-      {"label": "Caking risk", "values": ["High", "Medium", "Low"]},
-      {"label": "Terminal needed", "values": ["Dedicated bulk", "General cargo", "Container"]},
-      {"label": "Best for", "values": ["Large importers", "Distributors", "Small wholesale"]}
-    ]},
-    {"type": "steps", "title": "How an export shipment runs", "steps": [
-      {"title": "Contract and terms", "text": "FOB or CFR, laycan, loading rate"},
-      {"title": "Rail dispatch", "text": "Car plan matched to the vessel window"},
-      {"title": "Port build-up", "text": "Terminal storage, quality control"},
-      {"title": "Loading and survey", "text": "Hold inspection, draft survey, samples"},
-      {"title": "Documents and payment", "text": "B/L, certificates, letter of credit"}
-    ]}
+    {
+      "type": "compare",
+      "title": "IMSBC schedules for ammonium nitrate based fertilizers",
+      "columns": [
+        "Schedule",
+        "Group",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "label": "UN 2067",
+          "values": [
+            "B",
+            "Chemical hazard on board"
+          ]
+        },
+        {
+          "label": "UN 2071",
+          "values": [
+            "B",
+            "Chemical hazard on board"
+          ]
+        },
+        {
+          "label": "Non-hazardous",
+          "values": [
+            "C",
+            "Does not liquefy, no chemical hazard"
+          ]
+        },
+        {
+          "label": "When in doubt",
+          "values": [
+            "B",
+            "Until the shipper confirms otherwise"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "An export fertilizer lot from wagon to hold",
+      "steps": [
+        {
+          "title": "Wagon",
+          "text": "Wagon type and packing under the product GOST"
+        },
+        {
+          "title": "Port warehouse",
+          "text": "Shelf life and packing checked"
+        },
+        {
+          "title": "IMSBC schedule",
+          "text": "Group B or C before vessel nomination"
+        },
+        {
+          "title": "Loading",
+          "text": "Temperature records, closed holds"
+        },
+        {
+          "title": "Documents",
+          "text": "Marking, cargo description, test results"
+        }
+      ]
+    }
   ]
 }

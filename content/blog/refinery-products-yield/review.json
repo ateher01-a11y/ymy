@@ -10,8 +10,8 @@
       "notes": "Lint ok, Адвего 61,9/3,46 (выше цели 60%, в пределах 65%). Подтверждено: Интерфакс 25.01.2024 (274,9; 88; 43,8 млн т), pnp.ru 03.10.2024 (84→89% к 2036, колонка Новака), EIA таблица 2023 (19,57…0,71 галлона, прирост 6,3%, PSM март 2024), EIA FAQ (выход меняется от месяца к месяцу), тяжёлая нефть требует более дорогой переработки. Доли 32/16% и 47/30% пересчитаны верно."
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Confirmed: Interfax (274.9 / 43.8 / 88 Mt in 2023), pnp.ru (Novak, 84% -> 89% by 2036, 03.10.2024), EIA inputs/outputs table (19.57/12.47/4.41/2.06/1.68/1.55/0.84/0.71 gal, gain 2.65, ~6.3%, PSM March 2024 preliminary), EIA FAQ (yields vary month to month). The EIA process-page claims (three stages, heavy crude costlier) were not opened this run but are general."
     },
     "de": {
       "verdict": "fail",

@@ -1,36 +1,136 @@
 {
-  "title": "Synthetic Rubber Trade: Grades, Specs and Buying in Bulk",
-  "description": "A buyer's guide to the synthetic rubber trade: SBR, BR, IR, IIR, NBR and EPDM grades, what to check in the CoA, packing and storage, and HS heading 4002.",
-  "keywords": ["synthetic rubber trade", "synthetic rubber suppliers", "SBR 1502 bulk", "butadiene rubber BR", "NBR rubber wholesale", "EPDM rubber supplier", "HS code 4002"],
-  "body": "The synthetic rubber trade supplies the raw material for tyres, mechanical rubber goods, seals, hoses, footwear and cable insulation. Buyers are tyre plants, rubber goods factories, compounders and traders shipping product from Russia and Asia to Turkey, India, China and the Middle East. A wrong grade or an off-spec lot is expensive: rubber that does not fit the recipe has to be reworked at a loss or sent back. Here is how to choose the polymer type, what to check in the specification and how to organise a shipment.\n\n## Main types of synthetic rubber\n\nThe market is built around a few large families. Each has its own properties and its own HS subheading under heading 4002:\n\n- **SBR (styrene-butadiene)** — the volume grade for treads and rubber goods. Emulsion SBR 1500/1502 (Russian SKS-30 ARK), oil-extended SBR 1712 and solution SBR (SSBR) for low rolling resistance tyres.\n- **BR (polybutadiene, Russian SKD)** — abrasion resistance and resilience for sidewalls and treads; neodymium BR (Nd-BR) trades at a premium.\n- **IR (polyisoprene, Russian SKI-3)** — the closest substitute for natural rubber.\n- **IIR and halobutyl (BIIR, CIIR)** — low gas permeability for tyre inner liners, stoppers and membranes.\n- **NBR (nitrile, Russian BNKS)** — oil and fuel resistance; the number in BNKS-18/28/40 is the approximate acrylonitrile content in percent.\n- **EPDM (Russian SKEPT)** — ozone and weather resistance for profiles, roofing and hoses.\n\nNatural rubber falls under heading 4001 and compounded rubber under 4005, so keep them apart in the contract and the customs declaration.\n\n[[fig:1]]\n\n## Specification: what to check in the certificate of analysis\n\nA grade name is just a label. The compounder needs the values of the actual lot, and they must match the producer's specification (Russian GOST or TU) and your recipe:\n\n| Property | Method | Why it matters |\n|---|---|---|\n| Mooney viscosity ML 1+4 at 100 °C | ISO 289-1, ASTM D1646 | Processability, mixing cycle |\n| Volatile matter | ISO 248 | Moisture and residual monomer |\n| Ash | ISO 247 | Purity and fillers |\n| Bound styrene or acrylonitrile | Producer's method | Confirms the grade |\n| Cure characteristics | ISO 6502, ISO 3417 | Cure rate and state of cure |\n\nMost commodity grades sit at roughly 40–60 Mooney units, but the tolerance band is set by the producer. Ask for a CoA for every lot, with the lot number printed on the bale wrap or crate, in English for export deals.\n\n> Do not accept a generic certificate for the grade. The lot number on the CoA must match the bale marking, otherwise you have nothing to show the supplier in a quality claim.\n\n## Packing, storage and transport\n\nSynthetic rubber usually ships in bales of 25–35 kg wrapped in polyethylene film. Bales go into wooden or metal crates or onto pallets of about 1–1.3 t. Rubber shows cold flow under load, so never stack crates higher than the producer allows. A 20 ft container typically takes about 16–20 t, depending on the packing.\n\nStore it in a dry warehouse away from direct sunlight and heaters. The guaranteed shelf life is typically 1–2 years and is stated by the producer. Polyisoprene and chloroprene rubber may crystallise in the cold and need warming before processing. Baled rubber is generally not classed as dangerous goods, but confirm this in the safety data sheet (SDS).\n\n[[fig:2]]\n\n## Price and contract terms\n\nSynthetic rubber prices follow monomer costs (butadiene, styrene), plant run rates and tyre demand, so long-term contracts often link the price to an index or reset it monthly. Fix in the contract:\n\n1. the exact grade and producer, with equivalents allowed only by written approval;\n2. tolerances on key properties and the umpire testing procedure;\n3. the Incoterms 2020 rule (FCA, CPT, CIF, DAP) and packing type;\n4. minimum remaining shelf life at shipment, for example two thirds of the guaranteed period;\n5. the HS code — confirm the right 4002 subheading with your customs broker, see the [HS code lookup](/hs).\n\nRubber is always compounded with fillers, so it makes sense to plan purchases together with [carbon black](/blog/carbon-black).\n\n[[fig:3]]\n\n## How to buy synthetic rubber on the portal\n\nFind producers and traders in the [synthetic rubber catalog](/catalog?q=synthetic+rubber), compare delivered prices to your plant and request the lot CoA before payment. For regular volumes or several grades at once, post a [tender](/rfq): suppliers send their offers and a reverse auction pushes the price down. Payment can run through an escrow deal, so the seller is paid only after acceptance and quality confirmation.",
+  "title": "Types of Synthetic Rubber and Their Codes in HS Heading 4002",
+  "metaTitle": "Synthetic rubber types by HS code: SBR, BR, NBR, EPDM",
+  "description": "How HS heading 4002 sorts synthetic elastomers by chemical type and form, where oil-extended grades and SBS belong and what a buyer should state in the supply contract.",
+  "keywords": [
+    "synthetic rubber",
+    "types of synthetic rubber",
+    "sbr rubber",
+    "HS code 4002",
+    "synthetic rubber specification"
+  ],
+  "body": "The types of synthetic rubber in trade are easiest to tell apart by HS heading 4002, which sorts them by chemical type and, within a type, by form: latex or other forms such as bales, crumb and sheet. The first six digits are the same in every country that uses the Harmonized System, while the ten-digit codes quoted here belong to the EAEU tariff used by Russian exporters. The type abbreviation (SBR, BR, IIR, CR, NBR, IR, EPDM) reads the same to the producer, the customs broker and the buyer abroad, so a specification starts with it.\n\n## SBR rubber and butadiene rubber BR\n\nSBR and carboxylated XSBR share one group of subheadings. Latex falls under 4002.11 and other forms under 4002.19. Inside 4002.19 the EAEU tariff splits the code further at ten digits, so the broker needs the polymerisation route and the form of the rubber to pick the line. Butadiene BR has its own subheading, 4002.20, with no split between latex and other forms.\n\nThe EAEU explanatory notes keep oil-extended grades with up to 50% oil in heading 4002. A product compounded before or after coagulation with substances that Note 5(A) to Chapter 40 does not allow moves to heading 4005 or 4006 as a compounded mix.\n\n[[fig:1]]\n\n## Butyl IIR and halobutyl CIIR and BIIR\n\nIsobutene-isoprene polymer, or butyl (IIR), is classified in 4002.31. The halogenated versions, chlorobutyl (CIIR) and bromobutyl (BIIR), go to 4002.39. The family is one, but the codes differ, so a contract that just says \"butyl\" leaves the broker guessing.\n\n## Chloroprene, nitrile and isoprene types of synthetic rubber\n\nChloroprene (chlorobutadiene) CR splits into latex, 4002.41, and other forms, 4002.49. Nitrile NBR follows the same pattern, with latex in 4002.51 and other forms in 4002.59. Isoprene IR sits in 4002.60, and ethylene-propylene-non-conjugated diene EPDM in 4002.70.\n\nThe explanatory notes place carboxylated nitrile XNBR, isoprene-acrylonitrile NIR and factice derived from oils in EAEU subheading 4002 99 900 0. Mixtures of unsaturated synthetic elastomers with saturated polymers, such as NBR blended with PVC, also stay in heading 4002.\n\n## What counts as synthetic rubber under the HS\n\nNote 4 to Chapter 40 limits the term to unsaturated substances that pass tests for vulcanisation, elongation and recovery. A pure sample is tested. Pigments other than those added for identification, plasticisers, fillers and organic solvents are not allowed in it. Thioplastics (TM), made by reacting aliphatic dihalides with sodium polysulphide, are included without these tests and are valued for solvent resistance.\n\nElastomers that fail the Note 4 criteria usually go to Chapter 39. A typical importer's mistake is to write a single word, \"thermoplastic elastomer\", in the specification without the chemistry. Styrene-butadiene-styrene block copolymer (SBS) made by solution polymerisation, as pellets, crumb or powder, has its own EAEU code, 4002 19 200 0, while a thermoplastic elastomer of other chemistry that fails Note 4 is classified in Chapter 39, and no broker can tell which from a trade name. We advise stating in the contract the type abbreviation, the form (latex, bales, crumb) and the oil content, because the ten-digit code depends on them.\n\n[[fig:2]]\n\n## Writing the contract specification for a lot\n\nBesides type and form, the supply contract fixes the producer's grade and requires a quality certificate for each lot. The [HS code reference](/hs) helps check the code, and the final classification decision is best agreed with your customs broker.\n\nOffers from producers and traders are in the [catalog of elastomers](/catalog?q=synthetic+rubber). The filler that goes into the same compounds is covered in the article on [carbon black grades](/blog/carbon-black), and a regular volume can be put out as a [tender](/rfq) with the type, form and grade.",
   "faq": [
-    {"q": "What is the difference between SBR 1500 and SBR 1502?", "a": "Both are cold emulsion SBR with about 23% bound styrene. SBR 1502 uses a non-staining antioxidant and suits light-coloured goods, while SBR 1500 is mainly used in black compounds such as treads."},
-    {"q": "What HS code applies to synthetic rubber?", "a": "Synthetic rubber is classified under heading 4002, with subheadings by type: SBR, BR, IIR, NBR, IR, EPDM and others. Confirm the exact code with your customs broker using the CoA and product composition."},
-    {"q": "How long can synthetic rubber be stored?", "a": "Producers typically guarantee properties for 1–2 years in a cool, dry warehouse out of direct sunlight. The period is stated on the certificate, so check it before shipment."},
-    {"q": "What is the usual minimum order?", "a": "Producers mostly sell by the container or truckload, about 16–20 t. Smaller lots of a few crates are easier to buy from traders and distributors with local stock."}
+    {
+      "q": "What is the HS code for butadiene rubber?",
+      "a": "Butadiene rubber BR is classified in subheading 4002.20, in the EAEU tariff 4002 20 000 0. Latex and solid forms are not split."
+    },
+    {
+      "q": "Does oil-extended rubber stay in heading 4002?",
+      "a": "Yes. The EAEU explanatory notes list oil-extended grades with up to 50% oil among the products of heading 4002."
+    },
+    {
+      "q": "Where does halogenated butyl go?",
+      "a": "Chlorobutyl CIIR and bromobutyl BIIR go to 4002.39, plain butyl IIR to 4002.31."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Explanatory notes to the EAEU tariff, heading 4002 (TKS.RU)",
+      "url": "https://www.tks.ru/db/tnved/c4002"
+    },
+    {
+      "title": "EAEU tariff, heading 4002, subheading codes (IFCG)",
+      "url": "https://www.ifcg.ru/kb/tnved/4002/"
+    },
+    {
+      "title": "EAEU tariff code 4002 19 200 0: styrene-butadiene-styrene block copolymer (IFCG)",
+      "url": "https://www.ifcg.ru/kb/tnved/4002192000/"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Main types of synthetic rubber", "columns": ["Type", "Russian grade", "Main use"], "rows": [
-      {"label": "SBR", "values": ["SKS-30 ARK, DSSK", "Tyre treads, rubber goods"]},
-      {"label": "BR", "values": ["SKD, SKD-N", "Tyres, impact plastics"]},
-      {"label": "IR", "values": ["SKI-3", "Natural rubber substitute"]},
-      {"label": "IIR / BIIR", "values": ["BK, BBK", "Inner liners, stoppers"]},
-      {"label": "NBR", "values": ["BNKS-18/28/40", "Oil-resistant seals, hoses"]},
-      {"label": "EPDM", "values": ["SKEPT", "Profiles, roofing, hoses"]}
-    ]},
-    {"type": "facts", "title": "Synthetic rubber: typical shipping data", "items": [
-      {"value": "25–35 kg", "label": "Bale weight"},
-      {"value": "1–1.3 t", "label": "Crate or pallet"},
-      {"value": "16–20 t", "label": "Per 20 ft container"},
-      {"value": "1–2 years", "label": "Guaranteed shelf life"},
-      {"value": "4002", "label": "HS heading"}
-    ]},
-    {"type": "steps", "title": "How to buy synthetic rubber", "steps": [
-      {"title": "Grade and recipe", "text": "Type, grade and approved equivalents from R&D"},
-      {"title": "Lot CoA", "text": "Mooney, volatiles, ash, lot number"},
-      {"title": "Trial mix", "text": "Test a new grade in your own recipe"},
-      {"title": "Contract", "text": "Tolerances, Incoterms, packing, shelf life"},
-      {"title": "Acceptance", "text": "Check bale marking, keep an umpire sample"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Synthetic rubber in HS heading 4002",
+      "columns": [
+        "Type",
+        "Latex",
+        "Other forms"
+      ],
+      "rows": [
+        {
+          "label": "SBR, XSBR",
+          "values": [
+            "4002 11",
+            "4002 19"
+          ]
+        },
+        {
+          "label": "BR",
+          "values": [
+            "4002 20",
+            "4002 20"
+          ]
+        },
+        {
+          "label": "IIR / CIIR, BIIR",
+          "values": [
+            "4002 31 / 4002 39",
+            "4002 31 / 4002 39"
+          ]
+        },
+        {
+          "label": "CR",
+          "values": [
+            "4002 41",
+            "4002 49"
+          ]
+        },
+        {
+          "label": "NBR",
+          "values": [
+            "4002 51",
+            "4002 59"
+          ]
+        },
+        {
+          "label": "IR",
+          "values": [
+            "4002 60",
+            "4002 60"
+          ]
+        },
+        {
+          "label": "EPDM",
+          "values": [
+            "4002 70",
+            "4002 70"
+          ]
+        },
+        {
+          "label": "Other",
+          "values": [
+            "4002 91",
+            "4002 99"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "What to write in the specification",
+      "steps": [
+        {
+          "title": "Type",
+          "text": "Abbreviation: SBR, BR, NBR, EPDM and so on"
+        },
+        {
+          "title": "Form",
+          "text": "Latex, bales, crumb or sheet"
+        },
+        {
+          "title": "Oil",
+          "text": "Oil content of oil-extended grades"
+        },
+        {
+          "title": "Grade",
+          "text": "Producer's grade and certificate per lot"
+        },
+        {
+          "title": "Code",
+          "text": "Ten-digit code agreed with the broker"
+        }
+      ]
+    }
   ]
 }

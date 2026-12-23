@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Confirmed: GOST 5953-2020 (Amendment 1 from 01.05.2023, drum 1000x1000 mm, 50±0.5 kg, 25±1 rpm, 100/500 rev, Annex DA 300 kg, classes, 5% moisture) and GOST R 54250-2023 (200 g, 19.0-22.4 mm, 1100 °C, CO2 120 min, 600 rev at 20 rpm, 10.0 mm)."
     },
     "es": {
       "verdict": "fail",

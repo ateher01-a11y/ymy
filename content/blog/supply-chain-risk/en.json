@@ -1,35 +1,106 @@
 {
-  "title": "Supply Chain Risk Management for Wholesale Buyers: A Practical Guide",
-  "description": "Supply chain risk management for B2B buyers and traders: risk map, likelihood × impact matrix, dual sourcing, safety stock, contract clauses, Incoterms and insurance.",
-  "keywords": ["supply chain risk management", "supply chain risk", "supplier risk management", "supply disruption", "dual sourcing", "safety stock", "procurement risk assessment"],
-  "body": "Supply chain risk management means finding, assessing and reducing everything that can break a delivery between the producer and your warehouse: a supplier that goes bankrupt or acts in bad faith, an off-spec batch, a delayed vessel or railcar, a freight spike, a currency swing or new customs rules. For a wholesale buyer, one failed shipment of fuel or metal often costs more than a full year of price savings. This guide shows how to build a simple system: map the risks, score them and choose the measures that actually pay off.\n\n## Types of supply chain risk\n\nIt is easier to sort risks by link in the chain than by how frightening they sound:\n\n- **supplier** — weak finances, short delivery, missed deadlines, fraud, dependence on a single plant or raw material;\n- **quality** — failure to meet GOST, EN, ASTM or the contract specification, mixed grades, a substituted batch;\n- **logistics** — shortage of railcars and vessels, port congestion, weather, cargo damage or loss, demurrage;\n- **financial** — currency risk, payment terms, payments delayed or blocked by a correspondent bank;\n- **regulatory** — changes in duties, export quotas, certification and labelling rules, restrictions on certain goods and countries;\n- **internal** — poor demand planning, a weak contract, no backup plan.\n\nA cross-border shipment has even more links: freight forwarder, transshipment, customs in the export and import country, banks. Each is a separate point of failure.\n\n[[fig:1]]\n\n## How to assess supply chain risk: likelihood × impact\n\nThe methodological basis is ISO 31000 (adopted in Russia as GOST R ISO 31000); ISO 28000 covers security management in the supply chain and ISO 22301 business continuity. In practice, a wholesale company needs only a simple table:\n\n1. List 10–20 critical purchase items — the ones without which your plant, fleet or customer contract stops.\n2. For each item, list the risks by link from the list above.\n3. Score likelihood and impact from 1 to 5; measure impact in money and days of downtime.\n4. Multiply the scores: 15–25 is the red zone (act now), 8–12 is amber (plan and monitor), up to 6 is green (accept the risk).\n5. Give every red risk an owner and a review date — usually quarterly.\n\n[[fig:3]]\n\n## Mitigation measures that actually work\n\n| Risk | Mitigation | Cost of the measure |\n|---|---|---|\n| Single supplier | Second qualified supplier with a 20–30% share | Slightly higher price, audit costs |\n| Late delivery | Safety stock, buffer in the schedule | Cash tied up in stock, storage |\n| Dishonest seller | Counterparty check, escrow or letter of credit | Bank or platform fee |\n| Cargo damage or loss | Cargo insurance, independent surveyor | 0.1–0.5% of cargo value, inspection fee |\n| Exchange rate | Price in your currency, currency clause, hedging | Premium or discount to the price |\n| Logistics bottleneck | Alternative route and port | Planning time, sometimes higher freight |\n\nStart dual sourcing in the red zone: the backup source must pass the same checks as the main one — see our guide to a [factory supplier audit](/blog/supplier-audit-factory) and the [counterparty check](/check). Size safety stock from lead time and its variability: if a railcar usually takes 10 days but sometimes 25, you need about 15 days of consumption in stock even when demand is stable.\n\n> A risk does not disappear because the contract shifts it to the supplier. If the seller has no cash or assets, the penalty stays on paper — so always combine contract clauses with a counterparty check and secured payment.\n\n[[fig:2]]\n\n## Contracts and Incoterms as risk management tools\n\nMany risks are allocated when the contract is signed. The [Incoterms 2020](/incoterms) rule defines where the risk of loss passes to the buyer: under FCA and FOB, on handover to the carrier or loading on board at the port of shipment; under DAP and DDP, at your site. The earlier the risk passes, the more insurance and transport control matter. Put into the contract:\n\n- quantity tolerances, acceptance procedure, an arbitration sample or independent inspector;\n- penalties for delay and short delivery, the right to buy a replacement at the supplier's cost;\n- a force majeure clause with a clear list of events and a notice period;\n- a currency clause, governing law and the place of dispute resolution.\n\nFor regular purchases, fix these terms in a [long-term supply contract](/blog/long-term-supply-contracts), and cover loss risks with [cargo insurance](/blog/cargo-insurance) and a safe deal. Always have the legal wording reviewed by a lawyer.\n\n## Monitoring: catching early warning signs\n\nRisk management only works if you review it. Early signals: the supplier asks for a larger prepayment, changes its bank or legal entity, keeps moving shipments to \"next week\", or its quality certificates start to differ from the contract. Track freight rates, port congestion and customs changes, and keep a list of alternative routes. Once a year, run a drill: what do we do if the main supplier stops for a month?\n\n## Reducing supply risk on YMY\n\nOn the portal you can line up several sources for one item: find suppliers in the [catalog](/catalog?q=petroleum+products+suppliers), check each one with the counterparty check and compare delivered prices to your city. For regular volumes, post a [tender](/rfq) — several competing suppliers give you both a price and a ready backup. Pay through escrow so the seller is paid only after acceptance, and choose the route and insurance in the [logistics](/logistics) section.",
+  "title": "How to reduce supply chain risk in bulk purchasing of fuel and materials",
+  "metaTitle": "Supply chain risk management for bulk buyers of fuel and metals",
+  "description": "A practical method for bulk buyers: map each link from producer to warehouse, read force majeure against the law, keep a second supplier under contract and verify the trader's source.",
+  "keywords": [
+    "supply chain risk management",
+    "supplier risk",
+    "second source supplier",
+    "force majeure in supply contracts"
+  ],
+  "body": "Supply chain risk management in bulk purchasing comes down to three things: a map of every link from the producer to your warehouse, a contract that does not shift other people's failures onto you, and a fallback for each link that has no substitute. For buyers of petroleum products and industrial goods the main risk is usually a single one: the whole volume depends on one trader with one source of product.\n\n## Mapping supply chain risk link by link\n\nThe map is drawn for one product line. It records who produces the goods, which tank farm, warehouse or port they pass through, by what transport and on which delivery basis they travel, and who receives them. For each link you note what can break, how many days pass before a failure becomes visible and whether there is a replacement. A one-page table is enough. The most dangerous point shows up at once: a link with no replacement that carries more than half of the annual volume.\n\n[[fig:1]]\n\n## Failure at the trader's refinery and force majeure\n\nIf the supply contract is governed by Russian law, the rule is strict. Under Article 401(3) of the Russian Civil Code a supplier acting in business is liable for non-performance unless it proves force majeure. The law also says expressly that breaches by the debtor's own counterparties, the absence of the goods on the market and the debtor's lack of funds are not force majeure. So a failure at the plant your trader buys from generally stays the trader's risk, unless the contract says otherwise.\n\nRead the force majeure section before signing. An extended list that includes \"supplier failures\" or \"lack of raw materials\" moves onto the buyer exactly the risks the law protects it from. Under a different governing law the clause is checked with a lawyer against that law.\n\n## Second supplier and cover purchase\n\nA penalty payment does not put product in your tank. Article 520 of the Russian Civil Code lets a buyer who was not supplied on time purchase the undelivered goods from others and recover all necessary and reasonable expenses from the supplier. That right can be used quickly only when the second supplier is already checked and a framework contract with it is signed.\n\nA typical mistake is to find a backup seller in advance but never sign with it. Then a failed delivery costs a week of negotiating the text while the equipment stands idle. It pays to put part of the regular volume, for example every fifth lot, out to [tender](/rfq), so that the second supplier works with you all the time, and to keep alternatives at hand in the [petroleum products catalog](/catalog?q=petroleum+products).\n\n## The trader's source as a supply chain risk\n\nA trader is only as reliable as its source. Before an annual contract, ask the trader two things. Which refinery or tank farm do the goods ship from, and what document shows its right to dispose of them? It may be a contract with the plant, a storage agreement with the tank farm or the terminal's letter confirming the product is there. On the first lot, check that the quality certificate was issued by the producer the trader named and that the dispatch station or point in the transport document matches the declared terminal. A mismatch means the chain has one more link you did not know about. An on-site check of a producer is described in the article on [supplier and factory audits](/blog/supplier-audit-factory).\n\n## Transport, counterparty and payment\n\nTransport risks are reduced by the choice of delivery basis, cargo insurance and spare time on the route. On YMY the insurance is only estimated, and the policy is arranged with an insurer or through a forwarder. Before the first payment the seller is checked through the [counterparty check](/check): profile and payment discipline on YMY, sanctions lists and links to official registers. Payment goes by bank transfer under the contract with the supplier, and a letter of credit agreed with the supplier reduces the risk of prepaying for goods that never ship, as explained in the article on [the letter of credit](/blog/letter-of-credit).\n\n[[fig:2]]",
   "faq": [
-    {"q": "What is supply chain risk in simple terms?", "a": "Any event that stops goods arriving on time, in the right quantity and quality or at the agreed price — from a supplier's bankruptcy to a delayed vessel or a currency swing."},
-    {"q": "How many suppliers do I need per item?", "a": "For critical items, at least two qualified sources. Buyers often give the main supplier 70–80% of the volume and the backup 20–30%, so the backup stays active and knows your requirements."},
-    {"q": "How do I calculate safety stock?", "a": "A simple rule: average daily consumption × (maximum lead time − normal lead time). A more precise calculation also uses demand and lead-time variability and your target service level."},
-    {"q": "Which standards cover supply chain risk management?", "a": "ISO 31000 sets general risk management principles, ISO 28000 covers supply chain security management and ISO 22301 covers business continuity."}
+    {
+      "q": "Is a failure at my supplier's own supplier force majeure?",
+      "a": "Under Article 401(3) of the Russian Civil Code, breaches by the debtor's counterparties are not force majeure unless the law or the contract provides otherwise. Under another governing law, check the clause with a lawyer."
+    },
+    {
+      "q": "Can I buy from another seller if my supplier misses the date?",
+      "a": "Under Russian law, yes. Article 520 of the Civil Code allows the buyer to purchase the undelivered goods from others and recover the necessary and reasonable expenses from the supplier."
+    },
+    {
+      "q": "How do I find out where a trader's product comes from?",
+      "a": "Ask for the name of the refinery or tank farm and a document showing the right to dispose of the goods, then on the first lot compare the producer in the quality certificate and the dispatch point in the transport document."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Russian Civil Code, Art. 401: grounds of liability for breach of obligation (in Russian)",
+      "url": "https://www.zakonrf.info/gk/401/"
+    },
+    {
+      "title": "Russian Civil Code, Art. 520: buyer's rights in case of short delivery (in Russian)",
+      "url": "https://rulaws.ru/gk-rf-chast-2/Razdel-IV/Glava-30/paragraph-3/Statya-520/"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Supply chain risk map", "columns": ["Link", "Typical risk", "First measure"], "rows": [
-      {"label": "Supplier", "values": ["Failure or fraud", "Due diligence, second source"]},
-      {"label": "Quality", "values": ["Batch off GOST/EN spec", "Inspection, arbitration sample"]},
-      {"label": "Logistics", "values": ["Delay, cargo damage", "Buffer, insurance"]},
-      {"label": "Finance", "values": ["FX, delayed payment", "Currency clause, escrow"]},
-      {"label": "Regulation", "values": ["Duties, restrictions", "Monitoring, broker check"]}
-    ]},
-    {"type": "steps", "title": "Supply risk management cycle", "steps": [
-      {"title": "Map", "text": "Critical items and links in the chain"},
-      {"title": "Assess", "text": "Likelihood × impact on a 1–5 scale"},
-      {"title": "Mitigate", "text": "Second source, stock, contract, insurance"},
-      {"title": "Owner", "text": "A person and a deadline for each red risk"},
-      {"title": "Monitor", "text": "Early signals, quarterly review"}
-    ]},
-    {"type": "facts", "title": "Risk management benchmarks", "items": [
-      {"value": "ISO 31000", "label": "Risk management principles"},
-      {"value": "ISO 28000", "label": "Supply chain security"},
-      {"value": "ISO 22301", "label": "Business continuity"},
-      {"value": "2+", "label": "Sources per critical item"},
-      {"value": "15–25", "label": "Score: red risk zone"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Links of the supply chain and how to protect them",
+      "columns": [
+        "Link",
+        "What breaks",
+        "Protection"
+      ],
+      "rows": [
+        {
+          "label": "Supplier",
+          "values": [
+            "Missed date",
+            "Penalty, cover purchase (Art. 520)"
+          ]
+        },
+        {
+          "label": "Product source",
+          "values": [
+            "No product at the plant",
+            "Narrow force majeure (Art. 401)"
+          ]
+        },
+        {
+          "label": "Single seller",
+          "values": [
+            "No substitute on failure",
+            "Second supplier under contract"
+          ]
+        },
+        {
+          "label": "Transport",
+          "values": [
+            "Delay, damage",
+            "Basis, insurance, spare time"
+          ]
+        },
+        {
+          "label": "Payment",
+          "values": [
+            "Prepayment without shipment",
+            "Counterparty check, letter of credit"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Checking a trader's source of product",
+      "steps": [
+        {
+          "title": "Source",
+          "text": "Name of the refinery or tank farm"
+        },
+        {
+          "title": "Right to the goods",
+          "text": "Contract with the plant or storage agreement"
+        },
+        {
+          "title": "Certificate",
+          "text": "Producer matches the one declared"
+        },
+        {
+          "title": "Transport document",
+          "text": "Dispatch point matches the tank farm"
+        }
+      ]
+    }
   ]
 }

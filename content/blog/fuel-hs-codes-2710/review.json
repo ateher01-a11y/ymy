@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Lint ok. Confirmed in this run in EAEU CCT chapter 27 (alta.ru): 70% wt; 210/250/350 °C ISO 3405 boundaries and 85% gas-oil rule; EAEU add. note 1 (200 °C, 17%/22% F5 GOST 10585, 80 °C D93, 90 °C D92); 2710 19 42/421 0 summer, 210 0 jet, 310 0/350 0, 46/48, 62–68 bands and mazut lines 510 1/550 1/620 1; 2710 20; 2710 91/99; neighbours 2709, 2711–2713. Recommendation and typical mistake present. Minor: 'Many errors happen at the edges of the heading' is an unsourced generalisation; rephrase as advice ('check the neighbouring headings')."
     },
     "es": {
       "verdict": "fail",

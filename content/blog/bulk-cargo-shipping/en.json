@@ -1,135 +1,111 @@
 {
-  "title": "Dry Bulk Shipping: Vessel Sizes, Charter Types, Laytime and Demurrage",
-  "description": "Dry bulk shipping explained for cargo owners: which bulk carrier fits your parcel, voyage vs time charter, laytime, demurrage, draft survey and the documents you need.",
+  "title": "Carrying solid bulk cargo by sea under the IMSBC Code and a charter",
+  "metaTitle": "Dry bulk shipping: IMSBC Code groups, TML tests and laytime",
+  "description": "What the IMSBC Code requires from a shipper of solid bulk cargo, how TML and moisture tests are timed, and how a voyage charter sets freight, laytime and demurrage.",
   "keywords": [
     "dry bulk shipping",
-    "bulk carrier freight",
-    "voyage charter",
-    "laytime and demurrage",
-    "draft survey",
-    "IMSBC Code",
-    "bulk cargo shipping"
+    "bulk cargo",
+    "IMSBC Code groups A B C",
+    "TML certificate",
+    "laytime and demurrage"
   ],
-  "body": "Dry bulk shipping means moving coal, grain, fertilizers, ore, cement, sulphur or aggregates loose in the holds of a bulk carrier, with no packaging or containers. For parcels of several thousand tonnes it is the cheapest way per tonne, but also the most negotiated one: your cost and risk depend less on a tariff than on the charter terms — vessel size, load rates, laytime and how the cargo is weighed. Here is how seaborne bulk transport works and where buyers and exporters most often lose money.\n\n## Which cargoes move in bulk and what the rules say\n\nDry bulk is usually split into major bulks (iron ore, coal, grain) and minor bulks (fertilizers, cement, sulphur, scrap, aggregates, salt, raw sugar). Carriage by sea is governed by the International Maritime Solid Bulk Cargoes Code (IMSBC Code), which sorts cargoes into three groups:\n\n- **Group A** — may liquefy when too wet (ore concentrates, some coals); a moisture content and TML (transportable moisture limit) certificate is required;\n- **Group B** — chemical hazards (ammonium nitrate, sulphur, some fertilizers);\n- **Group C** — neither liquefy nor are hazardous (most grains, crushed stone, many ores).\n\nThe shipper must hand the master a cargo declaration before loading. Grain follows separate stability rules and is often fumigated in the hold. For cargo-specific details see our guides to [thermal and coking coal](/blog/coal-thermal-coking) and [fertilizer export logistics](/blog/fertilizer-export-logistics).\n\n## Choosing the right bulk carrier size\n\nVessel size drives the cost per tonne: the bigger the ship, the cheaper the freight per tonne, but the higher the demands on port draft and parcel size. Typical classes:\n\n| Class | Deadweight, '000 t (approx.) | Typical use |\n|---|---|---|\n| Coaster / river-sea | 3–7 | Baltic, Black and Azov Seas, inland waterways |\n| Handysize | 25–40 | Small ports, fertilizer and steel parcels |\n| Supramax / Ultramax | 50–66 | All-rounder: coal, grain, own cranes |\n| Panamax / Kamsarmax | 65–85 | Coal and grain on long hauls |\n| Capesize | 150–210 | Ore and coal, deep-water ports only |\n\n[[fig:1]]\n\nSupramax and Handysize ships usually carry their own cranes with grabs and can work in ports without shore gear. The contract quantity almost always comes with an option, e.g. \"50,000 t 10% more or less in owner's option\" (MOLOO) — mirror that tolerance in your sales contract.\n\n## Voyage charter, time charter or COA\n\nA cargo owner with a one-off parcel fixes a ship for a voyage: it pays a rate per tonne, and the owner covers bunkers and port costs. Regular shippers are better served by a contract of affreightment (COA) — a series of voyages on an agreed formula. A time charter hires the ship and crew for a period, with the charterer paying bunkers and port costs; traders and operators with their own flows use it.\n\n[[fig:2]]\n\nIn a voyage charter (the standard form is GENCON 94) check who pays for cargo handling. FIO, FIOS and FIOT terms mean loading, discharging, stowing and trimming are paid by the cargo side, not the shipowner. How this fits your delivery basis is covered in [FOB vs CFR vs CIF](/blog/fob-cif-cfr-difference).\n\n## Laytime, demurrage and despatch\n\nLaytime is the time the ship may stay at berth for loading or discharge without extra pay. It is set as a rate, e.g. \"10,000 t per day SHINC\" (Sundays and holidays included) or SHEX (excluded). The clock usually starts after the Notice of Readiness (NOR) is tendered and a turn time has passed.\n\n- **Demurrage** — paid for every day beyond laytime; the rate is fixed in the charter and, depending on the market and vessel size, can run from thousands to tens of thousands of dollars per day.\n- **Despatch** — a reward for finishing early, traditionally half the demurrage rate.\n\n> Never promise a shipowner or buyer a load rate that the terminal has not guaranteed to you in writing. Delays caused by queues, rain (for grain and fertilizers) or a shortage of rail wagons fall on whoever signed the rate.\n\n## Weighing the cargo and the paperwork\n\nOn-board quantity is normally determined by a draft survey: the ship's draft is read before and after loading and corrected for ballast, bunkers and fresh water. Its accuracy is around ±0.3–0.5%, so agree in the sales contract whose surveyor and which method (draft survey or shore scale) is final.\n\nA typical document set: charter party and fixture recap, IMSBC cargo declaration, quality and origin certificates, moisture/TML certificate for Group A, phytosanitary certificate for grain, mate's receipt, bill of lading, draft survey report, certificate of weight and hold cleanliness report. Make sure the weight and description on the bill of lading match the letter of credit.\n\n[[fig:3]]\n\n## How to arrange bulk shipping on the portal\n\nCompare rates and lanes in the [sea freight](/freight) section, pick a loading port with the right draft and handling in [ports](/ports), and for a parcel with open dates post a [freight tender](/rfq): shipowners and brokers offer a vessel and a rate, and a reverse auction pushes the price down. What drives the rate itself is explained in our article on [sea freight rates](/blog/sea-freight-rates). The cargo itself — coal, fertilizers, aggregates — is in the [catalog](/catalog?q=coal+fertilizer+bulk).",
+  "body": "Dry bulk shipping runs on two sets of rules. Safety of loading and the voyage is governed by the International Maritime Solid Bulk Cargoes (IMSBC) Code, mandatory under SOLAS since 1 January 2011, while the commercial terms come from the charter party and, for cargo loaded in Russian ports, the Russian Merchant Shipping Code: freight, laytime and payment for the ship's delay.\n\n## Solid bulk cargo and Groups A, B and C of the IMSBC Code\n\nThe Code was adopted by IMO resolution MSC.268(85) on 4 December 2008 and is amended regularly, so the edition in force is checked on the IMO website. It defines a solid bulk cargo as any material, other than liquid or gas, made up of particles, granules or larger pieces of generally uniform composition, loaded directly into the cargo spaces without any intermediate form of containment.\n\nThe Code sorts such materials into three groups. Group A covers cargoes that may liquefy if shipped at a moisture content above their transportable moisture limit (TML). Group B holds materials with a chemical hazard that could create a dangerous situation on a ship. Group C is everything else, with neither a liquefaction tendency nor a chemical hazard. Some materials belong to Groups A and B at the same time.\n\n[[fig:1]]\n\n## Shipper's documents before loading\n\nUnder Section 4 of the Code the shipper gives the master, in advance and in writing, the bulk cargo shipping name (BCSN), the group, the IMO class where there is one and the other data needed for safe stowage. For a concentrate or any other cargo that may liquefy, the shipper also provides a signed TML certificate with the test result and a signed moisture declaration.\n\nThe Code is strict about timing. The TML is tested no more than six months before the date of loading, and the test is repeated if the composition of the cargo changes. The moisture sample is taken as close to loading as practicable, with no more than seven days between sampling and loading, and check tests follow after heavy rain or snow.\n\n> A typical mistake: the seller of a concentrate offers a year-old TML certificate and a general moisture analysis from the stockpile. The Code does not accept such papers, so the test schedule is written into the sales contract together with the loading date.\n\n## Bulk cargo shipping under a voyage charter\n\nA bulk parcel usually moves under a charter. Article 115 of the Merchant Shipping Code defines it as carriage with the provision of a whole vessel, part of it or certain spaces. Article 120 requires the charter to name the parties, the vessel, the kind of cargo, the freight, the place of loading and the destination. The charter is signed by the carrier and the charterer or their representatives. How freight is formed and how it differs from a liner rate is covered in the article on [sea freight rates](/blog/sea-freight-rates).\n\n## Laytime and demurrage in dry bulk contracts\n\nUnder Article 130 laytime is fixed by the parties, and failing that by the periods customary in the port of loading. It is counted in working days, hours and minutes from the day after notice of readiness is given. Time lost for reasons on the carrier's side, through force majeure or in weather that threatens the cargo or safe loading does not count as laytime, while delay for reasons on the charterer's side does.\n\nAfter laytime comes demurrage time, counted in calendar days, hours and minutes, with Sundays and public holidays included (Article 131). Its rate under Article 132 is set by agreement, failing that by port rates, and failing those by the cost of maintaining the ship and crew. We recommend calculating laytime from the terminal's real loading rate, because otherwise demurrage eats the saving from a low freight.\n\n[[fig:2]]\n\nPorts and terminals for bulk cargo are on the [ports page](/ports), and thermal coal and other bulk goods are in the [catalog](/catalog?q=coal). How coal grades differ is explained in the article on [thermal and coking coal](/blog/coal-thermal-coking).",
   "faq": [
     {
-      "q": "From what volume is bulk shipping cheaper than containers?",
-      "a": "Bulk usually becomes cheaper from a few thousand tonnes of a uniform cargo. Parcels from 3–5 thousand tonnes go on coasters and river-sea ships; smaller volumes are often cheaper in containers or big bags."
+      "q": "What is the TML of a bulk cargo?",
+      "a": "Under the IMSBC Code the transportable moisture limit is the maximum moisture content at which a cargo that may liquefy is considered safe to carry in ships that do not meet the Code's special provisions for such cargo. It is tested no more than six months before loading."
     },
     {
-      "q": "What is demurrage in dry bulk shipping?",
-      "a": "It is a payment to the shipowner for each day the ship is held beyond the laytime agreed in the charter. The rate and calculation rules are fixed in the charter in advance."
+      "q": "How is laytime counted?",
+      "a": "Under Article 130 of the Russian Merchant Shipping Code laytime runs in working days, hours and minutes from the day after notice of readiness. The parties set its length, and without agreement the port's customary periods apply."
     },
     {
-      "q": "How is cargo weight measured on a bulk carrier?",
-      "a": "Most often by draft survey: an independent surveyor reads the ship's draft before and after loading and converts it into tonnes. The method is accurate to about ±0.3–0.5%."
+      "q": "Who pays demurrage?",
+      "a": "Demurrage is paid to the carrier, at the rate set by agreement or by port rates (Article 132). Which party to the sale carries it is decided in the sales contract."
+    }
+  ],
+  "sources": [
+    {
+      "title": "IMO: International Maritime Solid Bulk Cargoes (IMSBC) Code",
+      "url": "https://www.imo.org/en/OurWork/Safety/Pages/CargoesInBulk-default.aspx"
     },
     {
-      "q": "What does FIOS mean in a charter party?",
-      "a": "Free In and Out, Stowed: loading, discharging and stowing are paid by the cargo side, not the shipowner. Whether the seller or the buyer pays depends on the delivery basis in the sales contract."
+      "title": "IMO resolution MSC.268(85): text of the IMSBC Code (sections 1.7, 4.2, 4.3, 4.5)",
+      "url": "https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.268(85).pdf"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 115. Contract of carriage of goods by sea and charter (in Russian)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-1_3/statia-115/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 120. Contents of a charter (in Russian)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-1_3/statia-120/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 130. Laytime (in Russian)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-130/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 131. Demurrage time (in Russian)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-131/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 132. Demurrage payment (in Russian)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-132/"
     }
   ],
   "figures": [
     {
-      "type": "bars",
-      "title": "Bulk carrier classes by deadweight",
-      "unit": "'000 t",
-      "note": "Approximate values",
-      "bars": [
-        {
-          "label": "River-sea",
-          "value": 5,
-          "display": "3–7"
-        },
-        {
-          "label": "Handysize",
-          "value": 33,
-          "display": "25–40"
-        },
-        {
-          "label": "Supramax",
-          "value": 58,
-          "display": "50–66"
-        },
-        {
-          "label": "Panamax",
-          "value": 78,
-          "display": "65–85"
-        },
-        {
-          "label": "Capesize",
-          "value": 180,
-          "display": "150–210"
-        }
-      ]
-    },
-    {
       "type": "compare",
-      "title": "Ways to charter a bulk carrier",
+      "title": "Bulk cargo groups under the IMSBC Code",
       "columns": [
-        "",
-        "Voyage charter",
-        "Time charter",
-        "COA"
+        "Group",
+        "Hazard",
+        "What the shipper provides"
       ],
       "rows": [
         {
-          "label": "Payment",
+          "label": "A",
           "values": [
-            "Rate per tonne",
-            "Rate per day",
-            "Rate per tonne"
+            "Liquefaction above TML",
+            "TML certificate, moisture declaration"
           ]
         },
         {
-          "label": "Bunkers and ports",
+          "label": "B",
           "values": [
-            "Shipowner",
-            "Charterer",
-            "Shipowner"
+            "Chemical hazard",
+            "Cargo information, IMO class"
           ]
         },
         {
-          "label": "Delay risk",
+          "label": "C",
           "values": [
-            "Demurrage",
-            "Charterer",
-            "Demurrage"
-          ]
-        },
-        {
-          "label": "Best for",
-          "values": [
-            "One-off parcel",
-            "Trader, operator",
-            "Regular exports"
+            "Neither A nor B",
+            "Cargo information under Section 4"
           ]
         }
       ]
     },
     {
-      "type": "steps",
-      "title": "How a dry bulk voyage runs",
-      "steps": [
+      "type": "facts",
+      "title": "Time limits and units for bulk cargo",
+      "items": [
         {
-          "title": "Fixing the ship",
-          "text": "Enquiry, offer, recap and charter party"
+          "value": "6 months",
+          "label": "maximum age of the TML test before loading (IMSBC 4.5.1)"
         },
         {
-          "title": "Notice of Readiness",
-          "text": "Ship arrives, laytime starts to count"
+          "value": "7 days",
+          "label": "maximum interval from moisture sampling to loading (4.5.2)"
         },
         {
-          "title": "Loading and draft survey",
-          "text": "Draft read before and after, weight on board"
+          "value": "working days",
+          "label": "unit of laytime (Art. 130 Merchant Shipping Code)"
         },
         {
-          "title": "Bill of lading",
-          "text": "B/L and cargo documents issued"
-        },
-        {
-          "title": "Discharge and settlement",
-          "text": "Time sheet, demurrage or despatch, freight"
+          "value": "calendar",
+          "label": "days of demurrage time (Art. 131)"
         }
       ]
     }

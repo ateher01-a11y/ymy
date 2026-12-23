@@ -1,34 +1,116 @@
 {
-  "title": "IMO 2020 sulphur cap: limits, compliance checks and fuel risks",
-  "description": "IMO 2020 sulphur cap explained: the 0.50% global limit, 0.10% in ECAs, the carriage ban, MARPOL samples, scrubbers and what bunker buyers and suppliers should check.",
-  "keywords": ["IMO 2020 sulphur cap", "IMO 2020 sulfur limit", "0.50% sulphur limit marine fuel", "MARPOL Annex VI Regulation 14", "emission control areas ECA", "scrubber EGCS", "MARPOL fuel sample"],
-  "body": "The IMO 2020 sulphur cap is the rule that, since 1 January 2020, ships outside special areas may only burn fuel with no more than 0.50% sulphur by mass, down from the previous 3.50%. It reshaped the entire bunker market: high-sulphur fuel oil moved into a niche for scrubber-fitted ships, while VLSFO and marine gasoil became the mainstream fuels. Here is how the limits work, how ports enforce them and what the rule means for fuel suppliers and buyers.\n\n## What the IMO 2020 sulphur cap is and where it comes from\n\nThe limit is set by Regulation 14 of MARPOL Annex VI, administered by the International Maritime Organization (IMO). Russia, like most flag and port states, is a party to Annex VI, so the rules apply both to ships under its flag and to foreign ships calling at its ports. The key figures:\n\n- **0.50% m/m** — global limit for sulphur in fuel used on board since 1 January 2020;\n- **0.10% m/m** — limit inside sulphur emission control areas (ECA/SECA) since 2015;\n- **carriage ban** — since 1 March 2020 a ship without an exhaust gas cleaning system may not carry fuel above 0.50% sulphur for combustion on board.\n\nECAs include the Baltic and North Seas, the North American coast, the US Caribbean and, from 1 May 2025, the Mediterranean Sea. The list keeps growing, so check the current IMO list before each voyage.\n\n[[fig:1]]\n\n## Three ways a ship can comply\n\nShipowners choose one of these compliance routes:\n\n| Option | Fuel | What to consider |\n|---|---|---|\n| Low-sulphur fuel | VLSFO, MGO, ULSFO | No retrofit, but fuel costs more and varies in composition |\n| Scrubber (EGCS) | HSFO up to 3.50% | High capex; some ports ban washwater discharge from open-loop scrubbers |\n| Alternative fuel | LNG, methanol | New builds or major conversion, limited infrastructure |\n\nThe differences between VLSFO and MGO grades and how to buy them are covered in our guide to [marine fuel VLSFO and MGO](/blog/marine-fuel-vlsfo-mgo). What matters here is that, whichever route a ship takes, both the vessel and the supplier answer for the sulphur content of the fuel.\n\n[[fig:2]]\n\n## How sulphur compliance is checked\n\nEnforcement relies on documents and samples. The supplier issues a bunker delivery note (BDN) stating the actual sulphur content and hands over a sealed MARPOL sample. The ship keeps the BDN for at least three years and the sample for at least 12 months. Port State Control (PSC) inspectors review the documents and the fuel changeover log, and may take in-use samples from designated sampling points.\n\nSulphur is tested to ISO 8754 or ISO 14596. Verification allows for the reproducibility of the test method, so a result slightly above 0.50% may still be accepted; the exact procedure is set out in the Annex VI verification procedure.\n\nIf compliant fuel cannot be bought, the ship files a fuel oil non-availability report (FONAR) and notifies the authorities. This does not automatically clear the ship: the port state decides whether reasonable efforts were made.\n\n[[fig:3]]\n\n> A mismatch between the sulphur on the BDN and the sample analysis is the most common trigger for ship detentions and supplier claims. Make sure the batch quality certificate and the BDN refer to the same laboratory and the same edition of ISO 8217.\n\n## How IMO 2020 changed the fuel market\n\nBefore 2020 most bunkers were high-sulphur fuel oil. Afterwards demand shifted to low-sulphur blends and distillates, and HSFO traded at a discount to VLSFO — a spread that has ranged from tens to several hundred dollars per tonne depending on the market. For refiners this is an incentive to upgrade and desulphurise residues; for traders it opens blending opportunities.\n\nFor Russian suppliers, high-sulphur M100 fuel oil (GOST 10585-2013) now goes mainly to refinery feedstock, boiler fuel or HSFO for scrubber ships, while Baltic bunkering needs products at 0.10% sulphur. See our article on [M100 fuel oil in bulk](/blog/fuel-oil-m100-mazut).\n\n## Checklist for bunker buyers and suppliers\n\n1. State the standard (ISO 8217 and its edition) and the maximum sulphur for the ship's trading area in the contract.\n2. Check that the batch quality certificate shows sulphur with a margin below the limit.\n3. Seal the MARPOL sample in the presence of both parties and record seal numbers on the BDN.\n4. Avoid mixing incompatible VLSFO batches on board — they can form sediment and lose stability.\n5. Plan the switch to 0.10% fuel before entering an ECA and log the time.\n\n## How to buy compliant fuel on the portal\n\nIn the [marine fuel catalog](/catalog?q=marine+fuel) you can find suppliers of VLSFO, MGO and fuel oil with sulphur content listed, run a [counterparty check](/check) and post a [request for quotation](/rfq) for a bunkering or transshipment lot. Escrow payment protects both sides: the money reaches the supplier only after the fuel is accepted and documents are verified.",
+  "title": "IMO 2020 and ECA sulphur limits for marine fuel explained",
+  "metaTitle": "IMO 2020 sulphur cap, ECA 0.10% limit and EU berth rule",
+  "description": "The 0.50% global sulphur cap and the 0.10% ECA limit under MARPOL Annex VI: areas and dates, changeover, scrubbers, the carriage ban, EU ports and bunker samples.",
+  "keywords": [
+    "imo 2020",
+    "IMO 2020 sulphur cap",
+    "eca sulphur limit",
+    "MARPOL Annex VI regulation 14",
+    "fuel changeover procedure"
+  ],
+  "body": "IMO 2020 is the global sulphur cap in regulation 14 of MARPOL Annex VI: since 1 January 2020 a ship outside an Emission Control Area may burn bunker with no more than 0.50% sulphur by mass. Inside an ECA the limit has been 0.10% since 1 January 2015. Instead of compliant bunker, a ship may use an equivalent method approved by its flag, and in practice that usually means a scrubber.\n\n## IMO 2020 global sulphur cap of 0.50%\n\nThe 0.50% cap applies on every sea outside the control areas. Compliance means VLSFO, distillate or a scrubber. The rule covers what the engines burn, so a bunker order states the sulphur maximum along with the ISO 8217 grade. What separates very low sulphur fuel oil from marine gas oil in viscosity, density and handling is explained in the article on [VLSFO and MGO](/blog/marine-fuel-vlsfo-mgo).\n\n## ECA sulphur limit and the dates for each area\n\nThe ECA limit came down in steps: 1.50% until 1 July 2010, then 1.00%, and 0.10% from 1 January 2015. The IMO lists the Baltic Sea, the North Sea, the North American area off the US and Canadian coasts and the US Caribbean area around Puerto Rico and the Virgin Islands as established areas.\n\nThe whole Mediterranean has become an ECA for sulphur, with 0.10% applied from 1 May 2025. Resolution MEPC.392(82) of October 2024 designated the Canadian Arctic and the Norwegian Sea as Emission Control Areas. Those amendments entered into force on 1 March 2026, and the 0.10% limit applies there from 1 March 2027. The IMO keeps reviewing new areas, so boundaries and dates are checked against the current text of Annex VI before each voyage.\n\n[[fig:1]]\n\n## Fuel changeover before entering an ECA\n\nA vessel that changes bunker grade at the boundary must carry a written changeover procedure under regulation 14.6. It allows enough time to flush the system of any product above 0.10% before entering the area. The log records the volume of low-sulphur bunker in each tank, together with the date, time and position when changeover was completed.\n\nA typical mistake is to time the changeover from another ship's procedure. Service tanks and pipework differ between vessels. VLSFO left in the system can push the sample above 0.10% even with a full MGO tank. We would calculate the time from the system volume of the vessel in question and add a margin for speed and route.\n\n## Scrubbers and the IMO 2020 carriage ban\n\nRegulation 4 lets a flag administration approve other equipment or methods if they cut emissions at least as well as regulation 14 requires. Exhaust gas cleaning systems work under this rule. With a scrubber on board, the engines burn high-sulphur fuel oil while sulphur oxide emissions stay within the limit. For open-loop systems the IMO sets washwater discharge criteria, including a pH of at least 6.5.\n\nThe IMO names LNG and biofuels as low-sulphur or zero-sulphur options. Since 1 March 2020 a ship without a scrubber may not carry product with more than 0.50% sulphur for its own use. Cargo is not affected.\n\n## Sulphur at berth in EU ports\n\nDirective (EU) 2016/802 adds a separate rule for the time alongside. Article 7 requires a ship at berth in an EU port to burn bunker with no more than 0.10% sulphur by mass, with time allowed for the crew to change over. The rule applies in every EU port, including those outside an ECA. There are two exemptions. One covers scheduled stays of less than two hours, the other a vessel that switches off all engines and takes shore power.\n\n[[fig:2]]\n\n## Bunker delivery note and samples\n\nThe supplier states sulphur content in the bunker delivery note under regulation 18. A sealed sample signed by both sides goes with the note. The vessel keeps it until the bunker is consumed and for at least 12 months. If compliant product is not available in a port, the master files a fuel oil non-availability report (FONAR), but in the IMO's view the report is not an exemption.\n\nThe entire Baltic is an ECA, so for a call at St Petersburg the MGO stock is calculated for the whole sea passage. Ordering procedure is described in the article on [bunkering at St Petersburg](/blog/bunkering-st-petersburg-port), offers are listed in the [marine fuel catalog](/catalog?q=marine+fuel), and a regular supply can be put out to [tender](/rfq).",
   "faq": [
-    {"q": "What is the sulphur limit for marine fuel under IMO 2020?", "a": "Outside ECAs it is 0.50% by mass; inside sulphur emission control areas (Baltic, North Sea, Mediterranean, North American coast) it is 0.10%."},
-    {"q": "Can ships still use high-sulphur fuel oil after 2020?", "a": "Yes, but only ships fitted with an approved exhaust gas cleaning system (scrubber). Without one, since 1 March 2020 such fuel may not even be carried for use on board."},
-    {"q": "How long must the MARPOL sample and bunker delivery note be kept?", "a": "The ship keeps the MARPOL sample for at least 12 months and the bunker delivery note for at least three years."},
-    {"q": "What if compliant 0.50% fuel is not available in port?", "a": "File a fuel oil non-availability report (FONAR), notify the flag administration and the next port's authorities, and document attempts to buy compliant fuel."}
+    {
+      "q": "What is the sulphur limit in an ECA?",
+      "a": "No more than 0.10% by mass since 1 January 2015 under regulation 14.4 of MARPOL Annex VI. Outside the control areas the IMO 2020 cap of 0.50% applies."
+    },
+    {
+      "q": "When did the Mediterranean become an ECA?",
+      "a": "The 0.10% sulphur limit has applied in the Mediterranean Sea since 1 May 2025."
+    },
+    {
+      "q": "What is recorded in the log at fuel changeover?",
+      "a": "The volume of low-sulphur bunker in each tank and the date, time and position when changeover was completed. The steps follow the ship's written changeover procedure."
+    },
+    {
+      "q": "Can a ship burn high-sulphur fuel oil in an ECA with a scrubber?",
+      "a": "Yes, if the exhaust gas cleaning system is approved by the flag administration as an equivalent under regulation 4 of MARPOL Annex VI."
+    }
   ],
   "figures": [
-    {"type": "facts", "title": "IMO 2020: key figures", "items": [
-      {"value": "0.50%", "label": "Global sulphur limit"},
-      {"value": "0.10%", "label": "Limit inside ECAs"},
-      {"value": "3.50%", "label": "Old limit, HSFO with scrubber"},
-      {"value": "01.01.2020", "label": "Entry into force"},
-      {"value": "01.03.2020", "label": "Carriage ban"},
-      {"value": "12 months", "label": "MARPOL sample retention"}
-    ]},
-    {"type": "compare", "title": "Ways to comply with IMO 2020", "columns": ["", "Fuel", "Investment", "Main risk"], "rows": [
-      {"label": "Low-sulphur fuel", "values": ["VLSFO, MGO", "Minimal", "Price and stability"]},
-      {"label": "Scrubber", "values": ["HSFO up to 3.50%", "High", "Washwater bans"]},
-      {"label": "LNG, methanol", "values": ["Gas, alcohols", "Very high", "Infrastructure"]}
-    ]},
-    {"type": "steps", "title": "How fuel sulphur is checked", "steps": [
-      {"title": "Quality certificate", "text": "Batch analysis before loading"},
-      {"title": "BDN and sample", "text": "Sulphur on the note, sealed MARPOL sample"},
-      {"title": "Ship's log", "text": "Changeover to 0.10% fuel before an ECA"},
-      {"title": "PSC inspection", "text": "Documents and in-use fuel samples"},
-      {"title": "FONAR", "text": "If compliant fuel is unavailable"}
-    ]}
+    {
+      "type": "compare",
+      "title": "ECAs and the start of the 0.10% limit",
+      "columns": [
+        "Area",
+        "Sulphur limit",
+        "Applies from"
+      ],
+      "rows": [
+        {
+          "label": "Baltic and North Sea",
+          "values": [
+            "0.10%",
+            "1 January 2015"
+          ]
+        },
+        {
+          "label": "North American and US Caribbean",
+          "values": [
+            "0.10%",
+            "1 January 2015"
+          ]
+        },
+        {
+          "label": "Mediterranean Sea",
+          "values": [
+            "0.10%",
+            "1 May 2025"
+          ]
+        },
+        {
+          "label": "Canadian Arctic, Norwegian Sea",
+          "values": [
+            "0.10%",
+            "1 March 2027"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Sulphur in marine fuel: main limits",
+      "items": [
+        {
+          "value": "0.10%",
+          "label": "inside ECAs"
+        },
+        {
+          "value": "0.50%",
+          "label": "outside ECAs since 2020"
+        },
+        {
+          "value": "0.10%",
+          "label": "at berth in EU ports"
+        },
+        {
+          "value": "12 months",
+          "label": "minimum retention of bunker sample"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "IMO Resolution MEPC.176(58): Revised MARPOL Annex VI (regulations 4, 14, 18)",
+      "url": "https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.176(58).pdf"
+    },
+    {
+      "title": "IMO: IMO 2020, cutting sulphur oxide emissions",
+      "url": "https://imo.org/en/MediaCentre/HotTopics/Pages/Sulphur-2020.aspx"
+    },
+    {
+      "title": "IMO: Canadian Arctic and Norwegian Sea Emission Control Areas (MEPC.392(82))",
+      "url": "https://www.imo.org/en/mediacentre/pages/whatsnew-2431.aspx"
+    },
+    {
+      "title": "DNV: New ECAs for the Canadian Arctic, Norwegian Sea and North-East Atlantic Ocean",
+      "url": "https://www.dnv.com/news/2025/new-ecas-for-the-canadian-arctic-norwegian-sea-and-north-east-atlantic-ocean/"
+    },
+    {
+      "title": "Directive (EU) 2016/802, Article 7: sulphur content of marine fuels used by ships at berth",
+      "url": "https://www.legislation.gov.uk/eudr/2016/802/article/7"
+    }
   ]
 }

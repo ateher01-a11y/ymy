@@ -1,36 +1,113 @@
 {
-  "title": "Pallets and Packaging in Bulk: Pallet Types, ISPM 15 and Inspection",
-  "description": "Buying pallets and packaging in bulk for warehouse and export: EUR and FIN pallets, ISPM 15 marking, stretch film and strapping, how to compare prices and accept a lot.",
-  "keywords": ["pallets and packaging bulk", "wholesale pallets", "buy euro pallets in bulk", "stretch film wholesale", "bulk packaging supplies", "ISPM 15 pallets for export"],
-  "body": "Pallets and packaging in bulk are the consumables nobody thinks about until the cargo is already at the loading dock. For a manufacturer, distributor or exporter, pallets, stretch film, strapping and corrugated boxes are a constant cost line, and their quality decides whether goods arrive intact and pass phytosanitary control at the border. This guide covers which pallets and materials are bought in bulk, which standards matter and how to accept a lot without defects.\n\n## Which pallets are bought in bulk\n\nThe choice of pallet depends on the cargo, the warehouse and the destination country:\n\n- **EUR (EPAL) pallet** — 1200×800×144 mm, the most common format in Europe and the CIS; built to EN 13698-1 (in Russia, GOST 33757-2016);\n- **FIN pallet** — 1200×1000 mm, for bags, drums, chemicals and building materials;\n- **North American GMA pallet** — 48×40 inches (1219×1016 mm), for the US and parts of Asia;\n- **light one-way pallets** — non-standard sizes for single-trip exports;\n- **plastic pallets** — for food, pharmaceuticals and closed-loop returnable packaging;\n- **presswood pallets** — moulded from wood chips, nestable, saving space on the return trip.\n\nWooden pallets are sold new or used. Used pallets come in grades: grade A is light-coloured with no repairs or chips; grade B is darker or has replaced boards. Automated warehouses and exporters usually require new or grade A pallets.\n\n[[fig:1]]\n\n## Key specifications of a euro pallet\n\nA standard EUR pallet carries a dynamic load (moved by forklift) of about 1500 kg and a static load (stacked on the floor) of up to 4000 kg, and weighs roughly 20–25 kg. Wood moisture for new pallets is typically capped at 22%: wet boards cause mould and shrinkage. A 13.6 m curtain-side trailer takes 33 EUR or 26 FIN pallets, a 20-foot container about 11 EUR pallets and a 40-foot container 23–24. For choosing the box itself, see our guide to [buying or leasing shipping containers](/blog/containers-sale-lease).\n\n[[fig:2]]\n\n## ISPM 15: pallets for export\n\nWood packaging in international trade must be treated under the ISPM 15 standard. The usual method is heat treatment (HT): the wood core is heated to 56 °C for at least 30 minutes. Each pallet is stamped with the IPPC mark — the wheat-ear logo, country code, producer number and treatment code. Without the mark, cargo can be held, treated or sent back at the shipper's cost. Plastic and presswood pallets are outside ISPM 15. In customs classification, wooden pallets usually fall under HS heading 4415 and plastic pallets under 3923; confirm the exact code with your customs broker.\n\n> Spot-check the stamps at receipt and ask the supplier for the treatment record for the lot: counterfeit EPAL and IPPC marks do appear on the market.\n\n## Packaging materials: film, strapping, boxes\n\n| Material | What to check | Typical parameters |\n|---|---|---|\n| Hand stretch film | thickness, roll weight | 17–23 µm, 500 mm wide |\n| Machine stretch film | pre-stretch | 17–35 µm, stretch up to 200–300% |\n| PP strapping | break strength | 12–16 mm wide |\n| PET strapping | replaces steel strap | 12–19 mm wide |\n| Corrugated boxes | board grade and flute | single and double wall |\n\nStretch film prices follow polyethylene prices, so it pays to fix the price in a quarterly contract. Compare film by the price per metre of wrap, not per roll: a cheap roll is often lighter and thinner than stated. For bulk solids, bags and FIBCs may replace boxes on pallets — see our article on [big bags and FIBC wholesale](/blog/packaging-big-bags).\n\n## How to compare prices and accept a lot\n\nThe price depends on new or used, wood species and moisture, HT treatment, lot size and delivery — one truck carries several hundred empty pallets, so freight noticeably affects the price per piece. At receipt, inspect a sample: dimensions, stamp, cracks and rot, protruding nails, and moisture with a meter. For film, weigh the rolls and measure thickness with a micrometer.\n\n[[fig:3]]\n\n## How to buy pallets and packaging on the portal\n\nFind manufacturers and dealers in the [pallets and packaging catalog](/catalog?q=pallets), compare the delivered price to your warehouse and pay through escrow — the money reaches the seller only after you accept the lot. For regular supply, post a [tender](/rfq) with sizes, grade and delivery schedule: suppliers send offers and a reverse auction brings the price down.",
+  "title": "Euro Pallet Size, EPAL Marks and Russian GOST 33757-2016 Pallets",
+  "metaTitle": "Euro pallet dimensions, EPAL marks and ISPM 15 rules",
+  "description": "The EPAL Euro pallet measures 1200 × 800 × 144 mm. See how it differs from Russian GOST 33757-2016 pallets, what the IPPC HT mark means and how a lot is sampled.",
+  "keywords": [
+    "euro pallet dimensions",
+    "euro pallet size",
+    "epal pallet",
+    "ISPM 15 HT mark",
+    "GOST 33757-2016 pallet"
+  ],
+  "body": "Euro pallet dimensions are set by the EPAL association's technical rules: 1200 × 800 × 144 mm, a weight of about 25 kg and a safe working load of 1500 kg. Units made in Russia may instead follow GOST 33757-2016, whose main sizes are 1200 × 800 and 1200 × 1000 mm. Any wooden platform that crosses a border also has to meet the phytosanitary standard ISPM 15 and carry its treatment mark.\n\n## Euro pallet dimensions, weight and load under EPAL\n\nThe EPAL product data sheet gives a length of 1200 mm, a width of 800 mm and a height of 144 mm. It is built from 11 boards, 9 blocks and 78 nails. It weighs roughly 25 kg. The safe working load is 1500 kg, and in a loaded stack on a level floor the bottom unit carries up to 5500 kg. Forks enter from all four sides. The bottom boards are chamfered, which suits conveyors and high-bay racking.\n\n## How to recognise a genuine EPAL Euro pallet\n\nA genuine one is identified by the marks on its blocks: the EPAL oval on the left corner block, the IPPC mark with country code, producer number and HT on the middle block, and next to it the licence number and the production year and month. After repair by an EPAL licensee the middle block carries a repair nail with the logo. Without these marks it is an ordinary 1200 × 800 platform, not EPAL.\n\n[[fig:1]]\n\n## Sizes under Russian GOST 33757-2016\n\nGOST 33757-2016 took effect on 1 May 2017, replacing GOST 9078-84 and GOST 9557-87. It covers types P2, P4, 2P2, 2P4, 2PO4 and 2PV2, single- and double-deck, with two or four fork entries. Sizes 1200 × 800 and 1200 × 1000 mm suit every mode of transport and foreign trade, while types with overhangs of 1600 × 1200 and 1800 × 1200 mm are for water, rail and road. Height under the standard is 100, 150 or 180 mm, so the familiar 144 mm belongs to EPAL rules and not to GOST.\n\nThe tolerance on overall size is ±5 mm. The 1200 × 800 size weighs no more than 40 kg, the 1200 × 1000 size no more than 45 kg. Gross load with an even load on 85% of the deck is up to 1000 kg (bags, one large item) or 1250 kg (loose boxes) for 1200 × 800, and up to 1350 kg for 1200 × 1000. Timber moisture is limited to 22%, and softwood lumber must be at least grade 2 under GOST 8486, grade 3 only by agreement. Service life is at least 150 handling cycles for the two-way type and 300 for the four-way type.\n\n## Writing the type into a contract\n\nClause 3.8 builds the designation from type, gross load in tonnes, material and standard number, for example \"Pallet 2P4-1.0 D GOST 33757-2016\". We advise copying such a line into the specification word for word. For EPAL goods, state \"EPAL\" and the IPPC HT mark separately, because the words \"euro\" or \"1200 × 800\" bind the supplier to neither an EPAL licence nor heat treatment.\n\nGOST units are branded on the long sides of the blocks with the maker, type and designation, own weight, gross load, production date and standard number. Empties are strapped in bundles, kept in a covered store in stacks no higher than 3 m, and protected from rain in transit.\n\n## IPPC mark and HT heat treatment under ISPM 15\n\nISPM 15 requires wood packaging in international trade to be made of debarked wood and to go through an approved treatment. Heat treatment (HT) means at least 56 °C through the full thickness of the wood for at least 30 continuous minutes, dielectric heating (DH) means at least 60 °C for 1 minute, and a third code stands for methyl bromide (MB). The mark sits in a frame with the IPPC symbol, the two-letter ISO country code, the producer code issued by the national plant protection organisation and the treatment code.\n\nBark remnants are allowed if a piece is under 3 cm wide or, when wider, has an area under 50 cm². Thin wood of 6 mm or less and packaging made of plywood, particleboard or OSB fall outside the standard, so moulded platforms need no mark. A typical exporter's mistake is to ship on unmarked wood, which the importing country's plant inspectors may refuse to clear.\n\n## Euro pallet lot sampling on receipt\n\nA lot under GOST 33757-2016 is units of one type and size with one quality document listing maker, lot number, quantity, production date and test results. Unless another plan is agreed, two-stage sampling at AQL 6.5% applies to appearance, size, weight and marking. For a lot of up to 150 the first sample is 8 pallets: no nonconforming units accepts the lot and three or more reject it. With one or two, a second sample of 8 is inspected and the defects of both samples are added up, so three or fewer out of 16 accept the lot and four or more reject it. For 281 to 500 units the first sample is 20, with acceptance number 2 and rejection number 5, and the second stage of another 20 accepts at 6 and rejects at 7.\n\n[[fig:2]]\n\nSupplier offers are in the [pallet catalog](/catalog?q=pallets), the delivered figure to your warehouse comes from the [delivered price calculator](/tools), and regular volumes go through a [supply tender](/rfq) that names the GOST designation or EPAL. Packing cargo for sea transport is covered in the article on [used shipping containers](/blog/containers-sale-lease).",
   "faq": [
-    {"q": "What is the difference between a EUR pallet and a FIN pallet?", "a": "A EUR pallet measures 1200×800 mm and a FIN pallet 1200×1000 mm. The FIN pallet is wider and better for bags, drums and bulky goods; the EUR pallet is the standard for retail chains and European road freight."},
-    {"q": "Do domestic shipments need ISPM 15 treatment?", "a": "Usually not. ISPM 15 applies to wood packaging in international shipments; check the destination country's rules in advance."},
-    {"q": "How many euro pallets fit in a truck?", "a": "A standard 13.6 m trailer takes 33 loaded EUR pallets in one tier. Empty pallets in stacks fit several hundred, depending on body height and weight limits."},
-    {"q": "Are new or used pallets better value?", "a": "Used pallets are cheaper and fine for in-house storage. Exports, automated warehouses and retail chains usually require new or grade A pallets with a legible stamp."}
+    {
+      "q": "What size is a Euro pallet?",
+      "a": "The EPAL Euro pallet measures 1200 × 800 × 144 mm and weighs about 25 kg. Its safe working load is 1500 kg."
+    },
+    {
+      "q": "How does a GOST 33757-2016 pallet differ from EPAL?",
+      "a": "GOST sets types, sizes of 1200 × 800 and 1200 × 1000 mm, heights of 100, 150 or 180 mm and weights up to 40 or 45 kg. An EPAL pallet follows the association's rules, is 144 mm high and carries a licence number and the EPAL mark."
+    },
+    {
+      "q": "What does HT on a pallet mean?",
+      "a": "Heat treatment under ISPM 15: the wood is held at 56 °C or more through its full thickness for at least 30 minutes. Unmarked wood packaging may be refused at the border."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 33757-2016 Flat wooden pallets. Specifications",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/2/gost_33757-2016_mezhgosudarstvennyy_standart_poddony_ploskie.html"
+    },
+    {
+      "title": "EPAL: product data sheet EPAL Euro pallet QR 800 × 1200 mm",
+      "url": "https://cn.epal-pallets.org/fileadmin/user_upload/ntg_package/images/Produktdownloads/Produktdatenbla__tter/GB/EPAL-DS_Europalette_QR-Code_GB.pdf"
+    },
+    {
+      "title": "IPPC: ISPM 15 Regulation of wood packaging material in international trade",
+      "url": "https://www.ippc.int/static/media/files/publication/en/2017/05/ISPM_15_2013_En_2017-05-25_PostCPM12_InkAm.pdf"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Wooden, plastic and presswood pallets", "columns": ["", "Wooden", "Plastic", "Presswood"], "rows": [
-      {"label": "Price", "values": ["Low", "High", "Medium"]},
-      {"label": "Repair", "values": ["Possible", "No", "No"]},
-      {"label": "ISPM 15", "values": ["Treatment needed", "Not needed", "Not needed"]},
-      {"label": "Hygiene", "values": ["Medium", "High", "Medium"]},
-      {"label": "Typical use", "values": ["Storage, export", "Food, pharma", "One-way export"]}
-    ]},
-    {"type": "facts", "title": "EUR pallet in figures", "items": [
-      {"value": "1200×800", "label": "Size, mm"},
-      {"value": "≈1500 kg", "label": "Dynamic load"},
-      {"value": "≤4000 kg", "label": "Static load"},
-      {"value": "20–25 kg", "label": "Pallet weight"},
-      {"value": "33 pcs", "label": "Per 13.6 m trailer"},
-      {"value": "≤22%", "label": "Wood moisture"}
-    ]},
-    {"type": "steps", "title": "Buying pallets and packaging in bulk", "steps": [
-      {"title": "Specification", "text": "Type, size, grade, load, HT required or not"},
-      {"title": "Samples", "text": "Check stamp, wood and film"},
-      {"title": "Contract", "text": "Delivered price, schedule, defect tolerance"},
-      {"title": "Receipt", "text": "Sample check, moisture, roll weight"},
-      {"title": "Pallet loop", "text": "Return or exchange of used pallets"}
-    ]}
+    {
+      "type": "compare",
+      "title": "EPAL Euro pallet and GOST 33757-2016 pallets",
+      "columns": [
+        "Parameter",
+        "EPAL 1200×800",
+        "GOST 1200×800",
+        "GOST 1200×1000"
+      ],
+      "rows": [
+        {
+          "label": "Height",
+          "values": [
+            "144 mm",
+            "100, 150 or 180 mm",
+            "100, 150 or 180 mm"
+          ]
+        },
+        {
+          "label": "Pallet weight",
+          "values": [
+            "about 25 kg",
+            "max 40 kg",
+            "max 45 kg"
+          ]
+        },
+        {
+          "label": "Load",
+          "values": [
+            "1500 kg working",
+            "1000 or 1250 kg gross",
+            "1350 kg gross"
+          ]
+        },
+        {
+          "label": "Marking",
+          "values": [
+            "EPAL, IPPC HT, date",
+            "branded on blocks",
+            "branded on blocks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Receiving a lot of pallets under GOST 33757-2016",
+      "steps": [
+        {
+          "title": "Document",
+          "text": "One quality document per lot"
+        },
+        {
+          "title": "Marks",
+          "text": "GOST designation, EPAL and IPPC HT"
+        },
+        {
+          "title": "Sample",
+          "text": "8 pallets for a lot of up to 150"
+        },
+        {
+          "title": "Checks",
+          "text": "Size ±5 mm, weight, moisture up to 22%"
+        },
+        {
+          "title": "Report",
+          "text": "Defects and decision on the lot"
+        }
+      ]
+    }
   ]
 }

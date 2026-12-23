@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Confirmed in GOST 2081-2010 (3.2.1 uses of A and B; Table 1 46.3/46.2, biuret 0.6/1.4, NH3 0.01 / 0.02/0.03, water 0.3/0.6; Table 2 94/70/50, 3/5/5, 6 mm, 1.4/1.2/1.0 MPa; Table 3 46.0, 3.0, 0.03, 0.3; 3.2.5 additives, 45.5%; 20/50 kg, <=1 t; class 3, 10 mg/m3) and Rahmanian et al. 2015 (1.65 vs 2.82/3.06 mm, 3.80 N vs 10-17 N, prills dissolve faster)."
     },
     "es": {
       "verdict": "fail",

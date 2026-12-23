@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Lint ok. Confirmed in this run: GOST 32511-2013 FAME ≤7.0% vol, footnote 4 (only when FAME added), density 820.0–845.0; EN 16734:2022 (≤10.0%, B10-compatible vehicles, supersedes 2016+A1:2018, refers to EN 14214:2012+A2:2019, national legislation note); BS EN 16709:2024 (B20/B30, EN 14214 FAME + EN 590, captive fleets, designed or adapted vehicles); DOE 2017 (B5 → D975, 6–20% → D7467, D6751, nearly 80% of OEMs up to B20); alta 3826 00 100 0 (≥96.5% vol, FAMAE); Measurement Canada table covers biodiesel and blends incl. B100. Minor: 3826 00 100 0 is FAMAE (monoalkyl esters), not only methyl esters."
     },
     "es": {
       "verdict": "fail",

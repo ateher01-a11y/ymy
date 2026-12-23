@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Main query 'methanol grades' in metaTitle. GOST 2222-2025 (in force 01.03.2026, Table 1 limits, Annex A uses, combined-sample properties 1-3/5/9, UN 1230, 3222/319, flash 6 C, 440 C, 6.98-35.5%, 15/5 mg/m3, 30 g, PPE, sampling, 6 months) and IMPCA v9 10 Jun 2021 limits confirmed; comparison logic correct."
     },
     "es": {
       "verdict": "fail",

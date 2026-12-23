@@ -1,34 +1,120 @@
 {
-  "title": "How to Write an RFQ: Structure, Template and Common Mistakes",
-  "description": "How to write an RFQ that suppliers answer in a comparable way: what to include, how to set the Incoterms basis and a response format, and the mistakes to avoid.",
-  "keywords": ["how to write an RFQ", "request for quotation", "RFQ template", "what to include in an RFQ", "RFQ vs RFP", "supplier quotation request"],
-  "body": "A request for quotation (RFQ) is the document in which a buyer asks several suppliers to price a clearly defined product under clearly defined delivery terms. Knowing how to write an RFQ well matters for one reason: it decides whether you get five comparable offers or five prices for five slightly different products on five different terms. Below is the structure of a good RFQ, the process, and the mistakes that cost buyers time and money.\n\n## RFQ vs RFI, RFP and tender\n\nAn RFQ fits when you already know exactly what you are buying and you choose mainly on price and lead time. If the product or the solution is still open, start with an RFI (request for information) or an RFP (request for proposal). A tender or a reverse auction is a formal procedure with fixed rules for bidding and picking a winner — see our guide to the [reverse auction](/blog/reverse-auction-procurement).\n\n[[fig:1]]\n\n## What to include in an RFQ\n\nA good RFQ answers the supplier's questions before they are asked. The minimum set of sections:\n\n- **Product and specification** — name, grade, standard (EN, ASTM, ISO, GOST for Russian-origin goods), key parameters, tolerances, packaging. For petroleum products give the class and grade, for steel the grade and dimensions.\n- **Quantity** — lot size, unit (tonnes, cubic metres, pieces), allowed tolerance (often ±5–10% for bulk and liquid cargo), and the delivery schedule if shipments are split.\n- **Delivery basis** — an Incoterms 2020 rule with a named place: \"FCA Rotterdam terminal\", \"CPT buyer's warehouse\", \"FOB Novorossiysk\". Without it prices cannot be compared; see [Incoterms 2020 explained](/blog/incoterms-2020-guide).\n- **Dates** — required delivery date or loading window, the deadline for answers, and how long the price must stay valid.\n- **Commercial terms** — currency, prices with or without VAT, payment terms (prepayment, letter of credit, escrow, deferred payment).\n- **Documents and quality** — certificate of quality or EN 10204 inspection certificate, conformity documents, certificate of origin, right to an independent inspection.\n- **Contacts and how to reply** — who receives the quotation and in which format.\n\n## How to write an RFQ step by step\n\nFirst collect the internal requirement: who will use the product, which parameters are critical and where an equivalent is acceptable. Then set an internal budget estimate so unrealistic quotes stand out at once. Send the request to several suppliers at the same time — usually 3–7, enough for competition without turning the comparison into a project of its own. Every supplier gets the same text; that is the basic condition of a fair comparison.\n\n[[fig:2]]\n\n## Response format: getting comparable quotes\n\nThe most common problem is that every supplier replies in its own layout. The fix is to attach a table that suppliers fill in:\n\n| Field | What we ask for |\n|---|---|\n| Unit price | In the RFQ currency, with and without VAT |\n| Basis | Incoterms 2020 rule and named place |\n| Freight | Included in the price or as a separate line |\n| Lead time | Days from order or prepayment |\n| Payment | Proposed payment terms |\n| Validity | Date until which the price holds |\n| Deviations | Where the offer differs from the spec |\n\nThe deviations line matters: the supplier states openly that it offers another standard or packaging, and you do not discover it at delivery. If suppliers quote on different bases, convert them to a delivered price to your site with the portal's delivered-price calculator.\n\n[[fig:3]]\n\n## Common RFQ mistakes\n\n- A specification \"same as last time\" with no grade or standard — suppliers quote different things.\n- No delivery basis, or a city without a named place: \"Hamburg\" can mean the seller's warehouse or yours.\n- No price validity — a week later the offer no longer stands.\n- Suppliers received different versions of the RFQ, or clarifications were given only by phone.\n- Sending RFQs with no intention to buy, just to benchmark the current supplier: the market notices quickly and stops answering.\n\n> Send every clarification you give to one supplier in writing to all bidders. Otherwise you compare offers made on different terms, and in a dispute you cannot show that the choice was fair.\n\nQuotations are not yet a contract. After the comparison, negotiate with one or two finalists and fix the agreed terms in the supply contract.\n\n## How to send an RFQ on the portal\n\nOn the portal you do not need to e-mail suppliers one by one: create a [new RFQ](/rfq/new), pick the product from the catalog, enter quantity, Incoterms basis and the reply deadline — the form already has the fields needed for comparison. Suppliers answer in one format, you see the prices side by side and can move the best bidders into a reverse auction. Check the counterparty before ordering and pay through an escrow deal: the seller is paid after acceptance. To see who supplies your product at all, start with the [catalog](/catalog?q=steel+products) or the supplier search.",
+  "title": "How to Write an RFQ That Suppliers Answer on the Same Terms",
+  "metaTitle": "How to write an RFQ: request for quotation checklist and template",
+  "description": "What a request for quotation must state so that supplier answers compare line by line, with a six-point checklist, a response table, a validity date and the usual mistakes.",
+  "keywords": [
+    "how to write an rfq",
+    "request for quotation",
+    "rfq template",
+    "rfq vs rfp",
+    "quotation validity period"
+  ],
+  "body": "To write an RFQ (request for quotation) that works, describe the goods, quantity, delivery rule, timing and payment so precisely that answers from different companies can be compared line by line without follow-up emails. If one of these conditions is missing, each supplier fills the gap in its own way, and you end up comparing amounts that do not match.\n\n## RFQ versus RFI, RFP and tender\n\nAn RFQ suits a buyer that already has a fixed specification and chooses mainly on amount and delivery time. If the product or solution is not yet defined, a request for information (RFI) or a request for proposal (RFP) goes out first, and the supplier proposes its own option. A tender or a reverse auction runs under rules announced in advance and ends with a winner; that mechanism is covered in the article on the [reverse auction](/blog/reverse-auction-procurement).\n\nA quotation is usually not a binding contract. US federal rules say so directly. Under FAR 13.004(a) a quotation is not an offer and cannot be accepted by the Government to form a binding contract. Russian law treats a proposal sent to an indefinite circle of persons as an invitation to make offers unless it says otherwise (Article 437(1) of the Civil Code). So the RFQ text says whether the buyer commits to contract with the best answer and by what date it will announce the decision.\n\n[[fig:1]]\n\n## What to write in an RFQ to a supplier\n\nThe minimum set of conditions has six points:\n\n- goods: name, grade, standard (GOST, EN or ASTM) and the key properties to be checked on acceptance;\n- quantity: lot size, unit (tonnes, m³, pieces), permitted tolerance and the schedule if there are several shipments;\n- delivery: an Incoterms 2020 rule with an exact place, for example FCA a named depot or DAP the buyer's warehouse;\n- delivery date and the date until which the quotation remains valid;\n- payment: prepayment, deferral or letter of credit, the currency and how conversion is handled;\n- documents: quality certificate, declaration or certificate of conformity, invoice and transport documents.\n\nWrite quality as properties from the standard. For diesel fuel that means the grade and class under its standard, for steel the grade and dimensions. How FCA and DAP differ in risk and charges is explained in the [Incoterms reference](/incoterms).\n\n## RFQ template: response table and validity\n\nThe most useful part of an RFQ is a single requirement: answers come back in a common table. It has six lines: the unit amount without VAT and with VAT, delivery, shipment date, quotation validity and payment terms. Delivery that a supplier has folded into the unit amount then shows at once and needs no recalculation.\n\nSet the validity as a calendar date. A wording like valid at the time of reply does not work, because a rate without a date may no longer hold by the time the contract is agreed. If the goods can ship under several Incoterms rules, each rule gets its own line in the table.\n\n## Request for quotation in Russian public procurement\n\nIn Russian state procurement the electronic request for quotations is a competitive method (Part 2 of Article 24 of 44-FZ). The winner is the participant whose application meets the notice and who offered the lowest contract amount. It may be used when the initial maximum amount does not exceed 20 million roubles until 31 December 2027 and 10 million roubles after that date (point 1 of Part 10 of Article 24 with its note). Review is fast. The committee examines applications no later than two working days after the deadline (Article 50). Buyers under 223-FZ may also choose a request for quotations (Part 3.1 of Article 3) and set the procedure in their procurement regulation.\n\nA private company is not bound by these rules, yet two habits from 44-FZ are worth copying: announce in advance that the lowest amount among compliant answers wins, and name the date on which results are announced.\n\n## Mistakes buyers make when they write an RFQ\n\nThe main mistake is leaving out the delivery rule and payment. Then one supplier quotes at its own warehouse with prepayment, another delivered with deferral, and the smallest number in the table turns out to be the most expensive option. The second is a vague specification such as winter diesel without the standard (GOST or EN 590) and class, which brings answers for different classes. The third is a missing validity date, after which the supplier recalculates by the time you are ready to sign.\n\nCheck every recipient before sending, not only the winner afterwards. An RFQ often grows into a contract for several shipments, and terminating it costs more than screening a company out before it receives the request.\n\n## Sending an RFQ through YMY\n\nOn the portal the request is posted in the [tenders section](/rfq), where suppliers answer on the same terms. Offers in the [supplier catalog](/catalog?q=petroleum+products) and the [delivered price calculator](/tools) give a reference amount with delivery to your city. Screen the bidders too. Each company that answers can be opened in the counterparty check with its YMY profile, verification level, deals, disputes, payment discipline on the portal and a sanctions-list check. Payment after the award goes by bank transfer under the contract with the supplier, and a letter of credit or deferral is agreed with that supplier.\n\n[[fig:2]]",
   "faq": [
-    {"q": "What is the difference between an RFQ and an RFP?", "a": "An RFQ asks for prices on a fully specified product, so offers are compared mainly on price and terms. An RFP asks suppliers to propose a solution, so offers differ in content and are scored on several criteria."},
-    {"q": "How many suppliers should receive an RFQ?", "a": "Usually 3–7. Fewer than three gives weak competition; more than ten makes the comparison slow and the quality of answers tends to drop."},
-    {"q": "How long should suppliers have to respond?", "a": "For standard stock items typically 2–5 working days; for made-to-order or imported goods 1–3 weeks. Give an exact date and time."},
-    {"q": "Is a buyer obliged to buy from the lowest bidder?", "a": "An RFQ by itself usually does not oblige the buyer to sign a contract unless it says so or procurement rules require it. Public and corporate procurement have their own rules — check with your lawyer."}
+    {
+      "q": "What is the difference between an RFQ and an RFP?",
+      "a": "In an RFQ the buyer describes the goods and terms exactly and compares mainly amount and timing. In an RFP the supplier proposes its own solution, and answers are compared on several criteria."
+    },
+    {
+      "q": "Is a supplier's quotation a binding offer?",
+      "a": "Not automatically. Under FAR 13.004(a) a quotation is not an offer in US federal purchasing, and under Article 437(1) of the Russian Civil Code a proposal to an indefinite circle of persons is an invitation to make offers. State in the RFQ whether you commit to contract with the best answer."
+    },
+    {
+      "q": "What should an RFQ template include?",
+      "a": "Specification with standard and acceptance properties, quantity and tolerance, an Incoterms 2020 rule with an exact place, delivery date, payment terms, required documents and a common response table with a validity date."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Federal Acquisition Regulation 13.004 Legal effect of quotations",
+      "url": "https://www.acquisition.gov/far/13.004"
+    },
+    {
+      "title": "Russian Civil Code, Article 437. Invitation to make offers. Public offer",
+      "url": "https://zakonrf.info/gk/437/"
+    },
+    {
+      "title": "44-FZ, Article 24. Methods of selecting suppliers",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_144624/1a53d0d0a68bafedeba16e5a1d0b19e4ad8c2a76/"
+    },
+    {
+      "title": "44-FZ, Article 50. Electronic request for quotations",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_144624/e6a4e8fc0c07a7a93a4932126b9b84b470e5fa34/"
+    },
+    {
+      "title": "223-FZ, Article 3. Principles and main provisions of procurement",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_116964/fddec0f5c16a67f6fca41f9e31dfb0dcc72cc49a/"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "RFI, RFQ, RFP and tender: when to use which", "columns": ["", "When you need it", "What you get"], "rows": [
-      {"label": "RFI", "values": ["Exploring the market", "List of suppliers"]},
-      {"label": "RFQ", "values": ["Product fully defined", "Prices on equal terms"]},
-      {"label": "RFP", "values": ["You need a solution", "Different proposals"]},
-      {"label": "Tender", "values": ["Formal selection", "Winner by set rules"]}
-    ]},
-    {"type": "steps", "title": "How to write and run an RFQ", "steps": [
-      {"title": "Requirement", "text": "Spec, quantity, critical parameters"},
-      {"title": "Terms", "text": "Incoterms basis, dates, payment, documents"},
-      {"title": "Reply format", "text": "One table for all suppliers"},
-      {"title": "Send out", "text": "Same text to 3–7 suppliers"},
-      {"title": "Compare", "text": "Delivered price and deviations"},
-      {"title": "Select", "text": "Negotiate with finalists, sign contract"}
-    ]},
-    {"type": "facts", "title": "RFQ rules of thumb", "items": [
-      {"value": "3–7", "label": "Suppliers to invite"},
-      {"value": "2–5 days", "label": "Reply time for stock items"},
-      {"value": "7–30 days", "label": "Typical price validity"},
-      {"value": "±5–10%", "label": "Quantity tolerance, bulk and liquids"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Request for quotations under 44-FZ and a commercial RFQ",
+      "columns": [
+        "Parameter",
+        "Request for quotations, 44-FZ",
+        "Commercial RFQ"
+      ],
+      "rows": [
+        {
+          "label": "Winner",
+          "values": [
+            "Lowest contract amount",
+            "By the rules in the request"
+          ]
+        },
+        {
+          "label": "Amount limit",
+          "values": [
+            "20 million roubles until 31.12.2027",
+            "None"
+          ]
+        },
+        {
+          "label": "Review of applications",
+          "values": [
+            "Up to 2 working days",
+            "Period set in the request"
+          ]
+        },
+        {
+          "label": "Where it runs",
+          "values": [
+            "EIS and electronic platform",
+            "Email or portal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to write a request for quotation",
+      "steps": [
+        {
+          "title": "Specification",
+          "text": "Grade, standard, acceptance properties"
+        },
+        {
+          "title": "Volume and schedule",
+          "text": "Unit, tolerance, shipment dates"
+        },
+        {
+          "title": "Delivery and payment",
+          "text": "Incoterms 2020 rule with place, payment terms"
+        },
+        {
+          "title": "Response form",
+          "text": "Common table, quotation validity date"
+        },
+        {
+          "title": "Recipient check",
+          "text": "Every company before sending"
+        },
+        {
+          "title": "Award",
+          "text": "Date and selection rule announced in advance"
+        }
+      ]
+    }
   ]
 }

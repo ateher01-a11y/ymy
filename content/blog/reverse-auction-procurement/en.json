@@ -1,33 +1,71 @@
 {
-  "title": "Reverse Auction Procurement: How to Cut Supplier Prices Safely",
-  "description": "Reverse auction procurement explained: when it pays off, how to set the lot, starting price and bid decrement, which bidding rules to use and how to protect quality.",
-  "keywords": ["reverse auction procurement", "reverse auction", "e-auction for suppliers", "online reverse auction", "reverse bidding", "procurement auction best practices"],
-  "body": "Reverse auction procurement is a sourcing event with one buyer and several suppliers who lower their prices in real time to win the contract. For standard goods such as fuel, steel products or cable it often delivers savings that emails and phone negotiations cannot. But an auction only works with proper preparation: a comparable lot, qualified bidders and clear rules. Here is how to run a reverse auction so that a low price does not turn into a failed delivery.\n\n## What a reverse auction is and how it differs from a tender\n\nIn a normal auction buyers push the price up; in a reverse auction sellers push it down. Each new bid must beat the current best bid by a set decrement, and bidding runs for a limited time, usually from 20 minutes to a couple of hours.\n\nA classic tender or RFP is a single sealed round: the supplier submits a price without seeing competitors, and the buyer then compares bids on several criteria. The auction is often a second stage: first an RFQ and supplier qualification, then live bidding among the approved bidders only. How to collect comparable offers in the first stage is covered in our guide on [how to write an RFQ](/blog/rfq-how-to-write).\n\n## When a reverse auction pays off\n\nThe format works when three conditions are met: the product can be specified unambiguously, there are enough suppliers (ideally 3–5 or more), and the volume is attractive to the market.\n\n| Good fit | Poor fit |\n|---|---|\n| Diesel, gasoline, bitumen to EN or GOST | Custom-engineered equipment |\n| Steel products, cable, cement | Services where team and expertise matter |\n| Recurring scheduled deliveries | Market with 1–2 producers |\n| Freight on a standard lane | Urgent one-off purchase |\n\nIf lead time, service or quality matter besides price, buyers use a multi-attribute auction, where each bid gets a score that includes non-price terms, or they fix those terms firmly in the specification and let suppliers compete on price alone.\n\n## How to prepare reverse auction procurement\n\nPreparation takes longer than the bidding itself. The sequence:\n\n1. **Define the lot** — product, standard, volume, delivery schedule, Incoterms 2020 basis or delivered to your site.\n2. **Qualify bidders** — admit only suppliers who passed checks and confirmed they can deliver.\n3. **Set the starting price** — based on recent purchases, market quotes or a first RFQ round; an inflated start eats the savings.\n4. **Set the rules** — bid decrement, duration, auto-extension, what bidders can see.\n5. **Run the event** and record the bid history.\n6. **Sign the contract** with the winner on the terms announced in advance.\n\n[[fig:1]]\n\n## Bidding rules: what suppliers can see\n\nThe key setting is transparency. The more information bidders have, the more active the bidding, but the higher the risk of collusion and minimum-step bidding.\n\n[[fig:2]]\n\nTypical settings for commercial events: a decrement of 0.5–2% of the starting price, a main phase of 20–60 minutes, and an extension of 2–5 minutes when a bid comes in during the final minutes. Auto-extension stops last-second sniping and gives everyone a chance to respond.\n\n[[fig:3]]\n\n## Risks and how to reduce them\n\n- **Abnormally low bids.** A supplier wins below cost and then fails to deliver or swaps the product. Ask for a price breakdown if the bid falls more than 20–25% below the start, and require a performance guarantee.\n- **Collusion.** With few bidders who know each other, prices may freeze. Invite new suppliers and use rank-only visibility.\n- **Quality erosion.** Anything not written into the specification becomes a place to save money. Fix the standard, certificate of quality, inspection and penalties.\n- **Strategic relationships.** Do not auction every small item; key suppliers need long-term contracts.\n\n> Announce before the event that the lowest compliant bid wins. If you squeeze the winner after the auction or award the contract to someone else, strong suppliers will simply not come next time.\n\nIn Russian public procurement, the e-auction rules, bid step and anti-dumping measures are set by law; see our article on [public procurement under 44-FZ and 223-FZ](/blog/procurement-44-223-fz).\n\n## How to run a reverse auction on the portal\n\nCreate a [new purchase request](/rfq/new): state the product, volume, delivery basis and dates, and choose the format \"tender with reverse auction\". Invite suppliers from the [catalog](/catalog?q=wholesale+diesel) and screen them in advance with the [counterparty check](/check). After the event, close the deal with the winner through escrow: the seller is paid only after you accept the goods.",
+  "title": "How a Reverse Auction Works in B2B Procurement",
+  "metaTitle": "Reverse auction procurement: bid steps, timing and lot rules",
+  "description": "How a buyer runs a downward-bidding event for goods: how it differs from a sealed tender, bid steps and timing taken from a codified rulebook, low-bid safeguards and lot design.",
+  "keywords": [
+    "reverse auction",
+    "reverse auction procurement",
+    "e-auction procurement rules",
+    "bid decrement in procurement",
+    "abnormally low bids"
+  ],
+  "body": "In a reverse auction one buyer invites suppliers to bid the price down in turn until the best offer is left. The easiest way to see how it works in procurement is a public rulebook where every minute is fixed, and Russia's federal law on state procurement, 44-FZ, is one: a company can borrow its timing and bid steps as a template for its own event.\n\n## Reverse auction versus a sealed tender\n\nUnder Part 5 of Article 24 of 44-FZ the winner of an electronic auction is the participant whose application meets the notice and who offered the lowest contract amount. In a tender (a competition in Russian terms) a committee scores several criteria instead, such as delivery time and experience. That is the main difference. In an auction, quality, lead time and the supplier's track record are checked when bidders are admitted, and the bids themselves compare a single number.\n\nThe Russian Civil Code treats auctions and competitions as two forms of trading under Article 447, and paragraph 6 extends its general rules to contracts for buying goods, works and services. An event with only one participant is declared void under paragraph 5 of that article.\n\n[[fig:1]]\n\n## Bid decrement and timing in a codified rulebook\n\nArticle 49 of 44-FZ sets the bidding mechanics. Each new bid lowers the current minimum by a step of 0.5% to 5% of the initial maximum contract amount, and the step is counted from that starting figure, not from the last bid. The electronic platform rejects automatically a bid equal to zero, equal to the bidder's own previous bid or higher than it. Bids are accepted for four minutes. Every new bid extends acceptance by another four minutes, but the whole bidding phase lasts no longer than five hours.\n\nAfter the main phase each participant has ten minutes to submit one more offer no lower than the minimum already received, which settles second and later places. Bids are shown without the bidders' names: the platform displays the amounts, the time they were placed and the time left. If the starting figure has been driven down to 0.5% or less, the event switches direction and participants bid a fee for the right to sign the contract.\n\n[[fig:2]]\n\n## Abnormally low bids and how to guard against them\n\nAggressive underbidding hurts performance, and 44-FZ has a separate article on it. Under Article 37, when the initial maximum amount exceeds 15 million roubles and the winner has cut it by 25% or more, the winner must provide performance security one and a half times the amount set in the notice (where security is required), and no less than 10% of the initial amount or the advance. A private company is not bound by this, but the logic carries over. After a stated drop threshold the supplier justifies its bid in writing or provides a bank guarantee, and the threshold and requirements are announced before bidding opens.\n\n## Writing the lot before the auction starts\n\nRussian buyers under the corporate procurement law 223-FZ may choose an auction as one of the competitive methods (Part 3.1 of Article 3) and set the step, duration and admission rules in their own procurement regulation. A company outside both laws writes its rules itself, and that is where most mistakes happen.\n\nThe usual one is opening bidding on a loosely described lot. If one supplier bids FCA at its depot with prepayment and another DAP at the buyer's warehouse with 30 days' deferral, the lowest bid does not mean the lowest total outlay. Compare delivered amounts instead. Fix the grade and standard of the goods in advance, along with the volume and quantity tolerance, the Incoterms 2020 rule, the shipment schedule, the payment terms and the acceptance procedure. How to put these terms into one document is covered in the article on [how to write an RFQ](/blog/rfq-how-to-write).\n\n## Running a reverse auction on YMY\n\nWe recommend bidding as the second stage, after qualification, with only admitted suppliers taking part, because the auction compares one number and anything not checked beforehand cannot be fixed after the winner is declared without a dispute. For admission, open each company in the [counterparty check](/check): it shows the YMY profile, verification level, deals, disputes and payment discipline on the portal, a sanctions-list check and links to official Russian registers.\n\nThe event itself is published in the [tenders and auctions section](/rfq) with the lot description and the step rules. Offers in the [petroleum products catalog](/catalog?q=petroleum+products), with delivery to your city, give a reference for the starting amount. The contract with the winner is signed on the lot terms, and payment goes by bank transfer under that contract. A letter of credit or deferred payment is agreed with the supplier before bidding, so that the payment term is part of the lot and the same for every participant.",
   "faq": [
-    {"q": "What is the difference between a reverse auction and a tender?", "a": "In a tender, suppliers submit one sealed price and the buyer compares bids. In a reverse auction, bidders see the progress and lower their prices several times in real time."},
-    {"q": "How many suppliers do you need for a reverse auction?", "a": "Technically two, but real competition usually starts with 3–5 qualified suppliers. With only one or two, negotiation or an RFP works better."},
-    {"q": "What bid decrement should I use?", "a": "Commercial events typically use 0.5–2% of the starting price. Too small a step drags the event out; too large a step stops it quickly."},
-    {"q": "Can a reverse auction consider more than price?", "a": "Yes: either fix lead time and quality firmly in the specification and compete on price only, or use a multi-attribute auction that scores non-price terms."}
+    {
+      "q": "What is the difference between a reverse auction and a tender?",
+      "a": "In a reverse auction suppliers lower their bids in real time and the lowest amount among admitted bidders wins. A tender compares several performance criteria, and a committee chooses the winner."
+    },
+    {
+      "q": "What bid step does 44-FZ set?",
+      "a": "Under Part 3 of Article 49 of 44-FZ each bid lowers the current minimum by 0.5–5% of the initial maximum contract amount. Bids are accepted for four minutes, extended by four minutes after each new bid, for no longer than five hours."
+    },
+    {
+      "q": "What happens if only one supplier joins the auction?",
+      "a": "Under paragraph 5 of Article 447 of the Russian Civil Code an auction with one participant is declared void. What happens next is set by the applicable procurement law or by the buyer's own rules."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Russian Civil Code, Article 447. Conclusion of a contract at auction or tender",
+      "url": "https://zakonrf.info/gk/447/"
+    },
+    {
+      "title": "44-FZ, Article 24. Methods of selecting suppliers",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_144624/1a53d0d0a68bafedeba16e5a1d0b19e4ad8c2a76/"
+    },
+    {
+      "title": "44-FZ, Article 49. Electronic auction procedure",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_144624/b049ab61078e25e03a91a0999ed81ee37a622560/"
+    },
+    {
+      "title": "44-FZ, Article 37. Anti-dumping measures in tenders and auctions",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_144624/61657e3f731b9c26e662efa54b60c51fd48fded0/"
+    },
+    {
+      "title": "223-FZ, Article 3. Principles and main provisions of procurement",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_116964/fddec0f5c16a67f6fca41f9e31dfb0dcc72cc49a/"
+    }
   ],
   "figures": [
-    {"type": "steps", "title": "How to run a reverse auction", "steps": [
-      {"title": "Lot and spec", "text": "Product, standard, volume, schedule, basis"},
-      {"title": "Qualification", "text": "Check and approve the bidders"},
-      {"title": "Starting price", "text": "From past purchases and market quotes"},
-      {"title": "Bidding rules", "text": "Decrement, duration, extension, visibility"},
-      {"title": "Live event", "text": "Suppliers lower prices in real time"},
-      {"title": "Contract", "text": "With the winner on announced terms"}
-    ]},
-    {"type": "compare", "title": "Bid visibility formats", "columns": ["", "What the supplier sees", "Pro", "Con"], "rows": [
-      {"label": "Open price", "values": ["The best bid", "Active bidding", "Minimum-step bids"]},
-      {"label": "Rank only", "values": ["Its own rank", "Less collusion", "More cautious bids"]},
-      {"label": "Blind", "values": ["Only its own bid", "No anchor", "Weak momentum"]}
-    ]},
-    {"type": "facts", "title": "Typical commercial auction settings", "items": [
-      {"value": "0.5–2%", "label": "Bid decrement"},
-      {"value": "20–60 min", "label": "Main phase"},
-      {"value": "2–5 min", "label": "Auto-extension"},
-      {"value": "3–5+", "label": "Bidders"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Auction and tender under 44-FZ",
+      "columns": ["Feature", "Electronic auction", "Electronic tender"],
+      "rows": [
+        { "label": "Winner", "values": ["Lowest contract amount", "Best performance terms"] },
+        { "label": "44-FZ provision", "values": ["Art. 24(5), Art. 49", "Art. 24(4), Art. 48"] },
+        { "label": "One participant", "values": ["Declared void", "Declared void"] }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Bidding in an electronic auction, Art. 49 of 44-FZ",
+      "items": [
+        { "value": "0.5–5%", "label": "Bid step of the initial amount" },
+        { "value": "4 min", "label": "Bid window and extension" },
+        { "value": "5 h", "label": "Maximum bidding time" },
+        { "value": "10 min", "label": "Extra bid for places" }
+      ]
+    }
   ]
 }

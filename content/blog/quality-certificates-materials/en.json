@@ -1,33 +1,65 @@
 {
-  "title": "EN 10204 3.1 Material Certificate: How to Read and Verify It",
-  "description": "EN 10204 3.1 material certificate explained: how it differs from 2.2 and 3.2, what data it must contain and how to check that it really covers your batch of steel.",
-  "keywords": ["EN 10204 3.1 material certificate", "3.1 mill test certificate", "EN 10204 3.1 vs 3.2", "inspection certificate 3.1", "mill test report MTR", "material traceability steel"],
-  "body": "An EN 10204 3.1 material certificate is the document buyers ask for most often when they purchase steel plate, pipe, forgings, fittings or valves for critical service. Engineers, third-party inspectors and EPC contractors expect it in the dossier, and without it a delivery can be rejected at the site. This guide explains how type 3.1 differs from the other document types, what it must contain and how to tell a genuine mill certificate from a doctored one.\n\n## What EN 10204 is and which document types exist\n\nEN 10204:2004 is the European standard that defines the types of inspection documents for metallic products. It does not set requirements for the steel itself; it states who confirms compliance with the order and on the basis of which tests. The international counterpart is ISO 10474. In Russia and the EAEU, GOST 31458-2015 plays a similar role for pipes, and GOST 7566 describes the general quality document for rolled products.\n\nThe standard defines four types:\n\n- **2.1 — declaration of compliance with the order**: the manufacturer states compliance without any test results;\n- **2.2 — test report**: results of non-specific inspection, i.e. tests on products from the same process, not necessarily your batch;\n- **3.1 — inspection certificate 3.1**: results of specific inspection on the products actually supplied, signed by the manufacturer's authorised inspection representative who is independent of the manufacturing department;\n- **3.2 — inspection certificate 3.2**: the same, but signed by both the manufacturer's representative and the purchaser's inspector or an inspector designated by official regulations.\n\n[[fig:1]]\n\n## When you need 3.1 and when 3.2\n\nType 3.1 is the standard requirement for pressure vessels and piping, oil and gas and chemical equipment, bridges and structural steelwork. For example, the EU Pressure Equipment Directive 2014/68/EU in practice requires specific product control for the main pressure-bearing materials, which is why specifications say \"3.1 to EN 10204\". Type 3.2 is ordered for nuclear power, offshore platforms, shipbuilding under a classification society and large EPC projects. It costs more and takes longer, because the inspector has to travel to the mill and witness the tests.\n\n> Write the certificate type into the contract and the purchase order. A request for a \"quality certificate\" without a type can legally be answered with a 2.1 declaration or a 2.2 test report, and you will have no grounds for a claim.\n\n## What a 3.1 mill test certificate must contain\n\nThe content and field codes usually follow EN 10168 (groups A, B, C, D and Z). A proper certificate includes:\n\n| Block | What to check |\n|---|---|\n| Manufacturer and document number | Mill name, address, unique number, date |\n| Order | Contract or PO number, purchaser |\n| Product | Steel grade and standard (e.g. 1.4404 / EN 10088-2 or AISI 316L), dimensions, quantity, weight |\n| Heat and lot number | Must match the marking on the material |\n| Chemical composition | Heat (ladle) analysis for each element |\n| Mechanical properties | Yield strength, tensile strength, elongation, impact energy at a stated temperature |\n| Additional tests | Hardness, intergranular corrosion, UT, hydrotest for pipes |\n| Validation | Statement of compliance, signature and stamp of the inspection department |\n\n[[fig:2]]\n\n## How to verify that a certificate is genuine\n\nForged or \"borrowed\" certificates are a common problem, especially when buying from a stockist's warehouse. Check in this order:\n\n1. Match the heat and lot numbers on tags, hard stamps and paint marking against the certificate.\n2. Make sure the chemistry and mechanical values meet the grade standard, not just look plausible.\n3. Be suspicious if different heats show identical figures or every value sits exactly on the limit.\n4. Ask for the original or a certified copy and, if in doubt, send the certificate number to the mill for confirmation.\n5. For critical items, run incoming inspection: positive material identification (PMI) and mechanical tests in a laboratory.\n\nA distributor may pass the mill certificate on, but must not change its data. If the material has been cut or repacked, you need traceability back to the original heat. Requirements for stainless grades are covered in our article on [AISI 304 and 316 stainless steel](/blog/stainless-steel-aisi), and the paperwork for shipping metal abroad in the guide to [steel export documentation](/blog/metals-export-documents).\n\n[[fig:3]]\n\n## How to buy steel with a 3.1 certificate on the portal\n\nIn the [steel products catalog](/catalog?q=steel+3.1+certificate) state the grade, the standard and the certificate type in your request, and ask the supplier for a scan of the certificate before payment. For large lots and special grades, create a [tender](/rfq): write \"EN 10204 3.1 certificate\" or \"3.2 with witnessed inspection\" into the requirements, and suppliers will quote with the required inspection included. Payment can go through an escrow deal, so the seller is paid only after delivery and document checks.",
+  "title": "Mill Test Certificate Types under EN 10204 and How to Check a 3.1",
+  "metaTitle": "EN 10204 3.1 mill test certificate vs 2.2 and 3.2 explained",
+  "description": "What an EN 10204 type 3.1 certificate contains, how it differs from 2.1, 2.2 and 3.2, which GOST standards use the same types, and how a buyer checks one against the steel.",
+  "keywords": [
+    "mill test certificate",
+    "EN 10204 3.1 material certificate",
+    "3.1 certificate",
+    "EN 10204 3.2 inspection certificate",
+    "GOST 31458-2015 inspection documents"
+  ],
+  "body": "A mill test certificate of type 3.1 under EN 10204 is the producer's inspection document with test results for the very lot shipped to you. It is validated by the manufacturer's authorised inspection representative, who must be independent of the manufacturing department. Types 2.1 and 2.2 carry no tests of your lot. Type 3.2 is also signed by an inspector acting for the purchaser.\n\n## Mill certificate types in EN 10204\n\nEN 10204:2004 was approved by CEN on 8 August 2004 and replaced the 1991 edition. It sets no requirements for the steel itself. What it defines is the type of document that confirms compliance with the order and who signs it.\n\n[[fig:1]]\n\nTypes 2.1 and 2.2 rest on non-specific inspection: the manufacturer tests products from the same process, not necessarily the lot being delivered. Types 3.1 and 3.2 rest on specific inspection, meaning tests on the products to be supplied or on samples taken from that lot. Buyers of steel for critical structures, pressure vessels and pipelines usually ask for 3.1 or 3.2, and the type has to be written into the purchase contract.\n\n## Russian GOST standards with the same document types\n\nRussian and other CIS mills supplying pipes and fittings work to GOST 31458-2015 on acceptance inspection documents, in force since 1 August 2016 in place of GOST 31458-2012. It uses the same designations. A type 3.1 document is signed by the manufacturer's authorised representative who is not involved in production, and a type 3.2 document is countersigned by a representative of state supervision or an inspection body. For metal products in general, types 2.1 to 3.2 are listed in Annex B of GOST 7566-2018.\n\nGOST 31458-2015 applies only to steel and cast-iron pipes and their fittings, not to plate, sections or forgings. That is why the contract names one standard under which the mill documents acceptance: EN 10204, GOST 7566-2018 or, for pipes, GOST 31458-2015.\n\n## What a mill test certificate shows\n\nUnder GOST 7566-2018 a quality document states the manufacturer, the customer, the order number, the date of issue, the wagon or vehicle number, the standard applied, the product name and dimensions, and the steel grade or strength class. Types 3.1 and 3.2 add the heat number and the chemical composition from the ladle sample or the finished product. For steel pipes, Annex A of GOST 31458-2015 also requires the pipe size, steel grade, lot or heat number, and the number and results of tests.\n\nWhich mechanical properties, impact values and other tests appear on the certificate depends on the product standard and the order. A mill is not obliged to run a test that neither the contract nor the standard asks for.\n\n## How to verify a 3.1 test certificate from a supplier\n\nCompare the heat number on the certificate with the marking on the steel, then check grade, dimensions and quantity against the invoice and the specification. The signature should come from the mill's inspection department. A common mistake is to accept a 3.1 certificate written by a trading company on its own letterhead. Under section 6 of EN 10204 an intermediary passes on the manufacturer's original document or a copy without any change, and the original must be available on request.\n\n[[fig:2]]\n\nEN 10204 allows documents to be kept and sent on paper or electronically. GOST 31458-2015 says the original is issued on paper unless agreed otherwise, while the manufacturer may send copies electronically, scans included. A doubtful copy is confirmed with the mill directly.\n\nWe recommend putting the document type and the list of tests into your [request for quotation](/rfq) before you choose a supplier, because after shipment a 2.2 cannot be turned into a 3.1 and the lot can no longer be tested. The supplier's registration and deal history on YMY are shown in the [counterparty check](/check), and pipe offers with delivery are collected in the [steel pipe catalog](/catalog?q=steel+pipes). The full paper set for an export lot is covered in the article on [steel export documentation](/blog/metals-export-documents).",
   "faq": [
-    {"q": "What is the difference between EN 10204 2.2 and 3.1?", "a": "A 2.2 test report gives results from typical production, not from your batch. A 3.1 certificate gives results for the products actually supplied and is signed by an inspection department independent of production."},
-    {"q": "Can a trader issue a 3.1 certificate?", "a": "No, a 3.1 certificate is issued by the manufacturer. A distributor passes on a copy of the mill certificate and may add its own traceability document, but must not alter the test data."},
-    {"q": "Is a mill test report (MTR) the same as a 3.1 certificate?", "a": "MTR is a common trade name. It may correspond to a 3.1 certificate if it contains specific test results for your heat and the independent inspection signature, so always check the type stated on the document."},
-    {"q": "How much does a 3.2 certificate cost?", "a": "It depends on the scope of testing, the inspector's travel and the timeline, so it is agreed case by case. Allow extra time to schedule the witnessed tests."}
+    {
+      "q": "What is the difference between a 3.1 and a 2.2 certificate?",
+      "a": "A 2.2 document gives results of non-specific inspection of products from the same process and is confirmed by the manufacturer. A 3.1 certificate gives test results for the delivered lot and is validated by the manufacturer's inspection representative, independent of production."
+    },
+    {
+      "q": "Who signs an EN 10204 3.2 certificate?",
+      "a": "The manufacturer's authorised inspection representative together with the purchaser's representative or an inspector designated under official regulations. Under GOST 31458-2015 the second signature comes from state supervision or an inspection body."
+    },
+    {
+      "q": "Can a trader issue a 3.1 mill test certificate in its own name?",
+      "a": "No. Under EN 10204 an intermediary passes on the manufacturer's original document or a copy without changes."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EN 10204:2004 Metallic products. Types of inspection documents",
+      "url": "https://cdn.standards.iteh.ai/samples/19701/f39868a078a147a8bb694c9a69f4fa03/SIST-EN-10204-2004-EN-.pdf"
+    },
+    {
+      "title": "GOST 31458-2015 Steel and cast-iron pipes and fittings. Acceptance inspection documents",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/0/gost_31458-2015_ISO_10474_2013_mezhgosudarstvennyy_standart.html"
+    },
+    {
+      "title": "GOST 7566-2018 Metal products. Acceptance, marking, packing, transportation and storage",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/1/gost_7566-2018_mezhgosudarstvennyy_standart.html"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "EN 10204 inspection document types", "columns": ["Type", "What it confirms", "Signed by"], "rows": [
-      {"label": "2.1", "values": ["Declaration, no results", "Manufacturer"]},
-      {"label": "2.2", "values": ["Tests on typical products", "Manufacturer"]},
-      {"label": "3.1", "values": ["Tests on your batch", "Mill inspection dept."]},
-      {"label": "3.2", "values": ["Tests on your batch", "Mill + buyer's inspector"]}
-    ]},
-    {"type": "facts", "title": "Key data in a 3.1 certificate", "items": [
-      {"value": "Heat No.", "label": "Links material and document"},
-      {"value": "Chemistry", "label": "Heat analysis by element"},
-      {"value": "Mechanics", "label": "Yield, tensile, elongation"},
-      {"value": "KV, J", "label": "Impact energy at temperature"}
-    ]},
-    {"type": "steps", "title": "How to verify a 3.1 certificate", "steps": [
-      {"title": "Marking", "text": "Heat number on material matches the document"},
-      {"title": "Standard", "text": "Chemistry and mechanics within grade limits"},
-      {"title": "Figures", "text": "No identical values across different heats"},
-      {"title": "Mill", "text": "Confirm the certificate number with the maker"},
-      {"title": "Incoming check", "text": "PMI and lab tests for critical items"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Document types under EN 10204:2004",
+      "columns": ["Type", "Inspection", "Test results", "Validated by"],
+      "rows": [
+        { "label": "2.1", "values": ["Non-specific", "No", "Manufacturer"] },
+        { "label": "2.2", "values": ["Non-specific", "Yes", "Manufacturer"] },
+        { "label": "3.1", "values": ["Specific", "Yes, for the lot", "Manufacturer's inspector"] },
+        { "label": "3.2", "values": ["Specific", "Yes, for the lot", "Inspector plus purchaser's or official inspector"] }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Checking a 3.1 certificate",
+      "steps": [
+        { "title": "Type", "text": "Contract names 3.1 and the list of tests" },
+        { "title": "Heat", "text": "Number matches the marking on the steel" },
+        { "title": "Data", "text": "Grade, size, quantity as in the invoice" },
+        { "title": "Signature", "text": "Mill inspection department" },
+        { "title": "Copy", "text": "Original available from the mill" }
+      ]
+    }
   ]
 }

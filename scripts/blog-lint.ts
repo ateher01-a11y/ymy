@@ -94,6 +94,8 @@ export function lintArticle(a: Ext, lang: string, ctx: { query?: string; sibling
     const first = plainText(body.split(/\n\s*\n/)[0] ?? "").toLowerCase();
     const qStems = words(q).filter((w) => !(cyr ? STOP_RU : STOP_EN).has(w)).map((w) => stem(w, lang));
     if (!qStems.every((s) => first.includes(s))) E.push("main query (its words) not in the first paragraph");
+    // The page <title> is what the search result shows: it carries the main query too.
+    if (a.metaTitle && !qStems.every((s) => a.metaTitle!.toLowerCase().includes(s))) W.push("main query (its words) not in metaTitle");
     const h2 = [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1].toLowerCase());
     const withQ = h2.filter((h) => qStems.filter((s) => h.includes(s)).length >= Math.min(2, qStems.length)).length;
     stats.h2WithQuery = `${withQ}/${h2.length}`;

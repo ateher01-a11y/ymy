@@ -1,35 +1,97 @@
 {
-  "title": "Lubricant OEM Approvals: What They Mean and How to Verify Them",
-  "description": "Lubricant OEM approvals explained for buyers: how an OEM approval differs from API and ACEA, how to verify it in the OEM list and how to write it into your purchase spec.",
-  "keywords": ["lubricant OEM approvals", "engine oil OEM approval", "OEM approved oil vs meets specification", "how to verify oil approval", "MB 228.51 approved oil", "Volvo VDS-4.5 MAN M 3477 Cummins CES 20086", "API ACEA vs OEM specification"],
-  "body": "Lubricant OEM approvals are official endorsements issued by equipment manufacturers such as Mercedes-Benz, MAN, Volvo, Scania, Cummins and ZF, confirming that a specific oil has passed their tests and is listed in their register. For a buyer, the approval is the key filter: the service manual asks for it, warranty disputes revolve around it, and it is where sellers most often cut corners. This guide explains how an OEM approval differs from API and ACEA categories, how to check that it is genuine and how to write it into your request for quotation and contract.\n\n## Specification, approval or \"meets\": what is the difference\n\nAn oil label usually carries three kinds of claims, and they do not carry the same weight:\n\n- **Industry specification** — API (USA), ACEA (Europe), DIN 51524 and ISO 11158 for hydraulic fluids, and in Russia the classes of GOST 17479.1-2015. Compliance is claimed by the oil marketer: under API through licensing, under ACEA by self-certification following the ATIEL code of practice.\n- **OEM approval (Freigabe)** — the equipment maker tests the oil in its own programme on top of API/ACEA (engine bench tests, seal compatibility, sometimes field trials) and adds the product to an official list with a reference number.\n- **\"Meets\", \"suitable for\", \"recommended for\"** — a claim made by the oil marketer alone, without OEM confirmation. The oil may be good, but the wording carries little evidential value.\n\n[[fig:1]]\n\n## Common lubricant OEM approvals for commercial vehicles\n\nEach manufacturer has its own numbering. These are the approvals that appear most often in fleet and workshop tenders:\n\n| Manufacturer | Example approvals | What to note |\n|---|---|---|\n| Mercedes-Benz | MB 228.5, MB 228.51 | 228.51 is a low-SAPS oil for engines with a particulate filter |\n| MAN | M 3277, M 3477, M 3677 | M 3477 and M 3677 are low-ash |\n| Volvo, Renault Trucks | VDS-4.5, VDS-5, RLD-3 | VDS-4.5 is close to API CK-4 level |\n| Scania | LDF-4, Low Ash | LDF stands for long drain |\n| Cummins | CES 20081, CES 20086 | 20086 is API CK-4 level |\n| VW (cars, LCV) | VW 504 00 / 507 00 | Long Life, low-SAPS |\n| ZF (transmissions) | ZF TE-ML lists | list number depends on the unit type |\n| Hydraulics | Parker Denison HF-0, Bosch Rexroth RDE 90235 | approvals for pumps and hydraulic systems |\n\nRussian equipment makers (KAMAZ, YaMZ, GAZ) keep their own lists of recommended oils, found in the operator's manual or through the dealer. Note that newer approvals are not always backward compatible: some engines without a particulate filter need a higher-ash oil, so always check the specific manufacturer's table.\n\n[[fig:2]]\n\n## How to verify an oil approval step by step\n\n1. **Ask for the approval letter** with the reference number, exact product name, viscosity grade and validity date.\n2. **Find the product in the OEM list.** Mercedes-Benz publishes its BeVo operating fluids database; MAN, Volvo, Cummins and ZF keep their own lists. The name must match word for word, including brand and viscosity grade.\n3. **Check the label** for \"approved\", \"MB-Freigabe\" or \"approval\", not \"meets\" or \"suitable for\".\n4. **Check who holds the approval.** It is granted to a specific product and brand. A private-label oil needs its own listing; the approval of the source product does not transfer automatically.\n5. **Fingerprint the batch** in a laboratory: kinematic viscosity at 100 °C, base number (TBN), sulphated ash and Ca, Zn, P content. Compare with the technical data sheet and earlier deliveries.\n\n> \"Meets\", \"recommended for\" and \"suitable for\" are not approvals. If the contract, invoice and label do not say \"approved\" and the product is not in the OEM list, the oil will not help you in a dispute with the dealer.\n\n[[fig:3]]\n\n## OEM approvals and equipment warranty\n\nAn equipment maker or dealer may reject a warranty claim if a failure is linked to lubrication and the oil did not meet the manual's requirements. What is normally required is the specification, not a particular brand. Keep the evidence: invoices, the batch certificate of analysis, service records and a sealed retained sample. In the Eurasian Economic Union an oil also needs a declaration of conformity under technical regulation TR CU 030/2012, but that declaration does not replace an OEM approval. Warranty terms depend on your dealer agreement, so take disputed cases to a lawyer.\n\n## How to write lubricant OEM approvals into a purchase spec\n\n- state viscosity, category and approvals in full: \"SAE 10W-40, ACEA E6, MB 228.51, MAN M 3477, Volvo VDS-4.5\";\n- require an actual approval and a copy of the approval letter, not an \"equivalent\";\n- allow product substitution only by written agreement and with the same set of approvals;\n- ask for a certificate of analysis for every batch with viscosity, TBN and sulphated ash.\n\nTo consolidate products for a mixed fleet and size your annual volume, read our guide to [wholesale motor oil for fleets](/blog/motor-oil-wholesale-fleet); for ISO VG grades and batch acceptance, see [hydraulic oil wholesale](/blog/hydraulic-oil-wholesale).\n\n## How to source approved lubricants on the portal\n\nSearch the [lubricants catalog](/catalog?q=engine+oil+OEM+approval) by approval number and request the approval letter from the supplier right on the product page. For regular purchases, post a [tender](/rfq) listing the mandatory approvals: suppliers offer matching products and a reverse auction brings the price down. With an escrow deal, payment reaches the seller only after the batch and its documents have been accepted.",
+  "title": "How to verify lubricant OEM approvals before you place an order",
+  "metaTitle": "Lubricant OEM approvals versus ACEA classes and meets claims",
+  "description": "How an OEM approval differs from an ACEA class and a meets claim, which document proves it, what the year code in E11-24 means and what to put in the order.",
+  "keywords": [
+    "lubricant OEM approvals",
+    "OEM oil approval",
+    "ACEA 2027 heavy duty sequences",
+    "MB 228.51 approval",
+    "meets vs approved engine oil"
+  ],
+  "body": "Lubricant OEM approvals can only be verified with a document from the equipment maker: a letter or an entry in its official list that shows the exact product name, the viscosity grade and the specification number, such as MB 228.51. An ACEA class on the can is declared by the oil marketer itself. A line saying \"meets the requirements of\" proves nothing without that document.\n\n## OEM approval, ACEA class and the word \"meets\"\n\nA label usually carries three kinds of marking, and the first of them, the ACEA class, is claimed by self-certification. Tests are run under the EELQMS rules in accredited test laboratories, the ATIEL Code of Practice is mandatory, and only companies that have signed the EELQMS letter of conformance may make a claim. Labels and documents give the ACEA class and category, never the word ACEA on its own.\n\nAn OEM approval is issued by the engine or component maker after its own tests, and the product is entered in that maker's list. ACEA sequences set a minimum quality level, and each equipment maker may demand other parameters or tighter limits. So the ACEA class helps with selection, while the OEM document is what you need when the operator's manual or the warranty calls for it.\n\n[[fig:1]]\n\nThe third kind, \"meets MB 228.51\" or \"suitable for\", is the marketer's own statement without confirmation from the equipment maker. The oil may well be good, but in a warranty dispute that line will not stand in for the Mercedes-Benz list entry or letter.\n\n## How to verify lubricant OEM approvals with a supplier\n\nStart with the operator's manual, which gives the specification number and viscosity. Then ask the supplier for the equipment maker's document on the specific product, either an OEM letter or an extract from its list. The name has to match in full, including viscosity and the range suffix, because the maker lists a product rather than a brand.\n\nA typical buyer's mistake is a listing confirmed for SAE 10W-40 while the invoice shows 5W-30 from the same range. Another one comes with a change of brand, when the new supplier sends a data sheet with a long \"recommended for\" list in which the required number sits next to the word \"meets\". For equipment under warranty we would reject it.\n\n## The year code in ACEA categories\n\nAn ACEA category always carries a year code, for example E11-24 or F01-24. ACEA defines it in its general requirements. It is a two-digit number showing the year a severity level was implemented: a new year means a new or upgraded test, parameter or limit, while an update that does not raise severity only gets a new issue number. Category F01-24 allows only XW-30 viscosity with low high-temperature high-shear (HTHS) viscosity, so such an oil does not go into an engine whose manual requires normal HTHS.\n\nThe same ACEA document lists the current editions. There are four heavy-duty editions on that list. They are the 2016 sequences (revision 3), the 2022 sequences revised on 17 October 2023, the 2024 sequences released on 15 October 2024 and the 2027 sequences with an initial release date of 1 January 2027. For light-duty engines it lists the 2021 sequences revised on 1 May 2022 and the 2023 sequences released on 12 September 2023. Claim periods for each edition are set in the sequence documents themselves, and older editions are withdrawn when new ones are published. If a data sheet shows a heavy-duty category from an older year, ask the supplier whether the product has been tested against the 2027 sequences and when its claim under the older edition ends.\n\n[[fig:2]]\n\n## What to write in the order and the supply contract\n\nThe order states the SAE viscosity grade, the ACEA category with its year and the OEM specification number from the manual. The supply contract says that every batch comes with a quality certificate and the OEM document for that product. Keep both in the fleet's warranty file, together with the invoice that names the same product and viscosity, because a warranty claim is judged on those three papers. Hydraulic and transmission fluids follow the same logic, with listings issued by pump and gearbox makers. How the base stock behind a finished oil is graded is explained in the article on [SN 150 and SN 500 base oils](/blog/base-oils-sn-150-500).\n\n## Engine oils with OEM approvals in the YMY catalog\n\nThe [engine oil catalog](/catalog?q=engine+oil) can be searched by viscosity and specification number, and for regular fleet purchases you can post a [tender with OEM requirements](/rfq). Before the first order, run the supplier through the [counterparty check](/check). The portal does not guarantee quality: compliance with the OEM specification is the supplier's responsibility under the contract and the quality certificate.",
   "faq": [
-    {"q": "How does an OEM approval differ from an API or ACEA category?", "a": "API and ACEA are industry specifications whose compliance is claimed by the oil marketer. An OEM approval is granted by the equipment maker after its own tests, and the product is added to its official list."},
-    {"q": "Where can I check whether an oil is OEM approved?", "a": "In the equipment maker's official list: the BeVo database for Mercedes-Benz, and the approved product lists of MAN, Volvo, Cummins and ZF. The product name and viscosity grade must match exactly."},
-    {"q": "Can I use an oil that only says \"meets\" instead of an approved one?", "a": "Technically it may work, but it has no confirmation from the OEM. For equipment under warranty, an officially approved product is the safer choice."},
-    {"q": "Is an OEM approval required to sell oil in Russia?", "a": "No. To be placed on the Eurasian Economic Union market an oil needs a declaration under TR CU 030/2012. An OEM approval is a voluntary endorsement that buyers ask for."}
+    {
+      "q": "How does an OEM approval differ from an ACEA class?",
+      "a": "The oil marketer claims an ACEA class itself under the EELQMS and ATIEL rules. An OEM approval is issued by the equipment maker after its own tests and recorded in its list."
+    },
+    {
+      "q": "Is \"meets MB 228.51\" on the can enough?",
+      "a": "No. That is the marketer's statement. For equipment under warranty, ask for the Mercedes-Benz document or an extract from its list for this product and viscosity."
+    },
+    {
+      "q": "What does -24 in E11-24 mean?",
+      "a": "ACEA defines it as the year the severity level of that category was implemented. A new year code means a new or upgraded test, parameter or limit; an update without higher severity only changes the issue number."
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Specification, approval or \"meets\"", "columns": ["", "API / ACEA", "OEM approval", "\"Meets\""], "rows": [
-      {"label": "Who confirms", "values": ["Oil marketer", "Equipment maker", "Seller only"]},
-      {"label": "Testing", "values": ["Industry tests", "OEM tests beyond API/ACEA", "Not confirmed"]},
-      {"label": "Where to check", "values": ["Licence, label", "OEM list", "Label only"]},
-      {"label": "Warranty weight", "values": ["Baseline", "Strongest evidence", "Disputable"]}
-    ]},
-    {"type": "facts", "title": "Common lubricant OEM approvals", "items": [
-      {"value": "MB 228.51", "label": "Mercedes-Benz, low-SAPS"},
-      {"value": "M 3477", "label": "MAN, low-ash"},
-      {"value": "VDS-4.5", "label": "Volvo, API CK-4 level"},
-      {"value": "CES 20086", "label": "Cummins, API CK-4 level"},
-      {"value": "LDF-4", "label": "Scania, long drain"},
-      {"value": "VW 507 00", "label": "VW, Long Life"}
-    ]},
-    {"type": "steps", "title": "How to verify an oil approval", "steps": [
-      {"title": "Approval letter", "text": "Number, product, viscosity, validity"},
-      {"title": "OEM list", "text": "Exact match of the product name"},
-      {"title": "Label", "text": "\"Approved\", not \"meets\""},
-      {"title": "Approval holder", "text": "Private label needs its own listing"},
-      {"title": "Batch analysis", "text": "Viscosity, TBN, ash, Ca/Zn/P"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Three kinds of marking on engine oil",
+      "columns": [
+        "Marking",
+        "Who confirms it",
+        "Weight in a dispute"
+      ],
+      "rows": [
+        {
+          "label": "ACEA class, e.g. E11-24",
+          "values": [
+            "Oil marketer under EELQMS",
+            "Minimum level"
+          ]
+        },
+        {
+          "label": "OEM approval, e.g. MB 228.51",
+          "values": [
+            "Equipment maker",
+            "Warranty requirement"
+          ]
+        },
+        {
+          "label": "\"Meets\" claim",
+          "values": [
+            "Oil marketer",
+            "No OEM confirmation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "ACEA heavy-duty sequences in the general requirements",
+      "items": [
+        {
+          "value": "15.10.2024",
+          "label": "2024 edition released"
+        },
+        {
+          "value": "01.01.2027",
+          "label": "2027 edition, initial release"
+        },
+        {
+          "value": "17.10.2023",
+          "label": "2022 edition revised"
+        },
+        {
+          "value": "XW-30",
+          "label": "Viscosity for category F01-24"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "ACEA Oil Sequences: General requirements (self-certification, EELQMS, ATIEL)",
+      "url": "https://www.acea.auto/files/2027-ACEA_Oil_Sequences-General_requirements.pdf"
+    },
+    {
+      "title": "Infineum: ACEA 2024 heavy-duty sequences released",
+      "url": "https://www.infineuminsight.com/en-gb/articles/acea-hd-sequences-released/"
+    },
+    {
+      "title": "Castrol: oils for Mercedes-Benz 228.31 and 228.51 specifications",
+      "url": "https://castrol.com/en_us/united-states/home/products/commercial-vehicle/oem-engine-oil-specifications/mercedes-benz.html"
+    }
   ]
 }

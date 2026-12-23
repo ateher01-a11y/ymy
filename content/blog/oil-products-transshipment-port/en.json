@@ -1,34 +1,100 @@
 {
-  "title": "Petroleum Transshipment at Port: From Rail Tank Car to Tanker",
-  "description": "Petroleum transshipment at port step by step: building a cargo lot, matching rail cars to the laycan, reconciling shore and ship figures and preparing loading documents.",
-  "keywords": ["petroleum transshipment at port", "oil products transshipment", "rail to ship transloading fuel", "marine oil terminal", "diesel export by sea", "fuel oil transshipment port"],
-  "body": "Petroleum transshipment at port is the chain in which product leaves the refinery by rail or pipeline, accumulates in the tanks of a marine terminal and is loaded onto a tanker as one cargo lot. For an exporter or a trader selling FOB, this is where it is decided whether loading fits the laycan, whether rail cars and the vessel sit idle and which quantity ends up on the bill of lading. This guide looks at the process from the cargo owner's side: what to plan, where money is lost and which documents to collect.\n\n## How petroleum transshipment at port works\n\nThe standard scheme is rail car – shore tank – vessel. Block trains of tank cars are placed at the terminal's unloading rack, product is discharged into the tank farm, the cargo lot is built there and pumped through the jetty loading arms onto the tanker. Direct rail-to-ship loading or ship-to-ship transfer at anchorage are used less often; for lots above roughly 10,000 tonnes an intermediate tank farm is almost always needed. The list of terminal services and how they are priced is covered in our article on [oil terminal services](/blog/oil-terminal-services); here the focus is on moving one specific lot through the port.\n\n[[fig:1]]\n\nGet the scale right from the start. One rail tank car carries about 60–66 tonnes of diesel, so an MR tanker taking 30,000–45,000 tonnes needs 500–700 cars, which means several weeks of refinery dispatch. Large Russian oil product terminals are on the Baltic (Primorsk, Ust-Luga, Vysotsk, St Petersburg) and on the Black Sea (Novorossiysk, Tuapse, Taman).\n\n## Planning: from rail application to laycan\n\nMost transshipment problems are scheduling problems. The usual sequence is:\n\n1. **Terminal agreement** and an agreed monthly throughput volume.\n2. **Rail transport application** (in Russia, form GU-12) approved by the port — without it the railway will not accept cars for the port station.\n3. **Building the lot** in shore tanks — the terminal keeps stock records for each cargo owner.\n4. **Vessel nomination** and agreement of the laycan, the window for the tanker's arrival.\n5. **Notice of readiness (NOR)**, berthing, sampling and loading.\n6. **Documents** and the vessel's departure.\n\n[[fig:2]]\n\n> Do not fix the laycan until the lot is actually in the tanks or the cars are already moving. Cargo that is late for the vessel means tanker demurrage; cars that arrive early at a terminal that cannot take them mean rail car detention charges. Laytime and demurrage are explained in our article on [product tanker freight](/blog/tanker-freight-product-tankers).\n\n## Clean and dirty products: what changes\n\nThe handling technology depends heavily on the product, which affects the choice of terminal and the timing:\n\n| Parameter | Clean (diesel, gasoline, naphtha) | Dirty (fuel oil, VGO) |\n|---|---|---|\n| Car discharge | By gravity or pumps | With steam heating |\n| Storage | Unheated, vapour control | Heated tanks |\n| Main risk | Mixing, water, vapour losses | Solidifying, residue in cars |\n| Quality standard | GOST 32511, EN 590 | GOST 10585, ISO 8217 |\n\nGasoline and naphtha also need vapour recovery systems; fuel oil needs time for heating. Discharging a cold car can take hours, and any residue left in the car will show up in the buyer's claim.\n\n## Quantity and losses: shore figures vs ship figures\n\nThe bill of lading usually carries shore figures: the mass from terminal tank gauging before and after loading, corrected to 15 °C. In parallel, the surveyor calculates the cargo from the ship's tank ullages. A difference within about 0.3–0.5% is normally accepted once the vessel experience factor (VEF) is applied; more than that is a reason for a letter of protest and a recalculation. Each stage also has natural loss allowances, so the terminal agreement should state who bears them and within what limits.\n\n[[fig:3]]\n\n- ask for a receipt report for each block train with mass per rail waybill and per gauging;\n- appoint an independent surveyor for vessel loading;\n- keep arbitration samples from shore tanks and from the ship's manifold.\n\n## Port documents and customs\n\nFor loading you prepare the bill of lading, certificates of quantity and quality, certificate of origin, ullage report, cargo manifest and the time sheet (statement of facts). The export declaration is filed before the vessel sails; for regular shipments, Russian oil product exporters often use periodic declaration — confirm the procedure and deadlines with your customs broker.\n\n## How to arrange transshipment through the portal\n\nOn the portal you can find product on the right basis in the [FOB oil products catalog](/catalog?q=oil+products+FOB+port), compare terminals and rates and calculate the full cost to the ship's rail. If you need a terminal, a vessel or a supplier for a specific lot, post a [request or tender](/rfq): participants will offer their terms, and payment can go through an escrow deal.",
+  "title": "How Oil Terminal Transshipment Works at a Sea Port",
+  "metaTitle": "Oil terminal transshipment: rail cars, tank farm, tanker loading",
+  "description": "How an oil products parcel moves from rail tank cars through a tank farm into a tanker under GOST 1510-2022, how it is sampled under GOST 2517-2012 and how laytime runs.",
+  "keywords": [
+    "oil terminal transshipment",
+    "petroleum transshipment at port",
+    "oil terminal tank farm loading",
+    "tanker loading sampling gost 2517",
+    "notice of readiness laytime"
+  ],
+  "body": "Oil terminal transshipment at a Russian sea port follows the chain rail car or pipeline, shore storage, tanker. The parcel is received at the unloading rack, built up in shore storage to a cargo-size lot and loaded into the vessel under GOST 1510-2022. Quantity and quality are recorded twice, ashore and on board, and those figures end up in the bill of lading. A ship to ship transfer, where the cargo goes directly from one tanker to another without shore storage, falls under separate IMO rules and is not covered here.\n\n## Receiving oil products by rail for terminal transshipment\n\nGOST 1510-2022 has applied since 1 January 2023 in place of GOST 1510-84. Clause 3.30 defines an oil depot as a complex of facilities and devices for receiving, storing and transshipping from one mode of transport to another. A note to it distinguishes transshipment, refinery and distribution depots, and a sea terminal works as a transshipment depot. Clause 7.15 places the unloading and loading of rail tank cars on sidings equipped with loading racks, and clause 7.19 prohibits filling with a free-falling stream.\n\nThe wagons arrive under seals applied by railway transport rules (clause 7.22), and the seal numbers are checked against the waybill. Under clause 5.11 of GOST 2517-2012 a sample from a rail car may be taken 10 minutes after filling ends, while a shore tank is sampled no earlier than 2 hours after filling.\n\n## Building a ship lot in the oil terminal tank farm\n\nBefore the vessel arrives the lot is accumulated ashore. Storage capacity limits the parcel size. For example, PNT in the Big Port of Saint Petersburg has, according to the Register of Seaports (Rosmorrechflot order AD-39-r of 12.03.2010 as amended on 24.07.2023), storage for 338.84 thousand t of oil products, 7 berths and a capacity of 15 million t of liquid cargo a year. Its berths 3 and 4 take vessels up to 11 m draught, 240 m length and 45 m beam.\n\nThe range of services and the contract with a terminal are described in the article on [oil terminal services](/blog/oil-terminal-services).\n\n[[fig:1]]\n\n## Tanker arrival and laytime\n\nCharters add their own clock. The carrier gives the charterer written notice of the vessel's readiness to load. Under Article 129 of the Russian Merchant Shipping Code the notice may only be given from the port of loading or the usual waiting place. Laytime runs from the day after the notice (Article 130), and time when loading did not proceed for reasons on the charterer's side counts as laytime (paragraph 3). Once laytime is used up the vessel goes on demurrage, which is paid for, so the lot is planned against the laycan in the charter party.\n\nCargo compartments are prepared for loading according to Table B.1 of GOST 1510-2022 (clause 7.4), and the type of preparation depends on the previous cargo and the one to be loaded. High-viscosity products such as fuel oil, bitumen and lubricants are carried in vessels with heating (clause 7.23).\n\n## Sampling and quantity when loading a tanker\n\nUnder clause 4.10 of GOST 2517-2012 a sample from a cargo compartment with a product level above 3,000 mm is taken from three levels and mixed in a 1:3:1 ratio. At 3,000 mm or below it is taken from two levels in a 3:1 ratio. For a vessel with one grade, the composite sample is made from every compartment of 1,000 m³ and over and at least 25% of the smaller ones, including the first and last loaded. On a sea-going tanker each compartment is sampled 30 minutes after its loading ends. The arbitration sample of an export oil product is kept for 4 months (clause 6.9).\n\n[[fig:2]]\n\nShore and ship figures can differ, so we would name in the sales contract whose figure is final for the invoice, the terminal's tank figure or the vessel's figure, before the tanker berths. Bill types and remarks are explained in the article on the [bill of lading](/blog/bill-of-lading).\n\n## Common mistakes in oil terminal transshipment\n\nThe cargo owner's typical mistake is scheduling refinery dispatch to the contract date instead of the vessel's laycan and the storage capacity. Then either rail cars wait to unload or the tanker waits for the cargo, and demurrage is paid on both sides. We recommend agreeing the wagon schedule and the storage volume for the lot with the terminal before the laycan is fixed in the charter party. Terminals and berths are compared on the [ports page](/ports), and export offers are in the [petroleum products catalog](/catalog?q=petroleum+products).",
   "faq": [
-    {"q": "How much does petroleum transshipment at a port cost?", "a": "The rate is quoted per tonne and depends on the product, terminal, storage period and extras such as heating. Compare offers with the same set of services and the same free storage period."},
-    {"q": "How long does it take to build a cargo lot?", "a": "A 30,000–45,000 tonne tanker needs 500–700 tank cars, so building the lot usually takes two to four weeks depending on the refinery's dispatch plan and the station's capacity."},
-    {"q": "Which quantity goes on the bill of lading?", "a": "Usually shore figures from terminal tank gauging, corrected to 15 °C. The surveyor's ship figures serve as a control, and a difference above roughly 0.3–0.5% is recorded in a letter of protest."},
-    {"q": "Can a tanker be loaded directly from rail cars?", "a": "Some terminals can do it, but it is slow and suits only small lots. For large vessels the cargo is first accumulated in shore tanks."}
+    {
+      "q": "How soon after loading can a sample be taken from a ship's tank?",
+      "a": "Under clause 5.11 of GOST 2517-2012 a sample from a sea-going tanker's tank may be taken 30 minutes after loading of the tank ends, and from a shore tank no earlier than 2 hours after filling."
+    },
+    {
+      "q": "How long is the arbitration sample of an export oil product kept?",
+      "a": "Under clause 6.9 of GOST 2517-2012 the sample of an oil product for export is kept for 4 months in case of disputes, and a crude oil sample for 3 months."
+    },
+    {
+      "q": "When may a tanker give notice of readiness to load?",
+      "a": "Under Article 129 of the Russian Merchant Shipping Code the carrier gives written notice only when the vessel is in the port of loading or at the usual waiting place of that port."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 1510-2022 Petroleum and petroleum products. Marking, packaging, transportation and storage (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_1510-2022_mezhgosudarstvennyy_standart_neft_i.html"
+    },
+    {
+      "title": "GOST 2517-2012 Petroleum and petroleum products. Sampling methods (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/15/gost_2517-2012_mezhgosudarstvennyy_standart_neft_i.html"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 129. Notice of readiness",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-129/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 130. Laytime",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-130/"
+    },
+    {
+      "title": "Rosmorrechflot order No. AD-39-r of 12.03.2010 (as amended 24.07.2023): Big Port of Saint Petersburg in the Register of Seaports (in Russian)",
+      "url": "https://rulaws.ru/acts/Rasporyazhenie-Rosmorrechflota-ot-12.03.2010-N-AD-39-r/"
+    }
   ],
   "figures": [
-    {"type": "route", "title": "How oil products move through a marine terminal", "mode": "rail", "points": [
-      {"name": "Refinery", "note": "Block train loading"},
-      {"name": "Port rail station", "note": "Placement at the rack"},
-      {"name": "Tank farm", "note": "Lot accumulation"},
-      {"name": "Jetty", "note": "Tanker loading"},
-      {"name": "Discharge port", "note": "Delivery to buyer"}
-    ]},
-    {"type": "steps", "title": "Transshipment schedule for one cargo lot", "steps": [
-      {"title": "Terminal agreement", "text": "Monthly volume and handling rate"},
-      {"title": "Rail application", "text": "Cars approved by the port"},
-      {"title": "Accumulation", "text": "The lot is built in shore tanks"},
-      {"title": "Vessel nomination", "text": "Laycan confirmed by terminal"},
-      {"title": "Loading and papers", "text": "Gauging, samples, bill of lading"}
-    ]},
-    {"type": "facts", "title": "Numbers to keep in mind", "items": [
-      {"value": "60–66 t", "label": "Diesel per rail tank car"},
-      {"value": "500–700", "label": "Tank cars per MR tanker"},
-      {"value": "0.3–0.5%", "label": "Usual shore/ship difference"},
-      {"value": "15 °C", "label": "Reference temperature for mass"}
-    ]}
+    {
+      "type": "route",
+      "title": "An oil products parcel through a sea terminal",
+      "mode": "rail",
+      "points": [
+        {
+          "name": "Tank cars",
+          "note": "Seals checked against the waybill"
+        },
+        {
+          "name": "Unloading rack",
+          "note": "Unloading under GOST 1510-2022 cl. 7.15"
+        },
+        {
+          "name": "Tank farm",
+          "note": "Ship lot accumulated"
+        },
+        {
+          "name": "Berth",
+          "note": "Loading of the tanker"
+        },
+        {
+          "name": "Bill of lading",
+          "note": "Quantity and clauses"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Sampling and retention times under GOST 2517-2012",
+      "items": [
+        {
+          "value": "10 min",
+          "label": "After filling a rail tank car"
+        },
+        {
+          "value": "2 h",
+          "label": "After filling a shore tank"
+        },
+        {
+          "value": "30 min",
+          "label": "After loading a ship's tank"
+        },
+        {
+          "value": "4 months",
+          "label": "Retention of an export product sample"
+        }
+      ]
+    }
   ]
 }
