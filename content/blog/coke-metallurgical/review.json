@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 55.3,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "1) An outdated standard: ГОСТ Р 54250-2010 was replaced by ГОСТ Р 54250-2023 'Кокс. Метод определения индекса реакционной способности кокса (CRI) и прочности кокса после реакции (CSR)' (ISO 18894:2018), in force since 01.05.2023 (files.stroyinf.ru, card 79982: 'Взамен ГОСТ Р 54250-2010', status 'действует'). Replace the standard in the intro, the H2 section on CSR/CRI, the description, the FAQ, figure 1 and sources. Re-check against the 2023 text: the 200±2 g sample, the 19,0–22,4 mm fraction, 1100 °C, 2 h of CO2, 600 revolutions in 30 min at 20 rpm, the 10,0/9,5 mm sieve. 2) Contradiction with the standard: the 2010 text says the results on the 10,0 and 9,5 mm sieves differ 'в пределах точности настоящего стандарта'. The sentences 'Поэтому CSR двух поставщиков сравнивают только при одном и том же размере отверстий' and 'иначе разница в несколько пунктов CSR может оказаться разницей методик, а не продукта' are not supported by the source. Rewrite the recommendation, for example to name the standard by its current edition and the sieve in the contract so that the method is unambiguous, without claiming a difference of several points. ГОСТ 5953-2020 checks out (drum 1000×1000 mm, angle 100×50×10, 50±0,5 kg, 25±1 rpm, 100/500 revolutions, Изм.1 from 01.05.2023, annex ДА: ≥300 kg, the size classes, moisture ≤5%, п.8.2 on reproducibility). 3) The section 'Химические показатели качества…' fails the swap test: apart from the citation of ГОСТ 25543 about coal, it has not a single coke-specific number or method for ash, sulfur, moisture and volatile matter (for example the method standards). Add those or shorten the section."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

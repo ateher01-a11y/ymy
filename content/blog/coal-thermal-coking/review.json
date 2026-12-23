@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 59.1,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint and Advego are clean. The ГОСТ 25543-2013 facts were confirmed in the text: the table of coal types (Ro, Qs, Vdaf), the date 01.01.2015, the list of coking grades in table 12 (section 1.1), sections 2.1/2.2/2.4 including the ban on А in факельно-слоевые топки, п.8.3 (pillar samples), п.8.5 (blends only by agreement, with deviations per batch/month/quarter) and п.8.6. ТН ВЭД 2701 12 100 0 'уголь коксующийся' was confirmed on alta.ru. Fix 1, the 'Типичная ошибка' paragraph: the sentence 'Г, ДГ и СС стоят и в разделе слоевого коксования, и среди топлива для сжигания, поэтому одна буква не говорит, что вы покупаете, если в договоре не записаны показатели партии и направление использования, а поставщик отгружает один и тот же пласт и котельным, и коксохимическим заводам' is about 45 words long, does not hold together grammatically, and presents an unsupported claim about supplier practice as a fact. Split it into two sentences and remove or soften the clause 'поставщик отгружает один и тот же пласт…'. Fix 2: the standard's term is 'показатель свободного вспучивания SI', not 'индекс'. Change it in 'Подтип определяют по толщине пластического слоя y и индексу свободного вспучивания SI'."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

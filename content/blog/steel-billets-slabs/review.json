@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 56.0,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint and Advego are clean. All ГОСТ 380-2005 numbers were checked against the source text: Ст3сп/Ст3пс/Ст5сп chemistry; S 0,050, P 0,040, As 0,080; Cr/Ni/Cu 0,30 and scrap 0,40/0,35 at C≤0,20; N 0,012/0,010; table 2 deviations; п.3.4; Изм.1 from 01.04.2016. One sentence about the ТН ВЭД code is inaccurate. Fix: 'а субпозиция 7207 11 описывает катаные или непрерывнолитые полуфабрикаты прямоугольного, включая квадратное, сечения шириной менее двойной толщины'. In the source, 7207 11 is the rectangular section narrower than twice the thickness (it also includes forged pieces, 7207 11 900 0). 'Катаные или полученные непрерывным литьём' is the narrower line 7207 11 1. Rewrite it as, for example: 'субпозиция 7207 11 описывает полуфабрикаты прямоугольного, включая квадратное, сечения шириной менее двойной толщины, а катаная и непрерывнолитая заготовка идёт по 7207 11 1'. After that it can pass."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

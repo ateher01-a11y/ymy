@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 55.8,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Numbers confirmed: ГОСТ 26002-83 (ports, sorts 1–5, бессортные, 15% fir, sizes, length step, +25/−12, +3/−2, +2/−1, 25%, moisture 20%/22%), Forest Code art. 50.5 (5 days / 2 days before customs declaration), duty table (0 for ≤22%, 200 €/m³ for ≥100×100, 10% but ≥13 €/m³, to 31.12.2028 by decree 2204). Fails on the main query: the section «Документы для экспорта пиломатериалов» names only the forest-deal declaration and the contract specification, and pushes phytosanitary requirements to «уточняют у таможенного брокера». For a topic whose query is «документы ... для экспорта», add the phytosanitary certificate (who issues it, when the importing country requires it), the customs export declaration and certificate of origin where needed, each with an official source in `sources`. Also «Код ТН ВЭД подбирают по породе и влажности» is not exact: in subheadings 4407 13 and 4407 14 the duty table splits by planing/sanding and section, not moisture; say «по породе, обработке, сечению и влажности»."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

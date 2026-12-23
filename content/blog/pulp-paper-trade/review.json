@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 52.2,
+    "classicNausea": 3.0
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "All figures and definitions confirmed in ГОСТ Р 53636-2009 (sulphate/sulphite liquors, kraft pulp and synonym note, semi-chemical yield 65–75%, soda semi-chemical for corrugated inner layer, whiteness ≤65 / 66–71 / ≥72 / ≥88%, air-dry and saleable mass) and the FAO definitions (dissolving ≥90% alpha and uses, kraft liner, sack kraft, semi-chemical fluting, newsprint ≥65% mechanical and 40–57 g/m², air-dry 10%). Only 6 of 10 paragraphs carry a number/standard, at the 60% floor."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

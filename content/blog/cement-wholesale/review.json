@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.4,
+    "classicNausea": 4.12
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Fact errors against GOST 31108-2020. (1) «...а бездобавочный и класса 32,5»: by п. 5.2 and table 1 «бездобавочный портландцемент» is ЦЕМ 0 (100% clinker); ЦЕМ I is «портландцемент» with 0–5% secondary components. Rewrite the sentence (e.g. «а ЦЕМ I и класса 32,5») and do not call ЦЕМ I бездобавочным. (2) «Хлорид-ион ограничен 0,10% для всех типов»: the standard lets ЦЕМ III exceed 0,10% if stated on the package and in the quality document; write «для ЦЕМ I и ЦЕМ II». (3) «Оксида серы (VI) у обоих типов допускается до 3,5%... и до 4,0%»: footnote to table 3 allows ЦЕМ II/В-Сл and ЦЕМ II/В-К with >20% burnt shale up to 4,5% for all classes; add the exception or say «для большинства подтипов ЦЕМ II». (4) Water 63,4% is within the 65% limit but above the 60% target; trim while editing. (5) «Решает прочность в 2 суток.» reads as a chopped fragment after the previous sentence; merge it. Everything else (clinker shares, Мк 90–94/6–10, К 80–88, classes, 2-day strengths, setting 75/60/45 min, 10 mm, quality-document fields, Amendment 1 ЗК/ЗО from 01.02.2024, replacement of ГОСТ 10178-85 from 01.03.2021) confirmed in the sources."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
