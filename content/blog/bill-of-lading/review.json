@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.0,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "All facts were confirmed this run: KTM 142-149 on sudact, Hague-Visby Art. III(3), (4), (6) one-year time bar and (7) on legislation.gov.uk. The text still fails WRITING §5 (full connected sentences): much of it is clipped and telegraphic, with verbs and conjunctions dropped. Rewrite these as full sentences: 'в международной практике Гаагско-Висбийские правила'; 'Оформленный после приёма груза документ подтверждает приём, условия морской перевозки, право получить груз'; 'Правило III(3)... требует марки, число мест, количество или вес со слов отправителя, видимое состояние груза'; 'ордерный приказу отправителя или получателя'. Merge the short stand-alone sentences 'Такой прописывают в контракте.', 'Именной удобен известному получателю без перепродажи.' and 'Претензию по количеству готовят сразу.' into the neighbouring reasoning. Soften the categorical 'Нефтепродуктам и металлу на воде нужен ордерный вариант' to 'обычно удобен ордерный', with the reason."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

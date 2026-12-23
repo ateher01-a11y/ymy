@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 59.2,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "TK EAEU art.108 (14 sub-items, p.2, p.3) and art.89 (road, sea and rail sets, 6-digit code, gross weight in kg) were confirmed on tks.ru. KTM 143 and 144 were confirmed on sudact. One claim is not confirmed by any source opened this run: that CMR and the SMGS waybill are not documents of title. It appears in the body ('Товарораспорядительный из них только коносамент'), in FAQ 3 and in fig 2 ('Нет' for CMR and СМГС). Either add sources (CMR Convention text, SMGS agreement) and re-check, or keep the claim only for the sea waybill (KTM 143). Also fix two overstatements in the intro. 'код ТН ВЭД... повторяются в каждой бумаге комплекта' is wrong: the packing list and transport documents do not always carry the HS code. 'Расхождение... останавливает весь пакет' is categorical; say it can delay clearance or payment."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
