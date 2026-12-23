@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "1) Nitrogen by grade for марка Б («не менее 34,4% в высшем и первом сортах и не менее 34,0% во втором») not confirmed: table 1 unreadable in the cited PDF; confirm or drop. 2) «В первоначальном тексте стандарта срок был 15 суток при 30 °C и влажности воздуха до 50%» not confirmed; cite the original clause or cut. 3) Confirm or cut: марка Б in single-use containers in полувагоны, hoppers of alloy steel, «закрытых палубных судах», «Беречь от солнечных лучей». 4) Query is about storage/transport requirements: either mention that fire-safety rules (Правила противопожарного режима) and dangerous-goods rules also apply, or make the H1/lead clearly ГОСТ-only. Checked: п. 8.3, 180 days/50 °C (Изм. 2, 01.05.2022), open site 6 months, 2 tiers, 3 m, 350/210 °C, 50 m, 5.1/5113/UN 1942/509, 20/50 kg, 6:1, 1 t, 50 °C, 6-month guarantee."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: confirmed in meganorm Data/560/56059.pdf via pdftotext: table 1 азот марки Б 34,4/34,4/34,0 (А не нормируется); original п. 8.3 «кратковременное (до 15 сут) … не выше 30 °С и влажности воздуха не более 50 %» (replaced by Изм. 2), now attributed to п. 8.3; п. 8.1 полувагоны for марка Б in certified single-use МКР and hoppers of alloy steel/coated (Изм.: марки А и Б); п. 8.2 закрытые палубные суда; п. 3.4.2 «Беречь от солнечных лучей». Lead now says Правила противопожарного режима and dangerous-goods rules apply alongside ГОСТ 2-2013."
     },
     "tr": {
       "verdict": "fail",

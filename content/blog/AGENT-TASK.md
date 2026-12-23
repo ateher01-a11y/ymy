@@ -23,3 +23,4 @@ After you, the control agent (REVIEW-TASK.md) checks the topic; only languages i
 - Never paste the search query as a quoted phrase or "Ответ на запрос…". If it can't sit in a grammatical sentence, reword `ru_query` in plan.tsv to how a person would search and say so.
 - Sentence-length CV ≥0.40 (the lint enforces it), no meta lead-ins ("Ниже собраны…"), no «представляет собой»/«является».
 - One method, stated once, used the same way in body, figures and FAQ.
+- Figures: a "compare" table's `columns[0]` is the header of the row-label column, so each row has `columns.length - 1` values. "steps" items are objects `{ "title": "...", "text": "..." }`, never plain strings. The build check draws every figure and fails on either mistake.

@@ -117,51 +117,51 @@ electric-cable-wholesale	industry	кабель оптом	electric cable wholesa
 transformers-power-equipment	industry	силовые трансформаторы	power transformers procurement	как выбрать силовой трансформатор	ru
 pumps-industrial	industry	промышленные насосы	industrial pumps procurement	как подобрать промышленный насос	ru
 pipeline-valves	industry	трубопроводная арматура	pipeline valves	виды трубопроводной арматуры и маркировка	ru
-bearings-wholesale	industry	подшипники оптом	bearings wholesale	маркировка подшипников ГОСТ и ISO	ru
+bearings-wholesale	industry	подшипники оптом	bearings wholesale	маркировка подшипников по ГОСТ и ISO	ru
 industrial-fasteners	industry	крепёж оптом метизы	industrial fasteners wholesale	классы прочности крепежа	ru
 tires-truck-otr	industry	шины для грузовиков и спецтехники оптом	truck and OTR tires wholesale	как выбрать шины для спецтехники	ru
 spare-parts-heavy-machinery	industry	запчасти для спецтехники оптом	heavy machinery spare parts	оригинальные и аналоговые запчасти для спецтехники	ru
 construction-machinery-import	industry	спецтехника из Китая	construction machinery import China	как ввезти спецтехнику из Китая	ru zh
-mining-equipment	industry	горное оборудование	mining equipment procurement	горное оборудование виды и закупка	ru
-oil-gas-equipment	industry	нефтегазовое оборудование	oil and gas equipment	нефтегазовое оборудование импортозамещение	ru
-compressors-industrial	industry	промышленные компрессоры	industrial compressors	винтовой или поршневой компрессор что выбрать	ru
+mining-equipment	industry	горное оборудование	mining equipment procurement	закупка горного оборудования	ru
+oil-gas-equipment	industry	нефтегазовое оборудование	oil and gas equipment	импортозамещение нефтегазового оборудования	ru
+compressors-industrial	industry	промышленные компрессоры	industrial compressors	выбор между винтовым и поршневым компрессором	ru
 generators-diesel	industry	дизельные генераторы оптом	diesel generators wholesale	как выбрать дизельный генератор по мощности	ru
 welding-consumables	industry	сварочные материалы оптом	welding consumables bulk	как выбрать сварочные электроды и проволоку	ru
 abrasives-tools	industry	абразивы и инструмент оптом	abrasives and tools wholesale	виды абразивов и маркировка кругов	ru
 ppe-workwear-bulk	industry	спецодежда и СИЗ оптом	PPE and workwear bulk	требования к спецодежде и СИЗ ТР ТС 019	ru
-packaging-big-bags	industry	биг-бэги и мешки оптом	big bags FIBC wholesale	биг-бэги типы и грузоподъёмность	ru
-pallets-packaging	industry	поддоны и упаковка оптом	pallets and packaging bulk	европоддон размеры и стандарты	ru en
-glass-flat	industry	листовое стекло оптом	flat glass wholesale	листовое стекло марки М1 М4	ru
+packaging-big-bags	industry	биг-бэги и мешки оптом	big bags FIBC wholesale	типы биг-бэгов и грузоподъёмность	ru
+pallets-packaging	industry	поддоны и упаковка оптом	pallets and packaging bulk	размеры и стандарты европоддона	ru en
+glass-flat	industry	листовое стекло оптом	flat glass wholesale	марки листового стекла	ru
 ceramic-tiles-bulk	industry	керамическая плитка оптом	ceramic tiles bulk	сорта керамической плитки и приёмка партии	ru
-salt-industrial	industry	соль техническая оптом	industrial salt bulk	техническая соль виды и применение	ru
+salt-industrial	industry	соль техническая оптом	industrial salt bulk	виды и применение технической соли	ru
 quartz-sand-gravel	industry	песок и щебень оптом	sand and crushed stone bulk	фракции щебня и песка по ГОСТ	ru
 containers-sale-lease	industry	морские контейнеры купить	shipping containers buy or lease	как купить морской контейнер б/у	ru en
 paint-coatings-industrial	industry	промышленные лакокрасочные материалы	industrial paints and coatings	антикоррозионные покрытия для металлоконструкций	ru
 rubber-synthetic	industry	синтетический каучук	synthetic rubber trade	виды синтетического каучука	ru en
 carbon-black	industry	технический углерод	carbon black trade	марки технического углерода	ru en
-graphite-electrodes	industry	графитированные электроды	graphite electrodes	графитированные электроды марки UHP HP RP	ru en
+graphite-electrodes	industry	графитированные электроды	graphite electrodes	графитированные электроды UHP, HP и RP	ru en
 refractories	industry	огнеупоры оптом	refractories supply	виды огнеупоров и применение	ru
-chemical-reagents-water	industry	реагенты для водоподготовки	water treatment chemicals	реагенты для водоподготовки виды	ru
+chemical-reagents-water	industry	реагенты для водоподготовки	water treatment chemicals	виды реагентов для водоподготовки	ru
 mro-procurement	industry	закупки ТМЦ MRO	MRO procurement	как организовать закупки ТМЦ MRO	ru
 industrial-goods-china-sourcing	industry	промышленные товары из Китая оптом	sourcing industrial goods from China	как найти поставщика промышленных товаров в Китае	ru zh
 industrial-goods-turkey-sourcing	industry	промышленные товары из Турции	sourcing industrial goods from Turkey	как найти поставщика в Турции	ru tr
 metals-export-documents	industry	экспорт металлопроката документы	steel export documentation	документы для экспорта металлопроката	ru en
-quality-certificates-materials	industry	сертификат качества 3.1 EN 10204	EN 10204 3.1 material certificate	сертификат 3.1 по EN 10204 что это	ru en
+quality-certificates-materials	industry	сертификат качества 3.1 EN 10204	EN 10204 3.1 material certificate	что такое сертификат 3.1 по EN 10204	ru en
 supplier-audit-factory	industry	аудит поставщика на заводе	factory supplier audit	как провести аудит поставщика на заводе	ru en
 incoterms-2020-guide	trade	Инкотермс 2020 простыми словами	Incoterms 2020 explained	Инкотермс 2020 простыми словами	ru en
-fob-cif-cfr-difference	trade	разница FOB CIF CFR	FOB vs CIF vs CFR	разница FOB CIF CFR	ru en
-dap-ddp-door-delivery	trade	DAP и DDP поставка до двери	DAP vs DDP	DAP и DDP в чём разница	ru en
+fob-cif-cfr-difference	trade	разница FOB CIF CFR	FOB vs CIF vs CFR	чем отличаются FOB, CFR и CIF	ru en
+dap-ddp-door-delivery	trade	DAP и DDP поставка до двери	DAP vs DDP	чем отличается DAP от DDP	ru en
 letter-of-credit	trade	аккредитив во внешней торговле	letter of credit in trade	как работает аккредитив во внешней торговле	ru en
 escrow-safe-deal-b2b	trade	безопасная сделка эскроу B2B	escrow safe deal B2B	DROP: портал не даёт эскроу, статья создаёт ложные ожидания	-
 reverse-auction-procurement	trade	реверсивный аукцион закупки	reverse auction procurement	как работает реверсивный аукцион в закупках	ru en
 rfq-how-to-write	trade	как составить запрос котировок	how to write an RFQ	как составить запрос котировок поставщику	ru en
-long-term-supply-contracts	trade	долгосрочный контракт поставки	long-term supply contract	долгосрочный договор поставки формула цены	ru
+long-term-supply-contracts	trade	долгосрочный контракт поставки	long-term supply contract	формула цены в долгосрочном договоре поставки	ru
 counterparty-due-diligence	trade	проверка контрагента	counterparty due diligence	как проверить контрагента перед сделкой	ru
 customs-clearance-import	trade	таможенное оформление импорта	import customs clearance	этапы таможенного оформления импорта	ru
 hs-code-classification	trade	как определить код ТН ВЭД	how to find an HS code	как определить код ТН ВЭД товара	ru
 import-duties-calculation	trade	расчёт таможенных пошлин	import duty calculation	как рассчитать таможенную пошлину и НДС при импорте	ru
 landed-cost-calculation	trade	расчёт полной стоимости поставки	landed cost calculation	как рассчитать полную стоимость поставки	ru en
-cargo-insurance	trade	страхование грузов при ВЭД	cargo insurance in trade	страхование грузов при ВЭД условия ICC	ru en
+cargo-insurance	trade	страхование грузов при ВЭД	cargo insurance in trade	страхование грузов при ВЭД по условиям ICC	ru en
 container-shipping-spb-turkey	trade	контейнерные перевозки Санкт-Петербург Турция	container shipping St Petersburg Turkey	контейнерные перевозки Санкт-Петербург Турция сроки и порядок	ru en tr
 sea-freight-rates	trade	ставки морского фрахта	sea freight rates	из чего складывается ставка морского фрахта	ru en
 rail-freight-china-russia	trade	ж/д перевозки Китай Россия	rail freight China Russia	ж/д перевозки из Китая в Россию сроки и маршруты	ru zh

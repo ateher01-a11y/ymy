@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "1) Sieve norms («весь продукт проходит через сито № 1,25К… 1К не более 3%… 01К не более 7%… 15 и 25%») could not be confirmed: those rows of table 1 are unreadable in the cited meganorm text; confirm from a clean copy (stroyinf PDF) or remove. 2) ГОСТ 5100-85 says «высший сорт», not «высшая категория» (§ «по назначению»). 3) «стандарт и предписывает контейнеры МКР» overstates: the standard only sets a 5-year guarantee in soft containers. 4) One term per thing: the text mixes «марка», «вид», «буква» («Расхождения между буквами», «у вида А»). 5) Bulk wagons «сажевозах, цементовозах» and «автомобилях-содовозах» not confirmed; the standard says special wagons/trucks. Chemistry numbers, sampling, packaging, 923 and guarantees checked out."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: sieve norms confirmed by parsing the table structure (colspan/rowspan) of meganorm Data1/33/33069/index.htm: марка А 1,25К 100 (высший), 1К ≤3 (высший), 01К ≤7/15/25, 2К ≤5 for 1st/2nd (added), марка Б «то же» (not normed). «высшая категория» → «высший сорт»; МКР claim restated as п. 5.1 (soda for long storage packed in МКР-1,0 С/М) plus п. 6.2 guarantees; one term «марка» throughout; transport restated per п. 5.3 (А: special wagons содовозы/сажевозы/цементовозы; Б: special bulk wagons and trucks of those types, covered wagons by agreement)."
     },
     "tr": {
       "verdict": "fail",
