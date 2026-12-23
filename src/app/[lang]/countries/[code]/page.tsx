@@ -1,16 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { RefNav } from "@/components/site/ref-nav";
 import { countryCodes } from "@/lib/countries";
-import { db } from "@/lib/db";
 import { UNIONS, VAT } from "@/lib/duties";
 import { CITIES, cityName } from "@/lib/geo";
 import { getDictionary, hasLocale, t as tr, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatNumber } from "@/lib/money";
-import { countryFacts } from "@/lib/reference";
-import { pageMeta } from "@/lib/seo";
+import { countryFacts, countryLanes } from "@/lib/reference";
+import { pageMeta, prerendered } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { countryLd } from "@/lib/structured-data";
 
@@ -24,15 +22,14 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/countries/
   return pageMeta({ lang, path: `/countries/${code}`, title: r.countryTitle.replace("{name}", name), description: r.countryIntro.replace("{name}", name) });
 }
 
-export default function CountryPage(props: PageProps<"/[lang]/countries/[code]">) {
-  return (
-    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
-      <CountryPageBody {...props} />
-    </Suspense>
-  );
+/** Countries of the sitemap (those with cities) are prerendered in the main languages; others render on demand and are cached. */
+export async function generateStaticParams({ params }: { params: { lang: string } }) {
+  const codes = [...new Set(CITIES.map((c) => c.country.toLowerCase()))];
+  return prerendered(params.lang) ? codes.map((code) => ({ code })) : [{ code: codes[0] }];
 }
 
-async function CountryPageBody({ params }: PageProps<"/[lang]/countries/[code]">) {
+/* Rendered from cached reads outside any <Suspense>: the country's facts are in <main> of the first HTML response. */
+export default async function CountryPage({ params }: PageProps<"/[lang]/countries/[code]">) {
   const { lang, code } = await params;
   if (!hasLocale(lang) || !valid(code)) notFound();
   const dict = await getDictionary(lang);
@@ -48,19 +45,14 @@ async function CountryPageBody({ params }: PageProps<"/[lang]/countries/[code]">
         <p className="mt-1 max-w-3xl text-slate-600">{r.countryIntro.replace("{name}", name)}</p>
         <Link href={`/${lang}/export/${code}`} className="mt-2 inline-block text-sm text-brand hover:underline">{dict.bx.export.menu}: {name} →</Link>
       </div>
-      <Suspense fallback={<div className="h-64 animate-pulse bg-slate-200" />}>
-        <Body lang={lang} dict={dict} C={C} />
-      </Suspense>
+      <Body lang={lang} dict={dict} C={C} />
     </div>
   );
 }
 
 async function Body({ lang, dict, C }: { lang: Locale; dict: Dictionary; C: string }) {
   const r = dict.bx.ref;
-  const [f, lanes] = await Promise.all([
-    countryFacts(C),
-    db.logisticsOffer.groupBy({ by: ["originCountry", "destCountry"], where: { active: true, OR: [{ originCountry: C }, { destCountry: C }] }, _count: true }),
-  ]);
+  const [f, lanes] = await Promise.all([countryFacts(C), countryLanes(C)]);
   const unions = Object.entries(UNIONS).filter(([, list]) => list.includes(C)).map(([u]) => u);
   const ports = CITIES.filter((c) => c.country === C && c.port);
   const cities = CITIES.filter((c) => c.country === C && !c.port);
@@ -95,7 +87,7 @@ async function Body({ lang, dict, C }: { lang: Locale; dict: Dictionary; C: stri
           {partners.map((p) => <Link key={p} href={`/${lang}/routes/${C.toLowerCase()}-${p.toLowerCase()}`} className="border border-line px-2 py-1 hover:border-brand">{countryName(C, lang)} → {countryName(p, lang)}</Link>)}
           {partners.map((p) => <Link key={`in-${p}`} href={`/${lang}/routes/${p.toLowerCase()}-${C.toLowerCase()}`} className="border border-line px-2 py-1 hover:border-brand">{countryName(p, lang)} → {countryName(C, lang)}</Link>)}
         </div>
-        {lanes.length > 0 && <p className="mt-2 text-xs text-muted">{r.lanesOnPlatform.replace("{n}", String(lanes.reduce((a, l) => a + l._count, 0)))}</p>}
+        {lanes > 0 && <p className="mt-2 text-xs text-muted">{r.lanesOnPlatform.replace("{n}", String(lanes))}</p>}
       </section>
       {(ports.length > 0 || cities.length > 0) && (
         <section className={card}>

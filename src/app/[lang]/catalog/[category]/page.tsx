@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t } from "@/lib/i18n";
-import { goodsTree, inCategory } from "@/lib/goods";
+import { goodsTree, inCategory, productCounts } from "@/lib/goods";
 import { db } from "@/lib/db";
-import { pagedPath, pageMeta } from "@/lib/seo";
-import { Catalog } from "../page";
+import { pagedPath, pageMeta, prerendered } from "@/lib/seo";
+import { Catalog, CatalogDefault } from "../page";
 
 /** A category of the catalog at its own URL (/ru/catalog/metals): own H1, title and description for search engines. */
 export async function generateMetadata({ params, searchParams }: PageProps<"/[lang]/catalog/[category]">): Promise<Metadata> {
@@ -22,20 +22,30 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
   return pageMeta({ lang, path: pagedPath(`/catalog/${category}`, (await searchParams).page), title: fill(seo.title), description: fill(seo.description), noindex: count === 0 && cat.hsCodes.length > 0 });
 }
 
-export default function CategoryPage({ params, searchParams }: PageProps<"/[lang]/catalog/[category]">) {
-  return (
-    <div>
-      <Suspense fallback={<div className="h-96" />}>
-        <Category params={params} searchParams={searchParams} />
-      </Suspense>
-    </div>
-  );
+/**
+ * Categories of the sitemap (sections, groups, goods with offers) are prerendered in the main languages; the
+ * others render on their first visit and are cached.
+ */
+export async function generateStaticParams({ params }: { params: { lang: string } }) {
+  const [tree, counts] = await Promise.all([goodsTree(), productCounts()]);
+  const slugs = tree.all.filter((c) => !c.hsCodes.length || counts.get(c.slug)).map((c) => c.slug);
+  return prerendered(params.lang) ? slugs.map((category) => ({ category })) : slugs.slice(0, 1).map((category) => ({ category }));
 }
 
-async function Category({ params, searchParams }: PageProps<"/[lang]/catalog/[category]">) {
+/*
+ * The category's default view (heading, its groups or goods card, first page of products) is prerendered as the
+ * fallback of the visitor's own view, so it is in <main> of the first HTML response.
+ */
+export default async function CategoryPage({ params, searchParams }: PageProps<"/[lang]/catalog/[category]">) {
   const { lang, category } = await params;
   if (!hasLocale(lang)) notFound();
   const [dict, tree] = await Promise.all([getDictionary(lang), goodsTree()]);
   if (!tree.bySlug.has(category)) notFound();
-  return <Catalog lang={lang} dict={dict} searchParams={searchParams} category={category} />;
+  return (
+    <div>
+      <Suspense fallback={<CatalogDefault lang={lang} dict={dict} category={category} />}>
+        <Catalog lang={lang} dict={dict} searchParams={searchParams} category={category} />
+      </Suspense>
+    </div>
+  );
 }

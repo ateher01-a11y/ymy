@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import { setSetting } from "@/lib/settings";
 import { resetDemoMode } from "@/lib/db";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { CATALOG_TAG } from "@/lib/goods";
 import { BANK_SERVICES } from "@/lib/trade-costs";
 import { hasLocale } from "@/lib/i18n";
 import { COST_DEFAULTS } from "@/lib/landed-cost";
@@ -69,6 +70,7 @@ export async function setDemoMode(fd: FormData) {
   await requireAdmin(lang);
   await setSetting("demoMode", fd.get("mode") === "hide" ? "hide" : "show");
   resetDemoMode();
+  updateTag(CATALOG_TAG); // cached catalog and reference reads were made with the old setting
   revalidatePath("/", "layout");
   redirect(`/${lang}/admin?tab=overview&done=demo`);
 }

@@ -9,8 +9,8 @@ export function promoActive(p: { promoPercent: number | null; promoUntil: Date |
   return !!p.promoPercent && p.promoPercent > 0 && (!p.promoUntil || p.promoUntil > now);
 }
 
-export function applyPromo(price: number, p: { promoPercent: number | null; promoUntil: Date | null }) {
-  return promoActive(p) ? Math.round(price * (100 - p.promoPercent!)) / 100 : price;
+export function applyPromo(price: number, p: { promoPercent: number | null; promoUntil: Date | null }, now?: Date) {
+  return promoActive(p, now) ? Math.round(price * (100 - p.promoPercent!)) / 100 : price;
 }
 
 /** The tier that applies to a quantity: the one with the biggest minimum not above it. */

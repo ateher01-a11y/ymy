@@ -3,11 +3,12 @@ import "server-only";
 import { slugBase } from "@/lib/slug";
 import { connection } from "next/server";
 import { Prisma, type Incoterm, type TransportMode } from "@prisma/client";
-import { db } from "@/lib/db";
+import { db, plain } from "@/lib/db";
 import { openTrips } from "@/lib/trips";
 import type { Rates } from "@/lib/money";
 import { queryTerms } from "@/lib/search-terms";
-import { goodsTree, inCategory, productCounts } from "@/lib/goods";
+import { CATALOG_TAG, goodsTree, inCategory, productCounts } from "@/lib/goods";
+import { cacheLife, cacheTag } from "next/cache";
 
 // All reads here are fresh per request (marketplace data changes constantly).
 // Callers render them inside <Suspense>.
@@ -36,6 +37,10 @@ export type ProductFilter = { categorySlug?: string; q?: string; origin?: string
 
 export async function getProducts(opts: ProductFilter = {}) {
   await connection();
+  return findProducts(opts);
+}
+
+async function findProducts(opts: ProductFilter) {
   // Full-text-ish search over every language of the name, the brand and the seller's SKU.
   let ids: string[] | undefined;
   if (opts.q?.trim()) {
@@ -65,6 +70,32 @@ export async function getProducts(opts: ProductFilter = {}) {
     orderBy: { createdAt: "desc" },
     take: opts.take,
   });
+}
+
+/*
+ * Cached reads for the catalog's default view (first page, no filters), which is prerendered so that the
+ * category's products are in the first HTML response; the visitor's own view (filters, delivery, favourites)
+ * streams in over it. Refreshed hourly and when a product is saved.
+ */
+export async function catalogFirstPage(categorySlug: string | undefined, take: number) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  const all = await findProducts({ categorySlug });
+  // Promotions are judged at the time of the read, so the prerendered tiles don't read the clock.
+  return plain({ at: new Date(), total: all.length, products: all.slice(0, take) });
+}
+
+/** Countries of origin and suppliers for the filter's lists. */
+export async function catalogFilterLists() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  const [origins, suppliers] = await Promise.all([
+    db.product.findMany({ where: { published: true, company: { blocked: false } }, select: { originCountry: true }, distinct: ["originCountry"] }),
+    db.company.findMany({ where: { type: { in: ["MANUFACTURER", "SUPPLIER", "PLATFORM"] }, blocked: false }, select: { id: true, name: true }, orderBy: [{ verified: "desc" }, { dealsDone: "desc" }, { name: "asc" }] }),
+  ]);
+  return { origins: origins.map((r) => r.originCountry), suppliers };
 }
 
 export async function getProductBySlug(slug: string) {

@@ -19,8 +19,9 @@ import { applyPromo, promoActive, tierFor } from "@/lib/pricing";
 type P = Prisma.ProductGetPayload<{ include: { company: true; category: true; priceTiers: true } }>;
 
 /** Product card of the old YMY.ru: name and supplier on top, cart and favorite icons,
- *  picture, service icons, the best tier price, and every tier under "Prices by volume". */
-export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p: P; lang: Locale; dict: Dictionary; fav?: boolean; to?: string | null; lot?: { l: Lot; e: Estimate | null; duty?: Duty | null; sheet?: Sheet | null } | null; query?: string }) {
+ *  picture, service icons, the best tier price, and every tier under "Prices by volume".
+ *  `now`: the time promotions are judged at — given by prerendered pages, which may not read the clock. */
+export function ProductTile({ p, lang, dict, fav = false, to, lot, query, now }: { p: P; lang: Locale; dict: Dictionary; fav?: boolean; to?: string | null; lot?: { l: Lot; e: Estimate | null; duty?: Duty | null; sheet?: Sheet | null } | null; query?: string; now?: Date }) {
   const c = dict.site.card;
   const href = `/${lang}/products/${p.slug}${query ? `?${query}` : ""}`;
   const tiers = [...p.priceTiers].sort((a, b) => Number(a.minQty) - Number(b.minQty));
@@ -29,7 +30,7 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
   const first = tierFor(tiers, Number(p.moq)) ?? best!;
   const fromQty = (q: unknown) => c.fromQty.replace("{n}", formatNumber(q as number, lang)).replace("{unit}", unitLabel(p.unit, dict));
   const image = p.images[0];
-  const promo = promoActive(p);
+  const promo = promoActive(p, now);
   const hidden = (
     <>
       <input type="hidden" name="productId" value={p.id} />
@@ -68,21 +69,21 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
       {best && (
         <div className="relative mt-3">
           <div className="text-[22px] font-bold text-black">
-            {formatMoney(applyPromo(Number(best.price), p), p.currency, lang)} <span className="text-sm font-normal text-muted">/ {unitLabel(p.unit, dict)}</span>
+            {formatMoney(applyPromo(Number(best.price), p, now), p.currency, lang)} <span className="text-sm font-normal text-muted">/ {unitLabel(p.unit, dict)}</span>
             {promo && <span className="ms-2 text-sm font-normal text-slate-400 line-through">{formatMoney(best.price, p.currency, lang)}</span>}
           </div>
-          <Suspense fallback={null}><InDisplay amount={applyPromo(Number(best.price), p)} currency={p.currency} lang={lang} dict={dict} className="block text-xs" /></Suspense>
+          <Suspense fallback={null}><InDisplay amount={applyPromo(Number(best.price), p, now)} currency={p.currency} lang={lang} dict={dict} className="block text-xs" /></Suspense>
           <div className="text-xs text-muted">
             {fromQty(best.minQty)} <span className="ms-1 text-slate-400">{best.incoterm}</span>
           </div>
           <ShipFrom p={p} lang={lang} dict={dict} className="mt-1 leading-4" />
           <CapacityLine p={p} lang={lang} dict={dict} />
-          <Suspense fallback={null}><WorldBadge p={p} price={applyPromo(Number(best.price), p)} lang={lang} dict={dict} /></Suspense>
+          <Suspense fallback={null}><WorldBadge p={p} price={applyPromo(Number(best.price), p, now)} lang={lang} dict={dict} /></Suspense>
           {lot ? (
             <LotLine p={p} lot={lot.l} e={lot.e} duty={lot.duty} sheet={lot.sheet} lang={lang} dict={dict} />
           ) : (
             <Suspense fallback={null}>
-              <LandedLine p={p} price={applyPromo(Number(first.price), p)} incoterm={first.incoterm} lang={lang} dict={dict} to={to} />
+              <LandedLine p={p} price={applyPromo(Number(first.price), p, now)} incoterm={first.incoterm} lang={lang} dict={dict} to={to} />
             </Suspense>
           )}
           {tiers.length > 1 && (
@@ -90,7 +91,7 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query }: { p:
               <summary className="cursor-pointer text-brand hover:underline">{dict.launch.tiers}</summary>
               {tiers.map((x) => (
                 <div key={x.id} className="mt-1.5">
-                  <b>{formatMoney(applyPromo(Number(x.price), p), p.currency, lang)}</b> <span className="text-muted">/ {unitLabel(p.unit, dict)} · {fromQty(x.minQty)} · {x.incoterm}</span>
+                  <b>{formatMoney(applyPromo(Number(x.price), p, now), p.currency, lang)}</b> <span className="text-muted">/ {unitLabel(p.unit, dict)} · {fromQty(x.minQty)} · {x.incoterm}</span>
                 </div>
               ))}
             </details>

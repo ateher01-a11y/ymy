@@ -60,6 +60,14 @@ export async function proxy(request: NextRequest) {
     url.searchParams.delete("category");
     return NextResponse.redirect(url, 301);
   }
+  // HS code search form (/ru/hs?code=1001) → the code's page, answered here so the prerendered list stays static.
+  const hsCode = (request.nextUrl.searchParams.get("code") ?? "").replace(/\D/g, "");
+  if (hsCode.length >= 2 && /^\/[a-z]{2}\/hs\/?$/.test(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `${pathname.replace(/\/$/, "")}/${hsCode.slice(0, 6)}`;
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
   if (pathname.startsWith("/md/")) return;
   if (MARKDOWN_PAGE.test(pathname) && /text\/markdown/.test(request.headers.get("accept") ?? "") && !/text\/html/.test(request.headers.get("accept") ?? "")) {
     const url = request.nextUrl.clone();
