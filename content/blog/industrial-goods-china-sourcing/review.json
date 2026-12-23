@@ -35,7 +35,7 @@
     },
     "ru": {
       "verdict": "pass",
-      "notes": "blockers fixed per review: ТР ТС 010/2011 cited in the edition of Решение Совета ЕЭК № 36 от 13.03.2026 (in force 01.09.2026, source zakon.uchet.kz added), 'эксплуатационные документы' per ст. 5 п. 11 new wording; 营业执照 detail dropped; payment reworded to direct bank transfer to the supplier under the contract; one-sentence paragraphs merged (0 left). Lint ok, water 63.6."
+      "notes": "blockers fixed per review: ТР ТС 010/2011 cited in the edition of Решение Совета ЕЭК № 36 от 13.03.2026 (in force 01.09.2026, source zakon.uchet.kz added), 'эксплуатационные документы' per ст. 5 п. 11 new wording; 营业执照 detail dropped; payment reworded to direct bank transfer to the supplier under the contract; one-sentence paragraphs merged (0 left). Lint ok, water 63.6. 2026-12-23 correction: EEC Council Decision No. 36 (docs.eaeunion.org/documents/461/10603/, opened) takes effect 01.09.2026, but the new annex 3 list applies from 01.04.2028; dates in the text corrected accordingly, lint and Advego re-checked."
     },
     "tr": {
       "verdict": "fail",
@@ -43,7 +43,7 @@
     },
     "zh": {
       "verdict": "fail",
-      "notes": "Confirmed this run: 国发〔2015〕33号 of 11.06.2015 (18 characters, five parts, part 3 = 6-digit registration-authority district) on gov.cn; EN 10204:2004 3.1 (authorized inspection representative independent of manufacturing; intermediary passes on original or copy without alteration); TR TS 010 applicant rule and единый знак обращения (meganorm). NOT confirmed: the Решение № 36 facts (edition applied from 1.9.2026, annex 3 list, ст. 5 п. 11 new wording): zakon.uchet.kz unreachable in this run; and 'TR TS 010自2013年2月15日起生效' was not found in the meganorm text (source alta 11sr0823 not reachable). Recheck before passing. Language is natural; replace 'ТР ТС 010认证' in metaTitle/keywords with the form Chinese exporters search ('EAC认证', 'TR CU 010')."
+      "notes": "fixed, awaiting re-review"
     }
   }
 }

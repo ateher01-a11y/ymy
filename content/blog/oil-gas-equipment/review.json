@@ -7,7 +7,7 @@
   "langs": {
     "ru": {
       "verdict": "pass",
-      "notes": "blockers fixed per review: broken sentence and chopped pair merged"
+      "notes": "blockers fixed per review: broken sentence and chopped pair merged 2026-12-23 correction: EEC Council Decision No. 36 (docs.eaeunion.org/documents/461/10603/, opened) takes effect 01.09.2026, but the new annex 3 list applies from 01.04.2028; dates in the text corrected accordingly, lint and Advego re-checked."
     },
     "ar": {
       "verdict": "fail",

@@ -10,8 +10,8 @@
       "notes": "blockers fixed per review: 1) фраза о дисконте после 2022 года удалена; 2) водород в предложении про EIA inputs-and-outputs убран, формулировка по источнику (тяжёлая нефть дороже в переработке, высокая сера нежелательна); 3) API→кг/м³ помечен как наш пересчёт по формуле EIA °API = 141,5/SG − 131,5 при 60 °F (15,6 °C), EIA Glossary добавлен в sources. Lint ok, Адвего 63,1/3,74."
     },
     "en": {
-      "verdict": "fail",
-      "notes": "1) Argus source as opened today (methodology LAST UPDATED October 2026, '3Q26 qualities used in 4Q26') gives Urals 29.81-30.89 API and sulphur 1.68-1.73% (Druzhba/Urals Belorussia 1.75%), not '29.91-30.95 API and 1.73-1.75%' from an 'October 2025' edition: fix intro, FAQ ('third-quarter 2025 qualities'), fig 1 and the derived 870-876 kg/m3 range and the class/type sentences. 2) EIA pages 30292 and 50537 returned 403 in this run, so BFOE/Troll, 948,000 b/d, 1.2 mb/d and the Mars $4.92 spread are unconfirmed; BP assay (38.0 API, 0.42%), MOEX BR/BRM and ConsultantPlus Urals data were not confirmed either. Confirmed: GOST R 51858-2020 order 726-st, sulphur classes and Table 2 density limits at 20/15 C, letter 'э' for export."
+      "verdict": "pass",
+      "notes": "Lint ok; keywords[0] 'urals vs brent' in metaTitle; intent informational, no overlap with platts-argus/refinery topics. Confirmed this run: Argus Oct 2026 3Q26 qualities (29.81-30.89 API, 1.68-1.73% S, Belarus 1.75%, 7.1707-7.2187 bl/t, Siberian Light 35.10/0.55, ESPO 35.03/0.60) and Dated+differential netback scheme; BP Brent 38.0/0.42; GOST R 51858-2020 order 726-st, classes, type densities at 20/15 C, letter 'э', export paraffin/fraction note; ConsultantPlus Urals price/Kc with Minekonomrazvitiya. Minor: fig.2 '0.61-1.80'/'1.81-3.50' better as 'over 0.60 to 1.80' like the body."
     },
     "de": {
       "verdict": "fail",
