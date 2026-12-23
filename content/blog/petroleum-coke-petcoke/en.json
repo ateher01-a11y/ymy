@@ -1,34 +1,135 @@
 {
-  "title": "Petroleum Coke (Petcoke) Trade: Grades, Sulphur, Pricing, Shipping",
-  "description": "Petroleum coke petcoke trade explained: fuel-grade vs anode-grade vs calcined coke, the specs to check, how prices are set and how to ship petcoke in bulk.",
-  "keywords": ["petroleum coke petcoke trade", "petcoke suppliers", "fuel grade petcoke", "anode grade petroleum coke", "calcined petroleum coke CPC", "petcoke price per ton"],
-  "body": "The petroleum coke petcoke trade serves three very different buyers: cement plants and power stations that burn it as a cheap, high-energy fuel; aluminium smelters and electrode makers that need it as a carbon raw material; and foundries and steel mills that use it as a recarburiser. The end use drives everything — allowed sulphur, metals, size, price and even how the cargo travels. This guide shows how to match the petcoke grade to the job and avoid paying for quality you do not need.\n\n## What petroleum coke is and the main grades\n\nPetroleum coke is the solid residue of deep oil refining, mostly from delayed coking units, which crack heavy residues (vacuum residue, cracked residue) into light products and coke. The unit produces **green (raw) coke** with about 8–14% volatile matter. From there the market splits:\n\n- **fuel-grade coke** — high sulphur (typically 4–7%) and metals; burned in cement kilns and boilers, competes with thermal coal;\n- **anode-grade green coke** — sulphur roughly up to 1.5–3%, limits on vanadium and nickel; feedstock for calcining;\n- **calcined petroleum coke (CPC)** — green coke calcined at 1,200–1,350 °C, volatiles below 0.5%; used for smelter anodes and recarburisers;\n- **needle coke** — a premium grade for [graphite electrodes](/blog/graphite-electrodes).\n\nRussian refineries make low-sulphur coke under GOST 22898-78 and their own specifications; international contracts set limits in the buyer's spec with ASTM test methods. Do not confuse petcoke with coal-based blast-furnace coke — see our article on [metallurgical coke](/blog/coke-metallurgical).\n\n[[fig:1]]\n\n## Which specs to check\n\nIn the certificate of quality and the contract, look first at:\n\n1. **Sulphur content** — the strongest driver of use and price.\n2. **Volatile matter and ash** — for CPC volatiles not above 0.5%, ash usually up to 0.5%.\n3. **Moisture** — green coke after hydraulic cutting holds 6–12%; agree whether the price is on a dry or wet basis.\n4. **Metals (V, Ni, Fe, Si)** — critical for anode grade.\n5. **Calorific value and HGI** (Hardgrove grindability index) — for fuel grade.\n6. **Size distribution** — typical fractions are 0–8, 8–25 and 25–250 mm; fines sell cheaper.\n\n[[fig:2]]\n\n> Do not buy anode grade where fuel grade will do: for a cement kiln the low-sulphur premium never pays back. Conversely, one cargo with high vanadium can spoil anodes, so smelters need a lab analysis of every lot.\n\n## How petcoke prices are set\n\nFuel-grade petcoke is priced against thermal coal: the buyer compares the delivered cost per unit of energy and adjusts for sulphur and the cost of flue-gas cleaning. Price reporting agencies (Argus, Platts) publish benchmarks such as US Gulf FOB and CFR India or China. Anode-grade and calcined coke trade on separate, often quarterly contracts linked to the aluminium market and cost clearly more than fuel grade. For a bulk cargo, freight and port handling can be a large share of the CFR price, so compare delivered cost — the portal's [delivered-price calculator](/tools) does this.\n\n## Logistics and documents\n\nInside Russia and the CIS, coke moves in open gondola wagons (about 60–70 t) and hopper cars; exports go as dry bulk on bulk carriers through sea terminals. At sea the cargo is covered by the IMSBC Code: freshly produced hot coke can self-heat, so loading temperature, dust control and clean holds matter. More on freight in our guide to [dry bulk shipping](/blog/bulk-cargo-shipping).\n\nHS codes: 2713 11 — petroleum coke, not calcined; 2713 12 — calcined (confirm with the [HS code finder](/hs)). Typical documents: contract, certificate of quality, independent surveyor's quality and weight certificate (draft survey), bill of lading or rail waybill, certificate of origin.\n\n[[fig:3]]\n\n## How to buy petroleum coke on the portal\n\nFind refinery and trader offers in the [catalog](/catalog?q=petroleum+coke), compare delivered prices to your plant or port and screen the seller with the [counterparty check](/check). For regular volumes, post a [tender](/rfq) stating sulphur, size and the Incoterms basis — suppliers send their prices, and an escrow safe deal protects your prepayment until the lot is accepted.",
+  "title": "Petroleum Coke Grades, Uses and GOST 22898 Quality Limits",
+  "metaTitle": "Petcoke grades: green vs calcined, fuel vs anode, GOST 22898",
+  "description": "What petcoke is made of, how it differs from coal, what green and calcined grades are used for, and the limits GOST 22898 sets for Russian low-sulfur marks.",
+  "keywords": [
+    "petroleum coke",
+    "petcoke",
+    "calcined petcoke",
+    "petcoke uses",
+    "GOST 22898 petcoke specification"
+  ],
+  "body": "Petroleum coke is the solid carbon left when a refinery's coker unit treats residual oils at high temperature and pressure, and its grade follows the feed and the coking process. Fuel-grade petcoke is high in sulfur and metals and is burned for power, while anode-grade material is low in both and, once calcined, goes into aluminium, steel and titanium smelting and into synthetic graphite. For Russian low-sulfur petcoke the grades are set by GOST 22898: the mark encodes technology and end use, and each mark and class has limits on moisture, volatile matter, ash, sulfur, real density after calcination and, for anode coke, silicon, iron and vanadium.\n\n## What petroleum coke is and how it differs from coal\n\nPetcoke is over 80% carbon. Raw material straight from the coker carries 80–95 wt% carbon and 0.2–6.0 wt% sulfur, depending on the crude. It is a refinery product and not a coal, although power plants burn fuel grades in coal-fired boilers because of the high heat and low ash: the gross calorific value is close to 8000 kcal/kg. The drawbacks are high sulfur and low volatile matter, which make it harder to burn, and per unit of energy it emits 5–10% more CO2 than coal. Coke made from coal for blast furnaces is a different product with its own specifications, covered in the article on [metallurgical coke](/blog/coke-metallurgical).\n\n## Green and calcined petcoke and their HS codes\n\nGreen coke is the raw product from the coker; green simply means unprocessed. Calcining in a rotary kiln at about 1300 °C removes the residual volatile hydrocarbons and lifts carbon to 98.0–99.5 wt%. The HS splits them: non-calcined petcoke is 2713.11, calcined is 2713.12. The EAEU explanatory notes add that calcined material is used mainly as raw material for electrodes and the non-calcined kind mainly as fuel. State the condition of the cargo in the contract and confirm the full national code with a customs broker; the [HS code finder](/hs) helps with the first step.\n\nGOST 22898 also tests how green material behaves in calcination. Real density after 5 hours at 1300 °C must be 2.10–2.13 g/cm³ for KZA premium class, 2.08–2.13 g/cm³ for KZG, KNG, KNA and KZA first class, and 2.04–2.08 g/cm³ for KNPS-SM and KNPS-KM. For KZO the density is not specified.\n\n## Russian petcoke marks under GOST 22898\n\nThe mark reads letter by letter. K stands for coke, Z for delayed coking, N for coking in batch cubes and PS for pyrolysis tar feed. The last letter gives the end use: G for graphitised products, A for the aluminium industry and O for abrasives and other uses.\n\nThat gives seven marks. KZG and KZA come from delayed cokers in lumps of 8 to 250 mm, and KZO from the same units as fines below 8 mm. KNG is made in cubes from straight-run, cracked and pyrolysis residues, KNA from straight-run and cracked residues, and KNPS-SM and KNPS-KM from pyrolysis tar for special and general structural carbon materials.\n\n[[fig:1]]\n\n## Quality limits of petroleum coke by GOST 22898 mark\n\nMoisture for all marks is 3.0% or less, but note 4 to Table 1 allows total moisture of up to 10.0%. The other limits vary widely, even though every mark counts as low-sulfur:\n\n- sulfur: 0.20% for KNPS-SM, 0.40% for KNPS-KM, 1.00% for KNG, KZG and KNA, 1.20% for KZA premium, 1.50% for KZA first class and KZO;\n- ash: from 0.15% for KNPS-SM to 0.40% for KZA premium and 0.60% for KZA first class, up to 0.80% for KZO;\n- volatile matter: 6.0% for KNPS, 7.0% for KZA premium, 9.0% for KZA first class and KZG, 11.5% for KZO, with 9.5% allowed for KZA first class from paraffinic crudes.\n\nBoth KNPS types also carry an abrasion limit, 9.0% or less for KNPS-SM and 11.0% or less for KNPS-KM.\n\n[[fig:2]]\n\n## Silicon, iron and vanadium in the anode marks KZA and KNA\n\nFor the aluminium industry the standard limits metals. KZA premium allows no more than 0.04% silicon, 0.05% iron and 0.01% vanadium. KZA first class is limited to 0.08%, 0.08% and 0.015%, and KNA to 0.04%, 0.05% and 0.012%. A note to the table allows vanadium of up to 0.020% and volatile matter of up to 9.5% in KZA first class made from paraffinic crudes.\n\nMetal limits exist only for KZA and KNA, so an anode buyer asks for a metals analysis on every lot and not only for sulfur. A cement kiln has no use for those limits, and paying for KZA where a fuel grade will do makes no sense.\n\n## Standard edition and the contract specification\n\nAll limits above come from GOST 22898-78 with amendments 1 to 6, which according to Meganorm was valid until 1 December 2026. From that date it is replaced by GOST 22898-2025, approved by Rosstandart order No. 1801-st of 25 December 2025, and the full text of the new edition is not publicly available. Check the marks and limits of the 2025 edition against the official text before signing, and name in the contract the edition the cargo is accepted under.\n\n> We recommend writing the mark, the class and the standard number with its year into the specification, because without the class nobody can tell which sulfur and vanadium limit the supplier has promised.\n\nA frequent mistake is an inquiry for \"low-sulfur petcoke\" with no mark. That description fits KZG with up to 1.00% sulfur as well as KZO with 1.50% sulfur and 0.80% ash.\n\n## Petcoke offers on YMY\n\nIn the [petcoke catalog](/catalog?q=petroleum+coke) offers are compared by delivered price to your plant. For regular supply you can post a [tender](/rfq) with the mark, class and size fraction, and check the supplier with the [counterparty check](/check). Payment goes by bank transfer under the contract with the supplier, and a letter of credit or deferred payment is agreed with the supplier.",
   "faq": [
-    {"q": "What is the difference between fuel-grade and anode-grade petcoke?", "a": "Fuel-grade coke usually has 4–7% sulphur and high metals and is burned in cement kilns and boilers. Anode-grade coke is low in sulphur, vanadium and nickel; it is calcined and used to make anodes for aluminium smelters."},
-    {"q": "What is the calorific value of petcoke?", "a": "Fuel-grade petcoke typically has a gross calorific value of about 7,800–8,300 kcal/kg, higher than most thermal coals. The exact figure is stated in each lot's certificate."},
-    {"q": "What is the HS code for petroleum coke?", "a": "Non-calcined (green) petroleum coke falls under 2713 11 and calcined coke under 2713 12. Confirm the final national code with your customs broker."},
-    {"q": "What is a typical minimum order for petcoke?", "a": "On the domestic market it is usually one or two rail wagons, about 60–140 t. Export cargoes of fuel-grade petcoke ship in vessel lots of several thousand tonnes."}
+    {
+      "q": "What is petroleum coke used for?",
+      "a": "Fuel grades, high in sulfur and metals, are burned for power, for example in coal-fired boilers. Calcined anode grades, low in sulfur and metals, go into aluminium, steel and titanium smelting and synthetic graphite."
+    },
+    {
+      "q": "Is petroleum coke the same as coal?",
+      "a": "No. Petcoke is a refinery product made in coker units from residual oils, with over 80% carbon and a gross calorific value close to 8000 kcal/kg. It can replace coal in boilers, but its sulfur is higher and its volatile matter lower."
+    },
+    {
+      "q": "What is the difference between coke and petroleum coke?",
+      "a": "Metallurgical coke is made from coal and goes into blast furnaces, while petcoke comes from oil refining residues. They have different specifications and different HS headings."
+    },
+    {
+      "q": "What is the HS code for petroleum coke?",
+      "a": "Non-calcined petcoke is 2713.11 and calcined petcoke is 2713.12. The national ten-digit code for a cargo is confirmed with a customs broker."
+    },
+    {
+      "q": "How much sulfur does GOST 22898 allow in low-sulfur petcoke?",
+      "a": "Under GOST 22898-78, from 0.20% for KNPS-SM to 1.50% for KZA first class and KZO. The limits of GOST 22898-2025, in force from 1 December 2026, are checked against its text."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 22898-78 Low-sulphur petroleum cokes. Specifications (with amendments 1–6)",
+      "url": "https://meganorm.ru/Data2/1/4294831/4294831072.htm"
+    },
+    {
+      "title": "GOST 22898-78: valid until 01.12.2026, replaced by GOST 22898-2025 (Meganorm)",
+      "url": "https://meganorm.ru/Index/24/24710.htm"
+    },
+    {
+      "title": "GOST 22898-2025: document card, order No. 1801-st, effective 01.12.2026",
+      "url": "https://informproekt.ru/docs/1315237558/"
+    },
+    {
+      "title": "EAEU explanatory notes to heading 2713 (Alta-Soft)",
+      "url": "https://www.alta.ru/poyasnenia/P2713/"
+    },
+    {
+      "title": "Wikipedia: Petroleum coke (production, grades, properties)",
+      "url": "https://en.wikipedia.org/wiki/Petroleum_coke"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Types of petroleum coke", "columns": ["Type", "Sulphur", "Main use"], "rows": [
-      {"label": "Fuel grade", "values": ["4–7%", "Cement kilns, power plants"]},
-      {"label": "Anode-grade green", "values": ["up to 1.5–3%", "Feedstock for calcining"]},
-      {"label": "Calcined (CPC)", "values": ["up to 1.5–3%", "Anodes, recarburiser"]},
-      {"label": "Needle coke", "values": ["below 1%", "Graphite electrodes"]}
-    ]},
-    {"type": "facts", "title": "Typical fuel-grade petcoke", "items": [
-      {"value": "4–7%", "label": "Sulphur"},
-      {"value": "8–14%", "label": "Volatile matter"},
-      {"value": "≤ 1%", "label": "Ash"},
-      {"value": "6–12%", "label": "Moisture (green)"},
-      {"value": "7800–8300", "label": "kcal/kg, gross CV"}
-    ]},
-    {"type": "route", "title": "Petcoke export chain", "mode": "sea", "points": [
-      {"name": "Refinery", "note": "Delayed coking unit"},
-      {"name": "Rail", "note": "Gondola wagons 60–70 t"},
-      {"name": "Sea terminal", "note": "Bulk handling, survey"},
-      {"name": "Bulk carrier", "note": "IMSBC Code, temperature check"},
-      {"name": "Buyer", "note": "Cement plant, power plant or calciner"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Petcoke marks under GOST 22898-78",
+      "columns": [
+        "Mark",
+        "Production",
+        "End use"
+      ],
+      "rows": [
+        {
+          "label": "KZA",
+          "values": [
+            "Delayed coking, 8–250 mm",
+            "Aluminium industry"
+          ]
+        },
+        {
+          "label": "KZG",
+          "values": [
+            "Delayed coking, 8–250 mm",
+            "Graphitised products"
+          ]
+        },
+        {
+          "label": "KZO",
+          "values": [
+            "Delayed coking, below 8 mm",
+            "Abrasives and other"
+          ]
+        },
+        {
+          "label": "KNA, KNG",
+          "values": [
+            "Coking in cubes",
+            "Aluminium, graphitised products"
+          ]
+        },
+        {
+          "label": "KNPS-SM, KNPS-KM",
+          "values": [
+            "Cubes, pyrolysis tar",
+            "Structural carbon materials"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "KZA premium class under GOST 22898-78, max",
+      "items": [
+        {
+          "value": "1.20%",
+          "label": "Sulfur"
+        },
+        {
+          "value": "0.40%",
+          "label": "Ash"
+        },
+        {
+          "value": "7.0%",
+          "label": "Volatile matter"
+        },
+        {
+          "value": "0.04%",
+          "label": "Silicon"
+        },
+        {
+          "value": "0.05%",
+          "label": "Iron"
+        },
+        {
+          "value": "0.01%",
+          "label": "Vanadium"
+        }
+      ]
+    }
   ]
 }

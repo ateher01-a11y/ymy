@@ -1,33 +1,119 @@
 {
-  "title": "Export Documents for Petroleum Products: The Full Set from Contract to Payment",
-  "description": "Which export documents petroleum products need: sales contract, export declaration, HS code, quality certificate, bill of lading, CIM/SMGS, certificate of origin and VAT proof.",
-  "keywords": ["export documents petroleum products", "oil products export documentation", "petroleum export customs clearance", "bill of lading oil cargo", "HS code petroleum products", "diesel export documents"],
-  "body": "Export documents for petroleum products fall into three groups: commercial (contract and invoices), customs (declaration, proof of quality and origin) and transport (rail waybill, bill of lading, surveyor reports). A mistake in any of them can hold a tanker at berth, block payment under a letter of credit or cost the exporter its zero VAT rate. Below is a working checklist for diesel, gasoline, fuel oil, naphtha and other products shipped from Russia and the CIS, with who issues each document and when.\n\n## Sales contract and commercial documents\n\nThe base of the set is the export sales contract. It fixes the product and its specification (GOST 32511-2013, EN 590, ISO 8217 or a refinery spec), quantity with a tolerance (typically ±5–10% at seller's or vessel's option), the delivery term under Incoterms 2020 (FCA, FOB, CFR, CIF), the pricing formula (for example, an average of Platts or Argus quotes over a period) and the payment method.\n\nThe commercial set includes:\n\n- **contract and cargo specification** for the lot;\n- **proforma invoice** to open a letter of credit or receive a prepayment;\n- **commercial invoice** based on the actual quantity from the bill of lading or rail waybill;\n- **contract registration** with the exporter's Russian bank (a unique contract number) when the value exceeds the currency-control threshold, followed by repatriation of the proceeds.\n\nThe delivery term decides who clears the goods for export and who books freight: see our [Incoterms guide](/incoterms).\n\n## Export customs clearance and the HS code\n\nThe exporter or its customs broker files an electronic export declaration. The critical field is the 10-digit EAEU commodity code, based on the Harmonized System: it drives the export duty, statistics and the buyer bank's compliance checks. Most refined products sit in heading 2710, LPG in 2711, petroleum coke and bitumen in 2713. You can look up codes in the [HS code directory](/hs).\n\nFor regular shipments by pipeline, rail or through a port, exporters often use temporary periodic declaration: a declaration covers a period, and the full one is filed once the actual quantity is known. Check eligibility, deadlines and the duty rate on the shipment date with your customs broker.\n\n[[fig:1]]\n\n> Russia periodically introduces temporary export bans or limits on certain fuels, such as gasoline. Check the rules in force before signing the contract, not when the rail cars are already ordered.\n\n## Quality, safety and origin documents\n\nQuality is confirmed by the refinery's **quality passport** for the batch and, at the port, by a **certificate of quality** based on samples from shore tanks or the vessel's tanks. How to read a passport is explained in our article on the [fuel quality certificate](/blog/fuel-quality-passport). Buyers also ask for:\n\n- **certificate of origin** from the Chamber of Commerce and Industry (form CT-1 for CIS countries, general form for others) to claim tariff preferences at import;\n- **safety data sheet (SDS)** for dangerous goods: diesel moves as UN 1202, gasoline as UN 1203, kerosene as UN 1223;\n- **independent surveyor's report** on quantity and quality when the contract or letter of credit requires it.\n\n## Transport documents: rail, sea and road\n\nThe set depends on the route. By rail to CIS countries, China and Mongolia cargo travels under an **SMGS waybill**; to a Russian port, under a domestic rail waybill. Road tankers use the **CMR consignment note** and ADR-certified vehicles. By sea the key document is the **bill of lading**: it confirms loading, acts as a document of title and is required under a letter of credit.\n\n[[fig:2]]\n\nThe marine set also includes the shipping order, ullage report, certificate of quantity, notice of readiness (NOR) and time sheet used to calculate demurrage. Under CIF an insurance certificate is added.\n\n## Zero VAT and closing the deal\n\nTo apply 0% VAT, a Russian exporter proves the export to the tax office, typically within 180 days, with the contract, the customs declaration data showing exit and transport documents. Details are in our article on [export VAT refund](/blog/export-vat-refund). Excise on petroleum products follows separate rules, so check with a tax adviser.\n\n[[fig:3]]\n\n## How to arrange an export deal on the portal\n\nFind the product and a supplier with export experience in the [catalog](/catalog?q=petroleum+products+export), request a price on the delivery term you need and screen the company with the [counterparty check](/check). Large lots are easier to place as a [tender](/rfq). Settlement can go through escrow or a letter of credit in [trade finance](/finance): the seller is paid once the agreed document set is presented.",
+  "title": "Export documents for petroleum products shipped from Russia",
+  "metaTitle": "Petroleum product export papers: contract, customs, VAT",
+  "description": "Which documents a Russian oil products export needs: contract and bank registration, declaration with the commodity code, quality passport, bill of lading and the 0% VAT register.",
+  "keywords": [
+    "export documents",
+    "export documents petroleum products",
+    "export documentation checklist",
+    "oil products export customs declaration",
+    "bill of lading oil products"
+  ],
+  "body": "Export documents for a cargo of Russian diesel, fuel oil or naphtha fall into four groups: the sales contract with its registration at the seller's bank, the export customs declaration with a 10-digit EAEU commodity code, the quality and origin papers, and the transport document. The foreign buyer receives only part of this set. Each paper is still tied to the others, because the seller later proves its 0% VAT rate with the same figures. Quantities, contract numbers and dates therefore have to match from one document to the next.\n\n## Contract terms that shape the export documents\n\nThe contract names the product together with its standard (GOST 32511-2013, EN 590, ISO 8217 or a refinery specification), the quantity with a tolerance, the Incoterms 2020 rule with a named port or station, the pricing formula and the payment method. The rule decides who clears the cargo for export and who books transport. Under FCA the seller hands the goods to the buyer's carrier, under CIF it charters the vessel and insures the cargo; the [Incoterms 2020 reference](/incoterms) sets the rules side by side.\n\nOn the Russian side, an export contract worth 10 million roubles or more is registered with an authorised bank under Bank of Russia Instruction 181-I, while for import contracts the threshold is 3 million roubles. The bank keeps a file on the contract with every customs declaration and incoming payment. We would ask the seller for the contract number and date exactly as registered. Quote them unchanged in every invoice and payment order, since a mismatch delays the matching of your payment.\n\n[[fig:2]]\n\n## Export declaration and the commodity code\n\nGoods leave the EAEU under the export customs procedure with a declaration that carries a 10-digit code. Its first six digits follow the international Harmonized System, so your import code normally starts the same way. The national digits after them differ. A wrong code changes the duty and the controls, so the seller checks it against the quality passport: sulphur, distillation and intended use. Most refined products sit in heading 2710, and the choice of subheading is explained in the guide to [HS code 2710 for petroleum products](/blog/fuel-hs-codes-2710).\n\nFor regular shipments under one deal, Article 116 of the EAEU Customs Code allows periodic declaration with a supply period of up to 31 calendar days. Under subparagraph 2 of paragraph 6, the missing details and the actual quantity go into the same declaration within 2 months from the day after the whole lot left. Russia also imposes temporary export bans on some fuels by government decision. Ask the seller to confirm the rules in force before signing, not when the rail cars are already ordered.\n\n[[fig:1]]\n\n## Quality certificate, samples and certificate of origin\n\nQuality is confirmed by the manufacturer's quality passport. A port loading adds a certificate based on samples from shore tanks or the vessel's tanks. For sea export, clause 6.2 of GOST 2517-2012 splits the combined sample into five parts: one is analysed, two are kept for disputes and two are handed to the master, one of them for the consignee. Clause 6.7 sets 45 days of retention and mentions 3 months for export shipments, while clause 6.9 sets 4 months for products intended for export. We would write 4 months into the contract with a reference to clause 6.9. Then a retained sample still exists when a quality claim arrives from the discharge port.\n\nIf the contract or the letter of credit requires an independent inspection, the surveyor's report on quantity and quality joins the set. A certificate of origin matters when you claim a tariff preference at import, for example form CT-1 for CIS countries. The chamber of commerce and industry issues it, and its contract number must match the invoice.\n\n## Transport documents for the export cargo\n\nThe mode of transport decides the key paper. For a tanker it is the bill of lading, and its quantity becomes the basis of the commercial invoice. Rail tank cars travel on an international rail waybill, road tankers on a CMR note. Tank car numbers are checked unit by unit. Mass figures in the waybill, the loading report and the declaration differ most often because of the volume correction to 15 °C, so the contract should name the method used to convert volume to mass.\n\n## Zero VAT and why the seller needs matching papers\n\nExports from Russia outside the EAEU carry 0% VAT under Article 165 of the Tax Code. To confirm the rate, the exporter files an electronic register with data from the customs declaration. If the register does not match customs records, the tax office may request copies of the transport documents, due within 30 calendar days. The register itself is due within 180 calendar days after the goods were placed under the export procedure. After that the sale is taxed at the general rate, and the tax can be deducted later.\n\nA typical mistake is to collect the papers after loading and only then find that the bill of lading quantity differs from the declaration. Agree the set with the seller before the vessel or rail cars are nominated: contract, specification, quality passport, draft declaration and the customs representative's power of attorney. The general [trade documents checklist](/blog/trade-documents-checklist) covers other goods. Offers of [petroleum products with delivery terms](/catalog?q=petroleum+products) are in the catalogue, and a new seller can be screened with the [counterparty check](/check). Duty rates and export restrictions on the shipment date are best confirmed with a customs broker.",
   "faq": [
-    {"q": "What documents are needed to export diesel fuel?", "a": "A sales contract and invoice, export declaration, quality passport, transport document (SMGS, CMR or bill of lading), certificate of origin and safety data sheet. Under a letter of credit, independent certificates of quantity and quality are usually added."},
-    {"q": "Do you need an export licence for petroleum products from Russia?", "a": "Most petroleum products do not need a separate licence, but temporary bans or quotas on certain fuels are introduced from time to time. Check the government decisions in force on the shipment date."},
-    {"q": "What is the HS code for diesel fuel?", "a": "Diesel falls under heading 2710, subheading 2710 19. The exact 10-digit code depends on sulphur content and end use, so confirm it in the HS directory or with your broker."},
-    {"q": "How long does an exporter have to confirm zero VAT?", "a": "Typically 180 calendar days from the date the goods are placed under the export procedure. If the documents are not collected in time, VAT is charged at the standard rate."}
+    {
+      "q": "Does the seller have to register an export contract for oil products with its bank?",
+      "a": "Yes, if the contract is worth 10 million roubles or more, under Bank of Russia Instruction 181-I. For import contracts the threshold is 3 million roubles."
+    },
+    {
+      "q": "How long does a Russian exporter have to confirm 0% VAT?",
+      "a": "No later than 180 calendar days after the goods were placed under the export procedure. The register with data from the declaration is filed electronically."
+    },
+    {
+      "q": "How is a periodic export declaration completed?",
+      "a": "The missing details and the actual quantity are added to the same declaration no later than 2 months from the day after the whole lot left, under subparagraph 2 of paragraph 6 of Article 116 of the EAEU Customs Code. The supply period is up to 31 days."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tax Code of the Russian Federation, Article 165 (confirming the 0% VAT rate)",
+      "url": "https://www.zakonrf.info/nk/165/"
+    },
+    {
+      "title": "ConsultantPlus: when a contract is registered with the bank (Bank of Russia Instruction 181-I)",
+      "url": "https://www.consultant.ru/law/podborki/kogda_stavit_na_uchet_kontrakt/"
+    },
+    {
+      "title": "EAEU Customs Code, Article 116 (periodic customs declaration)",
+      "url": "https://www.tks.ru/codex_eaes/1000000017/"
+    },
+    {
+      "title": "EAEU Common Customs Tariff, Chapter 27",
+      "url": "https://www.alta.ru/ett/gruppa27.html"
+    },
+    {
+      "title": "GOST 2517-2012 Petroleum and petroleum products. Methods of sampling",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/15/gost_2517-2012_mezhgosudarstvennyy_standart_neft_i.html"
+    }
   ],
   "figures": [
-    {"type": "facts", "title": "HS codes for the main petroleum products", "items": [
-      {"value": "2710 12", "label": "Gasoline, naphtha (light distillates)"},
-      {"value": "2710 19", "label": "Diesel, kerosene, fuel oil, oils"},
-      {"value": "2711", "label": "LPG (propane, butane)"},
-      {"value": "2713", "label": "Petroleum coke, bitumen"}
-    ]},
-    {"type": "compare", "title": "Transport documents by mode", "columns": ["Mode", "Main document", "Add"], "rows": [
-      {"label": "Rail, CIS and China", "values": ["SMGS waybill", "Quality passport, SDS"]},
-      {"label": "Rail to Russian port", "values": ["Domestic rail waybill", "Transshipment request"]},
-      {"label": "Road tanker", "values": ["CMR note", "ADR approval"]},
-      {"label": "Tanker vessel", "values": ["Bill of lading", "Quantity and quality certs"]}
-    ]},
-    {"type": "steps", "title": "Document flow in a petroleum export deal", "steps": [
-      {"title": "Contract", "text": "Spec, Incoterms, price, payment, bank registration"},
-      {"title": "Declaration", "text": "HS code, duty, release for export"},
-      {"title": "Loading", "text": "Quality passport, rail waybill or bill of lading"},
-      {"title": "Payment", "text": "Document set to the bank under the L/C"},
-      {"title": "Zero VAT", "text": "Proof of export to the tax office within 180 days"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Export document set for petroleum products",
+      "columns": [
+        "Document",
+        "Issued by",
+        "Purpose"
+      ],
+      "rows": [
+        {
+          "label": "Contract",
+          "values": [
+            "Parties, bank registration",
+            "Currency control"
+          ]
+        },
+        {
+          "label": "Declaration",
+          "values": [
+            "Exporter or broker",
+            "Release for export"
+          ]
+        },
+        {
+          "label": "Quality passport",
+          "values": [
+            "Manufacturer",
+            "Quality of the lot"
+          ]
+        },
+        {
+          "label": "CT-1 certificate",
+          "values": [
+            "Chamber of commerce",
+            "Preference at import"
+          ]
+        },
+        {
+          "label": "Bill of lading or waybill",
+          "values": [
+            "Carrier",
+            "Quantity and loading"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Export deadlines and thresholds",
+      "items": [
+        {
+          "value": "10 mln RUB",
+          "label": "Contract registration at the bank"
+        },
+        {
+          "value": "31 days",
+          "label": "Supply period, Art. 116 EAEU CC"
+        },
+        {
+          "value": "2 months",
+          "label": "Complete the same declaration"
+        },
+        {
+          "value": "180 days",
+          "label": "Confirm 0% VAT"
+        }
+      ]
+    }
   ]
 }

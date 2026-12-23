@@ -1,36 +1,115 @@
 {
-  "title": "Platts and Argus Petroleum Benchmarks: How to Read and Use Them",
-  "description": "Platts and Argus petroleum benchmarks explained for buyers: how the two agencies differ, how to read CIF NWE and FOB ARA quotes and how formula pricing works.",
-  "keywords": ["Platts Argus petroleum benchmarks", "Platts diesel price", "Argus price assessment", "formula pricing oil products", "Platts CIF NWE diesel", "price reporting agencies", "MOPS Singapore gasoil"],
-  "body": "Platts and Argus petroleum benchmarks are the daily price assessments published by two price reporting agencies, and most international contracts for diesel, gasoline, fuel oil and jet fuel refer to them. When a supplier offers \"Platts CIF NWE minus a discount\" or \"Argus average over the month of loading\", the contract price is not fixed — it follows a formula. This guide explains how these benchmarks work, how Platts differs from Argus and what to check in a pricing formula before you sign.\n\n## What Platts and Argus are\n\nPlatts (now part of S&P Global Commodity Insights) and Argus Media are price reporting agencies (PRAs). They do not trade themselves: they collect deals, bids and offers from market participants and, following a published methodology, derive a daily price assessment for a specific product, delivery basis and lot size. The data is sold by subscription and licensed, so you may not pass the numbers on to third parties without a licence.\n\nUnlike an exchange, there is no central order book and no clearing: a benchmark is an expert assessment of market value. In Russia's domestic market the main reference is [exchange trading on SPIMEX](/blog/fuel-exchange-spimex), while export and import contracts are usually priced off Platts or Argus.\n\n[[fig:1]]\n\n## How Platts differs from Argus\n\n- **Methodology.** Platts uses the Market on Close approach: the assessment reflects value at the close of a trading window at the end of the day (for Europe, around 16:30 London time), during which participants post bids, offers and deals publicly. For many markets Argus assesses the whole trading day, often as a volume-weighted average of deals.\n- **Markets.** Platts traditionally dominates in Asia (MOPS — the Mean of Platts Singapore), the Middle East and European cargo contracts. Argus is strong in ARA barges, in a number of US markets and in prices for Russian crude and products.\n- **Outcome.** For the same product the two agencies' numbers are usually close but not identical — which is why a contract names one agency and one specific assessment.\n\n## Key Platts and Argus petroleum benchmarks\n\nThe name of a benchmark always contains the product, its quality, the delivery basis and the lot type: a cargo (a seagoing parcel, usually tens of thousands of tonnes) or a barge (a few thousand tonnes).\n\n| Benchmark | What it means | Unit |\n|---|---|---|\n| Diesel 10 ppm CIF NWE cargoes | Diesel with max 10 mg/kg sulphur, cargo delivered to North-West Europe | $/t |\n| Diesel 10 ppm FOB ARA barges | Barges in the Amsterdam–Rotterdam–Antwerp area | $/t |\n| Gasoil 10 ppm FOB Singapore | Gasoil loaded in Singapore (MOPS) | $/bbl |\n| Fuel oil 3.5% FOB Rotterdam barges | High-sulphur fuel oil | $/t |\n| Jet CIF NWE cargoes | Jet kerosene, cargo | $/t |\n| Eurobob FOB ARA barges | European blendstock gasoline | $/t |\n\nA CIF basis already includes freight and insurance to the discharge port; FOB is the price on board at the loading port. Many European diesel assessments are also published as a differential to the ICE Low Sulphur Gasoil futures contract (100 t lot).\n\n[[fig:2]]\n\n## Formula pricing: how a benchmark gets into a contract\n\nIn international trade the price of a parcel is usually set by a formula: **the average of the benchmark over the pricing period, plus or minus a premium (differential)**. Common pricing periods are:\n\n1. the average of the 5 business days after the bill of lading (B/L) date;\n2. a few days around the B/L date, for example two days before, the B/L day and two days after;\n3. the average of the calendar month of loading;\n4. for CIF and DAP deals, days around the notice of readiness (NOR) at the discharge port.\n\nThe premium reflects differences in quality, basis, logistics and payment terms. Until the period closes, the seller issues a provisional invoice; the final settlement follows once all quotations in the period are published.\n\n[[fig:3]]\n\n## What to check in a formula-priced contract\n\n- the exact name of the assessment, the agency, the basis, the lot type and which value is used — usually the mid, the average of low and high;\n- how days without publication are treated (London or Singapore holidays);\n- unit conversion: a tonne of diesel holds roughly 7.4–7.5 barrels — by actual density or a fixed factor;\n- the settlement currency and exchange rate: which bank's rate and on which date;\n- a fallback benchmark in case the agency changes or discontinues the assessment;\n- who carries the price risk during the pricing period; [fuel price hedging](/blog/fuel-hedging-for-companies) helps to lock in the price.\n\n> An offer of \"Platts minus a big discount\" from an unknown seller who asks for prepayment is a common sign of fraud. Before paying, check the counterparty and the cargo documents, and use a safe deal.\n\n## Using benchmarks when buying on YMY\n\nIn the [petroleum products catalog](/catalog?q=petroleum+products) suppliers show either a fixed price or a formula based on a benchmark. To compare offers fairly, post a [tender](/rfq) and ask every bidder to quote a premium to the same assessment, with the same basis and pricing period. Payment can go through escrow: the seller receives the money after the parcel is accepted, and the final formula settlement is made after the pricing period closes.",
+  "title": "How Platts and Argus benchmarks for oil products are assessed",
+  "metaTitle": "Argus diesel assessments: methodology, basis and contract formula",
+  "description": "How Argus assesses diesel cargoes and barges, what the IOSCO principles require of reporting agencies, how an assessment differs from an exchange and what to put in a contract formula.",
+  "keywords": [
+    "platts benchmark",
+    "Platts and Argus benchmarks",
+    "Argus diesel 10 ppm cif NWE",
+    "assessment-based contract formula",
+    "IOSCO principles for PRAs"
+  ],
+  "body": "A Platts benchmark or an Argus assessment is a daily valuation of one product on one delivery basis, made by a reporting agency that publishes its methodology and does not trade itself. Export and import contracts for diesel, gasoline and fuel oil build their formulas on these numbers, so a buyer who signs such a formula should know what data goes into it.\n\n## IOSCO principles behind Platts and Argus benchmarks\n\nIn 2012 the International Organization of Securities Commissions (IOSCO) adopted principles for oil price reporting agencies. Under them an agency discloses its methodology and uses data in a set order: concluded transactions first, then bids and offers, then other market information (principle 2.2). Where transactions are not given priority, the agency explains why. It keeps the records behind each assessment for at least five years (principle 2.10).\n\nAn assessment remains the agency's own valuation, with no exchange order book or clearing house behind it. On a day without deals the figure rests on bids, offers and other information, and that is a normal part of the methodology rather than a failure.\n\n## How Argus assesses diesel cargoes and barges\n\nThe Argus European Products methodology in its November 2026 edition sets a timing window for each assessment. For French diesel 10 ppm cif NWE cargoes and German diesel 10 ppm fob NWE barges it is 8:30 to 17:30 London time, while French diesel 10 ppm cif ARA cargoes of 30,000 to 60,000 t and 90,000 to 100,000 t have a shorter window of 8:30 to 16:30. The cif NWE cargo, basis cif Le Havre, is assessed as a differential to the front ICE gasoil futures contract, and the outright figure is that differential added to the futures settlement. German diesel barges fob Rotterdam, Amsterdam or Antwerp are also taken from the ICE settlement. Usually this is the volume-weighted average of EFP trades, that is exchanges of futures for physical product.\n\nThe 3,000 t rule does not apply to diesel. The same document describes it for Eurobob gasoline barges: if trades meeting the Argus criteria add up to less than 3,000 t, the agency adds its 16:30 London market assessment based on bids, offers and other data to the weighted average and gives it the volume missing up to 3,000 t.\n\n[[fig:1]]\n\n## Delivery basis and parcel size in the assessment name\n\nThe name of an assessment sets the product, the quality, the basis and the parcel size. Argus standardises diesel cargoes cif NWE at 25,000 to 30,000 t delivered 10 to 25 days ahead, and fob barges at 1,000 to 2,000 t loading 2 to 15 days ahead. The 10 ppm limit means no more than 10 mg/kg of sulphur, the EN 590 grade. Both are published in dollars per tonne.\n\nThis leads to a frequent mistake. A buyer of a 5,000 t parcel accepts a formula based on the cif cargo quote, although in size and logistics the fob barge quote plus freight is closer to the actual deal. The spread between the two includes sea delivery, so a premium quoted against the wrong basis cannot be compared with offers from other suppliers.\n\n[[fig:2]]\n\n## Writing a Platts benchmark or Argus quote into the contract\n\nA typical formula reads: the average assessment over a period, plus or minus a premium in dollars per tonne. The period is defined in different ways, for example the average over the month of loading, over five quotation days around the bill of lading date, or over the week before delivery. The shorter the period, the more the sum paid for the parcel depends on market moves on particular days.\n\nWe recommend writing the full assessment name exactly as the agency publishes it, the unit, the averaging rule and what happens when no assessment is published on a pricing day. Name one agency only, because Argus and Platts use different methods and timing windows. If a supplier proposes a Platts formula, ask for the methodology guide for that assessment and check the same points in it: basis, parcel size, period and timing. Ways to limit the risk of such a formula are covered in the article on [fuel hedging for companies](/blog/fuel-hedging-for-companies).\n\n## Agency assessments and exchange indices in Russia\n\nOn the Russian domestic market the reference is exchange trading: indices and trade results are published by the exchange, not by an agency. How buying works there is explained in the article on [SPIMEX fuel trading](/blog/fuel-exchange-spimex), and the trading venues are listed on the [petroleum exchanges page](/exchanges). Agency assessments matter where a parcel goes to or comes from the seaborne market. Offers are easier to compare in one currency and on one basis, which the [diesel fuel catalogue](/catalog?q=diesel+fuel) and the [delivered cost calculator](/tools) show for your city.",
   "faq": [
-    {"q": "Where can I see Platts and Argus prices?", "a": "Full data is available by paid subscription from the agencies. Some market commentary is free, and the ICE Low Sulphur Gasoil futures give a public indication of where the market is moving."},
-    {"q": "Why do Platts and Argus prices for the same product differ?", "a": "The agencies use different methodologies and timing: Platts captures the price at the close of a trading window, Argus often assesses the whole day. The gap is usually small, but a formula must name one agency."},
-    {"q": "What does \"Platts plus premium\" mean in a contract?", "a": "The parcel price equals the average of the named Platts assessment over the agreed period plus a fixed premium in dollars per tonne. The premium covers basis, quality, logistics and payment terms."},
-    {"q": "Are Platts and Argus used in Russia?", "a": "Yes, mainly in export and import contracts and in netback calculations. In the domestic wholesale market the main reference is trading on the SPIMEX exchange."}
+    {
+      "q": "How does an Argus assessment differ from exchange trading?",
+      "a": "An exchange index comes from cleared trades on the exchange. The agency derives its assessment by its own methodology from deals, bids, offers and other information, in the order set by the IOSCO principles."
+    },
+    {
+      "q": "Does the Argus 3,000 t rule apply to diesel barges?",
+      "a": "No. In the Argus European Products methodology the 3,000 t threshold with a 16:30 London assessment is described for Eurobob gasoline barges. Diesel 10 ppm barges are usually the volume-weighted average of EFP trades."
+    },
+    {
+      "q": "What should the contract say if no assessment is published on a pricing day?",
+      "a": "Either the missing day is dropped from the averaging period or the nearest published day is used, and that rule is fixed in advance. Agree separately on a replacement if the agency discontinues the assessment."
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Platts vs Argus: the differences", "columns": ["", "Platts", "Argus"], "rows": [
-      {"label": "Publisher", "values": ["S&P Global Commodity Insights", "Argus Media"]},
-      {"label": "Method", "values": ["Market on Close, end-of-day window", "Whole day, often volume-weighted"]},
-      {"label": "Strong markets", "values": ["Asia (MOPS), Middle East, Europe cargoes", "ARA barges, US, Russia and CIS"]},
-      {"label": "Used for", "values": ["Contract formulas", "Formulas, netbacks, analysis"]},
-      {"label": "Access", "values": ["Paid subscription", "Paid subscription"]}
-    ]},
-    {"type": "facts", "title": "Numbers worth knowing", "items": [
-      {"value": "10 ppm", "label": "Diesel sulphur — 10 mg/kg"},
-      {"value": "$/t", "label": "Unit of European quotes"},
-      {"value": "$/bbl", "label": "Unit of Singapore quotes"},
-      {"value": "100 t", "label": "ICE Gasoil futures lot"},
-      {"value": "≈7.45", "label": "Barrels in a tonne of diesel"}
-    ]},
-    {"type": "steps", "title": "Formula price step by step", "steps": [
-      {"title": "Pick the benchmark", "text": "Agency, product, basis, cargo or barge"},
-      {"title": "Set the period", "text": "E.g. 5 days after the B/L date"},
-      {"title": "Average it", "text": "Mean of mid values over business days"},
-      {"title": "Add the premium", "text": "± differential for basis, quality, payment"},
-      {"title": "Convert", "text": "Units and currency as per contract"},
-      {"title": "Invoice", "text": "Provisional first, then final"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Argus diesel 10 ppm: cargo and barge",
+      "columns": [
+        "",
+        "Cargo cif NWE",
+        "Barge fob ARA"
+      ],
+      "rows": [
+        {
+          "label": "Parcel size",
+          "values": [
+            "25,000–30,000 t",
+            "1,000–2,000 t"
+          ]
+        },
+        {
+          "label": "Delivery window",
+          "values": [
+            "Delivered in 10–25 days",
+            "Loading in 2–15 days"
+          ]
+        },
+        {
+          "label": "Method",
+          "values": [
+            "Differential to ICE gasoil futures",
+            "Volume-weighted EFP trades"
+          ]
+        },
+        {
+          "label": "Timing",
+          "values": [
+            "8:30–17:30 London",
+            "8:30–17:30 London"
+          ]
+        },
+        {
+          "label": "Unit",
+          "values": [
+            "$/t",
+            "$/t"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Argus assessments and IOSCO principles in figures",
+      "items": [
+        {
+          "value": "8:30–17:30",
+          "label": "Cargo cif NWE and barge fob ARA window, London"
+        },
+        {
+          "value": "8:30–16:30",
+          "label": "French 10 ppm cif ARA cargo window, London"
+        },
+        {
+          "value": "3,000 t",
+          "label": "Trade threshold for Eurobob gasoline barges"
+        },
+        {
+          "value": "16:30",
+          "label": "Market assessment if Eurobob trades fall short"
+        },
+        {
+          "value": "5 years",
+          "label": "Record keeping for each assessment (IOSCO 2.10)"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "IOSCO. Principles for Oil Price Reporting Agencies, FR06/12, 5 October 2012",
+      "url": "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf"
+    },
+    {
+      "title": "Argus European Products: methodology and specifications guide, November 2026",
+      "url": "https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-european-products.pdf?rev=-1"
+    },
+    {
+      "title": "GOST 32511-2013 (EN 590:2009) Diesel fuel EURO. Specifications",
+      "url": "https://www.nge.ru/g_32511-2013.htm"
+    }
   ]
 }

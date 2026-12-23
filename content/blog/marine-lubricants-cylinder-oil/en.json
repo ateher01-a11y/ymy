@@ -1,31 +1,109 @@
 {
-  "title": "Marine Lubricants and Cylinder Oil: Choosing BN and Buying for a Fleet",
-  "description": "Marine lubricants cylinder oil guide: how to match base number (BN) to fuel, which OEM approvals to check and how to organise supply of system oil and TPEO in port.",
-  "keywords": ["marine lubricants cylinder oil", "marine cylinder oil BN 40", "two-stroke cylinder oil", "marine system oil", "trunk piston engine oil TPEO", "marine lubricants supplier"],
-  "body": "Marine lubricants, and cylinder oil above all, are the biggest lubricant purchase for any ship powered by a slow-speed two-stroke crosshead diesel — the engine type found on most tankers, bulk carriers and container ships. Cylinder oil is a total-loss lubricant: it is injected onto the cylinder liner and burns with the fuel, so one vessel can consume tonnes of it every month. Picking the wrong base number or running short in port quickly shows up as liner and ring wear. This guide covers the main marine oil types, how to match BN to the fuel you burn and how to buy marine lubricants in bulk.\n\n## Which oils a ship actually needs\n\nA typical vessel with a two-stroke main engine uses three core groups of oils:\n\n- **cylinder oil** — lubricates liners and piston rings, usually viscosity grade SAE 50, base number (BN) from 15 to 140 mg KOH/g;\n- **system oil** — circulates in the crankcase of the crosshead engine, lubricates bearings and cools the pistons, typically SAE 30 with a BN of roughly 5–10;\n- **trunk piston engine oil (TPEO)** — for medium-speed four-stroke generator sets and the main engines of smaller ships, SAE 30 or 40, BN roughly 12 to 55 depending on fuel.\n\nOn top of these, the ship needs hydraulic, turbine, compressor and gear oils plus greases, but by volume cylinder oil dominates the purchasing budget.\n\n[[fig:1]]\n\n## Matching cylinder oil BN to the fuel\n\nBase number (BN, measured by ASTM D2896) shows how much acid the oil can neutralise. Burning sulphur forms sulphuric acid, which causes cold corrosion of the liners. If the BN is too low for the fuel, corrosive wear rises. If it is too high, excess additive builds deposits on the piston crown and in the ring grooves.\n\nSince the IMO 2020 sulphur cap (0.50% outside Emission Control Areas) the market has shifted towards cylinder oils with a BN of about 40. High-sulphur fuel oil is now burned mostly by scrubber-fitted ships, which need BN 70–100 oils. In ECAs, where the limit is 0.10% sulphur, ULSFO and marine gasoil call for BN 15–25. For the fuels themselves see our article on [marine fuel VLSFO and MGO](/blog/marine-fuel-vlsfo-mgo).\n\n| Fuel | Sulphur, % | Typical cylinder oil BN |\n|---|---|---|\n| HSFO with scrubber | up to 3.5 | 70–100 |\n| VLSFO | up to 0.50 | about 40 |\n| ULSFO, MGO (ECA) | up to 0.10 | 15–25 |\n| LNG (dual-fuel) | traces | 15–40 per OEM advice |\n\n[[fig:2]]\n\nMany operators keep two cylinder oils on board — a high-BN and a low-BN grade — and switch between them when they change fuel. The exact regime and feed rate (often around 0.6–1.2 g/kWh on modern engines) are set by the engine maker's guidelines.\n\n## OEM approvals for two-stroke engines\n\nFor two-stroke engines the key requirement is approval by the engine designer: MAN Energy Solutions or WinGD. Both publish lists of oils that have passed field testing (No Objection Letters, NOL). Without that approval the owner risks warranty disputes and questions from the classification society. When buying, ask for:\n\n1. the brand name and its entry in the OEM list of approved oils;\n2. a certificate of analysis (CoA) for the batch: kinematic viscosity at 100 °C (ASTM D445), BN, flash point, density and water content;\n3. a safety data sheet (SDS) in the language of the crew and the port.\n\n> Do not mix cylinder oils from different brands in one tank without a compatibility check. Before switching supplier, drain the remainder or agree the blend with the supplier and your technical department.\n\n## Condition monitoring: scrape-down oil analysis\n\nWhether the BN and feed rate are right is checked by analysing scrape-down oil drained from the piston underside. The lab looks at residual BN and iron content: rising iron with low residual BN points to corrosion, while high residual BN with deposits points to over-additivation. Many suppliers include onboard test kits and lab analysis in the supply contract, and it is worth writing that into your tender terms.\n\n## How marine lubricant supply works\n\nMarine lubricants are delivered in several ways: in bulk from a barge or road tanker, in 1,000-litre IBCs and in 208-litre drums. Bulk is cheaper for cylinder and system oil; drums and IBCs suit small-volume grades. Deliveries are usually timed with the port call and the fuel bunkering, and on delivery the parties sign a delivery receipt and take sealed samples, one of which stays on board. For the Baltic see our guide to [bunkering in St Petersburg port](/blog/bunkering-st-petersburg-port).\n\n[[fig:3]]\n\nFor shipping companies with a fleet, a framework contract with a supplier that has stock in the ports on the vessels' routes usually works best: the price follows an agreed formula and orders are placed 3–7 days before arrival.\n\n## How to buy marine lubricants on the portal\n\nFind cylinder, system and trunk piston engine oils with OEM approvals in the [marine lubricants catalog](/catalog?q=marine+cylinder+oil). If you need an annual volume for several ships or delivery to specific ports, create a [request for quotation](/rfq/new): list grades, BN, volumes, ports and call schedules, and suppliers will reply with delivered-on-board prices. Payment can run through an escrow deal, and the supplier can be checked before you sign.",
+  "title": "How to choose the BN of cylinder oil for a marine two-stroke engine",
+  "metaTitle": "Marine cylinder oil BN 40 or BN 100: MAN rules by fuel sulphur",
+  "description": "How to pick the BN and MAN category of cylinder oil by fuel sulphur and engine Mark under SL2023-737, with feed rates in g/kWh and what to state in a port call order.",
+  "keywords": [
+    "marine cylinder oil",
+    "marine lubricants cylinder oil",
+    "BN 40 Cat II",
+    "cylinder oil feed rate",
+    "SL2023-737"
+  ],
+  "body": "The BN of marine cylinder oil for a MAN B&W two-stroke engine is chosen by the sulphur content of the fuel and by the engine's Mark. With fuel up to 0.50% sulphur MAN recommends BN 40, and with high-sulphur fuel oil behind a scrubber BN 100–140+ Category II, plus BN 70 Category I as an option for Mk 8 engines and older. These rules come from MAN Energy Solutions service letter SL2023-737 of June 2023, which replaced SL2014-587 and SL2019-671.\n\n## Choosing cylinder oil BN by fuel sulphur\n\nAccording to SL2023-737, the switch to VLSFO (below 0.50% sulphur) and ULSFO (below 0.10%) moved the main task of lubrication from protecting liners and rings against corrosive wear to keeping the cylinder clean. The letter divides fuels into two groups with the boundary at 0.50% sulphur.\n\nThe first group, with a BN 40 recommendation, covers [VLSFO marine fuel](/blog/marine-fuel-vlsfo-mgo), ULSFO, LNG, liquefied ethane and LPG, methanol and the biofuels FAME and HVO. The second group is HSFO with 0.50–3.5% sulphur on a ship fitted with a scrubber. For Mk 9 and newer the letter gives BN 100–140+ Cat II, or a mix of BN 40 and BN 100/140+ Cat II blended on board in the ACOM system, and for Mk 8 and older also BN 70 Cat I. The typical resulting BN of an ACOM mix on HSFO is about 120, with a range from 80 to 140+.\n\n[[fig:1]]\n\n## Category I and Category II in MAN approvals\n\nMAN introduced Category II in service letter SL2022-728 for products with higher cleaning ability: BN 40, BN 100 and BN 140+. All other MAN-approved grades count as Cat I. Engines of Mk 9 and newer, and all dual-fuel engines running on fuel up to 0.50% sulphur, are recommended BN 40 Cat II, while Mk 8 and older can use BN 40 Cat I or Cat II.\n\nMAN no longer recommends grades below BN 40. With BN 40 Cat II available, the letter calls alternating between high-BN and low-BN products on low-sulphur fuel unnecessary, and it no longer recommends mixing them. The viscosity class is the same for all: SAE 50, at least 18.5 mm²/s at 100 °C.\n\n> A typical purchasing mistake is an order for \"BN 40\" without the category for a Mk 9 engine, after which a Cat I product arrives. We advise writing BN 40 Cat II from the MAN list into the order, because for Mk 9 the letter recommends exactly that product with improved cleaning ability.\n\n## Feed rate for MAN B&W engines\n\nThe feed rate is set in g/kWh. The absolute minimum under SL2023-737 is 0.60, the usual rate is 0.6–0.8 with a fixed-pitch propeller and 0.8 with a controllable-pitch propeller. The safe setting is 1.2, and the maximum continuous rate at MCR is 1.5 g/kWh. New liners and rings are run in for the first 5 hours at 1.7 g/kWh, up to 16 hours at 1.5, and then the rate is lowered step by step until 500 hours.\n\nThe rate is reduced in steps of 0.05–0.1 g/kWh only when the cylinders are in good condition and the iron content in the scrape-down drain is acceptable. Drain samples from the piston underside space are taken every 1,500 running hours, and the limits for iron and residual BN are given in SL2023-738.\n\n[[fig:2]]\n\n## Ordering marine cylinder oil for a port call\n\nThe product is bought from the current list of MAN-approved grades, and the order for a port call states BN, category and the SAE 50 viscosity class. Checking engine maker approvals is covered in the article on [lubricant OEM approvals](/blog/lubricants-oem-approvals). Supplier offers are collected in the [cylinder oil catalogue](/catalog?q=cylinder+oil), and regular supply to a fleet can be put out as a [tender](/rfq) that names BN, MAN category and port.",
   "faq": [
-    {"q": "What is the difference between cylinder oil and system oil?", "a": "Cylinder oil is fed onto the liners of a two-stroke engine and burns away; it is SAE 50 with a high BN. System oil circulates in the crankcase, lubricates bearings and cools pistons; it is SAE 30 with a low BN of about 5–10."},
-    {"q": "Which cylinder oil BN is used with VLSFO?", "a": "For fuels with up to 0.50% sulphur, a cylinder oil of about BN 40 is the most common choice. The final choice depends on the engine, its load and scrape-down oil analysis."},
-    {"q": "Can I use a cylinder oil without MAN or WinGD approval?", "a": "Technically yes, but it is risky: without the engine designer's approval warranty claims are harder to defend. For two-stroke main engines choose oils from the OEM approved lists."},
-    {"q": "How are marine lubricants packed and delivered?", "a": "Large volumes of cylinder and system oil go in bulk by barge or road tanker; smaller grades come in 1,000-litre IBCs and 208-litre drums."}
+    {
+      "q": "Which cylinder oil BN is needed on VLSFO?",
+      "a": "For MAN B&W two-stroke engines on fuel up to 0.50% sulphur, including VLSFO, ULSFO and gas, BN 40 is recommended. Mk 9 and newer need Category II."
+    },
+    {
+      "q": "Can an engine on HSFO with a scrubber run on BN 40?",
+      "a": "No. For fuel above 0.50% sulphur MAN recommends BN 100–140+ Category II or an ACOM mix with a typical resulting BN of about 120. Mk 8 and older engines can also use BN 70 Category I on HSFO."
+    },
+    {
+      "q": "What is the minimum cylinder oil feed rate?",
+      "a": "Under SL2023-737 the absolute minimum is 0.60 g/kWh. The rate is lowered in steps of 0.05–0.1 g/kWh based on iron in the drain oil."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MAN Energy Solutions (Everllence) Service Letter SL2023-737: Cylinder lubrication update for operation on ULSFO, VLSFO, biofuel, LNG, LEG, LPG, methanol and HSFO",
+      "url": "https://www.everllence.com/docs/default-source/service-letters/document-archive/sl2023-737.pdf"
+    },
+    {
+      "title": "MAN Energy Solutions Service Letter SL2023-737 (man-es.com address)",
+      "url": "https://www.man-es.com/docs/default-source/service-letters/sl2023-737.pdf"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Main marine engine oils", "columns": ["", "Where it works", "Viscosity", "BN"], "rows": [
-      {"label": "Cylinder oil", "values": ["Liners of 2-stroke engines", "SAE 50", "15–140"]},
-      {"label": "System oil", "values": ["Crankcase of 2-stroke engines", "SAE 30", "≈5–10"]},
-      {"label": "TPEO", "values": ["4-stroke engines", "SAE 30/40", "≈12–55"]}
-    ]},
-    {"type": "bars", "title": "Typical cylinder oil BN by fuel type", "unit": "mg KOH/g", "note": "Approximate values; follow OEM guidelines", "bars": [
-      {"label": "HSFO + scrubber", "value": 85, "display": "70–100"},
-      {"label": "VLSFO ≤0.50% S", "value": 40, "display": "≈40"},
-      {"label": "ULSFO / MGO ≤0.10% S", "value": 20, "display": "15–25"}
-    ]},
-    {"type": "steps", "title": "How oil is supplied to a ship", "steps": [
-      {"title": "Order", "text": "Grade, BN, volume, port and ETA"},
-      {"title": "Approval check", "text": "Oil is on the OEM approved list"},
-      {"title": "Delivery", "text": "Barge, road tanker, IBCs or drums"},
-      {"title": "Samples and receipt", "text": "Sealed samples, one stays on board"},
-      {"title": "Monitoring", "text": "Scrape-down oil analysis"}
-    ]}
+    {
+      "type": "compare",
+      "title": "MAN B&W cylinder oil BN by SL2023-737",
+      "columns": [
+        "Fuel and engine",
+        "Fuel sulphur",
+        "BN",
+        "Category"
+      ],
+      "rows": [
+        {
+          "label": "VLSFO, ULSFO, gas, Mk 9+",
+          "values": [
+            "up to 0.50%",
+            "BN 40",
+            "II"
+          ]
+        },
+        {
+          "label": "Same, Mk 8 and older",
+          "values": [
+            "up to 0.50%",
+            "BN 40",
+            "I or II"
+          ]
+        },
+        {
+          "label": "HSFO with scrubber, Mk 9+",
+          "values": [
+            "0.50–3.5%",
+            "BN 100–140+",
+            "II"
+          ]
+        },
+        {
+          "label": "HSFO, Mk 8 and older",
+          "values": [
+            "0.50–3.5%",
+            "BN 70 / BN 100–140+",
+            "I / II"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Cylinder oil feed rate, g/kWh",
+      "items": [
+        {
+          "value": "0.60",
+          "label": "absolute minimum"
+        },
+        {
+          "value": "0.6–0.8",
+          "label": "usual, fixed-pitch propeller"
+        },
+        {
+          "value": "1.2",
+          "label": "safe setting"
+        },
+        {
+          "value": "1.5",
+          "label": "maximum continuous at MCR"
+        },
+        {
+          "value": "1.7",
+          "label": "running-in, first 5 hours"
+        }
+      ]
+    }
   ]
 }

@@ -1,37 +1,163 @@
 {
-  "title": "Marine Fuel VLSFO vs MGO: Specs, Rules and Bunker Buying Guide",
-  "description": "Marine fuel VLSFO and MGO explained: IMO 2020 and ISO 8217 limits, when to burn each fuel, what drives bunker prices and which documents to check.",
-  "keywords": ["marine fuel VLSFO MGO", "VLSFO vs MGO", "very low sulphur fuel oil", "marine gasoil", "bunker fuel supplier", "ISO 8217 marine fuel"],
-  "body": "Marine fuel VLSFO and MGO are the two main bunker grades that shipowners and operators buy since the IMO 2020 sulphur cap came into force. The choice between them affects both voyage costs and compliance in every port of call. This guide explains how the fuels differ, which standards apply and how to buy bunkers with fewer risks.\n\n## VLSFO, MGO and HSFO explained\n\nSince 1 January 2020, MARPOL Annex VI limits the sulphur content of marine fuel to 0.50% m/m worldwide (the \"IMO 2020\" global cap). In Emission Control Areas (ECAs: the Baltic and North Sea, North American and US Caribbean waters, and the Mediterranean since 2025) the limit is stricter: 0.10%. This gives three main products:\n\n- **VLSFO** (very low sulphur fuel oil) — a residual or blended fuel with max 0.50% sulphur, usually supplied as ISO 8217 grades RMG/RME;\n- **MGO** (marine gasoil) — a distillate marine fuel, grades DMA/DMZ, with max 0.10% sulphur in its ECA version;\n- **HSFO** — high sulphur fuel oil up to 3.50% sulphur, allowed only on ships fitted with a scrubber.\n\nIn Russia, marine fuels are covered by GOST 32510-2013, which is harmonised with ISO 8217, so Russian-origin cargoes can be specified in familiar international terms.\n\n[[fig:1]]\n\n## ISO 8217 specifications: what to check\n\nA bunker contract states the standard and grade, for example \"ISO 8217:2017, RMG 380, max 0.50% S\". For VLSFO the key parameters are kinematic viscosity at 50 °C, density at 15 °C (max 991 kg/m³ for RMG), the calculated carbon aromaticity index (CCAI), aluminium plus silicon (cat fines), total sediment potential and pour point. For MGO, look at viscosity at 40 °C (2–6 mm²/s for DMA), density (max 890 kg/m³), cetane index and lubricity.\n\nFlash point for all standard grades is at least 60 °C, a SOLAS safety requirement.\n\n> VLSFO from different suppliers is a different blend. Do not mix stems from different sources in one tank without a compatibility test: sediment can drop out and block separators and filters.\n\n[[fig:2]]\n\n## VLSFO vs MGO: which one to burn\n\nThe choice depends on the route and the ship's equipment. MGO is used inside ECAs, at berth in EU ports, in auxiliary engines and on small vessels without fuel heating. VLSFO is cheaper than distillate and suits main engines on open-sea passages, but it needs heating, purification and careful quality control. For scrubber-fitted ships HSFO is usually more economical, though some ports ban washwater discharge from open-loop scrubbers, so check the rules along your route.\n\n| Situation | Typical choice |\n|---|---|\n| Open-sea passage | VLSFO, or HSFO with scrubber |\n| Sailing inside an ECA | MGO 0.10% S or ULSFO |\n| At berth in the EU | MGO 0.10% S |\n| Small craft and harbour vessels | MGO (DMA) |\n\n## What drives the bunker price\n\nBunker prices follow assessments by Platts and Argus in the main hubs — Singapore, Rotterdam and Fujairah. On top of that the buyer pays the supplier premium, barge or truck delivery, port charges, surveyor fees and, for imports, customs costs. Bunkers are sold in metric tonnes: the volume gauged in tanks is converted to mass using density and temperature (ASTM D1250 tables, corrected to 15 °C). Marine fuels fall under HS heading 2710 19; confirm the exact code and duties with your customs broker.\n\n## Documents and quality control\n\nFor every delivery the supplier issues a Bunker Delivery Note (BDN) under MARPOL Annex VI Regulation 18, showing quantity, density, sulphur content and a signature. With the BDN comes a sealed MARPOL sample of at least 400 ml, which must be kept on board for at least 12 months. Extra samples are drawn for the supplier, the ship and an independent lab.\n\nCheck before you sign:\n\n1. the contract specification matches an ISO 8217 grade;\n2. a certificate of quality or analysis for the actual batch;\n3. the sampling method (continuous drip sampler at the manifold);\n4. claim terms for quality and quantity, deadlines and the referee lab;\n5. the supplier's track record, using our [counterparty check](/check).\n\n[[fig:3]]\n\n## How to buy marine fuel on the marketplace\n\nFind VLSFO and MGO suppliers in the [petroleum products catalog](/catalog?q=marine+fuel) and compare offers including delivery — at berth, at anchorage or by truck. For regular supply, post a [tender](/rfq): suppliers send their prices, and a reverse auction helps bring them down. Payment is made by bank transfer under your contract with the supplier; a letter of credit or deferred payment can be agreed with the supplier. Read more in our guide to [bunkering in the port of St Petersburg](/blog/bunkering-st-petersburg-port).",
+  "title": "VLSFO and MGO marine fuels compared under ISO 8217 and MARPOL",
+  "metaTitle": "VLSFO vs MGO: ISO 8217 grades, sulphur limits, bunker orders",
+  "description": "How VLSFO and MGO differ as ISO 8217 residual and distillate grades, where MARPOL Annex VI allows each fuel, and what to write in a bunker order and BDN.",
+  "keywords": [
+    "vlsfo",
+    "vlsfo vs mgo",
+    "marine gas oil DMA",
+    "ISO 8217 RMG 380",
+    "MARPOL Annex VI sulphur ECA"
+  ],
+  "body": "VLSFO (very low sulphur fuel oil) is a residual grade of the RM category in ISO 8217 with sulphur of not more than 0.50%, while MGO (marine gas oil) is a distillate of the DM category. Viscosity, density, onboard treatment and the sea areas where each fuel may be burned all follow from that difference in origin, and a bunker order has to name the category and the sulphur cap rather than the trade name.\n\n## VLSFO and MGO in the ISO 8217 classification\n\nISO 8217:2017 divides marine products into distillate grades DMX, DMA, DMZ and DMB, grades DFA, DFZ and DFB that contain FAME biodiesel, and residual grades from RMA 10 to RMK 700. Neither abbreviation appears in its tables. They are trade names, so the contract states the grade and the sulphur limit. MGO usually means DMA or DMZ, and very low sulphur fuel oil is most often RME 180 or RMG 380 with sulphur up to 0.50%.\n\nFor residual grades the standard sets no sulphur figure itself: a footnote leaves the maximum to the purchaser in line with statutory requirements. DMA and DMZ carry 1.00% in the table. For an Emission Control Area the order says 0.10%. Russia has its own interstate standard, GOST 32510-2013 \"Marine fuels. Specifications\", in force since 1 January 2015, but international bunker deliveries are specified under ISO 8217.\n\n## Viscosity, density and CCAI under ISO 8217:2017\n\nDMA viscosity at 40 °C lies between 2.000 and 6.000 mm²/s, and DMZ between 3.000 and 6.000 mm²/s. For residual grades viscosity is set at 50 °C: up to 380 mm²/s for RMG 380 and up to 180 mm²/s for RME 180. Density at 15 °C is not above 890 kg/m³ for DMA and DMZ and not above 991 kg/m³ for RME 180 and RMG 380.\n\nDistillates have a cetane index limit, at least 40 for DMA and DMZ, and a lubricity limit: a corrected wear scar diameter of not more than 520 µm when sulphur is below 0.050%. Residual grades have the Calculated Carbon Aromaticity Index (CCAI) instead, not above 860 for RME and 870 for RMG. The standard also caps aluminium plus silicon, which are cat fines from cracking catalyst, at 50 mg/kg for RME and 60 mg/kg for RMG.\n\nTotal sediment after ageing in residual grades is limited to 0.10% by mass and water to 0.50% by volume. DMA and DMZ must be clear and bright. The flash point is the same for DMA, DMZ and all RM grades, at least 60 °C.\n\n[[fig:1]]\n\n## Heating, separation and fuel compatibility on board\n\nThe pour point of RME 180 and RMG 380 may reach 30 °C under the standard, while DMA and DMZ stay at or below −6 °C in winter and 0 °C in summer. Residual product is therefore kept in heated tanks and brought to the viscosity the engine maker asks for, whereas MGO goes to the engine without heating. Cat fines are removed by separators, so ships with no fuel treatment plant run on distillate.\n\nA common error with the 0.50% residual grade is loading a new supplier's lot into a tank that still holds product of another origin. These fuels are blended from different components, and when two blends are incompatible they drop sediment that clogs filters and separators. For compatibility IMO points to ISO/PAS 23263:2019 and the CIMAC guideline on fuel stability and compatibility. We would load a new delivery into a separate tank and mix it with what remains on board only after the samples have been tested.\n\n## Where VLSFO and MGO may be used under MARPOL Annex VI\n\nSince 1 January 2020 MARPOL Annex VI limits sulphur in fuel used outside Emission Control Areas to 0.50%, and inside ECAs to 0.10%. The ECAs include the Baltic and North Sea, the North American coast, the United States Caribbean Sea area and, from 1 May 2025, the whole Mediterranean. IMO keeps adding areas, so the list is checked against the current text of Annex VI before a voyage. Since 1 March 2020 a ship without a scrubber may not carry fuel above 0.50% sulphur for its own use.\n\nThe usual voyage pattern follows: the residual 0.50% grade on the open sea and a switch to 0.10% product, most often MGO, before entering an ECA. The whole Baltic is an ECA, so a ship calling at St Petersburg needs enough MGO for the full Baltic passage. ECA rules are covered in the article on [the IMO 2020 sulphur cap](/blog/ship-fuel-sulphur-imo-2020).\n\n[[fig:2]]\n\n## Specifying the grade in a bunker order\n\nThe order names the standard with its year, the grade and the sulphur limit, for example \"ISO 8217:2017, RMG 380, sulphur max 0.50%\" or \"ISO 8217:2017, DMA, sulphur max 0.10%\". The year matters. Limits change between editions: GOST R 54299-2010, based on ISO 8217:2010, had a DMA flash point of at least 61 °C and sulphur up to 1.50%.\n\nUnder regulation 18.5 and Appendix V of MARPOL Annex VI the bunker delivery note (BDN) shows the ship and its IMO number, port, date of commencement of bunkering, supplier, product name, quantity in metric tonnes, density at 15 °C, sulphur content and a supplier's declaration of conformity signed by the supplier's representative. It comes with a sample sealed and signed by the supplier's representative and the master or officer in charge; the ship keeps the sample for at least 12 months and the note for three years. These lines are checked against the order before the BDN is signed, since a discrepancy is harder to prove once the barge has left.\n\n[[fig:3]]\n\nSupplier offers are listed in the [marine fuel catalogue](/catalog?q=marine+fuel), and regular calls can go out as a [bunker supply tender](/rfq). Ordering in the port is described in the guide to [bunkering in St Petersburg](/blog/bunkering-st-petersburg-port), and a supplier can be screened first with the [counterparty check](/check). Payment is by bank transfer under the contract with the supplier; a letter of credit or deferred payment is agreed with that supplier.",
   "faq": [
-    {"q": "What is the difference between VLSFO and MGO?", "a": "VLSFO is a residual or blended fuel with up to 0.50% sulphur that needs heating and purification. MGO is a lighter, cleaner distillate; its ECA grade has up to 0.10% sulphur."},
-    {"q": "Can a ship burn VLSFO inside an ECA?", "a": "Not without a scrubber: the ECA sulphur limit is 0.10%, so ships switch to MGO or ULSFO. Scrubber-fitted ships may burn higher-sulphur fuel if emissions stay within limits."},
-    {"q": "Which documents come with a bunker delivery?", "a": "A Bunker Delivery Note under MARPOL Annex VI, a sealed MARPOL sample of at least 400 ml and a certificate of analysis. The BDN and sample are kept on board for at least a year."},
-    {"q": "How is bunker fuel quantity measured?", "a": "It is sold in metric tonnes. Gauged volume is converted to mass using density at 15 °C and a temperature correction."}
+    {
+      "q": "Can VLSFO be used in an ECA?",
+      "a": "Not without a scrubber. The ECA sulphur limit is 0.10%, while VLSFO allows up to 0.50%, so the ship switches to 0.10% fuel, usually MGO, before entering the area."
+    },
+    {
+      "q": "Does MGO need heating?",
+      "a": "No. DMA viscosity at 40 °C is not above 6 mm²/s and its summer pour point is not above 0 °C, so the distillate goes to the engine unheated. VLSFO of up to 380 mm²/s at 50 °C is heated."
+    },
+    {
+      "q": "Can VLSFO from different suppliers share one tank?",
+      "a": "Only after the samples have been tested for compatibility, for example under ISO/PAS 23263:2019. Incompatible blends form sediment that clogs filters and separators."
+    },
+    {
+      "q": "What fuel data does the bunker delivery note contain?",
+      "a": "Product name, quantity in metric tonnes, density at 15 °C, sulphur content and the supplier's signed declaration under regulation 18 of MARPOL Annex VI."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 8217:2017 Tables 1 and 2: requirements for marine distillate and residual fuels (extract)",
+      "url": "https://www.sustainable-ships.org/s/2-ISO-8217-2017-Tables-1-and-2-1-1.pdf"
+    },
+    {
+      "title": "IMO: IMO 2020, cutting sulphur oxide emissions",
+      "url": "https://imo.org/en/MediaCentre/HotTopics/Pages/Sulphur-2020.aspx"
+    },
+    {
+      "title": "GOST 32510-2013 Marine fuels. Specifications",
+      "url": "https://meganorm.ru/Index/56/56562.htm"
+    },
+    {
+      "title": "GOST R 54299-2010 (ISO 8217:2010) Marine fuels. Specifications",
+      "url": "https://files.stroyinf.ru/Data2/1/4293796/4293796036.htm"
+    },
+    {
+      "title": "IMO Resolution MEPC.176(58): Revised MARPOL Annex VI (regulation 18, appendix V)",
+      "url": "https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.176(58).pdf"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "VLSFO, MGO and HSFO: key differences", "columns": ["", "VLSFO", "MGO", "HSFO"], "rows": [
-      {"label": "Sulphur, max", "values": ["0.50%", "0.10% (ECA)", "3.50%"]},
-      {"label": "ISO 8217 grade", "values": ["RMG / RME", "DMA / DMZ", "RMG 380"]},
-      {"label": "Viscosity", "values": ["up to 380 cSt at 50 °C", "2–6 cSt at 40 °C", "up to 380 cSt at 50 °C"]},
-      {"label": "Heating", "values": ["Required", "Not required", "Required"]},
-      {"label": "Typical use", "values": ["Open sea", "ECAs, ports", "Scrubber ships"]}
-    ]},
-    {"type": "facts", "title": "Key limits for marine fuel", "items": [
-      {"value": "0.50%", "label": "Sulphur, IMO 2020 global cap"},
-      {"value": "0.10%", "label": "Sulphur inside ECAs"},
-      {"value": "≥60 °C", "label": "Flash point (SOLAS)"},
-      {"value": "≤991 kg/m³", "label": "RMG density at 15 °C"},
-      {"value": "≤890 kg/m³", "label": "DMA density at 15 °C"},
-      {"value": "12 months", "label": "MARPOL sample kept on board"}
-    ]},
-    {"type": "steps", "title": "How a bunker delivery works", "steps": [
-      {"title": "Nomination", "text": "Port, dates, fuel grade and quantity in tonnes"},
-      {"title": "Confirmation", "text": "ISO 8217 specification and batch certificate"},
-      {"title": "Gauging", "text": "Barge tanks measured before pumping"},
-      {"title": "Pumping and sampling", "text": "Continuous drip sampler at the manifold"},
-      {"title": "BDN", "text": "Bunker Delivery Note and sealed MARPOL sample"},
-      {"title": "Testing", "text": "Sample analysed by an independent lab"}
-    ]}
+    {
+      "type": "compare",
+      "title": "MGO (DMA) and VLSFO (RMG 380) under ISO 8217:2017",
+      "columns": [
+        "Property",
+        "MGO, DMA",
+        "VLSFO, RMG 380"
+      ],
+      "rows": [
+        {
+          "label": "Category",
+          "values": [
+            "Distillate",
+            "Residual"
+          ]
+        },
+        {
+          "label": "Viscosity",
+          "values": [
+            "2–6 mm²/s at 40 °C",
+            "up to 380 mm²/s at 50 °C"
+          ]
+        },
+        {
+          "label": "Density at 15 °C",
+          "values": [
+            "up to 890 kg/m³",
+            "up to 991 kg/m³"
+          ]
+        },
+        {
+          "label": "Ignition quality",
+          "values": [
+            "Cetane index from 40",
+            "CCAI up to 870"
+          ]
+        },
+        {
+          "label": "Pour point, winter",
+          "values": [
+            "up to −6 °C",
+            "up to 30 °C"
+          ]
+        },
+        {
+          "label": "Sulphur (limit)",
+          "values": [
+            "1.00% in ISO; 0.10% in ECA under MARPOL",
+            "0.50% under MARPOL"
+          ]
+        },
+        {
+          "label": "Flash point",
+          "values": [
+            "from 60 °C",
+            "from 60 °C"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Sulphur limits under MARPOL Annex VI",
+      "items": [
+        {
+          "value": "0.50%",
+          "label": "Outside ECAs from 1 January 2020"
+        },
+        {
+          "value": "0.10%",
+          "label": "Inside ECAs"
+        },
+        {
+          "value": "1.03.2020",
+          "label": "Carriage ban above 0.50% without a scrubber"
+        },
+        {
+          "value": "1.05.2025",
+          "label": "Mediterranean became an ECA"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Ordering and receiving VLSFO or MGO",
+      "steps": [
+        {
+          "title": "Specification",
+          "text": "ISO 8217 with year, grade, sulphur limit"
+        },
+        {
+          "title": "Tank",
+          "text": "Separate tank for a new VLSFO lot"
+        },
+        {
+          "title": "BDN",
+          "text": "Tonnes, density, sulphur"
+        },
+        {
+          "title": "Sample",
+          "text": "Sealed and signed by both sides"
+        },
+        {
+          "title": "Compatibility",
+          "text": "Test samples before mixing"
+        }
+      ]
+    }
   ]
 }
