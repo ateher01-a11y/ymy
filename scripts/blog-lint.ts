@@ -74,7 +74,7 @@ export function lintArticle(a: Ext, lang: string, ctx: { query?: string; sibling
   if (/[?!]$|:\s/.test(h1)) W.push("H1 ends with ?/! or has a colon slogan: make it a plain article title");
   if (!a.metaTitle) E.push("metaTitle missing (page <title>, 45–65 chars, different from H1)");
   else {
-    if (a.metaTitle.length < 40 || a.metaTitle.length > 70) E.push(`metaTitle ${a.metaTitle.length} chars, need 40–70`);
+    if (a.metaTitle.length < 45 || a.metaTitle.length > 65) E.push(`metaTitle ${a.metaTitle.length} chars, need 45–65`);
     if (a.metaTitle.trim().toLowerCase() === h1.trim().toLowerCase()) E.push("metaTitle equals H1");
   }
   const d = a.description ?? "";
@@ -98,6 +98,7 @@ export function lintArticle(a: Ext, lang: string, ctx: { query?: string; sibling
     const withQ = h2.filter((h) => qStems.filter((s) => h.includes(s)).length >= Math.min(2, qStems.length)).length;
     stats.h2WithQuery = `${withQ}/${h2.length}`;
     if (withQ < 2) E.push(`main query words in ${withQ} of ${h2.length} H2, need at least 2`);
+    if (withQ > Math.max(3, Math.ceil(h2.length / 2))) E.push(`main query words in ${withQ} of ${h2.length} H2: over-optimised, keep them in 2–3`);
     if (h2.filter((h) => h.includes(q)).length > 2) E.push("exact main query in more than 2 H2");
   }
 
@@ -126,7 +127,7 @@ export function lintArticle(a: Ext, lang: string, ctx: { query?: string; sibling
     stats.topWords = top.map(([w, n]) => `${w}…×${n}`).join(", ");
     if (nausea > 4.5) E.push(`classic nausea ${nausea.toFixed(1)} (word "${top[0][0]}…" ×${top[0][1]}), max 4.5`);
     const per1000 = (top[0]?.[1] ?? 0) / (text.length / 1000);
-    if (per1000 > 3.5) W.push(`"${top[0][0]}…" ${per1000.toFixed(1)} times per 1000 chars`);
+    if (per1000 > 3.5) E.push(`"${top[0][0]}…" ${per1000.toFixed(1)} times per 1000 chars`);
     if (cyr || en) {
       const water = ws.filter((w) => stop.has(w)).length / nWords;
       stats.waterProxy = Number((water * 100).toFixed(1));
@@ -181,10 +182,11 @@ export function lintArticle(a: Ext, lang: string, ctx: { query?: string; sibling
   // --- links
   const links = [...body.matchAll(/\]\((\/[^)]+)\)/g)].map((m) => m[1]);
   stats.links = links.length;
-  if (links.length < 3 || links.length > 7) E.push(`${links.length} internal links, need 3–7`);
+  if (links.length < 3 || links.length > 6) E.push(`${links.length} internal links, need 3–6`);
   if (!links.some((l) => l.startsWith("/catalog"))) E.push("no link to the catalog of the cluster");
   const blogLinks = links.filter((l) => l.startsWith("/blog/"));
   if (!blogLinks.length) E.push("no link to a neighbouring article");
+  if (blogLinks.length > 2) E.push(`${blogLinks.length} links to other articles, max 2`);
   if (ctx.siblings) for (const l of blogLinks) if (!ctx.siblings.has(l.slice(6))) E.push(`link to unknown article ${l}`);
   for (const m of body.matchAll(/\[([^\]]+)\]\(\//g)) if (/^(здесь|тут|подробнее|here|read more|click here)$/i.test(m[1].trim())) E.push(`generic anchor "${m[1]}"`);
 
