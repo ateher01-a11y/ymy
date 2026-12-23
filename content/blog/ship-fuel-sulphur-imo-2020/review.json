@@ -10,8 +10,8 @@
       "notes": "only blocker (unsourced 2022 date) removed and double space fixed by editor per review"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Lint ok, 'imo 2020' in metaTitle, first paragraph, 2 H2. Confirmed this run: IMO Sulphur 2020 page (0.50% from 01.01.2020, four ECAs, Mediterranean 01.05.2025, carriage ban 01.03.2020 not for cargo, LNG/biofuels, FONAR not an exemption, open-loop washwater pH ≥6.5), MEPC.176(58) (reg 14.4 1.50%/1.00%/0.10% steps, 14.6 changeover procedure and log entries, reg 4 equivalents, reg 18 sealed signed sample ≥12 months), IMO MEPC.392(82) Oct 2024 Canadian Arctic and Norwegian Sea, in force 01.03.2026, DNV 0.10% from 01.03.2027, Directive 2016/802 Art. 7 (0.10% at berth, changeover time, <2 h timetable and shore power exemptions). Recommendation and typical mistake present; St Petersburg mention carries information."
     },
     "de": {
       "verdict": "fail",

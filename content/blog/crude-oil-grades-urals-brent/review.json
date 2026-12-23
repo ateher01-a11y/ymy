@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Main query 'types of crude oil' (openseo main_query) is missing from metaTitle 'Urals vs Brent crude: API gravity, sulphur and benchmark role'. Rewrite e.g. 'Types of crude oil: Urals vs Brent by API gravity and sulphur' (45–65 chars, differs from H1). Facts not re-verified in this run (failed on metaTitle first); re-check all numbers against sources at next review."
     },
     "de": {
       "verdict": "fail",

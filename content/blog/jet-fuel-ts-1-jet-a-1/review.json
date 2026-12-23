@@ -19,7 +19,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "IATA note (opened, 5 May 2026) singles out cold-weather operations such as polar routes, not 'long' routes: fix 'The 7-degree margin of Jet A-1 matters on long and polar routes' and 'singles out exactly these operations' to cold-weather/polar operations. Everything else confirmed: AOPA (Jet A -40 °C, Jet A-1 -47 °C, both 38 °C, Jet A seldom outside US/Canada, Jet A-1 most common), IATA SDA wording, TFWG crew/NOTAM/fuel ticket advice, guidance-only status; GOST/DEF STAN figures match passed ru."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

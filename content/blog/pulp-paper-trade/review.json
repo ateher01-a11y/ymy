@@ -19,7 +19,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "metaTitle 'Kraft, sulphite and dissolving pulp: types and end uses explained' lacks main query 'wood pulp'; rewrite with 'wood pulp' once near the start (45-65 chars, different from H1). Sources (GOST R 53636-2009, FAO definitions) were not opened in this run because the metaTitle already blocks publication; verify brightness 65/66-71/72/88, yield 65-75%, newsprint 65%/40-57 g/m2, 10% moisture on the rewrite."
     },
     "es": {
       "verdict": "fail",

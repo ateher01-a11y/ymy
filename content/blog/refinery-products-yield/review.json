@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Main query 'refinery yield' missing from metaTitle ('Refinery product yields…' is not the phrase). Rewrite e.g. 'Refinery yield by product in Russia and the US, mass vs volume'. Facts not re-verified in this run (failed on metaTitle first); re-check all numbers against sources at next review."
     },
     "de": {
       "verdict": "fail",

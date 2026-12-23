@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Facts confirmed: Siarkopol page (SP 242 exemption from ADR/RID/IMDG, prills/granules/pellets/pastilles/flakes, IMSBC Group C, CN 25030090), Moeve sheet (>99.5% dry, ash <0.05% D4574, humidity <0.5%, acidity D4569); GOST 127.1-93, UK P&I and tks.ru figures match passed ru. Fail on language: 'sulfur' and 'sulphur' alternate inside the same sections and sentences (e.g. H2 'Hold preparation for sulfur prills' then 'Wet sulphur strongly corrodes steel'; H1 sulfur vs metaTitle sulphur): use one spelling (sulfur, per main query 'sulfur prills') and keep 'sulphur' only in quoted official names."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

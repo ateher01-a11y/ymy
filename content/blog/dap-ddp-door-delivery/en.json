@@ -1,28 +1,121 @@
 {
-  "title": "DAP vs DDP: Door Delivery, Duties and Risk Explained",
-  "description": "DAP vs DDP: who clears import customs, who pays duty and import VAT, the hidden costs of DDP and how to choose the right door-delivery term for your purchase.",
-  "keywords": ["DAP vs DDP", "difference between DAP and DDP", "DAP incoterms", "DDP incoterms", "delivered duty paid", "delivered at place", "door to door delivery incoterms"],
-  "body": "DAP vs DDP is the most common question once a supplier offers delivery to your door. Under both Incoterms 2020 rules the seller ships the goods all the way to your warehouse, but one costly item differs: who clears import customs and pays duty and import VAT. Below we compare costs and risks, show where buyers lose money under DDP and explain when DAP is the fairer choice. For an overview of all eleven rules, read [Incoterms 2020 explained](/blog/incoterms-2020-guide).\n\n## What DAP and DDP have in common\n\nBoth belong to the D group: the seller arranges and pays for carriage to a named place of destination, such as a warehouse, a fuel depot or a site in your city. The seller bears the risk of loss or damage until the goods arrive there, ready for unloading. In both cases the seller handles export clearance in the country of dispatch.\n\nRules shared by DAP and DDP:\n\n- **unloading is the buyer's job** unless the contract says otherwise (only DPU makes the seller unload);\n- **insurance is not mandatory**: the seller carries the transit risk and usually insures for its own benefit;\n- **name the place precisely**: street address, warehouse gate or loading rack, not just a city.\n\n## DAP vs DDP: the key difference\n\nUnder DAP (Delivered at Place) the seller delivers, and the buyer clears the goods for import: files the declaration, pays import duty, import VAT and fees, and passes inspections. Under DDP (Delivered Duty Paid) the seller takes all of that on, and the buyer receives goods already cleared.\n\n[[fig:1]]\n\nIn practice this means:\n\n| Item | DAP | DDP |\n|---|---|---|\n| Import declaration | Buyer | Seller |\n| Duty and import VAT | Buyer | Seller |\n| Border delay caused by buyer's papers | Buyer's risk | Seller's risk |\n| Recovery of import VAT | Buyer | Usually lost |\n\n## Hidden costs of DDP for the buyer\n\nDDP looks like the easiest option: one all-in price. But watch out for these points:\n\n1. **A foreign seller often cannot be the declarant.** In the EAEU (Russia and its customs union partners), as in many countries, the importer of record is usually a local entity, so DDP is delivered through an intermediary importer or a logistics company. Ask who the declarant will be and in whose name the documents are issued.\n2. **VAT is built into the price.** If the import VAT was paid by someone other than the buyer, the buyer usually cannot reclaim it, which is a direct overpayment for a VAT-registered company.\n3. **Risk premium.** The seller adds a buffer for changes in duty, exchange rates and delays, often more than the real costs.\n4. **Regulated goods.** For petroleum products, chemicals and machinery that need certificates, excise or permits, DDP from a foreign supplier is rare.\n\n> Before signing DDP, ask the seller for a breakdown: goods, freight, duty, VAT, broker fees. Without it you can neither check the price nor account for VAT. Discuss the tax effects with your accountant and customs broker.\n\n## When to choose DAP and when DDP\n\nDAP is the standard choice for an importing company with its own broker: you control the HS classification, pay duty yourself and reclaim the import VAT. The procedure itself is covered in our guide to [import customs clearance](/blog/customs-clearance-import).\n\nDDP makes sense when the buyer does not want to act as an importer: one-off purchases, small lots, consolidated cargo, goods for end use. Then paying extra for convenience can be justified.\n\n[[fig:2]]\n\n## How to arrange DAP or DDP delivery on the portal\n\nIn the [catalog](/catalog?q=DAP+DDP+delivery), state the Incoterm and the exact place of delivery so offers from different sellers are comparable. The [landed cost calculator](/tools) shows the price to your city with freight and estimated customs payments, so you can compare DAP plus your own clearance with a DDP quote. For regular volumes, post a [tender](/rfq) that requires a price breakdown, and pay through an escrow deal: the money goes to the seller only after the goods are accepted.",
+  "title": "DAP vs DDP for Door Delivery under Incoterms 2020",
+  "metaTitle": "DAP vs DDP: who clears import customs and pays duties and VAT",
+  "description": "Under both D rules the seller carries the goods to your door. Here is who handles import clearance, duties and VAT, who unloads, and when a buyer should choose DAP or DDP.",
+  "keywords": [
+    "dap vs ddp",
+    "dap incoterms",
+    "ddp incoterms",
+    "who pays for shipping on DAP",
+    "DAP DPU DDP difference"
+  ],
+  "body": "DAP vs DDP is decided by one point: who clears the goods through import customs and pays the import duties and taxes. Under both Incoterms 2020 rules the seller carries the goods to the named place of destination and bears the risk until they arrive there. Under DAP the buyer handles import clearance. Under DDP the seller does.\n\n## What DAP and DDP have in common\n\nDAP (Delivered at Place) and DDP (Delivered Duty Paid) belong to group D together with DPU. The seller bears the charges and the risk up to the destination, which may be a warehouse, a fuel depot or a construction site. Delivery takes place when the vehicle has arrived and the goods are ready for unloading, and unloading is the buyer's job. Only DPU, which replaced the old DAT in the 2020 edition, makes unloading part of the seller's delivery.\n\nExport clearance stays at origin with the shipper. Incoterms 2020 make insurance compulsory the cargo only under CIF and CIP, so under the D rules the party carrying the risk in transit insures for its own benefit and at its own discretion.\n\n[[fig:1]]\n\n## DAP vs DDP on import customs, duties and VAT\n\nUnder DAP the buyer files the import declaration, pays import duty, import VAT and customs fees, and goes through the controls at entry. Under DDP the seller takes all of this on. The buyer receives goods already released. That is the difference in the contract amount as well: a DDP figure includes the duties and taxes of the importing country, a DAP figure does not.\n\nA DDP seller needs a declarant in the country of import, or it cannot get the goods released. So before signing, ask a customs broker and a tax adviser who files the declaration, in whose name duty and VAT are paid, and who can later recover the VAT.\n\n## Who pays for shipping and unloading under DAP\n\nUnder DAP the seller pays for carriage all the way to the named place. Unloading at that place falls on the buyer, as it does under DDP, so the contract states who provides the crane, the forklift or the depot's discharge equipment and how long the vehicle waits for unloading without an extra charge. If the carriage contract already includes unloading, the sales contract names the party that pays for it. When unloading should be included, use DPU instead of DAP, since delivery there is complete only after unloading at the named place.\n\nHow to name the place and the edition precisely is covered in the article on [Incoterms 2020 explained](/blog/incoterms-2020-guide). Sea shipments where the risk passes in the port of loading use other rules, compared in the article on [FOB vs CIF vs CFR](/blog/fob-cif-cfr-difference).\n\n[[fig:2]]\n\n## Should you choose DAP or DDP\n\nIs DAP better than DDP? For a buyer with a customs broker it usually is. We advise such an importer to choose DAP, because it keeps the declaration, the HS classification and the payments under its own control and the import documents are in its own company's name. DDP is justified when the seller has its own legal entity or a permanent representative in the country of import and takes responsibility for classifying the goods.\n\nThe typical mistake is to agree to DDP with a seller that has no such representative. The cargo then sits in a temporary storage warehouse while the parties look for someone to clear it, and demurrage and storage are paid by whichever party the contract points to.\n\n## Comparing delivered offers on YMY\n\nA DAP offer is compared with a DDP offer only after import duty, VAT and the broker's fee are added to the DAP figure. On the portal the [delivered price calculator](/tools) works out delivery to the buyer's city, supplier offers are listed in the [catalog of imported goods](/catalog?q=equipment+import), and the [Incoterms reference](/incoterms) explains every rule. Payment goes by bank transfer under the contract with the supplier, and a letter of credit or deferred payment is agreed with that supplier.",
   "faq": [
-    {"q": "What is the main difference between DAP and DDP?", "a": "Under DAP the buyer clears import customs and pays duty and VAT; under DDP the seller does. Carriage to the destination and transit risk are on the seller in both cases."},
-    {"q": "Who unloads the goods under DAP and DDP?", "a": "The buyer, unless the contract states otherwise. If you need the seller to unload, use DPU or add the obligation to the contract."},
-    {"q": "Can I reclaim VAT on a DDP delivery?", "a": "Usually not, if the import VAT was paid by the seller or its intermediary rather than by you. Check your specific case with your accountant and customs broker."},
-    {"q": "Does the seller have to insure the cargo under DAP?", "a": "No, Incoterms 2020 does not require insurance under DAP or DDP. The seller bears the risk to the destination and normally insures the cargo itself, but it is better to set this out in the contract."}
+    {
+      "q": "What is the difference between DAP and DDP?",
+      "a": "Under both rules the seller delivers to the named destination at its own risk. Under DAP the buyer clears import customs and pays duty and VAT; under DDP the seller does."
+    },
+    {
+      "q": "Who pays for shipping on DAP?",
+      "a": "The seller pays carriage to the named place of destination. The buyer pays for unloading, import clearance, duty and VAT."
+    },
+    {
+      "q": "Should I do DDP or DAP?",
+      "a": "Choose DAP if you have a customs broker and want the import documents in your name. DDP fits only when the seller can act as declarant in your country or has a representative there."
+    },
+    {
+      "q": "Who unloads the goods under DAP and DDP?",
+      "a": "The buyer. Delivery is complete when the vehicle arrives and the goods are ready for unloading; only DPU puts unloading on the seller."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ICC, Incoterms 2020 Checklist and Flowcharts (2024)",
+      "url": "https://library.iccwbo.org/content/clp/Others/incoterms_2020_checklist_2024-update.pdf"
+    },
+    {
+      "title": "ICC, Incoterms 2020: Introduction (DPU replaces DAT, own transport, costs in A9/B9)",
+      "url": "https://library.iccwbo.org/content/tfb/BOOKS/BK_0049/BK_0049_03_Introduction.htm"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "DAP, DPU and DDP: who is responsible", "columns": ["", "DAP", "DPU", "DDP"], "rows": [
-      {"label": "Carriage to place", "values": ["Seller", "Seller", "Seller"]},
-      {"label": "Transit risk", "values": ["Seller", "Seller", "Seller"]},
-      {"label": "Unloading", "values": ["Buyer", "Seller", "Buyer"]},
-      {"label": "Import customs", "values": ["Buyer", "Buyer", "Seller"]},
-      {"label": "Duty and VAT", "values": ["Buyer", "Buyer", "Seller"]}
-    ]},
-    {"type": "steps", "title": "How to choose between DAP and DDP", "steps": [
-      {"title": "Importer status", "text": "Do you have an import contract and a broker"},
-      {"title": "VAT", "text": "Do you need to reclaim import VAT"},
-      {"title": "Goods", "text": "Are certificates, excise or permits needed"},
-      {"title": "Price breakdown", "text": "Goods, freight, duty and VAT shown separately"},
-      {"title": "Comparison", "text": "DAP + own clearance vs the DDP price"}
-    ]}
+    {
+      "type": "compare",
+      "title": "DAP, DPU and DDP under Incoterms 2020",
+      "columns": [
+        "Obligation",
+        "DAP",
+        "DPU",
+        "DDP"
+      ],
+      "rows": [
+        {
+          "label": "Carriage to destination",
+          "values": [
+            "Seller",
+            "Seller",
+            "Seller"
+          ]
+        },
+        {
+          "label": "Risk in transit",
+          "values": [
+            "Seller",
+            "Seller",
+            "Seller"
+          ]
+        },
+        {
+          "label": "Unloading",
+          "values": [
+            "Buyer",
+            "Seller",
+            "Buyer"
+          ]
+        },
+        {
+          "label": "Import customs",
+          "values": [
+            "Buyer",
+            "Buyer",
+            "Seller"
+          ]
+        },
+        {
+          "label": "Import duty and VAT",
+          "values": [
+            "Buyer",
+            "Buyer",
+            "Seller"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Choosing between DAP and DDP",
+      "steps": [
+        {
+          "title": "Broker",
+          "text": "Buyer has its own broker: DAP"
+        },
+        {
+          "title": "Representative",
+          "text": "Seller has no entity in the import country: not DDP"
+        },
+        {
+          "title": "Discharge",
+          "text": "Who provides the crane or discharge, waiting time"
+        },
+        {
+          "title": "Unloading",
+          "text": "Needed from the seller: DPU"
+        },
+        {
+          "title": "Comparison",
+          "text": "DAP plus duty, VAT and broker against DDP"
+        }
+      ]
+    }
   ]
 }

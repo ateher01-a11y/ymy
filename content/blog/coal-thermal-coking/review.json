@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "metaTitle has 'coking coal'. GOST 25543-2013 checked: in force 01.01.2015, Ro/calorific/Vdaf thresholds, Table 12 coking list, blending agreement with month/quarter deviations, washed product graded by ROM feed, combustion lists incl. ship furnaces. Fix: (1) delete the moral tag 'Bases matter.' at the end of the thermal-grades paragraph (banned section moral, chopped staccato); (2) 'One exception applies.' as a standalone lead-in is staccato, fold it into the next sentence; (3) EAEU code 2701 12 100 0 was not opened in this run, recheck on alta.ru."
     },
     "es": {
       "verdict": "fail",

@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Lint ok. Confirmed in this run: ConsultantPlus (export ≥10 mln RUB, import ≥3 mln RUB, Instruction 181-I); EAEU CC art. 116 (31 days, 2 months, subpara 2 para 6); Tax Code art. 165 (electronic register, 180 days, copies within 30 days of the request); GOST 2517-2012 6.2/6.7/6.9. Fix: (1) wrong citation: 'Exports from Russia outside the EAEU carry 0% VAT under Article 165 of the Tax Code': the 0% rate is set by Article 164; Article 165 sets how it is confirmed; (2) unsourced: 'form CT-1 for CIS countries… The chamber of commerce and industry issues it': add a source (CIS 2009 origin rules / TPP RF) or drop the form name; 'the tax can be deducted later': source (Tax Code art. 171/172) or drop; (3) metaTitle 'Petroleum product export papers…' lacks the main query 'export documents'; (4) cannibalization: openseo-en-keywords.tsv gives trade-documents-checklist the same main_query 'export documents' (note: separate them); remove 'export documentation checklist' from keywords here and record that trade-documents-checklist en must target 'trade documents checklist'."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

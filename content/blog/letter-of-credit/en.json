@@ -1,35 +1,103 @@
 {
-  "title": "Letter of Credit in Trade: How It Works, Types, Documents and Fees",
-  "description": "Letter of credit in trade explained: UCP 600 types, the payment flow, required documents, common discrepancies and bank fees — how to secure a deal with a foreign partner.",
-  "keywords": ["letter of credit in trade", "documentary letter of credit", "letter of credit UCP 600", "confirmed letter of credit", "LC payment terms", "letter of credit fees"],
-  "body": "A letter of credit in trade is a payment method in which the buyer's bank undertakes to pay the seller once the seller presents documents that strictly comply with the credit's terms. The seller gets a bank's commitment instead of a promise from a buyer it barely knows, and the buyer knows the money leaves only against shipping documents. Here is how a documentary letter of credit works, which type suits petroleum and industrial shipments, and where presentations most often fail.\n\n## What a letter of credit is and which rules govern it\n\nA typical LC has four parties: the buyer (applicant), the issuing bank that opens the credit, the seller's bank (advising and sometimes confirming bank) and the seller (beneficiary). The key principle: banks deal in documents, not goods. If the papers comply, the bank must pay, even if the cargo turns out to be wrong. Quality is therefore protected by independent inspection and the sales contract, not by the LC itself.\n\nInternational credits are almost always issued subject to the ICC Uniform Customs and Practice, UCP 600, and banks examine documents under International Standard Banking Practice (ISBP). Standby credits usually follow ISP98, and electronic presentation is covered by eUCP. In Russia, domestic letters of credit are governed by the Civil Code (Articles 867–873), so a cross-border contract with a Russian party should state expressly that the LC is subject to UCP 600.\n\n## How a documentary letter of credit works, step by step\n\n1. The parties fix in the contract the LC type, amount, banks, expiry, latest shipment date and list of documents.\n2. The buyer applies to its bank, which issues the credit, usually by SWIFT MT700 message.\n3. The seller's bank checks authenticity and advises the credit to the beneficiary.\n4. The seller ships the goods and collects the document set.\n5. The bank examines the documents — UCP 600 allows a maximum of five banking days.\n6. If there are no discrepancies, the bank pays at sight or on the agreed deferred date.\n\n[[fig:1]]\n\nThe seller should read the LC text before shipment: any condition it cannot meet must be removed by amendment in advance, because fixing it after the vessel sails is slow and costly.\n\n## Types of letters of credit\n\n| Type | What it means | When to use |\n|---|---|---|\n| Irrevocable | Cannot be changed without the parties' consent; under UCP 600 every credit is irrevocable | The default |\n| Confirmed | A second bank, usually in the seller's country, adds its own undertaking | Issuing bank or country risk is high |\n| Deferred payment | Paid after an agreed period, often 30–180 days | Buyer needs supplier credit |\n| Transferable | Beneficiary passes part of the credit to its own supplier | Intermediary and trading deals |\n| Revolving | Amount is reinstated after each shipment | Regular scheduled deliveries |\n| Standby | Pays only if the buyer fails to pay | Open-account trade |\n\n## LC documents and common discrepancies\n\nFor a cargo of petroleum products or steel, the bank usually requires:\n\n- a commercial invoice within the credit amount;\n- a full set of original bills of lading (see our [bill of lading guide](/blog/bill-of-lading)), or a rail waybill or CMR;\n- a certificate of quality and quantity from an independent inspector;\n- a certificate of origin, packing list and, under CIF or CIP, an insurance policy.\n\nIn oil trading the original bills of lading often arrive after the cargo, so credits commonly allow payment against the seller's letter of indemnity (LOI) in lieu of originals.\n\nThe most frequent discrepancies are inconsistent names and addresses, quantity outside tolerance, late shipment or late presentation, the wrong number of originals and missing signatures. The bank may refuse payment and charge a discrepancy fee. The buyer can waive the discrepancies, but then the seller is back to relying on the buyer's goodwill — the very risk the LC was meant to remove.\n\n> Agree the draft LC before signing the contract and test every condition: can the seller fulfil it alone? A requirement for a document signed by the buyer effectively turns the credit into plain deferred payment.\n\n[[fig:2]]\n\n## What a letter of credit costs and how it compares\n\nFees depend on the bank, country and amount. As a guide: issuance is usually a fraction of a percent of the amount per quarter of validity with a minimum charge; advising and amendments are flat fees; confirmation ranges from a fraction of a percent to several percent per year depending on the issuing bank's risk; plus document examination and discrepancy fees. Normally each party pays its own bank's charges, but write this into the contract. Check exact rates in your bank's tariff.\n\nThe buyer also carries a hidden cost: the bank either blocks cash as cover or uses a credit line. In Russia and other countries with currency control, the LC payment dates should match the terms registered with the bank for the contract. Compliance screening of the parties, vessel and goods can add several days.\n\nFor domestic deals and smaller amounts an [escrow safe deal](/blog/escrow-safe-deal-b2b) is usually simpler and cheaper; an LC pays off on large cross-border shipments with a new partner.\n\n[[fig:3]]\n\n## How to run an LC deal on the portal\n\nFind a supplier in the [catalog](/catalog?q=diesel+fuel) and agree the delivery basis, volume and schedule. In the [trade finance](/finance) section you can choose the payment instrument — letter of credit, escrow or factoring — and agree the document list with the seller up front. That way the payment terms are ready when the contract is signed, not after shipment.",
+  "title": "How a Letter of Credit Works in International Trade under UCP 600",
+  "metaTitle": "Letter of credit in trade: UCP 600 steps, deadlines and errors",
+  "description": "How a documentary credit works for importers and exporters: the parties, irrevocable and confirmed credits, the steps from application to payment, UCP 600 deadlines and tolerances.",
+  "keywords": [
+    "letter of credit",
+    "how does a letter of credit work",
+    "letter of credit in trade",
+    "UCP 600 discrepancies",
+    "confirmed letter of credit"
+  ],
+  "body": "How does a letter of credit (LC) work? The importer's bank undertakes to pay the exporter once the exporter presents papers that comply exactly with the terms of the LC. It examines paper, not goods. The exporter gets a bank's undertaking instead of a promise from a little-known buyer, and the importer pays only against shipping documents.\n\n## Parties to a letter of credit and the UCP 600 rules\n\nThe importer, called the applicant, asks its bank to open the LC and so makes it the issuer, while the exporter is the beneficiary. An advising bank in the exporter's country passes the LC on, and a confirming bank may add its own undertaking to pay.\n\nInternational LCs are made subject to the ICC Uniform Customs and Practice for Documentary Credits, UCP 600. The rules apply only when the LC text expressly incorporates them. That is why the sales contract states the type of LC, the issuer, the expiry, the list of documents and the reference to UCP 600. For deals with Russian suppliers it helps to know that the Russian Civil Code covers LCs in Articles 867–873, with the issuer paying against the papers the LC lists.\n\n## Irrevocable, confirmed and transferable credits\n\nUnder Article 3 of UCP 600 an LC is irrevocable even if it does not say so. Russian law reaches the same result: under Article 869(4) of the Civil Code an LC is irrevocable unless its text provides otherwise, and the issuer cannot cancel or amend it without the beneficiary's consent.\n\nA confirmed LC adds the undertaking of a second bank, usually in the exporter's country, to that of the issuer. Exporters ask for confirmation when the importer's country risk is high. An LC is transferable only if it expressly says transferable (Article 38 of UCP 600), which is what a trader needs when it passes part of the amount on to the actual producer.\n\n## How a documentary credit works step by step\n\n[[fig:1]]\n\nThe importer applies to the issuer, which issues the LC, and the advising bank passes it to the exporter. The exporter ships the goods and collects the set: commercial invoice, transport document, certificate of origin and an insurance document if the rule is CIF or CIP. The LC must state an expiry date and a place for presentation (Article 6). Original transport documents are presented no later than 21 calendar days after shipment and within the expiry, unless the LC sets another period.\n\nThe examining bank has at most five banking days after presentation to decide whether the set complies (Article 14). Russian law gives the executing institution the same five working days under Article 871(2) of the Civil Code. If everything complies, the exporter is paid and the importer receives the papers it needs to collect the cargo.\n\n[[fig:2]]\n\n## Discrepancies in the documents\n\nExamination is on the face of the papers. Article 14(d) does not require word-for-word identity: data in a document, read in context with the LC, the document itself and international standard banking practice, need not be identical to, but must not conflict with, data in that document, any other required document or the LC. When payment is refused, Article 16 requires a single notice listing all discrepancies, sent no later than the fifth banking day. Typical grounds are an invoice description of the goods that does not correspond to the LC (Article 18(c)), different weights in the invoice and the bill of lading, or a bill of lading presented late.\n\nFor bulk and liquid cargo the UCP 600 tolerances matter. The word about before the amount, the quantity or the unit price allows a variance of up to 10% either way. For quantity without that word, Article 30(b) allows 5% more or less on two conditions: the quantity is not stated as a number of packing units or individual items, and the total drawing does not exceed the LC amount. We advise the exporter to get the draft before the LC is opened and check every condition against its own paperwork, because changing a draft is easier than negotiating discrepancies later.\n\n## LC terms in the sales contract and Incoterms\n\nThe list of required papers depends on the delivery rule. Under FOB, CFR and CIF issuers usually want an on-board bill of lading, and Incoterms 2020 added an FCA option with an on-board bill of lading after loading, described in the article on [FOB vs CIF vs CFR](/blog/fob-cif-cfr-difference). All eleven rules are summarised in [Incoterms 2020 explained](/blog/incoterms-2020-guide). An LC does not protect against poor quality, so quality is covered by the contract and by an inspection certificate added to the LC's list.\n\n## Paying by letter of credit on YMY\n\nOn YMY an LC is agreed directly with the supplier, while the standard method of payment is bank transfer under the contract with that supplier. Before choosing how to pay, look at the company's profile, verification level and payment discipline on the portal in the [counterparty check](/check), and find supplier offers in the [catalog](/catalog?q=wholesale+suppliers).",
   "faq": [
-    {"q": "What is the difference between a letter of credit and a bank guarantee?", "a": "Under a letter of credit the bank pays in the normal course of the deal against shipping documents. A guarantee or standby LC pays only when a party fails to perform."},
-    {"q": "Who pays letter of credit fees?", "a": "Usually each party pays its own bank: the buyer pays for issuance, the seller for advising and confirmation. The split can be changed, but it must be written into the contract."},
-    {"q": "What happens if the bank finds a discrepancy?", "a": "The bank may refuse to pay. The seller can correct and re-present the documents before expiry, or the buyer can waive the discrepancies, in which case payment depends on the buyer's consent."},
-    {"q": "Does a letter of credit protect against poor-quality goods?", "a": "No, the bank only checks documents. To protect quality, require an independent inspector's certificate among the LC documents."}
+    {
+      "q": "How many days does a bank have to examine LC documents?",
+      "a": "Under Article 14 of UCP 600, a maximum of five banking days after presentation. Article 871(2) of the Russian Civil Code gives the executing bank the same five working days."
+    },
+    {
+      "q": "Is a letter of credit irrevocable if it does not say so?",
+      "a": "Yes. Under Article 3 of UCP 600 a credit is irrevocable even without that word, and under Article 869(4) of the Russian Civil Code it is irrevocable unless its text says otherwise."
+    },
+    {
+      "q": "Does a letter of credit protect the buyer against poor-quality goods?",
+      "a": "No. The bank deals with documents, not goods, so quality is protected by the contract, inspection and the certificates included in the list of required documents."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ICC Uniform Customs and Practice for Documentary Credits, UCP 600 (text)",
+      "url": "https://eclass-b.uoa.gr/modules/document/file.php/LAW1023/UCP%20600.pdf"
+    },
+    {
+      "title": "Russian Civil Code, Article 867. Letter of credit: general provisions",
+      "url": "https://www.zakonrf.info/gk/867/"
+    },
+    {
+      "title": "Russian Civil Code, Article 869. Irrevocable letter of credit",
+      "url": "https://www.zakonrf.info/gk/869/"
+    },
+    {
+      "title": "Russian Civil Code, Article 871. Execution of a letter of credit",
+      "url": "https://www.zakonrf.info/gk/871/"
+    },
+    {
+      "title": "ICC, Incoterms 2020: Introduction (FCA and on-board bill of lading)",
+      "url": "https://library.iccwbo.org/content/tfb/BOOKS/BK_0049/BK_0049_03_Introduction.htm"
+    }
   ],
   "figures": [
-    {"type": "steps", "title": "How a documentary letter of credit works", "steps": [
-      {"title": "Contract", "text": "Type, amount, dates and document list"},
-      {"title": "Issuance", "text": "Buyer's bank issues the credit"},
-      {"title": "Advising", "text": "Seller's bank checks and notifies"},
-      {"title": "Shipment", "text": "Seller collects the document set"},
-      {"title": "Examination", "text": "Up to 5 banking days for documents"},
-      {"title": "Payment", "text": "At sight or on the deferred date"}
-    ]},
-    {"type": "facts", "title": "Key UCP 600 deadlines and tolerances", "items": [
-      {"value": "5 days", "label": "Banking days to examine documents"},
-      {"value": "21 days", "label": "To present after shipment if not stated"},
-      {"value": "±10%", "label": "Tolerance on amount or quantity with \"about\""},
-      {"value": "±5%", "label": "Quantity tolerance for bulk and liquid cargo"}
-    ]},
-    {"type": "compare", "title": "Letter of credit, escrow and prepayment", "columns": ["", "Letter of credit", "Escrow", "Prepayment"], "rows": [
-      {"label": "Seller's risk", "values": ["Low", "Low", "None"]},
-      {"label": "Buyer's risk", "values": ["Low", "Low", "High"]},
-      {"label": "Payment trigger", "values": ["Documents", "Goods accepted", "Contract"]},
-      {"label": "Cost", "values": ["Bank fees", "Service fee", "Minimal"]},
-      {"label": "Best for", "values": ["Large exports", "Portal deals", "Trusted partners"]}
-    ]}
+    {
+      "type": "steps",
+      "title": "How a documentary credit works",
+      "steps": [
+        {
+          "title": "Application",
+          "text": "Importer instructs its bank to open the credit"
+        },
+        {
+          "title": "Issue",
+          "text": "Issuing bank issues, advising bank passes it to exporter"
+        },
+        {
+          "title": "Shipment",
+          "text": "Exporter ships and collects the documents"
+        },
+        {
+          "title": "Presentation",
+          "text": "Originals within 21 days of shipment"
+        },
+        {
+          "title": "Examination",
+          "text": "Up to 5 banking days, on the face of documents"
+        },
+        {
+          "title": "Payment",
+          "text": "Money to exporter, documents to importer"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "UCP 600 deadlines and tolerances",
+      "items": [
+        {
+          "value": "5 days",
+          "label": "Bank's examination of documents"
+        },
+        {
+          "value": "21 days",
+          "label": "Presentation after shipment"
+        },
+        {
+          "value": "±10%",
+          "label": "Tolerance with the word about"
+        },
+        {
+          "value": "±5%",
+          "label": "Quantity tolerance if drawings stay within the credit amount"
+        }
+      ]
+    }
   ]
 }

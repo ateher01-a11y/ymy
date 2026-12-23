@@ -19,7 +19,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "metaTitle has 'timber export'. Confirmed: GOST 26002-83 (ports, grades, 15% fir, sizes, tolerances, 25%, 20%/22% moisture), duty (0 at <=22%, 200 EUR/m3 beams, 10% min 13 EUR/m3 until 31.12.2028 per Res. 2204), Forest Code 50.5 (5 days / 2 days), EAEU CC art.140, phyto certificate free on application + quarantine conclusion (art.29). Fix: (1) 'A phytosanitary certificate is needed when the importing country requires one' contradicts art.25(1) of 206-FZ: export of each lot of regulated products requires a phytosanitary certificate meeting the importer's requirements; rewrite; (2) 'within five working days of the application' for certificates of origin is not in the CCI procedure as opened (5 working days is the deadline for a reasoned refusal; 3 working days via 'One window'); correct or remove; (3) filler 'A mistake in any of them costs money...' and 'The deadline is tight.' carry no fact, cut."
     },
     "es": {
       "verdict": "fail",

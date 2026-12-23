@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Lint ok. All figures confirmed in this run: GOST 2517-2012 (in force 1 March 2014, amendment 1 of 2018, three levels 250 mm, 6.2 two parts / by consignees / five for sea export, 6.4 label, 6.7 45 days and 3 months, 6.9 4 months, 3,000 cm³); IMO MSC-MEPC.2/Circ.18 of 11 July 2024 (replaces MEPC.182(59), manifold, ≥600 ml, 90 ± 5%, unique seal by supplier's representative, ≥12 months); Measurement Canada 840 kg/m³ table, 25 °C factor 0.9915 (arithmetic correct). Only fix: metaTitle 'Independent petroleum surveyor: …' does not contain the en main query 'cargo surveyor' (WRITING §2); e.g. 'Cargo surveyor at petroleum loading: sampling, seals, quantity'. After that it can pass."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

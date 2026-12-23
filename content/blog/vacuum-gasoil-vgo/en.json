@@ -2,24 +2,129 @@
   "title": "What Vacuum Gas Oil Is, How It Is Made and Where It Is Used",
   "metaTitle": "VGO explained: vacuum distillation, FCC and hydrocracker feed",
   "description": "How VGO is distilled from atmospheric residue, what FCC units and hydrocrackers make from it, how it differs from fuel oil and which certificate lines a buyer checks.",
-  "keywords": ["vacuum gas oil", "vgo oil", "vacuum gas oil uses", "VGO FCC feed", "vacuum gas oil vs fuel oil"],
-  "body": "Vacuum gas oil (VGO) is a heavy distillate obtained by distilling atmospheric residue under vacuum, and refineries use it mainly as feed for fluid catalytic cracking and hydrocracking units. From it they make gasoline, diesel and kerosene, so a buyer judges a cargo by how much light product it will yield and by how fast it will coke the catalyst.\n\n## How vacuum gas oil is made from atmospheric residue\n\nAfter atmospheric distillation of crude, the residue stays at the bottom of the column while atmospheric gas oil leaves from the upper trays with a boiling range of 180–360 °C. The residue (mazut in Russian practice) is heated and split again in a vacuum column at a residual pressure of 10–15 kPa. The distillate drawn off boils roughly between 350 and 540 °C, and vacuum residue (tar) leaves the bottom of the column for separate processing.\n\nComposition follows the crude. Gas oils in general contain 60–70% paraffinic and naphthenic hydrocarbons, up to 20–30% aromatics and up to 5–7% sulfur, nitrogen and oxygen compounds. Two cargoes sold under the same name can therefore differ widely in sulfur and density, and they are compared by the certificate of quality, not by the name. Where vacuum distillation sits in the overall refinery scheme is shown in the article on [refinery product yields](/blog/refinery-products-yield).\n\n[[fig:1]]\n\n## Main uses of vacuum gas oil in a refinery\n\nThe first route takes VGO to the fluid catalytic cracking (FCC) unit, and specifications often label the heavier cut HVGO. On hot catalyst the molecules crack into FCC gasoline, propane-propylene and butane-butylene fractions, light cycle oil and a heavy residue known as slurry or decant oil. Coke laid down on the catalyst is burned off in the regenerator.\n\nHydrocracking is the second route. Here the feed cracks in a hydrogen atmosphere and the yield shifts toward diesel and kerosene. A refinery short of gasoline sends VGO to the FCC, and one that needs more middle distillates sends it to the hydrocracker. The unit you run decides which properties you limit in the contract.\n\n[[fig:2]]\n\n## How VGO differs from fuel oil\n\nAtmospheric residue is itself the feed of the vacuum column: VGO is distilled out of it, while the vacuum residue from the bottom goes to separate processing. Russian M100 fuel oil is sold as a boiler fuel under its own standard and its own acceptance rules, which are covered in the article on [M100 mazut specifications](/blog/fuel-oil-m100-mazut).\n\nA typical mistake in correspondence with a supplier is to call VGO \"vacuum mazut\" or a \"dark oil product\" with no further detail. A refinery buyer expects a distillate boiling roughly between 350 and 540 °C, and any argument over what was delivered is settled by the distillation data in the cargo certificate.\n\n## Quality parameters in a VGO certificate and specification\n\nFor FCC feed the deciding property is coking tendency. Coke deposits on the catalyst and cuts its activity, and the tendency of a feed to form coke is measured as micro carbon residue (MCR), Conradson carbon residue or Ramsbottom carbon residue. The certificate therefore states carbon residue together with the name of the method. The methods give different numbers.\n\nBesides carbon residue, the cargo specification lists sulfur, density at 15 or 20 °C, distillation (initial boiling point and recovered fractions), pour point, water and sediment. Heavy refinery streams in Russia are made to company standards or technical specifications (TU) rather than to a national standard, so the document number and the limits come from the certificate of the particular producer. Without distillation data in the certificate you cannot tell VGO from a residual product, so ask for that line before loading.\n\n[[fig:3]]\n\n> If you buy feed for your own unit, send the supplier your feed requirements before the deal and check them line by line against the supplier's certificate: the wording \"per manufacturer's TU\" without a table of limits protects neither side.\n\n## Heavy crudes and the hardest oil to refine\n\nBuyers often ask which oil is the most difficult to refine. Heavy crude is usually defined as having an API gravity below 20°, and extra-heavy crude below 10°. Such oils are asphaltic, carry asphaltenes and resins, and need more energy to refine, which is why heavy crudes are often priced at a discount to lighter ones; Orinoco extra-heavy oil, for example, contains 4.5% sulfur along with vanadium and nickel. Because VGO composition follows the crude, the certificate rather than the grade name tells you how much of that load reaches your unit.\n\n## HS code and finding a VGO supplier\n\nVGO is classified in heading 2710, subheading 2710.19, among oils that are not light oils. In the EAEU tariff the gas oil and fuel oil lines of 2710 19 are split by end use and sulfur content, so the ten-digit code is set from the cargo analysis together with a customs broker; the code reference is in the [HS section for petroleum products](/hs).\n\nOn the portal, offers are listed in the [VGO catalog](/catalog?q=vacuum+gas+oil) and compared by certificate and delivery basis. For a large or regular parcel you can run a [tender among suppliers](/rfq). Payment goes by bank transfer under the contract with the supplier, a letter of credit or deferred payment is agreed with the supplier, and quality is the supplier's responsibility under the contract and the certificate of quality.",
+  "keywords": [
+    "vacuum gas oil",
+    "vgo oil",
+    "vacuum gas oil uses",
+    "VGO FCC feed",
+    "vacuum gas oil vs fuel oil"
+  ],
+  "body": "Vacuum gas oil (VGO) is a heavy distillate obtained by distilling atmospheric residue under vacuum, and refineries use it mainly as feed for fluid catalytic cracking and hydrocracking units. From it they make gasoline, diesel and kerosene, so a buyer judges a cargo by how much light product it will yield and by how fast it will coke the catalyst.\n\n## How vacuum gas oil is made from atmospheric residue\n\nAfter atmospheric distillation of crude, the residue stays at the bottom of the column while atmospheric gas oil leaves from the upper trays with a boiling range of 180–360 °C. The residue (mazut in Russian practice) is heated and split again in a vacuum column at a residual pressure of 10–15 kPa. The distillate drawn off boils roughly between 350 and 540 °C, and vacuum residue (tar) leaves the bottom of the column for separate processing.\n\nComposition follows the crude. Gas oils in general contain 60–70% paraffinic and naphthenic hydrocarbons, up to 20–30% aromatics and up to 5–7% sulfur, nitrogen and oxygen compounds. Two cargoes sold under the same name can therefore differ widely in sulfur and density, and they are compared by the certificate of quality, not by the name. Where vacuum distillation sits in the overall refinery scheme is shown in the article on [refinery product yields](/blog/refinery-products-yield).\n\n[[fig:1]]\n\n## Main uses of vacuum gas oil in a refinery\n\nThe first route takes VGO to the fluid catalytic cracking (FCC) unit, and in specifications the feed is named VGO or HVGO. On hot catalyst the molecules crack into FCC gasoline, propane-propylene and butane-butylene fractions, light cycle oil and a heavy residue known as slurry or decant oil. Coke laid down on the catalyst is burned off in the regenerator.\n\nHydrocracking is the second route. Here the feed cracks in a hydrogen atmosphere and the yield shifts toward diesel and kerosene. A refinery short of gasoline sends VGO to the FCC, and one that needs more middle distillates sends it to the hydrocracker. The unit you run decides which properties you limit in the contract.\n\n[[fig:2]]\n\n## How VGO differs from fuel oil\n\nAtmospheric residue is itself the feed of the vacuum column: VGO is distilled out of it, while the vacuum residue from the bottom goes to separate processing. Russian M100 fuel oil is sold as a boiler fuel under its own standard and its own acceptance rules, which are covered in the article on [M100 mazut specifications](/blog/fuel-oil-m100-mazut).\n\nA typical mistake in correspondence with a supplier is to call VGO \"vacuum mazut\" or a \"dark oil product\" with no further detail. A refinery buyer expects a distillate boiling roughly between 350 and 540 °C, and any argument over what was delivered is settled by the distillation data in the cargo certificate.\n\n## Quality parameters in a VGO certificate and specification\n\nFor FCC feed the deciding property is coking tendency. Coke deposits on the catalyst and cuts its activity, and the tendency of a feed to form coke is measured as micro carbon residue (MCR), Conradson carbon residue or Ramsbottom carbon residue. The certificate therefore states carbon residue together with the name of the method. The methods give different numbers.\n\nBesides carbon residue, the cargo specification lists sulfur, density at 15 or 20 °C, distillation (initial boiling point and recovered fractions), pour point, water and sediment. Heavy refinery streams in Russia are made to company standards or technical specifications (TU) rather than to a national standard, so the document number and the limits come from the certificate of the particular producer. Without distillation data in the certificate you cannot tell VGO from a residual product, so ask for that line before loading.\n\n[[fig:3]]\n\n> If you buy feed for your own unit, send the supplier your feed requirements before the deal and check them line by line against the supplier's certificate: the wording \"per manufacturer's TU\" without a table of limits protects neither side.\n\n## HS code and finding a VGO supplier\n\nVGO is classified in heading 2710, subheading 2710.19, among oils that are not light oils. In the EAEU tariff the gas oil and fuel oil lines of 2710 19 are split by end use and sulfur content, so the ten-digit code is set from the cargo analysis together with a customs broker; the code reference is in the [HS section for petroleum products](/hs).\n\nOn the portal, offers are listed in the [VGO catalog](/catalog?q=vacuum+gas+oil) and compared by certificate and delivery basis. For a large or regular parcel you can run a [tender among suppliers](/rfq). Payment goes by bank transfer under the contract with the supplier, a letter of credit or deferred payment is agreed with the supplier, and quality is the supplier's responsibility under the contract and the certificate of quality.",
   "faq": [
-    {"q": "What is vacuum gas oil?", "a": "A heavy distillate distilled from atmospheric residue in a vacuum column at 10–15 kPa. It boils at roughly 350–540 °C and is the main feed for catalytic cracking and hydrocracking."},
-    {"q": "What is vacuum gas oil used for?", "a": "Catalytic cracking turns it into gasoline, propylene and butylenes, light cycle oil and a heavy residue. Hydrocracking shifts the yield toward diesel and kerosene."},
-    {"q": "How does VGO differ from fuel oil?", "a": "Fuel oil (atmospheric residue) is what remains after atmospheric distillation, and VGO is distilled out of it under vacuum. VGO is a distillate processed in crackers, while M100 mazut is sold as boiler fuel under its own standard."},
-    {"q": "Which VGO property matters most for catalytic cracking?", "a": "Carbon residue, because coke deposits on the catalyst and cuts its activity. The certificate gives it with the method: micro carbon residue (MCR), Conradson or Ramsbottom."},
-    {"q": "What is the most difficult oil to refine?", "a": "Heavy and extra-heavy crudes, with API gravity below 20° and below 10°. They are asphaltic, often high in sulfur and metals, and need more energy to refine."}
+    {
+      "q": "What is vacuum gas oil?",
+      "a": "A heavy distillate distilled from atmospheric residue in a vacuum column at 10–15 kPa. It boils at roughly 350–540 °C and is the main feed for catalytic cracking and hydrocracking."
+    },
+    {
+      "q": "What is vacuum gas oil used for?",
+      "a": "Catalytic cracking turns it into gasoline, propylene and butylenes, light cycle oil and a heavy residue. Hydrocracking shifts the yield toward diesel and kerosene."
+    },
+    {
+      "q": "How does VGO differ from fuel oil?",
+      "a": "Fuel oil (atmospheric residue) is what remains after atmospheric distillation, and VGO is distilled out of it under vacuum. VGO is a distillate processed in crackers, while M100 mazut is sold as boiler fuel under its own standard."
+    },
+    {
+      "q": "Which VGO property matters most for catalytic cracking?",
+      "a": "Carbon residue, because coke deposits on the catalyst and cuts its activity. The certificate gives it with the method: micro carbon residue (MCR), Conradson or Ramsbottom."
+    }
   ],
   "sources": [
-    {"title": "Neftegaz.RU: Gas oil (atmospheric and vacuum, boiling ranges, uses)", "url": "https://neftegaz.ru/tech-library/ngk/147445-gazoyl/"},
-    {"title": "IFCG: EAEU code 2710 19 460 0 (gas oils, subheading 2710 19)", "url": "https://www.ifcg.ru/kb/tnved/2710194600/"},
-    {"title": "EEC: EAEU Common Customs Tariff, Chapter 27", "url": "https://eec.eaeunion.org/comission/department/catr/ett/ru.2022/ru.27_2022_11.07.2026.pdf"},
-    {"title": "Wikipedia: Heavy crude oil (API gravity definitions, refining challenges)", "url": "https://en.wikipedia.org/wiki/Heavy_crude_oil"}
+    {
+      "title": "Neftegaz.RU: Gas oil (atmospheric and vacuum, boiling ranges, uses)",
+      "url": "https://neftegaz.ru/tech-library/ngk/147445-gazoyl/"
+    },
+    {
+      "title": "IFCG: EAEU code 2710 19 460 0 (gas oils, subheading 2710 19)",
+      "url": "https://www.ifcg.ru/kb/tnved/2710194600/"
+    },
+    {
+      "title": "EEC: EAEU Common Customs Tariff, Chapter 27",
+      "url": "https://eec.eaeunion.org/comission/department/catr/ett/ru.2022/ru.27_2022_11.07.2026.pdf"
+    }
   ],
   "figures": [
-    {"type": "steps", "title": "The path of vacuum gas oil in a refinery", "steps": [{"title": "Atmospheric column", "text": "Crude is split, atmospheric gas oil 180–360 °C, residue at the bottom"}, {"title": "Vacuum column", "text": "Residue at 10–15 kPa, gas oil cut 350–540 °C"}, {"title": "Bottoms", "text": "Vacuum residue (tar) leaves the column"}, {"title": "Conversion", "text": "Catalytic cracking or hydrocracking"}]},
-    {"type": "compare", "title": "Where VGO goes", "columns": ["", "Catalytic cracking", "Hydrocracking"], "rows": [{"label": "Medium", "values": ["Hot catalyst", "Catalyst and hydrogen"]}, {"label": "Main products", "values": ["Gasoline, propylene, butylenes", "Diesel, kerosene"]}, {"label": "By-products", "values": ["Light cycle oil, slurry", "Gases, naphtha"]}, {"label": "Catalyst risk", "values": ["Coke cuts activity", "Depends on the feed"]}]},
-    {"type": "facts", "title": "Vacuum gas oil in numbers", "items": [{"value": "10–15 kPa", "label": "Vacuum distillation pressure"}, {"value": "350–540 °C", "label": "Boiling range"}, {"value": "up to 5–7%", "label": "Sulfur, nitrogen and oxygen compounds"}, {"value": "180–360 °C", "label": "Atmospheric gas oil for comparison"}]}
+    {
+      "type": "steps",
+      "title": "The path of vacuum gas oil in a refinery",
+      "steps": [
+        {
+          "title": "Atmospheric column",
+          "text": "Crude is split, atmospheric gas oil 180–360 °C, residue at the bottom"
+        },
+        {
+          "title": "Vacuum column",
+          "text": "Residue at 10–15 kPa, gas oil cut 350–540 °C"
+        },
+        {
+          "title": "Bottoms",
+          "text": "Vacuum residue (tar) leaves the column"
+        },
+        {
+          "title": "Conversion",
+          "text": "Catalytic cracking or hydrocracking"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Where VGO goes",
+      "columns": [
+        "",
+        "Catalytic cracking",
+        "Hydrocracking"
+      ],
+      "rows": [
+        {
+          "label": "Medium",
+          "values": [
+            "Hot catalyst",
+            "Catalyst and hydrogen"
+          ]
+        },
+        {
+          "label": "Main products",
+          "values": [
+            "Gasoline, propylene, butylenes",
+            "Diesel, kerosene"
+          ]
+        },
+        {
+          "label": "By-products",
+          "values": [
+            "Light cycle oil, slurry",
+            "Gases, naphtha"
+          ]
+        },
+        {
+          "label": "Catalyst risk",
+          "values": [
+            "Coke cuts activity",
+            "Depends on the feed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Vacuum gas oil in numbers",
+      "items": [
+        {
+          "value": "10–15 kPa",
+          "label": "Vacuum distillation pressure"
+        },
+        {
+          "value": "350–540 °C",
+          "label": "Boiling range"
+        },
+        {
+          "value": "up to 5–7%",
+          "label": "Sulfur, nitrogen and oxygen compounds"
+        },
+        {
+          "value": "180–360 °C",
+          "label": "Atmospheric gas oil for comparison"
+        }
+      ]
+    }
   ]
 }

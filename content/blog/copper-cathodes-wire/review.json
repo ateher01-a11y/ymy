@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Lint clean; metaTitle has 'copper cathode'. GOST 546-2001, GOST R 53803-2010 and LME composition PDF opened: grades, bundles 1500 kg/500 mm, marking, Cu by difference, resistivity 0.01707/0.01718, 160 MPa/35%, 8.0-23.0 mm, impurity limits confirmed. Fix: (1) 'LME Grade A trades in 25-tonne lots' is not in any listed source; it is in the LME 'A Guide to the LME (2022)' (copper 25mt), add that PDF to sources or drop the figure; (2) 'The amendment removed M2k' is not confirmed by the opened GOST 546 text; cite the original edition showing M2k or delete the sentence."
     },
     "es": {
       "verdict": "fail",

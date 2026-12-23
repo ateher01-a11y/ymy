@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Main query '304 vs 316 stainless steel' not in metaTitle as a phrase ('AISI 304 vs 316: …' lacks 'stainless steel'). Rewrite e.g. '304 vs 316 stainless steel: molybdenum, chlorides, GOST grades'. Facts not re-verified in this run (failed on metaTitle first); re-check all numbers against sources at next review."
     },
     "es": {
       "verdict": "fail",

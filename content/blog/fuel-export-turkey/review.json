@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Lint ok. Confirmed in this run: tks.ru on Decree 954 of 30.07.2026 as amended by 1436 of 31.10.2026 (diesel, marine fuel, gasoils, producers included, until 31 January 2027 inclusive, exceptions transit/humanitarian/vehicle tanks/stores); Law 5015 (adopted 04.12.2003, RG 20.12.2003/25322, art. 9 refinery/distributor/ihrakiye licence, distributor limited to licence sub-headings after marketing-projection notice, authorised customs with measurement equipment; art. 4(ı) technical regulations); GOST 2517-2012 6.2/6.7/6.9. Fix: (1) wrong: 'Diesel cannot be loaded for export before 31 January 2027.' The ban runs until 31 January 2027 inclusive, so write 'not before 1 February 2027' or 'until 31 January 2027 inclusive'; (2) unsourced: 'the government extends and changes these temporary bans several times a year': soften ('has extended them repeatedly') or source; (3) metaTitle 'Exporting fuel to Türkiye: …' lacks the main query 'petroleum exports to Turkey'."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

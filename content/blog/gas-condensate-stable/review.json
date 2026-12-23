@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Lint ok. Confirmed in this run: GOST R 54389-2011 table 1 and notes 1, 3 (66.7/93.3 kPa, 0.5%, 0.05%, groups 100/300 mg/dm³, 20/100 ppm, 40/100 ppm, 1 July 2012, 11 properties); GOST 2517-2012 (40 kPa, 90%, five parts, 6.9: 3 months crude / 4 months products); 2709 00 100 1 (650–850 kg/m³, S ≤1.0%) via alta.ru chapter 27. Fix: (1) metaTitle lacks the main query 'gas condensate' (WRITING §2: main query near the start once), e.g. 'Stable gas condensate GOST R 54389-2011: groups, vapour pressure'; (2) unsourced, remove or source: 'because it decides which rail tank car can carry the product and how samples are drawn' and 'Much of this product is split into naphtha'; (3) broken sentence 'So density and sulphur on the passport are therefore checked…' (drop 'So' or 'therefore'); (4) 'allows open containers only' is a mistranslation of атмосферный сосуд: say 'an atmospheric (single-opening) sample vessel'; (5) /blog/fuel-quality-passport has no en version (plan langs = ru): show as text or link another en article."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

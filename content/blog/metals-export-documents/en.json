@@ -1,33 +1,100 @@
 {
-  "title": "Steel Export Documentation: The Full Document Set for Every Shipment",
-  "description": "Steel export documentation explained: contract, commercial invoice, packing list, EN 10204 3.1 mill certificate, origin, export declaration and bill of lading.",
-  "keywords": ["steel export documentation", "steel export documents", "documents required for steel export", "mill test certificate export", "steel packing list", "HS code steel products"],
-  "body": "Steel export documentation decides whether a shipment of rebar, plate or pipe leaves the port on time — cargo is held up far more often by paperwork than by the metal itself. The document set serves three parties at once: customs, the bank and the buyer, and each of them checks different details. This guide walks through the full set for steel products from Russia and the CIS, who issues each document and where mismatches usually happen.\n\n## Steel export documentation by group\n\nIt helps to split the set into four blocks. If one document is missing or shows different figures, customs will not release the cargo or the bank will refuse documents under a letter of credit.\n\n| Block | Documents | Issued by |\n|---|---|---|\n| Commercial | contract, specification, commercial invoice, packing list | exporter |\n| Quality | mill test certificate EN 10204 3.1 or GOST, inspection report | mill, surveyor |\n| Customs | export declaration, certificate of origin | customs broker, chamber of commerce |\n| Transport | bill of lading, SMGS rail waybill or CMR, insurance policy | carrier, insurer |\n\n[[fig:1]]\n\n## Contract, commercial invoice and packing list\n\nFor steel, the contract and specification must describe the goods precisely: steel grade (for example A500C, S355, AISI 304), standard (GOST, EN, ASTM), dimensions, tolerances, quantity with a weight tolerance of typically ±5–10%, and whether weight is theoretical or actual. Set the delivery basis under [Incoterms 2020](/incoterms) — it decides who handles export clearance, freight and insurance.\n\nThe commercial invoice and packing list must match the contract and each other. A steel packing list is usually drawn up per bundle or coil: heat number, bundle number, pieces, net and gross weight. The buyer uses these numbers to match certificates, and the surveyor uses them to check marking.\n\n## Mill test certificate and inspection\n\nFor export, the mill issues a certificate for each heat or lot. Foreign buyers most often require EN 10204 type 3.1 — with actual test results and the signature of an inspection representative independent of production. Some contracts call for type 3.2, where a third party such as Bureau Veritas, SGS or a classification society also signs. See our article on the [EN 10204 3.1 material certificate](/blog/quality-certificates-materials) for details.\n\nMany buyers order a pre-shipment inspection: quantity, marking, dimensions and surface condition. The inspector's report is often one of the documents the bank requires.\n\n## Customs block: HS code and origin\n\nSteel products fall under HS chapter 72, and articles of steel under chapter 73: for example, hot-rolled flat products 7208, rebar 7214, pipes 7304–7306. The first six digits are the same worldwide, but the full national code drives duties, quotas and trade remedies in the destination country, so agree it with your customs broker in advance; the portal's [HS code tool](/hs) helps.\n\nThe export declaration is filed by the declarant or a customs representative. For preferential duty or at the buyer's request, a certificate of origin is issued: ST-1 for CIS countries, a general form or Form A elsewhere — see the article on the [certificate of origin](/blog/certificate-of-origin).\n\n> The most common error is different weights on the invoice, packing list, export declaration and bill of lading. Even a gap of a few hundred kilograms can lead to a refusal under the letter of credit or an extra customs check.\n\n[[fig:2]]\n\n## Transport documents and the order of steps\n\nFor sea shipments the key document is the bill of lading, which records packages, weight and the condition of the cargo. With steel, the line or stevedore often adds rust remarks (\"partly rusty\"), and the bank may reject such a claused bill. Agree the acceptable wording with the buyer in advance. Rail shipments use the SMGS waybill, road shipments the CMR.\n\nThe usual order: contract and specification → production and certificates → inspection and packing list → export declaration and release → loading and bill of lading → documents to the buyer or the bank. Collect the papers for the export VAT refund in parallel — see [export VAT refund](/blog/export-vat-refund).\n\n[[fig:3]]\n\n## How to export steel through the portal\n\nOn the portal you can find mills and traders in the [steel products catalog](/catalog?q=steel+products), ask them for sample certificates and packing lists, and work out freight and the delivered price to the destination port with the [calculator](/tools). For a large lot, post a [request for quotation](/rfq) and settle through escrow: payment is released to the seller once the documents are checked. Check export control and sanctions requirements for each destination with your broker and lawyer.",
+  "title": "Steel Export Documentation for Rolled Products Shipped from Russia",
+  "metaTitle": "Steel export documentation: mill certificate, invoice and B/L",
+  "description": "Which papers travel with an export lot of rolled steel: the GOST 7566-2018 quality document or EN 10204 3.1 certificate, invoice and packing list, bill of lading and declaration.",
+  "keywords": [
+    "steel export documentation",
+    "documents for steel export",
+    "mill certificate for export steel",
+    "steel packing list heat numbers",
+    "export declaration and 0% VAT"
+  ],
+  "body": "Steel export documentation for a lot of rolled products from Russia falls into three groups. The first is the quality document for each lot, issued under GOST 7566-2018 or as a type 3.1 certificate under EN 10204. The second is the commercial and transport set: contract, invoice, packing list and a bill of lading or waybill. The third is the export customs declaration, whose data the exporter later uses to confirm the 0% VAT rate. Heat numbers, weights and the steel grade must match across all of them. Otherwise a bank, a customs office or the exporter's tax inspector sends the set back.\n\n## Export quality document for each steel lot\n\nGOST 7566-2018, which sets the rules for acceptance, marking, packing, transport and storage of metal products, has applied since 1 February 2019 in place of GOST 7566-94. Metal products are accepted in lots. Every lot shipped comes with a quality document, although clause 4.3.2 allows one document for several lots loaded into one wagon or vehicle for one customer. Annex B lists four document types: 2.1 and 2.2 based on non-specific inspection, 3.1 and 3.2 based on specific inspection, meaning tests of the lot actually supplied.\n\nClause B.5.1 sets out the contents. The document states the manufacturer, the customer, the order number, the date of issue, the wagon or vehicle number, the standard applied, the product name and dimensions, and the steel grade or strength class. Documents of types 3.1 and 3.2 add the heat number and the chemical composition from the ladle sample or the finished product. The manufacturer may hand over copies on paper or electronically, scans included.\n\n[[fig:1]]\n\n## EN 10204 3.1 certificates in steel export contracts\n\nAn importer outside the EAEU can name an EN 10204:2004 document type in the contract instead. A 3.1 certificate is validated by the manufacturer's authorised inspection representative, who is independent of the manufacturing department, and it carries test results for the products supplied. Type 3.2 goes further. It is also signed by the purchaser's representative or by an inspector designated under official regulations, so the tests are agreed in advance.\n\nA trading company that exports someone else's steel must, under section 6 of EN 10204, pass on the manufacturer's original document or a copy without changes. A certificate reissued on the trader's own letterhead does not comply. The types are compared in our article on the [EN 10204 3.1 mill certificate](/blog/quality-certificates-materials).\n\n## Contract, invoice and packing list\n\nThe specification to the contract fixes the steel grade and standard, dimensions with tolerances, the weight and the way it is determined: actual weight on scales or theoretical weight from the dimensions. The invoice and packing list repeat these data. For rolled products the packing list goes bundle by bundle or coil by coil. It gives heat numbers and net and gross weight, and under GOST 7566-2018 the net and gross weight of a bundle also appears on its label if the customer asks for it.\n\nA typical mistake is a contract written on theoretical weight while the declaration and bill of lading show the actual weight from the port scales. That gap then has to be explained to customs, to the bank and to the tax office. One weighing method is written into the contract and used in every document.\n\n## Transport documents and certificate of origin\n\nA sea shipment travels under a bill of lading, a rail or road shipment under a waybill, and the cargo description in them must match the invoice. If the importer claims a tariff preference, or the letter of credit asks for it, the certificate of origin is ordered before shipment. The paperwork is described in the article on the [certificate of origin](/blog/certificate-of-origin).\n\n## Export declaration and the exporter's 0% VAT\n\nWhen rolled products leave the EAEU, the lot is placed under the export customs procedure. Under Article 165 of the Russian Tax Code the exporter confirms the 0% VAT rate with an electronic register that carries data from the goods declaration and from the contract with the foreign buyer. The deadline is 180 calendar days. It runs from the date the goods were placed under the export procedure, and after it the shipment is taxed at the standard rate.\n\n[[fig:2]]\n\nThis is why a Russian exporter checks the declaration, contract and invoice right after release. It may ask the buyer to correct a contract detail quickly. Import duties and documents on your side are a question for your customs broker. Export lots are listed in the [steel products catalog](/catalog?q=rolled+steel), and the seller's YMY profile and verification level are shown in the [counterparty check](/check).",
   "faq": [
-    {"q": "What documents are required to export steel?", "a": "The core set is a contract with specification, commercial invoice, packing list, mill test certificate, export declaration and a transport document (bill of lading, SMGS or CMR). Buyers often add a certificate of origin, an inspection report and an insurance policy."},
-    {"q": "Which mill certificate do foreign buyers expect?", "a": "Most ask for an EN 10204 type 3.1 certificate. If the contract says type 3.2, an independent inspection body or classification society must also confirm the tests."},
-    {"q": "Is a certificate of origin always needed for steel?", "a": "No. It is needed for preferential duty or when the buyer, the bank or the destination customs require it. For CIS countries the ST-1 form is usual."},
-    {"q": "Why might a bank reject a bill of lading for steel?", "a": "Remarks about rust or damage make it a claused (unclean) bill. Agree the acceptable remarks in the contract and the letter of credit in advance."}
+    {
+      "q": "Which quality document should come with an export lot of steel?",
+      "a": "A quality document under GOST 7566-2018 for each lot, or the EN 10204 type named in the contract. Types 3.1 and 3.2 show the heat number and chemical composition."
+    },
+    {
+      "q": "Can a steel trader issue its own 3.1 certificate?",
+      "a": "No. Under EN 10204 an intermediary passes on the manufacturer's original document or a copy without changes."
+    },
+    {
+      "q": "How long does a Russian exporter have to confirm 0% VAT?",
+      "a": "Under Article 165 of the Russian Tax Code, no later than 180 calendar days from placing the goods under the export procedure. The rate is confirmed with an electronic register of declaration data."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 7566-2018 Metal products. Acceptance, marking, packing, transportation and storage",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/1/gost_7566-2018_mezhgosudarstvennyy_standart.html"
+    },
+    {
+      "title": "EN 10204:2004 Metallic products. Types of inspection documents",
+      "url": "https://cdn.standards.iteh.ai/samples/19701/f39868a078a147a8bb694c9a69f4fa03/SIST-EN-10204-2004-EN-.pdf"
+    },
+    {
+      "title": "Tax Code of the Russian Federation, Article 165",
+      "url": "https://www.zakonrf.info/nk/165/"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Steel export document set", "columns": ["Block", "Documents", "Issued by"], "rows": [
-      {"label": "Commercial", "values": ["Contract, invoice, packing list", "Exporter"]},
-      {"label": "Quality", "values": ["3.1 certificate, inspection", "Mill, surveyor"]},
-      {"label": "Customs", "values": ["Declaration, origin", "Broker, chamber"]},
-      {"label": "Transport", "values": ["B/L, SMGS, CMR", "Carrier"]}
-    ]},
-    {"type": "facts", "title": "What to match across all documents", "items": [
-      {"value": "Weight", "label": "Same net and gross everywhere"},
-      {"value": "Heat no.", "label": "Heat and bundle numbers"},
-      {"value": "Grade", "label": "Steel grade and standard"},
-      {"value": "HS code", "label": "One code on invoice and declaration"}
-    ]},
-    {"type": "steps", "title": "Order of steps for a steel export", "steps": [
-      {"title": "Contract", "text": "Specification, Incoterms, weight tolerance"},
-      {"title": "Certificates", "text": "3.1 certificate for every heat"},
-      {"title": "Inspection", "text": "Quantity, marking, packing list"},
-      {"title": "Customs", "text": "Declaration, HS code, release"},
-      {"title": "Shipment", "text": "B/L or SMGS, documents to the bank"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Document set for an export lot of rolled steel",
+      "columns": [
+        "Group",
+        "Documents",
+        "Issued by"
+      ],
+      "rows": [
+        {
+          "label": "Quality",
+          "values": [
+            "Quality document, 3.1 certificate",
+            "Manufacturer"
+          ]
+        },
+        {
+          "label": "Commercial",
+          "values": [
+            "Contract, invoice, packing list",
+            "Exporter"
+          ]
+        },
+        {
+          "label": "Transport",
+          "values": [
+            "Bill of lading or waybill",
+            "Carrier"
+          ]
+        },
+        {
+          "label": "Customs",
+          "values": [
+            "Goods declaration",
+            "Declarant or broker"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Deadlines and rules in figures",
+      "items": [
+        {
+          "value": "cl. 4.3.2",
+          "label": "One quality document for lots in one wagon to one customer (GOST 7566-2018)"
+        },
+        {
+          "value": "3.1",
+          "label": "EN 10204 certificate with tests of the lot"
+        },
+        {
+          "value": "180 days",
+          "label": "To confirm 0% VAT, Art. 165 Russian Tax Code"
+        }
+      ]
+    }
   ]
 }

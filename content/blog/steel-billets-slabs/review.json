@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "metaTitle 'Billets, blooms and slabs: GOST 380 steel grades and HS 7207' lacks main query 'steel billet' (it has only 'billets'); rewrite with 'steel billet' once near the start, no colon list. GOST 380-2005 facts confirmed (scope incl. blooms/slabs/billets, Amendment 1 from 01.04.2016, clause 3.4, G at 0.80% Mn, St3sp/St3ps/St5sp chemistry, S 0.050/P 0.040/As 0.080, Cr/Ni/Cu 0.30 and scrap 0.40/0.35 with C 0.20, N 0.012/0.010, Table 2 +0.03/-0.02 and +0.005). HS 7207 split not opened in this run; recheck."
     },
     "es": {
       "verdict": "fail",

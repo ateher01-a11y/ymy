@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "metaTitle 'Pig iron or HBI: GOST 805-95 grades, HS 7203 and IMSBC rules' lacks main query 'hot briquetted iron' and is a colon keyword list; rewrite with the query once near the start. GOST 805-95 facts confirmed (Si by grade, classes A/B/V, sulphur categories, PVK limits, pig masses 18-55 kg, 50 mm, 2%/2 kg, 4.0-4.5% C clause 4.9.1). Not verified in this run: alta.ru duty statement (export 0, import 5%) and IIMA/IMSBC figures (650 C, 5000 kg/m3, 5% under 6.35 mm); recheck them on the rewrite."
     },
     "es": {
       "verdict": "fail",

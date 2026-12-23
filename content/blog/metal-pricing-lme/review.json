@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "metaTitle has 'LME metal prices'. Checked in LME Methodology v2.0, Guide 2022 and Insight 2018: Ring 2/Ring 1 for cobalt, committee submissions, expert judgement, provisional green after ~5 min, objections, red, settlement = cash offer, 12:30-13:25, 15:00-15:35, 17:50, Asian ref 06:55-07:00, prompts to 123 months, lot sizes 25/6/5 t, two working days. Fix: (1) the moral tag 'Vague wording costs money.' closing the contract section (WRITING.md 4: no morals at section ends, staccato) must go; (2) 'The two are not interchangeable. They are different values...' repeats itself in two short sentences, merge into one; (3) Asian Reference 'Al, Cu, Zn' and 'Margining at LME Clear' are not in the opened sources, cite or remove."
     },
     "es": {
       "verdict": "fail",

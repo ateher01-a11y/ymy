@@ -1,33 +1,129 @@
 {
-  "title": "Carbon Black Trade: Grades, COA Checks and Bulk Buying",
-  "description": "Carbon black trade explained for buyers: ASTM D1765 and GOST 7885 grades, which COA values to check, packaging, HS code 2803 and how to ship a lot safely.",
-  "keywords": ["carbon black trade", "carbon black supplier", "N330 carbon black", "carbon black wholesale", "rubber grade carbon black", "carbon black HS code"],
-  "body": "Carbon black is the reinforcing filler behind every tyre and nearly every rubber product: it adds strength and abrasion resistance to rubber and gives plastics and inks their deep black colour. In the carbon black trade the buyer is usually a tyre or rubber-goods plant, and after the polymer itself it is typically the largest ingredient by weight in the compound. A wrong grade or an off-spec lot shows up straight away as scrap, so here is how to read grades, check the certificate and organise supply.\n\n## Carbon black grades: ASTM D1765 and GOST 7885\n\nInternationally, grades follow ASTM D1765: the letter N stands for normal cure rate, the first digit is the particle-size group (1 = finest and most active, 9 = coarsest), and the last two digits are an arbitrary grade number. Russian and EAEU suppliers also use GOST 7885-86, where the letter shows the process (П = furnace) and the digits show the surface area and structure group. Russian grades are usually matched to ASTM by surface area and oil absorption (for example П234 to N234, П514 to N550), but always confirm the match against the COA.\n\nSmaller particles and higher structure mean stronger reinforcement and a higher price, but harder mixing. Tyre treads need active N1xx–N3xx grades, carcass and sidewall N5xx–N6xx, and general mechanical goods N7xx.\n\n[[fig:1]]\n\n## Which values to check on the certificate of analysis\n\nEvery lot should come with a Certificate of Analysis (COA). Compare it with your contract:\n\n- **iodine adsorption number** (ASTM D1510), g/kg — surface area and activity;\n- **oil absorption number, OAN** (ASTM D2414; DBP absorption in GOST), ml/100 g — particle structure;\n- **STSA/NSA surface area**, m²/g;\n- **heating loss** (moisture) — usually no more than 1–1.5%;\n- **ash content** and **sieve residue** at 45 µm (325 mesh) — impurities that cause product defects;\n- **pour density and pellet hardness** — they matter for pneumatic conveying and dosing;\n- pH of a water slurry.\n\n> Ask a new supplier for a 5–25 kg sample and test it in your own lab, in your own compound. Matching COA numbers do not guarantee the same behaviour in mixing and curing.\n\n## Where carbon black is used\n\nRoughly two thirds of world demand goes into tyres and about a fifth into mechanical rubber goods: belts, hoses, seals and moulded parts. The rest are specialty grades: pigment and conductive carbon black for plastics, cable compounds, coatings and toners, made in small lots and sold at a premium. For the tyre market see our article on [truck and OTR tires](/blog/tires-truck-otr); for the other key raw material see [synthetic rubber trade](/blog/rubber-synthetic).\n\n[[fig:2]]\n\n## Packaging, logistics and customs\n\nPelletised carbon black ships in 20–25 kg bags on pallets, in 500–1,000 kg big bags (FIBCs) and in bulk — hopper railcars and dedicated pneumatic trucks for large consumers. Bulk density is low, about 0.3–0.5 t/m³, so a container often fills by volume before it reaches its weight limit.\n\n| Packaging | Best for |\n|---|---|\n| 20–25 kg bags | Small plants, manual charging |\n| 500–1,000 kg big bags | Mid volumes, container export |\n| Bulk (hoppers) | Tyre plants with silos |\n\nThe product is dusty and picks up moisture, so store it in a dry covered warehouse and never leave big bags outdoors. The HS heading is 2803 (carbon, carbon blacks and other forms of carbon not elsewhere specified); confirm the full national code, duty rate and documents with your customs broker. Whether special transport rules apply depends on the safety data sheet (SDS) of the specific grade.\n\n## How to choose a carbon black supplier\n\nThe market includes producers, their distributors and traders. For regular supply, what counts is lot-to-lot consistency and stock on hand. Check the supplier's quality certificates (ISO 9001, and IATF 16949 for tyre customers), shipping history and legal standing with a [counterparty check](/check). In the contract, fix tolerances on key properties, the arbitration sample procedure and liability for off-spec lots.\n\n[[fig:3]]\n\n## How to buy carbon black on the marketplace\n\nFind offers in the [catalog](/catalog?q=carbon+black), compare grades and the delivered price to your plant. For regular volumes post a [tender](/rfq) with the ASTM or GOST grade, packaging and Incoterms basis: suppliers send their prices and a reverse auction pushes them down. Payment can go through an escrow deal, so the seller is paid only after the lot is accepted.",
+  "title": "Rubber-Grade Carbon Black Under GOST 7885-86 and ASTM Names",
+  "metaTitle": "Carbon black grades: GOST 7885-86 limits vs ASTM N330 names",
+  "description": "Russian P234, P324 and P514 blacks with their iodine and DBP limits, how ASTM D1765 names such as N330 are built and why matching digits do not mean equal grades.",
+  "keywords": [
+    "carbon black",
+    "carbon black grades",
+    "carbon black n330",
+    "GOST 7885-86",
+    "iodine number DBP absorption"
+  ],
+  "body": "Russian rubber-grade carbon black is made to GOST 7885-86, which applies with Amendment No. 4 in force since 1 January 2009 and lists ten grades: P245, P234, K354, P324, P514, P701, P702, P705, P803 and T900. The letter shows the production process, and the grade description gives activity, fineness and structure. Buyers outside Russia usually work with ASTM D1765 names such as N330, and the two systems do not map digit for digit.\n\n## How GOST grade letters and activity are set\n\nP stands for furnace black made from liquid hydrocarbon feedstock, K for channel black produced in a diffusion flame from natural or associated gas, and T for thermal black made by thermal decomposition of natural gas. The exception is P701, which is made from natural gas, alone or with liquid feedstock added.\n\nBy activity P245 is highly active, P234, K354 and P324 are active, P514 is medium-active, P701, P702 and P705 are semi-active, and P803 and T900 are low-active. Structure is high in P245, medium in P234 and P324 and low in K354. The difference shows in the table of limits below.\n\n[[fig:1]]\n\n## Iodine number and DBP absorption under GOST 7885-86\n\nIodine number is specified for four grades: P245 at 121 ± 6 g/kg, P234 at 105 ± 6 g/kg, P324 at 84 ± 6 g/kg and P514 at 43 ± 4 g/kg. It falls with activity. Dibutyl phthalate (DBP) absorption reflects structure: P245 at 103 ± 5 cm³/100 g, P234 at 101 ± 4, P705 at 110 ± 5 and P701 at 65 ± 5.\n\nFor P234 and P514, the grades meant for mechanical rubber goods, the pH of a water slurry is 7–9. In P245 and P234 the gap between specific adsorption surface and specific external surface may not exceed 10 m²/g. No grade may contain foreign matter.\n\n## GOST grades against ASTM D1765 carbon black names\n\nIn ASTM D1765 the first letter is N for a normal cure rate, typical of furnace blacks, or S for a slow cure rate, typical of channel or modified furnace blacks. The second digit is the nitrogen surface area group: 2 means 100–120 m²/g, 3 means 70–99 and 5 means 40–49. The last two digits are arbitrary. The 23a edition gives target values such as iodine 82 g/kg and oil absorption 102 cm³/100 g for N330, 120 g/kg and 125 for N234, and 43 g/kg and 121 for N550.\n\nA typical mistake is to treat P234 as N234 because the digits match. P234 has an iodine number of 105 ± 6 g/kg against the N234 target of 120, and DBP absorption of 101 ± 4 against an oil absorption of 125. P324, at 84 ± 6 and 100 ± 5, sits close to N330, but the standards do not declare any grade equivalent, and GOST measures DBP while the ASTM table uses oil absorption by D2414. When you replace an N-grade with a Russian one, compare the certificate values line by line and run a trial compound first.\n\n## Pelletised and powder carbon black grades\n\nP245, P234, K354, P324, P514, P701 and P702 are made only as pellets. P705 and P803 come in both forms, and T900 is made as powder. For the powder form DBP absorption is 120 ± 5 cm³/100 g for P705 and 93 ± 7 cm³/100 g for P803, with ash of no more than 0.20% in both.\n\nHere the mistake is ordering P803 or P705 without the form and then checking the lot against the pellet table. Write the grade with the form and the pelletising method (dry or wet) into the contract, because the acceptance limits depend on them.\n\n[[fig:2]]\n\n## Quality certificate and lot acceptance\n\nA lot under GOST 7885-86 is one grade, no more than 60 t, with one quality certificate. It gives the producer, grade, pelletising method, lot number, production date, net weight, test results and the standard. For bagged product the buyer samples 2% of the bags in the lot, and no fewer than five bags when the lot has up to 250. The combined sample is 0.5 kg or more.\n\nEvery grade has a shelf life of 12 months from production, so match the date on the certificate to your mixing schedule. Amendment No. 4 rates the product as hard to ignite, not self-heating and not prone to spontaneous combustion, with a self-ignition point above 250 °C. A fire from an open flame is put out with steam or finely sprayed water, followed by 48 hours of watching for smouldering.\n\nOffers from plants and traders are in the [catalog of rubber-grade blacks](/catalog?q=carbon+black), and a seller can be screened with the [counterparty check](/check). The elastomers for the same compounds are described in the article on [types of synthetic rubber](/blog/rubber-synthetic), and a regular volume can go out as a [tender with the grade and form](/rfq).",
   "faq": [
-    {"q": "What is the difference between carbon black and soot?", "a": "Soot is an uncontrolled by-product of incomplete combustion. Carbon black is an engineered industrial product with controlled particle size and structure, made to ASTM D1765 or GOST 7885."},
-    {"q": "What is the Russian equivalent of N330?", "a": "N330 is usually matched to Russian grades of the П3xx group, such as П324. Confirm the match by iodine number and oil absorption on the COA and by a trial in your compound."},
-    {"q": "What is the HS code for carbon black?", "a": "Carbon black is classified under HS heading 2803. Confirm the full national tariff code and duty rate with your customs broker."},
-    {"q": "Which packaging is cheapest for carbon black?", "a": "For large volumes, bulk or big bags are cheaper thanks to lower packaging and handling costs. 20–25 kg bags suit smaller plants without silos or pneumatic conveying."}
+    {
+      "q": "What does the letter P mean in a Russian black grade?",
+      "a": "Under GOST 7885-86 P is furnace black, K is channel black and T is thermal black."
+    },
+    {
+      "q": "Is P234 the same as N234?",
+      "a": "No. P234 has an iodine number of 105 ± 6 g/kg, while ASTM D1765 gives N234 a target of 120 g/kg. Compare certificate values and run a trial compound before switching."
+    },
+    {
+      "q": "What do the digits in N330 mean?",
+      "a": "N stands for a normal cure rate, and 3 is the nitrogen surface area group of 70–99 m²/g under ASTM D1765. The last two digits are arbitrary."
+    },
+    {
+      "q": "How long can it be stored?",
+      "a": "GOST 7885-86 sets a shelf life of 12 months from production for every grade, provided transport and storage rules are kept."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 7885-86 Carbon black for rubber production. Specifications (Amendment No. 4)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/21/gost_7885-86_mezhgosudarstvennyy_standart_uglerod.html"
+    },
+    {
+      "title": "Amendment No. 4 to GOST 7885-86",
+      "url": "https://meganorm.ru/mega_doc/norm/prikaz/48/izmenenie_N_4_gost_7885-86_uglerod_tekhnicheskiy_dlya.html"
+    },
+    {
+      "title": "ASTM D1765-23a Standard Classification System for Carbon Blacks Used in Rubber Products (iTeh sample)",
+      "url": "https://cdn.standards.iteh.ai/samples/114963/a31f1d9ea1ec4e26acd1c9b435f7a623/ASTM-D1765-23a.pdf"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Common carbon black grades (ASTM D1765)", "columns": ["Grade", "Iodine no., g/kg", "OAN, ml/100 g", "Typical use"], "rows": [
-      {"label": "N220", "values": ["≈121", "≈114", "Tyre tread"]},
-      {"label": "N330", "values": ["≈82", "≈102", "Tread, rubber goods"]},
-      {"label": "N550", "values": ["≈43", "≈121", "Carcass, extrusions"]},
-      {"label": "N660", "values": ["≈36", "≈90", "Carcass, inner liner"]},
-      {"label": "N772", "values": ["≈30", "≈65", "Rubber goods, hoses"]}
-    ]},
-    {"type": "bars", "title": "Where carbon black is used", "unit": "%", "note": "Approximate shares of world demand", "bars": [
-      {"label": "Tyres", "value": 70, "display": "≈65–70"},
-      {"label": "Rubber goods", "value": 20, "display": "≈20"},
-      {"label": "Plastics, inks, pigments", "value": 10, "display": "≈10"}
-    ]},
-    {"type": "steps", "title": "How to buy a lot of carbon black", "steps": [
-      {"title": "Grade and specs", "text": "ASTM or GOST, iodine and OAN tolerances"},
-      {"title": "Sample", "text": "Trial in your own rubber compound"},
-      {"title": "Contract", "text": "Packaging, Incoterms, arbitration sample"},
-      {"title": "Shipment", "text": "COA for every lot, SDS, HS 2803"},
-      {"title": "Acceptance", "text": "Incoming inspection against the COA"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Carbon black grades under GOST 7885-86",
+      "columns": [
+        "Grade",
+        "Activity",
+        "DBP absorption, cm³/100 g"
+      ],
+      "rows": [
+        {
+          "label": "P245",
+          "values": [
+            "highly active",
+            "103 ± 5"
+          ]
+        },
+        {
+          "label": "P234",
+          "values": [
+            "active",
+            "101 ± 4"
+          ]
+        },
+        {
+          "label": "P324",
+          "values": [
+            "active",
+            "100 ± 5"
+          ]
+        },
+        {
+          "label": "P514",
+          "values": [
+            "medium-active",
+            "101 ± 4"
+          ]
+        },
+        {
+          "label": "P701",
+          "values": [
+            "semi-active",
+            "65 ± 5"
+          ]
+        },
+        {
+          "label": "P705",
+          "values": [
+            "semi-active",
+            "110 ± 5"
+          ]
+        },
+        {
+          "label": "P803",
+          "values": [
+            "low-active",
+            "83 ± 7"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Iodine number under GOST 7885-86, g/kg",
+      "items": [
+        {
+          "value": "121 ± 6",
+          "label": "P245"
+        },
+        {
+          "value": "105 ± 6",
+          "label": "P234"
+        },
+        {
+          "value": "84 ± 6",
+          "label": "P324"
+        },
+        {
+          "value": "43 ± 4",
+          "label": "P514"
+        }
+      ]
+    }
   ]
 }

@@ -10,8 +10,8 @@
       "notes": "ГОСТ 2517-2012 (5 частей, п. 6.7 3 мес, п. 6.9 4 мес), ГОСТ 1510-2022 (п. 5.14, 8.5, 8.6, с 01.01.2023 вместо 1510-84), ТК ЕАЭС ст. 155–158 сверены. Мелочь: «вместе с грузовыми документами» в ГОСТ 2517 нет (там: одну часть хранят на судне, другую передают получателю), лучше так и написать; плитка «0 — ввозные пошлины» точнее «не уплачиваются»."
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Lint ok. Main query 'oil terminal' in metaTitle, first paragraph and 2/4 H2. Confirmed this run: GOST 1510-2022 (in force 01.01.2023, replaces 1510-84; cl. 5.14 passport, 8.5, 8.6), GOST 2517-2012 (5 parts: 1 analysis, 2 arbitration, 1 on board, 1 to receiver; 6.7 export 3 months, 6.9 crude 3 / products 4 months), EAEU CC Arts 155–158 (no duties, foreign status, >180 days, max 3 years, sampling with permission, no HS change, no use, sales allowed), trade.gov (FOB sea/inland waterway, FCA any mode). Recommendation and typical mistake present, no portal contradictions. Minor: say clause 6.9 gives 3 months for crude and 4 for products instead of presenting it as a bare second figure."
     },
     "de": {
       "verdict": "fail",

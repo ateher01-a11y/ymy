@@ -1,35 +1,119 @@
 {
-  "title": "NPK Fertilizers Wholesale: Grades, Quality Specs and Buying Bulk Lots",
-  "description": "NPK fertilizers wholesale: how to choose 16-16-16 or 10-26-26, compound NPK vs bulk blends, which quality specs and documents to check before you buy.",
-  "keywords": ["NPK fertilizers wholesale", "bulk NPK fertilizer", "NPK 16-16-16 supplier", "NPK 15-15-15 price", "compound fertilizer wholesale", "NPK 10-26-26"],
-  "body": "Compound NPK fertilizers deliver the three main plant nutrients — nitrogen, phosphorus and potassium — in a single granule. They are the workhorse of basal application for cereals, oilseeds, sugar beet and vegetables, and for distributors and agri-holdings one of the largest-volume products of the season. If you buy NPK fertilizers wholesale, you need to know what the grade numbers mean, how a compound granule differs from a blend, and where buyers lose money on quality and freight.\n\n## What the numbers in an NPK grade mean\n\nA formula such as 16-16-16 gives the nutrient content in percent by weight: nitrogen (N), phosphorus expressed as P₂O₅ and potassium expressed as K₂O. One tonne of 16-16-16 carries 480 kg of nutrients. Phosphorus and potassium are quoted as oxides by convention; to get the pure elements, multiply P₂O₅ by about 0.44 and K₂O by about 0.83. This matters when you compare offers from different countries and calculate application rates.\n\nIn Russia and the CIS you will meet these trade names:\n\n- **nitroammophoska and azofoska** — balanced grades such as 15-15-15 and 16-16-16; nitroammophoska is made, among others, to the Russian standard GOST 19691-84, many grades to the producer's own specifications (TU);\n- **diammophoska** — phosphorus- and potassium-rich grades such as 10-26-26, used in autumn and for crops with high potassium uptake;\n- **NPK with sulphur, magnesium or micronutrients** — for example 15-15-15+S; the extra nutrients follow the main numbers.\n\nIn international contracts the same parameters are written out directly: NPK 16-16-16, total nutrients 48% min, granules 2–5 mm 90% min, moisture 1% max.\n\n[[fig:1]]\n\n## Choosing the right NPK grade\n\n| Grade type | Examples | Typical use |\n|---|---|---|\n| Balanced | 15-15-15, 16-16-16 | Basal application, all-purpose |\n| PK-rich | 10-26-26 | Autumn, winter crops, beet, potatoes |\n| High nitrogen | 20-10-10, 21-10-10 | Soils rich in P and K, spring |\n| With S and micronutrients | 15-15-15+S | Rapeseed, brassicas, poor soils |\n\nThe grade should follow a soil test and crop nutrient removal, not the price per tonne. Compare offers by the cost per kilogram of nutrient: a cheap grade with a low NPK total can end up more expensive. Also check the potassium source: most volume grades use potassium chloride (MOP), while chloride-sensitive crops such as potatoes, tobacco and some fruit and vegetables need chloride-free NPK based on potassium sulphate (SOP), which costs more. For the potash raw material, see our article on [potash fertilizer trade](/blog/potash-fertilizer).\n\n## Compound NPK or bulk blend\n\nCompound NPK is produced chemically, so every granule holds all three nutrients in the declared ratio. A bulk blend is a physical mix of a nitrogen product (urea, ammonium nitrate), a phosphate (MAP, DAP) and potassium chloride. Blends are cheaper and allow any formula for a given field, but during handling and spreading granules of different size and density segregate, and nutrients land unevenly. If you buy a blend, insist on components with matched granule size. The nitrogen side is covered in our guide to [urea fertilizer wholesale](/blog/urea-carbamide-fertilizer).\n\n[[fig:2]]\n\n## Quality parameters and documents\n\nOn the certificate of quality for each lot, check:\n\n1. N, P₂O₅ and K₂O content, with the tolerances of the standard or specification;\n2. granule size distribution — typically at least 90–95% within 2–5 mm;\n3. moisture — usually 0.5–1% max;\n4. granule crushing strength and free-flowing condition (100% for a good product);\n5. anti-caking coating.\n\nAlso ask for a safety data sheet (SDS) and proof of registration where the importing country requires it: in Russia a fertilizer must be listed in the State Catalogue of Pesticides and Agrochemicals, in the EU products are placed on the market under Regulation (EU) 2019/1009 or national rules. Export lots need a certificate of origin and, at the buyer's request, an independent inspection report on weight and quality. The HS code for NPK is 3105 20; confirm the full national code with your customs broker.\n\n> Some NPK grades based on ammonium nitrate fall under dangerous goods rules for transport. Confirm the classification with the producer and your forwarder before booking railcars or a vessel.\n\n## Packaging, storage and logistics\n\nNPK ships in bulk (covered hopper railcars, bulk carriers), in big bags of 500–1,000 kg and in 50 kg bags. Bulk is cheaper but needs a covered warehouse and careful handling; big bags suit farms without their own storage. Fertilizers are hygroscopic: keep them under a roof, on pallets, away from moisture, and do not stack big bags too high — the bottom layers cake and break down.\n\nDemand is seasonal, peaking in spring and in late summer before autumn sowing. Buying off-season is usually cheaper but adds storage cost. Routes and freight for export lots are covered in our article on [fertilizer export logistics](/blog/fertilizer-export-logistics).\n\n## How to buy NPK fertilizers wholesale on the portal\n\nFind producers and distributors in the [catalog](/catalog?q=NPK+fertilizer) and compare the delivered price to your warehouse, not the ex-works price. For a seasonal volume or several grades at once, post a [tender](/rfq): suppliers bid, and a reverse auction pushes the price down. Pay through an escrow deal — the seller receives the money only after the lot is accepted and the certificate of quality is checked.\n\n[[fig:3]]",
+  "title": "How to Choose an NPK Fertilizer by Formula and Calculate the Rate",
+  "metaTitle": "NPK fertilizer formula: ratios, GOST grades and rate maths",
+  "description": "What the three numbers of an NPK formula mean, which nitroammophoska grades GOST 19691-84 sets, and how to turn a field's need into a rate with urea and potash top-ups.",
+  "keywords": [
+    "npk fertilizer",
+    "how to choose npk fertilizer",
+    "npk fertilizer ratio",
+    "nitroammophoska GOST 19691-84",
+    "npk application rate per hectare"
+  ],
+  "body": "An NPK fertilizer is chosen by its formula in three steps: take the field's need for nitrogen, phosphate and potash from the agronomist's recommendation, find a grade with a close ratio, and convert that need into a product rate. The three numbers on the bag give the mass share of N, P₂O₅ and K₂O in percent. US fertilizer grades use the same convention. A 16-16-16 and an 8-20-20 both add up to 48%, yet they feed a crop in very different proportions.\n\n## How to read an NPK fertilizer formula\n\nThe first number is the share of nitrogen, the second the share of phosphorus expressed as P₂O₅, and the third the share of potassium expressed as K₂O, all by weight. Take 100 kg of a 20-5-10 product carries 20 kg of N, 5 kg of P₂O₅ and 10 kg of K₂O. A 1:1:1 ratio suits a field that needs the three nutrients equally, while 1:1.5:1.5 shifts the supply toward phosphate and potash. The Russian standard GOST 19691-84 expresses nitrogen as total nitrogen, phosphorus as total and water-soluble phosphates, and potassium as K₂O, so its figures read the same way as a US label.\n\n## Russian NPK grades under GOST 19691-84\n\nNitroammophoska, the common Russian complex fertilizer, is made to GOST 19691-84, which covers farm use and retail trade and has only two grades. In grade A, with a 1:1:1 ratio, nitrogen, phosphates and K₂O are 17–18% each, with at least 15% water-soluble phosphates. In grade B, with a 1:1.5:1.5 ratio, nitrogen is 13–14%, phosphates and K₂O are 19–20% each, and water-soluble phosphates are at least 16%. Going above the upper limits is allowed.\n\nNo other formula appears in the standard. When a lot is offered as 15-15-15 or any other ratio, the contract should name the producer's own specification and a limit for each nutrient, because otherwise a dispute over composition has no document to rest on.\n\n[[fig:1]]\n\n## Choosing an NPK fertilizer by crop need\n\nStart from the proportion. Say the recommendation calls for 40 kg of N, 60 kg of P₂O₅ and 60 kg of K₂O per hectare. That 1:1.5:1.5 ratio matches grade B: at 19% phosphates the rate is 60 / 0.19 ≈ 316 kg of product, and at 13% nitrogen the same rate brings about 41 kg of N. Grade A would oversupply nitrogen. At 17% of each nutrient, 60 kg of K₂O needs 353 kg of product, and that rate also delivers 60 kg of N instead of 40.\n\nWhen no grade fits, pick the rate at which no nutrient goes above the need, then top up the rest with straight fertilizers. Nitrogen is usually added as urea, which under GOST 2081-2010 contains at least 46.2% N, so 30 kg of N takes about 65 kg of urea. Potassium is added as potassium chloride, at least 60% K₂O in first grade under GOST 4568-95, and its grades are described in our article on [potassium chloride fertilizer](/blog/potash-fertilizer).\n\n## Comparing offers per kilogram of nutrient\n\nA typical mistake is to compare offers by the price per tonne. A tonne of grade B carries 130–140 kg of nitrogen and 190–200 kg each of P₂O₅ and K₂O, while a tonne of grade A carries 170–180 kg of each nutrient. Compare the price of one kilogram of the nutrient that set the rate instead. We would take that figure from the actual lot, so check the quality certificate for the grade, nitrogen, total and water-soluble phosphates, K₂O, water, granule size, static strength, lot number and production date.\n\n[[fig:2]]\n\n## Granules, packing and storage of nitroammophoska\n\nFor both grades GOST 19691-84 sets water at no more than 0.8% at shipment, granules of 1–4 mm at no less than 94%, granules under 1 mm at no more than 3%, static strength of at least 3 MPa and 100% flowability. The product is packed in big bags of type MKR-1.0 holding up to 1 t gross, or in bags of up to 50 kg with a tolerance of ±1 kg, and it ships in bulk only by agreement with the buyer. It must be no warmer than 40 °C when packed.\n\nNitroammophoska is kept in closed warehouses protected from rain and groundwater, with bag stacks no higher than 10 tiers. The safety section describes it as non-toxic and non-explosive, hazard class 3 on the Russian scale, and a weak oxidizer. The guarantee runs 6 months from production, or 18 months from sale for retail packs.\n\n## Sourcing complex fertilizers on YMY\n\nThe [NPK catalog](/catalog?q=NPK) shows supplier offers with delivery to the buyer's city, and the [delivered price calculator](/tools) brings them to one basis. For a seasonal volume, a [tender](/rfq) that states the formula, a limit for each nutrient and the packing works better than single quotes. Payment goes by bank transfer under the contract with the supplier, and a letter of credit or deferred payment is agreed with that supplier.",
   "faq": [
-    {"q": "What is the difference between nitroammophoska and azofoska?", "a": "In practice they are the same thing: a compound NPK fertilizer with nitrogen in ammonium and nitrate form. The name depends on the producer, so compare the formula, the standard and the certificate of quality."},
-    {"q": "Is NPK 16-16-16 better than a bulk blend?", "a": "Compound NPK spreads nutrients evenly across the field, while a blend is cheaper and more flexible in formula. A blend makes sense when the components have matched granule size and you use precise spreaders."},
-    {"q": "What is the minimum wholesale volume for NPK fertilizers?", "a": "Wholesale usually starts from one truck of 20–25 tonnes; large wholesale from a hopper railcar (about 60–70 tonnes) and vessel lots. Larger lots lower the cost per tonne of nutrient."},
-    {"q": "How should NPK fertilizer be stored to avoid caking?", "a": "In a dry covered warehouse, on pallets, in intact packaging and without high stacks. Bulk product is kept on a clean floor and covered from moisture; stored correctly, it does not lose nutrients."}
+    {
+      "q": "What do the numbers 16-16-16 on a fertilizer bag mean?",
+      "a": "They are the mass shares of nitrogen, phosphorus as P₂O₅ and potassium as K₂O in percent. Every 100 kg of the product holds 16 kg of each, a 1:1:1 ratio."
+    },
+    {
+      "q": "How do I calculate an NPK rate per hectare?",
+      "a": "Divide the need for the limiting nutrient by its share in the product: 60 kg of P₂O₅ at 19% gives about 316 kg. Then check what that rate delivers of the other two and top up the gap with straight fertilizers."
+    },
+    {
+      "q": "Which NPK grades does GOST 19691-84 cover?",
+      "a": "Two: grade A with a 1:1:1 ratio and 17–18% of each nutrient, and grade B with a 1:1.5:1.5 ratio, 13–14% nitrogen and 19–20% each of phosphates and K₂O."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 19691-84 Nitroammophoska. Specifications",
+      "url": "https://files.stroyinf.ru/Data/128/12886.pdf"
+    },
+    {
+      "title": "Cornell University NRCCA: fertilizer grades and analyses",
+      "url": "https://nrcca.cals.cornell.edu/nutrient/CA4/CA0432.php"
+    },
+    {
+      "title": "GOST 2081-2010 Urea. Specifications",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/14/gost_2081-2010_mezhgosudarstvennyy_standart_karbamid.html"
+    },
+    {
+      "title": "GOST 4568-95 Potassium chloride. Specifications",
+      "url": "https://meganorm.ru/Data2/1/4294823/4294823808.htm"
+    }
   ],
   "figures": [
-    {"type": "facts", "title": "NPK 16-16-16: key specifications", "items": [
-      {"value": "48%", "label": "Total N + P₂O₅ + K₂O"},
-      {"value": "2–5 mm", "label": "Granules, 90% min"},
-      {"value": "≤ 0.5–1%", "label": "Moisture"},
-      {"value": "3105 20", "label": "HS code"},
-      {"value": "500–1000 kg", "label": "Big bag"}
-    ]},
-    {"type": "compare", "title": "Compound NPK vs bulk blend", "columns": ["", "Compound NPK", "Bulk blend"], "rows": [
-      {"label": "Nutrients per granule", "values": ["All three", "One each"]},
-      {"label": "Segregation", "values": ["None", "Possible"]},
-      {"label": "Evenness", "values": ["High", "Depends on blend"]},
-      {"label": "Formula", "values": ["Plant grades", "Any"]},
-      {"label": "Price", "values": ["Usually higher", "Usually lower"]}
-    ]},
-    {"type": "steps", "title": "How to buy NPK fertilizers wholesale", "steps": [
-      {"title": "Soil test", "text": "Grade for the crop and field"},
-      {"title": "Find suppliers", "text": "Catalog or a seasonal tender"},
-      {"title": "Delivered price", "text": "Compare to your warehouse"},
-      {"title": "Due diligence", "text": "Counterparty, quality certificate"},
-      {"title": "Escrow deal", "text": "Pay after the lot is accepted"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Nitroammophoska grades under GOST 19691-84",
+      "columns": [
+        "Property",
+        "Grade A",
+        "Grade B"
+      ],
+      "rows": [
+        {
+          "label": "Ratio",
+          "values": [
+            "1:1:1",
+            "1:1.5:1.5"
+          ]
+        },
+        {
+          "label": "Nitrogen, %",
+          "values": [
+            "17–18",
+            "13–14"
+          ]
+        },
+        {
+          "label": "Phosphates, %",
+          "values": [
+            "17–18",
+            "19–20"
+          ]
+        },
+        {
+          "label": "Water-soluble phosphates, min",
+          "values": [
+            "15%",
+            "16%"
+          ]
+        },
+        {
+          "label": "K₂O, %",
+          "values": [
+            "17–18",
+            "19–20"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Choosing NPK by formula",
+      "steps": [
+        {
+          "title": "Need",
+          "text": "N, P₂O₅ and K₂O per hectare from the recommendation"
+        },
+        {
+          "title": "Ratio",
+          "text": "Grade with the closest proportion"
+        },
+        {
+          "title": "Rate",
+          "text": "Limiting nutrient divided by its share"
+        },
+        {
+          "title": "Top-up",
+          "text": "Urea or potassium chloride for the gap"
+        },
+        {
+          "title": "Comparison",
+          "text": "Price per kg of the limiting nutrient"
+        }
+      ]
+    }
   ]
 }

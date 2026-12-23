@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "metaTitle 'FeSi grades FS75, FS65, FS45: GOST 1415-93 composition table' lacks main query 'ferrosilicon' and reads as a colon/keyword list; rewrite, e.g. 'Ferrosilicon grades and composition under GOST 1415-93' style (45-65 chars, different from H1). Facts checked in GOST 1415-93 and confirmed (Table 1 Si/C/S/P/Al/Mn/Cr, FS70Al1, tables 2/2a, 1.15x, gas 92%/0.8-1.6%, 4.3/4323, clause 8.1). The IMSBC Code sentence has no source; add the IMSBC schedule or phrase it without naming the code."
     },
     "es": {
       "verdict": "fail",

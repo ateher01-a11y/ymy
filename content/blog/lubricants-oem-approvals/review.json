@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Main query 'lubricant OEM approvals' (plan en_keyword, no openseo main_query) missing from metaTitle 'Checking OEM oil approvals against ACEA classes and meets claims'. Rewrite e.g. 'Lubricant OEM approvals vs ACEA classes and \"meets\" claims'. Only 3 sources; check the '2027-ACEA' file name/date against the ACEA site. Facts not re-verified in this run (failed on metaTitle first); re-check all numbers against sources at next review."
     },
     "es": {
       "verdict": "fail",
