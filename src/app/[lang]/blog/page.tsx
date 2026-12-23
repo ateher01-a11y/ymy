@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
-import { countPosts, getPosts } from "@/lib/content";
+import { blogFirstPage, countPosts, getPosts, type PostCardRow } from "@/lib/content";
 import { PostCard } from "@/components/site/post-card";
 import { EmptyNote, PageTitle } from "@/components/site/blocks";
 import { listMeta, pagedPath } from "@/lib/seo";
@@ -18,8 +18,9 @@ export default async function BlogPage({ params, searchParams }: PageProps<"/[la
     <div>
       <nav className="mb-4 text-sm text-muted"><Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {dict.content.blog}</nav>
       <PageTitle>{dict.content.blog}</PageTitle>
-      <Suspense fallback={<div className="h-96" />}>
-        <List lang={lang} dict={dict} searchParams={searchParams} />
+      {/* The first page without filters is prerendered from a cached read; a topic, news or page 2+ streams in over it. */}
+      <Suspense fallback={<List lang={lang} dict={dict} sp={{}} />}>
+        <Visitor lang={lang} dict={dict} searchParams={searchParams} />
       </Suspense>
     </div>
   );
@@ -28,12 +29,21 @@ export default async function BlogPage({ params, searchParams }: PageProps<"/[la
 const PAGE = 24;
 const TOPICS = ["oil", "industry", "trade"] as const;
 
-async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/blog">["searchParams"] }) {
-  const sp = await searchParams;
+type SP = Awaited<PageProps<"/[lang]/blog">["searchParams"]>;
+
+async function Visitor({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/blog">["searchParams"] }) {
+  return <List lang={lang} dict={dict} sp={await searchParams} live />;
+}
+
+/** `live`: the visitor's own view (filters, pages); without it, the prerendered first page, which alone carries the list markup. */
+async function List({ lang, dict, sp, live = false }: { lang: Locale; dict: Dictionary; sp: SP; live?: boolean }) {
   const kind = sp.kind === "BLOG" || sp.kind === "NEWS" ? sp.kind : undefined;
   const topic = TOPICS.find((x) => x === sp.topic);
   const page = Math.max(1, Number(sp.page) || 1);
-  const [posts, total] = await Promise.all([getPosts({ kind, topic, lang, take: PAGE, skip: (page - 1) * PAGE }), countPosts({ kind, topic, lang })]);
+  const first = !kind && !topic && page === 1;
+  const { posts, total }: { posts: PostCardRow[]; total: number } = first
+    ? await blogFirstPage(lang, PAGE)
+    : await Promise.all([getPosts({ kind, topic, lang, take: PAGE, skip: (page - 1) * PAGE }), countPosts({ kind, topic, lang })]).then(([posts, total]) => ({ posts, total }));
   const pages = Math.max(1, Math.ceil(total / PAGE));
   const c = dict.content;
   const qs = (o: { kind?: string; topic?: string; page?: number }) => {
@@ -49,8 +59,8 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
   );
   return (
     <>
-      <PageLd lang={lang} dict={dict} path={pagedPath("/blog", sp.page)} name={c.blog} type="CollectionPage" />
-      {!kind && !topic && <ListLd lang={lang} name={c.blog} items={posts.map((p) => ({ path: `/blog/${p.slug}`, name: t(p.title, lang) }))} />}
+      {(!live || !first) && <PageLd lang={lang} dict={dict} path={pagedPath("/blog", sp.page)} name={c.blog} type="CollectionPage" />}
+      {!live && <ListLd lang={lang} name={c.blog} items={posts.map((p) => ({ path: `/blog/${p.slug}`, name: t(p.title, lang) }))} />}
       <div className="mb-8 flex flex-wrap gap-2">
         {tab(qs({}), !kind && !topic, c.all)}
         {TOPICS.map((x) => tab(qs({ topic: x }), topic === x, (c.topics as Record<string, string>)[x]))}

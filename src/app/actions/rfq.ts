@@ -3,7 +3,8 @@ import { urlKey } from "@/lib/slug";
 import { entitySlug } from "@/lib/slug";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { MARKET_TAG } from "@/lib/goods";
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
@@ -105,6 +106,7 @@ export async function createRfq(_prev: RfqFormState, formData: FormData): Promis
       items: { create: d.items.map((i, n) => ({ sort: n, name: i.name, quantity: new Prisma.Decimal(i.quantity), unit: i.unit, description: i.description })) },
     },
   });
+  updateTag(MARKET_TAG); // the public list is a cached read
   redirect(`/${lang}/rfq/${urlKey(rfq)}`);
 }
 
@@ -288,5 +290,6 @@ export async function repeatRfq(fd: FormData) {
     },
   });
   revalidatePath(`/${lang}/rfq`);
+  updateTag(MARKET_TAG);
   redirect(`/${lang}/rfq/${urlKey(copy)}`);
 }

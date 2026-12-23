@@ -28,6 +28,8 @@ export const inCategory = (slug: string): Prisma.CategoryWhereInput => ({ OR: [{
 
 /** Cache tag of the catalog's cached reads (tree, counts, product lists of reference pages). */
 export const CATALOG_TAG = "catalog";
+/** Cache tag of the cached lists of lots and transport offers (/rfq, /logistics, /schedules); new ones drop it. */
+export const MARKET_TAG = "market";
 
 async function categoryRows(): Promise<GoodsCategory[]> {
   "use cache";

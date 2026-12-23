@@ -47,6 +47,18 @@ export async function getDictionary(locale: Locale): Promise<Dictionary> {
   return withFallback(en, (await dictionaries[locale]()) as Json) as Dictionary;
 }
 
+/**
+ * A localized JSON field ({ en, ru, … }) cut to the one language a page shows, for cached reads that are stored
+ * with the page; t() reads the result the same way. Other values are returned as they are.
+ */
+export function oneLang<T>(value: T, locale: string): T {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return value;
+  const v = value as Record<string, unknown>;
+  const keys = Object.keys(v);
+  if (!keys.length || !keys.every((k) => (locales as readonly string[]).includes(k))) return value;
+  return { [locale]: v[locale] ?? v[defaultLocale] ?? v[keys[0]] } as T;
+}
+
 /** Pick the text for a locale from a localized JSON field like { en, ru }. */
 export function t(value: unknown, locale: Locale): string {
   if (value && typeof value === "object") {

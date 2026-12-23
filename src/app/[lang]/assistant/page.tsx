@@ -27,8 +27,9 @@ export default async function AssistantPage({ params, searchParams }: PageProps<
         <PageTitle>✨ {a.title}</PageTitle>
         <p className="max-w-3xl text-slate-700">{a.lead}</p>
       </div>
-      <Suspense fallback={<div className="h-40 animate-pulse bg-tile-light" />}>
-        <Assistant lang={lang} dict={dict} searchParams={searchParams} />
+      {/* The empty form with its examples is prerendered; a request (?q=) and its answer stream in over it. */}
+      <Suspense fallback={<Assistant lang={lang} dict={dict} q="" />}>
+        <Visitor lang={lang} dict={dict} searchParams={searchParams} />
       </Suspense>
       <section className="border border-line bg-tile-light/50 p-5 text-sm">
         <h2 className="mb-1 text-lg text-navy">🤖 {a.agentsTitle}</h2>
@@ -40,9 +41,12 @@ export default async function AssistantPage({ params, searchParams }: PageProps<
   );
 }
 
-async function Assistant({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/assistant">["searchParams"] }) {
+async function Visitor({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/assistant">["searchParams"] }) {
   const sp = await searchParams;
-  const q = typeof sp.q === "string" ? sp.q.trim().slice(0, 1000) : "";
+  return <Assistant lang={lang} dict={dict} q={typeof sp.q === "string" ? sp.q.trim().slice(0, 1000) : ""} />;
+}
+
+function Assistant({ lang, dict, q }: { lang: Locale; dict: Dictionary; q: string }) {
   const a = dict.assistant;
   return (
     <>

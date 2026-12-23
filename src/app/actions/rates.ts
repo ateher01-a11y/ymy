@@ -1,17 +1,20 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
 import { hasLocale, type Locale } from "@/lib/i18n";
 import { DEFAULT_RATES, RATE_MODES, SCENARIO_IDS, effectiveRates, normalizeCard } from "@/lib/rates";
-import { getRateCard } from "@/lib/rate-card";
+import { RATES_TAG, getRateCard } from "@/lib/rate-card";
+import { MARKET_TAG } from "@/lib/goods";
 import { deleteTestTrips, generateTestTrips } from "@/lib/test-trips";
 
 const langOf = (fd: FormData): Locale => (hasLocale(String(fd.get("lang"))) ? (String(fd.get("lang")) as Locale) : "en");
 const back = (lang: Locale, msg: string) => {
   revalidatePath(`/${lang}`, "layout");
+  updateTag(RATES_TAG); // the reference table on /freight is a cached read
+  updateTag(MARKET_TAG); // test trips show in the cached lists of /logistics and /schedules
   redirect(`/${lang}/admin?tab=rates&done=${msg}`);
 };
 

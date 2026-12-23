@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { cacheLife, cacheTag } from "next/cache";
 import type { PostKind } from "@prisma/client";
 import { db } from "@/lib/db";
+import { oneLang, t, type Locale } from "@/lib/i18n";
 
 /** A post is out in a language when it has no language list or the list names it. */
 export const postInLang = (p: { langs?: string[] }, lang: string) => !p.langs?.length || p.langs.includes(lang);
@@ -44,11 +45,6 @@ export async function getPost(slug: string, opts: { preview?: boolean } = {}) {
   return db.post.findFirst({ where: opts.preview ? { slug, published: true } : { slug, ...live() } });
 }
 
-export async function getFaqItems() {
-  await connection();
-  return db.faqItem.findMany({ where: { active: true }, orderBy: [{ sort: "asc" }, { createdAt: "asc" }] });
-}
-
 /** Body text split into paragraphs on blank lines. */
 export function paragraphs(text: string) {
   return text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
@@ -88,6 +84,32 @@ export async function getLiveSlugs(lang?: string) {
   cacheLife("hours");
   cacheTag("posts");
   return (await db.post.findMany({ where: { AND: [live(), inLang(lang)] }, select: { slug: true } })).map((p) => p.slug);
+}
+
+/** What an article tile shows, in one language (tiles are stored with each prerendered page that lists them). */
+export type PostCardRow = Pick<PostRow, "id" | "slug" | "kind" | "cover" | "emoji" | "publishedAt" | "title" | "excerpt">;
+
+/** The blog's first page without filters (newest first) and the number of posts out in the language. */
+export async function blogFirstPage(lang: string, take: number) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("posts");
+  const where = { AND: [live(), inLang(lang)] };
+  const [rows, total] = await Promise.all([
+    db.post.findMany({ where, orderBy: { publishedAt: "desc" }, take, select: { id: true, slug: true, kind: true, cover: true, emoji: true, publishedAt: true, title: true, excerpt: true } }),
+    db.post.count({ where }),
+  ]);
+  return { total, posts: rows.map((p): PostCardRow => ({ ...p, title: oneLang(p.title, lang), excerpt: oneLang(p.excerpt, lang) })) };
+}
+
+/** Questions and answers of /faq (managed in the admin). */
+export const FAQ_TAG = "faq";
+export async function faqItems(lang: Locale) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(FAQ_TAG);
+  const rows = await db.faqItem.findMany({ where: { active: true }, orderBy: [{ sort: "asc" }, { createdAt: "asc" }], select: { question: true, answer: true } });
+  return rows.map((i) => ({ q: t(i.question, lang), a: t(i.answer, lang) }));
 }
 
 /** Slugs of the blog posts that are out now (to drop links to articles that are still scheduled). */

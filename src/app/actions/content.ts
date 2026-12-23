@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { z } from "zod";
 import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
@@ -9,7 +9,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { requireAdmin } from "@/lib/admin";
 import { hasLocale, type Locale } from "@/lib/i18n";
 import { countryCodes } from "@/lib/countries";
-import { slugify } from "@/lib/content";
+import { FAQ_TAG, slugify } from "@/lib/content";
 import { notifyInquiry } from "@/lib/support";
 
 const langOf = (fd: FormData): Locale => (hasLocale(String(fd.get("lang"))) ? (String(fd.get("lang")) as Locale) : "en");
@@ -88,6 +88,7 @@ export async function savePost(fd: FormData) {
   };
   const post = prev ? await db.post.update({ where: { id: prev.id }, data }) : await db.post.create({ data: { ...data, authorId: admin.id } });
   revalidatePath(`/${lang}/blog`);
+  updateTag("posts"); // the blog's list and articles are cached reads
   redirect(`/${lang}/admin/posts/${post.id}?saved=1`);
 }
 
@@ -103,6 +104,7 @@ export async function saveFaqItem(fd: FormData) {
   const data = { question: withLang(prev?.question, lang, q.data), answer: withLang(prev?.answer, lang, a.data), sort };
   if (prev) await db.faqItem.update({ where: { id: prev.id }, data });
   else await db.faqItem.create({ data });
+  updateTag(FAQ_TAG); // /faq shows the items from a cached read
   redirect(`/${lang}/admin?tab=faq&saved=1`);
 }
 
@@ -110,6 +112,7 @@ export async function toggleFaqItem(fd: FormData) {
   const lang = langOf(fd);
   await requireAdmin(lang);
   await db.faqItem.update({ where: { id: String(fd.get("id")) }, data: { active: fd.get("active") === "1" } });
+  updateTag(FAQ_TAG);
   redirect(`/${lang}/admin?tab=faq`);
 }
 

@@ -4,12 +4,11 @@ import { SupplierLanding } from "@/components/site/supplier-landing";
 import { InquiryForm } from "@/components/inquiry-form";
 import { Suspense } from "react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
-import { commissionRate } from "@/lib/settings";
-import { connection } from "next/server";
+import { publicCommissionRate } from "@/lib/settings";
 import { PageTitle } from "@/components/site/blocks";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { getContacts, telegramLink, whatsappLink } from "@/lib/support";
+import { publicContacts, telegramLink, whatsappLink } from "@/lib/support";
 import { PageLd } from "@/components/site/page-ld";
 import { JsonLd } from "@/components/site/json-ld";
 import { contactsLd } from "@/lib/structured-data";
@@ -31,15 +30,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/info/[slug
   return pageMeta({ lang, path: `/info/${slug}`, title: page.title, description: body });
 }
 
-export default function InfoPage({ params }: PageProps<"/[lang]/info/[slug]">) {
-  return (
-    <Suspense fallback={<div className="h-80" />}>
-      <Info params={params} />
-    </Suspense>
-  );
+export async function generateStaticParams() {
+  return slugs.filter((slug) => slug !== "blog").map((slug) => ({ slug }));
 }
 
-async function Info({ params }: { params: PageProps<"/[lang]/info/[slug]">["params"] }) {
+/*
+ * Rendered outside any <Suspense> from the dictionary and cached settings (fee rate, contacts, requisites), so the
+ * text is in <main> of the first HTML response. Only the contact form, which knows the visitor, streams later.
+ */
+export default async function InfoPage({ params }: PageProps<"/[lang]/info/[slug]">) {
   const { lang, slug } = await params;
   if (!hasLocale(lang) || !(slugs as readonly string[]).includes(slug)) notFound();
   const dict = await getDictionary(lang);
@@ -53,7 +52,7 @@ async function Info({ params }: { params: PageProps<"/[lang]/info/[slug]">["para
       <nav className="mb-4 text-sm text-muted"><Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {page.title}</nav>
       <PageTitle>{page.title}</PageTitle>
       <div className="space-y-4 text-[17px] leading-7 text-slate-700">
-        {slug === "requisites" ? <Suspense fallback={null}><Requisites body={page.body} /></Suspense> : page.body.map((p) => <p key={p}>{p}</p>)}
+        {slug === "requisites" ? <Requisites body={page.body} /> : page.body.map((p) => <p key={p}>{p}</p>)}
       </div>
       {slug === "legal" && (
         <section className="mt-6" data-testid="legal-list">
@@ -65,7 +64,7 @@ async function Info({ params }: { params: PageProps<"/[lang]/info/[slug]">["para
         </section>
       )}
       {slug === "contacts" && (
-        <Suspense fallback={null}><ContactList t={dict.content.admin.chats} /></Suspense>
+        <ContactList t={dict.content.admin.chats} />
       )}
       {slug === "contacts" && (
         <section className="mt-10 border border-line bg-tile-light/50 p-6">
@@ -82,8 +81,7 @@ async function Info({ params }: { params: PageProps<"/[lang]/info/[slug]">["para
 /** A platform document (draft until reviewed by a lawyer); the fee rate comes from the operator's setting. */
 async function LegalDoc({ lang, dict, id }: { lang: Locale; dict: Dictionary; id: "terms" | "privacy" }) {
   const doc = dict.legal.docs[id];
-  await connection(); // the fee rate is the operator's live setting
-  const rate = String(await commissionRate());
+  const rate = String(await publicCommissionRate()); // the operator's setting, cached until it is saved again
   return (
     <article className="max-w-3xl" data-testid={`legal-${id}`}>
       <PageLd lang={lang} dict={dict} path={`/info/${id}`} name={doc.title} description={doc.intro} parents={[{ path: "/info/legal", name: dict.pages.legal.title }]} />
@@ -103,16 +101,14 @@ async function LegalDoc({ lang, dict, id }: { lang: Locale; dict: Dictionary; id
 
 /** Operator's legal details from Admin → Chats; the placeholder text until they are filled in. */
 async function Requisites({ body }: { body: string[] }) {
-  await connection();
-  const lines = ((await getContacts()).requisites ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
+  const lines = ((await publicContacts()).requisites ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
   if (!lines.length) return <>{body.map((p) => <p key={p}>{p}</p>)}</>;
   return <div data-testid="requisites">{lines.map((x, i) => <p key={i} className="mb-1">{x}</p>)}</div>;
 }
 
-/** Operator's contacts from Admin → Chats (live setting). */
+/** Operator's contacts from Admin → Chats (cached until they are saved again). */
 async function ContactList({ t }: { t: Dictionary["content"]["admin"]["chats"] }) {
-  await connection();
-  const c = await getContacts();
+  const c = await publicContacts();
   const rows: [string, string, string | undefined][] = [
     [t.phone, c.phone ?? "", c.phone ? `tel:${c.phone.replace(/[^\d+]/g, "")}` : undefined],
     [t.email, c.email ?? "", c.email ? `mailto:${c.email}` : undefined],

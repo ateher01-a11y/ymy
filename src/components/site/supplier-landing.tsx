@@ -1,10 +1,11 @@
 import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { db } from "@/lib/db";
-import { getPosts } from "@/lib/content";
-import { getSuppliers } from "@/lib/queries";
-import { formOptions } from "@/lib/seller";
+import { Suspense } from "react";
+import { blogFirstPage } from "@/lib/content";
+import { landingFigures } from "@/lib/queries";
+import { countryCodes } from "@/lib/countries";
+import { countryName } from "@/lib/money";
 import { InquiryForm } from "@/components/inquiry-form";
 import { NameTile } from "@/components/site/blocks";
 import { Coverage } from "@/components/site/coverage";
@@ -13,18 +14,14 @@ import { Zagolovok } from "@/components/site/product-tile";
 
 const ICONS = ["🤝", "📣", "💳", "🎧", "📊", "🔄"];
 
-/** "Стать поставщиком" page of the old ymy.ru (how.php), with live figures instead of fixed ones. */
+/**
+ * "Стать поставщиком" page of the old ymy.ru (how.php), with live figures instead of fixed ones. The figures,
+ * suppliers and articles are cached reads (hourly), so the page is prerendered whole; only the form streams later.
+ */
 export async function SupplierLanding({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const h = dict.content.how;
-  const [companies, products, countries, lots, suppliers, posts, { countries: countryOpts }] = await Promise.all([
-    db.company.count({ where: { blocked: false } }),
-    db.product.count({ where: { published: true } }),
-    db.company.findMany({ where: { blocked: false }, distinct: ["country"], select: { country: true } }),
-    db.rfq.count({ where: { status: "OPEN", closesAt: { gt: new Date() } } }),
-    getSuppliers({ take: 12 }),
-    getPosts({ take: 3, lang }),
-    formOptions(lang),
-  ]);
+  const [{ companies, products, countries, lots, suppliers }, { posts }] = await Promise.all([landingFigures(), blogFirstPage(lang, 3)]);
+  const countryOpts = countryCodes.map((code) => ({ code, name: countryName(code, lang) })).sort((a, b) => a.name.localeCompare(b.name, lang));
   return (
     <div className="space-y-16">
       <nav className="text-sm text-muted"><Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {dict.pages.how.title}</nav>
@@ -36,7 +33,7 @@ export async function SupplierLanding({ lang, dict }: { lang: Locale; dict: Dict
           <Link href={`/${lang}/register`} className="border border-brand bg-white px-8 py-3 text-lg text-brand hover:bg-brand hover:text-white">{dict.site.register}</Link>
         </div>
         <dl className="mt-10 flex flex-wrap gap-10" data-testid="how-stats">
-          {([[companies, h.stats.companies], [products, h.stats.products], [countries.length, h.stats.countries], [lots, h.stats.lots]] as const).map(([n, label]) => (
+          {([[companies, h.stats.companies], [products, h.stats.products], [countries, h.stats.countries], [lots, h.stats.lots]] as const).map(([n, label]) => (
             <div key={label}><dt className="text-[34px] font-bold text-brand">{n.toLocaleString(lang)}</dt><dd className="text-sm text-muted">{label}</dd></div>
           ))}
         </dl>
@@ -89,7 +86,7 @@ export async function SupplierLanding({ lang, dict }: { lang: Locale; dict: Dict
 
       <section>
         <Zagolovok title={dict.site.coverage} />
-        <Coverage lang={lang} dict={dict} />
+        <Coverage lang={lang} dict={dict} cached />
       </section>
 
       {suppliers.length > 0 && (
@@ -111,7 +108,7 @@ export async function SupplierLanding({ lang, dict }: { lang: Locale; dict: Dict
       <section id="apply" className="scroll-mt-4 border border-navy bg-white p-8">
         <h2 className="text-[28px] text-black">{h.apply}</h2>
         <p className="mb-6 mt-2 text-slate-600">{h.applyText}</p>
-        <InquiryForm kind="SUPPLIER" lang={lang} t={dict.content.form} countries={countryOpts} />
+        <Suspense fallback={<div className="h-80" />}><InquiryForm kind="SUPPLIER" lang={lang} t={dict.content.form} countries={countryOpts} /></Suspense>
       </section>
     </div>
   );

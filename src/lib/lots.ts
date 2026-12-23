@@ -1,12 +1,15 @@
 import "server-only";
 import { connection } from "next/server";
 import type { Prisma } from "@prisma/client";
-import { db } from "@/lib/db";
+import { cacheLife, cacheTag } from "next/cache";
+import { db, plain } from "@/lib/db";
+import { defaultFx } from "@/lib/fx-server";
+import { oneLang, type Locale } from "@/lib/i18n";
 import { getCurrentUser } from "@/lib/auth";
 import { ownerKey } from "@/lib/cart";
 import { landed } from "@/lib/tender";
 import type { Rates } from "@/lib/money";
-import { inCategory } from "@/lib/goods";
+import { CATALOG_TAG, MARKET_TAG, inCategory } from "@/lib/goods";
 
 export const LOT_TABS = ["all", "hot", "mine", "fav", "one", "archive"] as const;
 export type LotTab = (typeof LOT_TABS)[number];
@@ -54,10 +57,14 @@ export async function getLotFavoriteIds(): Promise<Set<string>> {
 /** Lots for the auction table: tabs, category, search, customer country, start-price range and column sort. */
 export async function getLots(f: LotFilter, rates: Rates) {
   await connection();
-  const now = new Date();
   const user = await getCurrentUser();
   const companyId = user?.memberships[0]?.companyId;
   const favs = f.tab === "fav" ? [...(await getLotFavoriteIds())] : [];
+  return findLots(f, rates, companyId, favs);
+}
+
+async function findLots(f: LotFilter, rates: Rates, companyId: string | undefined, favs: string[]) {
+  const now = new Date();
   const open: Prisma.RfqWhereInput = { status: "OPEN", closesAt: { gt: now } };
   const where: Prisma.RfqWhereInput = {
     buyer: { blocked: false },
@@ -103,6 +110,37 @@ export async function getLots(f: LotFilter, rates: Rates) {
   return f.take ? lots.slice(0, f.take) : lots;
 }
 export type LotRow = Awaited<ReturnType<typeof getLots>>[number];
+
+/** What the lot table shows of a lot (the full rows of getLots fit it). */
+export type LotTableRow = Omit<LotRow, "r"> & {
+  r: Pick<LotRow["r"], "id" | "slug" | "hot" | "title" | "format" | "oneOff" | "destCountry" | "destination" | "targetPrice" | "currency" | "unit" | "createdAt">
+    & { category: { name: Prisma.JsonValue } | null; buyer: { id: string; slug: string | null; name: string }; _count: { bids: number } };
+};
+
+/**
+ * The auction's default view (all open lots, no filters, no visitor) from the data cache, in one language: the
+ * lots, the sections and the customers' countries for the filters. Prerendered so the lots are in the first HTML
+ * response; refreshed hourly, on a new lot and with the demo switch. Days left are counted at the time of the read.
+ */
+export async function defaultLots(lang: Locale) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG, MARKET_TAG);
+  const { rates } = await defaultFx(lang);
+  const [lots, countries] = await Promise.all([
+    findLots({ tab: "all" }, rates, undefined, []),
+    db.rfq.findMany({ where: { status: "OPEN" }, distinct: ["destCountry"], select: { destCountry: true } }),
+  ]);
+  const rows: LotTableRow[] = lots.map(({ r, ...x }) => ({
+    ...x,
+    r: {
+      id: r.id, slug: r.slug, hot: r.hot, title: r.title, format: r.format, oneOff: r.oneOff, destCountry: r.destCountry, destination: r.destination,
+      targetPrice: r.targetPrice, currency: r.currency, unit: r.unit, createdAt: r.createdAt,
+      category: r.category && { name: oneLang(r.category.name, lang) }, buyer: { id: r.buyer.id, slug: r.buyer.slug, name: r.buyer.name }, _count: { bids: r._count.bids },
+    },
+  }));
+  return { lots: plain(rows), countries: countries.map((c) => c.destCountry) };
+}
 
 /** Counts for the "my lots" and "favorite lots" tabs. */
 export async function getLotCounts() {

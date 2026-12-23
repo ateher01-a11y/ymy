@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import { db } from "@/lib/db";
 import { hasLocale } from "@/lib/i18n";
-import { setSetting } from "@/lib/settings";
+import { SETTINGS_TAG, setSetting } from "@/lib/settings";
+import { updateTag } from "next/cache";
 import { BOT_MODELS, connectTelegram, operatorReply, type BotLimits } from "@/lib/support";
 
 const langOf = (fd: FormData) => (hasLocale(String(fd.get("lang"))) ? String(fd.get("lang")) : "en");
@@ -16,6 +17,7 @@ export async function saveContacts(fd: FormData) {
   await requireAdmin(lang);
   const v = { phone: s(fd, "phone", 40), email: s(fd, "email"), telegram: s(fd, "telegram"), whatsapp: s(fd, "whatsapp", 40), hours: s(fd, "hours"), requisites: s(fd, "requisites", 2000) };
   await setSetting("contacts", JSON.stringify(Object.fromEntries(Object.entries(v).filter(([, x]) => x))));
+  updateTag(SETTINGS_TAG); // the Contacts page reads them from a cached read
   redirect(`/${lang}/admin?tab=chats&done=1`);
 }
 

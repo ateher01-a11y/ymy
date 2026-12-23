@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatNumber } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
-import { commissionRate, getSetting } from "@/lib/settings";
+import { publicCommissionRate, publicSetting } from "@/lib/settings";
 import { PageLd } from "@/components/site/page-ld";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/pricing">): Promise<Metadata> {
@@ -29,9 +29,7 @@ export default async function PricingPage({ params }: PageProps<"/[lang]/pricing
         <h1 className="text-3xl font-bold text-navy">{t.title}</h1>
         <p className="mx-auto mt-2 max-w-3xl text-slate-600">{t.intro}</p>
       </div>
-      <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
-        <Plans lang={lang} dict={dict} />
-      </Suspense>
+      <Plans lang={lang} dict={dict} />
     </div>
   );
 }
@@ -39,14 +37,18 @@ export default async function PricingPage({ params }: PageProps<"/[lang]/pricing
 /** Plan ids per audience; feature lists come from the dictionary under the same ids. */
 const AUDIENCES = { seller: ["start", "pro", "enterprise"], carrier: ["start", "pro"], buyer: ["free", "corporate"] } as const;
 
+async function planPrices(): Promise<Record<string, string>> {
+  const raw = await publicSetting("planPrices");
+  try { return raw ? JSON.parse(raw) : {}; } catch { return {}; }
+}
+const free = (k: string) => ["seller.start", "carrier.start", "buyer.free"].includes(k);
+
+/** From the dictionary and cached settings (fee rate, plan prices), outside <Suspense>: the plans are in the first HTML response. */
 async function Plans({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.bx.pricing;
-  const [rate, raw, user] = await Promise.all([commissionRate(), getSetting("planPrices"), getCurrentUser()]);
-  let prices: Record<string, string> = {};
-  try { prices = raw ? JSON.parse(raw) : {}; } catch { prices = {}; }
+  const [rate, prices] = await Promise.all([publicCommissionRate(), planPrices()]);
   const pct = `${formatNumber(rate, lang)}%`;
   const fill = (s: string) => s.replace("{rate}", pct);
-  const free = (k: string) => ["seller.start", "carrier.start", "buyer.free"].includes(k);
   return (
     <>
       {(Object.keys(AUDIENCES) as (keyof typeof AUDIENCES)[]).map((aud) => (
@@ -73,6 +75,17 @@ async function Plans({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <h2 className="mb-2 font-semibold">{t.faqTitle}</h2>
         <dl className="space-y-2">{t.faq.map((q) => <div key={q[0]}><dt className="font-medium">{q[0]}</dt><dd className="text-slate-700">{fill(q[1])}</dd></div>)}</dl>
       </section>
+      <Suspense fallback={null}><AdminPrices lang={lang} dict={dict} prices={prices} /></Suspense>
+    </>
+  );
+}
+
+/** Platform admins edit the prices right on the page. */
+async function AdminPrices({ lang, dict, prices }: { lang: Locale; dict: Dictionary; prices: Record<string, string> }) {
+  const t = dict.bx.pricing;
+  const user = await getCurrentUser();
+  return (
+    <>
       {user?.isAdmin && (
         <form action={savePlanPrices} className="border border-dashed border-slate-400 p-4 text-sm" data-testid="plan-prices-admin">
           <input type="hidden" name="lang" value={lang} />

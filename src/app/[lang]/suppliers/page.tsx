@@ -3,14 +3,12 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import Link from "next/link";
-import { getSuppliers } from "@/lib/queries";
+import { getSuppliers, supplierList, unclaimedProducers } from "@/lib/queries";
 import { EmptyNote, PageTitle, flag } from "@/components/site/blocks";
 import { VerifiedBadge } from "@/components/cards";
 import { countryName } from "@/lib/money";
 import { t } from "@/lib/i18n";
 import { sectionMeta } from "@/lib/seo";
-import { db } from "@/lib/db";
-import { connection } from "next/server";
 import { formatNumber } from "@/lib/money";
 import { ListLd, PageLd } from "@/components/site/page-ld";
 
@@ -24,20 +22,31 @@ export default async function Suppliers({ params, searchParams }: PageProps<"/[l
     <div>
       <PageLd lang={lang} dict={dict} path="/suppliers" name={dict.site.suppliersTitle} type="CollectionPage" />
       <PageTitle>{dict.site.suppliersTitle}</PageTitle>
-      <Suspense fallback={null}><ProducersLink lang={lang} dict={dict} /></Suspense>
-      <Suspense fallback={<div className="h-40" />}><List lang={lang} dict={dict} searchParams={searchParams} /></Suspense>
+      <ProducersLink lang={lang} dict={dict} />
+      {/* The list without a search is prerendered; a search (?q=) streams in over it. */}
+      <Suspense fallback={<List lang={lang} dict={dict} />}><Search lang={lang} dict={dict} searchParams={searchParams} /></Suspense>
     </div>
   );
 }
 
-async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+async function Search({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
-  const q = typeof sp.q === "string" ? sp.q : undefined;
-  const list = await getSuppliers({ q });
+  const q = typeof sp.q === "string" && sp.q.trim() ? sp.q : undefined;
+  return <List lang={lang} dict={dict} q={q} live />;
+}
+
+type Supplier = Awaited<ReturnType<typeof supplierList>>[number];
+
+/**
+ * `live`: the visitor's list (fresh, every supplier, their search); without it, the cached first suppliers, which are
+ * prerendered and alone carry the list markup, so a crawler gets it once.
+ */
+async function List({ lang, dict, q, live = false }: { lang: Locale; dict: Dictionary; q?: string; live?: boolean }) {
+  const list: Supplier[] = live ? await getSuppliers({ q }) : await supplierList(lang);
   if (!list.length) return <EmptyNote dict={dict} invite={lang} />;
   return (
     <div className="divide-y divide-line border-y border-line">
-      {!q && <ListLd lang={lang} name={dict.site.suppliersTitle} items={list.map((c) => ({ path: `/companies/${urlKey(c)}`, name: c.name }))} />}
+      {!live && <ListLd lang={lang} name={dict.site.suppliersTitle} items={list.map((c) => ({ path: `/companies/${urlKey(c)}`, name: c.name }))} />}
       {list.map((c) => (
         <Link key={c.id} href={`/${lang}/companies/${urlKey(c)}`} className="flex flex-wrap items-center gap-6 px-2 py-5 hover:bg-tile-light">
           <div className="flex h-16 w-28 shrink-0 items-center justify-center border border-line bg-white p-2 text-center text-sm font-bold text-navy">
@@ -64,8 +73,7 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
 
 /** The directory of manufacturers that have not joined yet: a way to find a producer and send it a request. */
 async function ProducersLink({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  await connection();
-  const n = await db.producer.count({ where: { hidden: false, companyId: null } });
+  const n = await unclaimedProducers();
   if (!n) return null;
   return (
     <Link href={`/${lang}/producers`} className="mb-6 flex flex-wrap items-center justify-between gap-3 border border-line bg-tile-light px-5 py-4 hover:border-brand" data-testid="producers-link">

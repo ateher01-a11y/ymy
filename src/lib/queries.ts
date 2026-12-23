@@ -7,8 +7,9 @@ import { db, plain } from "@/lib/db";
 import { openTrips } from "@/lib/trips";
 import type { Rates } from "@/lib/money";
 import { queryTerms } from "@/lib/search-terms";
-import { CATALOG_TAG, goodsTree, inCategory, productCounts } from "@/lib/goods";
+import { CATALOG_TAG, MARKET_TAG, goodsTree, inCategory, productCounts } from "@/lib/goods";
 import { cacheLife, cacheTag } from "next/cache";
+import { oneLang } from "@/lib/i18n";
 
 // All reads here are fresh per request (marketplace data changes constantly).
 // Callers render them inside <Suspense>.
@@ -98,6 +99,110 @@ export async function catalogFilterLists() {
   return { origins: origins.map((r) => r.originCountry), suppliers };
 }
 
+/*
+ * Cached reads for the default (no-filter) views of the public sections (hits, new goods, promotions, suppliers,
+ * brands, transport offers). They are prerendered, so the lists are in <main> of the first HTML response; the
+ * visitor's own view (favourites, filters) streams in over them. Each entry is stored with every page that reads
+ * it, so they hold one language and only what the lists show. Refreshed hourly and when a product is saved or
+ * the demo switch flips (tag "catalog").
+ */
+
+type TileRow = Awaited<ReturnType<typeof findHits>>[number];
+/**
+ * A product tile's row in one language, without what a tile doesn't show: of the company only its link, name and
+ * mark, of the category its name and icon. Only for ProductTile.
+ */
+function tileRow(p: TileRow, lang: string): TileRow {
+  const { id, slug, name, verified, country, type, logoUrl } = p.company;
+  return plain({
+    ...p, oldSlugs: [], name: oneLang(p.name, lang), description: null, attributes: null,
+    company: { id, slug, name, verified, country, type, logoUrl } as TileRow["company"],
+    category: { id: p.category.id, slug: p.category.slug, icon: p.category.icon, name: oneLang(p.category.name, lang) } as TileRow["category"],
+  });
+}
+
+/** Tiles of /hits, /novelties or /promos in one language; `at` is the time promotions were judged at. */
+export async function sectionTiles(kind: "hits" | "new" | "promos", lang: string, take = 40) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  const rows = kind === "hits" ? await findHits(take) : kind === "new" ? await findProducts({ take }) : await findPromos(take);
+  return { at: new Date(), products: rows.map((p) => tileRow(p, lang)) };
+}
+
+/** The first suppliers of the list without a search, in one language (the prerendered list; visitors get all). */
+export async function supplierList(lang: string, take = 100) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  const rows = await findSuppliers({ take });
+  return rows.map((c) => ({
+    id: c.id, slug: c.slug, name: c.name, logoUrl: c.logoUrl, verified: c.verified, country: c.country, city: c.city, type: c.type,
+    description: oneLang(c.description, lang), _count: c._count,
+  }));
+}
+
+/** Figures and the first suppliers of the "become a supplier" page (/info/how). */
+export async function landingFigures() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  const [companies, products, countries, lots, suppliers] = await Promise.all([
+    db.company.count({ where: { blocked: false } }),
+    db.product.count({ where: { published: true } }),
+    db.company.findMany({ where: { blocked: false }, distinct: ["country"], select: { country: true } }),
+    db.rfq.count({ where: { status: "OPEN", closesAt: { gt: new Date() } } }),
+    findSuppliers({ take: 12 }),
+  ]);
+  return {
+    companies, products, countries: countries.length, lots,
+    suppliers: suppliers.map((c) => ({ id: c.id, slug: c.slug, name: c.name, logoUrl: c.logoUrl, country: c.country, _count: c._count })),
+  };
+}
+
+/** Departures of the coming weeks, soonest first (/schedules); `filter` narrows them by countries and mode. */
+export function findDepartures(f: { from?: string; to?: string; mode?: TransportMode; weeks: number }, now = new Date()) {
+  return db.logisticsOffer.findMany({
+    where: { ...openTrips(now), departsAt: { gte: now, lte: new Date(now.getTime() + f.weeks * 7 * 86400_000) }, ...(f.from ? { originCountry: f.from } : {}), ...(f.to ? { destCountry: f.to } : {}), ...(f.mode ? { mode: f.mode } : {}), carrier: { blocked: false } },
+    include: { carrier: { select: { id: true, name: true, verified: true } } },
+    orderBy: { departsAt: "asc" },
+    take: 300,
+  });
+}
+
+/** The schedule without filters (the next `weeks` weeks) with the countries for the filter's lists. */
+export async function departuresDefault(weeks: number) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG, MARKET_TAG);
+  const [countries, trips] = await Promise.all([findRouteCountries(), findDepartures({ weeks })]);
+  return { countries, trips: plain(trips) };
+}
+
+/** Manufacturers of the directory that have not joined yet. */
+export async function unclaimedProducers() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  return db.producer.count({ where: { hidden: false, companyId: null } });
+}
+
+export async function brandList() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  return findBrands();
+}
+
+/** Open transport offers without filters, with the countries for the filter's lists. */
+export async function logisticsDefault() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG, MARKET_TAG);
+  const [offers, countries] = await Promise.all([findLogisticsOffers({}), findRouteCountries()]);
+  return { countries, offers: plain(offers.map(({ carrier, ...o }) => ({ ...o, carrier: { id: carrier.id, slug: carrier.slug, name: carrier.name, verified: carrier.verified } }))) };
+}
+
 export async function getProductBySlug(slug: string) {
   await connection();
   return db.product.findUnique({
@@ -137,6 +242,10 @@ export type LogisticsFilter = { hotOnly?: boolean; take?: number; mode?: string;
 
 export async function getLogisticsOffers(opts: LogisticsFilter = {}) {
   await connection();
+  return findLogisticsOffers(opts);
+}
+
+function findLogisticsOffers(opts: LogisticsFilter) {
   // A city in any language and case form ("Стамбул", "istanbul") matches trips from or to it; other text is matched as written.
   const q = opts.q?.trim();
   const city = resolveCity(q);
@@ -159,6 +268,10 @@ export async function getLogisticsOffers(opts: LogisticsFilter = {}) {
 
 export async function getRouteCountries() {
   await connection();
+  return findRouteCountries();
+}
+
+async function findRouteCountries() {
   const rows = await db.logisticsOffer.findMany({ where: openTrips(), select: { originCountry: true, destCountry: true } });
   return {
     from: [...new Set(rows.map((r) => r.originCountry))],
@@ -179,6 +292,10 @@ export async function getStats() {
 /** Selling companies (manufacturers, suppliers, platforms) with their product counts. */
 export async function getSuppliers(opts: { q?: string; take?: number } = {}) {
   await connection();
+  return findSuppliers(opts);
+}
+
+function findSuppliers(opts: { q?: string; take?: number }) {
   return db.company.findMany({
     where: {
       type: { in: ["MANUFACTURER", "SUPPLIER", "PLATFORM"] },
@@ -194,6 +311,10 @@ export async function getSuppliers(opts: { q?: string; take?: number } = {}) {
 /** Brands: the product's own brand, or the manufacturer's name for its own goods. */
 export async function getBrands() {
   await connection();
+  return findBrands();
+}
+
+async function findBrands() {
   const rows = await db.product.findMany({
     where: { published: true, company: { blocked: false } },
     select: { brand: true, company: { select: { name: true, type: true, logoUrl: true } } },
@@ -232,6 +353,10 @@ export async function getProductsByBrand(brand: string) {
 /** Best sellers: products with the most bids and deals behind them, newest first as a tie-break. */
 export async function getHits(take = 12) {
   await connection();
+  return findHits(take);
+}
+
+function findHits(take: number) {
   return db.product.findMany({
     where: { published: true, company: { blocked: false } },
     include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } },
@@ -242,6 +367,18 @@ export async function getHits(take = 12) {
 
 export async function getCoverage() {
   await connection();
+  return findCoverage();
+}
+
+/** The same from the data cache (hourly, tag "catalog"), for prerendered pages. */
+export async function cachedCoverage() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  return findCoverage();
+}
+
+async function findCoverage() {
   const [origins, routes, companies] = await Promise.all([
     db.product.findMany({ where: { published: true }, select: { originCountry: true }, distinct: ["originCountry"] }),
     db.logisticsOffer.findMany({ where: openTrips(), select: { originCountry: true, destCountry: true } }),
@@ -256,6 +393,10 @@ export async function getCoverage() {
 /** Products with a running promotion, biggest discount first. */
 export async function getPromos(take?: number) {
   await connection();
+  return findPromos(take);
+}
+
+function findPromos(take?: number) {
   return db.product.findMany({
     where: {
       published: true,

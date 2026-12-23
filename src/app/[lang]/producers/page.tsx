@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { cacheLife, cacheTag } from "next/cache";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { Prisma } from "@prisma/client";
@@ -13,6 +14,34 @@ import { pageMeta } from "@/lib/seo";
 import { ListLd, PageLd } from "@/components/site/page-ld";
 
 const PER_PAGE = 60;
+type ProducerFilter = { q: string; country: string; industry: string; page: number };
+
+async function findProducers({ q, country, industry, page }: ProducerFilter) {
+  const visible: Prisma.ProducerWhereInput = { hidden: false, companyId: null };
+  const where: Prisma.ProducerWhereInput = {
+    ...visible,
+    ...(country ? { country } : {}),
+    ...(industry ? { industries: { has: industry } } : {}),
+    ...(q ? { OR: [{ name: { contains: q, mode: "insensitive" } }, { nativeName: { contains: q, mode: "insensitive" } }, { domain: { contains: q.toLowerCase() } }] } : {}),
+  };
+  const [total, list, countries, inds] = await Promise.all([
+    db.producer.count({ where }),
+    db.producer.findMany({ where, orderBy: [{ heavy: "desc" }, { name: "asc" }], skip: (page - 1) * PER_PAGE, take: PER_PAGE, select: { slug: true, name: true, country: true, city: true, industries: true } }),
+    db.producer.groupBy({ by: ["country"], where: { ...visible, ...(industry ? { industries: { has: industry } } : {}) }, _count: true }),
+    country
+      ? db.$queryRaw<{ k: string; n: bigint }[]>`SELECT unnest(industries) AS k, count(*) AS n FROM "Producer" WHERE NOT hidden AND "companyId" IS NULL AND country = ${country} GROUP BY 1`
+      : db.$queryRaw<{ k: string; n: bigint }[]>`SELECT unnest(industries) AS k, count(*) AS n FROM "Producer" WHERE NOT hidden AND "companyId" IS NULL GROUP BY 1`,
+  ]);
+  return { total, list, countries: countries.map((c) => ({ country: c.country, n: c._count })), inds: inds.map((r): [string, number] => [r.k, Number(r.n)]) };
+}
+
+/** The directory's first page without filters, cached hourly (the producers are refreshed by an import, not by visitors). */
+async function producersDefault() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("producers");
+  return findProducers({ q: "", country: "", industry: "", page: 1 });
+}
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
 
 /**
@@ -42,51 +71,45 @@ export default async function ProducersPage({ params, searchParams }: PageProps<
   const dict = await getDictionary(lang);
   return (
     <div>
-      <Suspense fallback={null}><DirectoryLd lang={lang} dict={dict} searchParams={searchParams} /></Suspense>
       <PageTitle>{dict.producers.title}</PageTitle>
       <p className="-mt-4 mb-6 max-w-3xl text-muted">{dict.producers.intro}</p>
-      <Suspense fallback={<div className="h-96 animate-pulse bg-slate-100" />}>
-        <Directory lang={lang} dict={dict} searchParams={searchParams} />
+      {/* The whole directory's first page is prerendered from a cached read; a country, an industry, a search or page 2+ streams in over it. */}
+      <Suspense fallback={<><DirectoryLd lang={lang} dict={dict} country="" /><Directory lang={lang} dict={dict} sp={{}} /></>}>
+        <Visitor lang={lang} dict={dict} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
+type SP = Awaited<PageProps<"/[lang]/producers">["searchParams"]>;
+
+async function Visitor({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/producers">["searchParams"] }) {
+  const sp = await searchParams;
+  const country = one(sp.country)?.toUpperCase() ?? "";
+  // The directory's own markup goes with the prerendered view; a country's list has its own.
+  return <>{/^[A-Z]{2}$/.test(country) && <DirectoryLd lang={lang} dict={dict} country={country} />}<Directory lang={lang} dict={dict} sp={sp} live /></>;
+}
+
 /** The page and its breadcrumbs: the directory, or one country's list (it has its own canonical URL). */
-async function DirectoryLd({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/producers">["searchParams"] }) {
+function DirectoryLd({ lang, dict, country }: { lang: Locale; dict: Dictionary; country: string }) {
   const t = dict.producers;
-  const country = one((await searchParams).country)?.toUpperCase() ?? "";
   if (!/^[A-Z]{2}$/.test(country)) return <PageLd lang={lang} dict={dict} path="/producers" name={t.title} description={t.intro} type="CollectionPage" />;
   const cn = countryName(country, lang);
   return <PageLd lang={lang} dict={dict} path={`/producers?country=${country.toLowerCase()}`} name={cn} description={t.seoCountryDescription.replace("{country}", cn)} type="CollectionPage" parents={[{ path: "/producers", name: t.title }]} />;
 }
 
-async function Directory({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/producers">["searchParams"] }) {
-  await connection();
+/** `live`: the visitor's view (fresh reads with their filters); without it, the cached first page of the whole directory. */
+async function Directory({ lang, dict, sp, live = false }: { lang: Locale; dict: Dictionary; sp: SP; live?: boolean }) {
   const t = dict.producers;
-  const sp = await searchParams;
   const q = one(sp.q)?.trim().slice(0, 100) ?? "";
   const country = (one(sp.country) ?? "").toUpperCase().slice(0, 2);
   const industry = INDUSTRY.has(one(sp.industry) ?? "") ? one(sp.industry)! : "";
   const page = Math.max(1, Math.min(500, Number(one(sp.page)) || 1));
 
-  const visible: Prisma.ProducerWhereInput = { hidden: false, companyId: null };
-  const where: Prisma.ProducerWhereInput = {
-    ...visible,
-    ...(country ? { country } : {}),
-    ...(industry ? { industries: { has: industry } } : {}),
-    ...(q ? { OR: [{ name: { contains: q, mode: "insensitive" } }, { nativeName: { contains: q, mode: "insensitive" } }, { domain: { contains: q.toLowerCase() } }] } : {}),
-  };
-  const [total, list, countries, inds] = await Promise.all([
-    db.producer.count({ where }),
-    db.producer.findMany({ where, orderBy: [{ heavy: "desc" }, { name: "asc" }], skip: (page - 1) * PER_PAGE, take: PER_PAGE, select: { slug: true, name: true, country: true, city: true, industries: true, domain: true } }),
-    db.producer.groupBy({ by: ["country"], where: { ...visible, ...(industry ? { industries: { has: industry } } : {}) }, _count: true }),
-    country
-      ? db.$queryRaw<{ k: string; n: bigint }[]>`SELECT unnest(industries) AS k, count(*) AS n FROM "Producer" WHERE NOT hidden AND "companyId" IS NULL AND country = ${country} GROUP BY 1`
-      : db.$queryRaw<{ k: string; n: bigint }[]>`SELECT unnest(industries) AS k, count(*) AS n FROM "Producer" WHERE NOT hidden AND "companyId" IS NULL GROUP BY 1`,
-  ]);
-  const indCount = new Map(inds.map((r) => [r.k, Number(r.n)]));
-  const countryList = countries.map((c) => ({ code: c.country, n: c._count, name: countryName(c.country, lang) })).sort((a, b) => a.name.localeCompare(b.name, lang));
+  const f = { q, country, industry, page };
+  const { total, list, countries, inds } = live ? await (connection().then(() => findProducers(f))) : await producersDefault();
+  const indCount = new Map(inds);
+  const countryList = countries.map((c) => ({ code: c.country, n: c.n, name: countryName(c.country, lang) })).sort((a, b) => a.name.localeCompare(b.name, lang));
   const href = (o: Record<string, string | number | undefined>) => {
     const p = new URLSearchParams();
     const v = { q, country: country.toLowerCase(), industry, ...o };

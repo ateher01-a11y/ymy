@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
-import { setSetting } from "@/lib/settings";
+import { SETTINGS_TAG, setSetting } from "@/lib/settings";
 import { resetDemoMode } from "@/lib/db";
 import { revalidatePath, updateTag } from "next/cache";
 import { CATALOG_TAG } from "@/lib/goods";
@@ -21,6 +21,7 @@ export async function saveFinanceSettings(fd: FormData) {
   await requireAdmin(lang);
   const rate = num(fd.get("commissionRate"));
   if (rate != null && rate <= 50) await setSetting("commissionRate", String(rate));
+  updateTag(SETTINGS_TAG); // pricing and legal pages show the rate from a cached read
   const over: Record<string, { pct?: number; minUsd?: number; maxUsd?: number; flatUsd?: number }> = {};
   for (const id of Object.keys(BANK_SERVICES)) {
     const o: Record<string, number> = {};
@@ -61,6 +62,7 @@ export async function savePlanPrices(fd: FormData) {
   const out: Record<string, string> = {};
   for (const [k, v] of fd.entries()) if (k.startsWith("plan:")) { const s = String(v).trim().slice(0, 60); if (s) out[k.slice(5)] = s; }
   await setSetting("planPrices", JSON.stringify(out));
+  updateTag(SETTINGS_TAG);
   redirect(`/${lang}/pricing?saved=1`);
 }
 
