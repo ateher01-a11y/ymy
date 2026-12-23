@@ -7,6 +7,56 @@ Readers are procurement managers, fuel buyers, traders, owners of transport/cons
 Each topic in `plan.tsv` gets one folder `content/blog/{slug}/` with one file per language:
 `en ru zh de es it fr tr ar pt` → `{lang}.json`. All 10 are required before a topic is published.
 
+## Why these rules (read first)
+Search engines do not ban AI help, but they demote pages that look mass-produced and add nothing:
+- Google: generating many pages "without adding value for users" is scaled content abuse; every AI text must be
+  fact-checked by hand before publishing (developers.google.com/search/docs/fundamentals/using-gen-ai-content).
+- Yandex: low-value content = neural/machine text without analysis or editing, drifting off topic, repeating itself,
+  padding, no practical use, unverified facts presented as true (yandex.ru/support/webmaster/ru/threat/useless-content).
+So an article must read like a page written by a person who works in this trade, and every fact in it must hold.
+
+## Write like a practitioner, not like a model
+The reader is a buyer who has to sign a contract or accept a cargo next week. Write for that person.
+- **Start with the point.** First paragraph = the answer or the main risk, with the main phrase. No "В современном мире…",
+  "Сегодня рынок…", "In today's fast-paced…", no definition of what diesel is.
+- **One clear stance.** Say what you would do and what you would not: "Котировку без формулы привязки к бирже мы бы не
+  подписывали". Don't praise every option equally. Where it really depends, say on what.
+- **Concrete over abstract.** Not "важно учитывать качество" but "проверьте в паспорте серу и температуру вспышки — это две
+  строки, по которым чаще всего спорят". Numbers with units, document names, field names, what to look at and where.
+- **Mix sentence length.** Short sentences next to long ones. Some paragraphs are one sentence. Not every paragraph has the
+  same shape. Not every section needs a list. Max one table and two lists per article.
+- **Plain words.** Write like you talk to a colleague: "поставщик", not "контрагент-отгрузчик"; "дешевле", not
+  "оптимизация затрат". A professional term is fine when people in the trade use it (паспорт качества, налив, демередж).
+- **Allowed and welcome:** a side remark in brackets, a rhetorical question, a "но" at the start of a sentence, a short
+  counter-example, a common mistake described as it happens ("чаще всего ошибаются так: …").
+- **No invented experience.** Never write "в нашей практике", "наш клиент", "мы поставили 500 т", names, quotes,
+  case studies or statistics that you can't point to. Speak as the portal's editor: "на портале", "покупатели часто…" only
+  when it is a generally known practice.
+
+## Banned patterns (the checker will not catch them, the editor will)
+Remove on sight, in every language (translate the idea, not the list):
+- Openers/closers: «В современном мире», «Не секрет, что», «Давайте разберёмся», «В этой статье мы расскажем»,
+  «Таким образом», «В заключение», «Подводя итог», «Надеемся, статья была полезной»; en "In today's…", "Let's dive in",
+  "In conclusion", "Whether you're X or Y", "It's important to note".
+- Filler and clichés: «играет важную роль», «является неотъемлемой частью», «ключевой фактор», «широкий спектр»,
+  «комплексный подход», «эффективное решение», «позволяет оптимизировать», «безусловно», «стоит отметить», «важно
+  понимать», «по сути»; en "delve", "crucial", "robust", "seamless", "landscape", "navigate", "testament", "leverage".
+- Shapes: "не просто X, а Y"; three adjectives or three examples every time ("быстро, надёжно и выгодно"); every section
+  ending with a one-line moral; a summary that repeats the article; bold in every paragraph; a heading phrased as a
+  question in every section.
+- Punctuation: in Russian use the long dash only where grammar needs it (тире между подлежащим и сказуемым). Do not use
+  dashes as a stylistic pause; use a comma, colon or a new sentence. In other languages avoid em dashes entirely.
+- Vague attribution: «эксперты считают», «по данным исследований», "studies show" — name the standard or drop it.
+- Repeating the main phrase in every paragraph. Main phrase: title, description, first paragraph, one heading. That's all.
+
+## Facts: check or cut
+- Every standard number, grade, HS code, legal article, tax rate, deadline and physical value must be checked against a
+  primary or reliable source (official text, standard catalogue, customs tariff, regulator site) with WebSearch/WebFetch.
+- If you can't confirm a fact, remove it or say it generally ("по действующему ГОСТ на дорожные битумы"). Don't guess.
+- List in your report every fact you checked and the URL you checked it at.
+- Ranges and "обычно/около" are fine for practical numbers (tank car load, transit time). Never invent prices, company
+  names, statistics, quotes or laws.
+
 ## Every language is written natively, not translated word for word
 - Use the search phrases people really type in that language and country (e.g. de "Diesel Großhandel", tr "toptan motorin",
   es "gasóleo al por mayor", pt-BR "diesel no atacado", zh "柴油批发", ar "ديزل بالجملة"). Put the main phrase in the title,
@@ -17,22 +67,17 @@ Each topic in `plan.tsv` gets one folder `content/blog/{slug}/` with one file pe
 
 ## Length and structure
 - Body: 3,000–5,000 characters with spaces (Chinese: 1,300–3,000 characters). The checker allows up to 5,600.
-- Intro paragraph (2–4 sentences, the main phrase in it), then 4–7 `##` sections; `###` allowed.
-- At least one list and, where it helps, one Markdown table (`| a | b |` with a `|---|---|` row).
+- Intro paragraph (2–4 sentences, the point and the main phrase), then 4–7 `##` sections; `###` allowed. Headings are
+  plain statements in sentence case, not questions and not "Title Case".
+- A list or a table only where it helps the reader (at most one table and two lists). Most of the text is prose.
 - One `>` callout with a practical warning or tip.
-- Last section: how to do it on the portal (catalog, delivered price to your city, tender / reverse auction, escrow deal).
+- Last section: how to do it on the portal, in 3–5 sentences, concrete, without advertising adjectives.
 - 2–4 internal links, written WITHOUT language prefix: `/catalog?q=<words in that language>`, `/rfq`, `/rfq/new`, `/tools`
   (delivered-price calculator), `/logistics`, `/freight`, `/incoterms`, `/hs`, `/check` (counterparty check), `/finance`,
   `/insurance`, `/ports`, `/routes`, `/exchanges`, `/suppliers`, `/blog/<other-slug-from-plan.tsv>`. Nothing else.
   External links are not needed.
 - Place the figures with lines `[[fig:1]]`, `[[fig:2]]` (each on its own line, after the paragraph they illustrate).
 
-## Facts
-- Be correct and concrete: standards (GOST 32511-2013, EN 590, ISO 8217, GOST 10585-2013, GOST 33133-2014, ASTM, EN 10204,
-  Incoterms 2020…), units, typical ranges, documents, process steps. Use ranges and "typically/about" instead of invented
-  exact numbers. Never invent prices for today, company names, statistics, quotes or laws. No dates of "current" prices.
-- No legal or tax promises; say "check with your customs broker / lawyer" where it matters.
-- Do not mention sanctions evasion or anything that helps to evade restrictions.
 
 ## JSON format (UTF-8, valid JSON: escape quotes as \" and new lines as \n)
 {
@@ -60,3 +105,7 @@ Reference example: `diesel-fuel-wholesale-buyer-guide/ru.json`.
 ## Do not duplicate other topics
 `plan.tsv` has close topics (e.g. several about diesel). Keep your article on its own angle and search intent, and link to
 the neighbouring topic (`/blog/<slug>`) instead of repeating it. Titles and first paragraphs must not look like another topic's.
+
+## Self-check before you finish
+Read the Russian text aloud in your head. If a sentence could stand in any article on any product, delete or rewrite it.
+If two sections end the same way, change one. Count dashes in the body: more than 3 in Russian means rewrite.
