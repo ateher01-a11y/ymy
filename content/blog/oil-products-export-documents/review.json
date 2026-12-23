@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint ok. Confirmed in sources: 10/3 mln RUB (181-I), Art.116 EAEU CC 31 days and 2 months (p.6 sub.2), NK 165 180 days and 30 days for transport docs on mismatch (p.1.2), GOST 2517 cl.6.2 five parts, 6.7 45 days/3 months, 6.9 4 months. Own use, recommendation and typical mistake present."
     },
     "es": {
       "verdict": "fail",

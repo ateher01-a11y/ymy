@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint clean; main query in metaTitle. Confirmed this run in ACEA General requirements: self-certification, EELQMS letter of conformance, accredited test laboratories, ATIEL Code mandatory, members may require other parameters or tighter limits, must state ACEA class and category, two-digit year of implementation of severity level, older editions withdrawn, edition list (2016 HD rev. 3, 2022 HD rev. 17.10.2023, 2024 HD 15.10.2024, 2027 HD 01.01.2027, 2021 LD rev. 01.05.2022, 2023 LD 12.09.2023). Clear recommendation and two typical mistakes; quality responsibility wording matches platform-facts."
     },
     "es": {
       "verdict": "fail",

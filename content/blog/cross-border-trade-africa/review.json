@@ -10,8 +10,8 @@
       "notes": "Lint ok; Advego water 59.6, nausea 3.74. Confirmed this run: KEBS PVoC page (since 29.09.2005, Legal Notice 78 of July 2005 under Cap 496, CoC from appointed agent, all imports from shipments of 01.12.2015 by joint KEBS/KRA notice, zones; Russia in Zone 6 with SGS as the only contractor); SON SONCAP page (PC1-PC3 to exporter for Form M, SC to importer for PAAR and clearance, IAFs offshore on SON's behalf, SONCAP portal, FIRS TIN)."
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint clean; KEBS PVoC (29.9.2005, LN 78 of July 2005, Cap 496, all imports from 1.12.2015, zone 6 Russia = SGS) and SON SONCAP (PC1-3, Form M, SC/PAAR, IAFs, FIRS TIN) confirmed; payment and /check wording match platform-facts."
     },
     "de": {
       "verdict": "fail",

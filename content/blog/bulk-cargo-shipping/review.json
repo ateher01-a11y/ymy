@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint clean; IMSBC 1.7.12-14, 4.5.1 (6 months), 4.5.2 (7 days), MSC.268(85) of 4.12.2008 / effect 1.1.2011 and KTM 115, 120, 130-132 confirmed in this run."
     },
     "es": {
       "verdict": "fail",

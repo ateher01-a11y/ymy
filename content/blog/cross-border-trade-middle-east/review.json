@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "notes": "1) Main query 'export to uae' (keywords[0]) is not in the metaTitle ('Export to the UAE and the Gulf...'); put the exact phrase in, e.g. 'Export to UAE and Gulf markets: duty base, SABER, Iran FTA'. 2) The u.ae source URL returns 404, so 5% of CIF, 50% alcohol and 100% cigarettes are unconfirmed; replace with a working official page. 3) Federal Decree-Law No. 8 of 2017 Art. 3/4/35 not confirmed in this run (source not opened); keep only after checking. 4) First sentence 'wants to export to UAE-based importers' is a forced keyword insertion; rewrite naturally. 5) The trade.gov SABER page describes SABER as being introduced; 'Since SABER was launched' and the self-declaration step are not on that page - cite SASO/SABER or adjust. Confirmed: Alta 119082 (FTA in force 15.05.2025, 90% of lines, 20% to 4.5%, interim since 2019); trade.gov (SABER replaces CoC and pre-shipment inspection, shipment certificate to importer)."
     },
     "de": {
       "verdict": "fail",

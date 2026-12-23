@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "Lint ok, metaTitle has 'Incoterms 2020'. The ICC Introduction confirms what the rules do not cover (contract existence, payment, title, tariffs, force majeure), DAT→DPU, CIF (C)/CIP (A), the FCA on-board B/L option, own transport under FCA/DAP/DPU/DDP, security in A4/A7, costs in A9/B9, naming the place precisely and stating the year, 7+4 rules by transport mode. Fix: the ICC 2024 checklist URL (library.iccwbo.org …checklist_2024-update.pdf) could not be opened in this review (connection closed), so these are unconfirmed: 'ICC sees EXW as suited mainly to domestic trade' (the Introduction does not say it), 'The 2024 ICC checklist names these items [loading, unloading, THC] as a common source of disputes', 'ICC recommends FCA, CPT or CIP and keeps FOB for bulk and general cargo' (the Introduction only advises FCA rather than FOB for containers), and 'a DDP seller often cannot clear the goods'. Re-verify against the checklist or rephrase to what the Introduction says."
+      "verdict": "pass",
+      "notes": "Lint ok; 'incoterms 2020' in metaTitle. Confirmed this run in the ICC Introduction: what the rules do not cover (contract, specification, payment, remedies, title, sanctions, tariffs, prohibitions, force majeure, dispute resolution), EXW seller better off under FCA, DDP obligations in buyer's country -> DAP/DPU, containers FCA rather than FOB, place as specific as possible and year (CIF Shanghai Incoterms 2020), A9/B9 cost lists and stating changes, DAT->DPU, CIF (C)/CIP (A), FCA on-board B/L, own transport FCA/DAP/DPU/DDP, security in A4/A7; ITA: 11 rules, 7 any mode / 4 sea and inland waterway, 2020 rules from 1 January 2020. Hub role kept, details left to FOB/CFR/CIF and DAP/DDP articles; recommendation and drafting mistake present. Minor: the EXW bullet's 'loading and export clearance problems' is a paraphrase; keep it close to ICC wording."
     },
     "es": {
       "verdict": "fail",

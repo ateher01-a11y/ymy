@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint clean; GOST 25543-2013 Table 2 (Ro, 24 MJ/kg, Vdaf 8%), Table 12 coking and ship-furnace lists, anthracite A exclusion, blending only by agreement, in force 1.1.2015, and EAEU 2701 12 100 0 'coking coal' (alta.ru) confirmed."
     },
     "es": {
       "verdict": "fail",

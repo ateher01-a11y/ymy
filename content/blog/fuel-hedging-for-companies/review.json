@@ -10,8 +10,8 @@
       "notes": "blockers fixed per review: 1) «акцизы, НДС, демпфер» удалено; 2) утверждение об ограничении доступа к CME удалено из текста, FAQ и рисунка, заменено на «уточнить у брокера»; 3) CME HO открыт: 42,000 gallons, U.S. dollars and cents per gallon (баррели убраны, оставлено ≈159 м³); 4) dp.ru 15.06.2026 открыт: индекс летнего дизеля по европейской части на СПбМТСБ подтверждён, текст разделяет летний (dp.ru) и зимний/межсезонный (Коммерсант). Lint ok, Адвего 56,1/3,46."
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint clean; 'fuel hedging' in metaTitle; commercial words at the 7 limit, do not add more. Confirmed this run: ICE LS Gasoil (100 t of 10 ppm, 118.35 m3 at 0.845 kg/l, USD and cents, ARA incl. Flushing and Ghent, 16th to last day), CME NYMEX ch. 150 (42,000 gal/1,000 bbl, $/gal, FOB seller's shore facility NY Harbor), MOEX BR 10 bbl/BRM 1 bbl cash-settled monthly, EIA crude ~51% of US retail diesel 2004-2025, tks.ru Decree 954/1436, FAS headline on Exchange Committee approving SPIMEX index methods."
     },
     "de": {
       "verdict": "fail",

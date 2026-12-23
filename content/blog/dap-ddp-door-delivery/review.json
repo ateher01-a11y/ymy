@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Lint ok, metaTitle has 'DAP vs DDP'. The ICC Introduction confirms DAT→DPU, DAP delivery on the arriving means of transport ready for unloading, DPU delivery once unloaded, insurance terms only under CIF/CIP, and that DDP obligations in the buyer's country may be 'physically or legally difficult' for the seller. The text reads naturally and gives a clear recommendation and a typical mistake. Fix: the 2024 checklist source could not be opened in this run, so the wording 'ICC warns … that DDP should be chosen with caution' (body and FAQ) is unconfirmed. Re-verify it against the checklist, or attribute only the Introduction's point (difficult for the seller in the buyer's country)."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

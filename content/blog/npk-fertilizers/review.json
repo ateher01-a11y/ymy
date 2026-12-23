@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "Lint ok, metaTitle has 'npk fertilizer'. GOST 19691-84 (stroyinf PDF) confirms grades A/B, nutrient limits, 'upper limits may be exceeded', water 0.8%, granules 94%/3%, 3 MPa, MKR-1.0, 50 kg ±1 kg, 40 °C, 10 tiers, hazard class 3, 6/18 months; Cornell confirms N-P2O5-K2O label convention; rate maths correct. Fix: (1) sentence 'Take the nutrient content from the quality certificate of the actual lot: it lists the grade, nitrogen, total and water-soluble phosphates, K₂O, water, granule size, static strength, lot number and production date' is not in GOST 19691-84 (acceptance refers to GOST 23954; cl. 3.2 says water-soluble phosphates, granule strength and flowability are tested by the producer only quarterly), so rewrite it without the list or cite GOST 23954 after checking it; (2) urea ≥46.2% N (GOST 2081-2010) and KCl ≥60% K₂O first grade (GOST 4568-95) were not re-opened in this review, so verify them against the listed sources before resubmitting."
+      "verdict": "pass",
+      "notes": "Lint ok; 'npk fertilizer' in metaTitle. Confirmed in sources opened this run: GOST 19691-84 (two grades A 1:1:1 17-18% / B 1:1.5:1.5 13-14% N, 19-20% P and K2O, water-soluble 15/16%, upper limits may be exceeded, water 0.8% at shipment, 1-4 mm ≥94%, <1 mm ≤3%, 3 MPa, 100% flowability, quarterly tests, MKR-1.0 up to 1 t, bags ≤50 kg ±1 kg, bulk by agreement, ≤40 °C, 10 tiers, class 3, weak oxidizer, 6/18 months), Cornell 20-5-10 = %N-%P2O5-%K2O, GOST 2081-2010 grade B 46.2% N, GOST 4568-95 first grade 60% K2O. Rate maths checks (316 kg, 41 kg N, 353 kg, 65 kg urea). Recommendation (compare per kg of limiting nutrient) and typical mistake present; no conflict with platform-facts."
     },
     "es": {
       "verdict": "fail",

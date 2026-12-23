@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "notes": "1) Main query 'port of saint petersburg russia' is not in the metaTitle as a phrase ('Port of Saint Petersburg, Russia: ...' breaks it with a comma); e.g. 'Port of Saint Petersburg Russia terminals, berths and vessel limits' or change keywords[0]. 2) Description is 186 chars, WRITING.md allows 120-180. 3) First sentence 'Every cargo terminal of the port of Saint Petersburg Russia relies on for its Baltic trade...' is a keyword stuffed, ungrammatical opening; and 'This is the Russian Baltic port, not St. Petersburg in Florida' reads as SEO filler; rewrite. Register data confirmed this run (AD-39-r ed. 24.07.2023: B-1, 147 berths, 21,713.63 m, 111,004 kt incl. 19,780/37,232.8/750 and 4,312.6 kTEU, 13/347/50 m, tanks 341.6/251.5, PKT berths and 1,250 kTEU, 547.7, Petrolesport 14,016, PNT 7 berths/15,000/338.84/berths 3-4 11/240/45, Sea Port SPb 9,734.6, BBT 8,200)."
     },
     "de": {
       "verdict": "fail",
