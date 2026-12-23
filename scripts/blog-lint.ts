@@ -164,7 +164,7 @@ export function lintArticle(a: Ext, lang: string, ctx: { query?: string; sibling
     const single = ps.filter((p) => sentences(plainText(p), lang).length === 1).length / (ps.length || 1);
     Object.assign(stats, { sentences: n, meanLen: Number(mean.toFixed(1)), cv: Number(cv.toFixed(2)), short5: Math.round(short5 * 100), long20: Math.round(long20 * 100), shortRun: maxRun, oneSentenceParas: Math.round(single * 100) });
     if (mean < 10 || mean > 24) E.push(`mean sentence ${mean.toFixed(1)} words, need 10–24`);
-    if (cv < 0.35 || cv > 0.9) E.push(`sentence length variation ${cv.toFixed(2)}, need 0.35–0.90`);
+    if (cv < 0.4 || cv > 0.9) E.push(`sentence length variation ${cv.toFixed(2)}, need 0.40–0.90`);
     if (short5 > 0.12) E.push(`${Math.round(short5 * 100)}% sentences of ≤5 words, max 12% (chopped text reads as AI)`);
     if (maxRun >= 3) E.push(`${maxRun} short sentences (≤7 words) in a row`);
     if (long20 < 0.12) E.push(`only ${Math.round(long20 * 100)}% sentences of 20+ words, need 12%+`);
