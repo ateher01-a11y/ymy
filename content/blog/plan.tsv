@@ -90,13 +90,13 @@ copper-cathodes-wire	industry	медный катод и катанка	copper c
 scrap-metal-trade	industry	металлолом оптом продажа	scrap metal trade	документы для продажи металлолома оптом	ru
 ferroalloys	industry	ферросплавы ферросилиций	ferroalloys ferrosilicon	марки ферросилиция и их применение	ru en
 pig-iron-hbi	industry	чугун и ГБЖ экспорт	pig iron HBI export	чем отличается чугун от ГБЖ	ru en
-steel-billets-slabs	industry	заготовка и сляб	steel billets and slabs	стальная заготовка и сляб что это	ru en
+steel-billets-slabs	industry	заготовка и сляб	steel billets and slabs	чем отличается стальная заготовка от сляба	ru en
 metal-pricing-lme	industry	цены на металлы LME	LME metal prices explained	как формируются цены на металлы на LME	ru en
 coal-thermal-coking	industry	уголь энергетический и коксующийся	thermal vs coking coal	чем отличается энергетический уголь от коксующегося	ru en zh
-coke-metallurgical	industry	кокс металлургический	metallurgical coke	металлургический кокс показатели качества	ru en
-cement-wholesale	industry	цемент оптом	cement wholesale	марки цемента ЦЕМ I и ЦЕМ II что выбрать	ru
+coke-metallurgical	industry	кокс металлургический	metallurgical coke	показатели качества металлургического кокса	ru en
+cement-wholesale	industry	цемент оптом	cement wholesale	чем отличается ЦЕМ I от ЦЕМ II	ru
 building-materials-bulk	industry	стройматериалы оптом	building materials bulk supply	DROP: слишком широкая тема без своего ответа	-
-sawn-timber-export	industry	пиломатериалы экспорт	sawn timber export	экспорт пиломатериалов документы и сорта	ru en zh
+sawn-timber-export	industry	пиломатериалы экспорт	sawn timber export	документы и сорта для экспорта пиломатериалов	ru en zh
 plywood-osb-wholesale	industry	фанера и OSB оптом	plywood and OSB wholesale	чем отличается фанера от OSB	ru
 pulp-paper-trade	industry	целлюлоза и бумага оптом	pulp and paper trade	виды целлюлозы и их применение	ru en
 urea-carbamide-fertilizer	industry	карбамид оптом	urea fertilizer wholesale	карбамид марки А и Б отличия	ru en

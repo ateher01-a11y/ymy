@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 60.1,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint ok, Advego 60.1% / 3.61. Confirmed: CIF clause C / CIP clause A (ICC Academy); CL433 clauses 1, 4.2, 4.3, 8.1 (30 days), 15.1, 15.3-15.7 (excess +20% by weight) (EFU PDF). Fail: CL285 is not in sources and was not verified. Affected: the sentence 'Стандартная редакция CL285 (01.02.1983) покрывает перечисленные в ней риски, без формулы «все риски» и без гарантии выгруженного количества', the fig 1 row 'Bulk Oil Clauses (CL285): Перечисленные риски', and the FAQ 'стандартные Institute Bulk Oil Clauses (CL285) недостачу не покрывают'. Add the CL285 text as a source and check the date and the named-perils wording, or remove the clause number, date and claims. Minor: 'полис, который покрывает в основном крупные аварии, а частичная недостача или загрязнение туда обычно не входят' has no source on what ICC (C) covers. Add the ICC (C) text or soften the wording."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
