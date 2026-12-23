@@ -67,7 +67,7 @@ fuel-hedging-for-companies	oil	хеджирование цен на топлив
 crude-oil-grades-urals-brent	oil	сорта нефти Urals Brent	crude oil grades Urals Brent	чем отличаются сорта нефти Urals и Brent	ru en
 refinery-products-yield	oil	что производит НПЗ	refinery product yields	что производит НПЗ из нефти	ru en
 mini-refinery-products	oil	продукция мини-НПЗ	mini refinery products	DROP: сливается с «что производит НПЗ»	-
-fuel-additives-octane	oil	октаноповышающие присадки	octane booster additives	октаноповышающие присадки допустимы ли	ru
+fuel-additives-octane	oil	октаноповышающие присадки	octane booster additives	допустимы ли октаноповышающие присадки в бензине	ru
 ship-fuel-sulphur-imo-2020	oil	сера в судовом топливе IMO 2020	IMO 2020 sulphur cap	требования к сере в судовом топливе в зоне SECA	ru en
 diesel-storage-shelf-life	oil	срок хранения дизельного топлива	diesel storage shelf life	сколько можно хранить дизельное топливо	ru
 fuel-metering-flowmeters	oil	учёт топлива расходомеры	fuel metering flowmeters	как вести учёт топлива на предприятии	ru

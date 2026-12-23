@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Факты по источникам подтверждены (EIA, ГОСТ 32511 табл. 2–3 и п. 4.3, ПП № 1537 с изм. № 243). Не пройдено: (1) главная причина №1 подана как общий механизм, хотя это данные рынка США: «отопительный сезон в Северном полушарии забирает тот же ресурс» и «в аграрных регионах цену двигает сезонная потребность фермеров» — EIA пишет о США (heating oil, отдельные регионы США); в России печное топливо почти не конкурирует за ДТ. Прямо указать, что это картина США/Европы, и объяснить, как она доходит до РФ (экспортный нетбэк). (2) Российские факторы («уборочная кампания, конец строительного сезона и северный завоз») ничем не подтверждены — дать источник (Минэнерго, биржа СПбМТСБ, сроки северного завоза) или сформулировать осторожнее. (3) Повтор подряд: «…заполняют резервуары на зиму. Все эти потребители заполняют резервуары…» — переписать. (4) Вода 63% выше цели 60%."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

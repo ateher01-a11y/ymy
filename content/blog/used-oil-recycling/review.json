@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T12:58:44+00:00",
+  "advego": {
+    "water": 60.3,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok. Адвего 60,3% / 3,32. ГОСТ 21046-2015 (введён 01.01.2017 вместо ГОСТ 21046-86, область применения и исключения), ГОСТ 26378.1–.4-2015 и ГОСТ 2517-2012 подтверждены на meganorm; ст. 9, 4.1, 19 89-ФЗ соответствуют закону."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
