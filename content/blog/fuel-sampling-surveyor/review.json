@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61.1,
+    "classicNausea": 3.0
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint ok, advego ok; IMO MSC-MEPC.2/Circ.18 figures (11.07.2024, 600 ml, 90±5%, seal by supplier, BDN, 12 months) and ГОСТ 2517 levels/3000 см³/dates confirmed; 30 000 л × 0,9915 = 29 745 л × 0,840 = 24 985,8 кг recomputed, correct. Fix: «Объединённую пробу делят на две равные части» and FAQ «ГОСТ 2517-2012 делит объединённую пробу на две равные части… Дополнительные экземпляры… согласуют в договоре» are wrong for this article's case: п. 6.2 ГОСТ 2517 says for sea transport the sample is divided by the number of recipients, and for export by sea into five parts (1 analysis, 2 for disputes, 2 to the master). State the two-part rule as domestic and add the five-part rule for export by sea in body, FAQ and fig:1 step «Объединение»; also give the export storage period (4 months for petroleum products, п. 6.9) instead of «более долгий срок»."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

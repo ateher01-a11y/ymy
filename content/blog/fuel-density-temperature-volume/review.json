@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.9,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok; water 62.9% is under the 65% limit but above the 60% target. All arithmetic recomputed and correct (29 745 л / 24 985,8 кг / 214 кг; 29 497 л, −503 л; 29 762 → 29 888 л; 1 190,5/1 219,5/1 183,4/1 250 л; 60 т: 2 165 л spread, 71 428,6 → 72 041 л). ГОСТ 32511 density ranges and methods and the Measurement Canada K(t) values (API 2540 ch.11.1, 54B, diesel/biodiesel/B100) confirmed. Minor wording you could tighten: «Плотность и замер относятся к одной температуре» should read «должны относиться»."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

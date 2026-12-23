@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T13:30:00+00:00",
+  "advego": {
+    "water": 62.4,
+    "classicNausea": 3.16
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint ru ok; Advego water 62.4% (target ≤60), nausea 3.16. Confirmed in ГОСТ 32511-2013: Л = сорта A–D, Е = E–F, З = классы 0–3, ПТФ A +5, B 0, C −5, D −10, E −15, F −20, класс 0 −20, 1 −26, 2 −32, 3 −38 °C; ГОСТ 1510-2022 from 01.01.2023 replacing 1510-84, п. 6.3 (≤95%), 8.7, 8.11, 8.16. BLOCKERS: (1) per-grade rule: «сорта A–D с предельной температурой фильтруемости от +5 до −10 °C» and «классы 0–3 с пределом от −20 до −38 °C» (body, fig:2 rows, FAQ 1 «летние сорта A–D от +5 до −10 °C») give ranges, not the number for each grade: list A +5, B 0, C −5, D −10; classes 0 −20, 1 −26, 2 −32, 3 −38 °C. (2) «самой организации пункт 8.9 оставляет порядок только для ёмкостей с нефтью и мазутом» is wrong: п. 8.9 also lets the operator set the schedule for long-term storage, and п. 8.7 excludes long-term-storage tanks; drop «только» and mention the long-term-storage case or cut the clause. Also п. 8.16 allows a planned open platform protected from sun and precipitation, not only a shed or room: say «например» or list all three."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

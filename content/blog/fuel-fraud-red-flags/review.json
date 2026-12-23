@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.8,
+    "classicNausea": 2.83
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "1) Frequency claims with no source, which counts as invented statistics: «Деньги чаще теряют на предоплате компании без товара, чем на качестве», «Самая частая схема: сайт с прайсом…», «За такой цепочкой редко стоит реальный резервуар». Rephrase them without a ranking or frequency, or cite a source. 2) Only 5 of 10 paragraphs carry a number, standard or document; WRITING §4 targets 60%+. The intro, the «Признаки мошенничества у поставщика» paragraph and the «Схемы» paragraphs need concrete facts. 3) The ст. 487 source points only to the chapter 30 table of contents (gl-30); link pravo.ppt.ru/kodeks/gk/st-487 and keep the claim to what п. 1 and п. 3 say. 4) Water 63,8% is within the 65% limit but above the 60% target; trim filler while making these fixes. Verified: НК ст. 54.1 пп. 2 п. 2 and п. 3; ГОСТ 32511 паспорт (п. 9.2: марка, изготовитель, номер и дата); ГОСТ 2517 45 сут. Platform wording is ok."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

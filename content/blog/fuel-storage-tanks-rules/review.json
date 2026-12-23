@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-23T12:00:00+00:00",
+  "checkedAt": "2026-12-23T13:00:00+00:00",
   "advego": {
-    "water": 60.8,
-    "classicNausea": 3.61
+    "water": 61.2,
+    "classicNausea": 3.74
   },
   "langs": {
     "ar": {
@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "Unconfirmed claim: «а для авиатоплива моющие средства не применяют» — not in ФНП № 529 (п.249) nor in ГОСТ 1510-2022: remove or cite the exact document. Also п.249 has exceptions for aviation fuel (1 year with inlet filtration ≤40 µm, 3 years with internal anticorrosion coating): the sentence «не реже двух раз в год для авиабензина и реактивного топлива» should mention them or say «как правило». Everything else confirmed: ГОСТ 1510-2022 from 01.01.2023, п.8.2/8.3 (table A.1 items 3–6)/8.6/8.12/8.14, ФНП п.3, 77, 95–97, 99, 109 (1 м/с), 200 (100 Ом), 244, 246, приказ № 62 extension to 01.09.2032, 116-ФЗ classes."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: aviation detergents claim removed; cleaning-interval sentence now cites п. 249 with its exceptions (≥1/year with inlet filtration ≤40 µm, ≥1 per 3 years with that plus internal anticorrosion coating), fig:2 label adjusted. Lint ru ok, Advego water 61.2%, nausea 3.74."
     },
     "tr": {
       "verdict": "fail",
