@@ -3,22 +3,29 @@ import { connection } from "next/server";
 import type { PostKind } from "@prisma/client";
 import { db } from "@/lib/db";
 
+/** A post is out in a language when it has no language list or the list names it. */
+export const postInLang = (p: { langs?: string[] }, lang: string) => !p.langs?.length || p.langs.includes(lang);
+export type PostSeo = { metaTitle?: string; sources?: { title: string; url: string }[] };
+export const postSeo = (p: { seo?: unknown }, lang: string): PostSeo => ((p.seo as Record<string, PostSeo> | null)?.[lang] ?? {});
+
 /** Published posts whose date has come (SEO articles are scheduled ahead, see scripts/blog-build.ts). */
 const live = () => ({ published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] });
 
-export async function getPosts(opts: { kind?: PostKind; topic?: string; take?: number; skip?: number; excludeId?: string } = {}) {
+const inLang = (lang?: string) => (lang ? { OR: [{ langs: { isEmpty: true } }, { langs: { has: lang } }] } : {});
+
+export async function getPosts(opts: { kind?: PostKind; topic?: string; take?: number; skip?: number; excludeId?: string; lang?: string } = {}) {
   await connection();
   return db.post.findMany({
-    where: { ...live(), ...(opts.kind ? { kind: opts.kind } : {}), ...(opts.topic ? { topic: opts.topic } : {}), ...(opts.excludeId ? { id: { not: opts.excludeId } } : {}) },
+    where: { AND: [live(), inLang(opts.lang)], ...(opts.kind ? { kind: opts.kind } : {}), ...(opts.topic ? { topic: opts.topic } : {}), ...(opts.excludeId ? { id: { not: opts.excludeId } } : {}) },
     orderBy: { publishedAt: "desc" },
     take: opts.take,
     skip: opts.skip,
   });
 }
 
-export async function countPosts(opts: { kind?: PostKind; topic?: string } = {}) {
+export async function countPosts(opts: { kind?: PostKind; topic?: string; lang?: string } = {}) {
   await connection();
-  return db.post.count({ where: { ...live(), ...(opts.kind ? { kind: opts.kind } : {}), ...(opts.topic ? { topic: opts.topic } : {}) } });
+  return db.post.count({ where: { AND: [live(), inLang(opts.lang)], ...(opts.kind ? { kind: opts.kind } : {}), ...(opts.topic ? { topic: opts.topic } : {}) } });
 }
 
 /** Articles that are scheduled but not out yet: how many and when the last one goes out. */
@@ -53,7 +60,7 @@ export function slugify(s: string) {
 }
 
 /** Slugs of the blog posts that are out now (to drop links to articles that are still scheduled). */
-export async function liveSlugs() {
+export async function liveSlugs(lang?: string) {
   await connection();
-  return (await db.post.findMany({ where: live(), select: { slug: true } })).map((p) => p.slug);
+  return (await db.post.findMany({ where: { AND: [live(), inLang(lang)] }, select: { slug: true } })).map((p) => p.slug);
 }

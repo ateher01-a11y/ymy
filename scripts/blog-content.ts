@@ -10,7 +10,11 @@ export const LANGS = ["en", "ru", "zh", "de", "es", "it", "fr", "tr", "ar", "pt"
 export type Lang = (typeof LANGS)[number];
 export const ROOT = join(process.cwd(), "content/blog");
 
-export type Topic = { slug: string; cluster: string; ru: string; en: string; index: number };
+/**
+ * ru/en = old head keyword; query = the article's own (informational) main query in Russian ("DROP: reason" = the
+ * topic is not published); langs = languages to publish (empty = all). Other languages take their query from keywords[0].
+ */
+export type Topic = { slug: string; cluster: string; ru: string; en: string; query?: string; langs?: string[]; drop?: boolean; dropReason?: string; index: number };
 export type Article = { title: string; description: string; keywords: string[]; body: string; faq: { q: string; a: string }[]; figures: Figure[] };
 
 /** Portal pages an article may link to (paths without the language prefix). */
@@ -19,8 +23,9 @@ export const LINK_PREFIXES = ["/catalog", "/search", "/products", "/suppliers", 
 export function readPlan(): Topic[] {
   const rows = readFileSync(join(ROOT, "plan.tsv"), "utf8").trim().split("\n").slice(1);
   return rows.map((r, index) => {
-    const [slug, cluster, ru, en] = r.split("\t");
-    return { slug, cluster, ru, en, index };
+    const [slug, cluster, ru, en, query, langs] = r.split("\t");
+    const drop = /^DROP/.test(query ?? "");
+    return { slug, cluster, ru, en, query: drop ? undefined : query?.trim() || undefined, drop, dropReason: drop ? query.replace(/^DROP:\s*/, "") : undefined, langs: !drop && langs?.trim() ? langs.trim().split(/[ ,]+/) : undefined, index };
   });
 }
 

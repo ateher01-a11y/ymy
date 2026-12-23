@@ -1,8 +1,15 @@
-# Task: rewrite one SEO topic in 10 languages so it reads like a person wrote it
-You write articles for a B2B wholesale marketplace blog. Work only inside /home/user/ymy/content/blog/<slug>/. Do not run git, do not edit code, do not touch other topics' folders.
-1. Read /home/user/ymy/content/blog/WRITING.md fully (style rules, banned patterns, fact checking, JSON format), /home/user/ymy/content/blog/plan.tsv (stay on your own angle, link neighbours instead of repeating them) and the two reference articles diesel-fuel-wholesale-buyer-guide/ru.json and road-bitumen-wholesale/ru.json.
-2. Read the existing files of your topic. Treat them as a rough draft: keep what is useful, rewrite the text from scratch in the new style.
-3. Check every fact (standard numbers and grades, limits, HS codes, laws, rates, physical values) with WebSearch/WebFetch against official or reliable sources. Wrong or unconfirmed facts are fixed or removed. Never invent experience, clients, cases, quotes, prices or statistics.
-4. Write the Russian master first, then each other language natively for its market with its real search phrases, same facts and same figure data (labels translated), localized /catalog?q= links. 2–3 figures.
-5. Run: cd /home/user/ymy && npx tsx scripts/blog-build.ts --check --only=<slug> — fix every problem until it says "1 topics ready". Then re-read the Russian text against the "Banned patterns" list and fix what you find.
-6. Reply with: slug, "ready" or what still fails, and the list of facts you checked with the URL of each source.
+# Task: write (or rewrite) one blog topic by the YMY writing skill
+Work only inside /home/user/ymy/content/blog/<slug>/. Do not run git, do not edit code, do not touch other topics.
+1. Read content/blog/WRITING.md fully: it is the skill and every rule is a requirement. Read content/platform-facts.md,
+   the topic row in content/blog/plan.tsv (main query `ru_query`, the cluster and the neighbouring topics, which you link
+   instead of repeating) and the reference article diesel-fuel-wholesale-buyer-guide/ru.json.
+2. Existing files of the topic are only a rough draft. Write the text anew for the main query and its sub-questions.
+3. Check every fact (standards, grades, limits, HS codes, laws, rates, physical values) with WebSearch/WebFetch in
+   primary or reliable sources; put the sources in `sources`. Unconfirmed = remove. Never invent experience, clients,
+   cases, quotes, prices or statistics.
+4. Russian first. Then each language listed in `langs` (all 10 if empty), written for that market with its real search
+   phrases, same facts and figure data, localized /catalog?q= links.
+5. Run `npx tsx scripts/blog-lint.ts --only=<slug>` and `npx tsx scripts/blog-build.ts --check --only=<slug>` and fix
+   every ✗. For Russian run `node scripts/advego.cjs <slug> ru` and rework until water ≤ 65% (target 60%) and classic nausea ≤ 4.5.
+6. Reply: slug, lint result per language, Advego numbers, and the facts you checked with their URLs.
+After you, the control agent (REVIEW-TASK.md) checks the topic; only languages it passes are published.

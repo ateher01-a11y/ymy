@@ -21,7 +21,7 @@ const SECTIONS = ["", "/catalog", "/suppliers", "/producers", "/brands", "/rfq",
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-type Entry = { path: string; lastmod?: Date; priority?: number; changefreq?: string; images?: string[] };
+type Entry = { path: string; lastmod?: Date; priority?: number; changefreq?: string; images?: string[]; langs?: string[] };
 
 /** How many sitemap files a language needs (products split by PER_FILE). */
 export async function sitemapFiles() {
@@ -45,7 +45,7 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
   const visible = await visibleProductSql();
   const [companies, posts, rfqs, cats, brands, lanes, hs4, producerCountries, tariffs] = await Promise.all([
     db.company.findMany({ where: { blocked: false, demo: false, OR: [{ products: { some: { published: true } } }, { type: { in: ["CARRIER", "TERMINAL"] } }] }, select: { id: true, slug: true, updatedAt: true } }),
-    db.post.findMany({ where: { published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] }, select: { slug: true, updatedAt: true, cover: true, topic: true } }),
+    db.post.findMany({ where: { published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] }, select: { slug: true, updatedAt: true, cover: true, topic: true, langs: true } }),
     db.rfq.findMany({ where: { status: "OPEN", closesAt: { gt: new Date() }, buyer: { demo: false } }, select: { id: true, slug: true, createdAt: true } }),
     Promise.all([goodsTree(), productCounts()]),
     db.product.findMany({ where: { published: true, brand: { not: null }, company: { blocked: false, demo: false } }, select: { brand: true }, distinct: ["brand"] }),
@@ -63,7 +63,7 @@ export async function sitemapEntries(lang: Locale, page: number): Promise<Entry[
     ...products.map((p) => ({ path: `/products/${p.slug}`, lastmod: p.updatedAt, priority: 0.8, changefreq: "daily", images: p.images })),
     ...companies.map((c) => ({ path: `/companies/${urlKey(c)}`, lastmod: c.updatedAt, priority: 0.6, changefreq: "weekly" })),
     ...brands.map((b) => ({ path: `/brands/${slugBase(b.brand!)}`, priority: 0.4, changefreq: "weekly" })),
-    ...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.updatedAt, priority: p.topic ? 0.6 : 0.5, changefreq: "monthly", images: p.cover ? [p.cover] : [] })),
+    ...posts.filter((p) => !p.langs.length || p.langs.includes(lang)).map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.updatedAt, priority: p.topic ? 0.6 : 0.5, changefreq: "monthly", images: p.cover ? [p.cover] : [], langs: p.langs })),
     ...rfqs.map((r) => ({ path: `/rfq/${urlKey(r)}`, lastmod: r.createdAt, priority: 0.6, changefreq: "daily" })),
     // Reference pages: HS chapters and headings with goods, ports, countries, lanes with carriers' trips.
     ...Object.keys(HS_CHAPTERS).map((c) => ({ path: `/hs/${c}`, priority: 0.5, changefreq: "weekly" })),
@@ -80,7 +80,9 @@ export function sitemapXml(lang: Locale, entries: Entry[]) {
   const base = siteBase();
   const abs = (u: string) => (u.startsWith("http") ? u : `${base}${u}`);
   const rows = entries.map((e) => {
-    const alt = [...locales.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(`${base}/${l}${e.path}`)}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${esc(`${base}/en${e.path}`)}"/>`].join("");
+    const ls = e.langs?.length ? locales.filter((l) => e.langs!.includes(l)) : locales;
+    const def = ls.includes("en") ? "en" : ls[0];
+    const alt = [...ls.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(`${base}/${l}${e.path}`)}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${esc(`${base}/${def}${e.path}`)}"/>`].join("");
     const img = (e.images ?? []).slice(0, 5).map((i) => `<image:image><image:loc>${esc(abs(i.replace("{lang}", lang)))}</image:loc></image:image>`).join("");
     return `<url><loc>${esc(`${base}/${lang}${e.path}`)}</loc>${e.lastmod ? `<lastmod>${e.lastmod.toISOString()}</lastmod>` : ""}${e.changefreq ? `<changefreq>${e.changefreq}</changefreq>` : ""}${e.priority != null ? `<priority>${e.priority}</priority>` : ""}${alt}${img}</url>`;
   });

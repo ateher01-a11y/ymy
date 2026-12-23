@@ -1677,6 +1677,8 @@
     "next": "下一页",
     "page": "页",
     "scheduled": "本文计划于{date}发布，目前仅管理员可见。",
+    "sources": "资料来源",
+    "editorial": "由 YMY 编辑部撰写，事实已与上述资料核对。更新于 {date}。",
     "related": "延伸阅读",
     "cta": "查找供应商及到您城市的到岸价",
     "ctaButton": "打开目录",

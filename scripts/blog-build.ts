@@ -13,9 +13,10 @@
  *   npx tsx scripts/blog-build.ts --images   # only draw pictures (no database)
  *   npx tsx scripts/blog-build.ts --check --only=slug1,slug2   # check some topics
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { LANGS, checkArticle, readArticle, readPlan, type Article, type Lang } from "./blog-content";
+import { LANGS, checkArticle, readArticle, readPlan, type Article, type Lang, type Topic } from "./blog-content";
+import { lintArticle, readReview } from "./blog-lint";
 import { renderCover, renderFigure } from "../src/lib/blog-figures";
 import type { Prisma } from "@prisma/client";
 
@@ -48,11 +49,20 @@ function interleave<T extends { cluster: string }>(items: T[]) {
   return out;
 }
 
-/** Slugs approved for publication, one per line in content/blog/approved.txt ("#" starts a comment). */
-function readApproved() {
-  const file = join(process.cwd(), "content/blog/approved.txt");
-  if (!existsSync(file)) return new Set<string>();
-  return new Set(readFileSync(file, "utf8").split("\n").map((l) => l.replace(/#.*/, "").trim()).filter(Boolean));
+/**
+ * Languages of a topic that may go to the site: the control agent passed them (review.json), the formal check
+ * (scripts/blog-lint.ts) finds no error, and plan.tsv lists them (or lists none). null = never reviewed.
+ */
+function passedLangs(topic: Topic, arts: Record<Lang, Article>): Lang[] | null {
+  const review = readReview(topic.slug);
+  if (!Object.keys(review).length) return null;
+  const siblings = new Set(readPlan().filter((t) => !t.drop).map((t) => t.slug));
+  return LANGS.filter((l) => {
+    if (topic.langs && !topic.langs.includes(l)) return false;
+    if (review[l]?.verdict !== "pass") return false;
+    const q = l === "ru" ? topic.query : undefined;
+    return lintArticle(arts[l] as never, l, { query: q, siblings }).errors.length === 0;
+  });
 }
 
 async function main() {
@@ -61,6 +71,7 @@ async function main() {
   let problems = 0;
   for (const topic of plan) {
     if (only && !only.includes(topic.slug)) continue;
+    if (topic.drop) continue; // dropped in plan.tsv: never published
     const arts = {} as Record<Lang, Article>;
     const errs: string[] = [];
     let present = 0;
@@ -78,7 +89,9 @@ async function main() {
       arts[l] = a;
     }
     if (present === 0) continue;
-    if (present < LANGS.length) errs.push(`only ${present}/${LANGS.length} languages`);
+    const need = topic.langs?.length ? topic.langs : LANGS;
+    const missing = need.filter((l) => !arts[l as Lang]);
+    if (missing.length) errs.push(`missing languages: ${missing.join(", ")}`);
     if (errs.length) {
       problems++;
       console.log(`✗ ${topic.slug}\n  ${errs.join("\n  ")}`);
@@ -86,7 +99,7 @@ async function main() {
     }
     ready.push({ topic, arts });
   }
-  console.log(`Articles: ${ready.length} topics ready (${ready.length * LANGS.length} pages), ${problems} with problems, ${plan.length} planned`);
+  console.log(`Articles: ${ready.length} topics ready (${ready.reduce((n, r) => n + Object.keys(r.arts).length, 0)} pages), ${problems} with problems, ${plan.length} planned`);
   if (mode === "check") process.exit(problems ? 1 : 0);
 
   for (const { topic, arts } of ready) {
@@ -94,6 +107,7 @@ async function main() {
     mkdirSync(dir, { recursive: true });
     for (const l of LANGS) {
       const a = arts[l];
+      if (!a) continue;
       writeFileSync(join(dir, `cover-${l}.svg`), renderCover({ title: a.title, label: LABEL[topic.cluster]?.[l] ?? "", cluster: topic.cluster, lang: l, brand: BRAND }));
       a.figures.forEach((f, i) => writeFileSync(join(dir, `fig-${i + 1}-${l}.svg`), renderFigure(f, l, BRAND)));
     }
@@ -111,10 +125,13 @@ async function main() {
     // Everything not yet live is (re)scheduled, so changing BLOG_POSTS_PER_DAY re-spreads the queue.
     // Order: posts already in the queue keep their order, new topics follow in interleaved order.
     const ordered = interleave(ready.map((r) => ({ ...r, cluster: r.topic.cluster })));
-    // Only topics listed in content/blog/approved.txt (rewritten and fact-checked) join the queue.
-    // Topics not yet live and not approved are held back (unpublished) until they are approved.
-    const approved = readApproved();
-    const held = new Set(ordered.filter((r) => !isLive(existing.get(r.topic.slug)) && !approved.has(r.topic.slug)).map((r) => r.topic.slug));
+    // Only languages the control agent passed go out. A topic with none is held back (unpublished), except a
+    // topic that was already live before the control existed: it stays as it is until it is reviewed.
+    const langsOf = new Map(ordered.map((r) => [r.topic.slug, passedLangs(r.topic, r.arts)]));
+    const held = new Set(ordered.filter((r) => {
+      const ls = langsOf.get(r.topic.slug);
+      return ls ? ls.length === 0 : !isLive(existing.get(r.topic.slug));
+    }).map((r) => r.topic.slug));
     const queued = ordered.filter((r) => !isLive(existing.get(r.topic.slug)) && !held.has(r.topic.slug));
     const rank = (slug: string) => existing.get(slug)?.getTime() ?? Number.MAX_SAFE_INTEGER;
     queued.sort((a, b) => rank(a.topic.slug) - rank(b.topic.slug));
@@ -133,7 +150,7 @@ async function main() {
     const slotOf = new Map(queued.map((r, i) => [r.topic.slug, slots[i]]));
     let created = 0, updated = 0;
     for (const { topic, arts } of ordered) {
-      const json = (pick: (a: Article, l: Lang) => unknown) => Object.fromEntries(LANGS.map((l) => [l, pick(arts[l], l)])) as Prisma.InputJsonObject;
+      const json = (pick: (a: Article, l: Lang) => unknown) => Object.fromEntries(LANGS.filter((l) => arts[l]).map((l) => [l, pick(arts[l], l)])) as Prisma.InputJsonObject;
       const data = {
         kind: "BLOG" as const,
         topic: topic.cluster,
@@ -144,6 +161,8 @@ async function main() {
         keywords: json((a) => a.keywords),
         cover: `/blog/${topic.slug}/cover-{lang}.svg`,
         published: !held.has(topic.slug),
+        langs: langsOf.get(topic.slug) ?? [],
+        seo: json((a) => ({ metaTitle: (a as Article & { metaTitle?: string }).metaTitle, sources: (a as Article & { sources?: unknown[] }).sources ?? [] })),
       };
       if (existing.has(topic.slug)) {
         const slot = slotOf.get(topic.slug);
@@ -155,7 +174,7 @@ async function main() {
       }
     }
     const lastSlot = await db.post.findFirst({ where: { topic: { not: null } }, orderBy: { publishedAt: "desc" }, select: { publishedAt: true } });
-    console.log(`Blog posts: ${created} new, ${updated} updated, ${held.size} held back (not in approved.txt); ${PER_DAY} a day, last goes out ${lastSlot?.publishedAt?.toISOString() ?? "—"}`);
+    console.log(`Blog posts: ${created} new, ${updated} updated, ${held.size} held back (not passed by the control agent); ${PER_DAY} a day, last goes out ${lastSlot?.publishedAt?.toISOString() ?? "—"}`);
   } finally {
     await db.$disconnect();
   }

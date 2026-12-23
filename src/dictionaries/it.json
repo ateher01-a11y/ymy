@@ -1677,6 +1677,8 @@
     "next": "Avanti",
     "page": "Pagina",
     "scheduled": "Questo articolo uscirà il {date}; per ora lo vedono solo gli amministratori.",
+    "sources": "Fonti",
+    "editorial": "A cura della redazione YMY, dati verificati sulle fonti indicate sopra. Aggiornato il {date}.",
     "related": "Leggi anche",
     "cta": "Trova fornitori e prezzi resi nella tua città",
     "ctaButton": "Apri il catalogo",

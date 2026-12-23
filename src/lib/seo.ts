@@ -13,8 +13,10 @@ export { siteBase };
 const OG_LOCALE: Record<Locale, string> = { en: "en_US", ru: "ru_RU", zh: "zh_CN", de: "de_DE", es: "es_ES", it: "it_IT", fr: "fr_FR", tr: "tr_TR", ar: "ar_AE", pt: "pt_BR" };
 
 /** Same page in every language, plus x-default (English) for search engines. */
-export function languageAlternates(path: string) {
-  return { ...Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])), "x-default": `/en${path}` };
+/** hreflang links; a page that exists only in some languages lists only those (x-default = English, else the first). */
+export function languageAlternates(path: string, langs?: string[]) {
+  const ls = langs?.length ? locales.filter((l) => langs.includes(l)) : locales;
+  return { ...Object.fromEntries(ls.map((l) => [l, `/${l}${path}`])), "x-default": `/${ls.includes("en" as never) ? "en" : ls[0]}${path}` };
 }
 
 /**
@@ -41,7 +43,7 @@ export function sentences(parts: (string | null | undefined | false)[], max = 16
   return out;
 }
 
-export function pageMeta(o: { lang: Locale; path: string; title: string; description?: string; images?: string[]; type?: "website" | "article" | "product"; noindex?: boolean; absoluteTitle?: boolean }): Metadata {
+export function pageMeta(o: { lang: Locale; path: string; title: string; description?: string; images?: string[]; type?: "website" | "article" | "product"; noindex?: boolean; absoluteTitle?: boolean; langs?: string[] }): Metadata {
   const url = `/${o.lang}${o.path}`;
   const description = clip(o.description);
   // Every page gets a share picture: its own, else the site card drawn by app/[lang]/opengraph-image.
@@ -50,7 +52,7 @@ export function pageMeta(o: { lang: Locale; path: string; title: string; descrip
   return {
     title: o.absoluteTitle ? { absolute: o.title } : o.title,
     description: description || undefined,
-    alternates: { canonical: url, languages: languageAlternates(o.path), types: { "text/markdown": `/md${url.split("?")[0]}` } },
+    alternates: { canonical: url, languages: languageAlternates(o.path, o.langs), types: { "text/markdown": `/md${url.split("?")[0]}` } },
     openGraph: {
       // Next.js has no og:type "product": product pages add it in products/[slug]/layout.tsx.
       ...(o.type === "product" ? {} : { type: o.type ?? "website" }),
@@ -59,7 +61,7 @@ export function pageMeta(o: { lang: Locale; path: string; title: string; descrip
       description: description || undefined,
       url,
       locale: OG_LOCALE[o.lang],
-      alternateLocale: locales.filter((l) => l !== o.lang).map((l) => OG_LOCALE[l]),
+      alternateLocale: locales.filter((l) => l !== o.lang && (!o.langs?.length || o.langs.includes(l))).map((l) => OG_LOCALE[l]),
       ...(images.length ? { images } : {}),
     },
     twitter: { card: images.length ? "summary_large_image" : "summary", title: o.title, description: description || undefined, ...(images.length ? { images } : {}) },

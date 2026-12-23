@@ -197,7 +197,7 @@ export async function catalogMd(lang: Locale, category?: string | null) {
 /** An article in Markdown: title, summary, body (pictures with absolute URLs), FAQ and its HTML address. */
 export async function blogMd(slug: string, lang: Locale) {
   const p = await db.post.findFirst({ where: { slug, published: true, OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }] } });
-  if (!p) return null;
+  if (!p || (p.langs.length && !p.langs.includes(lang))) return null;
   const base = siteBase();
   // Pictures are files (/blog/{slug}/….svg); other links are portal pages written without a language.
   const body = t(p.body, lang).replace(/\]\((\/[^)\s]*)\)/g, (_, u: string) => `](${base}${/\.svg$/.test(u) ? u : `/${lang}${u}`})`);
@@ -216,6 +216,10 @@ ${faq.length ? `\n## FAQ\n\n${faq.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n"
 /** Live SEO articles for llms.txt: English titles with links to their Markdown copies. */
 export async function blogIndexMd() {
   const base = siteBase();
-  const posts = await db.post.findMany({ where: { published: true, topic: { not: null }, publishedAt: { lte: new Date() } }, orderBy: { publishedAt: "desc" }, select: { slug: true, title: true, excerpt: true } });
-  return posts.map((p) => `- [${t(p.title, "en")}](${base}/md/en/blog/${p.slug}): ${t(p.excerpt, "en")}`).join("\n");
+  const posts = await db.post.findMany({ where: { published: true, topic: { not: null }, publishedAt: { lte: new Date() } }, orderBy: { publishedAt: "desc" }, select: { slug: true, title: true, excerpt: true, langs: true } });
+  // English copy where the article is out in English, else its first language.
+  return posts.map((p) => {
+    const l = (!p.langs.length || p.langs.includes("en") ? "en" : p.langs[0]) as Locale;
+    return `- [${t(p.title, l)}](${base}/md/${l}/blog/${p.slug}): ${t(p.excerpt, l)}`;
+  }).join("\n");
 }

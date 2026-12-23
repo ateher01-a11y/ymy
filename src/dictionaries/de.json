@@ -1677,6 +1677,8 @@
     "next": "Weiter",
     "page": "Seite",
     "scheduled": "Dieser Artikel erscheint am {date} und ist bis dahin nur für Admins sichtbar.",
+    "sources": "Quellen",
+    "editorial": "Erstellt von der YMY-Redaktion, Fakten anhand der oben genannten Quellen geprüft. Aktualisiert am {date}.",
     "related": "Lesen Sie auch",
     "cta": "Lieferanten und Lieferpreise bis in Ihre Stadt finden",
     "ctaButton": "Katalog öffnen",
