@@ -103,3 +103,11 @@ export function privateMeta(pick: (d: Dictionary) => string) {
     return { title: pick(await getDictionary(lang)), robots: { index: false, follow: true } };
   };
 }
+
+/**
+ * Languages whose reference and catalog pages are prerendered at build (Russian for Yandex and the home market,
+ * English as x-default). The other languages render on their first visit and are then cached like the prerendered
+ * ones, so the build stays short while every language still gets its content in the first HTML.
+ */
+export const PRERENDER_LANGS: readonly string[] = ["ru", "en"];
+export const prerendered = (lang: string) => PRERENDER_LANGS.includes(lang);

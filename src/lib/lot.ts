@@ -78,14 +78,14 @@ export function supplyFor(p: Tiered, qty: number): Supply {
 }
 
 /** The lot of this product for the buyer's quantity, or null when the quantity can't be expressed in its units. */
-export function lotFor(p: Tiered, w: Want): Lot | null {
+export function lotFor(p: Tiered, w: Want, now?: Date): Lot | null {
   const asked = toProductUnits(w, p);
   if (asked == null || !p.priceTiers.length) return null;
   const moq = Number(p.moq ?? 0) || 0;
   const qty = Math.max(asked, moq);
   const tiers = [...p.priceTiers].sort((a, b) => Number(a.minQty) - Number(b.minQty));
   const tier = tiers.filter((x) => Number(x.minQty) <= qty).pop() ?? tiers[0];
-  const unitPrice = applyPromo(Number(tier.price), p);
+  const unitPrice = applyPromo(Number(tier.price), p, now);
   const kg = unitKg(p.unit, p.unitWeightKg);
   return {
     want: w, qty, asked, belowMoq: asked < moq, moq, unitPrice, incoterm: tier.incoterm,

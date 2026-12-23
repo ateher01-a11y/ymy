@@ -8,12 +8,13 @@ import { ExportReadiness } from "@/components/export-readiness";
 import { countryCodes } from "@/lib/countries";
 import { dutyFor, extrasUS, territoryOf, type Duty } from "@/lib/duties";
 import { getTariffData } from "@/lib/duties-server";
-import { defaultMode, exportLot, factoryPrice, MARKETS, marketOf, MODES, questionsFor, WAREHOUSE, type LotInput, type Mode } from "@/lib/export-market";
+import { countriesWithTariff, defaultMode, exportLot, FEATURED, factoryPrice, MARKETS, marketOf, MODES, questionsFor, WAREHOUSE, type LotInput, type Mode } from "@/lib/export-market";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { costContext } from "@/lib/landed-cost-server";
 import { countryName, formatMoney } from "@/lib/money";
 import { getRates } from "@/lib/queries";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, prerendered } from "@/lib/seo";
+import { tariffTerritories } from "@/lib/reference";
 import { COLUMN_2 } from "@/lib/us-tariffs";
 
 type Search = Record<string, string | string[] | undefined>;
@@ -31,16 +32,18 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/export/[co
   return pageMeta({ lang, path: `/export/${country}`, title: titleFor(t, country.toUpperCase(), lang), description: t.intro });
 }
 
-/** Export to a country: price on a warehouse there, the same backwards from the market price, readiness check, request. */
-export default function ExportCountryPage(props: PageProps<"/[lang]/export/[country]">) {
-  return (
-    <Suspense fallback={<div className="h-[1600px]" />}>
-      <Body {...props} />
-    </Suspense>
-  );
+/** The export pages of the sitemap (countries with a tariff) are prerendered in the main languages; others render on demand and are cached. */
+export async function generateStaticParams({ params }: { params: { lang: string } }) {
+  const known = prerendered(params.lang) ? countriesWithTariff(countryCodes, await tariffTerritories()) : [];
+  return (known.length ? known : FEATURED.slice(0, 1)).map((c) => ({ country: c.toLowerCase() }));
 }
 
-async function Body({ params, searchParams }: PageProps<"/[lang]/export/[country]">) {
+/**
+ * Export to a country: price on a warehouse there, the same backwards from the market price, readiness check, request.
+ * The heading, the market's rules and the steps are static, outside any <Suspense>, so they are in <main> of the
+ * first HTML response; only the calculator (the visitor's figures in the query, rates and the clock) streams in.
+ */
+export default async function ExportCountryPage({ params, searchParams }: PageProps<"/[lang]/export/[country]">) {
   const { lang, country } = await params;
   if (!hasLocale(lang) || !valid(country)) notFound();
   const dict = await getDictionary(lang);
@@ -55,7 +58,9 @@ async function Body({ params, searchParams }: PageProps<"/[lang]/export/[country
         <h1 className="mt-3 text-[30px] leading-tight text-black">{titleFor(t, dest, lang)}</h1>
         <p className="mt-2 max-w-3xl text-muted">{t.intro}</p>
       </header>
-      <Calculator lang={lang} dict={dict} dest={dest} searchParams={searchParams} />
+      <Suspense fallback={<div className="h-[1200px]" />}>
+        <Calculator lang={lang} dict={dict} dest={dest} searchParams={searchParams} />
+      </Suspense>
       <section data-testid="exp-market">
         <h2 className="text-2xl text-navy">{t.marketTitle}</h2>
         <p className="mt-1 text-muted">{t.marketText}</p>

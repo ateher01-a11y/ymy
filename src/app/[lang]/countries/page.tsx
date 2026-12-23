@@ -1,9 +1,8 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RefNav } from "@/components/site/ref-nav";
-import { db } from "@/lib/db";
+import { productsByOrigin } from "@/lib/reference";
 import { CITIES } from "@/lib/geo";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
@@ -17,21 +16,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/countries"
   return pageMeta({ lang, path: "/countries", title: r.countriesTitle, description: r.countriesIntro });
 }
 
-export default function CountriesPage(props: PageProps<"/[lang]/countries">) {
-  return (
-    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
-      <CountriesPageBody {...props} />
-    </Suspense>
-  );
-}
-
-async function CountriesPageBody({ params }: PageProps<"/[lang]/countries">) {
+/* Rendered from a cached count outside any <Suspense>: the list of countries is in <main> of the first HTML response. */
+export default async function CountriesPage({ params }: PageProps<"/[lang]/countries">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const r = dict.bx.ref;
-  const rows = await db.product.groupBy({ by: ["originCountry"], where: { published: true }, _count: true });
-  const n = new Map(rows.map((x) => [x.originCountry, x._count]));
+  const n = new Map(await productsByOrigin());
   const all = [...new Set([...CITIES.map((c) => c.country), ...n.keys()])].sort((a, b) => countryName(a, lang).localeCompare(countryName(b, lang), lang));
   return (
     <div className="space-y-6">

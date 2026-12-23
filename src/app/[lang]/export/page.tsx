@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { countryCodes } from "@/lib/countries";
-import { db } from "@/lib/db";
+import { tariffTerritories } from "@/lib/reference";
 import { VAT } from "@/lib/duties";
 import { countriesWithTariff, FEATURED, marketOf } from "@/lib/export-market";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
@@ -17,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/export">):
   return pageMeta({ lang, path: "/export", title: t.hubTitle, description: t.hubText });
 }
 
-/** Export by country: the choice of the market. */
+/** Export by country: the choice of the market. Rendered from a cached read, so both lists are in the first HTML. */
 export default async function ExportPage({ params }: PageProps<"/[lang]/export">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
@@ -42,16 +41,13 @@ export default async function ExportPage({ params }: PageProps<"/[lang]/export">
           ))}
         </div>
       </section>
-      <Suspense fallback={<div className="h-96" />}>
-        <Countries lang={lang} t={t} />
-      </Suspense>
+      <Countries lang={lang} t={t} />
     </div>
   );
 }
 
 async function Countries({ lang, t }: { lang: Locale; t: Dictionary["bx"]["export"] }) {
-  const loaded = await db.tariffImport.findMany({ where: { status: "OK" }, select: { territory: true } });
-  const known = countriesWithTariff(countryCodes, loaded.map((x) => x.territory));
+  const known = countriesWithTariff(countryCodes, await tariffTerritories());
   const list = (codes: string[]) => (
     <ul className="mt-3 columns-2 gap-6 text-sm sm:columns-3 lg:columns-5">
       {codes.map((c) => [c, countryName(c, lang)]).sort((a, b) => a[1].localeCompare(b[1], lang)).map(([c, name]) => (

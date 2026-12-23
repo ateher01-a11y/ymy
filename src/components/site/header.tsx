@@ -5,12 +5,12 @@ import { Logo } from "@/components/site/logo";
 import { RegionPicker } from "@/components/site/landed";
 import { AccountIcon, BarsIcon, CartIcon, HitIcon, NewIcon, PromoIcon, SearchIcon, StarIcon } from "@/components/site/header-icons";
 import { CurrencyPicker } from "@/components/site/fx";
-import { categoryChildren, goodsTree, productCounts } from "@/lib/goods";
+import { catalogMenu } from "@/lib/goods";
 import { getCounts } from "@/lib/cart";
 import { getCurrentUser } from "@/lib/auth";
 import { unreadCount } from "@/lib/chat";
 import { LangSwitch } from "@/components/site/lang-switch";
-import { localeNames, t, type Dictionary, type Locale } from "@/lib/i18n";
+import { localeNames, type Dictionary, type Locale } from "@/lib/i18n";
 
 /** Header of the old YMY.ru: dark top bar, logo + search + favorites/cart, dark menu bar with the catalog dropdown. */
 export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
@@ -158,17 +158,17 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
 /** All sections with their groups; the goods themselves are one click further. */
 async function CatalogMenu({ lang }: { lang: Locale }) {
-  const [tree, counts] = await Promise.all([goodsTree(), productCounts()]);
+  const menu = await catalogMenu(lang);
   return (
     <ul className="gap-x-8 text-sm min-[420px]:columns-2 lg:columns-3" data-testid="catalog-menu">
-      {tree.sections.map((c) => (
-        <li key={c.id} className="mb-4 break-inside-avoid">
+      {menu.map((c) => (
+        <li key={c.slug} className="mb-4 break-inside-avoid">
           <Link href={`/${lang}/catalog/${c.slug}`} className="flex gap-2 font-medium hover:text-brand">
             <span aria-hidden>{c.icon}</span>
-            <span>{t(c.name, lang)} {counts.get(c.slug) ? <span className="text-xs font-normal text-slate-400">{counts.get(c.slug)}</span> : null}</span>
+            <span>{c.name} {c.count ? <span className="text-xs font-normal text-slate-400">{c.count}</span> : null}</span>
           </Link>
           <ul className="ms-7 mt-1 space-y-0.5 text-[13px] text-slate-600">
-            {categoryChildren(tree, c.slug).map((g) => <li key={g.id}><Link href={`/${lang}/catalog/${g.slug}`} prefetch={false} className="hover:text-brand">{t(g.name, lang)}</Link></li>)}
+            {c.groups.map((g) => <li key={g.slug}><Link href={`/${lang}/catalog/${g.slug}`} prefetch={false} className="hover:text-brand">{g.name}</Link></li>)}
           </ul>
         </li>
       ))}

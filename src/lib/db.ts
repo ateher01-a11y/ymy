@@ -48,6 +48,14 @@ export async function visibleProductSql(): Promise<Prisma.Sql> {
     : Prisma.sql`EXISTS (SELECT 1 FROM "Company" vc WHERE vc.id = "Product"."companyId" AND NOT vc.blocked)`;
 }
 
+/** Money and quantities as plain numbers: Prisma's Decimal is a class, which "use cache" results can't hold. */
+export function plain<T>(v: T): T {
+  if (Prisma.Decimal.isDecimal(v)) return Number(v) as T;
+  if (Array.isArray(v)) return v.map(plain) as T;
+  if (v && typeof v === "object" && !(v instanceof Date)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, plain(x)])) as T;
+  return v;
+}
+
 /** Unfiltered client for maintenance code that manages demo rows itself (test trips, admin tools). */
 export const dbAll = base;
 

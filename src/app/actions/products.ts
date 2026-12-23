@@ -1,6 +1,8 @@
 "use server";
 
 import { after } from "next/server";
+import { updateTag } from "next/cache";
+import { CATALOG_TAG } from "@/lib/goods";
 import { pingIndexNow } from "@/lib/indexnow";
 import { productSlug } from "@/lib/slug";
 import { redirect } from "next/navigation";
@@ -172,6 +174,7 @@ export async function saveProduct(_prev: ProductFormState, formData: FormData): 
     });
   });
 
+  updateTag(CATALOG_TAG); // catalog counts and reference pages show the change at once
   if (saved.published) after(() => pingIndexNow([`/products/${saved.slug}`, `/companies/${saved.companyId}`]));
   redirect(`/${locale}/products/${saved.slug}`);
 }
@@ -183,5 +186,6 @@ export async function deleteProduct(formData: FormData) {
   const company = user.memberships[0]?.company;
   const id = String(formData.get("productId") ?? "");
   if (company) await db.product.deleteMany({ where: { id, companyId: company.id } });
+  updateTag(CATALOG_TAG);
   redirect(`/${lang}/account/products`);
 }

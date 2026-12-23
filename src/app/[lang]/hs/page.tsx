@@ -17,19 +17,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/hs">): Pro
   return pageMeta({ lang, path: "/hs", title: r.hsTitle, description: r.hsIntro });
 }
 
-export default function HsPage(props: PageProps<"/[lang]/hs">) {
-  return (
-    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
-      <HsPageBody {...props} />
-    </Suspense>
-  );
-}
-
-async function HsPageBody({ params, searchParams }: PageProps<"/[lang]/hs">) {
+/* The list of chapters is rendered outside any <Suspense>, so it is in <main> of the first HTML response. */
+export default async function HsPage({ params, searchParams }: PageProps<"/[lang]/hs">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const code = String((await searchParams).code ?? "").replace(/\D/g, "");
-  if (code.length >= 2) redirect(`/${lang}/hs/${code.slice(0, 6)}`);
   const dict = await getDictionary(lang);
   const r = dict.bx.ref;
   const counts = await productsByChapter();
@@ -41,6 +32,9 @@ async function HsPageBody({ params, searchParams }: PageProps<"/[lang]/hs">) {
         <h1 className="text-2xl font-bold text-navy">{r.hsTitle}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{r.hsIntro}</p>
       </div>
+      <Suspense fallback={null}>
+        <CodeSearch lang={lang} searchParams={searchParams} />
+      </Suspense>
       <form className="flex max-w-md gap-2" role="search">
         <input name="code" inputMode="numeric" placeholder={r.hsSearch} aria-label={r.hsSearch} className="w-full border border-line px-3 py-2" />
         <button className="bg-brand px-5 py-2 text-white">{r.find}</button>
@@ -56,4 +50,11 @@ async function HsPageBody({ params, searchParams }: PageProps<"/[lang]/hs">) {
       </ul>
     </div>
   );
+}
+
+/** The code search form sends ?code=…: that request goes on to the code's page. */
+async function CodeSearch({ lang, searchParams }: { lang: string; searchParams: PageProps<"/[lang]/hs">["searchParams"] }) {
+  const code = String((await searchParams).code ?? "").replace(/\D/g, "");
+  if (code.length >= 2) redirect(`/${lang}/hs/${code.slice(0, 6)}`);
+  return null;
 }

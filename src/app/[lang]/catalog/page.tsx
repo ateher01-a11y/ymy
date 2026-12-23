@@ -3,8 +3,8 @@ import { saveSearch } from "@/app/actions/alerts";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
-import { getHits, getOriginCountries, getProducts, getSuppliers } from "@/lib/queries";
-import { getFx } from "@/lib/fx-server";
+import { catalogFilterLists, catalogFirstPage, getHits, getOriginCountries, getProducts, getSuppliers } from "@/lib/queries";
+import { defaultFx, getFx } from "@/lib/fx-server";
 import { inDisplay } from "@/lib/fx";
 import { countryName } from "@/lib/money";
 import { getFavoriteIds } from "@/lib/cart";
@@ -36,21 +36,31 @@ export default async function CatalogPage({ params, searchParams }: PageProps<"/
   const dict = await getDictionary(lang);
   return (
     <div>
-      <Suspense fallback={<div className="h-96" />}>
+      <Suspense fallback={<CatalogDefault lang={lang} dict={dict} />}>
         <Catalog lang={lang} dict={dict} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-
-
 const PER_PAGE = 48;
-const field = "mt-1 w-full border border-blue-300 bg-[#EDEFF4] px-3 py-2 text-sm outline-none focus:border-brand";
+
+/**
+ * The catalog as it is without filters (first page, the language's currency, no delivery city or favourites),
+ * from cached reads. Prerendered as the fallback of the visitor's own view, so the heading, the sections and the
+ * first products are in <main> of the first HTML response; the visitor's view replaces it as it streams in.
+ */
+export async function CatalogDefault({ lang, dict, category }: { lang: Locale; dict: Dictionary; category?: string }) {
+  return <CatalogView lang={lang} dict={dict} sp={{}} category={category} live={false} />;
+}
 
 /** Catalog of the old site: category tags, filter bar (name, supplier, price, promo / hits / new), product tiles. */
 export async function Catalog({ lang, dict, searchParams, category }: { lang: Locale; dict: Dictionary; searchParams: SP; category?: string }) {
-  const sp = await searchParams;
+  return <CatalogView lang={lang} dict={dict} sp={await searchParams} category={category} live />;
+}
+const field = "mt-1 w-full border border-blue-300 bg-[#EDEFF4] px-3 py-2 text-sm outline-none focus:border-brand";
+
+async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; dict: Dictionary; sp: Awaited<SP>; category?: string; live: boolean }) {
   const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
   const num = (v: unknown) => (typeof v === "string" && v && Number.isFinite(Number(v)) ? Number(v) : undefined);
   // A category has its own URL (/catalog/metals); ?category= only from old links and forms (proxy redirects those).
@@ -73,25 +83,28 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
   const want = parseWant(sp.qty, sp.qu);
   const world = (["below", "level", "above"] as const).find((v) => v === sp.world);
   const bench = BENCH.get(str(sp.bench) ?? "");
-  const fx = await getFx(lang);
+  const fx = live ? await getFx(lang) : await defaultFx(lang);
   // Prices of different currencies compare in the buyer's currency, conversion and transfer costs included.
   const buyer = (v: number, cur: string) => inDisplay(v, cur, fx).value;
-  const [tree, counts, found, origins, suppliers, favs, hitList] = await Promise.all([
+  // The default view reads only the first page; the visitor's view reads every match (filters, sorting, pages).
+  const first = live ? null : await catalogFirstPage(active, PER_PAGE);
+  const [tree, counts, found, lists, favs, hitList] = await Promise.all([
     goodsTree(),
     productCounts(),
-    getProducts({ categorySlug: active, q, hs, origin, incoterm, companyId: supplier, promo, newDays: fresh ? 30 : undefined }),
-    getOriginCountries(),
-    getSuppliers(),
-    getFavoriteIds(),
+    first ? first.products : getProducts({ categorySlug: active, q, hs, origin, incoterm, companyId: supplier, promo, newDays: fresh ? 30 : undefined }),
+    live ? Promise.all([getOriginCountries(), getSuppliers()]).then(([origins, suppliers]) => ({ origins, suppliers })) : catalogFilterLists(),
+    live ? getFavoriteIds() : new Set<string>(),
     hits ? getHits(1000) : Promise.resolve([]),
   ]);
+  const { origins, suppliers } = lists;
+  const now = first?.at;
   // The price the buyer would really pay per unit: the tier of the wanted quantity, or of the minimum order when none is given.
-  const priceAt = new Map(found.map((p) => [p.id, lotFor(p, want ?? { qty: Number(p.moq) || 1, unit: "auto" })?.unitPrice ?? Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p)))] as const));
+  const priceAt = new Map(found.map((p) => [p.id, lotFor(p, want ?? { qty: Number(p.moq) || 1, unit: "auto" }, now)?.unitPrice ?? Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p, now)))] as const));
   const bestPrice = (p: (typeof found)[number]) => priceAt.get(p.id)!;
   const hitIds = new Set(hitList.slice(0, 20).map((h) => h.id));
   let products = found.filter((p) => (!hits || hitIds.has(p.id)) && (priceMin == null || buyer(bestPrice(p), p.currency) >= priceMin) && (priceMax == null || buyer(bestPrice(p), p.currency) <= priceMax));
   // World benchmark price (exchange-traded goods): filter by "below / at / above the world price" and by commodity.
-  const { stats: worldStats } = await getWorldStats();
+  const { stats: worldStats } = live ? await getWorldStats() : { stats: new Map() };
   const vsWorld = new Map(products.map((p) => [p.id, compareWorld(p, bestPrice(p), worldStats, fx.rates)] as const));
   if (bench) products = products.filter((p) => benchmarkFor(p.hsCode, p.name)?.code === bench.code);
   if (world) products = products.filter((p) => vsWorld.get(p.id)?.verdict === (world as Verdict));
@@ -101,7 +114,7 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
   const notConvertible = want ? products.filter((p) => !lots.get(p.id)).length : 0;
   if (want) products = products.filter((p) => lots.get(p.id));
   // Delivery to the chosen city: the filter's city, otherwise the buyer's saved region — for the buyer's lot when given.
-  const ctx = await deliveryContext(toParam ?? null);
+  const ctx = live ? await deliveryContext(toParam ?? null) : null;
   const est = new Map(ctx ? products.map((p) => [p.id, estimateDelivery(p, ctx.to, ctx.rates, ctx.offers, ctx.card, lots.get(p.id)?.qty)] as const) : []);
   // Import duty into the delivery country (VAT apart: usually recoverable for businesses).
   const tariff = ctx ? await getTariffData(territoryOf(ctx.to.country), products.map((p) => p.hsCode)) : null;
@@ -130,6 +143,7 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
   if (sort === "expensive") products = [...products].sort((a, b) => goods(b) - goods(a));
   if (sort === "world") products = [...products].sort((a, b) => (vsWorld.get(a.id)?.diffPct ?? Infinity) - (vsWorld.get(b.id)?.diffPct ?? Infinity));
   const query = wantQuery(want);
+  const total = first ? first.total : products.length;
   const c = dict.catalog;
   const f = dict.catalogPage;
   const path = tree.path(active);
@@ -243,7 +257,7 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
       </form>
 
       {bench && <p className="mb-2 text-sm" data-testid="bench-filter">{dict.world.benchFilter.replace("{name}", benchName(bench, lang))} · <Link href={`/${lang}/exchanges`} className="text-brand hover:underline">{dict.world.all}</Link></p>}
-      <p className="mb-4 text-sm text-muted">{c.found}: {products.length}</p>
+      <p className="mb-4 text-sm text-muted">{c.found}: {total}</p>
       {notConvertible > 0 && want && <p className="mb-4 text-sm text-amber-700" data-testid="qty-hidden">{dict.lot.hidden.replace("{n}", String(notConvertible)).replace("{unit}", unitLabel(want.unit, dict))}</p>}
 
       {products.length === 0 ? (
@@ -260,10 +274,10 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
               rows={products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => ({ id: p.id, slug: p.slug, name: t(p.name, lang), unit: p.unit, currency: p.currency, price: lots.get(p.id)?.unitPrice ?? bestPrice(p), e: est.get(p.id) }))}
             />
           )}
-          <TileGrid>{products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} to={toParam ?? null} lot={want ? { l: lots.get(p.id)!, e: est.get(p.id) ?? null, duty: duties.get(p.id) ?? null, sheet: sheets.get(p.id) ?? null } : null} query={query} />)}</TileGrid>
-          {products.length > PER_PAGE && (
+          <TileGrid>{products.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} now={now} fav={favs.has(p.id)} to={toParam ?? null} lot={want ? { l: lots.get(p.id)!, e: est.get(p.id) ?? null, duty: duties.get(p.id) ?? null, sheet: sheets.get(p.id) ?? null } : null} query={query} />)}</TileGrid>
+          {total > PER_PAGE && (
             <nav className="mt-8 flex flex-wrap gap-1.5" data-testid="pager">
-              {Array.from({ length: Math.ceil(products.length / PER_PAGE) }, (_, i) => i + 1).map((n) => {
+              {Array.from({ length: Math.ceil(total / PER_PAGE) }, (_, i) => i + 1).map((n) => {
                 const qs = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === "string" && k !== "page" ? [[k, v]] : [])));
                 if (n > 1) qs.set("page", String(n));
                 return (
@@ -274,7 +288,8 @@ export async function Catalog({ lang, dict, searchParams, category }: { lang: Lo
           )}
         </>
       )}
-      <CatalogLd lang={lang} dict={dict} category={active} page={page} products={!filtered && sort === "new" ? products.slice((page - 1) * PER_PAGE, page * PER_PAGE) : null} />
+      {/* Structured data once per page: in the visitor's view, which also knows the page number and filters. */}
+      {live && <CatalogLd lang={lang} dict={dict} category={active} page={page} products={!filtered && sort === "new" ? products.slice((page - 1) * PER_PAGE, page * PER_PAGE) : null} />}
     </>
   );
 }

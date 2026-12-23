@@ -1,17 +1,27 @@
 import "server-only";
 import { cache } from "react";
+import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
 import { UNIONS, dutyFor, territoryOf, type LiveSet, type TariffData } from "@/lib/duties";
 import { OFFICIAL, hsKey, type Leaf } from "@/lib/tariff-live";
 
-/** All WITS tariff lines of a customs territory (about 5 000), once per request. */
-const witsData = cache(async (territory: string): Promise<TariffData> => {
+/**
+ * All WITS tariff lines of a customs territory (about 5 000): once per request, and from the data cache across
+ * requests (the tariffs are reloaded by a script a few times a year), so prerendering HS pages that show the
+ * duties of nine importers doesn't read 45 000 rows per page.
+ */
+const witsData = cache((territory: string) => cachedWits(territory));
+
+async function cachedWits(territory: string): Promise<TariffData> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("tariffs");
   const imp = await db.tariffImport.findUnique({ where: { territory } });
   if (!imp) return null;
   if (imp.status !== "OK") return { year: imp.year, status: imp.status, lines: [] };
   const lines = await db.tariffLine.findMany({ where: { territory } });
   return { year: imp.year, status: "OK", lines: lines.map((l) => ({ hs6: l.hs6, ratePct: Number(l.ratePct), specific: l.specific })) };
-});
+}
 
 /** Official tariff lines for a list of HS keys ("7208,730411"). */
 const liveData = cache(async (territory: string, keys: string): Promise<LiveSet[]> => {

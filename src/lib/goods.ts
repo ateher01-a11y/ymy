@@ -1,11 +1,13 @@
 import "server-only";
 /**
  * The tree of goods of the catalog: sections → groups → goods (loaded from prisma/data/goods on deploy).
- * It only changes with a deploy, so the process keeps it in memory for a few minutes; product counts are always fresh.
+ * Rows and product counts come from the data cache ("use cache", refreshed hourly and on a deploy), so catalog
+ * and reference pages built on them are prerendered and their content is in the first HTML response.
  */
-import { connection } from "next/server";
+import { cacheLife, cacheTag } from "next/cache";
 import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
+import { t, type Locale } from "@/lib/i18n";
 
 export type GoodsCategory = { id: string; slug: string; name: unknown; icon: string | null; parentId: string | null; hsCodes: string[]; unit: string | null; madeFrom: string[] };
 
@@ -24,14 +26,23 @@ export type GoodsTree = {
 /** Products and tenders of a category and of everything below it (the tree is three levels deep). */
 export const inCategory = (slug: string): Prisma.CategoryWhereInput => ({ OR: [{ slug }, { parent: { slug } }, { parent: { parent: { slug } } }] });
 
-const KEEP_MS = 5 * 60_000;
-let cached: Promise<GoodsTree> | null = null;
+/** Cache tag of the catalog's cached reads (tree, counts, product lists of reference pages). */
+export const CATALOG_TAG = "catalog";
 
-async function load(): Promise<GoodsTree> {
-  const all: GoodsCategory[] = await db.category.findMany({
+async function categoryRows(): Promise<GoodsCategory[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  return db.category.findMany({
     orderBy: [{ sort: "asc" }, { slug: "asc" }],
     select: { id: true, slug: true, name: true, icon: true, parentId: true, hsCodes: true, unit: true, madeFrom: true },
   });
+}
+
+/** The tree is built once per list of rows the cache hands out (the same rows give the same tree). */
+const trees = new WeakMap<GoodsCategory[], GoodsTree>();
+
+function build(all: GoodsCategory[]): GoodsTree {
   const byId = new Map(all.map((c) => [c.id, c]));
   const bySlug = new Map(all.map((c) => [c.slug, c]));
   const children = new Map<string, GoodsCategory[]>();
@@ -55,26 +66,47 @@ async function load(): Promise<GoodsTree> {
 }
 
 export async function goodsTree(): Promise<GoodsTree> {
-  await connection();
-  if (!cached) {
-    const mine = load();
-    cached = mine;
-    const drop = () => { if (cached === mine) cached = null; };
-    // A failed read must not stick; a timer instead of the clock (prerendering forbids reading the time).
-    mine.then(() => setTimeout(drop, KEEP_MS).unref?.(), drop);
-  }
-  return cached;
+  const rows = await categoryRows();
+  let tree = trees.get(rows);
+  if (!tree) trees.set(rows, (tree = build(rows)));
+  return tree;
+}
+
+/** One line of the header's catalog menu: a section or a group, its name in one language and its product count. */
+export type MenuItem = { slug: string; name: string; icon: string | null; count: number; groups: { slug: string; name: string }[] };
+
+/**
+ * The header's catalog menu in one language. It is on every page, and every cache entry a prerendered page reads is
+ * stored with that page: the full tree (all goods, ten languages) made each page's stored state ~0.7 MB and the build
+ * ran out of memory. This read keeps the entry to the few kilobytes the menu shows.
+ */
+export async function catalogMenu(lang: string): Promise<MenuItem[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  const [tree, counts] = await Promise.all([goodsTree(), productCounts()]);
+  const name = (v: unknown) => t(v, lang as Locale);
+  return tree.sections.map((c) => ({
+    slug: c.slug, name: name(c.name), icon: c.icon, count: counts.get(c.slug) ?? 0,
+    groups: (tree.children.get(c.id) ?? []).map((g) => ({ slug: g.slug, name: name(g.name) })),
+  }));
 }
 
 export const categoryChildren = (tree: GoodsTree, slug: string) => tree.children.get(tree.bySlug.get(slug)?.id ?? "") ?? [];
 
 /** Published products per category slug, those of the levels below included. */
 export async function productCounts(): Promise<Map<string, number>> {
-  await connection();
+  return new Map(await countRows());
+}
+
+async function countRows(): Promise<[string, number][]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
   const [tree, rows] = await Promise.all([goodsTree(), db.product.groupBy({ by: ["categoryId"], where: { published: true, company: { blocked: false } }, _count: true })]);
   const out = new Map<string, number>();
   for (const r of rows) for (const c of tree.path(tree.byId.get(r.categoryId)?.slug)) out.set(c.slug, (out.get(c.slug) ?? 0) + r._count);
-  return out;
+  return [...out];
 }
 
 const clean = (s: string) => s.toLowerCase().replace(/ё/g, "е");

@@ -1,13 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { RefNav } from "@/components/site/ref-nav";
 import { CITIES, cityById, cityName, distanceKm, type City } from "@/lib/geo";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { PORTS, tripsThrough } from "@/lib/reference";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, prerendered } from "@/lib/seo";
 import { osmEmbed } from "@/lib/tracking";
 import { JsonLd } from "@/components/site/json-ld";
 import { portLd } from "@/lib/structured-data";
@@ -23,15 +22,16 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/ports/[id]
   return pageMeta({ lang, path: `/ports/${id}`, title: r.portTitle.replace("{name}", name), description: r.portIntro.replace("{name}", name).replace("{country}", countryName(p.country, lang)) });
 }
 
-export default function PortPage(props: PageProps<"/[lang]/ports/[id]">) {
-  return (
-    <Suspense fallback={<div className="h-96 animate-pulse bg-slate-200" />}>
-      <PortPageBody {...props} />
-    </Suspense>
-  );
+/** Every port is prerendered in the main languages; the other languages render on the first visit and are cached. */
+export async function generateStaticParams({ params }: { params: { lang: string } }) {
+  return prerendered(params.lang) ? PORTS.map((p) => ({ id: p.id })) : [{ id: PORTS[0].id }];
 }
 
-async function PortPageBody({ params }: PageProps<"/[lang]/ports/[id]">) {
+/*
+ * The page is rendered from static data and cached reads, outside any <Suspense>, so its text is in <main> of the
+ * first HTML response (crawlers that don't run scripts index it instead of an empty placeholder).
+ */
+export default async function PortPage({ params }: PageProps<"/[lang]/ports/[id]">) {
   const { lang, id } = await params;
   const p = portOf(id);
   if (!hasLocale(lang) || !p) notFound();
@@ -62,9 +62,7 @@ async function PortPageBody({ params }: PageProps<"/[lang]/ports/[id]">) {
         </section>
         {map && <iframe title={name} src={map} className="h-64 w-full border border-line lg:col-span-2" loading="lazy" />}
       </div>
-      <Suspense fallback={<div className="h-32 animate-pulse bg-slate-200" />}>
-        <Trips lang={lang} dict={dict} p={p} />
-      </Suspense>
+      <Trips lang={lang} dict={dict} p={p} />
       <section>
         <h2 className="mb-2 font-semibold">{r.nearPorts}</h2>
         <div className="flex flex-wrap gap-2 text-sm">
