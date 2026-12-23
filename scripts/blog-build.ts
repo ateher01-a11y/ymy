@@ -5,14 +5,15 @@
  * Publication is spread out: at most BLOG_POSTS_PER_DAY posts a day (one post = one topic in all 10 languages;
  * default 1, i.e. 10 language pages a day). Published posts keep their date; every post not yet live is
  * re-spread on each run, so changing the rate re-plans the queue. A topic is published only when all 10
- * languages pass the checks.
+ * languages pass the checks and its slug is listed in content/blog/approved.txt (texts rewritten to the
+ * current WRITING.md and fact-checked); other not-yet-live topics are held back unpublished.
  *
  *   npx tsx scripts/blog-build.ts            # draw pictures and write posts
  *   npx tsx scripts/blog-build.ts --check    # only check the files (no database)
  *   npx tsx scripts/blog-build.ts --images   # only draw pictures (no database)
  *   npx tsx scripts/blog-build.ts --check --only=slug1,slug2   # check some topics
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { LANGS, checkArticle, readArticle, readPlan, type Article, type Lang } from "./blog-content";
 import { renderCover, renderFigure } from "../src/lib/blog-figures";
@@ -45,6 +46,13 @@ function interleave<T extends { cluster: string }>(items: T[]) {
   const lists = [...groups.values()];
   for (let i = 0; out.length < items.length; i++) for (const l of lists) if (l[i]) out.push(l[i]);
   return out;
+}
+
+/** Slugs approved for publication, one per line in content/blog/approved.txt ("#" starts a comment). */
+function readApproved() {
+  const file = join(process.cwd(), "content/blog/approved.txt");
+  if (!existsSync(file)) return new Set<string>();
+  return new Set(readFileSync(file, "utf8").split("\n").map((l) => l.replace(/#.*/, "").trim()).filter(Boolean));
 }
 
 async function main() {
@@ -103,7 +111,11 @@ async function main() {
     // Everything not yet live is (re)scheduled, so changing BLOG_POSTS_PER_DAY re-spreads the queue.
     // Order: posts already in the queue keep their order, new topics follow in interleaved order.
     const ordered = interleave(ready.map((r) => ({ ...r, cluster: r.topic.cluster })));
-    const queued = ordered.filter((r) => !isLive(existing.get(r.topic.slug)));
+    // Only topics listed in content/blog/approved.txt (rewritten and fact-checked) join the queue.
+    // Topics not yet live and not approved are held back (unpublished) until they are approved.
+    const approved = readApproved();
+    const held = new Set(ordered.filter((r) => !isLive(existing.get(r.topic.slug)) && !approved.has(r.topic.slug)).map((r) => r.topic.slug));
+    const queued = ordered.filter((r) => !isLive(existing.get(r.topic.slug)) && !held.has(r.topic.slug));
     const rank = (slug: string) => existing.get(slug)?.getTime() ?? Number.MAX_SAFE_INTEGER;
     queued.sort((a, b) => rank(a.topic.slug) - rank(b.topic.slug));
     // Slots: PER_DAY a day, evenly from 06:00 to 20:00 UTC. Today's slots already used by live posts are skipped.
@@ -131,19 +143,19 @@ async function main() {
         faq: json((a) => a.faq),
         keywords: json((a) => a.keywords),
         cover: `/blog/${topic.slug}/cover-{lang}.svg`,
-        published: true,
+        published: !held.has(topic.slug),
       };
       if (existing.has(topic.slug)) {
         const slot = slotOf.get(topic.slug);
-        await db.post.update({ where: { slug: topic.slug }, data: { ...data, ...(slot ? { publishedAt: slot } : {}) } });
+        await db.post.update({ where: { slug: topic.slug }, data: { ...data, ...(slot ? { publishedAt: slot } : held.has(topic.slug) ? { publishedAt: null } : {}) } });
         updated++;
       } else {
-        await db.post.create({ data: { slug: topic.slug, ...data, publishedAt: slotOf.get(topic.slug) } });
+        await db.post.create({ data: { slug: topic.slug, ...data, publishedAt: slotOf.get(topic.slug) ?? null } });
         created++;
       }
     }
     const lastSlot = await db.post.findFirst({ where: { topic: { not: null } }, orderBy: { publishedAt: "desc" }, select: { publishedAt: true } });
-    console.log(`Blog posts: ${created} new, ${updated} updated; ${PER_DAY} a day, last goes out ${lastSlot?.publishedAt?.toISOString() ?? "—"}`);
+    console.log(`Blog posts: ${created} new, ${updated} updated, ${held.size} held back (not in approved.txt); ${PER_DAY} a day, last goes out ${lastSlot?.publishedAt?.toISOString() ?? "—"}`);
   } finally {
     await db.$disconnect();
   }
