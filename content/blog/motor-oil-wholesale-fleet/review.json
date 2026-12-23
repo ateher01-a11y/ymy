@@ -1,15 +1,15 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 60.5,
-    "classicNausea": 4.24
+    "water": 61.2,
+    "classicNausea": 4.36
   },
   "langs": {
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint clean; Advego water 60.5%, nausea 4.24. Confirmed: ГОСТ 17479.1-2015 (meganorm) tables A.2 (3з 5W, 4з 10W, 5з 15W, 6з 20W, 14 and 16 → 40, 5з/14 → 15W-40) and A.3 (Д2 → CD, Е2 → CF-4, no analog for CH, CJ), NEQ to SAE J300:2013; API page: CK-4 for 2017 MY on-highway and Tier 4 non-road, FA-4 XW-30 not interchangeable with CK-4, CJ-4, CI-4 PLUS, CI-4, CH-4, SP introduced May 2020; Infineum ACEA 2022: E6/E9 removed and replaced by E8/E11, sulphated ash E4 2.0, E7 2.0, E8 1.0, E11 1.0, new claims from 1 May 2023, 2016 sequences marketed until 1 May 2024; ТР ТС 030/2012 (alta): schemes 1Д/2Д, label items, единый знак on each unit and in the passport, passport in Russian and/or state language, flash point open cup ≥135 °C for oils. Own use (annual volume formula, ACEA E6→E8 tender mistake) and recommendation fine. Fix: (1) FAQ 1 'заменена на E8, у которой сульфатная зольность тоже ограничена 1,0%': 'тоже' states E6's limit, which no source shows; write 'у E8 сульфатная зола не более 1,0%'. (2) Unsourced statements about third parties presented as fact: 'гарантийный сервис дилера проверяет именно допуск' and 'в гарантийном споре дилер запросит паспорт залитой партии': reword as advice (check the warranty terms in the service book) or source them. (3) Fig 1 'Что заменяет' cells for E4-22 and E7-22 contain '—': WRITING §5 allows the dash only by grammar; write 'не заменяет' or 'новой нет'. (4) 'Две-три позиции вместо восьми' is an invented figure: drop 'вместо восьми'; 'Считаем по той же формуле.' is an empty sentence: delete."
+      "verdict": "pass",
+      "notes": "Lint ok, Advego water 61.2 / nausea 4.36 (close to the 4.5 limit). The following facts are confirmed: GOST 17479.1-2015 tables A.2/A.3 (3з–6з → 5W–20W, 14/16 → SAE 40, 5з/14 → 15W-40, NEQ, Д2=CD, Е2=CF-4, no analogue for CH/CJ); API (CK-4 for 2017 MY and Tier 4 and backward compatible with CJ-4/CI-4 PLUS/CI-4/CH-4, FA-4 XW-30 not interchangeable, SP May 2020); Infineum ACEA 2022 Rev.1 Oct 2023 (E6/E9 replaced by E8/E11, sulphated ash 1.0/2.0, mandatory 1 May 2023, 2016 oils marketable until 1 May 2024); TR TS 030/2012 (1Д/2Д, marking incl. batch number and storage conditions, the single mark on each package unit and in the passport, passport language, open-cup flash point ≥135 °C). The example calculation is labelled as conditional."
     },
-    "ar": {
+    "en": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
@@ -17,15 +17,11 @@
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
-    "en": {
+    "fr": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
     "es": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
-    },
-    "fr": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
@@ -38,6 +34,10 @@
       "notes": "old draft, not rewritten yet"
     },
     "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },

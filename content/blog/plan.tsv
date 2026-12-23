@@ -13,7 +13,7 @@ bunkering-st-petersburg-port	oil	бункеровка судов в порту �
 road-bitumen-wholesale	oil	битум дорожный оптом	road bitumen wholesale	приёмка дорожного битума на АБЗ	ru
 bitumen-grades-bnd-pmb	oil	марки битума БНД и ПБВ	bitumen grades BND PMB	чем отличаются марки битума БНД и ПБВ	ru
 lpg-propane-butane-wholesale	oil	СУГ пропан-бутан оптом	LPG propane butane wholesale	чем отличаются марки СУГ	ru
-naphtha-export	oil	нафта прямогонный бензин экспорт	naphtha straight-run gasoline export	характеристики нафты для экспорта	ru en
+naphtha-export	oil	нафта прямогонный бензин экспорт	naphtha straight-run gasoline export	код тн вэд нафты и экспортный контракт	ru en
 vacuum-gasoil-vgo	oil	вакуумный газойль VGO	vacuum gas oil VGO trade	где применяется вакуумный газойль	ru en
 base-oils-sn-150-500	oil	базовые масла SN 150 SN 500 оптом	base oils SN150 SN500 bulk	характеристики базовых масел SN 150 и SN 500	ru en
 industrial-lubricants-bulk	oil	индустриальные масла оптом	industrial lubricants in bulk	как подобрать индустриальное масло по классу вязкости	ru
@@ -26,7 +26,7 @@ granulated-sulfur-trade	oil	сера гранулированная оптом	g
 paraffin-wax-wholesale	oil	парафин оптом	paraffin wax wholesale	марки парафина и их применение	ru
 heating-oil-furnace-fuel	oil	печное топливо оптом	furnace heating oil wholesale	какое печное топливо выбрать для котельной	ru
 kerosene-technical	oil	керосин технический оптом	technical kerosene bulk	применение и требования к техническому керосину	ru
-gas-condensate-stable	oil	стабильный газовый конденсат	stable gas condensate trade	стабильный газовый конденсат характеристики	ru en
+gas-condensate-stable	oil	стабильный газовый конденсат	stable gas condensate trade	характеристики стабильного газового конденсата	ru en
 fuel-additives-depressant	oil	депрессорные присадки к дизелю	diesel cold flow additives	как работают депрессорные присадки к дизелю	ru
 oil-depot-how-it-works	oil	как работает нефтебаза	how an oil depot works	как работает нефтебаза	ru
 rail-tank-car-loading	oil	налив нефтепродуктов в ж/д цистерны	rail tank car loading petroleum	как наливают нефтепродукты в ж/д цистерны	ru

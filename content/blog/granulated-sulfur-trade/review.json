@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 56.9,
+    "classicNausea": 4.36
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Сверено: ГОСТ 127.1-93 (введён 01.01.1997, таблица пяти сортов полностью, 200 мм для экспорта, полувагоны с нижними люками, крытые вагоны по согласованию, обогреваемые цистерны, UN 1350/2448, гранулы не упомянуты); UK P&I Carefully to Carry 2023 (группа C/B, класс 4.1, Канада 1989, удвоение скорости на 10 °C, хлориды, пирофорный сульфид железа, статика, SO2, подготовка трюма, 60 кг извести на 200 л, 30–40 суток, мешковина, льяльные воды, зачистка после выгрузки); tks.ru 2503 (исключения 2802/3808, 2503 00 100 0 и 2503 00 900 0). Мелкие уточнения при следующей правке: ГОСТ 127.1-93 заменил ГОСТ 127-76 лишь частично (разделы 1, 2, 3, 5, 6); 30–40 суток в источнике относятся к канадской сере. Тошнота 4,36 близка к пределу 4,5."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
