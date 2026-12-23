@@ -53,16 +53,24 @@ function interleave<T extends { cluster: string }>(items: T[]) {
  * Languages of a topic that may go to the site: the control agent passed them (review.json), the formal check
  * (scripts/blog-lint.ts) finds no error, and plan.tsv lists them (or lists none). null = never reviewed.
  */
-function passedLangs(topic: Topic, arts: Record<Lang, Article>): Lang[] | null {
+function passedLangs(topic: Topic, arts: Record<Lang, Article>, wasLive: boolean): Lang[] | null {
   const review = readReview(topic.slug);
   if (!Object.keys(review).length) return null;
-  const siblings = new Set(readPlan().filter((t) => !t.drop).map((t) => t.slug));
+  // Pages that were live before the control existed are not taken off the site automatically (the owner decides).
+  if (wasLive) {
+    const bad = LANGS.filter((l) => arts[l] && !(review[l]?.verdict === "pass" && lintOk(topic, arts, l)));
+    if (bad.length) console.log(`! ${topic.slug}: live, not passed in ${bad.join(" ")}; kept online`);
+    return null;
+  }
   return LANGS.filter((l) => {
     if (topic.langs && !topic.langs.includes(l)) return false;
-    if (review[l]?.verdict !== "pass") return false;
-    const q = l === "ru" ? topic.query : undefined;
-    return lintArticle(arts[l] as never, l, { query: q, siblings }).errors.length === 0;
+    return review[l]?.verdict === "pass" && lintOk(topic, arts, l);
   });
+}
+
+function lintOk(topic: Topic, arts: Record<Lang, Article>, l: Lang) {
+  const siblings = new Set(readPlan().filter((t) => !t.drop).map((t) => t.slug));
+  return lintArticle(arts[l] as never, l, { query: l === "ru" ? topic.query : undefined, siblings }).errors.length === 0;
 }
 
 async function main() {
@@ -127,7 +135,7 @@ async function main() {
     const ordered = interleave(ready.map((r) => ({ ...r, cluster: r.topic.cluster })));
     // Only languages the control agent passed go out. A topic with none is held back (unpublished), except a
     // topic that was already live before the control existed: it stays as it is until it is reviewed.
-    const langsOf = new Map(ordered.map((r) => [r.topic.slug, passedLangs(r.topic, r.arts)]));
+    const langsOf = new Map(ordered.map((r) => [r.topic.slug, passedLangs(r.topic, r.arts, isLive(existing.get(r.topic.slug)))]));
     const held = new Set(ordered.filter((r) => {
       const ls = langsOf.get(r.topic.slug);
       return ls ? ls.length === 0 : !isLive(existing.get(r.topic.slug));
