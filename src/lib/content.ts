@@ -1,5 +1,6 @@
 import "server-only";
 import { connection } from "next/server";
+import { cacheLife, cacheTag } from "next/cache";
 import type { PostKind } from "@prisma/client";
 import { db } from "@/lib/db";
 
@@ -57,6 +58,36 @@ export function paragraphs(text: string) {
 export function slugify(s: string) {
   const map: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "ts", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };
   return s.toLowerCase().split("").map((c) => map[c] ?? c).join("").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80) || "post";
+}
+
+/*
+ * Cached readers for the public article page. They read no cookies or request data, so the article is part of
+ * the prerendered HTML (and of a crawler's first response) instead of streaming in after the footer.
+ * A post scheduled for later shows up within an hour of its time (cacheLife "hours"); a deploy refreshes all.
+ */
+export async function getLivePost(slug: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("posts");
+  return db.post.findFirst({ where: { slug, ...live() } });
+}
+
+export async function getLivePosts(opts: { topic?: string; take?: number; excludeId?: string; lang?: string } = {}) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("posts");
+  return db.post.findMany({
+    where: { AND: [live(), inLang(opts.lang)], ...(opts.topic ? { topic: opts.topic } : {}), ...(opts.excludeId ? { id: { not: opts.excludeId } } : {}) },
+    orderBy: { publishedAt: "desc" },
+    take: opts.take,
+  });
+}
+
+export async function getLiveSlugs(lang?: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("posts");
+  return (await db.post.findMany({ where: { AND: [live(), inLang(lang)] }, select: { slug: true } })).map((p) => p.slug);
 }
 
 /** Slugs of the blog posts that are out now (to drop links to articles that are still scheduled). */

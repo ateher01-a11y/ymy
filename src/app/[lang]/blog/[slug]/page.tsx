@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t } from "@/lib/i18n";
-import { getPost, getPosts, liveSlugs, paragraphs, postInLang, postSeo } from "@/lib/content";
+import { getLivePost, getLivePosts, getLiveSlugs, getPost, paragraphs, postInLang, postSeo, type PostRow } from "@/lib/content";
 import { getCurrentUser } from "@/lib/auth";
 import { PostCard } from "@/components/site/post-card";
 import { Zagolovok } from "@/components/site/product-tile";
@@ -24,7 +24,7 @@ type Faq = { q: string; a: string }[];
 export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) return {};
-  const p = await getPost(decodeURIComponent(slug));
+  const p = await getLivePost(decodeURIComponent(slug));
   if (!p || !postInLang(p, lang)) return { robots: { index: false } };
   // Share picture: PNG drawn by ./opengraph-image (social networks don't show SVG); the SVG cover is for the page.
   const og = p.topic ? `/${lang}/blog/${p.slug}/opengraph-image` : coverFor(p.cover, lang);
@@ -38,29 +38,50 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
   };
 }
 
-export default function PostPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
+/** Live articles are prerendered at build; one that goes out later is rendered on its first visit and cached. */
+export async function generateStaticParams({ params }: { params: { lang: string } }) {
+  const slugs = hasLocale(params.lang) ? await getLiveSlugs(params.lang) : [];
+  // Cache Components needs at least one entry; an unknown slug just renders the 404 page.
+  return slugs.length ? slugs.map((slug) => ({ slug })) : [{ slug: "-" }];
+}
+
+/*
+ * The public article is rendered from cached data and outside any <Suspense>, so its text is in <main> of the
+ * first HTML response. Crawlers that don't run scripts (and the Yandex bot's first pass) see the article itself
+ * instead of an empty placeholder with the body in a hidden block after the footer.
+ */
+export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
+  const { lang, slug } = await params;
+  if (!hasLocale(lang)) notFound();
+  const p = await getLivePost(decodeURIComponent(slug));
+  if (p && postInLang(p, lang)) return <Post p={p} lang={lang} scheduled={false} />;
+  // Not out yet: platform admins may preview a scheduled article; everyone else gets the 404 page.
   return (
     <Suspense fallback={<div className="h-96" />}>
-      <Post params={params} />
+      <AdminPreview lang={lang} slug={decodeURIComponent(slug)} />
     </Suspense>
   );
 }
 
-async function Post({ params }: { params: PageProps<"/[lang]/blog/[slug]">["params"] }) {
-  const { lang, slug } = await params;
-  if (!hasLocale(lang)) notFound();
+async function AdminPreview({ lang, slug }: { lang: string; slug: string }) {
   const user = await getCurrentUser();
-  const [dict, p] = await Promise.all([getDictionary(lang), getPost(decodeURIComponent(slug), { preview: !!user?.isAdmin })]);
+  if (!user?.isAdmin) notFound();
+  const p = await getPost(slug, { preview: true });
   if (!p || !postInLang(p, lang)) notFound();
+  return <Post p={p} lang={lang} scheduled={!!p.publishedAt && p.publishedAt > new Date()} />;
+}
+
+async function Post({ p, lang, scheduled }: { p: PostRow; lang: string; scheduled: boolean }) {
+  if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
   const c = dict.content;
   const sources = postSeo(p, lang).sources ?? [];
   const body = t(p.body, lang);
   const md = isMarkdown(body);
   const toc = md ? headings(body).filter((h) => h.level === 2) : [];
   const faq = ((p.faq as Record<string, Faq> | null)?.[lang] ?? []) as Faq;
-  const [more, slugs] = await Promise.all([getPosts({ excludeId: p.id, take: 3, lang, ...(p.topic ? { topic: p.topic } : {}) }), liveSlugs(lang)]);
+  const [more, slugs] = await Promise.all([getLivePosts({ excludeId: p.id, take: 3, lang, ...(p.topic ? { topic: p.topic } : {}) }), getLiveSlugs(lang)]);
   const cover = coverFor(p.cover, lang);
-  const scheduled = p.publishedAt && p.publishedAt > new Date();
   const topicLabel = p.topic ? (c.topics as Record<string, string>)[p.topic] : null;
   return (
     <div className="space-y-12">

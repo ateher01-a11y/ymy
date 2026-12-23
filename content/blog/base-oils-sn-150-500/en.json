@@ -1,35 +1,172 @@
 {
-  "title": "Base Oils SN150 and SN500 in Bulk: Specs and Buying Guide",
-  "description": "Buying base oils SN150 and SN500 in bulk: how the grades differ, which specs to check on the COA, packaging, Incoterms and how to avoid re-refined oil sold as virgin.",
-  "keywords": ["base oils SN150 SN500 bulk", "SN150 base oil", "SN500 base oil specification", "Group I base oil supplier", "base oil in bulk", "SN500 base oil price"],
-  "body": "Base oils SN150 and SN500 in bulk are bought by blenders of motor and industrial lubricants, grease makers and producers of metalworking fluids and process oils. Both are API Group I mineral base stocks made by solvent refining of lube distillates: the base to which an additive package is added. This guide explains how the two grades differ, which properties to check on the certificate of analysis, which packaging and delivery basis make sense, and how not to receive re-refined oil or an unknown blend labelled as SN500.\n\n## What SN150 and SN500 mean\n\nSN stands for Solvent Neutral: the oil is extracted with a selective solvent (phenol, furfural or N-methylpyrrolidone), then dewaxed and finished. The number is the viscosity in Saybolt Universal Seconds (SUS) at 100 °F (37.8 °C). The higher it is, the thicker the oil: SN150 is a light neutral, SN500 a heavy neutral. The range also includes SN70/100, SN300/350 and SN600, and the most viscous Group I stock is the residual Bright Stock BS150.\n\nIn Russia and the CIS, base oils are produced under refinery technical specifications (TU), and the SN names are standard in both domestic and export contracts.\n\n## SN150 and SN500 specifications: what to check on the COA\n\nThe ranges below are typical; the exact limits come from the producer's specification, so write those into the contract. Key properties:\n\n- **kinematic viscosity at 40 and 100 °C** (ASTM D445, GOST 33) — the basis of every blend formula;\n- **viscosity index** (ASTM D2270, GOST 25371) — usually 90–105 for Group I;\n- **flash point, open cup** (ASTM D92, GOST 4333) — a low value points to light-end contamination;\n- **pour point** (ASTM D97, GOST 20287);\n- ASTM D1500 colour, density, sulphur, water, sediment and acid number.\n\n[[fig:1]]\n\nRe-refined base oils are a legitimate product, but they must be named as such in the contract and the COA. Re-refined oil passed off as virgin SN500 is often betrayed by a dark colour, odour and a higher acid number.\n\n> Ask for a batch certificate with the tank number and test date, not a \"typical\" spec sheet, and keep a sealed retention sample. A flash point well below the limit or a hazy look is a reason to stop the discharge.\n\n## API groups: how SN compares with Group II and III\n\nAPI 1509 groups base oils by saturates, sulphur and viscosity index (VI):\n\n| Group | Saturates | Sulphur | VI | How it is made |\n|---|---|---|---|---|\n| I | < 90% and/or | > 0.03% | 80–120 | solvent refining (SN150, SN500) |\n| II | ≥ 90% | ≤ 0.03% | 80–120 | hydrocracking, hydrotreating |\n| III | ≥ 90% | ≤ 0.03% | ≥ 120 | severe hydrocracking |\n| IV | — | — | — | polyalphaolefins (PAO) |\n| V | — | — | — | esters and other stocks |\n\nGroup I is cheaper and dissolves additives well, but it has weaker oxidation stability and higher volatility. Modern low-viscosity engine oils (0W-, 5W-) therefore use Group II–III, while mineral engine oils, industrial, hydraulic and gear oils and greases still rely on SN150 and SN500.\n\n[[fig:2]]\n\n## Where SN150 and SN500 are used\n\n- **SN150** — mineral engine oils 10W-40 and 15W-40 (blended with a heavy stock), hydraulic oils ISO VG 32–46, spindle and process oils, metalworking fluids;\n- **SN500** — engine oils SAE 40, SAE 50 and 20W-50, gear and compressor oils, industrial oils ISO VG 100–150, grease base;\n- **a blend of the two** in different ratios gives intermediate viscosities such as ISO VG 46–68, which is why blenders often buy both grades together.\n\nFor the finished products made from these stocks, see our article on [industrial lubricants in bulk](/blog/industrial-lubricants-bulk).\n\n## Packaging, delivery basis and documents\n\n| Packaging | Lot size | Best for |\n|---|---|---|\n| Rail tank car | about 55–65 t | regular inland supply |\n| Road tanker | 20–30 t | regional delivery, one-off lots |\n| Flexitank in a 20' container | up to 20–22 t | sea export: Turkey, China, Middle East |\n| ISO tank | about 20–24 t | repeat trips, product purity |\n| Drums 216.5 L, IBC 1,000 L | from 1 t | small plants, trial lots |\n\nThe price depends on the Incoterms 2020 basis: FCA refinery or loading station, CPT or DAP to your warehouse, FOB or CIF port for export. The market follows price agency assessments for Group I base oils and feedstock costs, and SN500 usually trades above SN150.\n\nDocuments: contract, specification with limits, batch quality certificate, invoice, rail waybill or CMR, bill of lading for sea shipments and, for export, the customs declaration and certificate of origin. Base oils fall under HS heading 2710 19 (heavy distillates and lubricating oils); confirm the exact subheading with your customs broker.\n\n## How to buy base oils in bulk on the portal\n\nFind offers in the [base oil catalog](/catalog?q=base+oil+SN150) and compare the delivered price to your warehouse, not the refinery price. Before the first deal, run a [counterparty check](/check) on the seller. For regular volumes, post a [tender](/rfq): suppliers quote and a reverse auction pushes the price down. Pay through an escrow deal so the seller is paid only after the lot is accepted.\n\n[[fig:3]]",
+  "title": "SN 150 and SN 500 Base Oil Specifications Compared",
+  "metaTitle": "SN150 vs SN500: API Group I base stock data and contract limits",
+  "description": "SN 150 and SN 500 compared on API 1509 group, viscosity, flash and pour point from ORLEN and Repsol data sheets, with the limits a blender writes into a bulk contract.",
+  "keywords": [
+    "base oil",
+    "sn 150 base oil",
+    "base oil sn 500",
+    "base oils SN150 SN500 bulk",
+    "API Group I base stock"
+  ],
+  "body": "SN 150 and SN 500 share an API group and differ in viscosity. Both are Group I under API 1509. SN 500 is about three times as viscous at 40 °C, and Repsol's typical data give 32 mm²/s for SN 150 and 98 mm²/s for SN 500. Each refinery publishes its own figures. When you buy base oil in bulk, check the batch certificate against the producer's specification rather than a handbook.\n\n## What the number in an SN base oil grade means\n\nThe 150 or 500 in the name is not the viscosity in mm²/s (cSt). Repsol lists SN 150 at 32 mm²/s at 40 °C, although the number in the grade is almost five times larger. For that reason the contract sets kinematic viscosity by ASTM D445 at 40 and 100 °C as a window with a minimum and a maximum. The window matters for another reason too, because ORLEN and Repsol give different viscosity, flash point and pour point for the same SN 150.\n\n## API base oil groups for SN 150 and SN 500\n\nAPI 1509 Annex E sorts mineral base stocks into groups by three properties: saturates, sulfur and viscosity index (VI).\n\n| Group | Saturates | Sulfur | VI |\n|---|---|---|---|\n| I | < 90% and/or | > 0.03% | 80 ≤ VI < 120 |\n| II | ≥ 90% | ≤ 0.03% | 80 ≤ VI < 120 |\n| III | ≥ 90% | ≤ 0.03% | ≥ 120 |\n\nSaturates are measured by ASTM D2007 or D7419 and VI by ASTM D2270. Sulfur may be tested by any of ASTM D1552, D2622, D3120, D4294 or D4927. Repsol's sheet gives 0.9% sulfur for SN 150 and 0.4% for SN 500, so sulfur alone puts both stocks in Group I without a saturates test. If a seller offers SN 150 as a Group II stock, ask for sulfur and saturates in the certificate: Group II is confirmed by sulfur of 0.03% or less and saturates of at least 90%, not by the label.\n\n## SN 150 properties from two producers\n\nORLEN publishes typical values for SN 150. Viscosity is 28.8–33.5 mm²/s at 40 °C and 5.0–5.5 mm²/s at 100 °C, with VI of at least 95, open-cup flash point of at least 210 °C, pour point of −12 °C or lower, colour of 1 or less and Noack volatility of 18.5% or less. The refinery adds that actual values are given in the batch certificate, so these figures are a guide and not a guarantee.\n\nRepsol's typical data for the same grade differ. They give flash point by ASTM D92 above 200 °C, pour point of −9 °C or lower, colour below 1.5 and density of 0.875 g/ml at 15 °C. Between the two producers the flash point differs by 10 °C and the pour point by 3 °C, even though the grade name is the same.\n\n[[fig:1]]\n\n## SN 500 and SN 500D properties\n\nRepsol gives SN 500 a viscosity of 98 mm²/s at 40 °C and 11.0 mm²/s at 100 °C. VI is above 95, flash point above 230 °C, pour point of −9 °C or lower and colour below 3.0. The same sheet lists SN 500D at 115 and 12.0 mm²/s with 1.2% sulfur. That is a gap of 17 mm²/s at 40 °C.\n\nA typical blender's mistake is to order plain SN 500. That leaves the supplier free to ship any SN 500 grade. The tank car may then bring SN 500D at 115 mm²/s instead of 98, and the blend ratio with SN 150 for the target ISO VG grade has to be recalculated after acceptance.\n\n[[fig:2]]\n\n## Limits to write into the contract specification\n\nThe contract appendix carries the limits agreed with the supplier, a minimum or a maximum for each line, and not the typical values, because typical figures describe an average batch and do not bind the supplier. Seven lines are usually enough:\n\n- kinematic viscosity at 40 and 100 °C by ASTM D445, as a window;\n- VI by ASTM D2270, minimum;\n- open-cup flash point by ASTM D92, minimum;\n- pour point by ASTM D97, maximum;\n- colour by ASTM D1500, maximum;\n- sulfur by ASTM D4294 or another API 1509 method, if the group matters;\n- Noack volatility, if the stock goes into engine oil.\n\nThe certificate is requested for the specific batch, with the test date and the tank number. Choosing a finished [industrial lubricant by viscosity grade](/blog/industrial-lubricants-bulk) is covered separately, and the requirements for oils used in vehicles are described in the article on [engine oil for a truck fleet](/blog/motor-oil-wholesale-fleet).\n\n[[fig:3]]\n\n## Finding SN 150 and SN 500 suppliers on YMY\n\nOffers are collected in the [catalog of mineral base stocks](/catalog?q=base+oil), and the [delivery calculator](/tools) shows the delivered price to the buyer's city, so refineries and traders are compared on the same terms. For a regular volume a [tender with your specification](/rfq) works better. You can check the seller before the first deal with the [counterparty check](/check). Payment goes by bank transfer under the contract with the supplier, a letter of credit or deferred payment is agreed with the supplier, and quality is the supplier's responsibility under the contract and the batch certificate.",
   "faq": [
-    {"q": "What is the difference between SN150 and SN500?", "a": "Viscosity: SN150 is about 28–34 mm²/s at 40 °C, SN500 about 90–110 mm²/s. SN150 goes into light oils, SN500 into heavy engine oils, gear oils and greases; both are Group I."},
-    {"q": "Can SN150 and SN500 be blended together?", "a": "Yes, it is standard blending practice: mixing the two gives the intermediate viscosity you need. The ratio is set by the target grade and the blend is checked in the lab."},
-    {"q": "What is the minimum order for bulk base oil?", "a": "Many suppliers start from 1 t in drums or IBCs; in bulk, from a road tanker of 20–30 t. A rail tank car of about 60 t usually gives a better price per tonne."},
-    {"q": "How can I tell virgin base oil from re-refined oil?", "a": "Compare the batch COA with the contract and check ASTM D1500 colour, acid number and volatility. If in doubt, send the retention sample to an independent laboratory."}
+    {
+      "q": "What is the difference between SN 150 and SN 500?",
+      "a": "Mainly viscosity: in Repsol's typical data 32 and 98 mm²/s at 40 °C. Both are Group I under API 1509, and SN 500 has a higher flash point threshold."
+    },
+    {
+      "q": "Which API group are SN 150 and SN 500 base oils?",
+      "a": "Group I: saturates below 90% and/or sulfur above 0.03%, with a viscosity index from 80 to below 120. In Repsol's sheet SN 150, SN 500 and SN 500D carry 0.4–1.2% sulfur, above the Group II threshold."
+    },
+    {
+      "q": "What does the number 150 or 500 in the grade mean?",
+      "a": "It is not the viscosity in mm²/s: Repsol's SN 150 is 32 mm²/s at 40 °C. The contract sets viscosity in mm²/s by ASTM D445 at 40 and 100 °C."
+    },
+    {
+      "q": "Can a batch be accepted on typical values?",
+      "a": "No, a supplier's typical values bind no one. The batch is checked against the limits in the contract specification, using the certificate for that batch."
+    }
+  ],
+  "sources": [
+    {
+      "title": "API 1509, Annex E: API Base Oil Interchangeability Guidelines (base stock groups)",
+      "url": "https://API.org/-/media/Files/Certification/Engine-Oil-Diesel/Publications/API%201509-%2021st%20Edition%20Annex%20E.pdf"
+    },
+    {
+      "title": "Repsol: SN lubricant base oils, typical characteristics",
+      "url": "https://index.repsol.com/content/dam/repsol-corporate/en_gb/productos-y-servicios/especialidades/sn-lubricant-base-oils.pdf"
+    },
+    {
+      "title": "ORLEN: Base oil SN 150",
+      "url": "https://www.orlen.pl/en/for-business/products/oils/base-oils/base-oil-sn-150"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Typical properties of SN150 and SN500", "columns": ["Property", "SN150", "SN500"], "rows": [
-      {"label": "Viscosity at 40 °C, mm²/s", "values": ["28–34", "90–110"]},
-      {"label": "Viscosity at 100 °C, mm²/s", "values": ["5.0–5.6", "10.5–12.5"]},
-      {"label": "Viscosity index", "values": ["≥ 90–95", "≥ 90–95"]},
-      {"label": "Flash point, open cup", "values": ["≥ 200 °C", "≥ 230 °C"]},
-      {"label": "Pour point", "values": ["≤ −6 °C", "≤ −6 °C"]},
-      {"label": "Colour ASTM D1500", "values": ["≤ 1.5", "≤ 2.5"]}
-    ]},
-    {"type": "bars", "title": "Viscosity of Group I base oils at 100 °C", "unit": "mm²/s", "note": "Approximate values", "bars": [
-      {"label": "SN100", "value": 4.1, "display": "3.8–4.4"},
-      {"label": "SN150", "value": 5.3, "display": "5.0–5.6"},
-      {"label": "SN500", "value": 11.5, "display": "10.5–12.5"},
-      {"label": "BS150", "value": 31, "display": "29–33"}
-    ]},
-    {"type": "steps", "title": "Buying base oil step by step", "steps": [
-      {"title": "Specification", "text": "Grade, producer spec and limits in the contract"},
-      {"title": "COA and sample", "text": "Batch certificate and sample before payment"},
-      {"title": "Basis and packaging", "text": "FCA, CPT or DAP; tank car, flexitank, drums"},
-      {"title": "Inspection", "text": "Sampling at loading, seals"},
-      {"title": "Acceptance", "text": "Viscosity, flash point, water; retention sample"}
-    ]}
+    {
+      "type": "compare",
+      "title": "SN 150: data from two producers",
+      "columns": [
+        "Property",
+        "ORLEN, typical",
+        "Repsol, typical"
+      ],
+      "rows": [
+        {
+          "label": "Viscosity at 40 °C, mm²/s",
+          "values": [
+            "28.8–33.5",
+            "32"
+          ]
+        },
+        {
+          "label": "Viscosity at 100 °C, mm²/s",
+          "values": [
+            "5.0–5.5",
+            "5.2"
+          ]
+        },
+        {
+          "label": "Viscosity index",
+          "values": [
+            "95 min",
+            "above 98"
+          ]
+        },
+        {
+          "label": "Flash point, open cup",
+          "values": [
+            "210 °C min",
+            "above 200 °C"
+          ]
+        },
+        {
+          "label": "Pour point",
+          "values": [
+            "−12 °C max",
+            "−9 °C max"
+          ]
+        },
+        {
+          "label": "Colour ASTM D1500",
+          "values": [
+            "1 max",
+            "below 1.5"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "SN 500: Repsol typical data",
+      "columns": [
+        "Property",
+        "Repsol SN 500",
+        "Repsol SN 500D"
+      ],
+      "rows": [
+        {
+          "label": "Viscosity at 40 °C, mm²/s",
+          "values": [
+            "98",
+            "115"
+          ]
+        },
+        {
+          "label": "Viscosity index",
+          "values": [
+            "above 95",
+            "above 95"
+          ]
+        },
+        {
+          "label": "Flash point, open cup",
+          "values": [
+            "above 230 °C",
+            "above 230 °C"
+          ]
+        },
+        {
+          "label": "Pour point",
+          "values": [
+            "−9 °C max",
+            "−9 °C max"
+          ]
+        },
+        {
+          "label": "Colour ASTM D1500",
+          "values": [
+            "below 3.0",
+            "below 3.5"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Base oil specification in the contract",
+      "steps": [
+        {
+          "title": "Grade and refinery",
+          "text": "SN 150 or SN 500 with the producer's name"
+        },
+        {
+          "title": "Viscosity",
+          "text": "Window at 40 and 100 °C by ASTM D445"
+        },
+        {
+          "title": "Thresholds",
+          "text": "VI, flash D92, pour D97, colour D1500"
+        },
+        {
+          "title": "API group",
+          "text": "Sulfur and saturates if Group II is needed"
+        },
+        {
+          "title": "Batch certificate",
+          "text": "Actual values and test date"
+        }
+      ]
+    }
   ]
 }

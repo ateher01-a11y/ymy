@@ -1,34 +1,99 @@
 {
-  "title": "Product Tanker Freight: Vessel Classes, Rates and Charter Terms",
-  "description": "Product tanker freight explained: which tankers carry diesel and gasoline, voyage vs time charter, Worldscale rates, laytime and demurrage, and how to vet a ship.",
-  "keywords": ["product tanker freight", "product tanker charter", "MR tanker freight rates", "voyage charter tanker", "Worldscale tanker rates", "clean petroleum products shipping"],
-  "body": "Product tanker freight is a separate part of the deal that can noticeably change the delivered cost of a diesel, gasoline or naphtha cargo. If you buy FOB or sell CFR/CIF, you are the one who finds the ship, signs the charter party and pays for any waiting time. This guide covers the main types of product tankers, how freight rates work and what to check before you fix a vessel.\n\n## Which tankers carry petroleum products\n\nClean petroleum products (CPP: diesel, gasoline, jet/kerosene, naphtha) move on product tankers with coated tanks — epoxy, zinc silicate or stainless steel. Dirty products (DPP: fuel oil, vacuum gas oil) go on dirty tankers with cargo heating. A ship can switch from dirty to clean trade, but only after tank cleaning and several clean voyages, which is why charterers always ask for the last three cargoes (L3C).\n\nThe vessel size follows the parcel size, water depth and terminal restrictions:\n\n- **small and river-sea tankers** — parcels of a few thousand tonnes, coastal and inland trades;\n- **Handysize and MR (Medium Range)** — the workhorses of diesel and gasoline trade between the Baltic, the Mediterranean and the Middle East;\n- **LR1 and LR2 (Long Range)** — long-haul routes and large parcels, but not every terminal can take them.\n\n[[fig:1]]\n\n## Charter types: voyage, time charter, COA\n\nA **voyage charter** is the usual choice for a single cargo: you pay to move the cargo from port A to port B, and the owner pays bunkers, port costs and crew. Common forms are ASBATANKVOY and BPVOY. A **time charter** hires the ship for a period at a daily rate in US dollars, with bunkers and port costs for the charterer; it makes sense for a steady flow. A **contract of affreightment (COA)** fixes a number of voyages or a volume over a period and suits exporters with a regular loading programme.\n\n## How tanker freight rates are quoted\n\nSpot voyage rates are often quoted in Worldscale points (WS). For every route a base rate in dollars per tonne is published (WS 100), and the market trades a percentage of it. Short routes may be fixed as a lump sum per voyage or simply in dollars per tonne. For the bigger picture, see our overview of [sea freight rates](/blog/sea-freight-rates).\n\nRates move with the season and fleet utilisation, the number of ships open in the region, bunker prices, ice conditions, war-risk insurance premiums for high-risk areas and the vessel requirements. In winter the Gulf of Finland calls for an ice-class tanker and sometimes icebreaker assistance, which narrows the choice of ships and lifts the rate.\n\n> Compare the terms, not only the rate: laytime, demurrage rate, the quantity tolerance (usually ±5–10% in the owner's option) and who pays for tank cleaning. A cheap rate with short laytime often ends up costing more.\n\n## Laytime, demurrage and cargo losses\n\nTanker charter parties usually allow about 72 running hours for loading and discharging together. Laytime starts after the notice of readiness (NOR), typically with a 6-hour allowance. If the terminal or the receiver delays the ship, the charterer pays demurrage for each day beyond laytime at the rate in the charter. The mechanics are explained in our article on [demurrage and detention](/blog/demurrage-detention).\n\nShort delivery is a separate risk. An independent surveyor measures the quantity in shore tanks and in the ship's tanks; a difference of roughly 0.3–0.5% is usually treated as a normal transit loss, and beyond that a claim against the carrier may be possible.\n\n[[fig:2]]\n\n## How to vet a tanker before fixing\n\nBefore you sign the fixture recap, ask for the Q88 — the standard tanker questionnaire — and check:\n\n- year built, class and classification society;\n- a recent SIRE 2.0 inspection (OCIMF) and major oil company approvals;\n- tank coating and the last three cargoes;\n- the owner's P&I club entry and valid insurance;\n- that the ship, owner and flag meet export-control requirements — confirm with your lawyer.\n\n[[fig:3]]\n\n## How to arrange tanker freight on the portal\n\nFind a cargo in the [petroleum products catalog](/catalog?q=diesel+FOB+tanker) and check right away who pays the freight under the chosen Incoterms rule. To get offers from shipowners and brokers, post a request in the [sea freight](/freight) section with ports, quantity, laycan dates and vessel requirements. The cargo itself can be paid through an escrow deal, so the seller is paid once loading is confirmed.",
+  "title": "How to charter a product tanker for a refined products cargo",
+  "metaTitle": "Product tanker freight: Worldscale, laytime and demurrage",
+  "description": "How a voyage charter for refined products works: the ASBATANKVOY form, Worldscale points, 72 hours of laytime, notice of readiness and the demurrage rate.",
+  "keywords": [
+    "product tanker",
+    "product tanker freight",
+    "tanker chartering",
+    "ASBATANKVOY voyage charter",
+    "Worldscale rate"
+  ],
+  "body": "Who charters the product tanker depends on the Incoterms 2020 rule in the sales contract. Check that clause before you ask a broker for rates. A single parcel usually moves on a voyage charter on the ASBATANKVOY form. The rate is quoted in Worldscale points, and the cost of waiting at the terminal is set by the laytime and the demurrage rate in the charter party.\n\n## Voyage or time charter for a product tanker\n\nUnder a voyage charter the owner carries a named cargo between named ports for a freight that, as the Baltic Exchange describes the tanker market, is paid after discharge is completed. A time charter hires the ship for a period instead of a single voyage. For a one-off parcel we recommend the voyage charter, because the charterer pays for carrying the cargo and does not take on the commercial running of the ship. Which side books the freight under each rule is shown in the [Incoterms 2020 reference](/incoterms).\n\n## The ASBATANKVOY charter party\n\nThe ASBATANKVOY form was issued by the Association of Ship Brokers and Agents (ASBA) in 1977. In 2025 ASBA and BIMCO published a revised edition, ASBATANKVOY 2025, so the fixture recap should say which edition applies and which riders are attached. In the 1977 form the commercial terms go into Part I: ports, cargo quantity, laytime in hours and the demurrage rate. The standard clauses sit in Part II.\n\nIf the charterer fails to supply a full cargo, the master may sail with what has been loaded. Deadfreight is then charged at the Part I rate on the difference between the quantity loaded and what the ship could have lifted at her minimum permissible freeboard. That is why the parcel size in the recap is checked against what the terminal can actually load.\n\n## Product tanker freight rates in Worldscale points\n\nTanker freight is quoted as a percentage of a nominal rate for the route. Worldscale 100 is the voyage rate calculated and published by the Worldscale associations, and WS 150 means 150% of it. The scale is revised every year on 1 January. Its base is a standard 75,000-tonne vessel. During the year the associations may correct individual rates.\n\nA typical mistake is to compare WS points from 2026 with points from 2027. After the annual revision the same 120 points give a different dollar figure per tonne, so compare the freight converted into money rather than the points.\n\n[[fig:1]]\n\n## Laytime, notice of readiness and demurrage\n\nAccording to the Baltic Exchange, demurrage in tanker chartering starts after 72 hours of total laytime for loading and discharge, counted SHINC (Sundays and holidays included). No despatch is paid. Under ASBATANKVOY 1977 the notice of readiness is tendered on arrival at the customary anchorage, and laytime starts 6 hours after the notice is received or when the ship is all fast at the berth, whichever comes first.\n\nVessel breakdowns do not count as laytime. The demurrage rate comes from Part I and is cut by half when the delay is caused by fire, explosion, storm or a strike at the facilities of the charterer, supplier or receiver. How the same idea works for containers and dry cargo is explained in the article on [demurrage and detention](/blog/demurrage-detention).\n\n## Laycan and cargo quantity before fixing\n\nThe laydays and cancelling window in tanker chartering is narrow, usually no more than two or three days according to the Baltic Exchange. Before you fix the ship, confirm with the terminal that the parcel is ready and get a loading date in writing. Quantity at loading and discharge is best measured by an independent inspector, and what that inspector records is covered in the article on the [surveyor at petroleum loading](/blog/fuel-sampling-surveyor).\n\n[[fig:2]]\n\n## Cargo and sea freight on YMY\n\nSupplier offers with their delivery basis are listed in the [diesel fuel catalogue](/catalog?q=diesel+fuel), and sea routes with indicative freight are shown in the [freight section](/freight). The cargo is paid by bank transfer under the contract with the supplier. Freight is paid to the shipowner under the charter party.",
   "faq": [
-    {"q": "What is the difference between a voyage charter and a time charter?", "a": "In a voyage charter you pay to carry a specific cargo, and the owner pays bunkers and port costs. In a time charter you hire the ship for a period at a daily rate and pay bunkers and port costs yourself."},
-    {"q": "What is Worldscale in tanker freight?", "a": "Worldscale is a schedule of base rates per route in dollars per tonne. The market trades a percentage of it: WS 150 means one and a half times the base rate."},
-    {"q": "Who pays demurrage when a tanker waits at the terminal?", "a": "Under the charter party the charterer pays demurrage and usually passes it on to the seller or buyer under the sales contract. That is why laytime and the demurrage rate must match in both contracts."},
-    {"q": "What size tanker do I need for a 30,000–40,000 t diesel cargo?", "a": "Usually an MR tanker of about 40,000–55,000 dwt with coated tanks and clean last cargoes. Check that the terminal accepts a ship of that length and draft."}
+    {
+      "q": "What does WS 100 mean in tanker freight?",
+      "a": "It is the nominal voyage rate calculated and published by the Worldscale associations. The market trades a percentage of it, so WS 150 means 150% of the nominal rate."
+    },
+    {
+      "q": "When does laytime start for a tanker?",
+      "a": "Under ASBATANKVOY 1977, 6 hours after the notice of readiness is received, or when the ship is all fast at the berth if that happens earlier."
+    },
+    {
+      "q": "How much laytime does a tanker get?",
+      "a": "As the Baltic Exchange describes it, usually 72 hours SHINC for loading and discharge together. The exact hours are written into Part I of the charter party."
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Product tanker classes", "columns": ["Class", "Deadweight, '000 t", "Typical parcel"], "rows": [
-      {"label": "Small / river-sea", "values": ["up to 10–15", "3,000–10,000 t"]},
-      {"label": "Handysize", "values": ["≈25–40", "20,000–35,000 t"]},
-      {"label": "MR", "values": ["≈40–55", "30,000–45,000 t"]},
-      {"label": "LR1", "values": ["≈55–80", "50,000–70,000 t"]},
-      {"label": "LR2", "values": ["≈80–120", "75,000–100,000 t"]}
-    ]},
-    {"type": "facts", "title": "Key tanker charter terms", "items": [
-      {"value": "≈72 h", "label": "Laytime, load + discharge"},
-      {"value": "6 h", "label": "Allowance after NOR"},
-      {"value": "±5–10%", "label": "Quantity tolerance"},
-      {"value": "0.3–0.5%", "label": "Usual transit loss allowance"}
-    ]},
-    {"type": "steps", "title": "How to charter a product tanker", "steps": [
-      {"title": "Inquiry", "text": "Ports, quantity, laycan, cargo, vessel specs"},
-      {"title": "Offers", "text": "Broker collects open ships and rates"},
-      {"title": "Vetting", "text": "Q88, SIRE 2.0, last cargoes, P&I"},
-      {"title": "Fixture recap", "text": "Rate, laytime, demurrage, CP form"},
-      {"title": "Voyage and settlement", "text": "Surveys, freight, demurrage as incurred"}
-    ]}
+    {
+      "type": "facts",
+      "title": "Tanker voyage charter in figures",
+      "items": [
+        {
+          "value": "WS 100",
+          "label": "Published nominal rate for the route"
+        },
+        {
+          "value": "1 January",
+          "label": "Annual revision of the Worldscale scale"
+        },
+        {
+          "value": "75,000 t",
+          "label": "Standard vessel behind the scale"
+        },
+        {
+          "value": "72 hours",
+          "label": "Typical SHINC laytime, load and discharge"
+        },
+        {
+          "value": "6 hours",
+          "label": "From NOR to laytime under ASBATANKVOY"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Fixing a tanker for a refined products parcel",
+      "steps": [
+        {
+          "title": "Basis",
+          "text": "Who charters under Incoterms"
+        },
+        {
+          "title": "Enquiry",
+          "text": "Ports, quantity, laycan"
+        },
+        {
+          "title": "Rate",
+          "text": "WS points or lump sum"
+        },
+        {
+          "title": "Recap",
+          "text": "ASBATANKVOY edition, laytime, demurrage"
+        },
+        {
+          "title": "NOR",
+          "text": "Laytime after 6 hours or at berth"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Baltic Exchange: Tanker chartering (Guide to modern shipping)",
+      "url": "https://www.balticexchange.com/en/who-we-are/guide-to-modern-shipping/tanker-chartering.html"
+    },
+    {
+      "title": "BIMCO: ASBATANKVOY 2025",
+      "url": "https://www.bimco.org/contractual-affairs/bimco-contracts/contracts/asbatankvoy-2025/"
+    },
+    {
+      "title": "ASBATANKVOY 1977 (copy of the form with Shipping Corporation of India riders)",
+      "url": "https://www.shipindia.com/upload/incharting/SCI_amended_ASBATANKVOY_CP_with_Rider_Clauses.pdf"
+    },
+    {
+      "title": "ICC: Incoterms® 2020",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/"
+    }
   ]
 }

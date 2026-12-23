@@ -1,34 +1,138 @@
 {
-  "title": "Naphtha Export: Straight-Run Gasoline Specs, Pricing and Shipping",
-  "description": "Naphtha (straight-run gasoline) export explained: open spec quality limits, Platts and Argus price formulas, FOB and CFR terms, ports, cargo sizes and documents.",
-  "keywords": ["naphtha straight-run gasoline export", "naphtha export", "straight-run gasoline", "open spec naphtha", "naphtha FOB price", "petrochemical naphtha supplier", "Russian naphtha"],
-  "body": "Naphtha, also called straight-run gasoline, is the light fraction from the primary distillation of crude oil and gas condensate. Almost every Russian refinery produces it, and the domestic market does not absorb the whole volume, so naphtha and straight-run gasoline export is a steady business for refiners and traders. The main buyers are steam crackers and reformers in Asia, Turkey and the Middle East. This guide explains how naphtha differs from finished gasoline, what buyers test, how the export price is built and how a cargo is shipped.\n\n## What naphtha is and how it differs from gasoline\n\nStraight-run gasoline boils from roughly 30–35 °C to 160–180 °C and consists mostly of paraffins and naphthenes with a small share of aromatics. Its octane number is low, typically 50–70 RON, so it is not used as motor fuel: naphtha is a feedstock. The main outlets are:\n\n- **steam cracking** — ethylene and propylene production, where a high paraffin content is valued;\n- **catalytic reforming** — high-octane reformate and aromatics (benzene, toluene, xylenes), which needs heavy naphtha with high naphthenes plus aromatics (N+A);\n- **blending and solvents** — after isomerisation or hydrotreating.\n\nRussian paperwork calls the product straight-run gasoline (benzin pryamogonny), naphtha or stable gas gasoline (BGS, when made from condensate). There is no single national GOST standard: each refinery sells under its own technical specification, so for export the quality is fixed in the contract. For finished motor fuel see our guide to [wholesale gasoline AI-92 and AI-95](/blog/gasoline-ai-92-95-wholesale).\n\n[[fig:1]]\n\n## Quality parameters in a naphtha export contract\n\nInternational trade relies on the so-called open spec, a standard cracker-grade naphtha specification referenced by Platts and Argus assessments. Typical limits are:\n\n| Parameter | Typical requirement | Method |\n|---|---|---|\n| Density at 15 °C | 0.65–0.74 kg/l | ASTM D4052 |\n| Paraffins | min 65% vol | PIONA, ASTM D5134 |\n| Olefins | max 1% vol | PIONA |\n| Sulphur | usually max 0.05% (500 ppm) | ASTM D5453 |\n| Distillation | final boiling point max 180–204 °C | ASTM D86 |\n| Organic chlorides, metals | trace levels only | ASTM D4929 and others |\n\nFor a petrochemical buyer the critical items are chlorides, mercury, arsenic, lead and oxygenates (methanol, MTBE): even trace amounts poison catalysts, and the cargo can be rejected or resold at a deep discount. That is why the contract lists every parameter, the ASTM or ISO test methods and the laboratory whose result is final.\n\n[[fig:2]]\n\n> Never blend naphtha from different refineries into one cargo without testing: the paraffin content gets diluted, and chlorides or oxygenates from a single rail car can spoil the whole tanker.\n\n## Naphtha export: delivery terms, ports and cargo size\n\nRussian straight-run gasoline is exported mainly by sea. Cargoes are built up at Baltic terminals (Ust-Luga, St Petersburg) and Black Sea terminals (Tuapse, Taman), which receive the product in rail tank cars. Because naphtha is light, one tank car holds only about 50–55 t, so an MR tanker (about 30,000–35,000 t of naphtha) needs several block trains. LR1 tankers lift around 55,000–60,000 t.\n\nRussian sellers most often sell **FOB** port of loading, with freight and insurance on the buyer. When the seller charters the vessel, the deal is **CFR** or **CIF**. Neighbouring countries can also receive rail deliveries on FCA or DAP border terms. Quantity is agreed with a tolerance, usually ±5–10% at the option of the party chartering the ship.\n\n## How the export price is formed\n\nNaphtha is almost always priced by formula: the average Platts or Argus quotation over a pricing period plus or minus a differential. The benchmarks are Naphtha CIF NWE (North-West Europe), FOB Med (Mediterranean) and CFR Japan (MOPJ) for Asia. The pricing period may be the bill of lading month or a few days around the B/L date. The differential reflects quality (paraffins, density), freight to the benchmark basis, cargo size and payment terms. The naphtha crack against crude moves with petrochemical demand and the gasoline blending season. Read more in our article on [Platts and Argus petroleum benchmarks](/blog/platts-argus-price-benchmarks).\n\nRussian export duties and temporary fuel export restrictions change over time. Straight-run gasoline falls under HS subheading 2710 12 (light distillates); the exact 10-digit code depends on the end use, so confirm it and the current rules with your customs broker.\n\n## Documents and checks\n\nFor each export cargo you will need:\n\n1. A contract with the specification, quantity tolerance, laytime and demurrage terms.\n2. The refinery certificate of quality and rail waybills to the terminal.\n3. The export customs declaration and certificate of origin.\n4. Independent inspector certificates of quantity and quality, and the bill of lading.\n5. A safety data sheet (SDS): naphtha is a Class 3 dangerous good with a flash point below −20 °C.\n\nBefore the deal, check the counterparty, its bank and whether delivery to the destination country is permitted. The full paper trail is covered in [export documents for petroleum products](/blog/oil-products-export-documents).\n\n[[fig:3]]\n\n## How to sell or buy naphtha on the portal\n\nThe [naphtha catalog](/catalog?q=naphtha) lists offers from refineries and traders with delivery basis and specification. A buyer can post a [tender](/rfq) for a cargo with the required parameters, and sellers quote a differential to the benchmark. Settlement runs through an escrow deal or a letter of credit, so the seller is paid only after loading and quality are confirmed.",
+  "title": "Naphtha HS Code 2710.12 and the Export Contract Specification",
+  "metaTitle": "Straight-run gasoline export: HS 2710.12, D86 test, contract",
+  "description": "How the distillation test at 210 °C and the declared end use decide the HS and EAEU code of straight-run gasoline, and what a buyer writes into the export contract.",
+  "keywords": [
+    "naphtha",
+    "naphtha straight-run gasoline export",
+    "naphtha HS code 2710.12",
+    "ASTM D86 210 °C light oils",
+    "naphtha export contract specification"
+  ],
+  "body": "If you buy naphtha from Russia or another EAEU country, the customs code and the cargo specification hang on one test, the distillation curve. Straight-run gasoline stays in HS subheading 2710.12 (light oils) only if 90% or more by volume distils at 210 °C by ISO 3405, the equivalent of ASTM D86. Inside that subheading the exporter picks the nine-digit EAEU code from what your plant will do with the product. That is why the test method and the declared end use are written into the contract before loading instead of being argued over at the port. Solvent sold in cans is a different product.\n\n## What naphtha means in export trade\n\nIn export trade the word covers the light fraction from the primary distillation of crude oil or gas condensate, shipped as feedstock for refining and petrochemicals rather than as motor fuel. The tariff draws the same line. Aviation gasoline has its own code, 2710 12 310 0. Other motor gasolines sit under 2710 12 411 to 2710 12 590, split by lead content (up to 0.013 g/l or more) and by octane number, so a cargo described as motor gasoline will not clear under a feedstock code.\n\n[[fig:1]]\n\n## Subheading 2710.12 and the ISO 3405 or ASTM D86 test\n\nSubheading Note 4 to Chapter 27 defines light oils by distillation: 90% or more by volume, including losses, must distil at 210 °C by ISO 3405, which is equivalent to ASTM D86. Below that limit the cargo leaves 2710.12: if less than 90% by volume has distilled at 210 °C, the product no longer fits the definition of a light oil, and the classification has to be reviewed together with the export declaration.\n\nBlends are where this goes wrong. A common trader mistake is to top up a tanker parcel with heavier straight-run gasoline from another refinery and skip the test on the blend. Each source parcel can pass 90% at 210 °C on its own certificate while the blend fails, and the gap surfaces at customs control when the cargo is already in port. We recommend an ISO 3405 or ASTM D86 run on every blend presented for export, with the report kept in the shipping file.\n\n## Naphtha end use and the ten-digit EAEU code\n\nWithin 2710 12 the nine-digit subheading depends on what happens to the cargo at your end. Code 2710 12 110 is for specific processes. Code 2710 12 150 is for chemical transformation by other processes. Additional Note 5 to Chapter 27 lists the specific processes, among them vacuum distillation, cracking, reforming, polymerisation, alkylation and isomerisation. The tenth digit reflects composition, and its meaning differs between subheadings. In 2710 12 110 and 2710 12 150 a pentane-hexane fraction with at least 35% pentane (C5) and at least 55% hexane (C6) by mass gets digit 1. Any other cargo gets 9, as in 2710 12 150 9.\n\nWhen the product goes neither into a specific process nor into chemical transformation, the codes for other purposes apply, from 2710 12 210 0 to 2710 12 900 8. Special spirits under 2710 12 210 0 and 2710 12 250 must contain no anti-knock additives and show no more than 60 °C between the 5% and 90% distillation points. Light oils that fit neither this definition nor motor gasoline or jet fuel fall into 2710 12 900, other light oils. There digit 1 marks propylene trimers and tetramers (2710 12 900 1), the same pentane-hexane fraction gets 2710 12 900 2 and other cargo 2710 12 900 8.\n\nThe practical rule follows from this: the end use must read the same in the contract, in your specification and in the exporter's declaration. Before signing, ask the exporter's customs broker which buyer documents confirm the end use. The code, the export duty rate and any temporary Russian export restrictions on petroleum products are confirmed for the declaration date, because rates and bans change more often than the codes. Import rules in your own country, including any restrictions by origin, are a question for your own broker and compliance team. All 2710 subheadings are analysed in the article on [HS codes for fuels under heading 2710](/blog/fuel-hs-codes-2710), and the classifier is open in the [HS code reference](/hs).\n\n[[fig:2]]\n\n## Straight-run gasoline specification in the export contract\n\nThe quality parameters and their limits are set by you in the contract appendix, and the exporter's certificate for the parcel is compared with that appendix line by line before the price is agreed. For customs, one line of the appendix decides the classification: distillation by ISO 3405 or ASTM D86 with the 210 °C point, because it determines whether the cargo stays in 2710.12. Every other line carries its own test method, so that the laboratory at the discharge port measures the same way as the one at loading.\n\nAt loading the sample is usually drawn by an independent inspector, and the parties treat the inspector's certificate as final only when the contract says so in plain words. Otherwise it is for information only. Ask for the 210 °C distillation result as a separate line in the certificate, so that one document confirms the quality for you and the basis of classification for the broker.\n\n## What else to check before signing\n\nCheck the counterparty with the [company check service](/check) and the delivery basis in the [Incoterms section](/incoterms). Payment goes by bank transfer under the contract with the supplier, and a letter of credit or deferred payment is agreed with the supplier directly. The shipping papers common to all petroleum products are listed in the article on [export documents for oil products](/blog/oil-products-export-documents), and offers from refineries and traders with their stated specifications are in the [straight-run gasoline catalog](/catalog?q=naphtha).\n\n[[fig:3]]",
   "faq": [
-    {"q": "What is the difference between naphtha and gasoline?", "a": "Naphtha is a straight-run fraction with an octane number of about 50–70 and is used as feedstock for crackers and reformers. Finished gasoline is a blended motor fuel with additives that meets a fuel standard."},
-    {"q": "What is the usual size of a naphtha export cargo?", "a": "Seaborne naphtha usually moves in MR cargoes of about 30,000–35,000 t or LR1 cargoes of about 55,000–60,000 t. Smaller volumes go by rail tank cars of about 50–55 t each."},
-    {"q": "Which benchmark is used to price naphtha?", "a": "Most contracts use Platts or Argus Naphtha CIF NWE, FOB Med or CFR Japan (MOPJ), averaged over a pricing period, plus or minus a differential."},
-    {"q": "What does open spec naphtha mean?", "a": "It is the standard cracker-grade specification: at least 65% paraffins, density 0.65–0.74 kg/l, olefins up to 1%, low sulphur and no oxygenates."}
+    {
+      "q": "Which distillation result keeps naphtha in HS subheading 2710.12?",
+      "a": "90% or more by volume, including losses, must distil at 210 °C by ISO 3405, which is equivalent to ASTM D86. That is how Subheading Note 4 to Chapter 27 defines light oils."
+    },
+    {
+      "q": "Can naphtha from different refineries be blended into one export parcel?",
+      "a": "Yes, if the blend itself is tested. Each source parcel can pass the 210 °C limit while a blend with a heavier product does not."
+    },
+    {
+      "q": "What is the EAEU customs code for straight-run gasoline?",
+      "a": "It belongs to light oils, 2710 12. The nine digits follow the end use: 2710 12 110 for specific processes, 2710 12 150 for chemical transformation, 2710 12 210 to 2710 12 900 for other purposes. The tenth digit follows composition: a pentane-hexane fraction (C5 at least 35%, C6 at least 55% by mass) gets 1 in 2710 12 110 and 150 and 2 in 2710 12 900, other cargo 9 and 8; the customs broker confirms the code for the export date."
+    },
+    {
+      "q": "Is naphtha the same as motor gasoline for customs?",
+      "a": "No. Motor gasolines have their own codes, 2710 12 411 0 to 2710 12 590 0, split by lead content and octane number, while naphtha codes follow end use and composition."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EEC: EAEU Common Customs Tariff, Chapter 27 (notes and subheading 2710 12)",
+      "url": "https://eec.eaeunion.org/comission/department/catr/ett/ru.2022/ru.27_2022_11.07.2026.pdf"
+    },
+    {
+      "title": "Alta-Soft: EAEU code 2710 12 150 9",
+      "url": "https://www.alta.ru/tnved/code/2710121509/"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Naphtha types and their uses", "columns": ["", "Light", "Heavy", "Full range"], "rows": [
-      {"label": "Boiling range", "values": ["IBP–90 °C", "90–180 °C", "IBP–180 °C"]},
-      {"label": "Hydrocarbons", "values": ["C5–C6", "C7–C10", "C5–C10"]},
-      {"label": "Main use", "values": ["Cracking, isomerisation", "Reforming, aromatics", "Cracking, export"]},
-      {"label": "Key parameter", "values": ["Paraffins", "Naphthenes + aromatics", "Paraffins, density"]}
-    ]},
-    {"type": "facts", "title": "Typical open spec naphtha", "items": [
-      {"value": "0.65–0.74", "label": "Density at 15 °C, kg/l"},
-      {"value": "≥ 65%", "label": "Paraffins, vol"},
-      {"value": "≤ 1%", "label": "Olefins, vol"},
-      {"value": "≤ 500 ppm", "label": "Sulphur"},
-      {"value": "30–180 °C", "label": "Boiling range"}
-    ]},
-    {"type": "steps", "title": "How a naphtha export cargo is shipped", "steps": [
-      {"title": "Contract", "text": "Specification, FOB or CFR basis, price formula"},
-      {"title": "Rail loading", "text": "Tank cars of 50–55 t from refinery to terminal"},
-      {"title": "Terminal", "text": "Cargo build-up and shore tank analysis"},
-      {"title": "Inspection", "text": "Samples, quantity and quality, bill of lading"},
-      {"title": "Payment", "text": "Letter of credit or escrow deal"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Naphtha and motor gasoline in the EAEU tariff",
+      "columns": [
+        "",
+        "Naphtha",
+        "Motor gasoline"
+      ],
+      "rows": [
+        {
+          "label": "Subheading",
+          "values": [
+            "2710 12",
+            "2710 12"
+          ]
+        },
+        {
+          "label": "Nine digits by",
+          "values": [
+            "end use",
+            "lead and octane number"
+          ]
+        },
+        {
+          "label": "Tenth digit by",
+          "values": [
+            "composition: 1/9 or 2/8",
+            "always 0"
+          ]
+        },
+        {
+          "label": "Codes",
+          "values": [
+            "2710 12 110 1–2710 12 150 9, other purposes 2710 12 210 0–2710 12 900 8",
+            "2710 12 411 0–2710 12 590 0"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Naphtha in the EAEU tariff",
+      "items": [
+        {
+          "value": "2710 12",
+          "label": "Light oils"
+        },
+        {
+          "value": "90 vol%",
+          "label": "Distils at 210 °C by ISO 3405"
+        },
+        {
+          "value": "2710 12 110",
+          "label": "For specific processes"
+        },
+        {
+          "value": "2710 12 150",
+          "label": "For chemical transformation"
+        },
+        {
+          "value": "2710 12 900",
+          "label": "Other light oils"
+        },
+        {
+          "value": "C5 ≥35%",
+          "label": "and C6 ≥55 wt%: digit 1 in 110 and 150, 2 in 900"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Preparing an export naphtha parcel",
+      "steps": [
+        {
+          "title": "Buyer",
+          "text": "Specification and end use of the naphtha"
+        },
+        {
+          "title": "Distillation",
+          "text": "ISO 3405 on every blend: 90 vol% at 210 °C"
+        },
+        {
+          "title": "Code",
+          "text": "Nine digits by end use, tenth by composition"
+        },
+        {
+          "title": "Contract",
+          "text": "End use, test methods, final laboratory"
+        },
+        {
+          "title": "Broker",
+          "text": "Code and duty rate on the declaration date"
+        }
+      ]
+    }
   ]
 }

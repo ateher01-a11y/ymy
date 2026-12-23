@@ -1,35 +1,134 @@
 {
-  "title": "Jet Fuel TS-1 vs Jet A-1: Specs, Differences and Bulk Buying",
-  "description": "Jet fuel TS-1 vs Jet A-1 compared: GOST 10227 vs ASTM D1655 limits, when the grades are interchangeable, batch documents and how to buy aviation kerosene in bulk.",
-  "keywords": ["jet fuel TS-1 vs Jet A-1", "TS-1 jet fuel specification", "Jet A-1 specification", "aviation kerosene bulk supply", "GOST 10227 TS-1", "buy jet fuel wholesale", "Jet A-1 price per tonne"],
-  "body": "Jet fuel TS-1 vs Jet A-1 is a practical question for airport fuel operators, airlines, business aviation and traders who source aviation kerosene from Russia and the CIS or supply aircraft that fly there. Both are kerosene-type fuels for gas turbine engines, but they are made to different standards and differ in several key properties. This guide covers the differences, when one grade can replace the other and how to organise a bulk purchase so the batch keeps its aviation status all the way to the wing.\n\n## TS-1 vs Jet A-1: two standards for the same fuel class\n\n**TS-1** is the main jet fuel of Russia and the CIS, produced to GOST 10227-86 (the same standard also covers the more deeply refined RT grade). **Jet A-1** is the global civil aviation grade: its requirements are set by ASTM D1655 and the UK DEF STAN 91-091, and jointly operated airport fuel systems follow the AFQRJOS checklist. In Russia, Jet A-1 is produced to GOST R 52050.\n\nThe main differences:\n\n- **low-temperature properties** — TS-1 has a crystallisation onset of −60 °C or lower, Jet A-1 a freezing point of −47 °C max;\n- **flash point** — at least 28 °C for TS-1 and at least 38 °C for Jet A-1, so TS-1 calls for stricter fire safety handling;\n- **distillation** — TS-1 is lighter, with a final boiling point of 250 °C max versus 300 °C for Jet A-1;\n- **sulphur** — total sulphur up to 0.25 % mass for TS-1 and up to 0.30 % mass for Jet A-1.\n\n[[fig:1]]\n\nAccording to manufacturers' documentation, most Western and Russian aircraft types are approved for both fuels and their mixtures, but always check the list of approved fuels in the flight manual for the specific aircraft and engine.\n\n## Who buys aviation kerosene in bulk and in what lots\n\nThe largest buyers are airport fuel companies and airlines with their own fuel farms. They take fuel in rail tank car blocks or under term contracts with refineries; in Russia part of the volume also trades on the SPIMEX exchange. Small airfields and helicopter operators buy by road tanker, about 20–30 tonnes per load. The minimum wholesale lot is one rail tank car, roughly 60 tonnes.\n\nTechnical kerosene for industry and burners is a separate market and must never be used in aircraft — see our article on [technical kerosene](/blog/kerosene-technical).\n\n## Documents and quality control for every batch\n\nAviation fuel is only worth its price with an unbroken document chain. Each batch needs:\n\n1. the producer's quality certificate (for Jet A-1, a Refinery Certificate of Quality) with the tank and batch number;\n2. a declaration of conformity with TR CU 013/2011, the EAEU technical regulation that also covers jet fuel — see our [article on the regulation](/blog/technical-regulation-tr-ts-013);\n3. transport documents with seal and tank car numbers;\n4. the results of a control or recertification test at the receiving fuel farm before release into aircraft.\n\n> Tank cars and road tankers for jet fuel must be dedicated and clean: diesel or gasoline residue in the tank makes the batch off-spec, and it can no longer be fuelled into an aircraft.\n\n[[fig:2]]\n\n## How the jet fuel price is formed\n\nIn Russia the reference points are SPIMEX exchange indices and refinery prices; internationally, Platts and Argus jet/kerosene assessments such as Jet CIF NWE. Taxes, rail freight, storage and into-plane services are added to the base price. Compare offers by the price delivered to your fuel farm, not at the refinery gate. For imports and exports, kerosene-type jet fuel falls under HS 2710.19 (EAEU code 2710 19 210 0); delivery terms are fixed under Incoterms 2020, typically FCA loading station, CPT or DAP.\n\n[[fig:3]]\n\n## Risks of buying jet fuel wholesale\n\n- **grade substitution** — technical kerosene or a blend sold as TS-1; protect yourself with an arbitration sample tested in an accredited laboratory;\n- **water and particulates** — settling, filtration and checks are needed at every stage;\n- **broken traceability** — without the refinery certificate, neither an airport nor an airline will accept the batch;\n- **intermediaries with no product** — run a [counterparty check](/check) before any prepayment.\n\n## How to buy TS-1 and Jet A-1 on the portal\n\nFind suppliers in the [jet fuel catalog](/catalog?q=jet+fuel+TS-1), compare delivered prices to your airport or depot and pay by bank transfer under your contract with the supplier; a letter of credit or deferred payment can be agreed with the supplier. For regular supply, post a [jet fuel tender](/rfq) — suppliers send their offers and a reverse auction pushes the price down.",
+  "title": "How Jet A, Jet A-1 and Russian TS-1 jet fuel specifications differ",
+  "metaTitle": "Jet A vs Jet A-1 and TS-1: freezing point, flash, standards",
+  "description": "Jet A and Jet A-1 under ASTM D1655 and DEF STAN 91-091 compared with Russian TS-1 under GOST 10227-86: freezing point, flash, density, additives and batch papers.",
+  "keywords": [
+    "jet a vs jet a-1",
+    "jet a-1 specification",
+    "TS-1 vs Jet A-1",
+    "DEF STAN 91-091 limits",
+    "GOST 10227-86 TS-1"
+  ],
+  "body": "The Jet A vs Jet A-1 difference comes down mostly to one line of the specification: the maximum freezing point is −40 °C for Jet A and −47 °C for Jet A-1. Both are kerosene-type fuels defined in ASTM D1655, and Jet A-1 is also defined by the British DEF STAN 91-091. Jet A is seldom found outside the United States and Canada, while Jet A-1 is the most common civil jet fuel worldwide. A buyer sourcing from Russia meets a third grade, TS-1 under GOST 10227-86, which differs from both on flash point, distillation and cold properties.\n\n## Jet A vs Jet A-1 under ASTM D1655 and DEF STAN 91-091\n\nBoth grades need a flash point of at least 38 °C. The practical gap is cold performance. The 7-degree margin of Jet A-1 matters on long and polar routes. An IATA guidance note of 5 May 2026 on supplying Jet A at airports that normally receive Jet A-1 singles out exactly these operations. The same note lists a second difference: ASTM D1655 permits a static dissipator additive (SDA) but does not require it, whereas DEF STAN 91-091 requires SDA in Jet A-1.\n\nWhen Jet A is delivered where crews expect Jet A-1, the IATA Technical Fuel Working Group asks operators to make sure flight crews know the actual grade through flight documentation and, where applicable, NOTAMs, and to show the grade supplied on the fuel ticket. The note is guidance only. A supply contract can still borrow its wording.\n\n## Jet A-1 specification limits in DEF STAN 91-091 Issue 16\n\nThe current Jet A-1 specification is DEF STAN 91-091 Issue 16 of 14 December 2023; the Exolum product specification quoted here is built on it. Freezing point is not above −47 °C. Flash point is not below 38 °C, and for distillation 10% must be recovered by 205 °C and the end point is not above 300 °C. Density at 15 °C lies between 775 and 840 kg/m³, and viscosity at −20 °C is not above 8 mm²/s.\n\nTotal sulphur is limited to 0.30% m/m, mercaptan sulphur to 0.0030% or a negative Doctor Test. Smoke point must be at least 25 mm, or at least 18 mm when naphthalenes do not exceed 3.00% v/v, and specific energy is at least 42.80 MJ/kg. Conductivity must stay between 50 and 600 pS/m. FAME is held below 5 mg/kg. The Refinery Certificate of Quality lists every additive with its concentration.\n\n[[fig:1]]\n\n## How Russian TS-1 compares with Jet A-1\n\nTS-1 has a closed-cup flash point of at least 28 °C against 38 °C for Jet A-1, which is linked to its lighter distillation: 10% is recovered by 165 °C and 98% by 250 °C. GOST 10227-86 limits the onset of crystallisation to −60 °C, while DEF STAN sets a freezing point of −47 °C. The methods differ, so the gap is not a \"13-degree margin\". For very cold operations the GOST limit is still the stricter one.\n\nUnder Amendment No. 4, fuel with crystallisation not above −50 °C may be used in all climatic regions except I1 and II1. In those two regions TS-1 must have −60 °C, and the −50 °C version is allowed only if ground air temperature during the 24 hours before departure is not below −30 °C. If the aircraft operates in I1 or II1, write −60 °C into the specification, otherwise the refinery may ship the −50 °C version.\n\nTotal sulphur in premium-grade TS-1 is not above 0.20%, and mercaptan sulphur in both grades is not above 0.003%. TS-1 density is set at 20 °C: at least 780 kg/m³ for the premium grade and 775 kg/m³ for the first grade. Viscosity at −20 °C is not above 8 mm²/s in the edition with Amendment No. 4, the same figure as DEF STAN. The net heat of combustion is at least 43,120 kJ/kg for the premium grade and 42,900 kJ/kg for the first, close to the 42.80 MJ/kg of Jet A-1. Conductivity at 20 °C is not above 10 pS/m without antistatic additive and 50 to 600 pS/m with it, so the passport shows whether the additive was dosed.\n\n## Batch documents and acceptance of aviation kerosene\n\nUnder GOST 10227-86 a batch is fuel from one process run with one quality document. Samples are taken under GOST 2517, and the combined sample for a grade is 2 dm³. How each line of a Russian quality document reads is explained in the article on the [petroleum quality certificate](/blog/fuel-quality-passport).\n\nA common acceptance mistake is to compare the density in a Russian passport with the DEF STAN range without correcting both to one temperature, because GOST quotes 20 °C and DEF STAN 15 °C. We recommend moving jet fuel only in dedicated tanks, since a FAME limit below 5 mg/kg is easy to break with a residue of biodiesel blend left in a tank car. The GOST warranty period for TS-1 is 5 years from manufacture; after more than 3 years, note 4 to Table 1 allows deviations of 0.1 mg KOH per 100 cm³ in acidity and 2 mg per 100 cm³ in existent gum and sediment.\n\n[[fig:2]]\n\n## Choosing a kerosene grade and supplier on YMY\n\nThe grade comes from the aircraft and engine manual, not from an offer. The [jet fuel catalogue](/catalog?q=jet+fuel) shows supplier offers with delivery to the buyer's city, and a regular volume can go out as a [jet fuel tender](/rfq) with grade, standard and cold-property limit in the terms of reference. Payment is by bank transfer under the supplier contract. A letter of credit or deferred payment is agreed with the supplier. Technical kerosene is never put into an aircraft; it is a separate product covered in the article on [technical kerosene](/blog/kerosene-technical).",
   "faq": [
-    {"q": "Can an aircraft use TS-1 instead of Jet A-1?", "a": "Most aircraft types are approved for TS-1, Jet A-1 and their mixtures, but the decision follows the manufacturer's documentation for the specific aircraft and engine. Because of its lower flash point, TS-1 requires stricter fire safety handling."},
-    {"q": "What standard is TS-1 produced to?", "a": "TS-1 is produced to GOST 10227-86, and EAEU conformity is confirmed under technical regulation TR CU 013/2011. Jet A-1 is made to GOST R 52050 in Russia and to ASTM D1655 and DEF STAN 91-091 elsewhere."},
-    {"q": "What volume counts as wholesale for jet fuel?", "a": "Wholesale usually starts with one rail tank car, about 60 tonnes. Small airfields are supplied by road tankers of 20–30 tonnes."},
-    {"q": "How is jet fuel different from technical kerosene?", "a": "Jet fuel is made to aviation standards with strict quality control and batch traceability. Technical kerosene is meant for industrial and household use and must not be used in aviation."}
+    {
+      "q": "What is the main difference between Jet A and Jet A-1?",
+      "a": "The freezing point: not above −40 °C for Jet A and not above −47 °C for Jet A-1. DEF STAN 91-091 also requires a static dissipator additive in Jet A-1, which ASTM D1655 only permits."
+    },
+    {
+      "q": "Can TS-1 be used instead of Jet A-1?",
+      "a": "That decision follows the operating manual of the aircraft and engine, which lists the approved fuels and blends. Note that TS-1 has a lower flash point, from 28 °C against 38 °C for Jet A-1."
+    },
+    {
+      "q": "Why is TS-1 density given at a different temperature?",
+      "a": "GOST 10227-86 sets TS-1 density at 20 °C, at least 780 kg/m³ for the premium grade and 775 kg/m³ for the first grade. DEF STAN 91-091 sets 775 to 840 kg/m³ at 15 °C, so both values are corrected to one temperature before comparing."
+    }
+  ],
+  "sources": [
+    {
+      "title": "IATA TFWG: Use of Jet A fuel at predominantly Jet A-1 supply locations (5 May 2026)",
+      "url": "https://www.iata.org/contentassets/b7d9bbf3fe334d52aa02d67cc2e51337/use-of-jet-a-fuel-at-predominantly-jet-a-1-supply-locations.pdf"
+    },
+    {
+      "title": "AOPA: Turbine jet fuel (Jet A, Jet A-1, Jet B)",
+      "url": "https://www.aopa.org/news-and-media/all-news/2018/january/pilot/turbine-jet-fuel"
+    },
+    {
+      "title": "Exolum: Jet A-1 product specification to DEF STAN 91-091 Issue 16",
+      "url": "https://exolum.com/wp-content/uploads/2024/02/JETA1-Specification_Issue-16_14122023_English.pdf"
+    },
+    {
+      "title": "GOST 10227-86 Jet engine fuels. Specifications (Table 1 and notes)",
+      "url": "https://dnaop.com/html/68104/doc-%D0%93%D0%9E%D0%A1%D0%A2_10227-86"
+    },
+    {
+      "title": "GOST 10227-86, acceptance, storage and warranty sections",
+      "url": "https://dnaop.com/html/68104_2.html"
+    },
+    {
+      "title": "GOST 10227-86 with Amendments 1–6 (conductivity limits)",
+      "url": "https://meganorm.ru/Data2/1/4294840/4294840423.htm"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "TS-1 vs Jet A-1: key properties", "columns": ["Property", "TS-1", "Jet A-1"], "rows": [
-      {"label": "Standard", "values": ["GOST 10227-86", "ASTM D1655, DEF STAN 91-091"]},
-      {"label": "Crystallisation / freezing", "values": ["−60 °C max", "−47 °C max"]},
-      {"label": "Flash point", "values": ["28 °C min", "38 °C min"]},
-      {"label": "Final boiling point", "values": ["250 °C max", "300 °C max"]},
-      {"label": "Total sulphur", "values": ["≤ 0.25 % mass", "≤ 0.30 % mass"]},
-      {"label": "Where used", "values": ["Russia and CIS", "Airports worldwide"]}
-    ]},
-    {"type": "steps", "title": "Jet fuel path from refinery to aircraft", "steps": [
-      {"title": "Refinery", "text": "Quality certificate per batch and tank"},
-      {"title": "Loading", "text": "Dedicated clean tank cars, seals"},
-      {"title": "Fuel farm", "text": "Settling, filtration, control test"},
-      {"title": "Release", "text": "Documents and sample checked"},
-      {"title": "Into-plane", "text": "Through filter water separators"}
-    ]},
-    {"type": "facts", "title": "Bulk jet fuel: numbers for buyers", "items": [
-      {"value": "≈ 60 t", "label": "Rail tank car — minimum lot"},
-      {"value": "20–30 t", "label": "Road tanker for an airfield"},
-      {"value": "2710 19 210", "label": "EAEU customs code"},
-      {"value": "−60 °C", "label": "TS-1 crystallisation, max"}
-    ]}
+    {
+      "type": "compare",
+      "title": "TS-1 and Jet A-1: specification limits",
+      "columns": [
+        "Property",
+        "TS-1, GOST 10227-86",
+        "Jet A-1, DEF STAN 91-091"
+      ],
+      "rows": [
+        {
+          "label": "Flash point",
+          "values": [
+            "min 28 °C",
+            "min 38 °C"
+          ]
+        },
+        {
+          "label": "Crystallisation / freezing",
+          "values": [
+            "max −60 °C",
+            "max −47 °C"
+          ]
+        },
+        {
+          "label": "Distillation",
+          "values": [
+            "10% ≤ 165 °C, 98% ≤ 250 °C",
+            "10% ≤ 205 °C, end ≤ 300 °C"
+          ]
+        },
+        {
+          "label": "Total sulphur",
+          "values": [
+            "≤ 0.20% (premium)",
+            "≤ 0.30%"
+          ]
+        },
+        {
+          "label": "Density",
+          "values": [
+            "≥ 780 (prem.) / 775 (1st) kg/m³ at 20 °C",
+            "775–840 kg/m³ at 15 °C"
+          ]
+        },
+        {
+          "label": "Viscosity at −20 °C",
+          "values": [
+            "≤ 8 mm²/s (Amend. 4)",
+            "≤ 8 mm²/s"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Accepting a batch of jet fuel",
+      "steps": [
+        {
+          "title": "Standard",
+          "text": "GOST 10227-86 or DEF STAN 91-091 in the contract"
+        },
+        {
+          "title": "Certificate",
+          "text": "Batch, additives, crystallisation"
+        },
+        {
+          "title": "Tank",
+          "text": "Dedicated, no diesel residue"
+        },
+        {
+          "title": "Sample",
+          "text": "Per GOST 2517, 2 dm³ per grade"
+        },
+        {
+          "title": "Check",
+          "text": "Density at one temperature"
+        }
+      ]
+    }
   ]
 }
