@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 55.8,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: added phytosanitary certificate (206-ФЗ ст. 25, 29, Россельхознадзор, by importing-country requirements), export declaration (ТК ЕАЭС ст. 139–140), certificate of origin (ТПП, СТ-1/общая форма, 5 рабочих дней) with opened sources; ТН ВЭД wording now «по породе, обработке, сечению и влажности» with the 4407 13/14 split."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

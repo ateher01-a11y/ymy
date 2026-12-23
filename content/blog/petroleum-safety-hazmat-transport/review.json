@@ -1,8 +1,8 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 63.9,
-    "classicNausea": 3.46
+    "water": 63.7,
+    "classicNausea": 3.61
   },
   "langs": {
     "ar": {
@@ -34,8 +34,7 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint ok, Advego 63.9% / 3.46 (passes 65%, above 60% target). Facts not confirmed by the sources: (1) the UN 1202 data 'идентификационный номер опасности 30 и транспортная категория 3', the classification code F1 for diesel, and 'транспортная категория 2' for petrol: BAM is the UN 1203 entry only and IHK gives just class 3, PG III, LGBF/LGBV. Add the ADR Table A row for UN 1202 (e.g. the BAM entry for UN 1202) or remove these values. (2) 'У UN 1202 в таблице три строки: ...' IHK says there are three entries but does not list them. (3) 'Группа III в классе 3 соответствует температуре вспышки от 23 до 60 °C' needs ADR 2.2.3.1.3 in sources. (4) 'У бензина и дизеля одинаковый код ограничения D/E' is confirmed for UN 1203 only (BAM). The same goes for the D/E row in fig 1. (5) 'Код LGBV на машине AT относится к топливу со вспышкой выше 60 °C...' The AT vehicle for that row is not in the sources. (6) 'Таблички ставят спереди и сзади' and the environmental mark on the tank are not in the cited sources. (7) Invented practice: 'Поэтому в заявке на перевозку мы пишем ...'. The editorial team does not order trucks, so rephrase as a recommendation ('в заявке указывайте ...'). Confirmed: UN 1203 class 3 PG II, HIN 33, LGBF, D/E (BAM); ADR 9.1.1.2 FL/AT with the EN 590 exception; GOST 32511 flash points (>55; classes 0-1 ≥55, class 2 ≥40, classes 3-4 ≥30); Устав art. 3.3 (304-ФЗ of 31.07.2025, driver and consultant certificates 5 years from the exam, register)."
+      "verdict": "pass"
     },
     "tr": {
       "verdict": "fail",

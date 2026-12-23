@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 57.1,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "1) Grammar: «Важнее концентрации соль. В ТР его не более 0,05%…» (соль/его; name it хлорид натрия). 2) Not confirmed in the readable ГОСТ Р 55064-2012 text: Fe2O3 0,0015% for РМ-А (the table reads 0,02% for a membrane grade; garbled), NaCl 0,024/0,040% for РМ-А/РМ-Б, tank code L4BN, stainless/rubber-lined tanks for medicine and artificial fibre, heating below 10 °C (body + FAQ 3 + fig 2), the one-year guarantee. Give clause numbers from the standard or cut. ТД packaging is 50–180 dm³ drums per the standard; say so if you name it."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

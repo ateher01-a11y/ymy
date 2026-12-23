@@ -1,49 +1,48 @@
 {
- "checkedAt": "2026-12-23",
- "advego": {
-  "water": 62.7,
-  "classicNausea": 3.46
- },
- "langs": {
-  "ar": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.0,
+    "classicNausea": 3.46
   },
-  "de": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "en": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "es": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "fr": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "it": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "pt": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "ru": {
-   "verdict": "fail",
-   "notes": "Confirmed: ГОСТ 805-95 (grades and Si, P classes А/Б/В 0.1/0.2/0.3, S categories 0.01–0.05, ПВК 0.020–0.050 / 0.015–0.025, пп. 4.5–4.7, 4.9.1, 5.1) and the alta.ru notes to 7203 (no melting, >80% metallic Fe, rough and porous vs rounded surface, 7203 90). Fails: 1) 'базовая ставка ввозной пошлины 5%' is not confirmed: the alta.ru code page could not be fetched during review. Re-check it on the source and keep it only if the page shows it; and since the topic is export, say why an import rate matters or drop it. 2) п. 4.7 says the 4% exception is for 'П2, ПФ3 и ПВК3, а также … ПЛ и ПЛ2 в малых чушках' (that is, both foundry grades), but the text gives only 'литейного ПЛ2'. 3) 'из кусков или окатышей' — the notes say 'из руды в виде кусков или гранул'. 4) Term clash: 'четыре группы марок' and then 'группы по марганцу' (in ГОСТ 805 'группа' is the Mn index); call the first ones 'вида' or 'назначения'. 5) fig:1 'Что нормируют — ГБЖ: … порода': gangue is not in the text or the sources; remove it or source it. 6) Staccato: 'Так считать нельзя.' as a separate sentence."
-  },
-  "tr": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
-  },
-  "zh": {
-   "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
   }
- }
 }
