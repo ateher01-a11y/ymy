@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 64.0,
+  "classicNausea": 3.46
+ },
+ "langs": {
+  "ru": {
+   "verdict": "pass",
+   "notes": "Confirmed: ГК 508 пп.1-3, 523 пп.2-4; 424 п.2, 451 and 506 match the code. Has a recommendation (review corridor) and a typical mistake. Water 64.0%, right at the limit: next edit should cut it. Minor staccato in 'Такая фраза не даёт числа. Каждая партия тогда превращается в переговоры.' and 'Судебный путь долгий и непредсказуемый.'"
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

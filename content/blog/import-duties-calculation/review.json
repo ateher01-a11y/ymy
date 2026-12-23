@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.1,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "ТК ЕАЭС ст.51 п.2, ст.52 п.6 (курс на день регистрации ДТ), НК ст.164 п.3/п.5 (22%, при ввозе пп.2 и 3), сбор 21 344 ₽ для 4,2–5,5 млн ₽ confirmed; worked example arithmetic checked (270 500 + 1 249 710 + 21 344 = 1 541 554)."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

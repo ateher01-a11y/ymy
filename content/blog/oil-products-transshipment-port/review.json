@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.4,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean. Checked against the sources: ГОСТ 2517-2012 (1:3:1, 3:1, 3000 мм, 25% танков, 10 мин/2 ч/30 мин, 4 мес по п. 6.9), ГОСТ 1510-2022 (п. 3.30, 7.4, 7.15, 7.19, 7.22, 7.23, введён 01.01.2023 взамен 1510-84), КТМ ст. 129, 130, 145, ТК ЕАЭС ст. 98 п. 3, реестр АД-39-р ред. 24.07.2023 (ПНТ: 338,84 тыс. т, 7 причалов, 15 млн т, причалы 3-4 11/240/45). Water 63.4% is above the 60% target but under the 65% limit; next edit should trim it."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.2,
+    "classicNausea": 3.0
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "87-ФЗ ред. 04.08.2026, ст.2.2, ст.7 (п.1, 2, 4, 6, 7: 2 расчётные единицы/кг брутто, 30 дней), ст.12 (6 месяцев, 30 дней) confirmed. Minor: double space after 'приложения:' in the claim section; the 2-unit cap also has an exception 'if the responsible party paid more', may be added."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

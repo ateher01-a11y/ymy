@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.2,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean. Confirmed: 173-ФЗ ст. 11 ч. 1 and ст. 19. Tochka knowledge page: additional agreement for paying rubles under a yuan contract, exchange or bank rate in the online bank, 3 млн threshold, friendly-country banks check payments more carefully, SWIFT almost impossible, ТН ВЭД restrictions. Tochka /foreignpayments/kitaj: no documents under 1 млн ₽, above that договор, счёт, спецификация; yuan payments may be returned. Minor fixes for a later edit: «проверяют до отправки» is not in the source; water 62% should go toward 60% (cut «Здесь только то, что касается юаней.» and «Тарифы сравнивают до открытия счёта.»)."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

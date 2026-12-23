@@ -162,37 +162,37 @@ hs-code-classification	trade	как определить код ТН ВЭД	how 
 import-duties-calculation	trade	расчёт таможенных пошлин	import duty calculation	как рассчитать таможенную пошлину и НДС при импорте	ru
 landed-cost-calculation	trade	расчёт полной стоимости поставки	landed cost calculation	как рассчитать полную стоимость поставки	ru en
 cargo-insurance	trade	страхование грузов при ВЭД	cargo insurance in trade	страхование грузов при ВЭД по условиям ICC	ru en
-container-shipping-spb-turkey	trade	контейнерные перевозки Санкт-Петербург Турция	container shipping St Petersburg Turkey	контейнерные перевозки Санкт-Петербург Турция сроки и порядок	ru en tr
+container-shipping-spb-turkey	trade	контейнерные перевозки Санкт-Петербург Турция	container shipping St Petersburg Turkey	контейнерные перевозки из Санкт-Петербурга в Турцию	ru en tr
 sea-freight-rates	trade	ставки морского фрахта	sea freight rates	из чего складывается ставка морского фрахта	ru en
-rail-freight-china-russia	trade	ж/д перевозки Китай Россия	rail freight China Russia	ж/д перевозки из Китая в Россию сроки и маршруты	ru zh
-multimodal-transport	trade	мультимодальные перевозки	multimodal transport	мультимодальные перевозки что это	ru en
+rail-freight-china-russia	trade	ж/д перевозки Китай Россия	rail freight China Russia	ж/д перевозки из Китая в Россию	ru zh
+multimodal-transport	trade	мультимодальные перевозки	multimodal transport	что такое мультимодальные перевозки	ru en
 bulk-cargo-shipping	trade	перевозка навалочных грузов	dry bulk shipping	перевозка навалочных грузов морем	ru en
-project-cargo-oversized	trade	перевозка негабаритных грузов	project and oversized cargo	перевозка негабаритных грузов разрешения	ru
+project-cargo-oversized	trade	перевозка негабаритных грузов	project and oversized cargo	разрешение на перевозку негабаритного груза	ru
 freight-forwarder-choice	trade	как выбрать экспедитора	how to choose a freight forwarder	как выбрать экспедитора для ВЭД	ru
 payments-in-yuan	trade	расчёты в юанях с поставщиками	paying suppliers in yuan	как платить поставщику в Китае в юанях	ru zh
-currency-control	trade	валютный контроль ВЭД	currency control in foreign trade	валютный контроль при ВЭД что нужно знать	ru
-trade-finance-factoring	trade	факторинг для поставщиков	trade finance and factoring	факторинг для поставщика как работает	ru
+currency-control	trade	валютный контроль ВЭД	currency control in foreign trade	валютный контроль при ВЭД	ru
+trade-finance-factoring	trade	факторинг для поставщиков	trade finance and factoring	как работает факторинг для поставщика	ru
 export-vat-refund	trade	возврат НДС при экспорте	export VAT refund	как вернуть НДС при экспорте	ru
 certificate-of-origin	trade	сертификат происхождения товара	certificate of origin	сертификат происхождения СТ-1 и форма А	ru en
-sanctions-compliance-trade	trade	санкционный комплаенс в торговле	sanctions compliance in trade	санкционный комплаенс проверка сделки	ru en
-b2b-marketplace-wholesale	trade	B2B маркетплейс оптовой торговли	B2B wholesale marketplace	как работает B2B маркетплейс оптовой торговли	ru en
+sanctions-compliance-trade	trade	санкционный комплаенс в торговле	sanctions compliance in trade	санкционная проверка сделки	ru en
+b2b-marketplace-wholesale	trade	B2B маркетплейс оптовой торговли	B2B wholesale marketplace	как работает B2B-маркетплейс оптовой торговли	ru en
 large-wholesale-vs-small	trade	крупный опт и мелкий опт отличия	large vs small wholesale	чем крупный опт отличается от мелкого	ru
 wholesale-price-negotiation	trade	как договориться о цене с поставщиком	negotiating wholesale prices	как договориться о цене с поставщиком	ru
 volume-discounts	trade	скидки за объём в опте	volume discounts wholesale	как получить скидку за объём в опте	ru
 procurement-44-223-fz	trade	закупки по 44-ФЗ и 223-ФЗ	public procurement 44-FZ 223-FZ	чем отличаются закупки по 44-ФЗ и 223-ФЗ	ru
 supply-chain-risk	trade	риски цепочки поставок	supply chain risk management	как снизить риски цепочки поставок	ru en
-warehouse-bonded	trade	таможенный склад СВХ	bonded warehouse	что такое СВХ и таможенный склад	ru
-demurrage-detention	trade	демередж и детеншн	demurrage and detention	демередж и детеншн в чём разница	ru en
-bill-of-lading	trade	коносамент что это	bill of lading explained	коносамент что это и виды	ru en
-trade-documents-checklist	trade	документы ВЭД список	trade documents checklist	документы для ВЭД сделки список	ru en
-eaeu-trade-rules	trade	торговля внутри ЕАЭС	trade within the EAEU	торговля внутри ЕАЭС без таможни правила	ru
+warehouse-bonded	trade	таможенный склад СВХ	bonded warehouse	разница между СВХ и таможенным складом	ru
+demurrage-detention	trade	демередж и детеншн	demurrage and detention	разница между демереджем и детеншном	ru en
+bill-of-lading	trade	коносамент что это	bill of lading explained	коносамент и его виды	ru en
+trade-documents-checklist	trade	документы ВЭД список	trade documents checklist	список документов для ВЭД сделки	ru en
+eaeu-trade-rules	trade	торговля внутри ЕАЭС	trade within the EAEU	правила торговли внутри ЕАЭС	ru
 cross-border-trade-russia-china	trade	торговля Россия Китай	Russia China cross-border trade	DROP: повторяет поиск поставщика в Китае, ж/д из Китая и расчёты в юанях	-
 cross-border-trade-russia-turkey	trade	торговля Россия Турция	Russia Turkey trade	DROP: повторяет поставщиков в Турции и линию СПб–Турция	-
 cross-border-trade-middle-east	trade	поставки на Ближний Восток	trade with the Middle East	как поставлять товары на Ближний Восток	ru en ar
-cross-border-trade-india	trade	торговля с Индией	trade with India	как торговать с Индией: оплата и логистика	ru en
+cross-border-trade-india	trade	торговля с Индией	trade with India	оплата и логистика в торговле с Индией	ru en
 cross-border-trade-africa	trade	экспорт в Африку	exporting to Africa	как экспортировать товары в Африку	ru en
-port-st-petersburg-cargo	trade	порт Санкт-Петербург грузы и терминалы	Port of St Petersburg cargo terminals	терминалы порта Санкт-Петербург и грузы	ru en
-oil-products-transshipment-port	oil	перевалка нефтепродуктов в порту	petroleum transshipment at port	перевалка нефтепродуктов в порту как устроена	ru en
+port-st-petersburg-cargo	trade	порт Санкт-Петербург грузы и терминалы	Port of St Petersburg cargo terminals	терминалы порта Санкт-Петербург	ru en
+oil-products-transshipment-port	oil	перевалка нефтепродуктов в порту	petroleum transshipment at port	перевалка нефтепродуктов в порту	ru en
 steel-market-review-2026	industry	рынок металлопроката 2026	steel market outlook 2026	DROP: обзор рынка устаревает, свежие цифры проверить нельзя	-
 chemicals-market-review-2026	industry	рынок химии и полимеров 2026	chemicals and polymers market 2026	DROP: обзор рынка устаревает, свежие цифры проверить нельзя	-
 fertilizer-export-logistics	industry	экспорт удобрений логистика	fertilizer export logistics	логистика экспорта удобрений	ru en

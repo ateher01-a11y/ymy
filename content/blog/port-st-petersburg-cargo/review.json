@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 60.7,
+    "classicNausea": 4.36
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean; all registry figures (147 berths, 21 713,63 m, 13/347/50 m, 111 004 thousand t, liquid/dry/ro-ro/TEU, tanks 341,6/251,5, ПКТ, Петролеспорт, ПНТ, Газпромнефть Терминал СПб, ТРАНСОЙЛ, МП СПб, ББТ) confirmed on rulaws.ru. Minor: the registry has no stated operator count; '30 операторов' matches the 30-name list in section 8, but 'около 30' or 'в списке 30 операторов' would be safer. Water 60.7% is close to the limit."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
