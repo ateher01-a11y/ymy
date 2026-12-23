@@ -1677,6 +1677,8 @@
     "next": "Siguiente",
     "page": "Página",
     "scheduled": "Este artículo se publicará el {date}; por ahora solo lo ven los administradores.",
+    "sources": "Fuentes",
+    "editorial": "Elaborado por la redacción de YMY; datos verificados con las fuentes indicadas. Actualizado el {date}.",
     "related": "Lea también",
     "cta": "Encuentre proveedores y precios puestos en su ciudad",
     "ctaButton": "Abrir el catálogo",

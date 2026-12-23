@@ -33,7 +33,7 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
   const kind = sp.kind === "BLOG" || sp.kind === "NEWS" ? sp.kind : undefined;
   const topic = TOPICS.find((x) => x === sp.topic);
   const page = Math.max(1, Number(sp.page) || 1);
-  const [posts, total] = await Promise.all([getPosts({ kind, topic, take: PAGE, skip: (page - 1) * PAGE }), countPosts({ kind, topic })]);
+  const [posts, total] = await Promise.all([getPosts({ kind, topic, lang, take: PAGE, skip: (page - 1) * PAGE }), countPosts({ kind, topic, lang })]);
   const pages = Math.max(1, Math.ceil(total / PAGE));
   const c = dict.content;
   const qs = (o: { kind?: string; topic?: string; page?: number }) => {

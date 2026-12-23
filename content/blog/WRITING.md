@@ -1,111 +1,154 @@
-# How to write an SEO article for the YMY blog
+# Навык: как писать SEO-статьи для блога YMY
 
-Portal: YMY (ymy.ru) — a B2B marketplace for wholesale and large wholesale of petroleum products and industrial goods, with
-cross-border trade, logistics (sea, rail, road; St Petersburg port, Turkey, China, Middle East), trade finance and escrow deals.
-Readers are procurement managers, fuel buyers, traders, owners of transport/construction/agro companies, exporters and importers.
+Этот файл и есть навык. Его читают все, кто пишет или правит статьи (люди и агенты), и по нему работает агент
+контроля (`scripts/blog-lint.ts` плюс проверка по `content/blog/REVIEW-TASK.md`). Статья, которая не прошла контроль,
+на сайт не выходит.
 
-Each topic in `plan.tsv` gets one folder `content/blog/{slug}/` with one file per language:
-`en ru zh de es it fr tr ar pt` → `{lang}.json`. All 10 are required before a topic is published.
+Откуда правила: разбор 98 статей о SEO-текстах, ИИ-признаках, B2B и мультиязычном SEO (список со ссылками:
+`/mnt/project-files/portal/seo-writing/research-*.md`), требования Google к ИИ-контенту и спаму, требования Яндекса
+к малополезному контенту, и замечания SEO-маркетолога по статье про дизель (они обязательны, помечены «[Е]»).
 
-## Why these rules (read first)
-Search engines do not ban AI help, but they demote pages that look mass-produced and add nothing:
-- Google: generating many pages "without adding value for users" is scaled content abuse; every AI text must be
-  fact-checked by hand before publishing (developers.google.com/search/docs/fundamentals/using-gen-ai-content).
-- Yandex: low-value content = neural/machine text without analysis or editing, drifting off topic, repeating itself,
-  padding, no practical use, unverified facts presented as true (yandex.ru/support/webmaster/ru/threat/useless-content).
-So an article must read like a page written by a person who works in this trade, and every fact in it must hold.
+Портал YMY (ymy.ru): B2B-площадка опта и крупного опта нефтепродуктов и промышленных товаров, с логистикой
+(море, ж/д, авто; порт Санкт-Петербург, Турция, Китай, Ближний Восток) и расчётом цены с доставкой до города
+покупателя. Читатели: закупщики, топливные менеджеры, трейдеры, владельцы транспортных, строительных и аграрных
+компаний, экспортёры и импортёры.
 
-## Write like a practitioner, not like a model
-The reader is a buyer who has to sign a contract or accept a cargo next week. Write for that person.
-- **Start with the point.** First paragraph = the answer or the main risk, with the main phrase. No "В современном мире…",
-  "Сегодня рынок…", "In today's fast-paced…", no definition of what diesel is.
-- **One clear stance.** Say what you would do and what you would not: "Котировку без формулы привязки к бирже мы бы не
-  подписывали". Don't praise every option equally. Where it really depends, say on what.
-- **Concrete over abstract.** Not "важно учитывать качество" but "проверьте в паспорте серу и температуру вспышки — это две
-  строки, по которым чаще всего спорят". Numbers with units, document names, field names, what to look at and where.
-- **Mix sentence length.** Short sentences next to long ones. Some paragraphs are one sentence. Not every paragraph has the
-  same shape. Not every section needs a list. Max one table and two lists per article.
-- **Plain words.** Write like you talk to a colleague: "поставщик", not "контрагент-отгрузчик"; "дешевле", not
-  "оптимизация затрат". A professional term is fine when people in the trade use it (паспорт качества, налив, демередж).
-- **Allowed and welcome:** a side remark in brackets, a rhetorical question, a "но" at the start of a sentence, a short
-  counter-example, a common mistake described as it happens ("чаще всего ошибаются так: …").
-- **No invented experience.** Never write "в нашей практике", "наш клиент", "мы поставили 500 т", names, quotes,
-  case studies or statistics that you can't point to. Speak as the portal's editor: "на портале", "покупатели часто…" only
-  when it is a generally known practice.
+---
 
-## Banned patterns (the checker will not catch them, the editor will)
-Remove on sight, in every language (translate the idea, not the list):
-- Openers/closers: «В современном мире», «Не секрет, что», «Давайте разберёмся», «В этой статье мы расскажем»,
-  «Таким образом», «В заключение», «Подводя итог», «Надеемся, статья была полезной»; en "In today's…", "Let's dive in",
-  "In conclusion", "Whether you're X or Y", "It's important to note".
-- Filler and clichés: «играет важную роль», «является неотъемлемой частью», «ключевой фактор», «широкий спектр»,
-  «комплексный подход», «эффективное решение», «позволяет оптимизировать», «безусловно», «стоит отметить», «важно
-  понимать», «по сути»; en "delve", "crucial", "robust", "seamless", "landscape", "navigate", "testament", "leverage".
-- Shapes: "не просто X, а Y"; three adjectives or three examples every time ("быстро, надёжно и выгодно"); every section
-  ending with a one-line moral; a summary that repeats the article; bold in every paragraph; a heading phrased as a
-  question in every section.
-- Punctuation: in Russian use the long dash only where grammar needs it (тире между подлежащим и сказуемым). Do not use
-  dashes as a stylistic pause; use a comma, colon or a new sentence. In other languages avoid em dashes entirely.
-- Vague attribution: «эксперты считают», «по данным исследований», "studies show" — name the standard or drop it.
-- Repeating the main phrase in every paragraph. Main phrase: title, description, first paragraph, one heading. That's all.
+## 1. Сначала запрос и интент, потом текст
 
-## Facts: check or cut
-- Every standard number, grade, HS code, legal article, tax rate, deadline and physical value must be checked against a
-  primary or reliable source (official text, standard catalogue, customs tariff, regulator site) with WebSearch/WebFetch.
-- If you can't confirm a fact, remove it or say it generally ("по действующему ГОСТ на дорожные битумы"). Don't guess.
-- List in your report every fact you checked and the URL you checked it at.
-- Ranges and "обычно/около" are fine for practical numbers (tank car load, transit time). Never invent prices, company
-  names, statistics, quotes or laws.
+1. **Одна статья = один кластер запросов = один URL.** Главный запрос статьи записан в `plan.tsv` (колонка
+   `ru_query`). Две статьи с одним главным запросом или с похожими заголовками не публикуются, их сливают.
+2. **Статья блога не целится в коммерческий запрос** вида «дизельное топливо оптом», «купить битум», «цена
+   арматуры». Под такие запросы работает каталог (`/catalog?q=…`) и посадочные страницы. Блог берёт
+   информационные и околокоммерческие запросы: «как проверить дизельное топливо при покупке оптом»,
+   «расшифровка ДТ-З-К5», «приёмка бензовоза по объёму и массе». [Е]
+3. Из статьи всегда есть ссылка на коммерческую страницу кластера (каталог) и на 1–2 соседние статьи кластера.
+4. **У статьи есть своя польза**, которой нет у десятка соседей в выдаче: расшифровка, чек-лист, расчёт, таблица
+   из стандарта, разбор типичной ошибки, данные портала. Если её нельзя назвать одной фразой, статью не пишем.
 
-## Every language is written natively, not translated word for word
-- Use the search phrases people really type in that language and country (e.g. de "Diesel Großhandel", tr "toptan motorin",
-  es "gasóleo al por mayor", pt-BR "diesel no atacado", zh "柴油批发", ar "ديزل بالجملة"). Put the main phrase in the title,
-  in the description, in the first paragraph and in one `##` heading. No keyword stuffing.
-- Russian and other CIS-specific facts (ГОСТ, 44-ФЗ, акциз, СПбМТСБ) stay in all languages when they are the subject,
-  but explain them for a foreign reader and add the international equivalent (EN 590, ISO 8217, Platts, Incoterms, HS codes).
-- Portuguese = Brazilian; Spanish = neutral international; Arabic = Modern Standard Arabic; Chinese = Simplified.
+## 2. Заголовки и метаданные
 
-## Length and structure
-- Body: 3,000–5,000 characters with spaces (Chinese: 1,300–3,000 characters). The checker allows up to 5,600.
-- Intro paragraph (2–4 sentences, the point and the main phrase), then 4–7 `##` sections; `###` allowed. Headings are
-  plain statements in sentence case, not questions and not "Title Case".
-- A list or a table only where it helps the reader (at most one table and two lists). Most of the text is prose.
-- One `>` callout with a practical warning or tip.
-- Last section: how to do it on the portal, in 3–5 sentences, concrete, without advertising adjectives.
-- 2–4 internal links, written WITHOUT language prefix: `/catalog?q=<words in that language>`, `/rfq`, `/rfq/new`, `/tools`
-  (delivered-price calculator), `/logistics`, `/freight`, `/incoterms`, `/hs`, `/check` (counterparty check), `/finance`,
-  `/insurance`, `/ports`, `/routes`, `/exchanges`, `/suppliers`, `/blog/<other-slug-from-plan.tsv>`. Nothing else.
-  External links are not needed.
-- Place the figures with lines `[[fig:1]]`, `[[fig:2]]` (each on its own line, after the paragraph they illustrate).
+- **H1** (`title` в JSON): статейный, описывает содержание, до ~70 знаков. Не телеграмный, без «что проверить до
+  оплаты» и интриги, без двоеточия-слогана. Пример: «Как проверить дизельное топливо при покупке оптом». [Е]
+- **Title страницы** (`metaTitle`): 45–65 знаков, отличается от H1 формулировкой, главный запрос ближе к началу один
+  раз, без перечня ключей и без «цены, фото, отзывы». Бренд сайт добавит сам.
+- **Description**: 120–180 знаков, связные предложения: что внутри и для кого. Главный запрос не больше одного
+  раза. Никакого списка ключей. [Е]
+- `keywords` в JSON — это 3–6 фраз для нашей семантики и перелинковки, на страницу как meta keywords не выводятся.
+- **Подзаголовки H2 строятся по семантике.** Каждый H2 отвечает на подзапрос кластера и содержит его ключ или
+  тематический термин. Главный запрос (или его словоформы) есть хотя бы в двух H2, точная форма не больше чем
+  в двух. [Е] Заголовки описательные, в обычном регистре, не вопросы-тизеры в каждом разделе.
 
+## 3. Ключи и плотность
 
-## JSON format (UTF-8, valid JSON: escape quotes as \" and new lines as \n)
+- Точное вхождение главного запроса в тексте: 1–3 раза на статью (в первом абзаце обязательно). [Е]
+- Любое коммерческое слово («цена», «стоимость», «купить», «оптом», «дешево» со словоформами): не больше 7 раз на
+  статью вместе с заголовками. [Е]
+- Ни одно значимое слово не встречается чаще ~3 раз на 1000 знаков; классическая тошнота (√ частоты самого
+  частого слова) не выше 4,5.
+- Ключи не выделяются жирным. Списков ключей и списков городов в тексте нет.
+- Тематические слова (термины отрасли: паспорт качества, температура фильтруемости, плотность при 15 °C, ТТН,
+  налив…) распределены по разделам, а не свалены в один абзац.
+
+## 4. Меньше воды [Е]
+
+- Вода по Адвего: цель ≤ 60%, публикация не выше 65% (сам Адвего считает нормой 55–75%). Замер делает
+  `node scripts/advego.cjs <slug> ru` прямо в сервисе Адвего. Вода падает, когда меньше предлогов, местоимений и
+  разовых слов, и растёт от синонимов «для разнообразия». Но гнать её вниз повтором ключей нельзя: классическая
+  тошнота при этом не выше 4,5.
+- Каждый абзац несёт факт: число с единицей, норматив, документ, условие, шаг. Целевой уровень: в 60%+ абзацев
+  есть цифра, стандарт или название документа.
+- Проверка подменой: если абзац подходит к любому другому товару без изменений, его переписывают или удаляют.
+- Нет вступлений «в этой статье мы расскажем», нет итогов, которые пересказывают статью, нет моралей в конце
+  разделов. Первый абзац сразу отвечает на запрос.
+- Изменчивых данных (цены на сегодня, остатки) в тексте нет, на них ведёт ссылка в каталог.
+
+## 5. Как звучит текст
+
+Пишет практик для коллеги-закупщика: спокойно, по делу, полными связными предложениями.
+
+- **Ритм.** В основном средние предложения (12–20 слов), регулярно длинные, где держится условие или причина
+  («если…, то», «потому что», «поэтому», «хотя»), и изредка короткое, чтобы поставить точку. Рубленые предложения
+  подряд и абзацы из одного предложения выдают ИИ так же, как монотонность. [Е] Скрипт проверяет: доля
+  предложений до 5 слов ≤ 10%, нет трёх коротких (≤ 7 слов) подряд, хотя бы 15% предложений от 20 слов,
+  разброс длины (CV) 0,40–0,85, абзацев из одного предложения ≤ 20%.
+- **Позиция.** В статье есть минимум одна прямая рекомендация с причиной и одна типичная ошибка. Без «с одной
+  стороны… с другой стороны» без ответа.
+- **Один термин на одну вещь** в пределах раздела: не крутить «дизель / ДТ / дизтопливо / солярка / горючее».
+- **Списки** только там, где правда список (документы, шаги, параметры): не больше 30% текста. Таблица одна, если
+  она содержит данные из стандарта или сравнение.
+- **Жирный** не чаще одного фрагмента на 150 слов, без эмодзи.
+- **Тире.** В русском тире только по грамматике (между подлежащим и сказуемым). В остальных языках длинное тире
+  не используется.
+
+### Запрещённые обороты (скрипт ищет их во всех языках, где есть списки)
+«в современном мире», «на сегодняшний день», «не секрет, что», «стоит отметить», «следует отметить», «важно
+отметить», «важно понимать», «давайте разберёмся», «рассмотрим подробнее», «в этой статье», «подводя итог»,
+«в заключение», «таким образом», «играет важную/ключевую роль», «является неотъемлемой частью», «ключевой фактор»,
+«широкий спектр», «комплексный подход», «эффективное решение», «позволяет оптимизировать», «открывает новые
+возможности», «безусловно», «по сути», «на самом деле», «эксперты считают», «исследования показывают», «как
+показывает практика», «надеемся, статья была полезной»; шаблон «не просто X, а Y»; короткие вопросы-крючки
+(«Результат?», «Почему?»); тройки прилагательных («быстро, надёжно и выгодно»); канцелярит («данный»,
+«осуществлять», «в целях», «в рамках», «посредством», «является» чаще двух раз на 1000 слов).
+EN: "in today's…", "it's important to note", "it's worth noting", "let's dive in", "delve", "in conclusion",
+"plays a key/vital/crucial role", "testament", "landscape", "navigate", "unlock", "leverage", "seamless", "robust",
+"game-changer", "not just X but Y", "Whether you're X or Y", "experts agree", "studies show".
+
+## 6. Факты и правда о портале
+
+- Каждый норматив, марка, код ТН ВЭД, предел, ставка, срок и физическая величина сверены с первоисточником
+  (текст стандарта, официальный сайт, тариф). Неподтверждённое убираем или говорим общо. Источники (2–6) лежат
+  в поле `sources` и выводятся под статьёй.
+- Не выдумываем опыт, клиентов, кейсы, цитаты, людей, статистику, цены. «Мы» = редакция портала.
+- **Утверждения о портале берутся только из `content/platform-facts.md`.** Сейчас там: эскроу (безопасная сделка)
+  не работает, платят банковским переводом по договору с поставщиком, аккредитив и отсрочка по договорённости с
+  ним. Противоречие с этим файлом блокирует публикацию.
+- Юридических и налоговых обещаний нет; где важно, «уточните у таможенного брокера / юриста». Ничего о том, как
+  обходить санкции и ограничения.
+
+## 7. География [Е]
+
+Город или регион пишем только там, где он несёт информацию: климат и класс зимнего топлива, порт отгрузки,
+маршрут, нефтебаза, разница в доставке. Не больше 1–2 топонимов на 1000 знаков, никаких перечней городов.
+Расчёт цены с доставкой до города покупателя на портале работает, его можно называть.
+
+## 8. Перелинковка
+
+3–6 внутренних ссылок без языкового префикса: каталог кластера `/catalog?q=…` (обязательно), 1–2 соседние
+статьи `/blog/<slug>` из `plan.tsv`, и по делу `/tools` (цена с доставкой), `/rfq` (тендер), `/logistics`,
+`/freight`, `/incoterms`, `/hs`, `/check` (проверка контрагента), `/ports`, `/routes`, `/exchanges`, `/suppliers`.
+Анкоры описательные и разные, без «здесь» и «подробнее». Ссылка на ещё не вышедшую статью показывается текстом.
+
+## 9. Языки
+
+Каждый язык пишется для своего рынка по его реальным запросам, а не переводится. Термины и стандарты рынка
+(EN 590, ISO 8217, ASTM, Incoterms, HS) рядом с российскими, если тема про Россию. Португальский = бразильский,
+испанский нейтральный, арабский = MSA, китайский упрощённый. Язык публикуется только когда его текст прошёл
+контроль; языки без спроса по теме не публикуются вовсе (решение в `plan.tsv`, колонка `langs`).
+
+## 10. Формат JSON (`content/blog/{slug}/{lang}.json`)
+
+```
 {
-  "title": "≤ 70 chars ideally (max 100), main phrase first",
-  "description": "meta description 120–170 chars (70–220 allowed), with the main phrase and a benefit",
-  "keywords": ["main phrase", "4–7 related phrases in this language"],
-  "body": "Markdown, see above",
-  "faq": [{"q": "...", "a": "1–3 sentences"}],              // 3–5 questions people really ask
-  "figures": [ ... 2–3 figures ... ]
+  "title": "H1, статейный, до ~70 знаков",
+  "metaTitle": "title страницы, 45–65 знаков, отличается от H1",
+  "description": "120–180 знаков, связные предложения",
+  "keywords": ["главный запрос", "3–5 подзапросов кластера"],
+  "body": "Markdown: вводный абзац, 4–7 разделов ##, [[fig:N]] на своих строках",
+  "faq": [{"q": "реальный вопрос покупателя", "a": "1–3 предложения"}],
+  "sources": [{"title": "ГОСТ 32511-2013 …", "url": "https://…"}],
+  "figures": [ 2–3 картинки, типы ниже ]
 }
+```
+Объём body: 3000–5500 знаков (китайский 1300–3000), но объём следует задаче, а не наоборот.
+Картинки: `steps` (3–6 шагов), `compare` (2–4 колонки, 3–8 строк), `facts` (2–6 плиток, значение ≤ 12 знаков),
+`bars` (только известные величины), `route` (2–6 точек). Данные картинок одинаковы во всех языках.
 
-Figure types (all text in the article's language; keep labels short — they are drawn on a 1200 px picture):
-- {"type":"steps","title":"…","steps":[{"title":"…","text":"one short line"}]}           3–6 steps
-- {"type":"compare","title":"…","columns":["","Col A","Col B"],"rows":[{"label":"…","values":["…","…"]}]}  2–4 columns, 3–8 rows; values.length = columns.length − 1
-- {"type":"facts","title":"…","items":[{"value":"≤10 mg/kg","label":"Sulphur"}]}           2–6 tiles, value ≤ 12 chars
-- {"type":"bars","title":"…","unit":"…","note":"Approximate values","bars":[{"label":"…","value":12,"display":"10–14"}]}  only for well-known magnitudes; value is a number
-- {"type":"route","title":"…","mode":"sea|rail|road|air|pipe","points":[{"name":"…","note":"…"}]}  2–6 points
-Use different types inside one article. Figures of the same article in different languages carry the same data.
+## 11. Контроль перед публикацией
 
-Reference example: `diesel-fuel-wholesale-buyer-guide/ru.json`.
-
-## Check
-`npx tsx scripts/blog-build.ts --check --only=<slug>` — fix every line it prints until the topic shows as ready.
-
-## Do not duplicate other topics
-`plan.tsv` has close topics (e.g. several about diesel). Keep your article on its own angle and search intent, and link to
-the neighbouring topic (`/blog/<slug>`) instead of repeating it. Titles and first paragraphs must not look like another topic's.
-
-## Self-check before you finish
-Read the Russian text aloud in your head. If a sentence could stand in any article on any product, delete or rewrite it.
-If two sections end the same way, change one. Count dashes in the body: more than 3 in Russian means rewrite.
+1. `npx tsx scripts/blog-lint.ts --only=<slug>`: формальные правила разделов 2–8. Ошибки исправляются все.
+2. Агент контроля по `content/blog/REVIEW-TASK.md`: интент и каннибализация, польза, проверка подменой,
+   позиция, факты по источникам, противоречия с порталом, естественность языка. Он пишет
+   `content/blog/{slug}/review.json`; публикуются только языки с `"verdict": "pass"`.
+3. Сборка (`scripts/blog-build.ts`) выпускает тему, только если lint чистый и review пройден, по графику.

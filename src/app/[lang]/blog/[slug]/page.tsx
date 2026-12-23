@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, t } from "@/lib/i18n";
-import { getPost, getPosts, liveSlugs, paragraphs } from "@/lib/content";
+import { getPost, getPosts, liveSlugs, paragraphs, postInLang, postSeo } from "@/lib/content";
 import { getCurrentUser } from "@/lib/auth";
 import { PostCard } from "@/components/site/post-card";
 import { Zagolovok } from "@/components/site/product-tile";
@@ -25,18 +25,16 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
   const { lang, slug } = await params;
   if (!hasLocale(lang)) return {};
   const p = await getPost(decodeURIComponent(slug));
-  if (!p) return { robots: { index: false } };
-  const keywords = ((p.keywords as Record<string, string[]> | null)?.[lang] ?? []) as string[];
+  if (!p || !postInLang(p, lang)) return { robots: { index: false } };
   // Share picture: PNG drawn by ./opengraph-image (social networks don't show SVG); the SVG cover is for the page.
   const og = p.topic ? `/${lang}/blog/${p.slug}/opengraph-image` : coverFor(p.cover, lang);
-  const m = pageMeta({ lang, path: `/blog/${p.slug}`, title: t(p.title, lang), description: t(p.excerpt, lang) || t(p.body, lang), images: og ? [og] : [], type: "article" });
+  const m = pageMeta({ lang, path: `/blog/${p.slug}`, title: postSeo(p, lang).metaTitle || t(p.title, lang), description: t(p.excerpt, lang) || t(p.body, lang), images: og ? [og] : [], type: "article", langs: p.langs });
   const topic = p.topic ? (await getDictionary(lang)).content.topics[p.topic as "oil"] : undefined;
   return {
     ...m,
-    keywords: keywords.length ? keywords : undefined,
     authors: [{ name: site.brand, url: `/${lang}` }],
     category: topic,
-    openGraph: { ...m.openGraph, type: "article", publishedTime: p.publishedAt?.toISOString(), modifiedTime: p.updatedAt.toISOString(), section: topic, tags: keywords, authors: [site.brand] },
+    openGraph: { ...m.openGraph, type: "article", publishedTime: p.publishedAt?.toISOString(), modifiedTime: p.updatedAt.toISOString(), section: topic, authors: [site.brand] },
   };
 }
 
@@ -53,13 +51,14 @@ async function Post({ params }: { params: PageProps<"/[lang]/blog/[slug]">["para
   if (!hasLocale(lang)) notFound();
   const user = await getCurrentUser();
   const [dict, p] = await Promise.all([getDictionary(lang), getPost(decodeURIComponent(slug), { preview: !!user?.isAdmin })]);
-  if (!p) notFound();
+  if (!p || !postInLang(p, lang)) notFound();
   const c = dict.content;
+  const sources = postSeo(p, lang).sources ?? [];
   const body = t(p.body, lang);
   const md = isMarkdown(body);
   const toc = md ? headings(body).filter((h) => h.level === 2) : [];
   const faq = ((p.faq as Record<string, Faq> | null)?.[lang] ?? []) as Faq;
-  const [more, slugs] = await Promise.all([getPosts({ excludeId: p.id, take: 3, ...(p.topic ? { topic: p.topic } : {}) }), liveSlugs()]);
+  const [more, slugs] = await Promise.all([getPosts({ excludeId: p.id, take: 3, lang, ...(p.topic ? { topic: p.topic } : {}) }), liveSlugs(lang)]);
   const cover = coverFor(p.cover, lang);
   const scheduled = p.publishedAt && p.publishedAt > new Date();
   const topicLabel = p.topic ? (c.topics as Record<string, string>)[p.topic] : null;
@@ -92,6 +91,13 @@ async function Post({ params }: { params: PageProps<"/[lang]/blog/[slug]">["para
           <div className="mt-6 space-y-5 text-[17px] leading-7 text-slate-700">
             {md ? <Markdown md={body} lang={lang} liveSlugs={slugs} /> : paragraphs(body).map((x, i) => <p key={i} className="whitespace-pre-line">{x}</p>)}
           </div>
+          {sources.length > 0 && (
+            <section className="mt-10 border-t border-line pt-6 text-[15px] text-muted" data-testid="post-sources">
+              <h2 className="font-semibold text-navy">{c.sources}</h2>
+              <ul className="mt-2 list-disc space-y-1 ps-5">{sources.map((s) => <li key={s.url}><a href={s.url} rel="nofollow noopener" target="_blank" className="text-brand hover:underline">{s.title}</a></li>)}</ul>
+              <p className="mt-3">{c.editorial.replace("{date}", new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(p.updatedAt))}</p>
+            </section>
+          )}
           {faq.length > 0 && (
             <section className="mt-10" aria-labelledby="faq">
               <h2 id="faq" className="text-[24px] font-semibold text-navy">{c.faq}</h2>

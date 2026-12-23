@@ -1911,6 +1911,8 @@
     "next": "Next",
     "page": "Page",
     "scheduled": "This article is scheduled for {date} and is visible only to admins for now.",
+    "sources": "Sources",
+    "editorial": "Prepared by the YMY editorial team, facts checked against the sources above. Updated {date}.",
     "related": "Read also",
     "cta": "Find suppliers and delivered prices to your city",
     "ctaButton": "Open the catalog",

@@ -1677,6 +1677,8 @@
     "next": "Sonraki",
     "page": "Sayfa",
     "scheduled": "Bu makale {date} tarihinde yayınlanacak; şimdilik yalnızca yöneticiler görebilir.",
+    "sources": "Kaynaklar",
+    "editorial": "YMY editörlüğü tarafından hazırlandı, bilgiler yukarıdaki kaynaklarla doğrulandı. Güncelleme: {date}.",
     "related": "Bunları da okuyun",
     "cta": "Tedarikçileri ve şehrinize teslim fiyatlarını bulun",
     "ctaButton": "Kataloğu aç",

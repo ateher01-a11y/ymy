@@ -22,7 +22,7 @@ export async function SupplierLanding({ lang, dict }: { lang: Locale; dict: Dict
     db.company.findMany({ where: { blocked: false }, distinct: ["country"], select: { country: true } }),
     db.rfq.count({ where: { status: "OPEN", closesAt: { gt: new Date() } } }),
     getSuppliers({ take: 12 }),
-    getPosts({ take: 3 }),
+    getPosts({ take: 3, lang }),
     formOptions(lang),
   ]);
   return (
