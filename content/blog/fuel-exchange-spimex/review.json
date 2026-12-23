@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 56.9,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "1) Out of date: since 21.07.2026 the exchange makes it mandatory to sell automotive gasoline first to end consumers on the basis 'франко-вагон, станция отправления ОТП'. On that basis gasoline can be bought only for the buyer's own use, or for end consumers through a member of the exchange or of the 'Нефтепродукты' section (The Moscow Times, 21.07.2026, ru.themoscowtimes.com/2026/07/21/peterburgskaya-birzha-s-21-iyulya-pereshla-na-prioritetnye-prodazhi-benzina-dlya-konechnykh-potrebiteley-a201392). The sections 'Кто может купить нефтепродукты на бирже' and 'Когда биржа выгоднее' plus the recommendation still tell oil depots, filling-station chains and traders they can buy as broker clients without this condition. Rewrite them, add the source and say that the definition of an end consumer is still unclear. 2) The sentence 'Бензин и дизель с НПЗ торгуются на базисе франко-вагон станция отправления. Сюда входит топливо, налитое в цистерны, а железнодорожный тариф, слив и хранение клиент оплачивает отдельно' has no source. The 2018 Interfax article says only 'франко-станция отправления НПЗ' and does not say what the basis includes. Replace it with a current source (an exchange specification or the 2026 news above) and use the current wording of the basis. 3) Language: 'предельная сумма за тонну' (in the list and in the figure) is an unnatural way to avoid the word 'цена'. Write 'предельная цена'. 'Котировка указана на базисе продавца. Доставки в ней нет.' is chopped: join the two sentences. Lint warning: only 3 of 8 paragraphs carry a fact. Confirmed: the renaming (expert.ru), the 30.09.2024 depot pilot and its terms (Interfax 984418), art. 193 p.8 and art. 200 p.27 ×2."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

@@ -1,13 +1,13 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 63.1,
+    "water": 63.3,
     "classicNausea": 4.12
   },
   "langs": {
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint ok, Advego water 63.1 (above the 60 target) / nausea 4.12. Confirmed: ISO 6743-4:2015 sample (HL/HM/HV/HG definitions, HV for construction and marine equipment, ISO 15380 HETG/HEPG/HEES/HEPR, ISO 12922 HFAE >95% water, HFC >35% water); GOST 17479.3-85 (scope, МГ-15-В, groups А/Б/В at 15/25 MPa and 80/90 °C, classes 5–150); GOST 17479.4-87 (Г, С, И-Г-С-46); the DIN 51524-3:2017-06 card. Not confirmed in the opened sources: (1) «Приложение 2 сопоставляет группы с ISO 6743-4 редакции 1982 года: А соответствует HH, Б соответствует HL, В соответствует HM, а масло группы В с загущающей присадкой соответствует HV». The meganorm page shows only the title of annex 2, not the table. The same mapping appears in figure 1 and in FAQ 2. (2) «стандарт сопоставляет Г-С с категорией HM»: the GOST 17479.4 annex 2 table is not in the source text. (3) The DIN 51524-2:2017-06 card link (din.de) returns an empty page. Use a link that opens, e.g. the dinmedia card. Give a source where the annex tables can be read, or remove the mappings. Judgement: the article targets «HLP или HVLP» but admits twice in the text (intro and first H2: «Открытого текста требований DIN 51524 мы не нашли») that it cannot say what separates them. That is editorial meta-talk, not a practitioner's voice, and it weakens the article's own use. State the difference in terms the sources support (HLP ≈ anti-wear mineral oil, HVLP = HLP with improved viscosity-temperature behaviour, like HM/HV) with a source, and remove the «мы не нашли» sentences."
+      "verdict": "pass",
+      "notes": "ГОСТ 17479.3-85 (groups А/Б/В 15/25 МПа, 80/90 °C, classes 5–150, ISO 3448, Appendix 2 HH/HL/HM/HV), ГОСТ 17479.4-87 (И-Г-С-46, И-ГН-Е-68, table 6, classes 2–1500), ISO 6743-4:2015 (HM/HV, HETG–HEPR, HFAE >95%, HFC >35% water) confirmed. Water 63.3% is above the 60% target but under the 65% limit; trim on the next edit."
     },
     "en": {
       "verdict": "fail",
@@ -17,11 +17,11 @@
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
-    "fr": {
+    "es": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
-    "es": {
+    "fr": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },

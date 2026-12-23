@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.0,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Rates are correct: art. 193 p.1 pp.35–39 confirmed on the live consultant.ru page (ред. 30.11.2026, 425-ФЗ). These are 17 959/18 677/19 424, 18 411/19 147, 12 738/13 248/13 778, 8503/8843, 20 282/21 093 and 2800. Also confirmed: art. 182 pp.1/13/34; art. 154 p.1; art. 192; art. 204 p.3 (28th); p.9.1 middle distillates; art. 193 p.8 zero rate; art. 200 p.27; and density 820–845 kg/m³ for summer grades (GOST 32511 on nge.ru). The arithmetic is correct. Fix: the VAT rate of 22% (the 12 738 × 0,22 = 2 802 calculation, the 15 540 total, the FAQ and the figure tile 'НДС 22%') is not backed by any listed source. Add art. 164 НК РФ (ред. 425-ФЗ) to sources and name it in the text. Optional: say that the 28th-of-next-month deadline is the general rule of p.3 art. 204 and that p.3.1 sets other deadlines for some certificate holders."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

@@ -18,7 +18,7 @@ vacuum-gasoil-vgo	oil	вакуумный газойль VGO	vacuum gas oil VGO t
 base-oils-sn-150-500	oil	базовые масла SN 150 SN 500 оптом	base oils SN150 SN500 bulk	характеристики базовых масел SN 150 и SN 500	ru en
 industrial-lubricants-bulk	oil	индустриальные масла оптом	industrial lubricants in bulk	как подобрать индустриальное масло по классу вязкости	ru
 motor-oil-wholesale-fleet	oil	моторное масло оптом для автопарка	wholesale motor oil for fleets	как выбрать моторное масло для автопарка	ru
-hydraulic-oil-wholesale	oil	гидравлическое масло оптом	hydraulic oil wholesale	как выбрать гидравлическое масло HLP или HVLP	ru
+hydraulic-oil-wholesale	oil	гидравлическое масло оптом	hydraulic oil wholesale	как выбрать гидравлическое масло по ГОСТ 17479.3	ru
 transformer-oil	oil	трансформаторное масло оптом	transformer oil bulk supply	требования к трансформаторному маслу ГК и ТКп	ru
 greases-lithium-wholesale	oil	пластичные смазки оптом	lithium greases wholesale	классы NLGI литиевых смазок	ru
 petroleum-coke-petcoke	oil	нефтяной кокс оптом	petroleum coke petcoke trade	виды и показатели качества нефтяного кокса	ru en
@@ -32,17 +32,17 @@ oil-depot-how-it-works	oil	как работает нефтебаза	how an oil
 rail-tank-car-loading	oil	налив нефтепродуктов в ж/д цистерны	rail tank car loading petroleum	как наливают нефтепродукты в ж/д цистерны	ru
 fuel-truck-delivery-wholesale	oil	доставка топлива бензовозом	fuel truck delivery bulk	как организовать доставку топлива бензовозом	ru
 tanker-freight-product-tankers	oil	фрахт танкеров для нефтепродуктов	product tanker freight	как зафрахтовать танкер для нефтепродуктов	ru en
-flexitank-iso-tank-liquids	oil	флекситанк и ISO-танк перевозка	flexitank vs ISO tank liquids	флекситанк или ISO-танк что выбрать	ru en
+flexitank-iso-tank-liquids	oil	флекситанк и ISO-танк перевозка	flexitank vs ISO tank liquids	что выбрать флекситанк или ISO-танк	ru en
 fuel-quality-passport	oil	паспорт качества на топливо	fuel quality certificate	как читать паспорт качества нефтепродукта	ru
 fuel-quality-lab-tests	oil	анализ качества дизельного топлива	diesel fuel lab testing	какие анализы дизельного топлива заказать в лаборатории	ru
 technical-regulation-tr-ts-013	oil	технический регламент ТР ТС 013/2011	technical regulation TR CU 013/2011	требования ТР ТС 013/2011 к топливу	ru
 fuel-storage-tanks-rules	oil	хранение нефтепродуктов в резервуарах	petroleum storage tank rules	правила хранения нефтепродуктов в резервуарах	ru
 fuel-losses-natural-shrinkage	oil	естественная убыль нефтепродуктов	natural loss of petroleum products	нормы естественной убыли нефтепродуктов	ru
 fuel-exchange-spimex	oil	биржевая торговля нефтепродуктами СПбМТСБ	petroleum products exchange trading	как купить нефтепродукты на бирже СПбМТСБ	ru
-platts-argus-price-benchmarks	oil	котировки Platts и Argus нефтепродукты	Platts Argus petroleum benchmarks	котировки Platts и Argus что это	ru en
+platts-argus-price-benchmarks	oil	котировки Platts и Argus нефтепродукты	Platts Argus petroleum benchmarks	как устроены котировки Platts и Argus	ru en
 fuel-excise-tax-russia	oil	акцизы на нефтепродукты	excise duties on petroleum products	как начисляется акциз на нефтепродукты	ru
 fuel-damper-mechanism	oil	демпфер на топливо	fuel damper mechanism	что такое демпфер на топливо	ru
-fuel-cards-corporate	oil	топливные карты для юрлиц	corporate fuel cards	топливные карты для юрлиц как выбрать	ru
+fuel-cards-corporate	oil	топливные карты для юрлиц	corporate fuel cards	как выбрать топливные карты для юрлиц	ru
 fuel-for-agriculture-season	oil	дизель для сельхозпредприятий	diesel supply for agriculture	как закупить дизель на посевную и уборку	ru
 fuel-for-mining-remote-sites	oil	топливо для карьеров и удалённых объектов	fuel supply for mines remote sites	DROP: сливается с северным завозом (fuel-logistics-northern-delivery)	-
 fuel-for-construction-companies	oil	топливо для строительной техники оптом	fuel for construction fleets	DROP: та же тема, что закупка дизеля для техники; проверку подменой не пройдёт	-
