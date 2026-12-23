@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 53.9,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "figure 1 (compare): the renderer uses columns[0] as the header of the row-label column and shows only columns.length-1 values per row, so the header «Временное сопротивление, кгс/мм²» sits over the type labels and the impact-strength column is dropped. Make it columns [\"Тип\", \"Временное сопротивление, кгс/мм²\", \"Удлинение, %\", \"Ударная вязкость, кгс·м/см²\"]. The figures are right: table 1 of ГОСТ 9467-75, the indices in ГОСТ 9466-75, the batch sizes of 10/20 t, the packs of 3/5/8 kg, the certificate contents, the unlimited shelf life, and the example «1,6 Св-08Г2С-О» from ГОСТ 2246-70. Two unsupported phrases. (1) «Назначение и омеднение оговаривают в заказе, иначе их выбирает завод»: the standard only says they must be specified in the order. Delete «иначе их выбирает завод». (2) «Электроды в бумажной упаковке без плёнки…»: the note to п. 6.1 covers the two last packing variants, cardboard boxes at least 0.8 mm thick and paper-wrapped packs, both without a sealed shell. Write «в картонных коробках или бумажных пачках без герметичной оболочки». Also add the missing full stop at the end of the first FAQ answer."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

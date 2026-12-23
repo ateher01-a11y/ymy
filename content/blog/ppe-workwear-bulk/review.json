@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.6,
+    "classicNausea": 3.16
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "figure 1 (compare): the renderer uses columns[0] as the header of the row-label column and shows only columns.length-1 values per row, so columns [\"Класс риска\", \"Форма\"] put «Класс риска» over the product names and the form column is lost. Make it [\"СИЗ\", \"Класс риска\", \"Форма\"]. The text against TR TS 019/2011 checks out: п. 5.5 classes, the forms and schemes in приложение 4 (suits 1Д/2Д; shoes against impact 3Д/4Д; puncture-resistant shoes, helmets, respirators, hearing protection, fall arrest, cold and arc clothing and hi-vis are all class 2 certification; bump caps 3Д/4Д), п. 4.8 areas of 0.14/0.10/0.20 m², validity of the declaration 5 years / ≤1 year, certificates 3С/4С ≤1 year, 5С/6С 3 years, 1С 5 years, and the importer keeping documents 10 years. Fix the marking sentence. «На упаковке по пункту 4.2 регламента указывают…» does not match the source: the list is for marking on the item or on a hard-to-remove label (the packaging repeats it), and «страну» is not in that list. Write «На изделии или трудноудаляемой этикетке указывают…» and drop «страну» or source it."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
