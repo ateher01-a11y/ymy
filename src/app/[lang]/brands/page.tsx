@@ -1,8 +1,7 @@
 import { slugBase } from "@/lib/slug";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
-import { getBrands } from "@/lib/queries";
+import { brandList } from "@/lib/queries";
 import { EmptyNote, NameTile, PageTitle } from "@/components/site/blocks";
 import { sectionMeta } from "@/lib/seo";
 import { ListLd, PageLd } from "@/components/site/page-ld";
@@ -17,13 +16,14 @@ export default async function Brands({ params }: PageProps<"/[lang]/brands">) {
     <div>
       <PageLd lang={lang} dict={dict} path="/brands" name={dict.site.brandsTitle} type="CollectionPage" />
       <PageTitle>{dict.site.brandsTitle}</PageTitle>
-      <Suspense fallback={<div className="h-40" />}><List lang={lang} dict={dict} /></Suspense>
+      <List lang={lang} dict={dict} />
     </div>
   );
 }
 
+/** From a cached read, outside any <Suspense>: the brands are in <main> of the first HTML response. */
 async function List({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const brands = await getBrands();
+  const brands = await brandList();
   if (!brands.length) return <EmptyNote dict={dict} invite={lang} />;
   return (
     <div className="flex flex-wrap gap-3">

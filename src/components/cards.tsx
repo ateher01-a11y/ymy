@@ -6,7 +6,7 @@ import { countryName, formatMoney, formatNumber } from "@/lib/money";
 
 type ProductWithRelations = Prisma.ProductGetPayload<{ include: { company: true; category: true; priceTiers: true } }>;
 type RfqWithRelations = Prisma.RfqGetPayload<{ include: { buyer: true; category: true; _count: { select: { bids: true } } } }>;
-type OfferWithCarrier = Prisma.LogisticsOfferGetPayload<{ include: { carrier: true } }>;
+type OfferWithCarrier = Prisma.LogisticsOfferGetPayload<object> & { carrier: { name: string } };
 
 const modeIcon: Record<string, string> = { SEA: "🚢", RAIL: "🚆", AIR: "✈️", ROAD: "🚚", MULTIMODAL: "🔀" };
 

@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { MARKET_TAG } from "@/lib/goods";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
@@ -77,6 +78,7 @@ export async function createOffer(_prev: LogisticsFormState, fd: FormData): Prom
       auctionEndsAt: d.auctionDays ? new Date(Date.now() + d.auctionDays * 86_400_000) : null,
     },
   });
+  updateTag(MARKET_TAG); // the public list is a cached read
   redirect(`/${lang}/logistics/${offer.id}`);
 }
 

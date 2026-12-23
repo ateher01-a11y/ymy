@@ -15,7 +15,7 @@ import { isOpenAI, modelFor, openaiLoop } from "@/lib/openai";
 import type { BetaContentBlockParam, BetaMessageParam, BetaTool, BetaToolResultBlockParam } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { getSetting, setSetting, commissionRate } from "@/lib/settings";
+import { getSetting, setSetting, commissionRate, publicSetting } from "@/lib/settings";
 import { callTool, inputSchema, toolByName } from "@/lib/agent/tools";
 import { answerRequest } from "@/lib/agent/tools";
 import { INSURER_CONNECTED, SAFE_DEAL_LIVE } from "@/config/payments";
@@ -26,8 +26,17 @@ export type Contacts = { phone?: string; email?: string; telegram?: string; what
 
 /** Operator's contacts from Admin → Chats (stored as one JSON setting). */
 export async function getContacts(): Promise<Contacts> {
+  return parseContacts(await getSetting("contacts"));
+}
+
+/** The same from a cached read (refreshed when the admin saves them), for prerendered public pages. */
+export async function publicContacts(): Promise<Contacts> {
+  return parseContacts(await publicSetting("contacts"));
+}
+
+function parseContacts(raw: string): Contacts {
   try {
-    const v = JSON.parse((await getSetting("contacts")) || "{}");
+    const v = JSON.parse(raw || "{}");
     return v && typeof v === "object" ? (v as Contacts) : {};
   } catch {
     return {};

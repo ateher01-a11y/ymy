@@ -3,7 +3,7 @@ import Link from "next/link";
 import { toggleLotFavorite } from "@/app/actions/lots";
 import { t, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatMoney } from "@/lib/money";
-import type { LotRow, LotSort } from "@/lib/lots";
+import type { LotTableRow, LotSort } from "@/lib/lots";
 import { flag } from "@/components/site/blocks";
 
 const COLS: LotSort[] = ["items", "buyer", "start", "current", "published", "left"];
@@ -15,7 +15,7 @@ const COLS: LotSort[] = ["items", "buyer", "start", "current", "published", "lef
 export function LotTable({
   lots, lang, dict, favs, path, query, sort, dir, back,
 }: {
-  lots: LotRow[]; lang: Locale; dict: Dictionary; favs: Set<string>;
+  lots: LotTableRow[]; lang: Locale; dict: Dictionary; favs: Set<string>;
   path: string; query: Record<string, string>; sort?: LotSort; dir?: "asc" | "desc"; back: string;
 }) {
   const l = dict.lots;

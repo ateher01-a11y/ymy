@@ -1,4 +1,5 @@
 import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
 
 /** Operator settings with defaults: commission rate and bank / insurance tariff overrides. */
@@ -34,5 +35,22 @@ export async function setSetting(key: SettingKey, value: string) {
 /** Commission for a seller: a per-company rate would go here; for now one platform rate. */
 export async function commissionRate(): Promise<number> {
   const v = Number((await getSetting("commissionRate")).replace(",", "."));
+  return Number.isFinite(v) && v >= 0 && v <= 50 ? v : 2;
+}
+
+/** Cache tag of the settings public pages show (fee rate, plan prices, contacts); their admin actions drop it. */
+export const SETTINGS_TAG = "settings";
+
+/** A setting for prerendered public pages: cached hourly and refreshed when the admin saves it. */
+export async function publicSetting(key: "commissionRate" | "planPrices" | "contacts"): Promise<string> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(SETTINGS_TAG);
+  return getSetting(key);
+}
+
+/** The commission rate for public pages (cached, see publicSetting). */
+export async function publicCommissionRate(): Promise<number> {
+  const v = Number((await publicSetting("commissionRate")).replace(",", "."));
   return Number.isFinite(v) && v >= 0 && v <= 50 ? v : 2;
 }

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
-import { getCategories, getRates } from "@/lib/queries";
+import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getRates } from "@/lib/queries";
+import { catalogMenu } from "@/lib/goods";
 import { countryName } from "@/lib/money";
 import { db } from "@/lib/db";
-import { getLotCounts, getLotFavoriteIds, getLots, LOT_SORTS, LOT_TABS, type LotSort, type LotTab } from "@/lib/lots";
+import { defaultLots, getLotCounts, getLotFavoriteIds, getLots, LOT_SORTS, LOT_TABS, type LotSort, type LotTab, type LotTableRow } from "@/lib/lots";
 import { LotTable } from "@/components/site/lot-table";
 import { sectionMeta } from "@/lib/seo";
 import { ListLd, PageLd } from "@/components/site/page-ld";
@@ -19,33 +20,62 @@ export default async function AuctionPage({ params, searchParams }: PageProps<"/
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  // The auction without filters or a visitor is prerendered from cached reads; the visitor's own view streams in over it.
   return (
-    <Suspense fallback={<div className="h-96" />}>
-      <Auction lang={lang} dict={dict} searchParams={searchParams} />
-    </Suspense>
+    <div>
+      <PageLd lang={lang} dict={dict} path="/rfq" name={dict.lots.title} description={dict.lots.subtitle} type="CollectionPage" />
+      <nav className="mb-4 text-sm text-muted">
+        <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {dict.lots.title}
+      </nav>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{dict.lots.title}</h1>
+          <p className="mt-2 max-w-3xl text-sm text-muted">{dict.lots.subtitle}</p>
+        </div>
+        <Link href={`/${lang}/rfq/new`} className="bg-brand px-8 py-3 text-white hover:bg-[#003eff]">+ {dict.lots.newLot}</Link>
+      </div>
+
+      <Suspense fallback={<Auction lang={lang} dict={dict} sp={{}} />}>
+        <Visitor lang={lang} dict={dict} searchParams={searchParams} />
+      </Suspense>
+    </div>
   );
+}
+
+async function Visitor({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: SP }) {
+  return <Auction lang={lang} dict={dict} sp={await searchParams} live />;
 }
 
 const field = "mt-1 w-full border border-blue-300 bg-[#EDEFF4] px-3 py-2 text-sm outline-none focus:border-brand";
 const chip = (on: boolean) => `border px-3 py-2 text-xs ${on ? "border-brand bg-brand text-white" : "border-line bg-[#F3F4F6] text-black hover:border-brand hover:bg-brand hover:text-white"}`;
 
-/** Auction of the old ymy.ru: tabs (hot, mine, favorites, one-off, archive), sections, filters and the sortable lot table. */
-async function Auction({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: SP }) {
-  const sp = await searchParams;
+/**
+ * Auction of the old ymy.ru: tabs (hot, mine, favorites, one-off, archive), sections, filters and the sortable lot table.
+ * `live`: the visitor's view (fresh reads, their lots and favourites); without it, the cached default view, which
+ * alone carries the list markup.
+ */
+async function Auction({ lang, dict, sp, live = false }: { lang: Locale; dict: Dictionary; sp: Awaited<SP>; live?: boolean }) {
   const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
   const num = (v: unknown) => (typeof v === "string" && v && Number.isFinite(Number(v)) ? Number(v) : undefined);
   const tab = (LOT_TABS as readonly string[]).includes(String(sp.tab)) ? (sp.tab as LotTab) : "all";
   const sort = (LOT_SORTS as readonly string[]).includes(String(sp.sort)) ? (sp.sort as LotSort) : undefined;
   const dir = sp.dir === "desc" ? "desc" : "asc";
   const cat = str(sp.cat), q = str(sp.q), country = str(sp.country), priceMin = num(sp.priceMin), priceMax = num(sp.priceMax);
-  const rates = await getRates();
-  const [lots, counts, favs, categories, countries] = await Promise.all([
-    getLots({ tab, categorySlug: cat, q, country, priceMin, priceMax, sort, dir }, rates),
-    getLotCounts(),
-    getLotFavoriteIds(),
-    getCategories(),
-    db.rfq.findMany({ where: { status: "OPEN" }, distinct: ["destCountry"], select: { destCountry: true } }),
-  ]);
+  const [{ lots, counts, favs, countries }, categories] = await Promise.all([live ? visitorLots() : defaultView(), catalogMenu(lang)]);
+  async function visitorLots() {
+    const rates = await getRates();
+    const [lots, counts, favs, countries] = await Promise.all([
+      getLots({ tab, categorySlug: cat, q, country, priceMin, priceMax, sort, dir }, rates),
+      getLotCounts(),
+      getLotFavoriteIds(),
+      db.rfq.findMany({ where: { status: "OPEN" }, distinct: ["destCountry"], select: { destCountry: true } }),
+    ]);
+    return { lots: lots as LotTableRow[], counts, favs, countries: countries.map((c) => c.destCountry) };
+  }
+  async function defaultView() {
+    const { lots, countries } = await defaultLots(lang);
+    return { lots, countries, counts: { mine: 0, fav: 0 }, favs: new Set<string>() };
+  }
   const l = dict.lots;
   const query: Record<string, string> = Object.fromEntries(
     Object.entries({ tab: tab === "all" ? undefined : tab, cat, q, country, priceMin: str(sp.priceMin), priceMax: str(sp.priceMax) }).filter(([, v]) => v) as [string, string][],
@@ -61,18 +91,6 @@ async function Auction({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
 
   return (
     <div>
-      <PageLd lang={lang} dict={dict} path="/rfq" name={l.title} description={l.subtitle} type="CollectionPage" />
-      <nav className="mb-4 text-sm text-muted">
-        <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {l.title}
-      </nav>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{l.title}</h1>
-          <p className="mt-2 max-w-3xl text-sm text-muted">{l.subtitle}</p>
-        </div>
-        <Link href={`/${lang}/rfq/new`} className="bg-brand px-8 py-3 text-white hover:bg-[#003eff]">+ {l.newLot}</Link>
-      </div>
-
       <div className="mb-4 flex flex-wrap gap-2" data-testid="lot-tabs">
         {LOT_TABS.map((x) => (
           <Link key={x} href={href({ tab: x === "all" ? undefined : x })} className={`flex items-center gap-1.5 border px-4 py-2.5 text-sm ${tab === x ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy"}`}>
@@ -84,7 +102,7 @@ async function Auction({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
 
       <div className="mb-6 flex flex-wrap gap-2.5">
         <Link href={href({ cat: undefined })} className={chip(!cat)}>{l.all}</Link>
-        {categories.map((c) => <Link key={c.id} href={href({ cat: c.slug })} className={chip(cat === c.slug)}>{t(c.name, lang)}</Link>)}
+        {categories.map((c) => <Link key={c.slug} href={href({ cat: c.slug })} className={chip(cat === c.slug)}>{c.name}</Link>)}
       </div>
 
       <form action={path} className="mb-8 grid gap-4 border border-line bg-tile-light/50 p-5 md:grid-cols-6" data-testid="lot-filters">
@@ -94,7 +112,7 @@ async function Auction({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
         <label className="text-sm font-medium md:col-span-2">{l.country}
           <select name="country" defaultValue={country ?? ""} className={field}>
             <option value="">{l.all}</option>
-            {countries.map((c) => c.destCountry).sort().map((c) => <option key={c} value={c}>{countryName(c, lang)}</option>)}
+            {[...countries].sort().map((c) => <option key={c} value={c}>{countryName(c, lang)}</option>)}
           </select>
         </label>
         <div className="text-sm font-medium md:col-span-2">{l.price}
@@ -109,7 +127,7 @@ async function Auction({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
         </div>
       </form>
 
-      {tab === "all" && !cat && !q && !country && priceMin == null && priceMax == null && <ListLd lang={lang} name={l.title} items={lots.map(({ r }) => ({ path: `/rfq/${urlKey(r)}`, name: r.title }))} />}
+      {!live && <ListLd lang={lang} name={l.title} items={lots.map(({ r }) => ({ path: `/rfq/${urlKey(r)}`, name: r.title }))} />}
       <LotTable lots={lots} lang={lang} dict={dict} favs={favs} path={path} query={query} sort={sort} dir={dir} back={back} />
     </div>
   );

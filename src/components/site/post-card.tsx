@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { t, type Dictionary, type Locale } from "@/lib/i18n";
-import type { PostRow } from "@/lib/content";
+import type { PostCardRow } from "@/lib/content";
 import { coverFor } from "@/lib/post-cover";
 
 /** Article tile of the old blog: picture, date, title, short text. */
-export function PostCard({ p, lang, dict }: { p: PostRow; lang: Locale; dict: Dictionary }) {
+export function PostCard({ p, lang, dict }: { p: PostCardRow; lang: Locale; dict: Dictionary }) {
   return (
     <Link href={`/${lang}/blog/${p.slug}`} className="group flex flex-col border border-line bg-white transition hover:border-brand hover:shadow-md" data-testid="post-card">
       <div className="flex h-44 items-center justify-center overflow-hidden bg-tile-light text-6xl">

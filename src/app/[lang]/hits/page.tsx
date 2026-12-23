@@ -2,7 +2,7 @@ import { getFavoriteIds } from "@/lib/cart";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
-import { getHits } from "@/lib/queries";
+import { sectionTiles } from "@/lib/queries";
 import { ProductTile, TileGrid } from "@/components/site/product-tile";
 import { EmptyNote, PageTitle } from "@/components/site/blocks";
 import { sectionMeta } from "@/lib/seo";
@@ -18,14 +18,15 @@ export default async function Hits({ params }: PageProps<"/[lang]/hits">) {
     <div>
       <PageLd lang={lang} dict={dict} path="/hits" name={dict.site.menu.hits} type="CollectionPage" />
       <PageTitle>{dict.site.menu.hits}</PageTitle>
-      <Suspense fallback={<div className="h-80" />}><List lang={lang} dict={dict} /></Suspense>
+      <Suspense fallback={<List lang={lang} dict={dict} />}><List lang={lang} dict={dict} live /></Suspense>
     </div>
   );
 }
 
-async function List({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const products = await getHits(40);
-  const favs = await getFavoriteIds();
+/** The tiles from a cached read; prerendered without favourites as the fallback of the visitor's own list. */
+async function List({ lang, dict, live = false }: { lang: Locale; dict: Dictionary; live?: boolean }) {
+  const { at, products } = await sectionTiles("hits", lang);
+  const favs = live ? await getFavoriteIds() : new Set<string>();
   if (!products.length) return <EmptyNote dict={dict} />;
-  return <><ListLd lang={lang} name={dict.site.menu.hits} items={products.map((p) => ({ path: `/products/${p.slug}`, name: t(p.name, lang) }))} /><TileGrid>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileGrid></>;
+  return <>{!live && <ListLd lang={lang} name={dict.site.menu.hits} items={products.map((p) => ({ path: `/products/${p.slug}`, name: t(p.name, lang) }))} />}<TileGrid>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} now={at} />)}</TileGrid></>;
 }

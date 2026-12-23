@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
-import { getLogisticsOffers, getRouteCountries } from "@/lib/queries";
-import { GridSkeleton, OfferCard } from "@/components/cards";
+import { getLogisticsOffers, getRouteCountries, logisticsDefault } from "@/lib/queries";
+import { OfferCard } from "@/components/cards";
 import { sectionMeta } from "@/lib/seo";
 import { ListLd, PageLd } from "@/components/site/page-ld";
 
@@ -28,18 +28,27 @@ export default async function LogisticsPage({ params, searchParams }: PageProps<
         <Link href={`/${lang}/logistics/new`} className="rounded-md bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800">+ {dict.logistics.publish}</Link>
         </div>
       </div>
-      <Suspense fallback={<GridSkeleton />}>
-        <List lang={lang} dict={dict} searchParams={searchParams} />
+      {/* Open offers without filters are prerendered from a cached read; the visitor's filters stream in over them. */}
+      <Suspense fallback={<List lang={lang} dict={dict} sp={{}} />}>
+        <Visitor lang={lang} dict={dict} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/logistics">["searchParams"] }) {
-  const sp = await searchParams;
+type SP = Awaited<PageProps<"/[lang]/logistics">["searchParams"]>;
+
+async function Visitor({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/logistics">["searchParams"] }) {
+  return <List lang={lang} dict={dict} sp={await searchParams} live />;
+}
+
+/** `live`: the visitor's view with its filters (fresh reads); without it, the cached default view, which alone carries the list markup. */
+async function List({ lang, dict, sp, live = false }: { lang: Locale; dict: Dictionary; sp: SP; live?: boolean }) {
   const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
   const f = { mode: str(sp.mode), from: str(sp.from), to: str(sp.to), hotOnly: sp.hot === "1", q: str(sp.q) };
-  const [offers, countries] = await Promise.all([getLogisticsOffers(f), getRouteCountries()]);
+  const { offers, countries } = live
+    ? await Promise.all([getLogisticsOffers(f), getRouteCountries()]).then(([offers, countries]) => ({ offers, countries }))
+    : await logisticsDefault();
   const l = dict.logistics;
   const field = "rounded-md border border-slate-300 bg-white px-3 py-2 text-sm";
   const byName = (codes: string[]) => codes.map((c) => ({ c, n: countryName(c, lang) })).sort((a, b) => a.n.localeCompare(b.n, lang));
@@ -63,7 +72,7 @@ async function List({ lang, dict, searchParams }: { lang: Locale; dict: Dictiona
         <button className="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white">{l.filters.apply}</button>
         {(f.mode || f.from || f.to || f.hotOnly) && <Link href={`/${lang}/logistics`} className="px-2 text-sm text-slate-600 hover:underline">{l.filters.reset}</Link>}
       </form>
-      {!f.mode && !f.from && !f.to && !f.hotOnly && !f.q && <ListLd lang={lang} name={l.title} items={offers.map((o) => ({ path: `/logistics/${o.id}`, name: `${o.origin} → ${o.destination}` }))} />}
+      {!live && <ListLd lang={lang} name={l.title} items={offers.map((o) => ({ path: `/logistics/${o.id}`, name: `${o.origin} → ${o.destination}` }))} />}
       <p className="mb-3 text-sm text-slate-500">{l.found}: {offers.length}</p>
       {offers.length === 0 ? <p className="text-slate-500">{l.empty}</p> : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

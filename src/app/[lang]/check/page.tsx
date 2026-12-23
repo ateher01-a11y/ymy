@@ -33,7 +33,8 @@ export default async function CheckPage({ params, searchParams }: PageProps<"/[l
         <h1 className="text-2xl font-bold text-navy">{t.title}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{t.intro}</p>
       </div>
-      <Suspense fallback={<div className="h-64 animate-pulse bg-slate-200" />}>
+      {/* The empty search form is prerendered; a search or a dossier (query) streams in over it. */}
+      <Suspense fallback={<div className="space-y-4"><CheckForm dict={dict} q="" /></div>}>
         <Check lang={lang} dict={dict} sp={searchParams} />
       </Suspense>
     </div>
@@ -47,12 +48,7 @@ async function Check({ lang, dict, sp }: { lang: Locale; dict: Dictionary; sp: P
   const q0 = await sp;
   const q = typeof q0.q === "string" ? q0.q.trim().slice(0, 100) : "";
   const id = typeof q0.id === "string" ? q0.id : "";
-  const form = (
-    <form className="flex max-w-2xl gap-2" role="search">
-      <input name="q" defaultValue={q} placeholder={t.placeholder} aria-label={t.placeholder} className="w-full border border-line px-3 py-2" />
-      <button className="bg-brand px-6 py-2 text-white">{t.go}</button>
-    </form>
-  );
+  const form = <CheckForm dict={dict} q={q} />;
   if (!id) {
     const found = q ? await db.company.findMany({ where: { blocked: false, OR: [{ name: { contains: q, mode: "insensitive" } }, { regNumber: q.replace(/\s/g, "") }] }, take: 20, orderBy: { dealsDone: "desc" } }) : [];
     return (
@@ -149,6 +145,16 @@ async function Check({ lang, dict, sp }: { lang: Locale; dict: Dictionary; sp: P
       <ExternalChecks name={c.name} country={c.country} dict={dict} reg={c.regNumber} />
       <p className="text-xs text-muted">{t.disclaimer}</p>
     </div>
+  );
+}
+
+function CheckForm({ dict, q }: { dict: Dictionary; q: string }) {
+  const t = dict.bx.check;
+  return (
+    <form className="flex max-w-2xl gap-2" role="search">
+      <input name="q" defaultValue={q} placeholder={t.placeholder} aria-label={t.placeholder} className="w-full border border-line px-3 py-2" />
+      <button className="bg-brand px-6 py-2 text-white">{t.go}</button>
+    </form>
   );
 }
 

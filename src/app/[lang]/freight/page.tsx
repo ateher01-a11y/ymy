@@ -7,7 +7,7 @@ import { cityById, cityName } from "@/lib/geo";
 import { getDestination } from "@/lib/delivery";
 import { getSources, searchFreight, type CargoKind, type FreightMode, type Itinerary } from "@/lib/freight";
 import { CityOptions } from "@/components/site/landed";
-import { getRateCard } from "@/lib/rate-card";
+import { publicRateCard } from "@/lib/rate-card";
 import { RATE_MODES } from "@/lib/rates";
 import { PageTitle } from "@/components/site/blocks";
 import { sectionMeta } from "@/lib/seo";
@@ -36,19 +36,30 @@ export default async function FreightPage({ params, searchParams }: PageProps<"/
         <Link href={`/${lang}/track`} className="border border-brand px-4 py-2 text-brand">{dict.bx.track.menu}</Link>
         <Link href={`/${lang}/tools`} className="border border-brand px-4 py-2 text-brand">{dict.bx.tools.title}</Link>
       </div>
-      <Suspense fallback={<div className="h-96" />}>
-        <Freight lang={lang} dict={dict} searchParams={searchParams} />
-      </Suspense>
+      <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
+        {/* The empty search form is prerendered; the visitor's search (query, saved delivery city) streams in over it. */}
+        <Suspense fallback={<Search lang={lang} dict={dict} sp={{}} saved={null} />}>
+          <Visitor lang={lang} dict={dict} searchParams={searchParams} />
+        </Suspense>
+        <Sources dict={dict} />
+        <RefRates lang={lang} dict={dict} />
+      </div>
     </div>
   );
 }
 
-async function Freight({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/freight">["searchParams"] }) {
+async function Visitor({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/freight">["searchParams"] }) {
+  const [sp, saved] = await Promise.all([searchParams, getDestination()]);
+  return <Search lang={lang} dict={dict} sp={sp} saved={saved} />;
+}
+
+type SP = Awaited<PageProps<"/[lang]/freight">["searchParams"]>;
+
+/** The search form and its results; `saved`: the visitor's delivery city, the default destination. */
+async function Search({ lang, dict, sp, saved }: { lang: Locale; dict: Dictionary; sp: SP; saved: Awaited<ReturnType<typeof getDestination>> }) {
   const f = dict.freight;
-  const sp = await searchParams;
   const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
   const pos = (v: unknown) => (typeof v === "string" && Number(v) > 0 ? Number(v) : undefined);
-  const saved = await getDestination();
   const from = cityById(str(sp.from));
   const to = cityById(str(sp.to)) ?? (str(sp.to) ? null : saved);
   const tonnes = pos(sp.w) ?? 20;
@@ -65,71 +76,74 @@ async function Freight({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
-      <div className="min-w-0 space-y-6">
-        <form action={`/${lang}/freight`} className="grid gap-4 border border-line bg-tile-light/50 p-5 md:grid-cols-6" data-testid="freight-form">
-          <label className="text-sm font-medium md:col-span-3">{f.from}
-            <select name="from" required defaultValue={from?.id ?? ""} className={field}><option value="" disabled>—</option><CityOptions lang={lang} selected={from} /></select>
-          </label>
-          <label className="text-sm font-medium md:col-span-3">{f.to}
-            <select name="to" required defaultValue={to?.id ?? ""} className={field}><option value="" disabled>—</option><CityOptions lang={lang} selected={to} /></select>
-          </label>
-          <label className="text-sm font-medium md:col-span-2">{f.weight}<input name="w" type="number" min="0.01" step="any" defaultValue={tonnes} className={field} /></label>
-          <label className="text-sm font-medium md:col-span-2">{f.volume}<input name="v" type="number" min="0" step="any" defaultValue={m3} placeholder="—" className={field} /></label>
-          <label className="text-sm font-medium md:col-span-2">{f.kind}
-            <select name="kind" defaultValue={kind} className={field}>{KINDS.map((k) => <option key={k} value={k}>{f.kinds[k]}</option>)}</select>
-          </label>
-          <div className="flex justify-end md:col-span-6"><button className="bg-brand px-10 py-3 text-lg text-white hover:bg-[#003eff]">{f.search}</button></div>
-        </form>
+    <div className="min-w-0 space-y-6">
+      <form action={`/${lang}/freight`} className="grid gap-4 border border-line bg-tile-light/50 p-5 md:grid-cols-6" data-testid="freight-form">
+        <label className="text-sm font-medium md:col-span-3">{f.from}
+          <select name="from" required defaultValue={from?.id ?? ""} className={field}><option value="" disabled>—</option><CityOptions lang={lang} selected={from} /></select>
+        </label>
+        <label className="text-sm font-medium md:col-span-3">{f.to}
+          <select name="to" required defaultValue={to?.id ?? ""} className={field}><option value="" disabled>—</option><CityOptions lang={lang} selected={to} /></select>
+        </label>
+        <label className="text-sm font-medium md:col-span-2">{f.weight}<input name="w" type="number" min="0.01" step="any" defaultValue={tonnes} className={field} /></label>
+        <label className="text-sm font-medium md:col-span-2">{f.volume}<input name="v" type="number" min="0" step="any" defaultValue={m3} placeholder="—" className={field} /></label>
+        <label className="text-sm font-medium md:col-span-2">{f.kind}
+          <select name="kind" defaultValue={kind} className={field}>{KINDS.map((k) => <option key={k} value={k}>{f.kinds[k]}</option>)}</select>
+        </label>
+        <div className="flex justify-end md:col-span-6"><button className="bg-brand px-10 py-3 text-lg text-white hover:bg-[#003eff]">{f.search}</button></div>
+      </form>
 
-        {!results && <p className="text-muted">{f.hint}</p>}
-        {results && (
-          <>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-2 text-sm" data-testid="mode-filter">
-                {MODES.map((m) => {
-                  const on = modes.includes(m);
-                  const next = on ? modes.filter((x) => x !== m) : [...modes, m];
-                  return <Link key={m} href={qs({ modes: next.length === MODES.length ? undefined : next.join(",") || "NONE" })} className={`border px-3 py-1.5 ${on ? "border-brand bg-brand text-white" : "border-line bg-white text-slate-500"}`}>{ICON[m]} {f.modes[m]}</Link>;
-                })}
-              </div>
-              <div className="flex gap-1 text-sm" data-testid="sort-tabs">
-                {(["optimal", "cheap", "fast"] as const).map((s) => (
-                  <Link key={s} href={qs({ sort: s === "optimal" ? undefined : s })} className={`border-b-2 px-3 py-1.5 ${sort === s ? "border-brand font-semibold text-brand" : "border-transparent text-muted hover:text-brand"}`}>{f.sorts[s]}</Link>
-                ))}
-              </div>
+      {!results && <p className="text-muted">{f.hint}</p>}
+      {results && (
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2 text-sm" data-testid="mode-filter">
+              {MODES.map((m) => {
+                const on = modes.includes(m);
+                const next = on ? modes.filter((x) => x !== m) : [...modes, m];
+                return <Link key={m} href={qs({ modes: next.length === MODES.length ? undefined : next.join(",") || "NONE" })} className={`border px-3 py-1.5 ${on ? "border-brand bg-brand text-white" : "border-line bg-white text-slate-500"}`}>{ICON[m]} {f.modes[m]}</Link>;
+              })}
             </div>
-            <p className="text-sm text-muted">{f.found.replace("{n}", String(shown!.length)).replace("{from}", cityName(from!, lang)).replace("{to}", cityName(to!, lang))}</p>
-            <div className="space-y-3" data-testid="freight-results">
-              {shown!.map((r) => <Option key={r.id} r={r} lang={lang} dict={dict} />)}
-              {shown!.length === 0 && <p className="border border-dashed border-line p-6 text-center text-muted">{f.none}</p>}
+            <div className="flex gap-1 text-sm" data-testid="sort-tabs">
+              {(["optimal", "cheap", "fast"] as const).map((s) => (
+                <Link key={s} href={qs({ sort: s === "optimal" ? undefined : s })} className={`border-b-2 px-3 py-1.5 ${sort === s ? "border-brand font-semibold text-brand" : "border-transparent text-muted hover:text-brand"}`}>{f.sorts[s]}</Link>
+              ))}
             </div>
-            <p className="text-xs text-muted">{f.note}</p>
-          </>
-        )}
-      </div>
-
-      <aside className="space-y-3 text-sm" data-testid="freight-sources">
-        <h2 className="text-lg font-semibold text-black">{f.sources}</h2>
-        <p className="text-xs text-muted">{f.sourcesHint}</p>
-        <ul className="space-y-1.5">
-          {getSources().map((s) => (
-            <li key={s.id} className="flex items-start justify-between gap-2 border-b border-dotted border-line pb-1.5">
-              <span>{s.modes.map((m) => ICON[m]).join("")} {s.id === "platform" ? f.platformSource : (f.sourceNames as Record<string, string>)[s.id] ?? s.name}</span>
-              <span className={`shrink-0 px-1.5 text-[11px] ${s.status === "connected" ? "bg-emerald-100 text-emerald-800" : s.status === "demo" || s.status === "test" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-500"}`}>{f.status[s.status]}</span>
-            </li>
-          ))}
-        </ul>
-      </aside>
-      <RefRates lang={lang} dict={dict} />
+          </div>
+          <p className="text-sm text-muted">{f.found.replace("{n}", String(shown!.length)).replace("{from}", cityName(from!, lang)).replace("{to}", cityName(to!, lang))}</p>
+          <div className="space-y-3" data-testid="freight-results">
+            {shown!.map((r) => <Option key={r.id} r={r} lang={lang} dict={dict} />)}
+            {shown!.length === 0 && <p className="border border-dashed border-line p-6 text-center text-muted">{f.none}</p>}
+          </div>
+          <p className="text-xs text-muted">{f.note}</p>
+        </>
+      )}
     </div>
+  );
+}
+
+/** Where the options come from and whether each source is connected. */
+function Sources({ dict }: { dict: Dictionary }) {
+  const f = dict.freight;
+  return (
+    <aside className="space-y-3 text-sm" data-testid="freight-sources">
+      <h2 className="text-lg font-semibold text-black">{f.sources}</h2>
+      <p className="text-xs text-muted">{f.sourcesHint}</p>
+      <ul className="space-y-1.5">
+        {getSources().map((s) => (
+          <li key={s.id} className="flex items-start justify-between gap-2 border-b border-dotted border-line pb-1.5">
+            <span>{s.modes.map((m) => ICON[m]).join("")} {s.id === "platform" ? f.platformSource : (f.sourceNames as Record<string, string>)[s.id] ?? s.name}</span>
+            <span className={`shrink-0 px-1.5 text-[11px] ${s.status === "connected" ? "bg-emerald-100 text-emerald-800" : s.status === "demo" || s.status === "test" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-500"}`}>{f.status[s.status]}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
   );
 }
 
 /** Reference table: roubles per t·km and m³·km per mode, with examples for 1 t and 1 m³ over 1000 km. */
 async function RefRates({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const r = dict.freight.ref;
-  const { card, scenario } = await getRateCard();
+  const { card, scenario } = await publicRateCard();
   const n = (v: number, d = 2) => new Intl.NumberFormat(lang, { maximumFractionDigits: d }).format(v);
   const handling = (m: FreightMode) => (m === "SEA" ? card.HANDLING.portPerTon : m === "RAIL" ? card.HANDLING.railPerTon : m === "AIR" ? card.HANDLING.airPerTon : 0) * 2;
   return (

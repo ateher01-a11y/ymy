@@ -1,11 +1,11 @@
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { getCoverage } from "@/lib/queries";
+import { cachedCoverage, getCoverage } from "@/lib/queries";
 import { countryName } from "@/lib/money";
 import { flag } from "@/components/site/blocks";
 
-/** "Зона охвата": countries, routes and companies on the platform. */
-export async function Coverage({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const cov = await getCoverage();
+/** "Зона охвата": countries, routes and companies on the platform; `cached`: from the hourly data cache (prerendered pages). */
+export async function Coverage({ lang, dict, cached = false }: { lang: Locale; dict: Dictionary; cached?: boolean }) {
+  const cov = cached ? await cachedCoverage() : await getCoverage();
   const st = dict.site.coverageStats;
   if (!cov.companies) return null; // nothing to show yet (demo data hidden, no real suppliers)
   return (

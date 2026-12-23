@@ -3,11 +3,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { db } from "@/lib/db";
-import { openTrips } from "@/lib/trips";
 import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
-import { getRouteCountries } from "@/lib/queries";
+import { departuresDefault, findDepartures, getRouteCountries } from "@/lib/queries";
 import { pageMeta } from "@/lib/seo";
 import { PageLd } from "@/components/site/page-ld";
 
@@ -29,8 +27,9 @@ export default async function SchedulesPage({ params, searchParams }: PageProps<
         <h1 className="text-2xl font-bold text-navy">{dict.bx.sched.title}</h1>
         <p className="mt-1 max-w-3xl text-slate-600">{dict.bx.sched.intro}</p>
       </div>
-      <Suspense fallback={<div className="h-64 animate-pulse bg-slate-200" />}>
-        <Schedules lang={lang} dict={dict} sp={searchParams} />
+      {/* The schedule without filters is prerendered from a cached read; the visitor's filters stream in over it. */}
+      <Suspense fallback={<Schedules lang={lang} dict={dict} q={{}} />}>
+        <Visitor lang={lang} dict={dict} sp={searchParams} />
       </Suspense>
     </div>
   );
@@ -38,23 +37,22 @@ export default async function SchedulesPage({ params, searchParams }: PageProps<
 
 const MODES = ["SEA", "RAIL", "ROAD", "AIR", "MULTIMODAL"] as const;
 
-async function Schedules({ lang, dict, sp }: { lang: Locale; dict: Dictionary; sp: PageProps<"/[lang]/schedules">["searchParams"] }) {
+async function Visitor({ lang, dict, sp }: { lang: Locale; dict: Dictionary; sp: PageProps<"/[lang]/schedules">["searchParams"] }) {
+  return <Schedules lang={lang} dict={dict} q={await sp} live />;
+}
+
+/** `live`: the visitor's view with its filters (fresh reads); without it, the cached default view. */
+async function Schedules({ lang, dict, q, live = false }: { lang: Locale; dict: Dictionary; q: Awaited<PageProps<"/[lang]/schedules">["searchParams"]>; live?: boolean }) {
   const t = dict.bx.sched;
-  const q = await sp;
   const s = (k: string) => (typeof q[k] === "string" && q[k] ? String(q[k]) : undefined);
   const from = s("from"), to = s("to"), mode = MODES.find((m) => m === s("mode"));
   const weeks = Math.min(12, Math.max(1, Number(s("weeks") ?? 8) || 8));
-  await connection();
-  const now = new Date();
-  const [countries, trips] = await Promise.all([
-    getRouteCountries(),
-    db.logisticsOffer.findMany({
-      where: { ...openTrips(now), departsAt: { gte: now, lte: new Date(now.getTime() + weeks * 7 * 86400_000) }, ...(from ? { originCountry: from } : {}), ...(to ? { destCountry: to } : {}), ...(mode ? { mode } : {}), carrier: { blocked: false } },
-      include: { carrier: { select: { id: true, name: true, verified: true } } },
-      orderBy: { departsAt: "asc" },
-      take: 300,
-    }),
-  ]);
+  const { countries, trips } = live ? await visitorView() : await departuresDefault(weeks);
+  async function visitorView() {
+    await connection();
+    const [countries, trips] = await Promise.all([getRouteCountries(), findDepartures({ from, to, mode, weeks })]);
+    return { countries, trips };
+  }
   const modes: Record<string, string> = { ...dict.bx.track.modes, MULTIMODAL: dict.bx.ft.multimodal };
   const date = (d: Date) => new Intl.DateTimeFormat(lang, { weekday: "short", day: "numeric", month: "short" }).format(d);
   const sel = "border border-line bg-white px-3 py-2 text-sm";
