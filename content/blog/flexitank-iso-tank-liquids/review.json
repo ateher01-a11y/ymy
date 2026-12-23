@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 60.3,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Два из трёх источников недоступны: TT Club StopLoss 25 (ttclub.com, 404) и IUMI Annex 1 (iumi.com, 404). Поэтому не подтверждены: флекситанк не признан тарой по МК МПОГ и отсев по СГС; около 80 бочек / 16 000 л в 20-футовом контейнере; до 24 000 л и «18 000–24 000 л на практике» (отчёт IUMI «за октябрь 2024 года»); требования COA (24 000 л, масса брутто контейнера не меньше 30 480 кг) — источника COA в sources нет вовсе; ±3%, не выше 24 000 кг, не выше 1000 л/мин; перечень дефектов контейнера и связь с Кодексом CTU; PAS 1008 и 2g; отказ части операторов от ж/д. Также «дизельное топливо под номером ООН 1202» без источника в этой статье. Нужны рабочие URL (и документ COA) или убрать цифры, в т.ч. в compare/facts и FAQ. Подтверждено: ITCO TG07 (5 лет, 2,5 года ±3 месяца, запрет налива после срока, до 3 месяцев перевозки налитого танка). Стиль: в разделе про ж/д три коротких предложения подряд («Часть операторов… Причина в высокой нагрузке… При разрыве теряется всё содержимое.») — связать в одно с «потому что». Пример 1,2 т/м³ → 20 000 л арифметически верен. Lint ru чистый, Адвего 60,3%/3,61 — чуть выше цели 60%."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
