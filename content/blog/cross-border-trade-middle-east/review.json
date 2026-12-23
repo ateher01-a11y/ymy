@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 57.1,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Commercial words 8 (стоимость 5 + цена 3) versus a limit of 7: replace some «стоимость CIF» with «база CIF»/«таможенная база». The last H2 «Поиск товара для Ближнего Востока на портале YMY» is promo with no facts; merge it into the documents section, and replace the catalog link q=нефтепродукты, which does not match a 'товары' article. «Сверх пошлины взимается НДС» is not stated as a general rule on u.ae (the page only says duty is due 'in addition to VAT' above the exemption limits): soften it or add the source for the 5% import VAT. Confirmed: 5% of CIF value, GCC tariff 2022, SABER (trade.gov), EAEU–Iran FTA 15.05.2025, 90%, 20%→4.5%, replaced the 2019 interim agreement (ALTA)."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

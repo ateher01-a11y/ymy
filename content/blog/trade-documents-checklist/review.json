@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 59.2,
+  "classicNausea": 3.46
+ },
+ "langs": {
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ru": {
+   "verdict": "fail",
+   "notes": "Facts confirmed in ТК ЕАЭС ст.108 (14 подпунктов, п.2, п.3) and ст.89 (road/sea/rail sets, 6-digit code, gross kg, container numbers), КТМ ст.143–144. Text is clean otherwise. Fail on one inaccuracy: FAQ «CMR, накладная СМГС и морская накладная подтверждают перевозку, но груз по ним перепродать нельзя.» — goods can be sold in transit; these documents just do not transfer title to them. Reword to «…не являются товарораспорядительными: передача такой накладной не передаёт права на груз». After that fix the language can pass."
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

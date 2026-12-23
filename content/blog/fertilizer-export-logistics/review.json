@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 59.1,
+    "classicNausea": 3.16
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Intent overlap: the first H2 and the keyword «перевозка аммиачной селитры» target the same query as /blog/ammonium-nitrate («требования к хранению и перевозке аммиачной селитры»), and the potash part overlaps potash-fertilizer. The 'export' part is missing: everything is domestic GOST rail/river transport, with no port terminal, sea carriage rules (IMSBC/IMDG for UN 1942), export documents or transshipment step. Refocus on what export adds, cut the GOST transport detail to a summary, and link to ammonium-nitrate instead of repeating it. Confirmed in ГОСТ 4568-95: class 3, 50 kg ±1 kg, МК-Л/МКО-С/МКР-1,0 С, МКР-1,0 М April–October, self-unloading wagons, holds with closed hatches, 2×2 loading, 6 months. ГОСТ 2-2013 figures were not re-fetched in this pass."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

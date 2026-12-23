@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 63.9,
+  "classicNausea": 3.32
+ },
+ "langs": {
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ru": {
+   "verdict": "fail",
+   "notes": "Facts checked (135-ФЗ ст.5, ст.10; 381-ФЗ ст.9 ч.4–5; ГК 523 OK). Fail: the whole section «Продовольственные товары и предел 5% по 381-ФЗ» (~20% of body) and the figure tile «5% Предел бонуса… (381-ФЗ)» concern food retail and the text itself says they do not apply to oil products and industrial goods: off-topic filler for this audience. Replace with content the reader uses: how to word a retro-bonus clause (threshold, period, payout/offset term), how a scale and a take-or-pay volume compare when consumption drops, VAT/accounting treatment only if sourced. Water 63.9% (target ≤60). Only 3/9 paragraphs carry a number or document."
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

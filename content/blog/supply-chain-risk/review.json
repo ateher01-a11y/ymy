@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 64.0,
+  "classicNausea": 3.46
+ },
+ "langs": {
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ru": {
+   "verdict": "fail",
+   "notes": "Facts checked (ГК 401 п.3, 511, 513, 520, 523 OK); platform claims (insurance estimate, /check, bank transfer, LC) agree with platform-facts. Fail: (1) final section «Как снизить риски при выборе поставщика» retells the article («Короткий порядок такой: проверить…, выяснить…, записать…, держать…, фиксировать…») and the steps figure repeats it; WRITING §4 bans recap endings. Replace with a new point (e.g. how to check a trader's source: refinery/нефтебаза contract, отгрузочные документы) or delete. (2) Heavy overlap with wholesale-buyer-checklist (same ст.513, 523, форс-мажор advice, same 'фиксировать просрочки письменно' mistake); keep the supply-chain angle (single source, second supplier, ст.520 substitute purchase) and drop the repeated acceptance/claim material, linking instead. (3) Water 64.0%, target ≤60."
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

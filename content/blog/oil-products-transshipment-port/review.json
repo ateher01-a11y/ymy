@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.3,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Not confirmed by source: «Перевалочную нефтебазу стандарт определяет как комплекс для приёма, хранения, перевалки…». ГОСТ 1510-2022 has no definition of перевалочная нефтебаза (3.30 defines нефтебаза in general; the note only names перевалочные as a type). Rephrase as «ГОСТ 1510-2022 определяет нефтебазу как…» with the exact wording of 3.30. Also «Расхождение отражают в коносаменте» overstates: only the carrier's оговорка (ст.145 КТМ) goes into the B/L, so keep that sentence. The ТК ЕАЭС ст.98 pipeline claim was not checked in this pass; check it against tks.ru gl.16. Confirmed: ГОСТ 2517-2012 4.10.1–4.10.3, 5.11 (10 min/2 h/30 min), 6.9 (4 months); ГОСТ 1510-2022 date, 7.4, 7.15, 7.19, 7.22, 7.23; КТМ ст.130 p.2–3; ПНТ registry data. Water 63.3%: trim to ≤60."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

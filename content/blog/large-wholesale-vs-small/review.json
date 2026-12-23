@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T18:00:00Z",
+  "advego": {
+    "water": 63.8,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Logic break in 'Цена и оплата крупной и мелкой партии': right after saying the small-wholesale sum comes from the warehouse price list, the text says 'Прайс склада для таких объёмов не подходит.' It reads as if the price list does not suit small lots. Rewrite it as 'Для крупной партии прайс склада не подходит, поэтому условия чаще определяют…' and merge it into the next sentence. Also in 'Переход с мелкого на крупный опт', replace the chopped 'Так теряют защиту договора.' and the vague 'Отказ от прайса склада даёт выигрыш в сумме' with one concrete sentence. GK 511, 513, 521, 523 and 381-FZ art. 2 are confirmed."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

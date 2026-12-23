@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 59.6,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Contradicted by the source: «Агентов всего шесть. Это Bureau Veritas, Cotecna, CCIC, Intertek, SGS и QISJ». The KEBS zone table also lists ASTC and TUV Rheinland, so drop 'всего шесть' (FAQ and figure '6 назначенных агентов' too) and say 'в том числе'. The H1 «…через сертификацию до отгрузки» is clumsy: make it a plain descriptive title. The catalog link q=удобрения is arbitrary. The article covers only Kenya and Nigeria under an 'Африка' query: say so in the intro. Confirmed: PVoC since 29.09.2005, LN 78 of 15.07.2005, Cap 496, all imports from 01.12.2015 (joint KEBS/KRA notice); SONCAP PC/SC, Form M, PAAR, IAF, portal, FIRS TIN (son.gov.ng)."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

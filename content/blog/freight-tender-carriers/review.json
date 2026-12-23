@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.2,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Outdated law per the source (alta.ru, 259-ФЗ in the current wording after 140-ФЗ of 07.06.2025). Ст.8 ч.1: the waybill is now formed as an electronic waybill (ЭТрН), and paper only in cases set by the federal executive body. The text says «на бумаге или в виде электронной транспортной накладной» (body, FAQ and figure row 'Бумажная или ЭТрН'). Ст.11 ч.5: the current wording requires marks in the транспортная накладная and сопроводительная ведомость; the путевой лист was in the older wording. Fix the body, FAQ and figure, and state the effective date of the change. Ст.11 ч.2 is confirmed. «Частая ошибка в ТЗ касается накладной. Не указано, кто её оформляет.» is chopped: merge. Water 63.2%: trim toward 60."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
