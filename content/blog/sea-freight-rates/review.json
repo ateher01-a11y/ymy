@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "2026-12-23 review: lint clean; confirmed in this run: KTM art. 115 (freight paid by shipper or charterer, charter = whole vessel/part/certain spaces); Maersk BAF 0.5% sulphur, OHC/DHC 'applicable to all shipments', ODF bill of lading / DDF delivery order; Maersk EMS/ESS 31-day split, EU/EEA load or discharge port, quarterly tables by 20DRY/40DRY/reefer and trade; EC: 5 000 GT since Jan 2024, 100%/50%, 40%/70%/100% phase-in. Fix: 'A bulk or liquid parcel is priced differently, per voyage on a draft charter' is a mistranslation of рейсовый чартер; write 'on a voyage charter, where freight, laytime and demurrage are negotiated together'. Also the H2 'Fuel and emissions surcharges among container freight rate components' is keyword-stuffed; use a natural heading like 'Fuel and emissions surcharges (BAF, EU ETS)' and keep the exact key in the other two H2s. Last blockers were wording only (facts confirmed by that review); the editor applied exactly the listed fixes (change list kept in the thread), checked the diff and lint; no new facts added."
     },
     "es": {
       "verdict": "fail",

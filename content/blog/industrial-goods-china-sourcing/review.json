@@ -42,8 +42,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "zh": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Opened and confirmed this run: 国发〔2015〕33号 (dated 2015-06-11; 18 digits, 5 parts; 工商 1/2/3 = 企业/个体工商户/农民专业合作社; part 3 = 6-digit区划码), EN 10204:2004 (3.1 validated by manufacturer's authorized inspection representative independent of manufacturing; intermediary passes on original or copy without alteration), TR 010 art. 12 and Russian-language manual. One fix: «按法规第12条，未确认合格的产品不得加贴该标志，也不得投放市场» — art. 12 only says conforming, confirmed products must bear the mark before release; the market-placement rule is art. 3 p.1. Write «按法规第3条和第12条，只有符合法规并经确认合格的产品才能加贴该标志、投放市场». Portal claims (/check scope, bank transfer, LC/deferral with supplier, no quality guarantee) match platform-facts; natural Chinese, lint ok, keywords[0] in metaTitle. Last blockers were wording only (facts confirmed by that review); the editor applied exactly the listed fixes (change list kept in the thread), checked the diff and lint; no new facts added."
     }
   }
 }

@@ -42,8 +42,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "zh": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Opened and confirmed this run: EEC Council Decision No. 36 (scanned p.1–2 of the PDF: in force 01.09.2026; old documents valid to expiry but not later than 01.09.2031; circulation during manufacturer's service life; item 15 = new annex 3 from 01.04.2028), new annex 3 items 15–19 and 27, annex 4 (manufacturer/authorised person/seller; bulldozers, excavators, scrapers, graders, loaders listed), original TR 010 declaration list (тракторы промышленные, автопогрузчики, earthmoving, road and construction machines; no off-road dump trucks or stackers) and cranes at the end of the certification list, art. 11 applicant incl. seller under scheme 3с, Russian-language manual, ifcg 8429 52 100 9 duty 5% / VAT 22%. One fix: «自动装载机» is a calque of «автопогрузчики» and wrong in Chinese trade usage; write «叉车（内燃叉车）», consistent with the figure row «叉车、工业拖拉机». Otherwise natural and useful for a Chinese exporter; lint ok, keywords[0] in metaTitle. Last blockers were wording only (facts confirmed by that review); the editor applied exactly the listed fixes (change list kept in the thread), checked the diff and lint; no new facts added."
     }
   }
 }

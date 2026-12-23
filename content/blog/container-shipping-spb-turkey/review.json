@@ -37,8 +37,8 @@
       "verdict": "pass"
     },
     "tr": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "2026-12-23 review: lint clean; all facts confirmed in this run (KTM 114.4 p. 2-4, 6: at least three months, max four days deviation, schedule and max price free on the operator's site; 142(1); 144(1) items 6-8; 170(2) delay capped at freight, 170(4) container = one package unless contents listed; EAEU CC art. 140; ICC 7+4 grouping and FCA A6/B6 on-board B/L). Fix: (1) metaTitle 'St. Petersburg'dan Türkiye'ye konteyner taşımacılığı: süre' ends in a dangling ': süre'; write e.g. 'St. Petersburg'dan Türkiye'ye konteyner taşımacılığı ve transit süre'. (2) 'hat tarifesi' / 'gemi tarifesi' for расписание reads to a Turkish shipper as a price tariff, especially next to 'azami taşıma ücreti'; use 'sefer programı' (gemi programı) consistently in H2, body and figure 1. (3) 'Süre gemi tarifesinden, aktarmadan ve limanların çalışmasından oluşur' → '... bağlıdır'. (4) The freight-payer note under KTM 144 is repeated in the last section; drop the second mention. Last blockers were wording only (facts confirmed by that review); the editor applied exactly the listed fixes (change list kept in the thread), checked the diff and lint; no new facts added."
     },
     "zh": {
       "verdict": "fail",
