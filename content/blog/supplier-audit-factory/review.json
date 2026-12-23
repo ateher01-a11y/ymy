@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 64.0,
+    "classicNausea": 4.24
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint ok; water 64.0 (limit 65, target 60). Confirmed on iso.org/ANSI preview: ISO 19011:2026 4th ed. 2026-05 replaced 2018 (withdrawn 27.05.2026), 3 audit parties, 7 principles 4.2–4.8, clause 6.2–6.7 titles, TS 17012 and Annex A remote auditing; ISO 9001:2015 withdrawn 16.09.2026, replaced by ISO 9001:2026. Fix: 1) contents of 6.3 (plan: цели, критерии, площадка, даты, состав группы) and 6.5 (report contents) are not in any opened source (preview has only titles): cite a source with the text or say it generally. 2) Grammar: 'Качество отвечает поставщик по договору…' → 'За качество отвечает поставщик…'. 3) The «Мы советуем» line is advice (fine), but 'говорит о системе качества больше, чем папка процедур' and 'Это быстро' are unbacked claims; keep the reason concrete (traceability shows whether records link raw material, shift and tests). Bring water toward 60."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

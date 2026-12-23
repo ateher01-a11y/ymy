@@ -155,13 +155,13 @@ letter-of-credit	trade	аккредитив во внешней торговле
 escrow-safe-deal-b2b	trade	безопасная сделка эскроу B2B	escrow safe deal B2B	DROP: портал не даёт эскроу, статья создаёт ложные ожидания	-
 reverse-auction-procurement	trade	реверсивный аукцион закупки	reverse auction procurement	как работает реверсивный аукцион в закупках	ru en
 rfq-how-to-write	trade	как составить запрос котировок	how to write an RFQ	как составить запрос котировок поставщику	ru en
-long-term-supply-contracts	trade	долгосрочный контракт поставки	long-term supply contract	долгосрочный договор поставки формула цены	ru
+long-term-supply-contracts	trade	долгосрочный контракт поставки	long-term supply contract	формула цены в долгосрочном договоре поставки	ru
 counterparty-due-diligence	trade	проверка контрагента	counterparty due diligence	как проверить контрагента перед сделкой	ru
 customs-clearance-import	trade	таможенное оформление импорта	import customs clearance	этапы таможенного оформления импорта	ru
 hs-code-classification	trade	как определить код ТН ВЭД	how to find an HS code	как определить код ТН ВЭД товара	ru
 import-duties-calculation	trade	расчёт таможенных пошлин	import duty calculation	как рассчитать таможенную пошлину и НДС при импорте	ru
 landed-cost-calculation	trade	расчёт полной стоимости поставки	landed cost calculation	как рассчитать полную стоимость поставки	ru en
-cargo-insurance	trade	страхование грузов при ВЭД	cargo insurance in trade	страхование грузов при ВЭД условия ICC	ru en
+cargo-insurance	trade	страхование грузов при ВЭД	cargo insurance in trade	страхование грузов при ВЭД по условиям ICC	ru en
 container-shipping-spb-turkey	trade	контейнерные перевозки Санкт-Петербург Турция	container shipping St Petersburg Turkey	контейнерные перевозки Санкт-Петербург Турция сроки и порядок	ru en tr
 sea-freight-rates	trade	ставки морского фрахта	sea freight rates	из чего складывается ставка морского фрахта	ru en
 rail-freight-china-russia	trade	ж/д перевозки Китай Россия	rail freight China Russia	ж/д перевозки из Китая в Россию сроки и маршруты	ru zh

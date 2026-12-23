@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.6,
+    "classicNausea": 4.24
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint ok. Confirmed: EN 10204:2004 approved by CEN 08.08.2004, supersedes 1991, type table, section 6, electronic or paper; ГОСТ 31458-2015 from 01.08.2016 replacing 31458-2012, 3.1/3.2 signatories (ред. Изм. 1), annex A, originals on paper / copies incl. scans; ГОСТ 7566-2018 annex Б. Fix: 'По составу подписей и испытаний документ 3.1 по ГОСТ 31458-2015 совпадает с сертификатом 3.1, поэтому в договоре допустима ссылка на любой из двух стандартов' is an unsourced conclusion and wrong outside pipes: ГОСТ 31458-2015 covers only steel/cast-iron pipes and their fittings. Restrict it to pipes and fittings and drop the 'допустима ссылка на любой' advice, or say the contract names one standard. Nausea 4.24 is close to the limit."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

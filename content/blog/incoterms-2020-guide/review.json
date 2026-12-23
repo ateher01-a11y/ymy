@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.0,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok. Confirmed: ICC Introduction (what the rules do not cover, DAT→DPU, CIF (C)/CIP (A), FCA on-board B/L, own transport FCA/DAP/DPU/DDP, A4/A7 security, A9/B9, precise place and year), ICC checklist (EXW mainly domestic, loading/unloading charges disputes, DDP caution, FCA/CPT/CIP for containers, FOB for bulk/general cargo), alta (in force 01.01.2020, earlier editions usable). Works as the hub: groups and contract wording, detailed comparisons left to the linked FOB/CFR/CIF and DAP/DDP articles. Minor: the checklist PDF is ©2022 (URL says 2024 update); 'чек-лист ICC 2024 года' is acceptable but 'обновлённый чек-лист ICC' would be safer."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
