@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {"water": 57.6, "classicNausea": 3.87},
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint clean, Advego water 57.6% / nausea 3.87, intent and neighbours OK (marine-fuel-vlsfo-mgo, ship-fuel-sulphur-imo-2020 target other queries). Blocking: factual error in section 'Какое топливо указать в заявке на бункеровку': «Температура вспышки у всех марок DM и RM по ISO 8217:2017 не ниже 60 °C» is false, the cited ISO 8217:2017 Table 1 gives DMX a minimum of 43 °C. Fix: «у марок DMA, DMZ, DMB и всех RM не ниже 60 °C, у DMX не ниже 43 °C» (or limit to the grades named), and change the figure tile «≥ 60 °C / Вспышка по ISO 8217» the same way (e.g. label «Вспышка DMA/DMZ/RM»). Non-blocking, fix on the same pass: (1) «Номера их пломб записывают в BDN» — MEPC.182(59) s.8.2 says the MARPOL sample seal number MAY be recorded on the BDN; word it as a recommendation, not a rule. (2) The quote «его отчёт потом принимают и судно, и поставщик» is an unsupported generalisation; say the report is evidence both sides can refer to in a dispute. (3) «Расхождение ищут сразу.» is a stray 3-word sentence; merge it into the next one. Verified against sources: order Mintrans No. 191 of 24.06.2025, in force 1 March 2026, booms except listed berths and not during ice formation, truck bunkering only where the HTS technical passport allows, list from the harbour master yearly (pp. 79, 91); BDN contents and 400 GT (AMSA); sample ≥400 ml, 90% ±5%, seal by supplier in presence of ship, both sign, ≥12 months, continuous drip at manifold (MEPC.182(59)); DMA sulphur 1.00% (ISO 8217:2017)."
+    },
+    "en": {"verdict": "fail", "notes": "old draft, not rewritten yet"},
+    "de": {"verdict": "fail", "notes": "old draft, not rewritten yet"},
+    "es": {"verdict": "fail", "notes": "old draft, not rewritten yet"},
+    "fr": {"verdict": "fail", "notes": "old draft, not rewritten yet"},
+    "it": {"verdict": "fail", "notes": "old draft, not rewritten yet"},
+    "pt": {"verdict": "fail", "notes": "old draft, not rewritten yet"},
+    "tr": {"verdict": "fail", "notes": "old draft, not rewritten yet"},
+    "zh": {"verdict": "fail", "notes": "old draft, not rewritten yet"},
+    "ar": {"verdict": "fail", "notes": "old draft, not rewritten yet"}
+  }
+}

@@ -1,13 +1,13 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 61.5,
+    "water": 62.6,
     "classicNausea": 3.87
   },
   "langs": {
     "ru": {
       "verdict": "fail",
-      "notes": "Blocking: (1) Mercaptan sulfur for TS-1 первый сорт stated as 0,005% ('меркаптановая сера у ТС-1 высшего сорта не более 0,003%, первого сорта не более 0,005%'), while the article claims GOST 10227-86 'с изменениями 1–4'. The amended table 1 (meganorm source) gives 0,003 for both grades; 0,005 is only the original row. Not confirmed for the current edition: fix to 0,003% for both grades, or say it was the original norm. (2) 'Низшая теплота сгорания по ГОСТ не ниже 43 120 кДж/кг' is wrong for первый сорт: table 1 gives 43120 (высший) / 42900 (первый). Give both values. (3) 'В российском топливе электропроводность нормируют, только когда в топливо введена антистатическая присадка Сигбол' contradicts the amended table 1 row 25: without an antistatic additive the limit is ≤10 pS/m at 20 °C, with the additive 50–600 pS/m. Rewrite to match the amended edition. Confirmed in table 1/notes: density at 20 °C ≥780 (высший) / ≥775 (первый) kg/m³; total sulfur 0,20 (высший); flash point ≥28 °C; crystallization ≤−60 °C; 98% at ≤250 °C; viscosity ≤8 mm²/s at −40 °C; smoke point ≥25 mm; note 2 (−50 °C fuel, −30 °C air for 24 h); note 4 (+0,1 mg KOH/100 cm³ acidity, +2 mg/100 cm³ resins and sediment after >3 years); 5-year guarantee (section 6.2). Base limits acidity 0,7 and resins 3/5 confirmed, though the article does not state them. Not checked in this review (fetch budget): the DEF STAN 91-091 Issue 16 numbers (38 °C, −47 °C, 300 °C, 0,30%, 0,0030%, 775–840, 8 mm²/s at −20 °C, 25/18 mm with 3,00% naphthalenes, 42,8 MJ/kg, 50–600 pS/m, FAME <5 mg/kg). Re-verify them against the exolum PDF on the next pass. ГОСТ 12.1.007-76 class 4 and ТР ТС 013/2011 have no source in 'sources': add sources or drop them. Lint ru: ok. Advego: water 61,5% (above the 60% target, below the 65% limit), classic nausea 3,87."
+      "notes": "1) Фактическая ошибка по редакциям ГОСТ 10227-86: фраза «Тот же стандарт разрешает выпуск топлива с кристаллизацией не выше −50 °C для всех климатических зон, кроме самой холодной, где такое топливо применяют, только если температура воздуха сутки до вылета не ниже −30 °C» пересказывает старое примечание 2. В редакции с Изм. № 4 (действует в РФ, по ней же в статье взяты вязкость при −20 °C и электропроводность) исключены два района, I1 и II1, и для них ТС-1 должен иметь кристаллизацию не выше −60 °C; −50 °C допускается там только при воздухе у земли не ниже −30 °C за 24 ч до вылета. Переписать по редакции Изм. 4 и один раз сказать, что Изм. 4 действует только в РФ (статья называет ГОСТ «межгосударственным» и при этом цитирует нормы Изм. 4). Совет «запишите −60 °C в спецификацию, иначе завод вправе отгрузить −50 °C» привязать к этим районам. 2) Неверная подпись показателя: «98% отгоняется до 250 °C» это не конец кипения. В тексте («у российской марки 98% отгоняется до 250 °C, а у Jet A-1 конец кипения допускается до 300 °C») и в строке таблицы fig:1 «Конец кипения: 98% до 250 °C / до 300 °C» сравниваются разные точки разгонки. Назвать строку «Фракционный состав» и сравнить корректно (например, 10% у ТС-1 не выше 165 °C против 205 °C у Jet A-1; 98% у ТС-1 не выше 250 °C; End Point Jet A-1 не выше 300 °C), то же поправить во вступлении («конец кипения» в списке пяти показателей). 3) «Разница в 10 градусов объясняется более лёгким фракционным составом» подать как пояснение без жёсткой причинности или опереться на цифры разгонки из п. 2. 4) Мелочи языка: «низкотемпературное свойство» во вступлении (лучше «низкотемпературные свойства»), «в выпуске 16» (лучше «в редакции Issue 16»). Остальные числа сверены по источникам: вспышка 28/38 °C, −60/−47 °C, сера 0,20/0,30%, меркаптановая 0,003/0,0030% или Doctor, плотность 780/775 при 20 °C и 775–840 при 15 °C, вязкость 8 мм²/с при −20 °C, некоптящее пламя 25 и 18 мм при нафталинах ≤3,00%, 43 120/42 900 кДж/кг и 42,80 МДж/кг, электропроводность 10 и 50–600 пСм/м, 2 дм³ по ГОСТ 2517, 5 лет и примечание 4, FAME < 5 мг/кг, Issue 16 от 14.12.2023 подтверждены. Lint ok, Адвего вода 62,6% (выше цели 60%, в пределе 65%), тошнота 3,87."
     },
     "en": {
       "verdict": "fail",
@@ -17,11 +17,11 @@
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
-    "es": {
+    "fr": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
-    "fr": {
+    "es": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
