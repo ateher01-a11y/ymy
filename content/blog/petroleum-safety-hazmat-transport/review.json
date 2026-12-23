@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.7,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "1) Wrong ADR row for diesel: 'Для дизеля указаны код LGBV и тип AT' (also FAQ 'тип AT указан для дизеля UN 1202', fig:1 rows 'Код цистерны LGBV'/'Тип ТС AT', fig:2 'AT или FL для дизеля'). The cited BAM entry v56h6795 is 'Dieselkraftstoff, 60 °C < Flp. <= 100 °C'. Diesel to ГОСТ 32511 (flash point 55 °C summer, 30–40 °C winter/arctic) falls under the UN 1202 row with flash point ≤60 °C, which needs an FL vehicle (ADR 9.1.1.2: FL = liquids with flash point ≤60 °C) and tank code LGBF. Rewrite the section, table and 'typical mistake' with both UN 1202 rows (≤60 °C: LGBF/FL; 60–100 °C: LGBV/AT) and cite the ≤60 °C entry. 2) 304-ФЗ / ст. 3.3 Устава (driver certificate 5 years, register, safety consultant duty, 01.03.2026) rests only on a secondary site (pddmaster.ru); replace with the official text (publication.pravo.gov.ru 0001202507310080 or КонсультантПлюс/Гарант). 'Раньше такой обязанности в Уставе не было' is not confirmed by any source: confirm or remove. 3) 'Паспорт поставщик обязан дать вместе с партией' is an unsourced legal duty: cite the norm or soften. Lint and Advego (water 62.7%, nausea 3.46) are within limits; Advego water above the 60% target."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

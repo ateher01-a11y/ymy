@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.0,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Fact error: 'Бесшовный сортамент ГОСТ 8732-78 охватывает наружные диаметры от 20 до 550 мм и толщину стенки от 2,5 до 36 мм'. Table 1 of ГОСТ 8732-78 gives wall thickness 2.5–75 mm; fix to 2,5–75 мм. Also ГОСТ 8731-74 (named in the first paragraph as the technical requirements for seamless pipes) is not in sources: add it to sources or drop the reference. Everything else checked against ГОСТ 10704-91, 10705-80 and 8732-78 (groups А/Б/В/Д, 6.0/3.0 МПа, 90% / 20 МПа, batch sizes 1000/600/400/200, masses 4.62/10.26/31.52/102.99 kg, lengths, +1% for ГОСТ 10706, formula 0.02466·S·(D−S)). Lint ok; Advego water 63.0% is within the 65% limit but above the 60% target: cut filler while fixing."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

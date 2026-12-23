@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 60.7,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Confirmed: 89-ФЗ ст. 9 six licensed activities for I–IV, ред. 23.03.2026; ст. 14 ч. 3 passport from composition data per единство измерений, form set by the authorized body; FKKO codes 3 08 225 11 33 3, 3 08 281 11 39 4, 3 08 221 81 30 2 and names. Fix: 1) FAQ grammar error: 'на основе сведениях о составе' → 'на основе сведений о составе'. 2) 'Последняя цифра кода ФККО показывает класс опасности' (body and FAQ) is not stated on the cited consultant.ru page: cite the FKKO introduction (приказ Росприроднадзора № 242) where this is defined. 3) 'сами относят их к конкретному виду и классу опасности' omits ч. 1 ст. 14: the class is confirmed by the authorized federal body (Росприроднадзор); add it. 4) 'пока он не передан по закону, отвечает за него владелец объекта' is an unsourced legal statement: cite (e.g. ст. 4 89-ФЗ on ownership of waste) or soften. Advego water 60.7%, nausea 3.61, lint ok."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
