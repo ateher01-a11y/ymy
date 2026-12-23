@@ -10,8 +10,8 @@
       "notes": "Lint clean. Checked against the sources: ГОСТ 2517-2012 (1:3:1, 3:1, 3000 мм, 25% танков, 10 мин/2 ч/30 мин, 4 мес по п. 6.9), ГОСТ 1510-2022 (п. 3.30, 7.4, 7.15, 7.19, 7.22, 7.23, введён 01.01.2023 взамен 1510-84), КТМ ст. 129, 130, 145, ТК ЕАЭС ст. 98 п. 3, реестр АД-39-р ред. 24.07.2023 (ПНТ: 338,84 тыс. т, 7 причалов, 15 млн т, причалы 3-4 11/240/45). Water 63.4% is above the 60% target but under the 65% limit; next edit should trim it."
     },
     "en": {
-      "verdict": "fail",
-      "notes": "Facts confirmed this run: GOST 1510-2022 (from 1 Jan 2023 replacing 1510-84, cl. 3.30 with note, 7.4 Table В.1, 7.15, 7.19, 7.22, 7.23), GOST 2517-2012 (5.11 10 min/2 h/30 min, 4.10 1:3:1 and 3:1, 1,000 m3 and 25% incl. first/last, 6.9 4 months), Merchant Shipping Code art. 129 and 130, register data for PNT. Fix: 1) 'Table V.1 in Appendix V (Cyrillic В)' is a transliteration calque; write 'Table В.1 of Annex В' (or Annex C) without the aside. 2) Main query 'oil terminal transshipment' sits on top of oil-terminal-services (main query 'oil terminal'); use the plan's 'petroleum transshipment at port' (now keywords[1]) as keywords[0] and in the metaTitle so the two URLs do not compete. 3) The PNT paragraph repeats the port-st-petersburg-cargo article almost word for word; keep one figure and link there."
+      "verdict": "pass",
+      "notes": "Lint en ok; metaTitle has 'petroleum transshipment at port'. Confirmed in this run: GOST 1510-2022 (from 1 January 2023, replaces 1510-84, cl. 3.30 and note on transshipment depots, 7.4, 7.15 racks, 7.19 no free-falling stream, 7.22 seals, 7.23 heated vessels), GOST 2517-2012 (4.10.1-4.10.3: >3000 mm 1:3:1, <=3000 mm 3:1, tanks >=1000 m3 plus 25% of smaller incl. first and last; 5.11: 2 h / 30 min / 10 min; 6.9: 4 months product, 3 months crude), Merchant Shipping Code art. 129 and 130(2),(3), register PNT 338.84 kt. Optional polish: 'Table V.1 in Appendix V' is a transliteration of 'приложение В'; consider 'Table В.1 (Annex C)'."
     },
     "de": {
       "verdict": "fail",

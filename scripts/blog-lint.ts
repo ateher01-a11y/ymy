@@ -37,16 +37,22 @@ const FALSE_CLAIMS = /безопасн\S* сделк|эскроу|escrow|safe de
 const COMMERCIAL_RU: Record<string, RegExp> = { цена: /^цен(а|ы|е|у|ой|ам|ами|ах|овой|овая|овые|овых|овую|ового|ообразовани\p{L}*)?$/u, стоимость: /^стоимост/u, купить: /^(купи|покуп|закуп)\p{L}*/u, оптом: /^опт(ом|а|у|е|ов\p{L}*)?$/u, дешево: /^(дешев|недорог|дешёв)/u };
 const COMMERCIAL_EN: Record<string, RegExp> = { price: /^pric(e|es|ed|ing)$/, cost: /^costs?$/, buy: /^(buy|buys|buying|bought)$/, wholesale: /^wholesale$/, cheap: /^cheap/ };
 
-const words = (s: string) => s.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}\-]*/gu) ?? [];
+/** Lower case that keeps Turkish İ as i (JS turns it into i + a dot). */
+const lower = (s: string) => s.replace(/İ/g, "i").toLowerCase();
+const words = (s: string) => lower(s).match(/[\p{L}\p{N}][\p{L}\p{N}\-]*/gu) ?? [];
 const stem = (w: string, lang: string) => (lang === "ru" ? w.slice(0, Math.max(4, Math.min(w.length, w.length > 7 ? w.length - 3 : w.length - 2))) : w.replace(/(ing|es|s|ed)$/, ""));
 const count = (s: string, re: RegExp) => (s.match(re) ?? []).length;
 
+/** Languages measured in characters: a title or description is about half as long as in Latin script. */
+const CJK = new Set(["zh", "ja", "ko"]);
+
 function sentences(text: string, lang: string) {
-  if (lang === "zh") return text.split(/[。！？]/).map((s) => s.trim()).filter(Boolean);
+  if (CJK.has(lang)) return text.split(/[。！？]/).map((s) => s.trim()).filter(Boolean);
   return text
     .replace(/\b(т\.\s?е|т\.\s?д|т\.\s?п|г|гг|см|руб|тыс|млн|млрд|e\.g|i\.e|etc|No|vs)\./g, "$1")
     .replace(/(\d)\.(\d)/g, "$1,$2")
-    .split(/(?<=[.!?…])\s+(?=[\p{Lu}\d«"(])/u)
+    // Arabic has no capitals: any Arabic letter can start a sentence after . ! ? or ؟
+    .split(/(?<=[.!?…؟])\s+(?=[\p{Lu}\d«"(\p{Script=Arabic}])/u)
     .map((s) => s.trim())
     .filter((s) => words(s).length > 0);
 }
@@ -61,7 +67,7 @@ export function lintArticle(a: Ext, lang: string, ctx: { query?: string; sibling
   const W: string[] = [];
   const body = a.body ?? "";
   const text = plainText(body);
-  const lc = text.toLowerCase();
+  const lc = lower(text);
   const ws = words(text);
   const nWords = ws.length || 1;
   const stats: Record<string, number | string> = { chars: text.length, words: ws.length };
@@ -70,33 +76,47 @@ export function lintArticle(a: Ext, lang: string, ctx: { query?: string; sibling
 
   // --- titles and meta
   const h1 = a.title ?? "";
-  if (h1.length < 25 || h1.length > 75) E.push(`H1 (title) ${h1.length} chars, need 25–75`);
+  // Baidu shows about 30 Chinese characters of a title and 80 of a description.
+  const cjk = CJK.has(lang);
+  const [h1Min, h1Max, mtMin, mtMax, dMin, dMax] = cjk ? [10, 40, 18, 35, 50, 100] : [25, 75, 45, 65, 110, 190];
+  if (h1.length < h1Min || h1.length > h1Max) E.push(`H1 (title) ${h1.length} chars, need ${h1Min}–${h1Max}`);
   if (/[?!]$|:\s/.test(h1)) W.push("H1 ends with ?/! or has a colon slogan: make it a plain article title");
-  if (!a.metaTitle) E.push("metaTitle missing (page <title>, 45–65 chars, different from H1)");
+  if (!a.metaTitle) E.push(`metaTitle missing (page <title>, ${mtMin}–${mtMax} chars, different from H1)`);
   else {
-    if (a.metaTitle.length < 45 || a.metaTitle.length > 65) E.push(`metaTitle ${a.metaTitle.length} chars, need 45–65`);
-    if (a.metaTitle.trim().toLowerCase() === h1.trim().toLowerCase()) E.push("metaTitle equals H1");
+    if (a.metaTitle.length < mtMin || a.metaTitle.length > mtMax) E.push(`metaTitle ${a.metaTitle.length} chars, need ${mtMin}–${mtMax}`);
+    if (lower(a.metaTitle.trim()) === lower(h1.trim())) E.push("metaTitle equals H1");
   }
   const d = a.description ?? "";
-  if (d.length < 110 || d.length > 190) E.push(`description ${d.length} chars, need 110–190`);
+  if (d.length < dMin || d.length > dMax) E.push(`description ${d.length} chars, need ${dMin}–${dMax}`);
   if (d.split(",").length > 5) W.push("description looks like a keyword list");
 
   // --- main query
-  const q = (ctx.query ?? a.keywords?.[0] ?? "").toLowerCase().trim();
+  const q = lower(ctx.query ?? a.keywords?.[0] ?? "").trim();
   stats.query = q;
-  if (q && lang !== "zh") {
+  if (q && cjk) {
+    // No word boundaries in Chinese: the query is checked as one string.
+    const exact = lc.split(q).length - 1;
+    stats.exactQuery = exact;
+    if (exact < 1) E.push(`main query "${q}" not in the text`);
+    if (exact > 4) E.push(`main query "${q}" exactly ${exact} times, max 4`);
+    if (!lower(plainText(body.split(/\n\s*\n/)[0] ?? "")).includes(q)) E.push("main query not in the first paragraph");
+    if (a.metaTitle && !lower(a.metaTitle).includes(q)) E.push("main query not in metaTitle");
+    const h2 = [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => lower(m[1]));
+    if (h2.filter((h) => h.includes(q)).length < 1) E.push("main query in no H2");
+  }
+  if (q && !cjk) {
     // A question query ("как проверить …") is counted without its question word: "Проверить … можно так".
     const core = q.replace(/^(как|какой|какие|что|чем|сколько|где|почему|how to|how|what|which|why)\s+/, "");
     const exact = lc.split(core).length - 1;
     stats.exactQuery = exact;
     if (exact < 1) E.push(`main query "${core}" not in the text`);
     if (exact > 3) E.push(`main query "${core}" exactly ${exact} times, max 3`);
-    const first = plainText(body.split(/\n\s*\n/)[0] ?? "").toLowerCase();
+    const first = lower(plainText(body.split(/\n\s*\n/)[0] ?? ""));
     const qStems = words(q).filter((w) => !(cyr ? STOP_RU : STOP_EN).has(w)).map((w) => stem(w, lang));
     if (!qStems.every((s) => first.includes(s))) E.push("main query (its words) not in the first paragraph");
     // The page <title> is what the search result shows: it carries the main query too.
-    if (a.metaTitle && !qStems.every((s) => a.metaTitle!.toLowerCase().includes(s))) W.push("main query (its words) not in metaTitle");
-    const h2 = [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1].toLowerCase());
+    if (a.metaTitle && !qStems.every((s) => lower(a.metaTitle!).includes(s))) W.push("main query (its words) not in metaTitle");
+    const h2 = [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => lower(m[1]));
     const withQ = h2.filter((h) => qStems.filter((s) => h.includes(s)).length >= Math.min(2, qStems.length)).length;
     stats.h2WithQuery = `${withQ}/${h2.length}`;
     if (withQ < 2) E.push(`main query words in ${withQ} of ${h2.length} H2, need at least 2`);
@@ -119,7 +139,7 @@ export function lintArticle(a: Ext, lang: string, ctx: { query?: string; sibling
     stats[`w_${k}`] = n;
     if (n > 7) E.push(`"${k}" and its forms ${n} times, max 7`);
   }
-  if (lang !== "zh" && lang !== "ar") {
+  if (!CJK.has(lang) && lang !== "ar") {
     const stop = cyr ? STOP_RU : STOP_EN;
     const freq = new Map<string, number>();
     for (const w of ws) if (w.length > 3 && !stop.has(w) && !/^\d/.test(w)) freq.set(stem(w, lang), (freq.get(stem(w, lang)) ?? 0) + 1);
@@ -151,7 +171,7 @@ export function lintArticle(a: Ext, lang: string, ctx: { query?: string; sibling
   if (/\*\*[^*]{0,60}\*\*/.test(body) && count(body, /\*\*[^*]+\*\*/g) > nWords / 150) W.push("too much bold");
 
   // --- rhythm (not for Chinese: no word spacing)
-  if (lang !== "zh") {
+  if (!CJK.has(lang)) {
     const ps = prose(body);
     const sents = ps.flatMap((p) => sentences(plainText(p), lang));
     const lens = sents.map((s) => words(s).length);
@@ -187,7 +207,8 @@ export function lintArticle(a: Ext, lang: string, ctx: { query?: string; sibling
   if (links.length < 3 || links.length > 6) E.push(`${links.length} internal links, need 3–6`);
   if (!links.some((l) => l.startsWith("/catalog"))) E.push("no link to the catalog of the cluster");
   const blogLinks = links.filter((l) => l.startsWith("/blog/"));
-  if (!blogLinks.length) E.push("no link to a neighbouring article");
+  // A language with one article (Arabic now) has no neighbour to link to.
+  if (!blogLinks.length && (!ctx.siblings || ctx.siblings.size > 1)) E.push("no link to a neighbouring article");
   if (blogLinks.length > 2) E.push(`${blogLinks.length} links to other articles, max 2`);
   if (ctx.siblings) for (const l of blogLinks) if (!ctx.siblings.has(l.slice(6))) E.push(`link to unknown article ${l}`);
   for (const m of body.matchAll(/\[([^\]]+)\]\(\//g)) if (/^(здесь|тут|подробнее|here|read more|click here)$/i.test(m[1].trim())) E.push(`generic anchor "${m[1]}"`);
@@ -216,7 +237,7 @@ if (process.argv[1]?.endsWith("blog-lint.ts")) {
   const only = process.argv.find((x) => x.startsWith("--only="))?.slice(7).split(",");
   const langArg = process.argv.find((x) => x.startsWith("--lang="))?.slice(7).split(",");
   const plan = readPlan();
-  const siblings = new Set(plan.filter((t) => !t.drop).map((t) => t.slug));
+  const siblingsIn = (lang: string) => new Set(plan.filter((t) => !t.drop && (lang === "ru" || !t.langs || t.langs.includes(lang))).map((t) => t.slug));
   let bad = 0, ok = 0;
   for (const t of plan) {
     if (only && !only.includes(t.slug)) continue;
@@ -224,7 +245,7 @@ if (process.argv[1]?.endsWith("blog-lint.ts")) {
     for (const lang of langArg ?? LANGS) {
       const a = readArticle(t.slug, lang as (typeof LANGS)[number]) as Ext | null;
       if (!a) continue;
-      const r = lintArticle(a, lang, { query: lang === "ru" ? t.query : undefined, siblings });
+      const r = lintArticle(a, lang, { query: lang === "ru" ? t.query : undefined, siblings: siblingsIn(lang) });
       if (r.errors.length) bad++; else ok++;
       if (only || r.errors.length) {
         console.log(`${t.slug}/${lang}: ${r.errors.length ? "FAIL" : "ok"}  ${JSON.stringify(r.stats)}`);

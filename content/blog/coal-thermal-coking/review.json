@@ -43,7 +43,7 @@
     },
     "zh": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Facts match ru and were confirmed this run (GOST 25543-2013 on meganorm: Ro, 24 MJ/kg and Vdaf limits, in force 1.1.2015, Tables 9 and 12, blending only by agreement, A not used in факельно-слоевые топки, ship-furnace list; alta 2701 12 100 0). Fixes: (1) the claim '英文合同里通常转写为KZh、K、Zh等' is trade practice with no source: drop it or say only '拉丁字母转写如KZh'. (2) '火炬层燃炉' is a word-for-word calque of факельно-слоевые топки; use '煤粉-层燃复合燃烧炉' or describe it ('火室与层燃结合的炉型'). (3) A Chinese buyer searches 'GOST 25543', not Cyrillic 'ГОСТ': write 'GOST 25543-2013' in title, metaTitle and keywords and keep ГОСТ once in brackets; 'ГОСТ 25543-2013 煤炭分类' is not a real query. Lint ok (1313 chars, at the lower limit)."
     }
   }
 }

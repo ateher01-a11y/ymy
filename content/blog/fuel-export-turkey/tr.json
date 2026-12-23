@@ -1,35 +1,101 @@
 {
-  "title": "Türkiye'ye petrol ürünleri ihracatı: pazar, rotalar ve uyum kontrolleri",
-  "description": "Türkiye'ye petrol ürünleri ihracatı ve akaryakıt ithalatı: talep gören ürünler, Boğaz üzerinden tanker rotaları, Incoterms ve fiyat, EPDK lisansı ve uyum kontrolleri.",
-  "keywords": ["Türkiye'ye petrol ürünleri ihracatı", "akaryakıt ithalatı", "toptan motorin ithalatı", "fuel oil ithalatı", "EPDK ithalat lisansı akaryakıt", "Karadeniz tanker taşımacılığı"],
-  "body": "Türkiye'ye petrol ürünleri ihracatı, Rusya ve Karadeniz bölgesindeki tedarikçiler için en kısa mesafeli ticaret hatlarından biridir. Türkiye, rafinerilerinin ürettiğinden daha fazla motorin tüketir ve düzenli olarak yurt dışından fuel oil, nafta, LPG, bitüm ve petrokok satın alır. Bu rehberde pazarın nasıl işlediğini, hangi rotaların ve teslim şekillerinin kullanıldığını ve sözleşmeden önce hangi kontrollerin zorunlu olduğunu anlatıyoruz.\n\n## Türkiye neleri ithal ediyor\n\nTalep karayolu taşımacılığı, inşaat, petrokimya ve çimento sanayisinden gelir. Başlıca ithalat kalemleri:\n\n- **motorin** — TS EN 590'a uygun (EN 590'ın Türk standardı), en büyük kalem, kükürt en fazla 10 mg/kg;\n- **fuel oil ve gemi yakıtları** — İstanbul, İzmit ve Mersin'de bunker ikmali ve sanayi için;\n- **nafta** — petrokimya hammaddesi;\n- **LPG (propan-bütan)** — otogaz ve konut kullanımı;\n- **petrokok** — çimento fabrikaları için yakıt;\n- **bitüm, baz yağlar, vakum gazyağı** — yol yapımı, madeni yağ üreticileri ve rafineriler için.\n\n[[fig:1]]\n\n## Türkiye'ye akaryakıt ithalatı nasıl yapılır: rotalar\n\nAna güzergâh denizdir. Karadeniz limanlarından (Novorossiysk, Tuapse, Taman) bir tanker İstanbul Boğazı üzerinden Marmara Denizi'ne 2–3 günde ulaşır; Baltık limanlarından (St. Petersburg, Ust-Luga) Avrupa'yı dolaşan sefer yaklaşık 10–14 gün sürer. Başlıca tahliye noktaları İzmit ve Körfez, Marmara terminalleri, Aliağa (İzmir), Mersin ve İskenderun'dur. Küçük partiler 3.000–7.000 dwt nehir-deniz tankerleriyle, büyük partiler MR tankerlerle (30.000–50.000 dwt) taşınır. Navlun oranları için [ürün tankeri navlunu](/blog/tanker-freight-product-tankers) yazımıza bakın.\n\nMadeni yağlar, katkılar ve variller içindeki bitüm konteyner ya da Gürcistan üzerinden kamyonla gelir. Boğaz geçişi Montrö Sözleşmesi ve Türk deniz trafiği kurallarına tabidir: büyük gemiler için bekleme ve kısıtlamalar olabilir, bu da staliya ve demuraj hesabını etkiler.\n\n[[fig:2]]\n\n## Teslim şekilleri ve fiyat\n\nİşlemlerin çoğu Incoterms 2020'ye göre FOB yükleme limanı veya CIF/CFR Türk limanı bazında yapılır. Fiyat genellikle Platts veya Argus Akdeniz kotasyonlarına (örneğin ULSD CIF Med) dayalı bir formülle, kaliteye, miktara ve zamanlamaya göre prim ya da iskontoyla belirlenir. Türk alıcı teklifi diğer bölgelerden gelen kargolarla karşılaştırır; güvenilir yükleme pencereleri ve temiz evrak belirleyici olur.\n\n## Türkiye tarafındaki gereklilikler\n\nYurt içi piyasaya akaryakıt getirme hakkı yalnızca EPDK (Enerji Piyasası Düzenleme Kurumu) lisansı olan şirketlere — rafineri, dağıtım şirketi veya ithalat lisansı sahibi — aittir. Bu nedenle sözleşmedeki alıcı çoğu zaman lisans sahibinin kendisi ya da onunla çalışan bir trader'dır. İthalat GTİP kodlarıyla (HS tabanlı Türk tarifesi, 2710 pozisyonu) sınıflandırılır; ÖTV ve KDV uygulanır, perakendeye giden akaryakıta ulusal marker eklenir. Vergi ve prosedürleri bir gümrük müşavirine teyit ettirin.\n\n## Uyum: imzadan önce yapılacak kontroller\n\nPetrol ürünleri dış ticarette en sıkı denetlenen mallar arasındadır. İşlemden önce şunları kontrol edin:\n\n1. **Karşı taraf ve nihai alıcı** — sicil kaydı, EPDK lisansı, gerçek faydalanıcılar; temel bilgiler için [karşı taraf kontrolü](/check) aracımızı kullanın.\n2. **Yaptırım listeleri ve kısıtlamalar** — Rusya, Türkiye, AB, ABD ve Birleşik Krallık'ın yük, gemi, bankalar ve sigortacılar için geçerli kuralları. Ayrıntılar [ticarette yaptırım uyumu](/blog/sanctions-compliance-trade) yazımızda.\n3. **Yükleme ülkesinin ihracat kısıtlamaları** — örneğin Rusya zaman zaman benzin ihracatına geçici yasaklar getirmiştir.\n4. **Gemi** — armatör, bayrak, P&I sigortası, liman ziyaret geçmişi.\n5. **Banka ve ödeme para birimi** — Türk bankaları işlemin tüm belgelerini ister.\n\n> Bir işlem yükün menşeini gizlemeyi, belgeleri değiştirmeyi ya da açık bir gerekçe olmadan gemiden gemiye aktarmayı gerektiriyorsa, ondan uzak durun. Bu tür düzenler hukuka aykırıdır ve ödemelerin bloke olmasına yol açar.\n\n## Sevkiyat belgeleri\n\nStandart set: sözleşme, ihracat beyannamesi, konşimento, kalite sertifikası ve bağımsız sörveyörün miktar ve kalite raporu, menşe şahadetnamesi, ticari fatura ve ambalajlı yükler için çeki listesi. Tam liste [petrol ürünleri ihracat belgeleri](/blog/oil-products-export-documents) yazımızda.\n\n[[fig:3]]\n\n## Portal üzerinden ihracat\n\nTeklifinizi [petrol ürünleri kataloğuna](/catalog?q=motorin+ihracat) ekleyin veya Türk alıcıların taleplerine yanıt verin. Portalda Türk limanına kadar navlunu hesaplayabilir, karşı tarafı kontrol edebilir ve ödemeyi emanet hesap (escrow) ya da akreditifle yapabilirsiniz: satıcı, sevkiyat belgelerle teyit edildiğinde ödemeyi alır.",
+  "title": "Rusya'dan akaryakıt ithalatında ihracat yasağı ve EPDK lisansı",
+  "metaTitle": "Rusya'dan akaryakıt ithalatı için yasaklar, EPDK ve belgeler",
+  "description": "Rus motorinine 31 Ocak 2027'ye kadar süren ihracat yasağı, 5015 sayılı Kanun'a göre EPDK lisansı, deniz yoluyla teslim şekilleri ve numune ile belge düzeni.",
+  "keywords": [
+    "Rusya'dan akaryakıt ithalatı",
+    "EPDK akaryakıt ithalat lisansı",
+    "5015 sayılı Petrol Piyasası Kanunu",
+    "Rusya motorin ihracat yasağı",
+    "akaryakıt ithalatında Incoterms"
+  ],
+  "body": "Rusya'dan akaryakıt ithalatı planlayan bir şirketin önünde iki soru vardır: ürün planlanan tarihte Rusya'dan çıkabilecek mi ve şirketin EPDK lisansı bu ürünün ithalatına izin veriyor mu? Teslim şekli, navlun ve belgeler ancak bu iki cevap netleştikten sonra konuşulur, çünkü motorin tarafında bugün tabloyu Rusya'daki ihracat yasağı belirliyor.\n\n## Rusya'daki ihracat yasakları ve akaryakıt ithalatı takvimi\n\nRusya Hükümeti'nin 30.07.2026 tarihli 954 sayılı kararı, 31.10.2026 tarihli 1436 sayılı kararla yapılan değişiklikten sonra motorin, gemi yakıtı ve gazoil ürünlerinin ticari ihracatını 31 Ocak 2027 dahil yasaklıyor. Yasak rafinerilerin doğrudan sevkiyatlarını da kapsıyor; onlara daha önce tanınan 31 Ekim 2026 süresi kaldırıldı ve üretici olmak tek başına ihracat hakkı vermiyor. Kararın 2. maddesindeki istisnalar uluslararası transit, insani yardım, taşıtların kendi depolarındaki yakıt, gemi levazımı olarak teslimat ve yurt dışındaki bazı Rus kurumlarına yapılan sevkiyat gibi özel durumlardır. Liste dardır.\n\nSıradan bir ticari satış bu istisnalara girmediği için 31 Ocak 2027'ye kadar Rus motorini konuşuluyorsa satıcıdan, 954 sayılı karara göre hangi hukuki dayanakla ihraç edeceğini teslim dönemleri belirlenmeden önce yazılı olarak istemek gerekir. Benzin ve diğer ürünlerin durumu sözleşme tarihinde ayrıca kontrol edilir, çünkü Rusya bu geçici yasakları birkaç kez uzattı ve değiştirdi. Bankaları, sigortayı ve navlunu etkileyen üçüncü ülke yaptırımlarını sözleşmeden önce bir hukukçu inceler.\n\n[[fig:1]]\n\n## EPDK lisansı ve 5015 sayılı Kanun'a göre ithalat hakkı\n\nPiyasayı 4 Aralık 2003'te kabul edilen ve 20 Aralık 2003 tarihli, 25322 sayılı Resmî Gazete'de yayımlanarak yürürlüğe giren 5015 sayılı Petrol Piyasası Kanunu düzenler. Kanunun 9. maddesine göre yurt dışından ham petrol veya akaryakıt getirecek şirketin rafinerici, dağıtıcı ya da ihrakiye teslim şirketi lisansı olmalıdır. Dağıtıcı yalnızca lisansındaki alt başlıklarla sınırlı ithalat yapabilir ve bunu Kurum'a bildirdikten sonra gerçekleştirir.\n\nİthalat, miktar ve teknik ölçüm yapabilen yetkili gümrük idarelerinden yapılır. Kanunun 4. maddesi lisans sahiplerine Kurulun belirleyeceği teknik düzenlemelere uygun akaryakıt sağlama yükümlülüğü getirir. Bu yüzden partinin kalite değerleri yüklemeden önce Türk mevzuatıyla karşılaştırılır ve sapma varsa gemi yola çıkmadan çözülür.\n\nSık yapılan hata, lisansındaki alt başlıklar ithal edilecek ürünü kapsamayan bir şirket adına sözleşme imzalayıp sorunu gümrükte çözmeye çalışmaktır. Lisans numarasını ve alt başlıkları sözleşme ekine yazmanızı öneririz; böylece Rus satıcı da ürünü kime ve hangi yetkiyle sattığını belgeyle görür.\n\n[[fig:2]]\n\n## Akaryakıt ithalatında teslim şekli ve deniz taşımacılığı\n\nDeniz yoluyla gelen partiler genellikle Incoterms 2020'ye göre FOB, CFR veya CIF ile satılır ve bu kurallar yalnızca deniz ve iç su yolu taşımacılığında kullanılır. FOB'da navlunu ve sigortayı ithalatçı ayarlar, CIF'te ise ikisini de satıcı üstlenir. Kurallar arasındaki farklar [Incoterms rehberinde](/incoterms) anlatılıyor.\n\nRotalar ve tahliye limanları [deniz rotaları sayfasında](/routes) karşılaştırılabilir. Sefer süresi, starya ve demuraj sözleşmeye yazılmazsa rıhtımdaki bekleme, şartları netleştirmeyen tarafın üzerinde kalır. Varil veya IBC içindeki ambalajlı ürünler tanker yerine konteynerle geldiğinde süreç farklıdır; adımlar [St. Petersburg'dan Türkiye'ye konteyner hattı](/blog/container-shipping-spb-turkey) yazısında.\n\n## Numune, kalite pasaportu ve gümrük belgeleri\n\nYüklemede miktarı ve kaliteyi genellikle bağımsız bir sörveyör doğrular, numuneyi ise Rus tarafı GOST 2517-2012'ye göre alır. Deniz yoluyla ihracatta birleşik numune standardın 6.2 maddesine göre beş parçaya bölünür, ancak bu madde saklama süresi vermez. Madde 6.7 petrol ürünleri için genel olarak 45 gün, ihracat sevkiyatı için 3 ay öngörür; ihracata yönelik ürünler için yazılmış 6.9 maddesi ise 4 ay der. Hakem numunesinin 4 ay saklanmasını ve sürenin sözleşmeye yazılmasını öneririz, çünkü iki madde farklı süre veriyor.\n\nRus ihracat beyannamesi 2710 pozisyonundaki bir kodla verilir ve ekinde sözleşme, fatura ve partinin kalite pasaportu bulunur. Türkiye tarafında ürün yine 2710 pozisyonunda sınıflandırılır. Beyan için vergiler ve belge şartları yükleme tarihinde gümrük müşavirine teyit ettirilir.\n\n## Tedarikçi teklifleri ve karşı taraf kontrolü\n\nYükleme bazıyla verilen teklifler [petrol ürünleri kataloğunda](/catalog?q=petrol+ürünleri) yer alıyor. Rus tedarikçiyi [karşı taraf kontrolüyle](/check) incelemek mümkün: şirketin YMY profili, doğrulama seviyesi, portaldaki işlemleri ve anlaşmazlıkları ile yaptırım listesi taraması görünür. Portalda ödeme, tedarikçiyle yapılan sözleşmeye göre banka havalesiyle yapılır; akreditif veya vadeli ödeme tedarikçiyle ayrıca kararlaştırılır.",
   "faq": [
-    {"q": "Türkiye'ye en çok hangi petrol ürünleri ihraç ediliyor?", "a": "Ana ürün EN 590 (TS EN 590) motorindir. Fuel oil ve gemi yakıtları, nafta, LPG, petrokok ve bitüm de talep görür."},
-    {"q": "Novorossiysk'ten Türkiye'ye tanker kaç günde gelir?", "a": "Marmara Denizi'ne genellikle 2–3 günlük seyir, Akdeniz limanlarına 1–3 gün daha fazladır. Boğaz ve yükleme beklemelerini de eklemek gerekir."},
-    {"q": "Türkiye'ye akaryakıt satmak için lisans gerekir mi?", "a": "Yabancı satıcının kendi Türk lisansına genellikle ihtiyacı yoktur, ancak yurt içi piyasaya akaryakıtı yalnızca EPDK lisans sahibi ithal edebilir. Alıcının veya teslim alanın lisansını kontrol edin."},
-    {"q": "Hangi teslim şekilleri yaygındır?", "a": "Çoğunlukla Incoterms 2020'ye göre FOB Karadeniz limanı veya CIF/CFR Türk limanı; fiyat Platts veya Argus'a dayalı formülle belirlenir."}
+    {
+      "q": "Şu anda Rusya'dan motorin ithal edilebilir mi?",
+      "a": "1436 sayılı kararla değişen 954 sayılı karar, motorin, gemi yakıtı ve gazoil ihracatını rafinerilerin sevkiyatları dahil 31 Ocak 2027'ye kadar yasaklıyor. Yalnızca kararın 2. maddesindeki istisnalar açık olduğundan ticari bir satış için o kararda somut bir hukuki dayanak gerekir."
+    },
+    {
+      "q": "Türkiye'de kimler yurt dışından akaryakıt getirebilir?",
+      "a": "5015 sayılı Kanun'un 9. maddesine göre rafinerici, dağıtıcı veya ihrakiye teslim şirketi lisansı sahipleri. Dağıtıcı, lisansındaki alt başlıklarla sınırlı olarak ve Kurum'a bildirimden sonra ithalat yapar."
+    },
+    {
+      "q": "Deniz yoluyla akaryakıt alımında hangi teslim şekli kullanılır?",
+      "a": "Genellikle Incoterms 2020'ye göre FOB, CFR veya CIF. FOB'da navlunu ve sigortayı alıcı, CIF'te satıcı ayarlar."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rusya'da motorin ihracat yasağı 31 Ocak 2027'ye uzatıldı (954 sayılı karara 31.10.2026 tarihli 1436 sayılı değişiklik), Rusça",
+      "url": "https://www.tks.ru/news/nearby/2026/10/31/0003/zapret-na-eksport-diztopliva-iz-rossii-prodlen-do-kontsa-yanvarya-2027-goda/"
+    },
+    {
+      "title": "Petrol Piyasası Kanunu, 5015 sayılı (Resmî Gazete 20.12.2003/25322)",
+      "url": "https://www.lexpera.com.tr/mevzuat/kanunlar/petrol-piyasasi-kanunu-5015"
+    },
+    {
+      "title": "GOST 2517-2012 Petrol ve petrol ürünleri. Numune alma yöntemleri (Rusça)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/15/gost_2517-2012_mezhgosudarstvennyy_standart_neft_i.html"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Türkiye pazarı neleri alıyor", "columns": ["Ürün", "Tipik alıcılar", "Tipik parti"], "rows": [
-      {"label": "Motorin EN 590", "values": ["Dağıtıcılar, rafineriler", "5–30 bin t"]},
-      {"label": "Fuel oil, bunker", "values": ["Bunker firmaları, sanayi", "3–30 bin t"]},
-      {"label": "Nafta", "values": ["Petrokimya", "10–30 bin t"]},
-      {"label": "LPG", "values": ["Gaz dağıtıcıları", "1–5 bin t"]},
-      {"label": "Petrokok", "values": ["Çimento fabrikaları", "5–30 bin t"]}
-    ]},
-    {"type": "route", "title": "Petrol ürünlerinin Türkiye'ye deniz rotası", "mode": "sea", "points": [
-      {"name": "Novorossiysk", "note": "Yükleme, sörveyör"},
-      {"name": "İstanbul Boğazı", "note": "Geçiş, olası bekleme"},
-      {"name": "İzmit / Marmara", "note": "2–3 gün"},
-      {"name": "Aliağa (İzmir)", "note": "Ege Denizi"},
-      {"name": "Mersin", "note": "Akdeniz"}
-    ]},
-    {"type": "steps", "title": "Adım adım ihracat işlemi", "steps": [
-      {"title": "Kontroller", "text": "Karşı taraf, EPDK lisansı, yaptırımlar"},
-      {"title": "Sözleşme", "text": "Incoterms, fiyat formülü, kalite"},
-      {"title": "Ödeme", "text": "Akreditif veya escrow"},
-      {"title": "Yükleme", "text": "Beyanname, sörveyör, konşimento"},
-      {"title": "Türkiye'de teslim", "text": "Gümrük, analiz, tahliye"}
-    ]}
+    {
+      "type": "steps",
+      "title": "Rusya'dan akaryakıt alımından önceki kontroller",
+      "steps": [
+        {
+          "title": "Rus yasakları",
+          "text": "Motorin ve gazoil 31.01.2027'ye kadar kapalı, karar istisnaları hariç"
+        },
+        {
+          "title": "EPDK lisansı",
+          "text": "Rafinerici veya dağıtıcı"
+        },
+        {
+          "title": "Teslim şekli",
+          "text": "Incoterms 2020'ye göre FOB, CFR veya CIF"
+        },
+        {
+          "title": "Gözetim",
+          "text": "Sörveyör, GOST 2517-2012'ye göre numune"
+        },
+        {
+          "title": "Beyanname",
+          "text": "2710 pozisyonu, kalite pasaportu"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "5015 sayılı Kanun'a göre Türkiye'ye akaryakıt getirebilenler",
+      "columns": [
+        "Lisans",
+        "İthalat hakkı",
+        "Şart"
+      ],
+      "rows": [
+        {
+          "label": "Rafinerici",
+          "values": [
+            "Ham petrol ve akaryakıt",
+            "EPDK lisansı"
+          ]
+        },
+        {
+          "label": "Dağıtıcı",
+          "values": [
+            "Lisanstaki akaryakıt türleri",
+            "Kurum'a bildirim"
+          ]
+        },
+        {
+          "label": "İhrakiye teslim şirketi",
+          "values": [
+            "Gemiler için yakıt",
+            "EPDK lisansı"
+          ]
+        }
+      ]
+    }
   ]
 }

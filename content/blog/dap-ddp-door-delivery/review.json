@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "lint ok; 'dap vs ddp' in metaTitle and first sentence. Confirmed this run on ICC library: DAP/DDP A2 'at the disposal of the buyer on the arriving means of transport ready for unloading', B9 unloading costs on buyer, A5 no insurance obligation, CIP A5 insurance at seller's cost, DPU A2 seller unloads, DDP A7 seller does import clearance; ICC Introduction para 22 (DDP may be physically or legally difficult, consider DAP/DPU) and DAT renamed DPU. Clear recommendation (DAP for importer with broker) and typical mistake; payment wording matches platform-facts. Distinct from incoterms-2020-guide and fob-cif-cfr-difference."
     },
     "es": {
       "verdict": "fail",

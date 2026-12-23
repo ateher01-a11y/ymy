@@ -9,7 +9,7 @@
     "Dated Brent basket BFOE",
     "API gravity formula"
   ],
-  "body": "Urals vs Brent comes down first to sulphur: crude is sorted by sulphur and density, and the Neftegaz.ru reference gives the Russian blend about 1.3% sulphur against no more than 0.2–0.4% for the North Sea grade, which it puts at 38–40° API. Neftegaz.ru calls Urals a high-sulphur crude and gives no API figure for it, so the density of a Urals parcel is read from its passport. The second difference is their role: Brent is the world reference for quotes and futures, whereas Urals is Russia's main export blend, valued for tax purposes as a monthly average.\n\n## Crude oil grades by API gravity, sulphur and density\n\nMost of the market describes crude by API gravity. The EIA defines it through specific gravity at 60 °F (15.6 °C) as °API = 141.5 / SG − 131.5, so a higher figure means a lighter oil. By our own calculation with that formula, that 38–40° API corresponds to about 825–835 kg/m³ at 15.6 °C.\n\nThe fullest classification of crude for Russian supplies is the national standard GOST R 51858-2020, approved by Rosstandart order No. 726-st of 1 October 2020 in place of GOST R 51858-2002. It sets four sulphur classes: low-sulphur up to 0.60%, sulphurous over 0.60 to 1.80%, high-sulphur over 1.80 to 3.50% and extra high-sulphur above 3.50%. With about 1.3% sulphur, Urals falls into class 2. The North Sea grade, at 0.2–0.4%, is class 1.\n\nIts second axis is density, measured at 20 °C, which gives five types: extra light up to 830.0 kg/m³, light 830.1–850.0, medium 850.1–870.0, heavy 870.1–895.0 and bituminous above 895.0 kg/m³. Since reference books quote API at 15.6 °C, the type of a specific parcel is read from its passport at 20 °C. For export crude the letter \"e\" (э) is added to the type, and fraction yield and paraffin content are taken into account.\n\n[[fig:1]]\n\n## The North Sea basket behind Dated Brent\n\nThe name has long meant a basket rather than one field. In a March 2017 note the EIA described Dated Brent as assessed from four North Sea streams, Brent, Forties, Oseberg and Ekofisk (BFOE), and reported that Platts planned to add Norwegian Troll from 2018. BFOE loadings in 2016 were 948,000 barrels per day, or about 1.2 million with Troll. That note cannot confirm today's composition, so a contract refers to a named assessment and the agency's methodology.\n\nThe same note says the physical Brent market became the underlying basis for the ICE Brent futures contract. The EIA notes that both are used in many trading and financial contracts and as a basis for comparing crude values worldwide.\n\n## Urals crude and its official monthly value\n\nThe data published for Russia's mineral extraction tax on oil give the average Urals value in US dollars per barrel for each month, sourced from the Ministry of Economic Development. Together with the average dollar rate, it feeds the Kc coefficient and the tax per tonne. The Moscow Exchange lists cash-settled futures on the North Sea benchmark, BR for 10 barrels and BRM for 1 barrel.\n\n## Urals vs Brent: why the two grades are valued differently\n\nThe gap starts at the refinery. The EIA notes that heavy crude needs more costly processing and that refiners find high sulphur undesirable. A US example shows the effect. In November 2021 the EIA linked the widening of the spread between sour US Mars crude and the North Sea benchmark to $4.92 per barrel with higher natural gas prices, because gas is the feedstock for refinery hydrogen. These are US data, not Russian ones.\n\nFor Urals, freight to the buyer and trading conditions come on top of quality. The discount of Urals to Brent therefore cannot be explained by sulphur alone. A typical trader's mistake is to carry one blend's discount over to another without reading the passport, even though two class 2 crudes can belong to different density types.\n\n[[fig:2]]\n\n## What the crude grade means for buyers of oil products\n\nThe crude grade shapes a refinery's product slate, not the quality of finished fuel. Diesel sold under EN 590 or GOST 32511 has to meet that standard whatever crude it came from. We advise comparing offers by the product passport and grade, not by the crude behind them.\n\nWhich products come out of a barrel or a tonne of crude in Russia and the US is covered in the article on [refinery product yields](/blog/refinery-products-yield), and how quotes are assessed is explained in [Platts and Argus benchmarks](/blog/platts-argus-price-benchmarks). Offers with delivery to your city are in the [petroleum products catalog](/catalog?q=petroleum+products), and trading venues are listed on the [commodity exchanges page](/exchanges).",
+  "body": "Urals vs Brent comes down first to sulphur and density. The Argus methodology for Russian crude exports, updated in October 2025, lists typical Urals qualities of 29.91–30.95° API and 1.73–1.75% sulphur depending on the loading port, while the BP assay of Brent Blend gives 38.0° API and 0.42% sulphur. The second difference is their role: Brent is the world reference for quotes and futures, whereas Urals is Russia's main export blend, valued for tax purposes as a monthly average.\n\n## Crude oil grades by API gravity, sulphur and density\n\nMost of the market describes crude by API gravity. The EIA defines it through specific gravity at 60 °F (15.6 °C) as °API = 141.5 / SG − 131.5, so a higher figure means a lighter oil. By our own calculation with that formula, 38.0° API corresponds to about 834 kg/m³ at 15.6 °C, and 29.9–31.0° API to roughly 870–876 kg/m³.\n\nThe fullest classification of crude for Russian supplies is the national standard GOST R 51858-2020, approved by Rosstandart order No. 726-st of 1 October 2020 in place of GOST R 51858-2002. It sets four sulphur classes: low-sulphur up to 0.60%, sulphurous over 0.60 to 1.80%, high-sulphur over 1.80 to 3.50% and extra high-sulphur above 3.50%. With 1.73–1.75% sulphur, Urals falls into class 2, close to its upper limit of 1.80%. Brent Blend, at 0.42%, is class 1.\n\nIts second axis is density, which gives five types, and Table 2 states each limit at both 20 °C and 15 °C: extra light up to 830.0 kg/m³ (833.7 at 15 °C), light up to 850.0 (853.6), medium up to 870.0 (873.5), heavy up to 895.0 (898.4) and bituminous above that. Urals at roughly 870–876 kg/m³ sits on the border between medium and heavy, so the type of a specific parcel is read from its passport, checking which of the two temperatures the passport uses. For export crude the letter \"e\" (э) is added to the type, and fraction yield and paraffin content are taken into account.\n\n[[fig:1]]\n\n## The North Sea basket behind Dated Brent\n\nThe name has long meant a basket rather than one field. In a March 2017 note the EIA described Dated Brent as assessed from four North Sea streams, Brent, Forties, Oseberg and Ekofisk (BFOE), and reported that Platts planned to add Norwegian Troll from 2018. BFOE loadings in 2016 were 948,000 barrels per day, or about 1.2 million with Troll. That note cannot confirm today's composition, so a contract refers to a named assessment and the agency's methodology.\n\nThe same note says the physical Brent market became the underlying basis for the ICE Brent futures contract. The EIA notes that both are used in many trading and financial contracts and as a basis for comparing crude values worldwide.\n\n## Urals crude and its official monthly value\n\nThe data published for Russia's mineral extraction tax on oil give the average Urals value in US dollars per barrel for each month, sourced from the Ministry of Economic Development. Together with the average dollar rate, it feeds the Kc coefficient and the tax per tonne. The Moscow Exchange lists cash-settled futures on the North Sea benchmark, BR for 10 barrels and BRM for 1 barrel.\n\n## Urals vs Brent: why the two grades are valued differently\n\nThe gap starts at the refinery. The EIA notes that heavy crude needs more costly processing and that refiners find high sulphur undesirable. A US example shows the effect. In November 2021 sour US Mars crude averaged $4.92 per barrel below Brent, and the EIA gave two reasons for the wider spread: OPEC had raised output and exports, especially of sour grades, while supply from mostly sweet producers stayed roughly flat, and higher natural gas prices made the hydrogen that refiners use to treat sour crude more expensive. These are US data, not Russian ones.\n\nFor Urals, freight to the buyer and trading conditions come on top of quality. The discount of Urals to Brent therefore cannot be explained by sulphur alone. A typical trader's mistake is to carry one blend's discount over to another without reading the passport, even though two class 2 crudes can belong to different density types.\n\n[[fig:2]]\n\n## What the crude grade means for buyers of oil products\n\nThe crude grade shapes a refinery's product slate, not the quality of finished fuel. Diesel sold under EN 590 or GOST 32511 has to meet that standard whatever crude it came from. We advise comparing offers by the product passport and grade, not by the crude behind them.\n\nWhich products come out of a barrel or a tonne of crude in Russia and the US is covered in the article on [refinery product yields](/blog/refinery-products-yield), and how quotes are assessed is explained in [Platts and Argus benchmarks](/blog/platts-argus-price-benchmarks). Offers with delivery to your city are in the [petroleum products catalog](/catalog?q=petroleum+products), and trading venues are listed on the [commodity exchanges page](/exchanges).",
   "faq": [
     {
       "q": "What is Dated Brent?",
@@ -21,7 +21,7 @@
     },
     {
       "q": "Is Urals a sour crude?",
-      "a": "Neftegaz.ru describes it as high-sulphur, at about 1.3% sulphur, which is class 2, sulphurous, under GOST R 51858-2020 (over 0.60 to 1.80%). Brent with 0.2–0.4% is class 1, low-sulphur."
+      "a": "Yes. Argus gives typical Urals sulphur of 1.73–1.75% (third-quarter 2025 qualities), which is class 2, sulphurous, under GOST R 51858-2020 (over 0.60 to 1.80%). Brent Blend at 0.42% in the BP assay is class 1, low-sulphur."
     },
     {
       "q": "How is API gravity calculated?",
@@ -41,15 +41,15 @@
         {
           "label": "Sulphur, % mass",
           "values": [
-            "0.2–0.4",
-            "about 1.3"
+            "0.42",
+            "1.73–1.75"
           ]
         },
         {
-          "label": "Density",
+          "label": "API gravity, °",
           "values": [
-            "38–40° API",
-            "from the passport"
+            "38.0",
+            "29.91–30.95"
           ]
         },
         {
@@ -121,6 +121,14 @@
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=30292"
     },
     {
+      "title": "Argus Russian Crude Exports methodology (October 2025): typical Urals API and sulphur",
+      "url": "https://www.argusmedia.com/-/media/Files/methodology/argus-russian-crude-exports.ashx"
+    },
+    {
+      "title": "BP crude assays: Brent Blend (API 38.0, sulphur 0.42 wt%)",
+      "url": "https://www.bp.com/en/global/bp-trading-and-shipping/documents-and-downloads/technical-downloads/crudes-assays.html"
+    },
+    {
       "title": "GOST R 51858-2020 Crude oil. General specifications",
       "url": "https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/11/gost_r_51858-2020_natsionalnyy_standart_rossiyskoy.html"
     },
@@ -135,10 +143,6 @@
     {
       "title": "EIA Today in Energy: crude oil price spreads, Mars and Brent (03.12.2021)",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=50537"
-    },
-    {
-      "title": "Neftegaz.ru: Urals crude (technical library)",
-      "url": "https://neftegaz.ru/tech-library/energoresursy-toplivo/147984-urals/"
     },
     {
       "title": "Moscow Exchange: Brent crude futures BR and BRM",
