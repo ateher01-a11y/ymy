@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 60.5,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Confirmed this run on kebs.org: PVoC since 29.09.2005, Legal Notice 78 of 15.07.2005, Cap 496, KEBS/KRA notice extending CoC to all imports shipped from 01.12.2015, zone 6 (Russia, former USSR) served only by SGS. On son.gov.ng: PC issued to exporter and used for CBN Form M, SC issued to importer for PAAR at any Nigerian port, verification by IAFs in the exporting country, FIRS TIN required. Fix: 'Агентов PVoC у KEBS шесть' and FAQ 3 'шесть агентов': the page lists six companies but its zone table also names ASTC and TUV Rheinland, so drop the count or say 'в перечне KEBS шесть компаний'. 'проводят оценку … от имени SON' (body) and 'работают от имени SON' (FAQ 3) are not on the SON page: write 'аккредитованные SON независимые компании (IAF), которые проверяют продукцию в стране экспорта'. Merge 'Документов в схеме два.' into the next sentence (SON also names PC1/PC2/PC3 variants, so say 'два вида сертификатов: PC и SC')."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

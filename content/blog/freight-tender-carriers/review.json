@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.0,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Confirmed this run on alta.ru: Устав ст.8 ч.1 (ЭТрН, paper cases set by the transport ministry, 140-ФЗ, content changed from 01.09.2026), ч.5 (electronic order and application, 140-ФЗ), ст.11 ч.2 (driver's licence or ID and waybill) and ч.5 (marks in the consignment note and accompanying statement); ГК ст.437 п.1 on zakonrf. glavkniga.ru (140-ФЗ art.5) did not open; the date is confirmed by alta instead, so replace that source with the alta page note or another open text. Fix WRITING §6 (no legal promises): 'В споре о простое решает время прибытия машины, и отметка в накладной по Уставу закрывает этот вопрос без переписки' is categorical; write that the marks under ст.11 ч.5 give both sides one agreed record of arrival and departure times. Note that ст.11 ч.2 is now in the 39-ФЗ edition of 06.03.2022 (it also covers the electronic waybill); if an edition is named, name that one. Water 63.0 is on the limit; trim filler while fixing."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

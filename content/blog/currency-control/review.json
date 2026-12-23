@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.7,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Confirmed this run on consultant.ru: 181-И ред. 31.03.2026 with 6819-У and 7333-У; ch.5 thresholds 3 and 10 mln rub at the contract date, 5.7.1, 5.7.2 (15 working days), declaration date, 5.5/5.8 next working day; ch.8 p.8.2.1, 8.2.2, 8.8 (SPD only for import against prepayment, declaration data without the declaration, may be omitted without repatriation requirement), 8.9, 8.1.1 ref. to TK art.105 p.6; 173-ФЗ art.19 p.1 (1), (2). Not confirmed: 'Покупка и продажа иностранной валюты в России возможны только через уполномоченные банки и ВЭБ.РФ (часть 1 статьи 11)': the alta.ru page did not open this run; open art.11 (e.g. consultant) and keep it only if the wording matches. 'Без требования о репатриации по поставке СПД не представляют': p.8.8 says the resident 'вправе не представлять', so write that. Add 7333-У to sources (the text cites it). Style: 'Срок: 15 рабочих дней после месяца выпуска; …' and 'Рекомендация: … после каждой отгрузки: расхождение дат видно в ней сразу' are clipped, two colons in one sentence; rewrite as full sentences."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

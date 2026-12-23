@@ -1,13 +1,13 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 63.0,
-    "classicNausea": 3.46
+    "water": 62.7,
+    "classicNausea": 4.12
   },
   "langs": {
     "ru": {
-      "verdict": "fail",
-      "notes": "All facts were confirmed this run: KTM 142-149 on sudact, Hague-Visby Art. III(3), (4), (6) one-year time bar and (7) on legislation.gov.uk. The text still fails WRITING §5 (full connected sentences): much of it is clipped and telegraphic, with verbs and conjunctions dropped. Rewrite these as full sentences: 'в международной практике Гаагско-Висбийские правила'; 'Оформленный после приёма груза документ подтверждает приём, условия морской перевозки, право получить груз'; 'Правило III(3)... требует марки, число мест, количество или вес со слов отправителя, видимое состояние груза'; 'ордерный приказу отправителя или получателя'. Merge the short stand-alone sentences 'Такой прописывают в контракте.', 'Именной удобен известному получателю без перепродажи.' and 'Претензию по количеству готовят сразу.' into the neighbouring reasoning. Soften the categorical 'Нефтепродуктам и металлу на воде нужен ордерный вариант' to 'обычно удобен ордерный', with the reason."
+      "verdict": "pass",
+      "notes": "Confirmed this run: KTM 142, 143, 144 (11 items, p.2 on-board), 145, 146, 147, 148, 149 on sudact; Hague-Visby III(3), (4), (6) one-year bar, (7) on legislation.gov.uk. Prose rewritten into full sentences; categorical claim softened to 'обычно удобен ордерный'; unsourced claim about banks rejecting claused B/L removed. Lint ok, water 62.7."
     },
     "en": {
       "verdict": "fail",
