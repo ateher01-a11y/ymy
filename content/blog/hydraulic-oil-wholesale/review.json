@@ -1,13 +1,13 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 63.1,
-    "classicNausea": 4.12
+    "water": 63.3,
+    "classicNausea": 4.36
   },
   "langs": {
     "ru": {
       "verdict": "fail",
-      "notes": "Lint ok, Advego water 63.1 (above the 60 target) / nausea 4.12. Confirmed: ISO 6743-4:2015 sample (HL/HM/HV/HG definitions, HV for construction and marine equipment, ISO 15380 HETG/HEPG/HEES/HEPR, ISO 12922 HFAE >95% water, HFC >35% water); GOST 17479.3-85 (scope, МГ-15-В, groups А/Б/В at 15/25 MPa and 80/90 °C, classes 5–150); GOST 17479.4-87 (Г, С, И-Г-С-46); the DIN 51524-3:2017-06 card. Not confirmed in the opened sources: (1) «Приложение 2 сопоставляет группы с ISO 6743-4 редакции 1982 года: А соответствует HH, Б соответствует HL, В соответствует HM, а масло группы В с загущающей присадкой соответствует HV». The meganorm page shows only the title of annex 2, not the table. The same mapping appears in figure 1 and in FAQ 2. (2) «стандарт сопоставляет Г-С с категорией HM»: the GOST 17479.4 annex 2 table is not in the source text. (3) The DIN 51524-2:2017-06 card link (din.de) returns an empty page. Use a link that opens, e.g. the dinmedia card. Give a source where the annex tables can be read, or remove the mappings. Judgement: the article targets «HLP или HVLP» but admits twice in the text (intro and first H2: «Открытого текста требований DIN 51524 мы не нашли») that it cannot say what separates them. That is editorial meta-talk, not a practitioner's voice, and it weakens the article's own use. State the difference in terms the sources support (HLP ≈ anti-wear mineral oil, HVLP = HLP with improved viscosity-temperature behaviour, like HM/HV) with a source, and remove the «мы не нашли» sentences."
+      "notes": "Все числа сверены и подтверждены: ГОСТ 17479.3-85 (область, группы А/Б/В с 15/25 МПа и 80/90 °C, 10 классов 5–150, 46 = 41,40–50,60 и 32 = 28,80–35,20 мм²/с, ИСО 3448-75, ГОСТ 981/9490, 1 раз в 2 года, приложение 2: HH/HL/HM/HV), ГОСТ 17479.4-87 (И-Г-С-46, И-ГН-Е-68, классы 2–1500, 46 = 41–51, таблица 6 Г-А/Г-В/Г-С = HH/HL/HM), ISO 6743-4:2015 (HM, HV для строительной и судовой техники, ISO 15380 HETG/HEPG/HEES/HEPR, ISO 12922 HFAE > 95%, HFC > 35% воды). Провал из-за одного неподтверждённого вывода и дыры в выборе: (1) «Для машин без тёплого бокса это и есть ответ на вопрос о зиме: категорию HV в отечественной системе даёт группа В с загущающей присадкой». Ни ГОСТ 17479.3-85, ни ISO 6743-4 не связывают HV с зимней эксплуатацией (ISO называет только строительную и судовую технику), а «вопрос о зиме» в статье до этого не ставился. Для мобильной техники зимний выбор определяют низкотемпературные свойства (температура застывания, вязкость при низкой температуре, класс вязкости по инструкции для зимы), о них в статье ни слова. Убрать фразу или переписать на подтверждённое (HV = HM с улучшенной вязкостно-температурной характеристикой, применение по инструкции изготовителя) и добавить в шаги выбора проверку низкотемпературных показателей по паспорту и инструкции, без чисел, которых нет в sources. (2) Пара «У группы Б нет противоизносных присадок. Насос высокого давления без них изнашивается быстрее.» читается рублено; связать в одно предложение с причиной. Lint ru чистый, Адвего: вода 63,3% (выше цели 60%, в пределах 65%), тошнота 4,36 (близко к 4,5: «группа» 19 раз)."
     },
     "en": {
       "verdict": "fail",
@@ -17,11 +17,11 @@
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
-    "fr": {
+    "es": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
-    "es": {
+    "fr": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
