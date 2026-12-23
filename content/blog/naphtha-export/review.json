@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 59.4,
+    "classicNausea": 2.65
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint ok, Advego water 59.4 / nausea 2.65. I checked the EEC group 27 PDF and Alta. Note 4 to the subheadings (90 vol.% to 210 °C, ISO 3405 = ASTM D86), additional note 5 (the specific processes) and the motor gasoline range 2710 12 411–590 are confirmed. Factual errors in the codes: (1) the intro says «а десятизначный код внутри неё выбирают по назначению», and the FAQ says «десятизначный код зависит от назначения: 2710 12 110 … или 2710 12 150». In the tariff 2710 12 110 and 2710 12 150 are 9-digit subheadings. The 10th digit (…1 / …9) separates the pentane-hexane fraction (C5 ≥35 wt.%, C6 ≥55 wt.%) from «прочие», so it depends on composition, not on use. Rewrite both places and the facts figure. (2) The text and figure 1 present 110 and 150 as the only two codes for naphtha. The tariff also has «для прочих целей» (2710 12 210–2710 12 900, e.g. 2710 12 900 «прочие лёгкие дистилляты»), which applies when the buyer's use is neither a specific process nor a chemical transformation. Say this and explain what happens when the use cannot be confirmed. (3) The sentence «На российских заводах её выпускают как бензин прямогонный, а продукт из конденсата чаще идёт как бензин газовый стабильный, со своими требованиями к качеству» is not in the sources: add a source or say it more generally."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

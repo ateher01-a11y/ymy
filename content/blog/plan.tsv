@@ -13,20 +13,20 @@ bunkering-st-petersburg-port	oil	бункеровка судов в порту �
 road-bitumen-wholesale	oil	битум дорожный оптом	road bitumen wholesale	приёмка дорожного битума на АБЗ	ru
 bitumen-grades-bnd-pmb	oil	марки битума БНД и ПБВ	bitumen grades BND PMB	чем отличаются марки битума БНД и ПБВ	ru
 lpg-propane-butane-wholesale	oil	СУГ пропан-бутан оптом	LPG propane butane wholesale	чем отличаются марки СУГ	ru
-naphtha-export	oil	нафта прямогонный бензин экспорт	naphtha straight-run gasoline export	характеристики нафты для экспорта	ru en
+naphtha-export	oil	нафта прямогонный бензин экспорт	naphtha straight-run gasoline export	код тн вэд нафты и экспортный контракт	ru en
 vacuum-gasoil-vgo	oil	вакуумный газойль VGO	vacuum gas oil VGO trade	где применяется вакуумный газойль	ru en
-base-oils-sn-150-500	oil	базовые масла SN 150 SN 500 оптом	base oils SN150 SN500 bulk	базовые масла SN 150 и SN 500 характеристики	ru en
+base-oils-sn-150-500	oil	базовые масла SN 150 SN 500 оптом	base oils SN150 SN500 bulk	характеристики базовых масел SN 150 и SN 500	ru en
 industrial-lubricants-bulk	oil	индустриальные масла оптом	industrial lubricants in bulk	как подобрать индустриальное масло по классу вязкости	ru
 motor-oil-wholesale-fleet	oil	моторное масло оптом для автопарка	wholesale motor oil for fleets	как выбрать моторное масло для автопарка	ru
 hydraulic-oil-wholesale	oil	гидравлическое масло оптом	hydraulic oil wholesale	как выбрать гидравлическое масло HLP или HVLP	ru
 transformer-oil	oil	трансформаторное масло оптом	transformer oil bulk supply	требования к трансформаторному маслу ГК и ТКп	ru
-greases-lithium-wholesale	oil	пластичные смазки оптом	lithium greases wholesale	литиевые пластичные смазки классы NLGI	ru
-petroleum-coke-petcoke	oil	нефтяной кокс оптом	petroleum coke petcoke trade	нефтяной кокс виды и показатели качества	ru en
-granulated-sulfur-trade	oil	сера гранулированная оптом	granulated sulphur trade	гранулированная сера характеристики и перевозка	ru en
-paraffin-wax-wholesale	oil	парафин оптом	paraffin wax wholesale	марки парафина и где применяются	ru
-heating-oil-furnace-fuel	oil	печное топливо оптом	furnace heating oil wholesale	печное топливо для котельной что выбрать	ru
-kerosene-technical	oil	керосин технический оптом	technical kerosene bulk	технический керосин применение и требования	ru
-gas-condensate-stable	oil	стабильный газовый конденсат	stable gas condensate trade	стабильный газовый конденсат характеристики	ru en
+greases-lithium-wholesale	oil	пластичные смазки оптом	lithium greases wholesale	классы NLGI литиевых смазок	ru
+petroleum-coke-petcoke	oil	нефтяной кокс оптом	petroleum coke petcoke trade	виды и показатели качества нефтяного кокса	ru en
+granulated-sulfur-trade	oil	сера гранулированная оптом	granulated sulphur trade	характеристики и перевозка гранулированной серы	ru en
+paraffin-wax-wholesale	oil	парафин оптом	paraffin wax wholesale	марки парафина и их применение	ru
+heating-oil-furnace-fuel	oil	печное топливо оптом	furnace heating oil wholesale	какое печное топливо выбрать для котельной	ru
+kerosene-technical	oil	керосин технический оптом	technical kerosene bulk	применение и требования к техническому керосину	ru
+gas-condensate-stable	oil	стабильный газовый конденсат	stable gas condensate trade	характеристики стабильного газового конденсата	ru en
 fuel-additives-depressant	oil	депрессорные присадки к дизелю	diesel cold flow additives	как работают депрессорные присадки к дизелю	ru
 oil-depot-how-it-works	oil	как работает нефтебаза	how an oil depot works	как работает нефтебаза	ru
 rail-tank-car-loading	oil	налив нефтепродуктов в ж/д цистерны	rail tank car loading petroleum	как наливают нефтепродукты в ж/д цистерны	ru
