@@ -14,8 +14,9 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Lint clean; GOST 127.1-93 table, dates, transport and 200 mm note, UK P&I hold prep (60 kg/200 l, 30-40 days, 10 C doubling, 1989 CCG), Moeve sheet, Siarkopol SP 242/Group C/CN 25030090 and tks 2503 subheadings confirmed. Note: 'sulfur prills' demand is partly garden; article serves the trade intent, acceptable.",
+      "checkedAt": "2026-12-23"
     },
     "es": {
       "verdict": "fail",

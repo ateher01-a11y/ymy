@@ -9,11 +9,11 @@
     "incoterms 2020 groups E F C D",
     "how to write incoterms in a contract"
   ],
-  "body": "Incoterms 2020 explained in one line: eleven rules of the International Chamber of Commerce (ICC), each a three-letter code, that settle where the seller delivers, when the risk of loss or damage passes to the buyer, and who pays for carriage, insurance and customs clearance. The edition has applied since 1 January 2020. It governs a sale only when the contract refers to it.\n\n## What the 2020 Incoterms rules cover and what they leave out\n\nA rule allocates delivery, risk, carriage, insurance, export and import clearance and the related charges between seller and buyer. Everything else stays with the contract. In its introduction to the 2020 edition, ICC lists what the rules do not deal with: whether there is a contract of sale at all, the specification of the goods, the time, place and method of payment, the remedies for breach and delay, the transfer of title, sanctions, duties, import and export bans, force majeure and the choice of court or arbitration.\n\nHence a frequent drafting error. The parties write FOB and assume the question of title is settled. Title, payment and governing law belong in separate clauses, and the delivery rule only sits alongside them.\n\n## The eleven rules by mode of transport\n\nSeven rules work for any mode of transport, including multimodal carriage: EXW, FCA, CPT, CIP, DAP, DPU and DDP. Four work only for sea and inland waterway transport: FAS, FOB, CFR and CIF. By first letter the codes fall into four groups, and from E to D the seller takes on more obligations.\n\n[[fig:1]]\n\n- E (EXW): the seller makes the goods available at its own premises, and the buyer does everything else, export clearance included. ICC sees EXW as suited mainly to domestic trade.\n- F (FCA, FAS, FOB): the seller hands the goods to the buyer's carrier or puts them on the vessel and clears them for export, while the buyer pays the main carriage.\n- C (CPT, CIP, CFR, CIF): the seller pays the main carriage, but the risk passes to the buyer already at the place of shipment.\n- D (DAP, DPU, DDP): the seller bears the risk up to the destination, and under DDP it also clears the goods for import.\n\n## Writing the rule into a sales contract\n\nICC advises naming the place as precisely as possible and stating the edition, for example CIF Shanghai Incoterms 2020. Without the year a judge or arbitrator cannot be sure which edition applies, because the 2010 and earlier editions were not cancelled and parties may still choose them. Instead of FCA Moscow, give the address of the warehouse or terminal. Instead of CIF Turkey, name the port.\n\nWe recommend a separate clause on who loads, who unloads and who pays terminal handling and container charges. The 2024 ICC checklist names these items as a common source of disputes, since the general text of a rule does not break them down.\n\n## Changes from the 2010 edition in Incoterms 2020\n\n- DAT became DPU (Delivered at Place Unloaded): the seller delivers at the destination with the goods already unloaded.\n- Under CIF the minimum insurance stays at Institute Cargo Clauses (C), while under CIP the seller now insures on Clauses (A).\n- FCA gained an option for the seller to obtain an on-board bill of lading after loading, which matters when a letter of credit asks for an on-board transport document.\n- Under FCA, DAP, DPU and DDP the parties may carry the goods with their own transport, without a carriage contract with a third party.\n- Security requirements in transport and clearance are written into articles A4 and A7, and all charges under each rule are collected in articles A9 and B9.\n\n[[fig:2]]\n\n## Choosing a rule for containers, bulk cargo and door delivery\n\nFor container and multimodal shipments ICC recommends FCA, CPT or CIP and keeps FOB for bulk and general cargo loaded directly on board. The three common sea rules are compared in the article on [FOB vs CIF vs CFR](/blog/fob-cif-cfr-difference). When the seller carries the goods to the buyer's warehouse, the choice is between DAP, DPU and DDP, and ICC warns that a DDP seller often cannot clear the goods through import customs in the buyer's country by itself. That choice is covered in the article on [DAP vs DDP](/blog/dap-ddp-door-delivery).\n\nEach rule is broken down in the [Incoterms reference](/incoterms), and supplier offers with their delivery terms are listed in the [catalog](/catalog?q=equipment+import). The [delivered price calculator](/tools) estimates what the chosen rule means for delivery to your city, and payment goes by bank transfer under the contract with the supplier.",
+  "body": "Incoterms 2020 explained in one line: eleven rules of the International Chamber of Commerce (ICC), each a three-letter code, that settle where the seller delivers, when the risk of loss or damage passes to the buyer, and who pays for carriage, insurance and customs clearance. The edition has applied since 1 January 2020. It governs a sale only when the contract refers to it.\n\n## What the 2020 Incoterms rules cover and what they leave out\n\nA rule allocates delivery, risk, carriage, insurance, export and import clearance and the related charges between seller and buyer. Everything else stays with the contract. In its introduction to the 2020 edition, ICC lists what the rules do not deal with: whether there is a contract of sale at all, the specification of the goods, the time, place and method of payment, the remedies for breach and delay, the transfer of title, sanctions, duties, import and export bans, force majeure and the choice of court or arbitration.\n\nHence a frequent drafting error. The parties write FOB and assume the question of title is settled. Title, payment and governing law belong in separate clauses, and the delivery rule only sits alongside them.\n\n## The eleven rules by mode of transport\n\nSeven rules work for any mode of transport, including multimodal carriage: EXW, FCA, CPT, CIP, DAP, DPU and DDP. Four work only for sea and inland waterway transport: FAS, FOB, CFR and CIF. By first letter the codes fall into four groups, and from E to D the seller takes on more obligations.\n\n[[fig:1]]\n\n- E (EXW): the seller makes the goods available at its own premises, and the buyer does everything else, export clearance included. ICC sees EXW as suited mainly to domestic trade.\n- F (FCA, FAS, FOB): the seller hands the goods to the buyer's carrier or puts them on the vessel and clears them for export, while the buyer pays the main carriage.\n- C (CPT, CIP, CFR, CIF): the seller pays the main carriage, but the risk passes to the buyer already at the place of shipment.\n- D (DAP, DPU, DDP): the seller bears the risk up to the destination, and under DDP it also clears the goods for import.\n\n## Writing the rule into a sales contract\n\nICC advises naming the place as precisely as possible and stating the edition, for example CIF Shanghai Incoterms 2020. Stating the year leaves no doubt about which edition of the rules the parties chose, which matters when a judge or arbitrator later reads the contract. Instead of FCA Moscow, give the address of the warehouse or terminal. Instead of CIF Turkey, name the port.\n\nWe recommend a separate clause on who loads, who unloads and who pays terminal handling and container charges. The 2024 ICC checklist names these items as a common source of disputes, since the general text of a rule does not break them down.\n\n## Changes from the 2010 edition in Incoterms 2020\n\n- DAT became DPU (Delivered at Place Unloaded): the seller delivers at the destination with the goods already unloaded.\n- Under CIF the minimum insurance stays at Institute Cargo Clauses (C), while under CIP the seller now insures on Clauses (A).\n- FCA gained an option for the seller to obtain an on-board bill of lading after loading, which matters when a letter of credit asks for an on-board transport document.\n- Under FCA, DAP, DPU and DDP the parties may carry the goods with their own transport, without a carriage contract with a third party.\n- Security requirements in transport and clearance are written into articles A4 and A7, and all charges under each rule are collected in articles A9 and B9.\n\n[[fig:2]]\n\n## Choosing a rule for containers, bulk cargo and door delivery\n\nFor container and multimodal shipments ICC recommends FCA, CPT or CIP and keeps FOB for bulk and general cargo loaded directly on board. The three common sea rules are compared in the article on [FOB vs CIF vs CFR](/blog/fob-cif-cfr-difference). When the seller carries the goods to the buyer's warehouse, the choice is between DAP, DPU and DDP, and ICC warns that a DDP seller often cannot clear the goods through import customs in the buyer's country by itself. That choice is covered in the article on [DAP vs DDP](/blog/dap-ddp-door-delivery).\n\nEach rule is broken down in the [Incoterms reference](/incoterms), and supplier offers with their delivery terms are listed in the [catalog](/catalog?q=equipment+import). The [delivered price calculator](/tools) estimates what the chosen rule means for delivery to your city, and payment goes by bank transfer under the contract with the supplier.",
   "faq": [
     {
-      "q": "Can Incoterms 2010 still be used?",
-      "a": "Yes. The 2020 edition did not cancel the earlier ones and parties may choose any of them, which is why the contract always states the year next to the rule and the place."
+      "q": "Why write the year next to the Incoterms rule?",
+      "a": "ICC advises stating the edition, for example CIF Shanghai Incoterms 2020, so that the contract leaves no doubt about which version of the rules the parties chose."
     },
     {
       "q": "Do Incoterms decide when ownership passes?",
@@ -38,22 +38,67 @@
     {
       "type": "compare",
       "title": "Groups of Incoterms 2020 rules",
-      "columns": ["Group", "Rules", "Main carriage paid by", "Risk passes"],
+      "columns": [
+        "Group",
+        "Rules",
+        "Main carriage paid by",
+        "Risk passes"
+      ],
       "rows": [
-        { "label": "E", "values": ["EXW", "Buyer", "At the seller's premises"] },
-        { "label": "F", "values": ["FCA, FAS, FOB", "Buyer", "On handover to carrier or on board"] },
-        { "label": "C", "values": ["CPT, CIP, CFR, CIF", "Seller", "At the place of shipment"] },
-        { "label": "D", "values": ["DAP, DPU, DDP", "Seller", "At the destination"] }
+        {
+          "label": "E",
+          "values": [
+            "EXW",
+            "Buyer",
+            "At the seller's premises"
+          ]
+        },
+        {
+          "label": "F",
+          "values": [
+            "FCA, FAS, FOB",
+            "Buyer",
+            "On handover to carrier or on board"
+          ]
+        },
+        {
+          "label": "C",
+          "values": [
+            "CPT, CIP, CFR, CIF",
+            "Seller",
+            "At the place of shipment"
+          ]
+        },
+        {
+          "label": "D",
+          "values": [
+            "DAP, DPU, DDP",
+            "Seller",
+            "At the destination"
+          ]
+        }
       ]
     },
     {
       "type": "facts",
       "title": "Incoterms 2020 in figures",
       "items": [
-        { "value": "11", "label": "Rules in total" },
-        { "value": "7", "label": "For any mode of transport" },
-        { "value": "4", "label": "Sea and inland waterway only" },
-        { "value": "01.01.2020", "label": "In force from" }
+        {
+          "value": "11",
+          "label": "Rules in total"
+        },
+        {
+          "value": "7",
+          "label": "For any mode of transport"
+        },
+        {
+          "value": "4",
+          "label": "Sea and inland waterway only"
+        },
+        {
+          "value": "01.01.2020",
+          "label": "In force from"
+        }
       ]
     }
   ]

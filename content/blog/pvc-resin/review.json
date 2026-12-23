@@ -18,7 +18,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "'Residual vinyl chloride is limited for every grade to no more than 10 ppm, and for premium-class 5868-PZh to no more than 5 ppm' is not in the cited GOST 14332-78 text (Table 2 has no vinyl chloride row); only GOST 14039-78 (emulsion) sets 10 ppm. Re-source or limit the sentence to emulsion grades. Codes, K-values, uses, 4 t lot, 1 year, paste viscosity, NaOH and ISO 1628-2 (cyclohexanone, 5 g/L, comparability) confirmed."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

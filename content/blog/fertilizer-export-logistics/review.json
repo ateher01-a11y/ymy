@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Lint ok; main query in metaTitle. Confirmed: GOST 2-2013 (all modes except air, grade B in gondolas in soft containers, hoppers for A and B, 50 C before packing, closed-deck vessels or covered deck stacks, GOST 14192 handling marks, 5.1/5113/UN 1942/card 509, GOST 19433 label, OVER PACK), GOST 4568-95 (self-discharging wagons, 2 rows x 2 tiers, 6 months, MK-L/MKO-S/MKR-1.0 S and MKR-1.0 M Apr-Oct for mixed rail-water, river-only bulk in closed holds) and IRClass 076/2018 (Group B/C, INTERCARGO, precautionary Group B, intrinsically safe lamps per the DoC, CO2 ineffective, water and ventilation, no hot work, no bunkering, test results). Fix the language: (1) 'Winter changes the packing. It is checked when potash goes by combined rail and water transport' is broken; write 'For mixed rail and water carriage GOST 4568-95 requires ...'. (2) 'which tells that all packages inside are marked' is a calque ('which shows that'). (3) The staccato fillers 'Potash has its own rules.', 'Decide this early.' and 'Heating needs its own plan.' should be merged into full sentences."
     },
     "de": {
       "verdict": "fail",

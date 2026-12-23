@@ -19,7 +19,8 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "notes": "Lint clean; IATA note, Exolum DEF STAN Issue 16 limits and GOST 10227-86 TS-1 figures confirmed. Fix: 'Amendment No. 4' is attributed to the -50 C/I1-II1 note and to the -20 C viscosity row, but neither the dnaop nor the meganorm text ties these to Amendment 4; remove the amendment number or cite the amendment text. The AOPA-based claim (Jet A seldom outside US/Canada) was not re-opened.",
+      "checkedAt": "2026-12-23"
     },
     "es": {
       "verdict": "fail",

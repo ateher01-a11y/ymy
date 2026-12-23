@@ -11,7 +11,7 @@
   },
   "en": {
    "verdict": "fail",
-   "notes": "old draft, not rewritten yet"
+   "notes": "Main query 'institute cargo clauses' (openseo-en-keywords.tsv) is not in metaTitle ('Marine cargo insurance: ICC (A), (B), (C)...'): put 'Institute Cargo Clauses' near the start. Cannibalisation: the text targets 'marine cargo insurance' (3 exact uses, H2 'Who arranges marine cargo insurance...', 'Claims under a marine cargo insurance policy', keywords[0]), which is the main query of oil-products-insurance-cargo; rebuild H2/keywords/intro around 'institute cargo clauses' / 'ICC A B C difference' and drop the exact 'marine cargo insurance' phrase. Facts not re-checked in this run because of the SEO failure; re-verify Clauses 1, 4-8, 16 against the EFU PDFs after the rewrite."
   },
   "de": {
    "verdict": "fail",

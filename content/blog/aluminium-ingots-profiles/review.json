@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Facts confirmed in GOST 11070-2019, GOST 4784-2019 (amendments 123-st/601-st, AD31/33/35 table, Annex B, AD31 note) and LME aluminium PDF. Main query in metaTitle."
     },
     "es": {
       "verdict": "fail",

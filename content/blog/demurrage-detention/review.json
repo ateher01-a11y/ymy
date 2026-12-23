@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Lint ok. DHL page confirms when demurrage/detention/storage start and end on import and export and that some warehouses give no free time; KTM Art. 130, 131, 132, 160 confirmed on sudact. Fix: (1) Maersk sentence (free days, last free date, pick-up/return locations) could not be confirmed, the FAQ page serves no such text without login; cite a page that shows it or drop the detail. (2) Unsourced: 'as in most charter parties' (intro) and 'Delivering a box before the terminal opens its receiving window ... makes the bill grow'; remove or source. (3) The import section says 'the terminal charge' and never names demurrage; use one term, 'demurrage', in that section. (4) 'So the invoice, packing list and bill of lading data reach the broker before the ship leaves' reads as a fact; write it as advice."
     },
     "de": {
       "verdict": "fail",

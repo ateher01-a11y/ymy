@@ -18,8 +18,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "verdict": "pass",
+      "notes": "Confirmed in GOST R 53636-2009 (kraft definition and synonym note, semi-chemical 65-75%, NSSC 65-90% for corrugated, brightness <=65/66-71/>=72/>=88, theoretical dryness 88-90%) and FAO definitions (dissolving alpha >=90%, newsprint >=65% mechanical, 40-57 g/m2, air-dry 10% moisture, semi-chemical fluting). One-sentence paragraphs at the 20% cap."
     },
     "es": {
       "verdict": "fail",

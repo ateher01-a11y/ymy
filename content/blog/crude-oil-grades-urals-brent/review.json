@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "notes": "H1 'How Urals and Brent differ among the main types of crude oil' is keyword-stuffed and unnatural, and the broad query 'types of crude oil' is not answered (no overview of types); either retarget to 'urals vs brent'/'urals crude' or add a real types section and a natural H1. Myfin figures (1.2-1.4% S, 31-32° API) not confirmed this run. EIA, GOST R 51858-2020, Neftegaz confirmed."
     },
     "de": {
       "verdict": "fail",

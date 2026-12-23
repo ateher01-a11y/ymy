@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "ASTM D1765 source (iTeh sample PDF) returns 404, so the N/S letter, surface-area groups and N330/N234/N550 target values (iodine 82/120/43, oil absorption 102/125/121) are unconfirmed; give a reachable source or remove. GOST 7885-86 with Amendment 4 (grades, iodine and DBP limits, pH, 10 m2/g, powder DBP 120/93, ash 0.20%, 60 t lot, 2%/5 bags, 0.5 kg, 12 months, >250 C, 48 h) confirmed."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

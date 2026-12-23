@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "notes": "Fix: 'anthracite A is not used in spreader-stoker furnaces' is wrong; GOST 25543-2013 s.2.2 says flare-layer (факельно-слоевые) furnaces. Also HS code 2701 12 100 0 (alta.ru) could not be opened this run: re-verify. Rest confirmed."
     },
     "es": {
       "verdict": "fail",

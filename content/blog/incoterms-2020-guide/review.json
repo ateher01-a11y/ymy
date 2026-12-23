@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Unconfirmed: 'because the 2010 and earlier editions were not cancelled and parties may still choose them' and FAQ 'Can Incoterms 2010 still be used? Yes. The 2020 edition did not cancel the earlier ones...'. The cited ICC introduction (para 11) only advises stating the year; it does not say this. Add a source that does or reduce to 'state the year so the edition is clear'. Everything else confirmed (ICC intro paras 7, 65–76; checklist: EXW domestic, loading/unloading/THC disputes, FCA/CPT/CIP for containers). No duplication with fob-cif-cfr-difference / dap-ddp-door-delivery: overview vs sea C/F rules vs D rules, cross-linked."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

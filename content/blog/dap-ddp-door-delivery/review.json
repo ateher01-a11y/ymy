@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Broken sentence: 'Incoterms 2020 make insurance compulsory the cargo only under CIF and CIP' -> 'Incoterms 2020 make cargo insurance compulsory only under CIF and CIP'. Soften 'A DDP seller needs a declarant in the country of import, or it cannot get the goods released' to what ICC says (import clearance by the seller 'may pose problems', choose DDP with caution). Facts otherwise confirmed (DPU replaces DAT, own transport, DDP difficulty para 22, checklist). Not a duplicate of the other Incoterms topics."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

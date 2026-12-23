@@ -18,8 +18,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Lint clean; 'B2B marketplace' in metaTitle. Payment, insurance, quality and /check statements match platform-facts.md (no escrow). Confirmed: CISG Art. 39 (reasonable time, two years from handover unless inconsistent with contractual guarantee); ICC Incoterms page. Minor: only two sources, both generic; fine since the rest is platform description."
     },
     "es": {
       "verdict": "fail",

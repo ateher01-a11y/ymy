@@ -18,7 +18,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "'ASTM D1238 uses the same 230 C/2.16 kg condition for polypropylene' (body and FAQ) not confirmed: UL Prospector source returns 403; give a reachable source or remove the ASTM comparison. Everything from GOST 26996-86 (grade list, MFR windows, 230 C/2.16 kg/2.095 mm/4.5 min, spreads, atactic/isotactic, 3 t lot, 3 years, 325-343 C, class 2 not for electrical) and the NormaCS draft date 27.07.2026 confirmed."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

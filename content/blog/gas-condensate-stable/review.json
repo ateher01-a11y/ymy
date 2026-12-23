@@ -15,7 +15,8 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "fixed, awaiting re-review"
+      "notes": "Lint clean; GOST R 54389-2011 limits, groups, 1 July 2012, 11 properties, alta code 2709 00 100 1 (650-850 kg/m3 at 20 C, S<=1.0%) and GOST 2517 (40 kPa, 90%, five parts, cl. 6.9 3/4 months) all confirmed. Only fix: 'everything else goes under 2709 00 100 9' is not on the cited alta page; drop it or cite a source showing that subheading.",
+      "checkedAt": "2026-12-23"
     },
     "es": {
       "verdict": "fail",

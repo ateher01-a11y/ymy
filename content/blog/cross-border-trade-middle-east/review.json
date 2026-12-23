@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Lint ok. trade.gov confirms that SABER replaced the CoC and pre-shipment inspection, the regulated-product steps and the self-declaration; that page is from 2018 and written in the future tense, so add a current SASO/SABER source. Fix: (1) The u.ae page only returned a JS shell and the ALTA page refused the connection, so these stay unconfirmed: 5% on the CIF value, the GCC tariff 2022 edition, the Iran FTA from 15 May 2025, 90% of tariff lines and the cut from 20% to 4.5%; recheck them or cite reachable sources. (2) 'To export to UAE buyers' and the H2 'when you export to UAE and the Gulf' are ungrammatical keyword insertions; write 'export to the UAE'. (3) 'Container demurrage at the port is then paid by whichever party the contract made responsible for the documents' is an unsourced legal claim; remove it."
     },
     "de": {
       "verdict": "fail",
