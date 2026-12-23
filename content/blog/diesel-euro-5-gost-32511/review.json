@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 64.6,
+    "classicNausea": 4.36
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Small fixes needed; lint is clean and facts were checked against GOST 32511-2013 (nge.ru) and TR TS 013/2011 (EEC PDF). 1) FACT: the sentence 'Летние сорта по таблице 1 имеют плотность 820–845 кг/м³ и цетановое число от 51, поэтому объём тонны зимнего топлива больше объёма тонны летнего' does not follow from the standard: the ranges overlap (winter 800–845/800–840, summer 820–845), so a tonne of winter fuel is not always larger by volume. Reword as 'как правило, не меньше' or tie it to the density in the passport, and link /blog/fuel-density-temperature-volume as text until it is published. 2) QUOTE: the full designation in guillemets is given 'по образцу раздела 3', but section 3 has 'Дизельное топливо ЕВРО, зимнее, класса 0 (1, 2, 3), экологического класса К5 (К4, К3), марки ДТ-З-К5 (К4, К3) по ГОСТ 32511-2013'. The article writes 'Топливо дизельное ЕВРО, зимнее, класса 2…'. Change it to 'Дизельное топливо ЕВРО, …' so it matches the standard's example. 3) STYLE: dropping grammatically required dashes makes some lines read like a telegram: 'Л летнее, Е межсезонное, З зимнее, А арктическое', 'Главные показатели здесь предельная температура фильтруемости…', 'Первая часть ДТ общая для всех марок'. Use the dash between subject and predicate, which WRITING.md §5 allows, or rephrase ('буква Л обозначает летнее…'). 4) WATER: Advego water is 64.6%. That is below the 65% publication limit but above the 60% target. Classic nausea is 4.36 (limit 4.5), and 'класс' appears 19 times. Cut a few repeats of 'класс/номер/температура фильтруемости', e.g. in the last section, which repeats the class-2 norms already given in the table. What already works: the intent is informational and distinct from neighbours (diesel-en590-specification, winter-diesel-arctic-grades, diesel-fuel-wholesale-buyer-guide); the article has a clear use (decoding the grade plus the full contract wording); there is one typical mistake (class 3 taken for arctic) and one recommendation with a reason (put the full designation in the contract); nothing contradicts platform-facts.md; there are no commercial words, no geography and no invented data. Confirmed: K3/K4 scope in section 1, effective date 1 Jan 2015, sulfur limits 350/50/10, PAH 8%, Table 3 CFPP/cloud point/cetane/flash/density for classes 0–4, Table 2 grades A–F with CFPP as the only low-temperature norm, clause 4.3, passport contents in clause 9.2, K4 circulation until 31 Dec 2015 and K5 unlimited (TR TS art. 7.4), declaration schemes 3д/6д for serial fuel and 4д for batches (TR TS art. 6.2)."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

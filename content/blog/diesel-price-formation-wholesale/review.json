@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 57.9,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint ok, Advego water 57.9%, classic nausea 3.87; intent, recommendation, typical mistake, links and platform facts are fine. Two facts do not match the sources, so it fails: (1) «а с 2026 года при ограничениях на экспорт дизеля выплаты получают и импортёры» — ppt.ru says importers get payments when export restrictions on diesel were in force in the previous month and gives no 2026 start for that; the 2026 date there (1 July 2026 – 30 June 2027) belongs to the damper on middle distillates. Fix: «выплаты могут получать и импортёры, если в предыдущем месяце действовали ограничения на экспорт дизельного топлива». (2) «Акциз на дизельное топливо уплачивает производитель при реализации» (body and FAQ answer «Акциз уплачивает производитель при реализации») — none of the sources says this. Add a primary source (НК РФ, гл. 22, ст. 179/182 on consultant.ru) to sources, or say it more generally (акциз начисляется на этапе производства и уже входит в заводскую котировку). Confirmed: НДС 22% from 01.01.2026 under 425-ФЗ of 28.11.2025 (FNS letter); постановление № 669 of 29.04.2021 and FAS/Минэнерго order of 09.02.2021, класс 5, франко-вагон станция отправления (FAS); density 820–845 kg/m³ for A–F and from 800 kg/m³ for classes 0–4 (ГОСТ 32511-2013); ≈0.83–0.85% per 10 °C at 840 kg/m³ (Measurement Canada); 1183–1220 L/t and 1.6% for 30 days at 20% per year are correct arithmetic."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
