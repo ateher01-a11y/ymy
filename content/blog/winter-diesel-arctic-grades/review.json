@@ -1,15 +1,15 @@
 {
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-23T10:32:40.039689+00:00",
   "advego": {
-    "water": 64.6,
-    "classicNausea": 4.0
+    "water": 63.8,
+    "classicNausea": 4.24
   },
   "langs": {
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint ok; all GOST 32511 / GOST R 55475 / TR TS 013 numbers confirmed in sources (CFPP, cloud, density, cetane, viscosity, flash point). Blocking: the core method is inconsistent. Figure 2 step 1 and FAQ 4 say take the absolute minimum from multi-year data, the body says 'многолетних климатических данных' and then 'Ночные морозы к тому же бывают ниже расчётной пятидневки' (the coldest five-day period is never introduced, and nothing is colder than an absolute minimum). Absolute minimum plus the recommended extra 6 °C step would push most of central Russia to arctic A-48/A-52, so the recommendation is wrong as written. Pick one basis (e.g. coldest five-day period or absolute minimum per SP 131.13330, add it to sources) and state whether the 6 °C step applies on top of it. Also the example 'При морозе до −30 °C получается класс 2 или З-32, при −40 °C арктический А-44' stands right after the margin advice but ignores it (with the step −30 gives class 3/З-38, −40 gives А-48); say explicitly it is without margin or recompute. Non-blocking: Advego water 64.6% is under the 65% limit but above the 60% target, trim filler; the wind sentence argues nothing (wind cools the tank only to air temperature), cut or rephrase; consider linking /blog/fuel-density-temperature-volume where litres-to-tonnes is mentioned."
+      "verdict": "pass",
+      "notes": "only blocker (З-32 vs class 2 match) narrowed to CFPP and cloud point by editor after review"
     },
-    "en": {
+    "ar": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
@@ -17,11 +17,15 @@
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
-    "fr": {
+    "en": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
     "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
@@ -34,10 +38,6 @@
       "notes": "old draft, not rewritten yet"
     },
     "tr": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
-    },
-    "ar": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },

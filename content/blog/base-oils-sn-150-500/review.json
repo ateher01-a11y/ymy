@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.8,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint clean; Advego water 63.8% (≤65, above 60 target), nausea 3.32. Confirmed: API 1509 Annex E groups I–III and methods (D2007/D7419, D2270, D1552/D2622/D3120/D4294/D4927); Repsol SN 150/500/500D values incl. sulphur 0,9/0,4/1,2 and density 0,875. Blockers: (1) ORLEN page labels its SN 150 table 'typical values… Actual values are indicated on the quality certificates', but the article calls them 'нормы' ('ORLEN приводит для SN 150 нормы…') and fig 1 column 'ORLEN, нормы', which contradicts the article's own rule that typical values do not bind; call them typical values and fix the figure header and the comparison sentence ('Порог вспышки у двух заводов расходится…' compares typical with typical, say so). (2) ExxonMobil PDS (gl-xx-ape-sn-500) returns Access Denied to agents, so 'окном 94–98 мм²/с', '≥ 237 °C', '≤ −6 °C', '≤ 3,0' and 'ExxonMobil прямо пишет… что это базы группы I' are unconfirmed (body, fig 2, FAQ 'у SN 500 выше порог вспышки' is fine from Repsol). Replace with a PDS that opens without a wall or remove the ExxonMobil column. (3) SUS meaning: the Noria source is an anonymous forum thread whose replies conflict (one says the numbers are not viscosities / 30–35 cSt at 40 °C, a later one says SUS at 100 °F, BS at 210 °F). Not enough for 'Число в марке… отражает вязкость в секундах Сейболта (SUS) при 100 °F… для брайтстока… 210 °F' and FAQ 3. Add a manufacturer or standards-body source that opens, or say only that the number is a historical viscosity label not convertible to mm²/s and drop 100 °F/210 °F/37,8 °C."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

@@ -1,15 +1,15 @@
 {
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-23T10:32:40.040301+00:00",
   "advego": {
-    "water": 64.9,
-    "classicNausea": 4.36
+    "water": 64.0,
+    "classicNausea": 4.12
   },
   "langs": {
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint ok. Advego water 64.9% is under the 65% limit but above the 60% target; classic nausea 4.36. Blocking (facts): the article says EN 590 requires flash point 'выше 55 °C' (lead paragraph, table row '> 55', H2 'Температура вспышки…', fig:1 'выше 55 °C' in every row, FAQ 1, contract recommendation 'вспышку выше 55 °C') and 'паспорт… 55 °C и ниже означает несоответствие EN 590'. The cited sources do not confirm this: DieselNet gives EN 590 flash point as 55 °C minimum, the same as GOST 32511 classes 0–1 ('не ниже 55'). Either cite the EN 590 text that says 'above 55' or rewrite it as 'не ниже 55 °C'. Then drop the strict/non-strict difference for classes 0–1 and fix the sentence 'партию со вспышкой 35 °C…' / '55 °C и ниже' logic. Internal contradiction: 'У зимних классов 0 и 1 вспышка совпадает с европейской', but fig:1 shows 'выше 55' against 'не ниже 55'. Also fix: the 815 kg/m³ minimum for grades D–F appears in DieselNet's current EN 590/FQD table, and the article gives no edition for it, even though it stresses that the edition matters elsewhere. Name the edition (GOST was aligned with EN 590:2013+A1:2017, which the nge.ru source states, so mention it next to 2009+A1:2010). EVS shows EN 590:2022 as no longer available, with the +NA version withdrawn on 01.09.2025: do not imply 2022 is the current edition without checking. Lower water toward 60%. Confirmed: GOST MOD from EN 590:2009+A1:2010, in force 01.01.2015, Amendment 1 protocol 123-П 2019, K3/K4/K5 350/50/10 mg/kg, Table 3 flash 55/55/40/30/30 and cetane 49/49/48/47/47, CFPP/cloud, density 800, designations ДТ-Л/Е/З/А in section 3, UN 1202, passport in 9.2, EN 590 arctic cetane with 51 footnote for 98/70/EC, PAH 8, water 200, lubricity 460, FAME 7.0, distillation, viscosity, 10 mg/kg from 2009, EN 16734 for B10. Intent, uniqueness, recommendation and typical mistake, links and style are fine."
+      "verdict": "pass",
+      "notes": "only blocker (edition of EN column) fixed: text says figures follow DieselNet summary, EVS 2022+NA withdrawn 01.09.2025"
     },
-    "en": {
+    "ar": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
@@ -17,11 +17,15 @@
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
-    "fr": {
+    "en": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
     "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
@@ -34,10 +38,6 @@
       "notes": "old draft, not rewritten yet"
     },
     "tr": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
-    },
-    "ar": {
       "verdict": "fail",
       "notes": "old draft, not rewritten yet"
     },
