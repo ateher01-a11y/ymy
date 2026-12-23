@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 55.9,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "1) Lead sentence is ungrammatical: «Разница в массовой доле…, примесями и тем, в какой цистерне…». 2) Not confirmed in the readable ГОСТ 2184-2013 text: tanks L4BN (acid-resistant steel for улучшенная), L10BH/thermos for oleum, the 1 May–1 Sept window, the one-month guarantee (body + FAQ 3), and «не нормируется» for iron in technical oleum (fig 1). Give clauses or cut. 3) Staccato fillers: «Это видно по таблице.», «Зимой это лишние часы.» Table 1 values, 98,8%, 19% for caprolactam, seasonal rules, UN 1830/1906/1831, 8012/80/X886, cards 801/802, СК-5Ц, 31HZ1, batch ≤10 tanks, oleum heating thresholds checked out."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

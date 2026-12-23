@@ -1,8 +1,8 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 62.5,
-    "classicNausea": 4.24
+    "water": 62.3,
+    "classicNausea": 4.0
   },
   "langs": {
     "ar": {
@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "The article skips the main sub-question of its query «документы для продажи металлолома оптом». It says nothing about what the Правила обращения с ломом (утв. постановлением № 980) require at each sale: the приёмо-сдаточный акт and what goes in it. It also declines the licence question outright («Кому именно нужна лицензия… мы здесь не пересказываем»). Add the documents the Rules require, and who needs the licence (for example, selling your own production waste), from the text of the Положение and Правила themselves. The cited klerk.ru page holds only the four-point resolution, not the Rules, so add a source with the Rules' text. The ГОСТ 2787-2024 facts (dates, corrections 14.11.2025/20.04.2026, classes/types/categories, 3А/3А-1/5А/5А-1/13А/16А/16А-1/17А limits, п. 5.1.3, 6.1.2, 6.1.3, annexes Г–Е) and the dates of resolution 980 checked out. Also make FAQ 1 «…в 2025 году?» year-neutral."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: added Rules (pp. 13, 16, 22, 24, annexes 1 and 3): приёмо-сдаточный акт in 2 copies with its contents, 1-year retention, shipment journal, путевой лист/ТН/удостоверение о взрывобезопасности; licence: Положение p. 1 own-production exemption (body + new FAQ); klerk source replaced with full text on zakonrf.info; FAQ 1 year-neutral."
     },
     "tr": {
       "verdict": "fail",

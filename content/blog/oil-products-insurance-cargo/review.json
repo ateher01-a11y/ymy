@@ -1,8 +1,8 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 61.0,
-    "classicNausea": 3.61
+    "water": 60.6,
+    "classicNausea": 3.87
   },
   "langs": {
     "ar": {
@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "Misreads CL433. Body: «В форме CL433 пункт 4.2 исключает обычную потерю веса или объёма… Поэтому расхождение в пределах естественной убыли и погрешности замеров страховым случаем не станет» and FAQ 2: «а обычную потерю веса или объёма пункт 4.2 исключает». Clause 15.5 of the same form opens with 'Notwithstanding Clause 4.2 above': under the Guaranteed Outturn Extension a shortage is assessed by comparing B/L and outturn figures and is cut only by the excess in 15.7. Rewrite: 4.2 applies without the extension; with the extension the shortage counts and the excess (франшиза) takes out the small differences. Keep the rest, it checked out against CL433 (8.1, 15.1, 15.3–15.7)."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: body and FAQ 2 now say 4.2 excludes ordinary loss only without the extension; with Guaranteed Outturn 15.5 ('Notwithstanding Clause 4.2') assesses the shortage from B/L vs outturn and the 15.7 excess is deducted (checked against CL433)."
     },
     "tr": {
       "verdict": "fail",

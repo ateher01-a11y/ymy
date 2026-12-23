@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.7,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Arithmetic error in the lead: «Формулы 16-16-16 и 8-24-24 дают одинаковую сумму» (48 vs 56). Pick a pair with equal sums (e.g. 16-16-16 and 8-20-20) or reword. Everything else checked out against ГОСТ 19691-84 (marks А/Б, 17–18 / 13–14 / 19–20, water-soluble 15/16%, upper limits may be exceeded, 0,8% water, 1–4 mm 94%, <1 mm 3%, 3 MPa, МКР-1,0 to 1 t gross, bags 50±1 kg, 40 °C, 10 rows, class 3, 6/18 months), carbamide 46,2% and KCl 60%; dose arithmetic 316 kg/41 kg/353 kg correct."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

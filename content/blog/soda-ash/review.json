@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61.7,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "1) Sieve norms («весь продукт проходит через сито № 1,25К… 1К не более 3%… 01К не более 7%… 15 и 25%») could not be confirmed: those rows of table 1 are unreadable in the cited meganorm text; confirm from a clean copy (stroyinf PDF) or remove. 2) ГОСТ 5100-85 says «высший сорт», not «высшая категория» (§ «по назначению»). 3) «стандарт и предписывает контейнеры МКР» overstates: the standard only sets a 5-year guarantee in soft containers. 4) One term per thing: the text mixes «марка», «вид», «буква» («Расхождения между буквами», «у вида А»). 5) Bulk wagons «сажевозах, цементовозах» and «автомобилях-содовозах» not confirmed; the standard says special wagons/trucks. Chemistry numbers, sampling, packaging, 923 and guarantees checked out."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
