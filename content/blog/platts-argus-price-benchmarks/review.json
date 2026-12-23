@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 62.9,
+  "classicNausea": 3.87
+ },
+ "langs": {
+  "ru": {
+   "verdict": "fail",
+   "notes": "Facts checked: IOSCO FR06/12 (2.2(b) data order, 2.10 records kept 5 years), Argus European Products guide (the URL now serves the November 2026 edition), Platts MOC page. Fix: (1) 'Котировки барж Argus обычно считает как средневзвешенное… а при объёме сделок меньше 3 000 т добавляет оценку на 16:30': in the Argus guide the 3 000 t / 4:30pm rule applies to Eurobob gasoline barges. The 10ppm diesel fob ARA barge is a volume-weighted average of EFP deals, so drop the 3 000 t clause or tie it to gasoline. (2) '(редакция апреля 2024 года)' in the text and the source title: the linked file is the November 2026 edition. Update the date and re-check the 8:30–17:30 window, 25 000–30 000 t / 10–25 days and 1 000–2 000 t / 2–15 days against it (these match now). (3) '…покупатель опирается на методологию… (принцип 2.2 документа IOSCO)': principle 2.2 is about the order of market data, not about disputes. Remove the reference, or the claim. (4) Platts: the MOC page says specialists contact buyers, sellers and brokers to find deals. It does not mention bids or offers ('заявки'), and it gives no assessment windows. Both fig:1 cells 'В документах Platts' are placeholders, so half of the comparison carries no data and the section fails the value test. Either cite a Platts specifications guide with its MOC timing (for example the European products guide) or drop the Platts column and the sentence 'Окна оценки Platts описывает в своей методологии'. (5) 'совпадают редко' is unsourced: soften it or source it."
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

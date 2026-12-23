@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 59.4,
+  "classicNausea": 2.83
+ },
+ "langs": {
+  "ru": {
+   "verdict": "fail",
+   "notes": "All numbers match the current consolidated 223-ФЗ Art. 3.2 (consultant.ru, ред. 08.08.2024: ч.15 10/20 days, ч.17/19 15 days, ч.21 5 working days, ч.23 7 working days) and 44-ФЗ Art. 24 ч.2 (ред. 04.08.2026); ч.3.1 Art. 3 matches. Fix: (1) the source is the 505-ФЗ amendment text titled '(в ред. 505-ФЗ)'. Replace it with the consolidated article https://www.consultant.ru/document/cons_doc_LAW_116964/05cd0add21b39d478c8b8af91fb2f2cd80d4a6e8/ and its date. (2) ч.15 has exceptions (board approval, a complaint to the FAS) that extend the term: add 'по общему правилу'. (3) 'декларацию соответствия ТР ТС 013/2011' is not in the sources: add the regulation as a source or drop the number. (4) Cannibalisation risk with procurement-44-223-fz (the first H2 and the H1 '…по 223-ФЗ, 44-ФЗ'): keep the 44/223 part to one paragraph, link to /blog/procurement-44-223-fz, and remove '44-ФЗ' from the H1."
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

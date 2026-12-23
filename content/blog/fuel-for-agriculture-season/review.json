@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 62.2,
+  "classicNausea": 3.16
+ },
+ "langs": {
+  "ru": {
+   "verdict": "fail",
+   "notes": "Confirmed: ГОСТ 32511-2013 tables 2–3 (A–D +5…−10, E/F −15/−20, classes 0–3 −20…−38, K5 10 mg/kg), ГОСТ 1510-2022 (in force 01.01.2023 replacing 1510-84; 6.3 ≤95%; 8.11; 8.16). Wrong: 'Сроки зачистки резервуаров определяет сама эксплуатирующая организация' and FAQ 3 'ГОСТ 1510-2022 оставляет сроки зачистки эксплуатирующей организации'. Under 8.7 all metal tanks for petroleum products are cleaned periodically under the documents in force. 8.9 leaves the order and timing to the operator only for oil and fuel-oil tanks (and 8.10 for filling-station tanks). Rewrite both with the correct reference. Water 62.2%, above the 60% target: optionally trim the last two sections, which are generic."
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}
