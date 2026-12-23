@@ -93,6 +93,14 @@ async function main() {
       if (!a) continue;
       present++;
       const e = checkArticle(a, l);
+      // A figure the renderer can't draw would stop the whole build, so draw each one here too.
+      a.figures?.forEach((f, i) => {
+        try {
+          renderFigure(f, l, BRAND);
+        } catch (x) {
+          e.push(`figure ${i + 1}: cannot be drawn (${(x as Error).message})`);
+        }
+      });
       if (e.length) errs.push(...e.map((x) => `${l}: ${x}`));
       arts[l] = a;
     }

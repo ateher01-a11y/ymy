@@ -71,9 +71,11 @@ export function checkArticle(a: Article, lang: string): string[] {
   a.figures?.forEach((f, i) => {
     if (!FIGURE_TYPES.includes(f.type as never)) errs.push(`figure ${i + 1}: unknown type ${f.type}`);
     if (!f.title) errs.push(`figure ${i + 1}: no title`);
-    if (f.type === "steps" && !(f.steps?.length >= 3)) errs.push(`figure ${i + 1}: steps need 3+`);
+    if (f.type === "steps" && !(f.steps?.length >= 3 && f.steps.every((x) => typeof x === "object" && x?.title))) errs.push(`figure ${i + 1}: steps need 3+ {title, text?}`);
     if (f.type === "bars" && !(f.bars?.length >= 2 && f.bars.every((b) => typeof b.value === "number" && b.label))) errs.push(`figure ${i + 1}: bars need 2+ {label, value:number}`);
     if (f.type === "compare" && !(f.columns?.length >= 2 && f.rows?.length >= 2 && f.rows.every((r) => Array.isArray(r.values)))) errs.push(`figure ${i + 1}: compare needs columns 2+ and rows 2+`);
+    // columns[0] heads the row labels, so every row has one value per remaining column (extra values are not drawn).
+    if (f.type === "compare" && f.rows?.some((r) => r.values?.length !== f.columns.length - 1)) errs.push(`figure ${i + 1}: compare: columns[0] heads the row labels, each row needs ${f.columns.length - 1} values`);
     if (f.type === "facts" && !(f.items?.length >= 2)) errs.push(`figure ${i + 1}: facts need 2+`);
     if (f.type === "route" && !(f.points?.length >= 2)) errs.push(`figure ${i + 1}: route needs 2+ points`);
     if (!a.body.includes(`[[fig:${i + 1}]]`)) errs.push(`body does not place [[fig:${i + 1}]]`);
