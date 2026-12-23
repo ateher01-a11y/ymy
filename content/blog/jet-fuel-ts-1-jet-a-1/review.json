@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61.5,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Blocking: (1) Mercaptan sulfur for TS-1 первый сорт stated as 0,005% ('меркаптановая сера у ТС-1 высшего сорта не более 0,003%, первого сорта не более 0,005%'), while the article claims GOST 10227-86 'с изменениями 1–4'. The amended table 1 (meganorm source) gives 0,003 for both grades; 0,005 is only the original row. Not confirmed for the current edition: fix to 0,003% for both grades, or say it was the original norm. (2) 'Низшая теплота сгорания по ГОСТ не ниже 43 120 кДж/кг' is wrong for первый сорт: table 1 gives 43120 (высший) / 42900 (первый). Give both values. (3) 'В российском топливе электропроводность нормируют, только когда в топливо введена антистатическая присадка Сигбол' contradicts the amended table 1 row 25: without an antistatic additive the limit is ≤10 pS/m at 20 °C, with the additive 50–600 pS/m. Rewrite to match the amended edition. Confirmed in table 1/notes: density at 20 °C ≥780 (высший) / ≥775 (первый) kg/m³; total sulfur 0,20 (высший); flash point ≥28 °C; crystallization ≤−60 °C; 98% at ≤250 °C; viscosity ≤8 mm²/s at −40 °C; smoke point ≥25 mm; note 2 (−50 °C fuel, −30 °C air for 24 h); note 4 (+0,1 mg KOH/100 cm³ acidity, +2 mg/100 cm³ resins and sediment after >3 years); 5-year guarantee (section 6.2). Base limits acidity 0,7 and resins 3/5 confirmed, though the article does not state them. Not checked in this review (fetch budget): the DEF STAN 91-091 Issue 16 numbers (38 °C, −47 °C, 300 °C, 0,30%, 0,0030%, 775–840, 8 mm²/s at −20 °C, 25/18 mm with 3,00% naphthalenes, 42,8 MJ/kg, 50–600 pS/m, FAME <5 mg/kg). Re-verify them against the exolum PDF on the next pass. ГОСТ 12.1.007-76 class 4 and ТР ТС 013/2011 have no source in 'sources': add sources or drop them. Lint ru: ok. Advego: water 61,5% (above the 60% target, below the 65% limit), classic nausea 3,87."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
