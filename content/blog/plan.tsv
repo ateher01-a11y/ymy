@@ -71,17 +71,17 @@ fuel-additives-octane	oil	октаноповышающие присадки	octa
 ship-fuel-sulphur-imo-2020	oil	сера в судовом топливе IMO 2020	IMO 2020 sulphur cap	требования к сере в судовом топливе в зоне SECA	ru en
 diesel-storage-shelf-life	oil	срок хранения дизельного топлива	diesel storage shelf life	сколько можно хранить дизельное топливо	ru
 fuel-metering-flowmeters	oil	учёт топлива расходомеры	fuel metering flowmeters	как вести учёт топлива на предприятии	ru
-petroleum-safety-hazmat-transport	oil	перевозка опасных грузов ДОПОГ	ADR dangerous goods fuel transport	перевозка нефтепродуктов по ДОПОГ требования	ru
+petroleum-safety-hazmat-transport	oil	перевозка опасных грузов ДОПОГ	ADR dangerous goods fuel transport	требования к перевозке нефтепродуктов по ДОПОГ	ru
 oil-products-insurance-cargo	oil	страхование груза нефтепродуктов	cargo insurance petroleum	как застраховать груз нефтепродуктов	ru en
 gas-oil-heating-boilers	oil	топливо для котельных	fuel for boiler houses	DROP: сливается с печным топливом для котельной	-
 fuel-supply-for-railways	oil	поставка топлива для ж/д	fuel supply railways	DROP: тонкий сегмент, повторяет закупку дизеля	-
-lubricants-oem-approvals	oil	допуски масел OEM	lubricant OEM approvals	что такое допуски масел OEM	ru en
-oil-sludge-waste	oil	нефтешлам утилизация	oil sludge disposal	утилизация нефтешлама порядок	ru
+lubricants-oem-approvals	oil	допуски масел OEM	lubricant OEM approvals	как проверить допуск масла OEM	ru en
+oil-sludge-waste	oil	нефтешлам утилизация	oil sludge disposal	порядок утилизации нефтешлама	ru
 fuel-logistics-northern-delivery	oil	северный завоз топлива	northern fuel delivery logistics	как организовать северный завоз топлива	ru
 fuel-market-review-2026	oil	рынок нефтепродуктов 2026 обзор	petroleum products market 2026	DROP: обзор рынка устаревает, свежие цифры проверить нельзя	-
-rebar-a500c-wholesale	industry	арматура А500С оптом	rebar A500C wholesale	арматура А500С характеристики и приёмка	ru
+rebar-a500c-wholesale	industry	арматура А500С оптом	rebar A500C wholesale	характеристики и приёмка арматуры А500С	ru
 steel-pipes-wholesale	industry	трубы стальные оптом	steel pipes wholesale	как выбрать стальные трубы по ГОСТ	ru
-large-diameter-pipes	industry	трубы большого диаметра	large diameter pipes	трубы большого диаметра стандарты и применение	ru en
+large-diameter-pipes	industry	трубы большого диаметра	large diameter pipes	стандарты и применение труб большого диаметра	ru en
 steel-sheet-hot-cold-rolled	industry	лист горячекатаный и холоднокатаный	hot and cold rolled steel sheet	чем отличается горячекатаный лист от холоднокатаного	ru
 steel-beams-channels	industry	балка и швеллер оптом	steel beams and channels	как подобрать балку и швеллер по ГОСТ	ru
 stainless-steel-aisi	industry	нержавеющая сталь AISI 304 316 оптом	stainless steel AISI 304 316 bulk	чем отличается нержавейка AISI 304 от 316	ru en

@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.7,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint ok, Адвего 62,7/3,74. Fail: 1) «После 2022 года дисконт Urals к Brent во многом определяют ограничения западных стран на покупку и перевозку российской нефти» — без источника: дать источник (Минфин/МЭА/EIA) или убрать; 2) «а сернистой нужен ещё водород на гидроочистку» — страница EIA inputs-and-outputs водород не упоминает (там только тяжёлая нефть требует более дорогой переработки, высокая сера нежелательна): переформулировать по источнику; 3) пересчёт 31–32° API ≈ 865–871 кг/м³ и 38–40° API ≈ 825–835 кг/м³ — авторский, арифметика по формуле SG=141,5/(131,5+API) верна, но это плотность при 15,6 °C: прямо написать «при 15,6 °C, наш пересчёт по формуле API» и дать источник формулы (например ASTM D1250/API MPMS 11.1 или EIA). Остальные источники (Neftegaz, Myfin, meganorm ГОСТ Р 51858-2020, EIA 2017 и 2021, РБК 2016, Консультант) в этом раунде не перепроверялись."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

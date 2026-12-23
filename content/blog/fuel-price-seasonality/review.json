@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.7,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint ok, Адвего вода 63,7% (выше цели 60%). Факты: EIA (51% за 2004–2025, печное топливо осенью и зимой, фермеры, сбои НПЗ) подтверждены. Не подтверждено: 1) «а летнего к зиме, по тому же обзору, традиционно образуется профицит» — в Коммерсанте 07.10.2026 только «ожидают формирования излишков дизтоплива», без «летнего» и «традиционно»; 2) «в обзорах рынка его приводят отдельно для летнего и зимнего дизеля» — в источнике индекс дан для зимнего и межсезонного, летнего нет; 3) «В России структура розничной цены другая (акцизы, НДС, демпфер)» — без источника, а демпфер не входит в розничную цену (это выплата НПЗ): убрать или дать источник (НК РФ ст. 193/200.3). Подробности по № 1537 (коды 2710 19 421 0–429 0, № 243 от 29.02.2024, до 21.03.2024) в этом раунде не перепроверены: открыть alta.ru/tamdoc/23ps1537/ и подтвердить."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
