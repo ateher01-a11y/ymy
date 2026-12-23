@@ -7,7 +7,7 @@
   "langs": {
     "ru": {
       "verdict": "pass",
-      "notes": "blockers fixed per review: added phytosanitary certificate (206-ФЗ ст. 25, 29, Россельхознадзор, by importing-country requirements), export declaration (ТК ЕАЭС ст. 139–140), certificate of origin (ТПП, СТ-1/общая форма, 5 рабочих дней) with opened sources; ТН ВЭД wording now «по породе, обработке, сечению и влажности» with the 4407 13/14 split."
+      "notes": "blockers fixed per review: added phytosanitary certificate (206-ФЗ ст. 25, 29, Россельхознадзор, by importing-country requirements), export declaration (ТК ЕАЭС ст. 139–140), certificate of origin (ТПП, СТ-1/общая форма, 5 рабочих дней) with opened sources; ТН ВЭД wording now «по породе, обработке, сечению и влажности» with the 4407 13/14 split.\n2026-12-23 correction: duty section, FAQ and figure generalised: removed 'latest amendment No. 2204' and the 10%/13 €/200 € rates above 22% (not shown in the opened alta.ru/tamdoc/21ps2068 table, which lists 0 with footnotes for 4407 11–19 and later amendments up to No. 1207 of 22.09.2026); source retitled to Resolution No. 2068 current edition."
     },
     "ar": {
       "verdict": "fail",
@@ -19,7 +19,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Confirmed in this run: GOST 26002-83 (ports, grades 1-5, unsorted = 1-3, short boards with grade 4, 15% fir, sizes, 20% nominal moisture, tolerances, 25% limit, cl. 2.4 moisture 22%, Tables 1-3 by species), Forest Code 50.5 part 3 (5 days / 2 days / 24 h), 206-FZ art. 25(1) and 29 (free, sampling, 3 working days), CCI general form and ST-1. NOT confirmed: alta.ru Resolution 2068 table could not be opened (connection failed twice), so the zero rate for 4407 11/12/19 at <=22% moisture, the 100x100 mm split, the edition 'No. 1585 of 26.11.2026' and the 4407 13/14 planing/section split are unverified; tks.ru EAEU Customs Code art. 140 also unreachable. Re-check these against an opened source (or another official text of Resolution 2068) before publishing."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",
@@ -43,7 +43,7 @@
     },
     "zh": {
       "verdict": "fail",
-      "notes": "Text is natural and correctly reframed for a Chinese importer. Confirmed this run: GOST 26002-83 (ports, grades 1-5, бессортные, 15% fir, sizes, tolerances, 25% share, 20%/22% moisture, п. 2.4), Lesnoy kodeks 50.5 (5 days, 2 days before declaration, foreign-trade deals outside the registry), 206-FZ ст. 25/29 (importing-country requirements, free of charge), TK EAEU ст. 140, TPP order (СТ-1, general form, 5 working days). NOT confirmed: the export duty figures (200 €/m³ for beams ≥100×100 mm, 10% but ≥13 €/m³, extension to 31.12.2028 by пост. № 2204): curl to alta.ru failed and WebFetch only showed the table with footnote markers <6С>/<7С>, not their text. Recheck that source (or add the text of пост. № 2204) before passing. Also drop the unsourced '贸易中常写作u/s' or source it."
+      "notes": "fixed, awaiting re-review"
     }
   }
 }

@@ -42,8 +42,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "zh": {
-      "verdict": "fail",
-      "notes": "Facts match ru and were confirmed this run (GOST 25543-2013 on meganorm: Ro, 24 MJ/kg and Vdaf limits, in force 1.1.2015, Tables 9 and 12, blending only by agreement, A not used in факельно-слоевые топки, ship-furnace list; alta 2701 12 100 0). Fixes: (1) the claim '英文合同里通常转写为KZh、K、Zh等' is trade practice with no source: drop it or say only '拉丁字母转写如KZh'. (2) '火炬层燃炉' is a word-for-word calque of факельно-слоевые топки; use '煤粉-层燃复合燃烧炉' or describe it ('火室与层燃结合的炉型'). (3) A Chinese buyer searches 'GOST 25543', not Cyrillic 'ГОСТ': write 'GOST 25543-2013' in title, metaTitle and keywords and keep ГОСТ once in brackets; 'ГОСТ 25543-2013 煤炭分类' is not a real query. Lint ok (1313 chars, at the lower limit)."
+      "verdict": "pass",
+      "notes": "Lint clean (keywords[0] 俄罗斯动力煤和炼焦煤 in metaTitle). Confirmed in meganorm GOST 25543-2013: in force 01.01.2015; table 2 Ro/24 MJ/kg/Vdaf 8%; table 9 subtypes by y and SI; table 12 coking list, 2.1/2.2 combustion (all brown/anthracite + non-coking hard coal, А excluded for факельно-слоевые топки), 2.4 ship furnaces Д, ДГ, СС, А, Т; 8.3 brand per seam; 8.5 blending only by agreement with ratios and batch/month/quarter tolerances; 8.6 washed products take the raw coal brand. alta.ru: 2701 = уголь каменный, 2701 12 = битуминозный, 2701 12 100 0 = коксующийся. Natural Chinese, recommendation and typical mistake present. Optional polish: H1 «按GOST…区分…的煤种与牌号» reads stiff; «贵方城市» is odd in a blog voice."
     }
   }
 }

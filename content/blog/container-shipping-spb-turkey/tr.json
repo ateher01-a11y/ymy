@@ -1,19 +1,19 @@
 {
-  "title": "St. Petersburg'dan Türkiye'ye konteyner taşımacılığı adım adım",
-  "metaTitle": "Rusya'dan Türkiye'ye konteyner taşımacılığı: süre ve belgeler",
+  "title": "St. Petersburg limanından Türkiye'ye konteyner sevkiyatı nasıl yapılır",
+  "metaTitle": "St. Petersburg'dan Türkiye'ye konteyner taşımacılığı: süre",
   "description": "St. Petersburg limanından Türkiye'ye konteyner sevkiyatında sürenin neye bağlı olduğu, hat tarifesinin ne gösterdiği, konşimento ve hangi Incoterms kuralının seçileceği.",
   "keywords": [
-    "konteyner taşımacılığı",
-    "rusya konteyner taşımacılığı",
+    "St. Petersburg'dan Türkiye'ye konteyner taşımacılığı",
+    "Rusya'dan Türkiye'ye konteyner taşımacılığı",
     "St. Petersburg Türkiye konteyner süresi",
     "konteyner için konşimento",
     "konteynerde FCA veya FOB"
   ],
-  "body": "St. Petersburg'dan Türkiye'ye konteyner taşımacılığı düzenli deniz hatlarıyla yapılır: Rus ihracatçı hat operatöründen yer ayırtır, yüklü konteyneri terminale teslim eder, ihracatı Avrasya Ekonomik Birliği (AEB) Gümrük Kodu'na göre yapar ve konşimentoyu alır. Bu güzergâh için tek bir transit süre yoktur. Süre gemi tarifesinden, aktarmadan ve limanların çalışmasından oluşur, bu yüzden yükleme tarihindeki belirli bir hattın tarifesinden okunur.\n\n## Hat tarifesi ve konteyner taşımacılığında süre\n\nRusya Ticari Denizcilik Kanunu'nun (KTM) 114.1 maddesi deniz hattını limanlar arasında tarifeye bağlı düzenli taşıma olarak tanımlar ve tescile tabi tutar. Tescilli hattın operatörü 114.4 maddesine göre tarifesini en az önümüzdeki üç ay için belirler; zorunlu uğrak limanlarını, bunların sırasını ve varış limanına planlanan uğrak tarihlerini tarifede gösterir. Tarifeden izin verilen sapma dört günü geçemez, tarife ve bir yük birimi için azami taşıma ücreti de operatörün sitesinde ücretsiz yayımlanır.\n\nBu nedenle Türkiye'ye sefer süresini reklamdaki \"N günden başlayan\" rakamdan değil, seçilen seferin tarifesinden alın ve planlanan varış tarihini operatörden yazılı isteyin. Hattın hâlâ çalışıp çalışmadığı, tescili yapan kurumun yayımladığı birleşik deniz hatları sicilinden görülür.\n\n[[fig:1]]\n\n## Kapıdan kapıya sürenin parçaları\n\nToplam süre deniz geçişinden uzundur. Göndericinin deposundan alıcıya kadar konteynerin kabul kapanışından (cut-off) önce terminale çekilmesi, tarifeli gemiyi bekleme, geçişin kendisi, sefer direkt değilse ara limanda aktarma, tahliye ve Türkiye'de gümrükten çekiş bu sürenin içindedir. Seferler arasındaki farkın büyük kısmını aktarma ve liman gecikmeleri yarattığı için seferin direkt olup olmadığını, değilse konteynerin hangi limanda gemi değiştirdiğini sorun.\n\nTaraflar süre konusunda anlaşmadıysa KTM'nin 152. maddesi taşıyanı yükü makul sürede ve olağan rotayla teslim etmekle yükümlü kılar. Taşıyanın gecikmeden doğan sorumluluğu ise 170. maddeye göre navlun tutarını aşmaz. Alıcının fabrikasındaki pahalı duruşu hat ödemez, bu risk satış sözleşmesinde paylaştırılır.\n\n## Konteyner taşımacılığında rezervasyon ve konşimento\n\nHer şey rezervasyonla (booking) başlar. İhracatçı seferi ayırtır, boş konteyneri teslim alır ya da yükü terminale getirir. Ardından mal ihracat rejimine alınır: AEB Gümrük Kodu'nun 140. maddesine göre bunun için varsa ihracat vergileri ödenir, yasak ve kısıtlamalara uyulur. Türkiye'deki gümrük işlemleri ve alıcının belge seti Türk tarafındaki gümrük müşavirine teyit ettirilir.\n\nYük teslim alındıktan sonra taşıyan, gönderenin talebi üzerine konşimento düzenler (KTM madde 142). Madde 144'e göre konşimentoda taşıyan, yükleme ve tahliye limanları, gönderen, alıcı, yükün tanımı, kap adedi, ağırlık, ambalajın dış durumu ve alıcı ödeyecekse navlun yer alır.\n\nSık yapılan hata, konşimentoya içerdeki kap sayısını yazmadan yalnızca \"1 konteyner\" yazmaktır. KTM 170. maddenin 4. fıkrasına ve Lahey-Visby Kuralları IV. madde 5(c) bendine göre bu durumda konteynerin tamamı tek kap sayılır ve kayıp halinde sorumluluk sınırı tek kap üzerinden hesaplanır. Dökme akaryakıt ise konteynerle değil tankerle gelir; lisans ve yasak konuları [Rusya'dan akaryakıt ithalatı](/blog/fuel-export-turkey) yazısında.\n\n[[fig:2]]\n\n## Konteyner için Incoterms kuralı\n\nMilletlerarası Ticaret Odası, Incoterms 2020'nin 11 kuralını çok türlü taşıma dahil her taşıma türü için yedi ve yalnızca deniz ile iç su yolları için dört kural olarak ayırır. FOB'da satıcı malı gemiye yükleyerek teslim eder, FCA'da ise belirlenen yerde taşıyana verir. Konteyner gemiye binmeden çok önce terminalde teslim edildiği için FCA, CPT veya CIP öneririz: risk, satıcının artık kontrol etmediği gemi güvertesinde değil, konteynerin teslim anında geçer. Alıcının bankası yükleme konşimentosu (on board B/L) istiyorsa Incoterms 2020 tarafların FCA'da da bunu kararlaştırmasına izin verir. Kurallar [Incoterms rehberinde](/incoterms) özetleniyor.\n\n## Navlun, liman masrafları ve konteynerin beklemesi\n\nKTM'nin 164. maddesine göre navlunu tarafların anlaşması belirler. Hattın teklifinde deniz navlunu, ek ücretler ve yükleme ile tahliye limanlarındaki terminal masrafları ayrı satırlar halinde yer alır, bu yüzden teklifler satırların tam listesiyle karşılaştırılır. Navlun veya geminin bekleme ücreti alıcıya bırakılıyorsa bu konşimentoya yazılır ve taşıyan 160. maddeye göre ödeme yapılana kadar yükü hapsedebilir. Konteynerin ücretsiz kullanım süresini ve aşım ücretlerini rezervasyonda yazılı olarak sorun.\n\nRotalar ve limanlar [navlun ve rota sayfalarında](/freight) karşılaştırılabilir, sevkiyat için uygun kutu [deniz konteyneri kataloğunda](/catalog?q=deniz+konteyneri) bulunur.",
+  "body": "St. Petersburg'dan Türkiye'ye konteyner taşımacılığı, Rusya'dan Türkiye'ye konteyner göndermenin güzergâhlarından biridir ve Baltık'taki limandan düzenli deniz hatlarıyla yapılır: Rus ihracatçı hat operatöründen yer ayırtır, yüklü konteyneri terminale teslim eder, ihracatı Avrasya Ekonomik Birliği (AEB) Gümrük Kodu'na göre yapar ve konşimentoyu alır. Bu güzergâh için tek bir transit süre yoktur. Süre gemi tarifesinden, aktarmadan ve limanların çalışmasından oluşur, bu yüzden yükleme tarihindeki belirli bir hattın tarifesinden okunur.\n\n## Hat tarifesi ve St. Petersburg'dan Türkiye'ye konteyner süresi\n\nRusya Ticari Denizcilik Kanunu'nun (Rusça kısaltmasıyla KTM) 114.4 maddesine göre deniz hattı tarifeye göre çalışır ve hat operatörü tarifesini en az önümüzdeki üç ay için belirler; zorunlu uğrak limanlarını, bunların sırasını ve varış limanına planlanan uğrak tarihlerini tarifede gösterir. Tarifeden izin verilen sapma dört günü geçemez, tarife ve bir yük birimi için azami taşıma ücreti de operatörün sitesinde ücretsiz yayımlanır.\n\nBu nedenle Türkiye'ye sefer süresini reklamdaki \"N günden başlayan\" rakamdan değil, seçilen seferin tarifesinden alın ve planlanan varış tarihini operatörden yazılı isteyin.\n\n[[fig:1]]\n\n## Kapıdan kapıya sürenin parçaları\n\nToplam süre deniz geçişinden uzundur. Göndericinin deposundan alıcının deposuna kadar geçen süreye konteynerin kabul kapanışından (cut-off) önce terminale getirilmesi, tarifeli gemiyi bekleme, deniz geçişi, sefer direkt değilse ara limanda aktarma, tahliye ve Türkiye'deki gümrük işlemleri girer. Seferler arasındaki farkın büyük kısmını aktarma ve liman gecikmeleri yarattığı için seferin direkt olup olmadığını, değilse konteynerin hangi limanda gemi değiştirdiğini sorun.\n\nTaşıyanın gecikmeden doğan sorumluluğu KTM'nin 170. maddesine göre sözleşmede ödenecek navlun tutarını aşmaz, bu yüzden varış tarihi önemliyse süre sözleşmeye yazılır. Alıcının fabrikasında üretim durursa bunun maliyetini hat ödemez, bu risk satış sözleşmesinde paylaştırılır.\n\n## St. Petersburg'dan Türkiye'ye konteyner için rezervasyon ve konşimento\n\nHer şey rezervasyonla (booking) başlar: ihracatçı seferi ayırtır, boş konteyneri teslim alır ya da yükü terminale getirir. Ardından mal ihracat rejimine alınır: AEB Gümrük Kodu'nun 140. maddesine göre bunun için varsa ihracat vergileri ödenir, yasak ve kısıtlamalara uyulur. Türkiye'deki gümrük işlemleri ve alıcının belge seti Türk tarafındaki gümrük müşavirine teyit ettirilir.\n\nYük teslim alındıktan sonra taşıyan, gönderenin talebi üzerine konşimento düzenler (KTM madde 142). Madde 144'e göre konşimentoda taşıyan, yükleme ve tahliye limanları, gönderen, alıcı, yükün tanımı, kap adedi, ağırlık, ambalajın dış durumu ve alıcı ödeyecekse navlun yer alır.\n\nTipik bir hata, konşimentoya içerdeki kap sayısını yazmadan yalnızca \"1 konteyner\" yazmaktır. KTM 170. maddenin 4. fıkrasına göre bu durumda konteynerin tamamı tek kap sayılır ve kayıp halinde sorumluluk sınırı tek kap üzerinden hesaplanır. Dökme akaryakıt ise konteynerle değil tankerle gelir; lisans ve yasak konuları [Rusya'dan akaryakıt ithalatı](/blog/fuel-export-turkey) yazısında.\n\n[[fig:2]]\n\n## Konteyner için Incoterms kuralı\n\nMilletlerarası Ticaret Odası, Incoterms 2020'nin 11 kuralını çok modlu taşımacılık dahil her taşıma türü için yedi ve yalnızca deniz ile iç su yolları için dört kural olarak ayırır. FOB'da satıcı malı gemiye yükleyerek teslim eder, FCA'da ise belirlenen yerde taşıyana verir. Konteyner gemiye yüklenmeden çok önce terminalde teslim edildiği için FCA, CPT veya CIP öneririz: risk, satıcının artık kontrol etmediği gemi güvertesinde değil, konteynerin teslim anında geçer. Alıcının bankası yükleme konşimentosu (on board B/L) istiyorsa Incoterms 2020 tarafların FCA'da da bunu kararlaştırmasına izin verir. Kurallar [Incoterms rehberinde](/incoterms) özetleniyor.\n\n## Navlun, liman masrafları ve konteynerin beklemesi\n\nHat teklifinde deniz navlununu, ek ücretleri ve yükleme ile tahliye limanlarındaki terminal masraflarını ayrı satırlar halinde isteyin, çünkü teklifler ancak satırların tam listesiyle karşılaştırılabilir. Navlunu alıcı ödeyecekse bu, KTM'nin 144. maddesine göre konşimentoya yazılır. Konteynerin ücretsiz kullanım süresini ve aşım ücretlerini rezervasyonda yazılı olarak sorun.\n\nRotalar ve limanlar [navlun ve rota sayfalarında](/freight) karşılaştırılabilir, sevkiyat için uygun konteyner [deniz konteyneri kataloğunda](/catalog?q=deniz+konteyneri) bulunur.",
   "faq": [
     {
       "q": "St. Petersburg'dan Türkiye'ye konteyner kaç günde gelir?",
-      "a": "Tek bir süre yoktur: süre hattın tarifesine, aktarmaya ve limanların çalışmasına bağlıdır. Tescilli hattın operatörü varış limanına planlanan uğrak tarihlerini tarifede gösterir ve KTM'ye göre izin verilen sapma dört güne kadardır."
+      "a": "Tek bir süre yoktur: süre hattın tarifesine, aktarmaya ve limanların çalışmasına bağlıdır. Deniz hattının operatörü varış limanına planlanan uğrak tarihlerini tarifede gösterir ve KTM'ye göre izin verilen sapma dört güne kadardır."
     },
     {
       "q": "Konteyner için FOB mu FCA mı seçilmeli?",
@@ -30,12 +30,16 @@
       "url": "https://sudact.ru/law/ktm-rf/glava-vii.1/statia-114.4/"
     },
     {
-      "title": "Rusya Ticari Denizcilik Kanunu, bölüm VIII: deniz yoluyla yük taşıma sözleşmesi, konşimento (md. 142, 144), süre (md. 152), sorumluluk (md. 170), Rusça",
-      "url": "https://sudact.ru/law/ktm-rf/glava-viii/"
+      "title": "Rusya Ticari Denizcilik Kanunu, madde 142: konşimentonun verilmesi (Rusça)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-142/"
     },
     {
-      "title": "Lahey-Visby Kuralları, madde IV (Carriage of Goods by Sea Act 1971, ek)",
-      "url": "https://www.legislation.gov.uk/ukpga/1971/19/schedule"
+      "title": "Rusya Ticari Denizcilik Kanunu, madde 144: konşimentonun içeriği (Rusça)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-144/"
+    },
+    {
+      "title": "Rusya Ticari Denizcilik Kanunu, madde 170: taşıyanın sorumluluğunun sınırı, gecikme ve konteyner (Rusça)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-8/statia-170/"
     },
     {
       "title": "AEB Gümrük Kodu, bölüm 21: ihracat rejimi, madde 139–140 (Rusça)",
@@ -75,7 +79,7 @@
         },
         {
           "title": "Terminal",
-          "text": "Konteyneri kabul kapanışından önce teslim"
+          "text": "Konteyner kabul kapanışından önce terminalde"
         },
         {
           "title": "İhracat",
@@ -87,7 +91,7 @@
         },
         {
           "title": "Teslim",
-          "text": "Navlun ve masrafların ödenmesi, Türkiye'de müşavirle çekiş"
+          "text": "Navlun ve masrafların ödenmesi, Türkiye'de müşavirle gümrük işlemleri"
         }
       ]
     }
