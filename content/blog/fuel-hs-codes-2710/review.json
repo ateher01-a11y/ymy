@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T12:43:41.125337+00:00",
+  "advego": {
+    "water": 61.6,
+    "classicNausea": 4.0
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Неполное определение мазута: «Дополнительное примечание ЕАЭС 1 к группе 27 относит к мазутам тяжёлые дистилляты с температурой начала кипения 200 °C или более по ASTM D86». По ЕТТ (alta.ru) признаки совокупные: НК ≥ 200 °C по ASTM D86, керосино-газойлевых фракций до 350 °C по ASTM D1160 не более 17 об.% (Ф5 по ГОСТ 10585 — не более 22 об.%), плюс требования к температуре вспышки (ASTM D93) и др. Перечислить все признаки или написать «среди прочих признаков… полный перечень в примечании». Остальное подтверждено по ЕТТ группа 27: 70 мас.%, границы 210/250/350 °C (ISO 3405/ASTM D86), 2710 19 210 0, 2710 19 42 (421 0 летнее), 46, 48, 62/64/66/68 с мазутами …1, 2710 20, 2710 91/99, соседние 2709/2711/2712/2713. Мелочь: коды 2710 19 42/46/48 и 62–68 относятся к «прочим целям», для специфических процессов переработки и химических превращений свои строки (2710 19 310 0, 510, 550) — стоит сказать одной фразой. Lint ru ok, Адвего 61,6% / 4,0."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
