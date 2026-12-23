@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 62.1,
+  "classicNausea": 3.74
+ },
+ "langs": {
+  "ru": {
+   "verdict": "pass",
+   "notes": "Confirmed against the ICC (A) and (C) 1/1/09 texts: clause 4 exclusions, 4.7 only in (B)/(C), war cl.6, strikes cl.7, transit cl.8 with 60 days, cl.16. Insurance on the portal is described as an estimate only, matching platform-facts. ГК 930/947/961 are cited but not in sources: add them. Water 62.1%."
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

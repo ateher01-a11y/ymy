@@ -162,15 +162,15 @@ hs-code-classification	trade	как определить код ТН ВЭД	how 
 import-duties-calculation	trade	расчёт таможенных пошлин	import duty calculation	как рассчитать таможенную пошлину и НДС при импорте	ru
 landed-cost-calculation	trade	расчёт полной стоимости поставки	landed cost calculation	как рассчитать полную стоимость поставки	ru en
 cargo-insurance	trade	страхование грузов при ВЭД	cargo insurance in trade	страхование грузов при ВЭД по условиям ICC	ru en
-container-shipping-spb-turkey	trade	контейнерные перевозки Санкт-Петербург Турция	container shipping St Petersburg Turkey	контейнерные перевозки Санкт-Петербург Турция сроки и порядок	ru en tr
+container-shipping-spb-turkey	trade	контейнерные перевозки Санкт-Петербург Турция	container shipping St Petersburg Turkey	контейнерные перевозки из Санкт-Петербурга в Турцию	ru en tr
 sea-freight-rates	trade	ставки морского фрахта	sea freight rates	из чего складывается ставка морского фрахта	ru en
-rail-freight-china-russia	trade	ж/д перевозки Китай Россия	rail freight China Russia	ж/д перевозки из Китая в Россию сроки и маршруты	ru zh
-multimodal-transport	trade	мультимодальные перевозки	multimodal transport	мультимодальные перевозки что это	ru en
+rail-freight-china-russia	trade	ж/д перевозки Китай Россия	rail freight China Russia	ж/д перевозки из Китая в Россию	ru zh
+multimodal-transport	trade	мультимодальные перевозки	multimodal transport	что такое мультимодальные перевозки	ru en
 bulk-cargo-shipping	trade	перевозка навалочных грузов	dry bulk shipping	перевозка навалочных грузов морем	ru en
-project-cargo-oversized	trade	перевозка негабаритных грузов	project and oversized cargo	перевозка негабаритных грузов разрешения	ru
+project-cargo-oversized	trade	перевозка негабаритных грузов	project and oversized cargo	разрешение на перевозку негабаритного груза	ru
 freight-forwarder-choice	trade	как выбрать экспедитора	how to choose a freight forwarder	как выбрать экспедитора для ВЭД	ru
 payments-in-yuan	trade	расчёты в юанях с поставщиками	paying suppliers in yuan	как платить поставщику в Китае в юанях	ru zh
-currency-control	trade	валютный контроль ВЭД	currency control in foreign trade	валютный контроль при ВЭД что нужно знать	ru
+currency-control	trade	валютный контроль ВЭД	currency control in foreign trade	валютный контроль при ВЭД	ru
 trade-finance-factoring	trade	факторинг для поставщиков	trade finance and factoring	факторинг для поставщика как работает	ru
 export-vat-refund	trade	возврат НДС при экспорте	export VAT refund	как вернуть НДС при экспорте	ru
 certificate-of-origin	trade	сертификат происхождения товара	certificate of origin	сертификат происхождения СТ-1 и форма А	ru en

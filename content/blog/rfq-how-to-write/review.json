@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 63.3,
+  "classicNausea": 4.0
+ },
+ "langs": {
+  "ru": {
+   "verdict": "fail",
+   "notes": "Wrong in-force threshold. Consultant (44-ФЗ ст.24 ч.10 п.1) notes that until 31.12.2027 the electronic запрос котировок limit is 20 млн руб, not 10. Fix the body sentence 'проводить такой запрос по общему правилу можно при НМЦК не выше 10 млн руб.', the figure row 'Предел суммы: 10 млн руб., общее правило' and the FAQ answer: give 20 млн руб until 31.12.2027 and 10 млн after that. Confirmed: ГК 437 п.1, ст.24 ч.2/ч.5, ст.50 ч.3 (2 рабочих дня), 223-ФЗ ч.3.1. Only 3 of 12 paragraphs carry a figure or document, so add facts or cut the generic paragraphs on response time and validity. Water 63.3%."
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

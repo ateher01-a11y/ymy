@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 63.3,
+  "classicNausea": 3.74
+ },
+ "langs": {
+  "ru": {
+   "verdict": "fail",
+   "notes": "Facts checked and confirmed: 44-ФЗ ст.24 ч.4-5, ст.49 ч.3 (0,5–5%, 4 мин, 5 ч, 10 мин, 0,5%), ст.37 ч.1, ГК 447 пп.4-6, 223-ФЗ ч.3.1 ст.3. Fail only because body ends in a broken sentence: last paragraph stops at 'аккредитив или отсрочку согласуют с ним ' with a trailing space and no full stop. Finish the sentence. Water 63.3% is under the 65% limit but over the 60% target, so cut filler while there."
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 64.5,
+  "classicNausea": 3.74
+ },
+ "langs": {
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ru": {
+   "verdict": "fail",
+   "notes": "Ошибка по ст. 7 п. 2 закона № 87-ФЗ: при международной перевозке предел 2 расчётные единицы за кг общего веса действует и для груза с объявленной ценностью (это показывает и сама картинка fig:1). Значит совет «для дорогой партии объявляйте ценность в договоре или оформляйте страховку» и «типичная ошибка: сдают без объявленной ценности» для ВЭД вводят в заблуждение. Переписать: поднять предел можно соглашением по ст. 11 (уточнить её текст по источнику) и страхованием груза; объявленная ценность лимит не снимает. Также не подтверждено источником «введённая законом № 140-ФЗ от 07.06.2025» (на странице ст. 2.2 этого нет): подтвердить ссылкой или убрать. «Ставку фрахта сравнивают последней»: речь о вознаграждении экспедитора, не о фрахте."
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

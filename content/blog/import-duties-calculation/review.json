@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 61.9,
+  "classicNausea": 3.32
+ },
+ "langs": {
+  "ru": {
+   "verdict": "fail",
+   "notes": "Not confirmed: 'Сверх них по главе 12 Кодекса могут действовать специальные, антидемпинговые и компенсационные меры' (ТК ЕАЭС chapter number not verified). Confirm the chapter or drop the reference and say 'меры защиты внутреннего рынка'. Everything else checks out: НДС 22% (НК 164 п.3, п.5), ТК ст.40 пп.4-6, ст.52 п.6 (курс на день регистрации ДТ), ПП 1637 ред.1638 (21 344 ₽ for 4,2–5,5 млн), and the arithmetic 5 410 000 / 270 500 / 1 249 710 / 1 541 554. Water 61.9%."
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

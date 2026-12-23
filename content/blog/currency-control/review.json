@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 63.4,
+  "classicNausea": 3.32
+ },
+ "langs": {
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ru": {
+   "verdict": "fail",
+   "notes": "Неверно по Инструкции № 181-И: пункт 8.2.1 (15 рабочих дней после месяца выпуска) относится к документам, используемых в качестве декларации на товары (п. 8.1.1), а не к обычной ДТ. При обычной ДТ сведения банк получает от таможни, сам импортёр ДТ не сдаёт, а СПД по выпуску нужна в особых случаях (п. 8.8: коммерческий кредит/аванс, п. 8.9). Переписать фразу «Если товар оформлен по декларации на товары, срок по пункту 8.2.1 составляет 15 рабочих дней после месяца, в котором проставлена отметка о выпуске», ответ в FAQ «При ввозе по декларации на товары не позднее 15 рабочих дней после месяца выпуска» и шаг fig:2 «СПД: 15 рабочих дней после месяца выпуска или оформления». Описать, когда при ДТ сведения идут в банк от таможни и когда СПД всё же нужна (п. 8.8, 8.9)."
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}
