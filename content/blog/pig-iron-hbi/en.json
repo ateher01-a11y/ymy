@@ -1,35 +1,119 @@
 {
-  "title": "Pig Iron and HBI Export: Grades, Specifications, Pricing and Shipping",
-  "description": "Pig iron and HBI export explained: how basic pig iron differs from hot briquetted iron, how to read a spec sheet, what drives the price and how to ship a cargo safely.",
-  "keywords": ["pig iron HBI export", "basic pig iron export", "hot briquetted iron supplier", "HBI buy in bulk", "pig iron price FOB Black Sea", "pig iron export documents"],
-  "body": "Pig iron and HBI export is the trade in virgin iron units that steelmakers use to dilute scrap in electric arc furnaces and converters. Russia has long been one of the large exporters of merchant pig iron and also produces hot briquetted iron (HBI). This guide explains how the two products differ, which parameters a buyer checks, how the price is formed and how to get a cargo to the discharge port without losses.\n\n## What pig iron and HBI are and why mills buy them\n\n**Basic pig iron** is smelted in a blast furnace from iron ore and coke and cast into pigs on a pig casting machine. It contains about 93–95% iron and 3.5–4.5% carbon. **HBI** is made by direct reduction of iron ore pellets with natural gas, without a blast furnace: the sponge iron is pressed while hot into dense briquettes so that it oxidises less in storage and transit.\n\nBoth products are needed where scrap alone is not enough:\n\n- **diluting residuals** — copper, tin and nickel from scrap are not removed in melting, and clean iron lowers their share;\n- **steel quality** — flat products, wire rod and automotive grades need a charge low in residual elements;\n- **predictability** — the chemistry of a lot is known in advance, unlike mixed scrap;\n- **energy** — the carbon in pig iron adds chemical heat to the furnace.\n\nFor scrap grades and how scrap itself is traded, see our article on the [scrap metal trade](/blog/scrap-metal-trade).\n\n[[fig:1]]\n\n## Grades and specifications: what to check in the contract\n\nIn Russia, steelmaking pig iron is produced to GOST 805-95 (grades P1, P2, PL1, PL2, PVK and others) and foundry pig iron to GOST 4832-95 with higher silicon. In the international market three groups are used:\n\n| Type | Use | Key parameters |\n|---|---|---|\n| Basic pig iron | EAF and BOF steelmaking | Si usually up to 1%, low P and S |\n| Foundry pig iron | Grey iron foundries | Si about 1.2–3.6% |\n| Nodular pig iron | Ductile iron castings | Very low Mn, P and S |\n\nAn HBI specification states total and metallic iron, metallisation (usually about 92–95%), carbon (roughly 0.8–2%), gangue (SiO2 + Al2O3) and density, which for briquettes is at least 5 g/cm³. Higher metallisation and less gangue mean less slag and lower energy use at the buyer's melt shop.\n\n## How pig iron and HBI prices are formed\n\nThere is no list price for merchant pig iron: deals are linked to price assessments by Fastmarkets, Argus or Platts on bases such as FOB Black Sea or Baltic, FOB Brazil, CFR Italy and CFR US Gulf. The price depends on:\n\n1. **Scrap prices** — pig iron and HBI compete with prime scrap in the charge.\n2. **Chemistry of the lot** — low phosphorus and sulphur earn a premium, deviations a discount.\n3. **Incoterms basis and freight** — the FOB–CFR spread widens when freight rates rise.\n4. **Lot size** — a large vessel is usually cheaper per tonne.\n5. **Payment terms** — letter of credit, prepayment or deferred payment.\n\nHBI usually trades below pig iron but above prime scrap; the exact relation depends on the market and period.\n\n[[fig:2]]\n\n## Logistics: from the plant to the buyer's port\n\nFrom the plant to the port the cargo moves by rail in open gondola wagons, then is loaded in bulk onto bulk carriers — from small vessels of 5,000–15,000 t to Supramax ships of 40,000–55,000 t. Small lots of pig iron also go in containers. Main destinations are Turkey, the Middle East, Asia and the Americas.\n\nPig iron is relatively easy to ship: it tolerates weather, although surface rust is possible. HBI is stricter: under the IMSBC Code it is cargo DRI (A), Group B — when wet it oxidises, heats up and can release hydrogen.\n\n> Never load HBI in rain or onto a wet berth. Ask the carrier for dry holds, temperature and gas monitoring on the voyage, and record loading conditions in the surveyor's report.\n\n## Documents and quality control\n\nPig iron falls under HS heading 7201, HBI and other direct reduced iron under 7203. A standard set includes the contract with specification, commercial invoice, mill quality certificate, certificate of origin, bill of lading, IMSBC shipper's cargo declaration and export declaration. Weight is usually determined by draft survey and quality by an independent inspector from samples taken at loading (for HBI, to ISO 10835). The full list is in our guide to [steel export documentation](/blog/metals-export-documents). Check import restrictions in the destination country and currency control rules with your customs broker and lawyer.\n\n[[fig:3]]\n\n## How to buy or sell pig iron and HBI on the portal\n\nIn the [catalog](/catalog?q=pig+iron) you can find producers and traders, compare FOB and CFR offers and request the specification of a lot. For regular supply, post a [tender](/rfq): sellers quote price and chemistry to your requirements, and payment through a secure escrow deal protects both sides until shipment is confirmed.",
+  "title": "How Pig Iron Differs From Hot Briquetted Iron in Specs and Shipping",
+  "metaTitle": "Pig iron or HBI: GOST 805-95 grades, HS 7203 and IMSBC rules",
+  "description": "Basic pig iron is cast in pigs to GOST 805-95, HBI is reduced without melting. Grades, phosphorus classes, HS codes, sea transport rules and comparing offers by metallic iron.",
+  "keywords": [
+    "hot briquetted iron",
+    "pig iron HBI export",
+    "basic pig iron GOST 805-95",
+    "HBI HS code 7203",
+    "HBI IMSBC Code DRI (A)"
+  ],
+  "body": "Pig iron and hot briquetted iron (HBI) both feed steel furnaces, yet they are made, specified and shipped differently. Russian basic pig iron is cast in pigs to GOST 805-95. HBI belongs to the direct reduction products which, under the explanatory notes to the customs nomenclature, are obtained from ore without melting it. Each therefore has its own specification, its own HS code and its own rules for carriage by sea.\n\n## Basic pig iron grades under GOST 805-95\n\nGOST 805-95 divides the metal into groups by use and composition: P1 and P2 for steelmaking, PL1 and PL2 for foundries, phosphoric PF1–PF3 and high-quality PVK1–PVK3. Silicon sets the grade. P1 has over 0.5 up to 0.9% Si, P2 up to 0.5%, PL1 over 0.9 up to 1.2% and PL2 over 0.5 up to 0.9%.\n\nWithin a grade the metal is split further into groups by manganese, classes by phosphorus and categories by sulphur. For P1 and P2, class A means phosphorus not above 0.1%, class B not above 0.2% and class V not above 0.3%. Sulphur categories 1 to 5 cap it at values from 0.01 to 0.05%. High-quality PVK holds phosphorus to 0.020–0.050% and sulphur to 0.015–0.025%, depending on class and category.\n\nA full designation in the contract therefore has grade, group, class and category. \"P1\" with no phosphorus class leaves open the figure a steelmaker cares about most.\n\n[[fig:1]]\n\n## Pigs, broken pieces and the quality certificate\n\nThe metal is cast into pigs with no notch or with one or two notches, at most 50 mm thick at the notch. The standard offers maximum pig masses of 18, 30, 45 or 55 kg, so the size is agreed to suit the buyer's charging equipment. Broken pieces of up to 2 kg may make up no more than 2% of the lot under clause 4.7. P2, PF3 and PVK3, as well as PL1 and PL2 in small pigs, are the exception with up to 4%.\n\nCarbon is not set in the main tables. Under clause 4.9.1 foundry grades PL1 and PL2 are made with 4.0–4.5% carbon only at the buyer's request, so that condition goes into the contract. The certificate for a lot shows the grade, group, class and category, chemistry, mass, lot number and a reference to GOST 805-95.\n\n## What hot briquetted iron is in customs terms\n\nIn the EAEU tariff HBI falls under 7203 10 000 0, products obtained by direct reduction of ore. The alta.ru card for the code shows export from the Union free of duty, while the 5% base rate applies to imports into it. The explanatory notes to heading 7203 say these products come from ore in lumps or granules, or from concentrate in briquettes and pellets, reduced directly without melting. They usually hold more than 80% metallic iron by mass, have a spongy structure and are used for steelmaking.\n\nThe notes separate this product, by its rough porous surface, from the spongy product of atomised molten pig iron, which has a rounded surface and goes to 7203 90 000 0. GOST 805-95 does not cover HBI. We advise fixing metallic Fe and the other parameters in the contract specification as numbers.\n\nA typical mistake when comparing offers is to set the tonnage price of briquettes against that of pigs with no adjustment for metallic Fe. A tonne of briquettes with 80% metallic Fe gives the furnace less metal than a tonne with 90%, so the fair basis is the cost per tonne of Fe in the charge.\n\n[[fig:2]]\n\n## Shipping HBI by sea under the IMSBC Code\n\nBriquettes travel in bulk as DRI (A). According to the IIMA guide on HBI quality, the IMSBC Code schedule for this cargo requires briquettes moulded at a temperature above 650 °C with a density above 5,000 kg/m³. Fines and small particles under 6.35 mm may not exceed 5% by weight. Cold-moulded briquettes are a different cargo. They have their own schedule, DRI (B), with its own conditions.\n\nAsk the seller for the fines result together with the shipping documents, since that figure ties the cargo to the DRI (A) schedule. The route and vessel options for dry bulk are covered on the [freight page](/freight).\n\n## Pig iron and briquetted iron in the charge instead of scrap\n\nGOST 805-95 intends basic grades for conversion into steel or for remelting in foundries, and the explanatory notes give steelmaking as the use of heading 7203 products. Alloys for deoxidation are covered in the article on [ferrosilicon grades](/blog/ferroalloys).\n\nOffers are listed in the [pig iron and HBI catalog](/catalog?q=pig+iron). The HS code for export can be checked in the [HS code reference](/hs), and a regular shipment with a GOST 805-95 grade or an HBI specification can go out as a [tender](/rfq).",
   "faq": [
-    {"q": "What is the difference between HBI and pig iron?", "a": "Pig iron is smelted in a blast furnace and contains 3.5–4.5% carbon. HBI is made by direct reduction without melting, has about 1–2% carbon, and part of its iron remains as oxides."},
-    {"q": "What is the HS code for pig iron and HBI?", "a": "Pig iron in pigs falls under HS heading 7201, while HBI and other direct reduced iron fall under 7203. Confirm the full national code with your customs broker."},
-    {"q": "What is the minimum lot for pig iron export?", "a": "By sea, lots usually start from several thousand tonnes. Smaller volumes can go in containers, but logistics then cost more per tonne."},
-    {"q": "Why is HBI considered hazardous in shipping?", "a": "In contact with water the briquettes oxidise, heat up and can release hydrogen. They must be loaded dry, and hold temperature and gas are monitored on the voyage."}
+    {
+      "q": "How much silicon is in P1 and P2 pig iron?",
+      "a": "Under GOST 805-95 P1 has over 0.5 up to 0.9% silicon and P2 up to 0.5%. Phosphorus and sulphur are set by the class and category in the designation."
+    },
+    {
+      "q": "What is the HS code for HBI?",
+      "a": "HBI belongs to products obtained by direct reduction of iron ore, EAEU code 7203 10 000 0. A customs broker confirms the final code."
+    },
+    {
+      "q": "What does the IMSBC Code require for HBI?",
+      "a": "As quoted by the IIMA, the DRI (A) schedule requires briquettes moulded above 650 °C with density above 5,000 kg/m³ and no more than 5% fines under 6.35 mm."
+    },
+    {
+      "q": "Why compare HBI offers by metallic iron?",
+      "a": "Metallic iron in direct reduced products is usually above 80%, and its share decides how much metal the furnace receives. Compare the cost per tonne of iron, not per tonne of briquettes."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 805-95 Pig iron. Specifications (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/4/gost_805-95_chugun_peredelnyy_tekhnicheskie_usloviya_vveden.html"
+    },
+    {
+      "title": "Explanatory notes to the EAEU nomenclature, heading 7203 (in Russian)",
+      "url": "https://www.alta.ru/poyasnenia/P7203/"
+    },
+    {
+      "title": "EAEU code 7203 10 000 0, products of direct reduction of iron ore, duty rates (in Russian)",
+      "url": "https://www.alta.ru/tnved/code/7203100000/"
+    },
+    {
+      "title": "IIMA: Guide to HBI quality assessment",
+      "url": "https://www.metallics.org/wp-content/uploads/2025/08/IIMA_Guide_HBI_Quality_Assessment.pdf"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Pig iron vs HBI: main differences", "columns": ["Parameter", "Pig iron", "HBI"], "rows": [
-      {"label": "Process", "values": ["Blast furnace", "Direct reduction"]},
-      {"label": "Iron", "values": ["≈ 93–95%", "Fe total ≈ 88–93%"]},
-      {"label": "Carbon", "values": ["3.5–4.5%", "≈ 0.8–2%"]},
-      {"label": "Form", "values": ["Pigs", "Briquettes"]},
-      {"label": "HS code", "values": ["7201", "7203"]},
-      {"label": "Moisture", "values": ["Rusts", "Heats, hydrogen"]}
-    ]},
-    {"type": "steps", "title": "Export deal for pig iron or HBI", "steps": [
-      {"title": "Specification", "text": "Chemistry, size, FOB or CFR basis"},
-      {"title": "Check and payment", "text": "Counterparty, L/C or escrow"},
-      {"title": "Rail to port", "text": "Gondola wagons, stockpiling at port"},
-      {"title": "Inspection", "text": "Sampling, draft survey, dry holds"},
-      {"title": "Documents", "text": "Bill of lading, certificates, declaration"}
-    ]},
-    {"type": "facts", "title": "Key figures", "items": [
-      {"value": "7201", "label": "HS code: pig iron"},
-      {"value": "7203", "label": "HS code: HBI and DRI"},
-      {"value": "≥ 5 g/cm³", "label": "HBI density"},
-      {"value": "92–95%", "label": "HBI metallisation"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Basic pig iron and HBI",
+      "columns": [
+        "Parameter",
+        "Pig iron",
+        "HBI"
+      ],
+      "rows": [
+        {
+          "label": "Production",
+          "values": [
+            "Smelting, casting into pigs",
+            "Ore reduction without melting"
+          ]
+        },
+        {
+          "label": "Standard",
+          "values": [
+            "GOST 805-95",
+            "Producer specification"
+          ]
+        },
+        {
+          "label": "What is limited",
+          "values": [
+            "Si, Mn, P, S by grade",
+            "Metallic iron"
+          ]
+        },
+        {
+          "label": "Form",
+          "values": [
+            "Pigs of 18–55 kg max",
+            "Lumps, granules, briquettes"
+          ]
+        },
+        {
+          "label": "Metallic iron",
+          "values": [
+            "Not specified",
+            "Usually above 80%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "P1 pig iron under GOST 805-95",
+      "items": [
+        {
+          "value": "0.5–0.9%",
+          "label": "Silicon (over 0.5 to 0.9)"
+        },
+        {
+          "value": "≤ 0.1%",
+          "label": "Phosphorus, class A"
+        },
+        {
+          "value": "≤ 0.01%",
+          "label": "Sulphur, category 1"
+        },
+        {
+          "value": "≤ 2%",
+          "label": "Broken pieces in a lot"
+        }
+      ]
+    }
   ]
 }

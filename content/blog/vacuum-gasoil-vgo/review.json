@@ -19,7 +19,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Section 'Heavy crudes and the hardest oil to refine' and FAQ 'What is the most difficult oil to refine?' are not in ru, rest on Wikipedia only (API <20°/<10°, 'Orinoco extra-heavy oil ... 4.5% sulfur along with vanadium and nickel', discount pricing) and drift off the VGO intent into another query: remove both (and the Wikipedia source) or back them with a primary source. Also 'specifications often label the heavier cut HVGO' changes the ru meaning (specs name the feed VGO or HVGO). Remaining facts match passed ru (Neftegaz, EEC)."
     },
     "es": {
       "verdict": "fail",

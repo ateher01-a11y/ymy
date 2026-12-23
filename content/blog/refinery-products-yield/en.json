@@ -1,34 +1,139 @@
 {
-  "title": "Refinery Product Yields: What a Refinery Makes From a Tonne of Crude",
-  "description": "Refinery product yields explained: which fractions come from crude oil, how much gasoline, diesel and fuel oil a refinery makes, conversion depth and what it means for buyers.",
-  "keywords": ["refinery product yields", "what does a refinery produce", "refinery product slate", "crude oil distillation fractions", "refinery conversion depth", "petroleum refinery products list"],
-  "body": "Refinery product yields are not just a topic for process engineers. For a wholesale buyer they explain why diesel is usually easy to find while gasoline gets tight in spring, where fuel oil, vacuum gas oil and petcoke come from, and why one plant ships mostly light products while another ships mostly dark ones. Here is what comes out of a tonne of crude, what drives the shares and how to use this when you buy.\n\n## From crude fractions to finished products\n\nCrude oil is a mix of hydrocarbons with different boiling points. The crude and vacuum distillation units split it into fractions, and secondary units plus blending turn those fractions into finished products that meet GOST, the EAEU technical regulation TR CU 013/2011 or international specifications (EN 590, EN 228, ISO 8217, ASTM D1655).\n\n| Fraction | Boiling range | What it becomes |\n|---|---|---|\n| Gases | up to ~30 °C | LPG (propane, butane), refinery fuel gas |\n| Naphtha | ~30–180 °C | gasoline after reforming, petrochemical naphtha |\n| Kerosene | ~150–250 °C | jet fuel Jet A-1 / TS-1, technical kerosene |\n| Gas oil (diesel) | ~180–360 °C | Euro 5 / EN 590 diesel, heating oil |\n| Vacuum gas oil | ~350–500 °C | cracker feed, base oils, marine fuel |\n| Vacuum residue | above ~500 °C | bitumen, fuel oil, petroleum coke |\n\nCut points are flexible: a refinery moves them to follow demand. In winter, for example, it may narrow the diesel cut to get less diesel with better cold properties.\n\n[[fig:1]]\n\n## Straight-run yields: what distillation alone gives\n\nDistillation does not change molecules, so the yield depends on the crude itself. Light sweet crude gives more light fractions; heavy sour crude gives less. For a medium sour grade such as Urals, roughly half of the mass ends up as residue boiling above 350 °C, that is, straight-run fuel oil (mazut). The heavier and more sulphurous the crude, the more secondary units a refinery needs to make the same light products.\n\n[[fig:2]]\n\nThat is why plants with distillation only (hydroskimming refineries and many [mini refineries](/blog/mini-refinery-products)) produce a lot of fuel oil and straight-run naphtha, and only limited volumes of on-spec gasoline and ultra-low-sulphur diesel.\n\n## Secondary units and conversion depth\n\nTo turn heavy residue into light products, refineries use conversion and upgrading units:\n\n- **reforming and isomerisation** raise the octane of the naphtha cut;\n- **hydrotreating** cuts sulphur in diesel and kerosene to 10 mg/kg;\n- **fluid catalytic cracking (FCC)** converts vacuum gas oil into gasoline, LPG and light cycle oil;\n- **hydrocracking** turns the same feed mainly into high-quality diesel and jet fuel;\n- **visbreaking, coking and deasphalting** process the vacuum residue into extra distillate and petroleum coke.\n\nIn Russia the key indicator is **conversion depth** (refining depth): the share of crude turned into anything except heating fuel oil, losses and refinery own use. A simple plant is at about 60–70%, a cracking refinery at 75–85%, and a modern complex with coking and hydrocracking reaches 95% or more. The international equivalent for plant complexity is the Nelson Complexity Index.\n\n[[fig:3]]\n\n## By-products and non-fuel products\n\nBesides gasoline, diesel and jet, a refinery turns out a range of products that are traded in bulk: LPG, petrochemical naphtha, [vacuum gas oil](/blog/vacuum-gasoil-vgo) for crackers, paving bitumen, petroleum coke, granulated sulphur from Claus units, base oils, paraffin wax and aromatics. Each usually accounts for only a few percent of throughput, but for buyers they are often the hardest items to source: one plant can be the only producer of a given bitumen grade or coke quality in a region.\n\n## What yields mean for a wholesale buyer\n\n- **Turnarounds.** Refineries schedule maintenance mostly in spring and autumn; output of gasoline and diesel drops for weeks and ex-refinery prices rise.\n- **Plant configuration.** A refinery without a hydrocracker will not offer much jet fuel; one without a coker has no petcoke. Ask which refinery the product comes from.\n- **Batch quality.** The quality certificate covers a specific tank; the same product from two refineries can differ noticeably within the standard.\n- **Delivery basis.** An ex-refinery (FCA) price excludes rail freight and loading fees; compare delivered prices.\n\n> Plan large purchases around refinery turnaround schedules: a fixed-volume contract signed one or two months before the maintenance season is usually cheaper than chasing a cargo in the middle of a shortage.\n\n## Buying refinery products on the portal\n\nIn the [petroleum products catalog](/catalog?q=refinery+products) you can find offers on an ex-refinery or depot basis, compare delivered prices to your city and pay through an escrow deal, so the seller is paid only after acceptance. For regular volumes or niche products such as petcoke or vacuum gas oil, post a [tender](/rfq): suppliers from different refineries quote, and a reverse auction pushes the price down.",
+  "title": "Refinery yield and the products a refinery makes from crude oil",
+  "metaTitle": "Refinery product yields in Russia and the US, by mass and volume",
+  "description": "How much diesel, gasoline and other products refineries make from crude: Russian output in tonnes for 2023, US EIA yields per barrel, processing gain and refining depth.",
+  "keywords": [
+    "refinery yield",
+    "refinery product yields",
+    "refinery yield per barrel",
+    "refining depth Russia",
+    "processing gain"
+  ],
+  "body": "Refinery yield is the share of each product a plant makes from its crude, and Russia and the US report it in different units. Russia counts in tonnes. In 2023 Russian refineries processed 274.9 million t of crude and produced 88 million t of diesel and 43.8 million t of gasoline, according to Interfax, so diesel took about 32% of crude mass and gasoline about 16%. US plants, counted by volume, make more gasoline than distillates. Russian refining depth stands at 84%, Deputy Prime Minister Alexander Novak said in October 2024.\n\n## Three stages of crude processing\n\nThe EIA describes any refinery through three stages: separation, conversion and treating. In separation, crude is heated in furnaces and fed to a distillation column, where fractions part by boiling range. The lightest ones, gasoline fractions and liquefied gases, rise to the top. Kerosene and distillates are drawn from the middle, gas oils lower down, and the heavy residue collects at the bottom.\n\nConversion turns heavy, low-value fractions into light ones. Its main process is cracking, which breaks large molecules with heat, pressure, catalysts and sometimes hydrogen. Alkylation joins gases from cracking into gasoline components, and reforming converts naphtha into a high-octane blendstock. In the final stage streams are blended into finished products; for gasoline the blend recipe is set by octane and vapour pressure.\n\n[[fig:1]]\n\n## Refinery yield in Russia by mass\n\nRussian statistics record output by weight, so shares are taken from tonnes of crude: 88 of 274.9 million t gives diesel 32%, and 43.8 million t gives gasoline 16%. The remaining mass is fuel oil, jet fuel, bitumen, coke, gases and losses. The 2023 summary we used does not break that remainder down by product, so we do not give those figures here.\n\nRefining depth links product output to crude throughput. Novak said the target is to raise it from 84% to 89% by 2036. The higher the depth, the less fuel oil and the more light products a plant gets from the same tonne.\n\n[[fig:2]]\n\n## US refinery yield per barrel in EIA data\n\nThe EIA table for 2023 (preliminary Petroleum Supply Monthly data, March 2024) gives output per 42-gallon barrel in gallons: gasoline 19.57, distillates 12.47, jet fuel 4.41, petroleum coke 2.06, still gas 1.68, hydrocarbon gas liquids 1.55, asphalt and road oil 0.84 and residual fuel oil 0.71. By volume that is about 47% gasoline and 30% distillates. US plants thus make roughly one and a half times more gasoline than distillates, while Russian ones make twice as much diesel as gasoline.\n\nThe total exceeds 42 gallons because of processing gain, which in 2023 was 2.65 gallons per barrel, about 6.3%. Heavy molecules break into lighter ones of lower density, and volume grows. For that reason US shares by volume cannot be compared one to one with Russian shares by mass.\n\n[[fig:3]]\n\n## What drives refinery product yields\n\nThe first factor is the crude slate. According to the EIA, heavy crude needs additional and more costly processing. How grades differ in sulphur and density is explained in the article on [Urals and Brent crude](/blog/crude-oil-grades-urals-brent).\n\nThe second factor is the set of units. A plant without cracking sells its heavy residue as fuel oil, and a plant with deep conversion turns it into light products and coke. The intermediate stream between those steps, vacuum gas oil, is often sold as feed for other refineries, as described in the article on [vacuum gas oil](/blog/vacuum-gasoil-vgo). The EIA also notes that yields per barrel shift from month to month.\n\n## How a buyer of oil products can use yield data\n\nWhen choosing a supplying refinery, we advise looking at its unit configuration and refining depth rather than its crude capacity. They decide whether the plant has steady volumes of diesel, bitumen or fuel oil in the month you need them. A typical mistake is to expect a simple refinery with depth well below the Russian average of 84% to ship light products as regularly as a plant with cracking.\n\nFor export the HS heading depends on the product. Diesel, gasoline, kerosene and fuel oil belong to heading 2710, liquefied gases to 2711, and petroleum coke and bitumen to 2713. The [HS code reference](/hs) lists them, and current offers from refineries and traders with delivery to your city are in the [petroleum products catalog](/catalog?q=petroleum+products).",
   "faq": [
-    {"q": "What does a refinery produce from crude oil?", "a": "The main products are diesel, gasoline, fuel oil, jet fuel and LPG. Refineries also make bitumen, petroleum coke, sulphur, naphtha, vacuum gas oil, base oils and waxes."},
-    {"q": "How much gasoline and diesel come from a tonne of crude?", "a": "It depends on the crude and on the plant. Straight-run distillation of a Urals-type crude gives roughly 15–20% naphtha and 20–25% diesel cut, while a refinery with cracking and hydrocracking can push light product yields above 70%."},
-    {"q": "What is refinery conversion depth?", "a": "It is the share of crude processed into anything other than heating fuel oil, losses and refinery own fuel. The higher it is, the less fuel oil and the more light products a refinery makes."},
-    {"q": "Why does the same product differ between refineries?", "a": "Refineries run different crudes and have different units. All must meet the standard, but within its limits density, sulphur or distillation profile can vary, so check the certificate for each batch."}
+    {
+      "q": "How much diesel do Russian refineries make from crude?",
+      "a": "In 2023 Russian refineries processed 274.9 million t of crude and produced 88 million t of diesel, about 32% of crude mass. In the US distillates make up about 30% by volume and gasoline about 47%."
+    },
+    {
+      "q": "What is refining depth?",
+      "a": "It links product output to the volume of crude processed: the higher it is, the less fuel oil remains. In Russia it is 84%, with a target of 89% by 2036."
+    },
+    {
+      "q": "Why do US refineries put out more volume than the crude they take in?",
+      "a": "Cracking turns heavy molecules into lighter ones of lower density, so volume grows. In 2023 processing gain at US refineries was about 6.3%, while the mass balance still closes."
+    }
   ],
   "figures": [
-    {"type": "steps", "title": "How crude moves through a refinery", "steps": [
-      {"title": "Preparation", "text": "Dewatering and desalting of crude"},
-      {"title": "Atmospheric distillation", "text": "Gases, naphtha, kerosene, diesel and residue"},
-      {"title": "Vacuum distillation", "text": "Residue split into vacuum gas oil and tar"},
-      {"title": "Secondary units", "text": "Reforming, hydrotreating, cracking, coking"},
-      {"title": "Blending and loading", "text": "Finished products to spec, quality certificate"}
-    ]},
-    {"type": "bars", "title": "Straight-run yields of a Urals-type crude", "unit": "% by mass", "note": "Approximate values", "bars": [
-      {"label": "Gas and naphtha (to 180 °C)", "value": 17, "display": "15–20"},
-      {"label": "Kerosene (180–240 °C)", "value": 9, "display": "8–11"},
-      {"label": "Diesel (240–350 °C)", "value": 22, "display": "20–25"},
-      {"label": "Residue (above 350 °C)", "value": 50, "display": "45–55"}
-    ]},
-    {"type": "compare", "title": "Product slate by refinery type", "columns": ["", "Simple (distillation)", "Cracking", "Deep conversion"], "rows": [
-      {"label": "Conversion depth", "values": ["~60–70%", "~75–85%", "95% or more"]},
-      {"label": "Fuel oil share", "values": ["30–40%", "15–25%", "up to 5%"]},
-      {"label": "Euro 5 gasoline", "values": ["little or none", "yes", "yes"]},
-      {"label": "Petroleum coke", "values": ["no", "no", "yes"]},
-      {"label": "Key units", "values": ["CDU/VDU, reformer", "+ FCC or hydrocracker", "+ coker"]}
-    ]}
+    {
+      "type": "steps",
+      "title": "Three stages of refining",
+      "steps": [
+        {
+          "title": "Separation",
+          "text": "Distillation by boiling range"
+        },
+        {
+          "title": "Conversion",
+          "text": "Cracking, alkylation, reforming"
+        },
+        {
+          "title": "Treating",
+          "text": "Blending streams into products"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Russian refining, 2023",
+      "items": [
+        {
+          "value": "274.9 Mt",
+          "label": "Primary crude processing"
+        },
+        {
+          "value": "88 Mt",
+          "label": "Diesel, about 32% of mass"
+        },
+        {
+          "value": "43.8 Mt",
+          "label": "Gasoline, about 16% of mass"
+        },
+        {
+          "value": "84%",
+          "label": "Refining depth, target 89% by 2036"
+        }
+      ]
+    },
+    {
+      "type": "bars",
+      "title": "Products per barrel of crude, US refineries, 2023",
+      "unit": "gallons",
+      "note": "EIA, preliminary data; one barrel is 42 gallons",
+      "bars": [
+        {
+          "label": "Gasoline",
+          "value": 19.57,
+          "display": "19.57"
+        },
+        {
+          "label": "Distillates",
+          "value": 12.47,
+          "display": "12.47"
+        },
+        {
+          "label": "Jet fuel",
+          "value": 4.41,
+          "display": "4.41"
+        },
+        {
+          "label": "Petroleum coke",
+          "value": 2.06,
+          "display": "2.06"
+        },
+        {
+          "label": "Still gas",
+          "value": 1.68,
+          "display": "1.68"
+        },
+        {
+          "label": "Gas liquids",
+          "value": 1.55,
+          "display": "1.55"
+        },
+        {
+          "label": "Asphalt",
+          "value": 0.84,
+          "display": "0.84"
+        },
+        {
+          "label": "Residual fuel oil",
+          "value": 0.71,
+          "display": "0.71"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Interfax: crude processing and gasoline and diesel output in Russia in 2023 (25.01.2024)",
+      "url": "https://www.interfax.ru/business/941855"
+    },
+    {
+      "title": "Parlamentskaya Gazeta: Novak says refining depth will reach 89% by 2036 (03.10.2024)",
+      "url": "https://www.pnp.ru/economics/novak-glubina-pererabotki-nefti-k-2036-godu-uvelichitsya-do-89.html"
+    },
+    {
+      "title": "EIA: Refining crude oil, inputs and outputs (2023 yields)",
+      "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php"
+    },
+    {
+      "title": "EIA: Refining crude oil, the refining process",
+      "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php"
+    },
+    {
+      "title": "EIA FAQ: How many gallons of gasoline and diesel fuel are made from one barrel of oil?",
+      "url": "https://www.eia.gov/tools/faqs/faq.php?id=327&t=9"
+    }
   ]
 }

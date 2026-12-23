@@ -24,3 +24,4 @@ After you, the control agent (REVIEW-TASK.md) checks the topic; only languages i
 - Sentence-length CV ≥0.40 (the lint enforces it), no meta lead-ins ("Ниже собраны…"), no «представляет собой»/«является».
 - One method, stated once, used the same way in body, figures and FAQ.
 - Figures: a "compare" table's `columns[0]` is the header of the row-label column, so each row has `columns.length - 1` values. "steps" items are objects `{ "title": "...", "text": "..." }`, never plain strings. The build check draws every figure and fails on either mistake.
+- Non-Russian versions: the market's main query (for en: main_query in /mnt/project-files/portal/seo-writing/openseo-en-keywords.tsv) must be in metaTitle, title, the first paragraph and 2+ H2s. Link only to sibling articles that are published in that language (plan.tsv `langs`); links go without a language prefix. Wikipedia alone is not a source for numbers.

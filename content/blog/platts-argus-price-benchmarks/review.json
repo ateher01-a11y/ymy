@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Lint ok. Argus European Products Nov 2026 facts and IOSCO FR06/12 2.2(b)/2.10 confirmed in this run. Fails on intent: en main query is 'platts benchmark' (searchers want Platts), but the article is an Argus methodology note with no sourced Platts fact. Fix: (1) metaTitle 'Argus diesel assessments: …' lacks the main query; put 'Platts benchmark' near the start; (2) add 1–2 Platts facts from Platts' own methodology guide (e.g. MOC process, assessment timing) with the URL in sources, or retitle the article and pick another en query; (3) unsourced: 'Argus and Platts use different methods and timing windows' and '…a reporting agency that… does not trade itself' (no source opened; IOSCO text does not say this): source or soften; (4) 'Agency assessments matter where a parcel goes to or comes from the seaborne market' is fine, but the Russia section reads as filler for an en reader; keep it short."
     },
     "es": {
       "verdict": "fail",

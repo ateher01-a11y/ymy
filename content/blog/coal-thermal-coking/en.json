@@ -1,36 +1,114 @@
 {
-  "title": "Thermal vs Coking Coal: Grades, Specs and How to Buy",
-  "description": "Thermal vs coking coal explained for buyers: how the grades differ, which specs (NAR, ash, sulphur, CSR) to fix in a contract and how to compare offers fairly.",
-  "keywords": ["thermal vs coking coal", "thermal coal specifications", "coking coal specifications", "steam coal NAR GAR", "hard coking coal CSR", "Russian coal grades GOST 25543"],
-  "body": "Thermal vs coking coal is the first question in any coal deal: both come from the same basins and travel in the same rail wagons and bulk carriers, yet they are two different commodities with different buyers, specifications and prices. Thermal (steam) coal is burned for heat in power plants, boiler houses and cement kilns, while coking (metallurgical) coal is carbonised in coke ovens to make coke for blast furnaces. This guide shows how to tell them apart by grade and analysis, which parameters belong in the contract and where buyers lose money.\n\n## Thermal vs coking coal: the key difference\n\nThe deciding property is caking. Heated without air, coking coal turns plastic and forms strong, porous coke. Thermal coal does not cake, or cakes only weakly, so what matters is its calorific value. The same tonne is therefore valued differently: a thermal buyer pays for kilocalories, a coking buyer pays for caking ability, coke strength, low ash and low sulphur.\n\n[[fig:1]]\n\n## Coal grades: GOST 25543-2013 and international classes\n\nRussian and CIS suppliers grade coal under GOST 25543-2013, based on volatile matter, caking (plastic layer thickness y) and vitrinite reflectance. In simple terms:\n\n- **thermal grades** — B (brown/lignite), D (long-flame), DG, SS (weakly caking), T (lean), A (anthracite);\n- **coking grades** — G (gas), GZh, Zh (fat), KZh, K (coking), KO, KS, OS (lean caking).\n\nThe line is not absolute: G and T coals sometimes go to power plants, and weakly caking coals are used for pulverised coal injection (PCI). Coking coal is usually sold as a washed concentrate; thermal coal as run-of-mine (DR, 0–300 mm) or sized fractions such as DO (nut, 25–50 mm). International contracts use the classes hard coking coal (HCC), semi-soft coking coal (SSCC), PCI and thermal coal, with rank under ASTM D388.\n\n## Specifications to fix in the contract\n\nFor thermal coal the specification normally states:\n\n1. **Net calorific value as received** (NAR) — typically 5,000–6,300 kcal/kg for bituminous coal and about 2,500–4,000 for brown coal.\n2. **Ash** (dry basis) — often up to 13–15% for export steam coal.\n3. **Total moisture** — 8–15% for bituminous, 25–40% for lignite.\n4. **Sulphur** — usually up to 0.5–1%.\n5. **Volatile matter** and size range.\n\nFor coking concentrate the technological parameters matter more: ash typically 7–10%, sulphur up to 0.6–1%, plastic layer thickness, crucible swelling number (CSN/FSI, ISO 501), Gieseler fluidity and coke strength after reaction, CSR (ISO 18894), above 60–65 for premium grades.\n\n[[fig:2]]\n\n> Check the calorific basis. NAR (net, as received) and GAR (gross, as received) differ by roughly 250–500 kcal/kg, and ADB (air-dried) is higher still. Two offers both saying \"6,000 kcal\" may describe different coal.\n\n## How coal prices are formed\n\nThermal coal is priced against indices: API2 (CIF ARA), API4 (FOB Richards Bay) and NEWC (FOB Newcastle), all on a 6,000 kcal/kg NAR basis. If the delivered calorific value is lower, the price is adjusted pro rata, and excess ash or sulphur triggers penalties. Coking coal has its own benchmarks (for example Premium Low Vol HCC FOB Australia), and the spread between HCC and PCI or thermal coal can be wide. For Russian supply on FCA rail-station terms, add the rail tariff, port handling and freight — compare the delivered price with the [calculator](/tools) and agree the [Incoterms](/incoterms) basis.\n\n## Sampling, inspection and logistics\n\nCoal is a heterogeneous cargo, so quality disputes are settled by correct sampling. Sample under ISO 13909 or ISO 18283 (GOST 10742-71 in Russia), test in an independent lab and, for sea cargoes, appoint a surveyor for a draft survey. Mind the cargo risks: coal can self-heat and ignite in stockpiles and holds (IMSBC Code, Group B), freezes in open wagons in winter, and degrades into fines at each transhipment. See our guide to [dry bulk shipping](/blog/bulk-cargo-shipping) for the sea leg and the article on [metallurgical coke](/blog/coke-metallurgical) for the next product in the chain.\n\n## How to buy coal on the portal\n\nFind suppliers in the [coal catalog](/catalog?q=thermal+coal), compare offers on the same calorific basis and on delivered price, and screen the seller with the [counterparty check](/check). For regular volumes, post a [tender](/rfq) with your specification (grade, size, NAR, ash, sulphur, moisture): suppliers bid, and the escrow deal releases payment only after acceptance and lab analysis of the cargo.\n\n[[fig:3]]",
+  "title": "Thermal Coal vs Coking Coal in the Russian GOST 25543 Classification",
+  "metaTitle": "Coking coal and thermal coal: GOST 25543 grades and HS 2701",
+  "description": "How Russian GOST 25543-2013 separates lignite, hard coal and anthracite, which grades qualify for coking, what thermal buyers check and how HS 2701 12 splits off coal for coking.",
+  "keywords": [
+    "coking coal",
+    "thermal coal",
+    "thermal coal vs coking coal",
+    "GOST 25543-2013 coal grades",
+    "coking coal HS code 2701 12"
+  ],
+  "body": "Thermal coal and coal for coking differ in caking ability and in end use. A coking grade forms a plastic layer when heated without air and fuses into coke, while thermal fuel is burned in boilers for its calorific value. In Russia both are described by GOST 25543-2013. Its Table 12 lists the grades suitable for layer coking, and that list is what a foreign buyer of Russian met coal should hold the seller to.\n\n## Lignite, hard coal and anthracite under GOST 25543-2013\n\nThe standard took effect in Russia on 1 January 2015. It divides solid fossil fuel into three types by three parameters: mean vitrinite reflectance Ro, gross calorific value on a moist ash-free basis and volatile matter yield Vdaf. Lignite (brown coal) has Ro below 0.60% and calorific value below 24 MJ/kg. Hard coal has Ro from 0.40 to 2.59%, calorific value of 24 MJ/kg or more and volatiles of 8% or more, and anthracite starts at Ro 2.20% with volatiles below 8%.\n\nEverything suitable for layer coking is hard coal. Lignite and anthracite go to power generation and special processes, so the question of thermal versus coking use arises only for hard grades.\n\n[[fig:1]]\n\n## Caking properties and coking coal grades\n\nThe subtype is set by the plastic layer thickness y and the free swelling index SI (Table 9 of the standard). For layer coking Table 12 names the grades KZh, K, Zh, GZh, OS, GZhO, KO, G, KS, KSN, DG, TS and SS with their groups and subgroups. The grade is assigned to each seam from seam samples. A washed product takes the grade of the run-of-mine feed that enters the plant.\n\nBlending different grades during washing for coking is allowed only by agreement with the consumer. Such an agreement states the share of each grade and the permitted deviations per lot, per month and per quarter. Without that clause a concentrate sold as grade Zh may in fact be a blend, and the buyer has nothing to argue with.\n\n## Thermal grades for boiler combustion\n\nFor pulverised and grate firing in stationary boilers GOST 25543-2013 allows any lignite and anthracite, as well as hard grades not used for coking. One exception applies. Anthracite A is not used in spreader-stoker furnaces. For ship furnaces Table 12 gives a separate list that includes D, DG, SS, T and A.\n\nFor a foreign buyer the figures that travel with a thermal cargo are calorific value, ash, total moisture, sulphur and size, and each of them should come with the test method and the basis of reporting named in the contract, because an as-received value and a dry-basis value of the same lot are not comparable. Bases matter.\n\nA common buyer mistake is to infer the use of a lot from the letter in its designation. The standard names G, DG and SS both among coking grades and among fuels for combustion. One letter therefore says nothing about purpose, and the contract records the analysis figures together with the intended use.\n\n## HS code for coking coal\n\nHard coal is classified in heading 2701 and bituminous coal in subheading 2701 12. In the EAEU tariff this type has its own code, 2701 12 100 0, and other bituminous fuel is declared under another code within the same subheading. Duty rates and measures depend on the country, date and terms of the shipment, so check them in the [HS code reference](/hs) and with a customs broker.\n\n[[fig:2]]\n\n## Supply contracts for thermal coal and coke-oven blends\n\nWe would record in the contract the grade, group and subgroup under GOST 25543-2013 together with the intended use. For a coking concentrate add the plastic layer thickness y, and for a blend the share of each grade with its permitted deviations. For thermal fuel the calorific value, ash, moisture, sulphur and size class matter more, together with the test methods used to check them at acceptance.\n\nWhat comes out of a coking blend and how the finished product is tested is covered in the article on [metallurgical coke quality](/blog/coke-metallurgical). Offers by basin are listed in the [coal catalog](/catalog?q=coal), and the [delivered-cost calculator](/tools) works out rail or sea delivery to your city.",
   "faq": [
-    {"q": "Can coking coal be burned as thermal coal?", "a": "Technically yes, but it rarely makes sense: coking concentrate usually costs much more than thermal coal of the same calorific value. Caking coals can also form clinker on boiler grates."},
-    {"q": "What is the difference between NAR and GAR?", "a": "NAR is net calorific value as received, GAR is gross calorific value as received. The gap is typically 250–500 kcal/kg, so always compare offers on the same basis."},
-    {"q": "What is PCI coal?", "a": "PCI coal is injected as powder into the blast furnace to replace part of the coke. It sits between thermal and coking coal in price and is judged on carbon content, ash, sulphur and grindability."},
-    {"q": "Which HS code applies to coal?", "a": "Bituminous coal and anthracite fall under HS heading 2701, with separate subheadings for coking coal in many tariffs; lignite falls under 2702. Confirm the exact code with your customs broker."}
+    {
+      "q": "Which coal grades count as coking coal?",
+      "a": "For layer coking GOST 25543-2013 names KZh, K, Zh, GZh, OS, GZhO, KO, G, KS, KSN, DG, TS and SS. Some of them, such as G, DG and SS, are also used for combustion."
+    },
+    {
+      "q": "Can coking coal be burned in a boiler?",
+      "a": "Yes, the standard allows combustion of hard coal of all grades not used for coking. A boiler does not need caking ability, so such coal is bought on calorific value, ash, moisture and sulphur."
+    },
+    {
+      "q": "How does lignite differ from hard coal?",
+      "a": "Under GOST 25543-2013 lignite has vitrinite reflectance below 0.60% and gross calorific value on a moist ash-free basis below 24 MJ/kg. Hard coal has 24 MJ/kg or more."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 25543-2013 Brown coals, hard coals and anthracites. Classification by genetic and technological parameters (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/20/gost_25543-2013_mezhgosudarstvennyy_standart_ugli_burye.html"
+    },
+    {
+      "title": "EAEU code 2701 12 100 0 Coking coal (Alta-Soft, in Russian)",
+      "url": "https://www.alta.ru/tnved/code/2701121000/"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Thermal vs coking coal", "columns": ["Parameter", "Thermal", "Coking"], "rows": [
-      {"label": "End use", "values": ["Power, boilers, cement", "Coke making"]},
-      {"label": "Grades (GOST 25543)", "values": ["B, D, DG, SS, T, A", "G, GZh, Zh, KZh, K, OS"]},
-      {"label": "Key property", "values": ["Calorific value", "Caking, CSR"]},
-      {"label": "Form of supply", "values": ["Run-of-mine or sized", "Washed concentrate"]},
-      {"label": "Ash", "values": ["Often up to 13–15%", "Typically 7–10%"]},
-      {"label": "Price benchmark", "values": ["API2, API4, NEWC", "HCC, PCI indices"]}
-    ]},
-    {"type": "facts", "title": "Typical coal specifications", "items": [
-      {"value": "5000–6300", "label": "Bituminous, kcal/kg NAR"},
-      {"value": "2500–4000", "label": "Brown coal, kcal/kg NAR"},
-      {"value": "7–10%", "label": "Ash in coking concentrate"},
-      {"value": "≤0.6–1%", "label": "Sulphur, usual limit"},
-      {"value": ">60–65", "label": "CSR of premium HCC"}
-    ]},
-    {"type": "steps", "title": "How to buy a coal cargo", "steps": [
-      {"title": "Specification", "text": "Grade, size, NAR, ash, sulphur, moisture"},
-      {"title": "Basis", "text": "NAR or GAR; FCA, FOB or CIF"},
-      {"title": "Supplier", "text": "Check the company and the mine"},
-      {"title": "Sampling", "text": "ISO 13909, independent laboratory"},
-      {"title": "Settlement", "text": "Price adjusted to actual quality"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Coal types under GOST 25543-2013",
+      "columns": [
+        "Type",
+        "Ro, %",
+        "Calorific value, MJ/kg",
+        "Vdaf, %"
+      ],
+      "rows": [
+        {
+          "label": "Lignite",
+          "values": [
+            "below 0.60",
+            "below 24",
+            "—"
+          ]
+        },
+        {
+          "label": "Hard coal",
+          "values": [
+            "0.40–2.59",
+            "24 and above",
+            "8 and above"
+          ]
+        },
+        {
+          "label": "Anthracite",
+          "values": [
+            "from 2.20",
+            "—",
+            "below 8"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Thermal and coking coal",
+      "columns": [
+        "",
+        "Thermal",
+        "Coking"
+      ],
+      "rows": [
+        {
+          "label": "Coal type",
+          "values": [
+            "Lignite, hard coal, anthracite",
+            "Hard coal only"
+          ]
+        },
+        {
+          "label": "Grades",
+          "values": [
+            "All not used for coking",
+            "KZh, K, Zh, GZh, OS, KO and others"
+          ]
+        },
+        {
+          "label": "Key property",
+          "values": [
+            "Calorific value",
+            "Caking, layer y"
+          ]
+        },
+        {
+          "label": "EAEU code",
+          "values": [
+            "By coal type",
+            "2701 12 100 0"
+          ]
+        }
+      ]
+    }
   ]
 }

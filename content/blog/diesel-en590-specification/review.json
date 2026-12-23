@@ -18,8 +18,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Lint clean. DieselNet opened: arctic cetane 49/49/48/47/47 with 51.0 where 98/70/EC applies, CI 46/43, density 820-845 (A-C) and 815-845 (D-F), 800-845/800-840 arctic, flash 55 °C, 10 mg/kg from 1.1.2009, CFPP +5..-20, cloud -10..-34. GOST figures match passed ru and its sources. Recommendation and typical mistake present."
     },
     "es": {
       "verdict": "fail",

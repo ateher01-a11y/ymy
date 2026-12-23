@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Lint clean. API 1509 Annex E groups and methods, Repsol (32/98/115 mm²/s, 0.4-1.2% S, flash 200/230, pour -9) and ORLEN SN 150 (28.8-33.5, 5.0-5.5, VI 95, 210 °C, -12 °C, Noack 18.5) match passed ru and its sources. Recommendation (limits not typical values) and mistake (plain SN 500) present."
     },
     "es": {
       "verdict": "fail",

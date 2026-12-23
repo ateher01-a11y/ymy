@@ -1,35 +1,93 @@
 {
-  "title": "Cargo Insurance for Petroleum Products: Risks, Clauses, Claims",
-  "description": "Cargo insurance for petroleum products: what ICC (A), (B) and (C) cover, how shortage and contamination are handled, deductibles and the documents a claim needs.",
-  "keywords": ["cargo insurance petroleum", "petroleum cargo insurance", "marine insurance oil products", "bulk oil cargo insurance", "fuel shortage insurance claim", "Institute Bulk Oil Clauses"],
-  "body": "Cargo insurance for petroleum products works differently from insuring boxes on a pallet. Fuel does not break or go missing piece by piece; it evaporates, mixes, picks up water and loses a little volume at every transfer. That is why a standard \"all risks\" policy often fails to pay in exactly the situations a buyer bought it for. Below we look at the real risks for diesel, gasoline or fuel oil in transit, which clauses to choose and how to build evidence for a claim.\n\n## What can go wrong with liquid bulk in transit\n\nFor oil products, the big losses are rarely a sunk vessel. They are partial losses:\n\n- **shortage** above normal transit loss: leaking valves, measurement errors, theft at discharge;\n- **contamination and commingling**: water ingress, residues of the previous cargo in the tanks, pumping into the wrong shore tank;\n- **fire and explosion** during loading, transshipment or the voyage;\n- **marine casualties**: grounding, collision, general average, where cargo shares the cost of saving the ship;\n- **terminal risks**: burst hoses or pipelines at the berth or tank farm.\n\nKnow where the line is: normal evaporation and measurement tolerance are not an insured event. How the norms are calculated and written into a contract is covered in our article on [natural loss of petroleum products](/blog/fuel-losses-natural-shrinkage). General rules of insuring goods in foreign trade are in our guide to [cargo insurance in trade](/blog/cargo-insurance).\n\n## Petroleum cargo insurance clauses: ICC (A), (B), (C)\n\nInternational trade uses the Institute Cargo Clauses (ICC) 2009 of the London market. For liquid bulk, insurers also use the specialised Institute Bulk Oil Clauses, which deal with pipeline transfers and quantities measured in shore tanks.\n\n| Clause | What it covers | Typical use |\n|---|---|---|\n| ICC (A) | All risks except those expressly excluded | High-value light products, jet fuel |\n| ICC (B) | Named perils, including sea water ingress | Fuel oil, dark products |\n| ICC (C) | Major casualties only: fire, grounding, collision | Minimum under CIF |\n\nAll three exclude ordinary leakage and ordinary loss in weight or volume, inherent vice, delay and the insolvency of the shipowner. War and strikes risks are added by separate clauses for an extra premium.\n\n[[fig:1]]\n\n## Deductible, sum insured and Incoterms\n\nThe sum insured is usually the CIF value plus 10%, which stands for the buyer's expected profit. Under Incoterms 2020 a CIF seller must insure at least on ICC (C) terms, while a CIP seller must insure on ICC (A) terms, unless the parties agree otherwise. A buyer of light products on CIF should write ICC (A) into the contract or buy top-up cover himself.\n\nShortage claims almost always carry a deductible: a percentage of the cargo quantity that is not reimbursed. Market practice is typically in the range of a few tenths of a percent, but the exact figure and the measurement basis (ship figures or shore figures) must be agreed with the insurer.\n\n> Tip: match the policy deductible to the quantity tolerance in your supply contract. If the contract allows a 0.5% difference and the deductible is 0.3%, part of the shortage will be paid by neither the supplier nor the insurer.\n\n[[fig:2]]\n\n## How to get paid for shortage or contamination\n\nThe insurer pays for a proven loss, so everything depends on the papers collected at discharge:\n\n1. **Record the discrepancy at once**: a tally or out-turn report, a letter of protest to the master or carrier, a remark on the transport documents.\n2. **Call an independent surveyor**: tank gauging before and after discharge plus sealed samples.\n3. **Keep the samples**: sealed retained samples from the load port, the ship's tanks and the shore tank.\n4. **Claim against the carrier**: otherwise the insurer loses its right of recovery and may decline. Under the Hague-Visby Rules the time bar against a sea carrier is usually one year.\n5. **Submit the file to the insurer**: policy, bill of lading, certificate of quality, surveyor reports, ullage report and the loss calculation.\n\n[[fig:3]]\n\n## Rail and road transport\n\nInside Russia and the CIS, oil products mostly travel in rail tank cars and road tankers. The carrier's liability there is limited by law and by the contract, so valuable lots are insured separately. Pay attention to seals and tank calibration: if the seals are intact, it is hard to prove the carrier is at fault, and the policy becomes your main protection.\n\nPollution damage from a spill is not paid by cargo insurance. It falls under the carrier's or facility owner's liability insurance, which is a different policy.\n\n## How to insure petroleum cargo in a deal on the portal\n\nOn YMY you can add insurance directly to a deal. Find the product in the [petroleum products catalog](/catalog?q=petroleum+products), agree the delivery basis and request a policy in the [cargo insurance](/insurance) section: state the product, quantity, route, transport mode and the ICC terms you need. The premium shows up in the delivered-price calculation, and the policy and survey reports are stored with the deal documents.",
+  "title": "Petroleum cargo insurance for tanker parcels and shortage claims",
+  "metaTitle": "Insuring bulk oil cargo: Bulk Oil Clauses and outturn shortage",
+  "description": "Who insures oil products under CIF and CIP, how ICC clauses differ from the Institute Bulk Oil Clauses, when cover starts and ends, and how a shortage claim is calculated.",
+  "keywords": [
+    "petroleum cargo insurance",
+    "bulk oil cargo insurance",
+    "Institute Bulk Oil Clauses",
+    "guaranteed outturn extension",
+    "CIF insurance oil products"
+  ],
+  "body": "Petroleum cargo insurance is arranged either on the standard Institute Cargo Clauses (ICC) or on the Institute Bulk Oil Clauses written for liquid bulk. Shortage on the outturn quantity is handled by a separate extension, All Risks + Guaranteed Outturn, as in form CL433. The order of work is simple. First the Incoterms rule tells you who buys the policy, then you choose the clauses, and then you check from which tank to which tank the cover runs.\n\n## Who buys petroleum cargo insurance under CIF and CIP\n\nUnder Incoterms 2020 the seller insures the goods under CIF and CIP. On CIF the seller's policy needs to meet at least clause (C), which is the minimum level. CIP sets a higher bar and requires cover at the level of clause (A).\n\nFor a tanker parcel this matters. The buyer receives a minimum policy from the seller, and only the wording of its clauses shows whether partial shortage or contamination is covered. If that risk is important to you, wider cover is written into the sales contract, or you insure the cargo yourself. Delivery terms and the split of charges are set out in the [Incoterms reference](/incoterms), and the ICC clauses for general cargo are covered in the article on [cargo insurance in trade](/blog/cargo-insurance).\n\n## Institute Cargo Clauses and Institute Bulk Oil Clauses\n\nICC (A), (B) and (C) were written for any goods and do not reflect that oil is pumped from a shore tank into a ship's tank and back. The Institute Bulk Oil Clauses were drafted for crude and petroleum products carried in bulk. The insurer EFU publishes an extended form, CL433 (01.08.2019), titled \"All Risks + Guaranteed Outturn\". Its insuring clause covers \"all risks of loss of or damage to\" the cargo, and shortage is dealt with in clause 15, the Guaranteed Outturn Extension. Ask for this extension in the sales contract or in the proposal to your own insurer, and then check that this section is actually in the policy.\n\n[[fig:1]]\n\nExclusions deserve the same attention as cover. In CL433, clause 4.2 excludes ordinary loss in weight or volume and 4.3 excludes loss caused by the inherent vice or nature of the cargo, so ordinary shrinkage is not covered without the extension. Where the extension is included, clause 15.5 opens with \"Notwithstanding Clause 4.2\". The shortage is then assessed by comparing bill of lading and outturn figures, and small differences are absorbed by the excess under clause 15.7, which is deducted from the claim.\n\n## Where cover begins and ends for a tanker parcel\n\nUnder clause 8.1 of CL433, cover attaches when the cargo leaves the tanks for loading. It ends on whichever comes first: the cargo entering the storage tanks at discharge, or 30 days after the vessel arrives at the final port. If the vessel waits longer than a month to discharge, the cover is extended in advance. Otherwise the last days at anchor go unprotected, which happens in congested ports.\n\nRoad and rail legs follow their own route, so for a road tanker or rail tank car the policy states the limits separately, from loading at the depot to discharge at the receiver. A common gap is to insure only the sea leg and leave the port transfer and the final delivery without a policy.\n\n## Shortage claims under the Guaranteed Outturn extension\n\nA shortage claim under the extension needs figures from both ends of the voyage. Under clause 15.1, loading and discharge are supervised by independent inspectors approved by the insurer. Their figures are accepted as proof of the quantity shipped and delivered, and the insured pays for the inspection. If an inspector could not attend through no fault of the insured, clause 15.3 accepts terminal figures from automatic tank gauging, though under clause 15.4 the insured has to prove why attendance was impossible. What the inspector does at loading is described in the article on [independent cargo surveyors](/blog/fuel-sampling-surveyor).\n\nThe shortage itself is calculated under clause 15.5. Net bill of lading quantity is compared with net outturn, or gross with gross at the insured's option, by weight or volume as the sales contract provides. Loss between the shore tank and the vessel is the difference between tank and bill of lading figures (15.6). A volume claim carries an excess set as a share of the whole parcel's value, and for a weight claim that excess is 20% higher (clause 15.7).\n\n> Do not sign a CIF contract for a tanker parcel until you have read the seller's policy: its clauses, whether the Guaranteed Outturn extension is there, the exclusions and the clause on the period after the vessel's arrival.\n\n[[fig:2]]\n\n## Insurance estimates for oil cargo on YMY\n\nThe [delivery calculator](/tools) shows insurance only as an estimate. Insurers are not connected to the portal, so the policy is arranged directly with an insurer or through a forwarder. Offers in the [petroleum products catalog](/catalog?q=petroleum+products) state their delivery terms, which shows at once who insures the goods.",
   "faq": [
-    {"q": "Does cargo insurance cover natural loss of petroleum products?", "a": "No. Ordinary leakage and loss in volume are excluded under all ICC terms. Only shortage above the deductible caused by an insured event is paid."},
-    {"q": "Which clauses suit diesel and gasoline: ICC (A) or (C)?", "a": "Light products are usually insured on ICC (A), because the main risks are contamination and partial loss. ICC (C) covers only major casualties and is the minimum a CIF seller must provide."},
-    {"q": "What sum should a fuel cargo be insured for?", "a": "Usually the CIF value plus 10%. This covers the goods, freight, the premium itself and the buyer's expected profit."},
-    {"q": "Do I need a surveyor to make a claim?", "a": "In practice, yes. Insurers want independent quantity figures and sealed samples; without them it is very hard to prove when and why the shortage or contamination happened."}
+    {
+      "q": "Does the seller have to insure a petroleum cargo?",
+      "a": "Under Incoterms 2020 the seller insures on CIF and CIP. On CIF cover at the level of clause (C) is enough, on CIP cover at the level of clause (A) is required."
+    },
+    {
+      "q": "Will insurance cover a shortage of oil product?",
+      "a": "Check whether the policy carries an All Risks + Guaranteed Outturn extension, as in form CL433. Without it, clause 4.2 of CL433 excludes ordinary loss in weight or volume. With it, clause 15.5 assesses the shortage from bill of lading and outturn figures, and the clause 15.7 excess is deducted."
+    },
+    {
+      "q": "Can I buy an insurance policy on the YMY portal?",
+      "a": "No. The portal shows an estimate of the insurance charge, and the policy is arranged with an insurer or through a forwarder."
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Which risks ICC terms cover", "columns": ["Risk", "ICC (A)", "ICC (B)", "ICC (C)"], "rows": [
-      {"label": "Fire, explosion", "values": ["Yes", "Yes", "Yes"]},
-      {"label": "Grounding, collision", "values": ["Yes", "Yes", "Yes"]},
-      {"label": "Sea water ingress", "values": ["Yes", "Yes", "No"]},
-      {"label": "Leak, mixing in transfer", "values": ["Yes", "No", "No"]},
-      {"label": "Ordinary loss", "values": ["No", "No", "No"]},
-      {"label": "War, strikes", "values": ["Separate", "Separate", "Separate"]}
-    ]},
-    {"type": "facts", "title": "Key insurance figures", "items": [
-      {"value": "CIF + 10%", "label": "Usual sum insured"},
-      {"value": "ICC (C)", "label": "CIF seller minimum"},
-      {"value": "ICC (A)", "label": "CIP seller minimum"},
-      {"value": "1 year", "label": "Time bar vs sea carrier"}
-    ]},
-    {"type": "steps", "title": "Claiming for shortage or contamination", "steps": [
-      {"title": "Record", "text": "Out-turn report and protest at discharge"},
-      {"title": "Surveyor", "text": "Tank gauging before and after discharge"},
-      {"title": "Samples", "text": "Sealed samples from every point"},
-      {"title": "Carrier claim", "text": "Keeps the insurer's right of recovery"},
-      {"title": "Claim file", "text": "Policy, B/L, reports, loss calculation"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Clauses for insuring liquid bulk cargo",
+      "columns": [
+        "Clause",
+        "What it covers",
+        "Where used"
+      ],
+      "rows": [
+        {
+          "label": "ICC (C)",
+          "values": [
+            "Minimum cover",
+            "Seller's minimum on CIF"
+          ]
+        },
+        {
+          "label": "ICC (A)",
+          "values": [
+            "All risks except exclusions",
+            "Seller's minimum on CIP"
+          ]
+        },
+        {
+          "label": "Bulk Oil, All Risks + Guaranteed Outturn (CL433)",
+          "values": [
+            "All risks, shortage under clause 15",
+            "Tanker parcels, on request"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Documents for a shortage claim",
+      "steps": [
+        {
+          "title": "Loading",
+          "text": "Inspector figures or automatic terminal gauging"
+        },
+        {
+          "title": "Samples",
+          "text": "Sealed and recorded in a report"
+        },
+        {
+          "title": "Discharge",
+          "text": "Inspector figures compared with the B/L"
+        },
+        {
+          "title": "Claim",
+          "text": "Shortage report and policy to the insurer"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "ICC Academy: Incoterms 2020, CIP or CIF (insurance level under clauses A and C)",
+      "url": "https://academy.iccwbo.org/incoterms/article/incoterms-2020-cip-or-cif/"
+    },
+    {
+      "title": "Institute Bulk Oil Clauses, All Risks + Guaranteed Outturn, CL433 (01.08.2019), EFU wording",
+      "url": "https://efuinsurance.com/resource/clauses/marine/33.pdf"
+    }
   ]
 }

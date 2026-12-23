@@ -1,33 +1,114 @@
 {
-  "title": "Ferroalloys and Ferrosilicon: Grades, Specs and Bulk Buying",
-  "description": "Ferroalloys and ferrosilicon for steelmaking and foundries: FeSi 45, 65 and 75 grades, ISO and GOST specs, sizing, big bags, UN 1408 shipping and lot checks.",
-  "keywords": ["ferroalloys ferrosilicon", "ferrosilicon 75 supplier", "ferrosilicon 65", "ferroalloys bulk", "ferromanganese and silicomanganese", "ferrosilicon ISO 5445"],
-  "body": "Ferroalloys are alloys of iron with silicon, manganese, chromium and other elements that steelmakers and foundries add to molten metal for deoxidation and alloying. Ferrosilicon is the highest-volume ferroalloy: almost every heat of steel uses some of it. This guide explains the main ferroalloys and ferrosilicon grades, what to check on the mill certificate, how the material is packed and shipped, and how to buy it in bulk without surprises.\n\n## What ferroalloys are and why steelmakers need them\n\nFerroalloys go into the melt in small amounts, yet they set the chemistry and properties of the finished steel. Their main jobs:\n\n- **deoxidation** — removing oxygen from the melt (ferrosilicon, silicomanganese, aluminium);\n- **alloying** — adding strength, corrosion or wear resistance (ferromanganese, ferrochrome, ferromolybdenum, ferrovanadium);\n- **cast iron inoculation** — ferrosilicon and inoculant blends in foundries;\n- **metallothermic reduction** — ferrosilicon as a reducing agent, for example in magnesium production.\n\n[[fig:1]]\n\n## Ferrosilicon grades: ISO 5445 and GOST 1415-93\n\nInternational contracts usually refer to ISO 5445; Russian and CIS mills produce to GOST 1415-93, whose grades are marked FS (ФС) plus the approximate silicon content:\n\n| Grade | Silicon, % (approx.) | Typical use |\n|---|---|---|\n| FeSi 45 (FS45) | 41–47 | Deoxidation of common steels |\n| FeSi 65 (FS65) | 63–68 | Steelmaking |\n| FeSi 75 (FS75) | 74–80 | Steel, foundry, metallothermy |\n| FeSi 90 (FS90) | 87–95 | Special steels, chemicals |\n\nBesides silicon, the certificate limits aluminium, carbon, phosphorus and sulphur. Electrical and transformer steels need low-aluminium ferrosilicon, which is specified separately and usually costs more. Always check exact impurity limits against the standard and the mill's specification.\n\n[[fig:2]]\n\n## Sizing, packing and transport\n\nFerrosilicon is sold as lumps; the most common sizes are 10–50 mm and 10–100 mm, while foundries use fines such as 0–3 or 3–10 mm. Put the size range and the maximum share of undersize in the contract: extra dust means losses when the alloy is added to the ladle.\n\nPacking is 1-tonne big bags (FIBC) or bulk in rail wagons and containers. Ferrosilicon with 30–90% silicon can release toxic and flammable gases (phosphine, arsine) in contact with moisture, so at sea it is dangerous cargo UN 1408, class 4.3, and must travel in dry, ventilated holds under the IMSBC and IMDG Codes.\n\n> Do not accept ferrosilicon that was stored in the open or arrives in wet big bags: moisture degrades the product and can build up dangerous gas in a closed warehouse or hold.\n\n## Other high-volume ferroalloys\n\nAlongside ferrosilicon, melt shops buy ferromanganese (ISO 5446, GOST 4755-91), silicomanganese (ISO 5447, GOST 4756-91) and ferrochrome (ISO 5448, GOST 4757-91). High-carbon ferrochrome feeds stainless steel production; silicomanganese goes into rebar and long products. In trade documents all of them fall under HS heading 7202; the exact subheading depends on the alloy and its element content — check the [HS code lookup](/hs) and confirm with your customs broker.\n\n## How to check a lot before you pay\n\n1. Ask for the producer's certificate of analysis with heat number and chemistry.\n2. Match grade, size and packing against the contract.\n3. For large lots, book independent sampling and analysis by a surveyor at the port or rail station.\n4. Vet the seller: the ferroalloy market has many traders with no warehouse and no track record — run a [counterparty check](/check).\n\n[[fig:3]]\n\nFerroalloy prices follow the steel market and price-reporting agencies rather than the LME directly; see our guide to [LME metal prices](/blog/metal-pricing-lme). For electric-arc furnace feedstock, read [scrap metal trade](/blog/scrap-metal-trade).\n\n## How to buy ferroalloys on the portal\n\nFind producers and traders in the [ferrosilicon catalog](/catalog?q=ferrosilicon), compare offers delivered to your plant or port, and pay through an escrow deal — the seller is paid after acceptance and quality confirmation. For regular supply or a non-standard size, post a [tender](/rfq): suppliers send their prices, and a reverse auction helps push the cost down.",
+  "title": "Ferrosilicon Grades Under GOST 1415-93 and Their Composition",
+  "metaTitle": "FeSi grades FS75, FS65, FS45: GOST 1415-93 composition table",
+  "description": "Silicon, aluminium and phosphorus limits for Russian FeSi grades from FS20 to FS90, size classes, the gas hazard of wet alloy and what a foreign buyer writes into the contract.",
+  "keywords": [
+    "ferrosilicon",
+    "ferroalloys",
+    "ferrosilicon FS75 composition",
+    "GOST 1415-93 ferrosilicon grades",
+    "ferrosilicon size class"
+  ],
+  "body": "Russian ferrosilicon is supplied to GOST 1415-93, a standard harmonised with ISO 5445-80 that covers alloy for steelmaking and foundry use. The number in a grade such as FS75 stands for silicon. Impurity limits and the size class decide whether a particular melt shop will accept the material. Most of the risk sits in three lines of the specification: grade, size class and packing, the last because alloy with 30 to 90% silicon gives off gas, and more of it the wetter it gets.\n\n## Ferrosilicon grades and silicon content in GOST 1415-93\n\nThe standard, as amended by Amendment No. 1 (Rostekhregulirovanie order No. 93-st of 20.04.2005), lists grades from FS20 to FS90. Silicon runs 87–95% in FS90, 74–80% in FS75, 68–74% in FS70, 63–68% in FS65, 47–52% in FS50, 41–47% in FS45, 23–29% in FS25 and 19–23% in FS20. The lower bound in the table reads \"over\". An alloy with exactly 74% Si therefore does not qualify as FS75.\n\nImpurities are set for each grade separately. Sulphur is capped at 0.02% throughout. Carbon may not exceed 0.1% from FS50 to FS90, 0.2% in FS45, and 0.8 and 1.0% in FS25 and FS20, while phosphorus ranges from 0.03% in FS90 to 0.10% in FS20.\n\n[[fig:1]]\n\n## Aluminium limits and the choice of a FeSi grade\n\nFor grades FS45 to FS90 the standard allows more aluminium than any other impurity: up to 3.5% in FS90, 3.0% in FS75, 2.5% in FS65, 2.0% in FS70 and FS45 and 1.8% in FS50. In FS25 and FS20 the aluminium limit is 1.0%, the same as for manganese. Where aluminium in the steel or casting is unwelcome, there is FS70Al1 with no more than 1.0% Al and 0.3% Cr.\n\nA typical enquiry mistake is to ask for FS75 without an aluminium limit. GOST permits up to 3.0% Al in that grade, so a lot can pass the standard and still fail the process of a mill with a tight aluminium window. We would write the aluminium ceiling into the specification as a number.\n\n## Size classes in a FeSi order\n\nThe standard defines the product as an iron-silicon master alloy with 8.0 to 95% silicon by mass, made by reduction, and addresses it to steelmaking and foundries. It does not say which grade suits which process. The grade follows the silicon and impurity limits set by the plant metallurgist, and under section 3 the order states the quantity, how the lot is formed, the chemistry, the size range and the packing.\n\nTable 2 of GOST 1415-93 sets class 1 at lumps over 100 up to 315 mm, class 2 over 50 up to 200 mm, class 3 over 20 up to 100 mm and class 4 over 10 up to 50 mm. Classes 5–7 cover fines below 20 mm. Oversize and undersize may each be no more than 10% of the lot. Table 2a gives other ranges (100–315, 75–200, 35–100, 10–75 mm and finer), and only there is it stated that no lump may exceed the upper limit by more than 1.15 times. The class follows the grade after a hyphen, for example FS75-2, and the contract should say which of the two tables it refers to.\n\n## Moisture, gas release and ferrosilicon packing\n\nAlloy with 30 to 90% silicon releases hydrogen and toxic phosphine. Hydrogen makes up more than 92% of the evolved gas by volume, phosphine 0.8 to 1.6%. Under clause 5.5 the rate of release grows with moisture and with the surface area of the particles. Under clause 5.6 alloy of that silicon range with particles below 3.2 mm is a dangerous good of subclass 4.3 under GOST 19433, classification code 4323. For a bulk sea shipment the carrier also applies the IMSBC Code entry for the cargo, so confirm the declaration with the forwarder before booking.\n\nUnder clause 8.1 fines below 3.2 mm are packed in steel drums or tight wooden boxes and carried in covered wagons. Coarser alloy goes in such containers only at the buyer's request. Pigs up to 45 kg, lumps up to 25 kg and crushed alloy of 10 to 315 mm travel in bulk in open wagons or in general-purpose containers with watertight loading hatches, and grades with no more than 50% Si may also go in rigid or flexible bulk containers. We would not accept without testing a lot that arrived wet or was stored in the open, because gas release rises with moisture.\n\n[[fig:2]]\n\n## Quality certificate and FeSi sourcing\n\nThe quality document under GOST 1415-93 carries the maker's trademark, grade and size class, gross and net mass, how the lot was formed, chemistry, lot number, number of packages, production date, wagon number and the standard reference. Check the chemistry against the limits of the standard, aluminium and phosphorus first.\n\nOffers are listed in the [FeSi catalog](/catalog?q=ferrosilicon) with the delivered cost to your city. A regular volume is easier to source through a [tender](/rfq) that names grade, size class and packing. Sea carriage of a dangerous cargo is worth discussing early on the [freight page](/freight), and other charge materials are covered in the article on [pig iron and briquetted iron](/blog/pig-iron-hbi).",
   "faq": [
-    {"q": "What is the difference between ferrosilicon 65 and 75?", "a": "Silicon content: about 63–68% in FeSi 65 and 74–80% in FeSi 75. You need less FeSi 75 for the same job and it is preferred in foundries and metallothermy, while FeSi 65 is usually cheaper per tonne."},
-    {"q": "How is ferrosilicon packed?", "a": "Most often in 1-tonne big bags; large lots also go in bulk by rail wagon or container. The key requirement is protection from moisture."},
-    {"q": "Why is ferrosilicon dangerous cargo?", "a": "When wet, ferrosilicon with 30–90% silicon can release phosphine and arsine. At sea it is shipped as UN 1408, class 4.3, with strict dryness and ventilation rules."},
-    {"q": "What is the HS code for ferroalloys?", "a": "Ferroalloys fall under HS heading 7202; the subheading depends on the alloy and the content of its main element. Confirm the final classification with your customs broker."}
+    {
+      "q": "How much silicon is in FS75 ferrosilicon?",
+      "a": "Under GOST 1415-93 FS75 contains over 74 up to 80% silicon, no more than 3.0% aluminium and no more than 0.02% sulphur."
+    },
+    {
+      "q": "How does FS70Al1 differ from FS70?",
+      "a": "Both have over 68 up to 74% silicon, but FS70Al1 allows no more than 1.0% aluminium against 2.0% in FS70. It is chosen when aluminium in the metal is restricted."
+    },
+    {
+      "q": "Why must ferrosilicon be kept dry?",
+      "a": "Alloy with 30–90% silicon releases hydrogen and toxic phosphine, and under GOST 1415-93 the release grows with moisture. Fines below 3.2 mm are dangerous goods of subclass 4.3 under GOST 19433, code 4323."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 1415-93 (ISO 5445-80) Ferrosilicon. Specification and conditions of delivery, with Amendment No. 1 (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/4/gost_1415-93_iso_5445-80_ferrosilitsiy_tekhnicheskie.html"
+    },
+    {
+      "title": "Amendment No. 1 to GOST 1415-93 (in Russian)",
+      "url": "https://meganorm.ru/Data2/0/4294845/4294845511.htm"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Main ferroalloys and their uses", "columns": ["Alloy", "Key element", "Main use"], "rows": [
-      {"label": "Ferrosilicon", "values": ["Silicon", "Deoxidation, foundry, magnesium"]},
-      {"label": "Ferromanganese", "values": ["Manganese", "Deoxidizing and alloying steel"]},
-      {"label": "Silicomanganese", "values": ["Manganese and silicon", "Rebar, long products"]},
-      {"label": "Ferrochrome", "values": ["Chromium", "Stainless steel"]}
-    ]},
-    {"type": "bars", "title": "Silicon content by ferrosilicon grade", "unit": "% Si", "note": "Approximate values", "bars": [
-      {"label": "FeSi 45", "value": 44, "display": "41–47"},
-      {"label": "FeSi 65", "value": 65, "display": "63–68"},
-      {"label": "FeSi 75", "value": 77, "display": "74–80"},
-      {"label": "FeSi 90", "value": 91, "display": "87–95"}
-    ]},
-    {"type": "steps", "title": "Buying ferrosilicon step by step", "steps": [
-      {"title": "Grade and size", "text": "FeSi 65 or 75, 10–50 or 10–100 mm"},
-      {"title": "Certificate", "text": "Chemistry and heat number from the mill"},
-      {"title": "Packing and transport", "text": "Dry big bags, UN 1408 by sea"},
-      {"title": "Independent analysis", "text": "Surveyor sampling for large lots"},
-      {"title": "Pay after acceptance", "text": "Escrow deal on the portal"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Ferrosilicon grades under GOST 1415-93",
+      "columns": [
+        "Grade",
+        "Silicon, %",
+        "Aluminium, max"
+      ],
+      "rows": [
+        {
+          "label": "FS90",
+          "values": [
+            "over 87 to 95",
+            "3.5%"
+          ]
+        },
+        {
+          "label": "FS75",
+          "values": [
+            "over 74 to 80",
+            "3.0%"
+          ]
+        },
+        {
+          "label": "FS70Al1",
+          "values": [
+            "over 68 to 74",
+            "1.0%"
+          ]
+        },
+        {
+          "label": "FS65",
+          "values": [
+            "over 63 to 68",
+            "2.5%"
+          ]
+        },
+        {
+          "label": "FS45",
+          "values": [
+            "over 41 to 47",
+            "2.0%"
+          ]
+        },
+        {
+          "label": "FS25",
+          "values": [
+            "over 23 to 29",
+            "1.0%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Ferrosilicon and moisture",
+      "items": [
+        {
+          "value": "30–90% Si",
+          "label": "Grades that release gas"
+        },
+        {
+          "value": "> 92%",
+          "label": "Hydrogen share in the gas"
+        },
+        {
+          "value": "0.8–1.6%",
+          "label": "Phosphine share"
+        },
+        {
+          "value": "4.3",
+          "label": "Hazard subclass of fines below 3.2 mm"
+        }
+      ]
+    }
   ]
 }

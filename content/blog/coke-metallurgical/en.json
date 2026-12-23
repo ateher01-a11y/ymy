@@ -1,35 +1,108 @@
 {
-  "title": "Metallurgical Coke: Sizes, CSR/CRI Specs and How to Buy in Bulk",
-  "description": "Metallurgical coke for blast furnaces and foundries: size fractions, ash, sulphur, M25 and CSR/CRI, documents and logistics. What to check before paying for a cargo.",
-  "keywords": ["metallurgical coke", "met coke specifications", "blast furnace coke supplier", "foundry coke wholesale", "nut coke 10-25 mm", "coke CSR CRI"],
-  "body": "Metallurgical coke is the fuel and reducing agent for blast furnaces, foundry cupolas and ferroalloy furnaces. It is made by heating a blend of coking coals without air at about 950–1100 °C, and its quality largely decides blast furnace productivity and the fuel rate per tonne of hot metal. This guide covers the grades and sizes traded in bulk, the specs to read on a certificate and how to organise supply.\n\n## What metallurgical coke is and who uses it\n\nIn a coke oven battery the coal blend stays in the chamber for 15–20 hours. Volatile matter leaves as coke oven gas and by-products, and what remains is a porous, strong carbon material. Producing one tonne of coke typically takes about 1.3–1.4 t of dry coal blend. For the raw material itself, see our article on [thermal vs coking coal](/blog/coal-thermal-coking).\n\nMain consumers:\n\n- **blast furnaces** — lump coke in 25–40, 40–60 and 60+ mm sizes; consumption is typically 300–450 kg per tonne of hot metal, depending on pulverised coal injection (PCI);\n- **foundries** — foundry coke of 60–80 mm and larger with low sulphur for cupolas;\n- **ferroalloys, phosphorus, calcium carbide** — small sizes such as nut coke 10–25 mm;\n- **sinter plants** — coke breeze 0–10 mm as fuel for sintering ore.\n\nDo not confuse coal-based coke with [petroleum coke](/blog/petroleum-coke-petcoke): petcoke has a different structure, more sulphur and other end uses.\n\n[[fig:1]]\n\n## Met coke specifications that matter\n\nOn a certificate of quality, buyers look first at chemistry and strength. Typical ranges for blast furnace coke:\n\n| Parameter | Typical range | Why it matters |\n|---|---|---|\n| Ash (dry basis) | 10–13% | Each extra point of ash raises coke rate and slag volume |\n| Sulphur (dry) | 0.4–0.8% | Sulphur goes into hot metal and needs desulphurisation |\n| Total moisture | 2–6% | Wet quenching adds water you pay for |\n| Volatile matter | up to 1–1.2% | Shows the coke is fully carbonised |\n| M25 / M40 | 85–90% / 75–85% | Cold strength (Micum drum) |\n| M10 | 6–9% | Abrasion; lower is better |\n| CSR / CRI | 55–68% / 22–35% | Hot strength and reactivity |\n\nCold strength is tested in a drum under ISO 556 (GOST 5953 in Russia); CSR and CRI under ISO 18894 or ASTM D5341. For large blast furnaces CSR often matters more than ash: weak coke breaks down in the shaft and spoils gas permeability.\n\n[[fig:2]]\n\n> Write into the contract not only the producer's certificate but also the right to independent sampling at loading. Coke is not uniform across a cargo, and moisture after wet quenching can differ by 2–3 points from the stated value.\n\n## Size fractions and screening\n\nAfter quenching, coke is screened into sizes. Lump coke above 25 or 40 mm goes to the blast furnace, nut coke 10–25 mm to ferroalloy plants or into the blast furnace burden, and breeze to sinter plants. The tighter the size range and the lower the undersize share (often up to 5–8% is allowed), the higher the price. Agree on the allowed undersize and how it is measured at discharge.\n\n## How the metallurgical coke price is formed\n\nThe price follows the cost of coking coal, which is the largest part of production cost, plus size, ash and CSR, and the delivery basis under Incoterms 2020. International deals are usually linked to coke and coking coal price indices; domestic Russian deals to coke plant price lists. Logistics weighs heavily: coke has a bulk density of only about 0.4–0.5 t/m³, so a rail gondola or a ship's hold fills up by volume before it reaches its weight limit.\n\n## Documents and logistics\n\nEach cargo needs a contract, a specification with quality limits, a certificate of quality, a rail waybill or bill of lading, and for export a certificate of origin and customs declaration. Coke of coal falls under HS heading 2704 00; confirm the national code, duties and requirements with your customs broker and in our [HS code lookup](/hs).\n\nInside Russia coke moves in open gondola wagons; for export it ships in bulk carriers or in big bags for small sizes. Transshipment through a port causes some degradation, so M10 and the fines share at discharge are usually worse than at the plant.\n\n[[fig:3]]\n\n## How to buy metallurgical coke on the portal\n\nFind offers from coke plants and traders in the [catalog](/catalog?q=metallurgical+coke), compare sizes, certificates and the delivered price to your plant. For regular volumes, post a [tender](/rfq) with your CSR, ash and sulphur limits, and run a [counterparty check](/check) before the first deal. Payment can go through an escrow deal: the seller is paid after the cargo is received and tested.",
+  "title": "Strength and Reactivity Tests for Metallurgical Coke",
+  "metaTitle": "Coke quality indices M40, M10, CSR and CRI: ISO 556 and 18894",
+  "description": "How cold strength M40, M25 and M10 and hot strength CSR with reactivity CRI are measured under GOST 5953-2020 and GOST R 54250-2023, and how blast-furnace coke is sampled.",
+  "keywords": [
+    "metallurgical coke",
+    "met coke specifications",
+    "coke CSR CRI test ISO 18894",
+    "coke M40 M10 Micum test",
+    "blast furnace coke sampling"
+  ],
+  "body": "Quality indices of metallurgical coke fall into chemical ones (ash, sulphur, moisture, volatile matter) and strength indices obtained in drums. Cold strength M40, M25 and abrasion M10 are measured to GOST 5953-2020, which follows ISO 556:1980. Hot strength CSR and reactivity CRI are measured to GOST R 54250-2023, based on ISO 18894:2018. The method standards set no limits themselves, and the limits come from the producer's TU or the contract, which matters for a foreign buyer reading a Russian quality passport.\n\n## Cold strength M40, M25 and M10 of coke\n\nGOST 5953-2020 replaced GOST 5953-93 and applies with Amendment No. 1 from 1 May 2023. The test uses a steel drum 1000 mm long and 1000 mm in diameter with lifters of 100×50×10 mm angle. A 50 ± 0.5 kg sample of lumps from 20 mm, with the same size-class ratio as the combined sample, is turned at 25 ± 1 rpm for 100 revolutions. This is the Micum test.\n\nThe product is then screened and the indices calculated. M40 and M25 show the share of the sample retained on the 40 mm screen and on the 25×25 mm square screen, so higher values mean stronger lumps. M10 shows the share passing the 10 mm screen, and here lower is better. Another 400 revolutions turn it into the 500-revolution IRSID test with 10, 20 and 40 mm screens.\n\n[[fig:1]]\n\n## Hot strength CSR and reactivity CRI\n\nThe current edition of the method took effect on 1 May 2023, replacing GOST R 54250-2010. A (200 ± 1) g sample of the 19.0–22.4 mm fraction is heated in a reactor to 1100 °C, reacted with carbon dioxide for 120 minutes and cooled in nitrogen. CRI equals the mass loss as a percentage of the initial sample. The residue is then turned in a drum for 600 revolutions over 30 minutes at 20.0 ± 0.1 rpm, and CSR is the share of pieces retained on the 10.0 mm screen.\n\nThe 2010 edition allowed screening on 10.0 or 9.5 mm. The current one keeps only the 10.0 mm screen. We recommend naming the standard with its 2023 edition and the 10.0 mm screen in the contract, so that the supplier's passport and the arbitration laboratory read the method the same way.\n\nFor a buyer outside Russia the simplest check is to ask for the passport values and the method references side by side and to make sure that M40, M25, M10, CSR and CRI are each linked to a named standard and edition rather than to a laboratory's in-house procedure. Without that link the figures cannot be compared. Ask for it.\n\n## Chemical indices of metallurgical coke\n\nAsh, sulphur, moisture and volatile matter are shown in the quality passport of the lot, and their limits come from the producer's TU or the contract specification. Laboratory samples are taken and prepared to GOST 23083 together with the acceptance rules of GOST 2669. Total moisture is determined to GOST 27588, and results are converted between bases to GOST 27313. The CSR method refers to the same documents, so a specification can list the methods for chemistry and hot strength in one place. Which coal grades go into the blend is covered in the article on [thermal and coking coal](/blog/coal-thermal-coking).\n\n## Sampling of blast-furnace coke and acceptance\n\nFor blast-furnace coke, mandatory Annex DA to the Micum standard requires a combined sample of 25 mm and above weighing at least 300 kg. It is screened into classes of 80 mm and above, 60–80, 40–60 and 25–40 mm. Sample moisture before testing must not exceed 5%, otherwise the sample is dried.\n\nA typical acceptance mistake is to test strength in your own laboratory after a long voyage and compare the result with the passport. The standard sets no permitted difference between laboratories, because coke breaks down in transit and its size distribution changes. Arbitration sampling is better done jointly at the loading point, and that condition belongs in the contract.\n\n[[fig:2]]\n\n## Sourcing metallurgical coke on YMY\n\nOffers are listed in the [coke catalog](/catalog?q=metallurgical+coke), and the [delivered-cost calculator](/tools) works out delivery to your city. Coal-based coke should not be confused with the petroleum product, whose properties and uses differ, as the article on [petroleum coke](/blog/petroleum-coke-petcoke) explains. Regular volumes are easier to source through a [tender](/rfq) that states M25, M10, CSR and the test method upfront.",
   "faq": [
-    {"q": "What is the difference between blast furnace coke and foundry coke?", "a": "Foundry coke is larger (usually 60–80 mm and up), denser and lower in sulphur, and is made for cupolas. Blast furnace coke is smaller, and its most important properties are high hot strength (CSR) and low reactivity (CRI)."},
-    {"q": "What do CSR and CRI mean for met coke?", "a": "CRI shows how strongly coke reacts with CO2 at high temperature; CSR is the strength of the coke after that reaction. Blast furnace coke needs high CSR and low CRI, tested under ISO 18894 or ASTM D5341."},
-    {"q": "What is the HS code for metallurgical coke?", "a": "Coke and semi-coke of coal are classified under HS heading 2704 00. Confirm the full national code, duties and requirements with your customs broker."},
-    {"q": "Why does coke moisture matter when buying?", "a": "You pay per tonne, and wet-quenched coke can hold up to 5–6% water. Fix a moisture basis in the contract and adjust the invoiced weight to the actual moisture at receipt."}
+    {
+      "q": "What do M25 and M10 mean in a coke passport?",
+      "a": "M25 is the share of the sample retained on a 25×25 mm screen after 100 revolutions of the Micum drum under GOST 5953-2020. M10 is the share passing a 10 mm screen, and the lower it is, the lower the abrasion."
+    },
+    {
+      "q": "How is coke CSR determined?",
+      "a": "Under GOST R 54250-2023 (ISO 18894:2018) a 19.0–22.4 mm sample is reacted with carbon dioxide for 120 minutes at 1100 °C, then the residue is turned 600 revolutions in a drum. CSR is the share of pieces retained on the 10.0 mm screen."
+    },
+    {
+      "q": "How large a sample is needed to test blast-furnace coke?",
+      "a": "Under Annex DA to GOST 5953-2020 the combined sample of 25 mm and above must weigh at least 300 kg. Each Micum determination is run on 50 kg."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 5953-2020 (ISO 556:1980) Coke with lumps of 20 mm and above. Determination of mechanical strength, with Amendment No. 1 (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_5953-2020_ISO_556_1980_mezhgosudarstvennyy_standart.html"
+    },
+    {
+      "title": "GOST R 54250-2023 (ISO 18894:2018) Coke. Determination of coke reactivity index (CRI) and coke strength after reaction (CSR), replacing GOST R 54250-2010 (in Russian)",
+      "url": "https://files.stroyinf.ru/Data/799/79982.pdf"
+    },
+    {
+      "title": "GOST 25543-2013 Brown coals, hard coals and anthracites. Classification (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/20/gost_25543-2013_mezhgosudarstvennyy_standart_ugli_burye.html"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Coke size fractions and uses", "columns": ["Grade", "Size", "Main use"], "rows": [
-      {"label": "Blast furnace", "values": ["25–40, 40–60, >60 mm", "Blast furnaces"]},
-      {"label": "Foundry", "values": [">60–80 mm", "Cupolas, castings"]},
-      {"label": "Nut coke", "values": ["10–25 mm", "Ferroalloys, BF"]},
-      {"label": "Breeze", "values": ["0–10 mm", "Sintering"]}
-    ]},
-    {"type": "facts", "title": "Typical blast furnace coke specs", "items": [
-      {"value": "10–13%", "label": "Ash (dry)"},
-      {"value": "0.4–0.8%", "label": "Sulphur (dry)"},
-      {"value": "85–90%", "label": "M25 strength"},
-      {"value": "6–9%", "label": "M10 abrasion"},
-      {"value": "55–68%", "label": "CSR"},
-      {"value": "22–35%", "label": "CRI"}
-    ]},
-    {"type": "steps", "title": "From coke oven to buyer", "steps": [
-      {"title": "Coking", "text": "Coking coal blend, 15–20 hours in the oven"},
-      {"title": "Quenching, screening", "text": "Wet or dry quenching, sizing"},
-      {"title": "Testing, certificate", "text": "Ash, sulphur, moisture, M25, CSR, CRI"},
-      {"title": "Shipment", "text": "Gondola wagons, bulk carrier or big bags"},
-      {"title": "Receipt", "text": "Sampling, moisture and undersize adjustment"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Coke strength tests",
+      "columns": [
+        "",
+        "Micum (GOST 5953-2020)",
+        "CSR/CRI (GOST R 54250-2023)"
+      ],
+      "rows": [
+        {
+          "label": "Sample",
+          "values": [
+            "50 kg, lumps from 20 mm",
+            "200 g, 19.0–22.4 mm"
+          ]
+        },
+        {
+          "label": "Treatment",
+          "values": [
+            "100 revolutions, 25 rpm",
+            "CO₂ for 2 h at 1100 °C, then 600 revolutions"
+          ]
+        },
+        {
+          "label": "Indices",
+          "values": [
+            "M40, M25, M10",
+            "CRI, CSR"
+          ]
+        },
+        {
+          "label": "Screen",
+          "values": [
+            "40, 25×25, 10 mm",
+            "10.0 mm"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Strength acceptance of blast-furnace coke",
+      "steps": [
+        {
+          "title": "Sample",
+          "text": "From 25 mm, at least 300 kg"
+        },
+        {
+          "title": "Screening",
+          "text": "80+, 60–80, 40–60, 25–40 mm"
+        },
+        {
+          "title": "Moisture",
+          "text": "No more than 5%, otherwise dry"
+        },
+        {
+          "title": "Drum",
+          "text": "Two determinations of 50 kg each"
+        },
+        {
+          "title": "Report",
+          "text": "Joint sampling at loading"
+        }
+      ]
+    }
   ]
 }

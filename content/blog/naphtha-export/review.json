@@ -10,8 +10,8 @@
       "notes": "only blockers (double colon sentence, filler) fixed by editor per review"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Lint clean. EAEU tariff codes and notes (Subheading Note 4, 90% at 210 °C by ISO 3405, 2710 12 110/150/210-900, C5 35%/C6 55%, special spirits 60 °C, 2710 12 310 0, 411-590) match passed ru and its EEC/Alta sources; no en-only facts. Broker caveats present, nothing on bypassing restrictions."
     },
     "de": {
       "verdict": "fail",

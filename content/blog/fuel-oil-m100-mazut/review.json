@@ -18,8 +18,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Lint clean. All figures (GOST 10585-2013 grades, 50.00 mm²/s / 6.80 °E, water 1.0%, ash 0.05/0.14, H2S 10 ppm, flash 110/90, pour 25/42, 39,900 kJ/kg, designation example, GOST 2517 2 dm³ split and 45 days) match the passed ru and its sources; no en-only facts. Recommendation and mistake (gross mass with water) present; platform facts respected."
     },
     "es": {
       "verdict": "fail",

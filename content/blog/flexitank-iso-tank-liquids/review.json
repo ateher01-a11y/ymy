@@ -18,8 +18,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "Lint ok. Confirmed in this run: TT Club SL25 (not approved packaging under IMDG, DG not carried; 80 drums ≈16,000 l vs 24,000 l; ±3%; 24,000 kg; ≤1,000 l/min; overfilling damages the CTU; container defects; CTU Code + COA CoP; some operators may not recommend rail; entire cargo can be lost); TT Talk (PAS 1008 24,000 kg/24,000 l, 2g rail impact); ITCO TG07 (5 y, 2.5 y within 3 months, 3 months after expiry). UN 1202 for diesel confirmed only in the Bulgarian RTA ADR question list: replace with ADR/IMDG Dangerous Goods List as a source. Minor: compare row 'Tests: None' for the bag sits oddly next to the PAS 1008 rail test; say 'No periodic tests'."
     },
     "es": {
       "verdict": "fail",
