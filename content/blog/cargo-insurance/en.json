@@ -1,37 +1,129 @@
 {
-  "title": "Cargo Insurance in Trade: Who Insures, ICC Clauses and Claims",
-  "description": "Cargo insurance in international trade explained: who must insure under Incoterms 2020, ICC (A), (B), (C) cover, the 110% rule, premiums and how to claim.",
-  "keywords": ["cargo insurance in trade", "marine cargo insurance", "Institute Cargo Clauses A B C", "cargo insurance Incoterms CIF CIP", "open cover cargo policy", "cargo insurance claim"],
-  "body": "Cargo insurance in trade protects the value of goods on their way from the seller's warehouse to the buyer's: at sea, by rail, by truck and during port handling. Carriers are liable only up to low per-kilogram limits, so without a policy a company that loses or damages a shipment often recovers a small fraction of its money. Here is who has to insure under the contract, which cover to choose, what it costs and what to do when a loss happens.\n\n## Who insures the cargo under Incoterms 2020\n\nOnly two Incoterms 2020 rules oblige a party to insure: CIF and CIP. In every other case the party carrying the risk buys a policy if it wants one. Do not confuse risk with cost: under CFR and CPT the seller pays the freight, but risk passes to the buyer at loading or at handover to the first carrier, so it is the buyer who should insure in its own interest. Risk transfer is covered in detail in [Incoterms 2020 explained](/blog/incoterms-2020-guide).\n\n[[fig:1]]\n\n> Buying CIF? The seller only has to provide minimum ICC (C) cover, which excludes theft, water damage and most physical damage. For valuable or fragile goods, require ICC (A) in the contract or insure the cargo yourself.\n\n## ICC (A), (B), (C): what the policy really covers\n\nInternational practice uses the Institute Cargo Clauses of the London market (2009 edition). Many national insurers apply them directly or under their own names such as \"all risks\", \"with average\" and \"free of particular average\".\n\n- **ICC (A)** — all risks: everything is covered except what is expressly excluded. The widest and most common choice.\n- **ICC (B)** — named perils: fire, stranding, collision, earthquake, washing overboard, entry of sea, lake or river water.\n- **ICC (C)** — a short list of major casualties: fire, explosion, stranding or sinking, collision, general average.\n\nAll three share exclusions: wilful misconduct of the insured, ordinary leakage and wear, insufficient packing, inherent vice, delay and carrier insolvency. War and strikes are insured by separate Institute War Clauses and Strikes Clauses. Liquid bulk, with its shrinkage and contamination, has its own rules — see [cargo insurance for petroleum products](/blog/oil-products-insurance-cargo).\n\n## Sum insured and premium\n\nUnder Incoterms the minimum sum insured is 110% of the contract price in the contract currency; the extra 10% covers the buyer's expected profit and costs. Freight and duties are often insured too when they are significant. The premium is a rate applied to the sum insured, and it depends on:\n\n1. the type of goods and packing (bundled steel is cheaper to insure than glass or electronics);\n2. the route, transport mode and number of transshipments;\n3. the clauses (ICC (A) costs more than (C)) and the deductible;\n4. the vessel's age and class and the insured's loss history.\n\nFor ordinary general cargo the rate is usually a fraction of a percent; for high-value, fragile or theft-prone goods and difficult routes it is higher.\n\n[[fig:2]]\n\n## Single policy or open cover\n\nIf you ship rarely, insure each consignment with its own policy. With regular imports or exports an open cover (in Russia, a \"general policy\" under Article 941 of the Civil Code) is usually better: you sign once for a year and declare every shipment to the insurer before it starts. Rates tend to be lower and the risk of forgetting a shipment is minimal. In Russia marine insurance is also governed by Chapter XV of the Merchant Shipping Code.\n\n## What to do when a loss happens\n\nPayment goes to the party that documents the loss correctly and on time. Deadlines for notifying the carrier are short: under the CMR Convention hidden damage must be reported within 7 days of delivery, under the Hague-Visby Rules for sea carriage within 3 days. Preserve your rights against the carrier: after paying, the insurer takes them over by subrogation.\n\n[[fig:3]]\n\nThe usual claim file: policy or certificate, commercial invoice, packing list, bill of lading, CMR or rail waybill with remarks, surveyor's report, the claim to the carrier and its reply, and the loss calculation. Check the exact list and deadlines with your insurer's wording and your lawyer.\n\n## How to insure cargo on the YMY portal\n\nOn the portal you can find goods in the [catalog](/catalog?q=industrial+equipment+import), calculate the delivered price and request a policy straight away in the [cargo insurance](/insurance) section: enter the goods, route, Incoterms rule and value, and partner insurers will quote terms and a rate. An insured shipment is easy to pay through an escrow deal: the seller gets the money only after the cargo is accepted.",
+  "title": "Institute Cargo Clauses A, B and C for import and export shipments",
+  "metaTitle": "Marine cargo insurance: ICC (A), (B), (C) and the transit clause",
+  "description": "Who must insure goods under Incoterms 2020, what Institute Cargo Clauses (A), (B) and (C) cover and exclude, when the policy ends and what the insured does after a loss.",
+  "keywords": [
+    "marine cargo insurance",
+    "institute cargo clauses",
+    "ICC A B C difference",
+    "cargo insurance CIF CIP",
+    "warehouse to warehouse clause"
+  ],
+  "body": "Most marine cargo insurance on international sales is written on the Institute Cargo Clauses of the London market, 1/1/09 edition, in three standard sets. Clauses (A) cover all risks of loss or damage except those expressly excluded, while (B) and (C) cover only the events they list. So a trader checks two things first. Who has to insure under the contract, and which set of clauses suits the goods?\n\n## Who arranges marine cargo insurance under Incoterms 2020\n\nOnly two Incoterms 2020 rules oblige the seller to insure. Under CIF the seller buys cover at the level of Clauses (C), which the ICC calls minimum cover, and under CIP at the level of Clauses (A). On every other rule insurance is optional for whichever party bears the risk at that moment. A buyer on FCA, FOB or CFR who wants protection takes out its own policy. The point where risk passes under each rule is shown in the [Incoterms reference](/incoterms), and it should be checked before the clauses are chosen.\n\n## What Clauses (A), (B) and (C) cover\n\nClauses (C) cover loss or damage reasonably attributable to fire or explosion, the vessel being stranded, grounded, sunk or capsized, overturning or derailment of land transport, collision of the vessel with any external object other than water, and discharge at a port of distress. General average sacrifice and jettison are covered too.\n\nClauses (B) add earthquake, volcanic eruption and lightning, washing overboard, entry of sea, lake or river water into the vessel, hold, container or place of storage, and total loss of any package lost overboard or dropped while loading or unloading. Theft, non-delivery, rain damage and damage in handling are not on either list, and only (A) picks them up.\n\n[[fig:1]]\n\nThe exclusions hardly differ. They are wilful misconduct of the insured, ordinary leakage and loss in weight or volume, ordinary wear and tear, insufficient packing, inherent vice, delay, and insolvency of the shipowner. Sets (B) and (C) also exclude deliberate damage by the wrongful act of any person, which (A) does not. War, strikes and terrorism are excluded in all three by Clauses 6 and 7. Cover for them is agreed separately.\n\nA frequent mistake on CIF purchases is to assume the seller's policy protects a container against theft or rainwater. Minimum cover on Clauses (C) contains neither risk. For general cargo in containers we recommend writing Clauses (A) into the sales contract or insuring the goods yourself. Bulk liquids are a different case with their own oil clauses, discussed in the article on [insuring petroleum product cargoes](/blog/oil-products-insurance-cargo).\n\n## Transit clause: warehouse to warehouse\n\nUnder Clause 8 the insurance attaches when the goods are first moved in the warehouse at the place named in the contract for immediate loading, and continues during the ordinary course of transit. It ends on completion of unloading at the final warehouse at the destination, at any other warehouse the insured chooses for storage or distribution, or 60 days after discharge from the overseas vessel at the final port, whichever comes first. When goods are likely to wait long at a port terminal for customs clearance, that 60-day limit is compared with the clearance schedule before the voyage, not after.\n\n## Claims under a marine cargo insurance policy\n\nClause 16 makes it the duty of the insured to take reasonable measures to avert or minimise a loss and to make sure that all rights against carriers, bailees or other third parties are properly preserved and exercised. In practice you notify the insurer at once. Then record the damage with the carrier or terminal before signing a clean receipt, and keeping the bill of lading, the survey report and the correspondence. After payment the insurer pursues the carrier in your place. A lost right of recovery can cut the settlement. How the transport document records cargo condition is covered in the article on [the bill of lading](/blog/bill-of-lading).\n\n[[fig:2]]\n\n## Insurance estimates on YMY\n\nThe portal shows insurance as an estimate only. Insurers are not connected to it. The policy itself is placed with an insurer or through a forwarder, whose offers are listed in the [freight section](/freight), and the premium is then added to the total delivered figure. Suppliers of imported goods with delivery to your city are in the [catalog](/catalog?q=equipment+import).",
   "faq": [
-    {"q": "Is cargo insurance mandatory for imports?", "a": "Not by law in most countries, and under Incoterms 2020 only the seller under CIF and CIP must insure. Without a policy, carrier compensation is capped per kilogram and is usually far below the value of the goods."},
-    {"q": "How much does cargo insurance cost?", "a": "The rate depends on the goods, route and clauses. For typical general cargo it is usually a fraction of a percent of the sum insured; fragile, valuable goods and risky routes cost more."},
-    {"q": "What is the difference between ICC (A) and ICC (C)?", "a": "ICC (A) covers all risks except exclusions, while ICC (C) covers only major events such as fire, explosion, sinking, stranding, collision and general average. Theft and water damage are not included in (C)."},
-    {"q": "How much should I insure the cargo for?", "a": "Usually 110% of the invoice value, which is the Incoterms minimum for CIF and CIP. Freight and duties can be added when they are significant."},
-    {"q": "What should I do if cargo arrives damaged?", "a": "Note the damage on the waybill, take photos, notify the insurer at once and call a surveyor. Send a written claim to the carrier within the deadline — 7 days for hidden damage under CMR."}
+    {
+      "q": "Do Institute Cargo Clauses (C) cover theft?",
+      "a": "No. Theft and non-delivery are not among the named risks of Clauses (B) and (C). Only Clauses (A), which cover all risks subject to the exclusions, pick them up."
+    },
+    {
+      "q": "When does cover under the Institute Cargo Clauses end?",
+      "a": "Under Clause 8, on completion of unloading at the final warehouse or at a warehouse used for storage or distribution, or 60 days after discharge from the overseas vessel, whichever comes first."
+    },
+    {
+      "q": "What should the insured do when cargo arrives damaged?",
+      "a": "Notify the insurer without delay, take reasonable steps to limit the loss and preserve all rights against the carrier and other third parties, as Clause 16 requires."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Institute Cargo Clauses (A) 1/1/09, text published by EFU",
+      "url": "https://efuinsurance.com/resource/clauses/marine/1.pdf"
+    },
+    {
+      "title": "Institute Cargo Clauses (B) 1/1/09, text published by EFU",
+      "url": "https://efuinsurance.com/resource/clauses/marine/2.pdf"
+    },
+    {
+      "title": "Institute Cargo Clauses (C) 1/1/09, text published by EFU",
+      "url": "https://efuinsurance.com/resource/clauses/marine/3.pdf"
+    },
+    {
+      "title": "ICC Academy: Incoterms 2020, CIP or CIF (insurance on Clauses A and C)",
+      "url": "https://academy.iccwbo.org/incoterms/article/incoterms-2020-cip-or-cif/"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Who insures the cargo under Incoterms 2020", "columns": ["Rules", "Who insures", "Minimum cover"], "rows": [
-      {"label": "EXW, FCA, FAS, FOB", "values": ["Buyer, optional", "Not set"]},
-      {"label": "CFR, CPT", "values": ["Buyer, optional", "Not set"]},
-      {"label": "CIF", "values": ["Seller, mandatory", "ICC (C), 110%"]},
-      {"label": "CIP", "values": ["Seller, mandatory", "ICC (A), 110%"]},
-      {"label": "DAP, DPU, DDP", "values": ["Seller, optional", "Not set"]}
-    ]},
-    {"type": "facts", "title": "Key cargo insurance numbers", "items": [
-      {"value": "110%", "label": "Minimum sum insured under Incoterms"},
-      {"value": "ICC (C)", "label": "Minimum cover under CIF"},
-      {"value": "ICC (A)", "label": "Minimum cover under CIP"},
-      {"value": "8.33 SDR/kg", "label": "Carrier liability limit under CMR"},
-      {"value": "7 days", "label": "Deadline to report hidden damage under CMR"}
-    ]},
-    {"type": "steps", "title": "What to do after a cargo loss", "steps": [
-      {"title": "Record", "text": "Remarks on the waybill, photos, keep the goods"},
-      {"title": "Notify", "text": "Tell the insurer as soon as the loss is found"},
-      {"title": "Survey", "text": "A surveyor inspects and issues a report"},
-      {"title": "Claim", "text": "Written claim to the carrier within the CMR or B/L deadline"},
-      {"title": "Documents", "text": "Policy, invoice, waybill, survey report, loss calculation"},
-      {"title": "Payment", "text": "The insurer pays and recovers from the carrier"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Risks under Institute Cargo Clauses 1/1/09",
+      "columns": [
+        "Risk",
+        "(A)",
+        "(B)",
+        "(C)"
+      ],
+      "rows": [
+        {
+          "label": "Fire, explosion, stranding",
+          "values": [
+            "Yes",
+            "Yes",
+            "Yes"
+          ]
+        },
+        {
+          "label": "Earthquake, lightning",
+          "values": [
+            "Yes",
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "label": "Entry of sea or river water",
+          "values": [
+            "Yes",
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "label": "Package dropped in loading",
+          "values": [
+            "Yes",
+            "Total loss only",
+            "No"
+          ]
+        },
+        {
+          "label": "Theft, non-delivery",
+          "values": [
+            "Yes",
+            "No",
+            "No"
+          ]
+        },
+        {
+          "label": "War, strikes",
+          "values": [
+            "No",
+            "No",
+            "No"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Steps after cargo damage",
+      "steps": [
+        {
+          "title": "Notify",
+          "text": "Tell the insurer without delay"
+        },
+        {
+          "title": "Limit the loss",
+          "text": "Reasonable measures under Clause 16"
+        },
+        {
+          "title": "Preserve the claim",
+          "text": "Record damage, keep rights against the carrier"
+        },
+        {
+          "title": "Hand over documents",
+          "text": "Policy, bill of lading or waybill, survey reports"
+        }
+      ]
+    }
   ]
 }

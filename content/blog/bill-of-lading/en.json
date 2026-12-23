@@ -1,33 +1,125 @@
 {
-  "title": "Bill of Lading Explained: Types, Key Fields and Buyer Risks",
-  "description": "Bill of lading explained for buyers: what a B/L does, straight vs order bills, clean vs claused, what to check and why cargo is released only against an original.",
-  "keywords": ["bill of lading explained", "what is a bill of lading", "types of bill of lading", "order bill of lading", "clean bill of lading", "telex release", "master vs house bill of lading"],
-  "body": "With the bill of lading explained in one line: it is the document a carrier issues when it takes cargo on board, and the document against which that cargo is released at the discharge port. A bill of lading (B/L) is at the same time a receipt for the goods, evidence of the contract of carriage and a document of title — whoever lawfully holds the original controls the cargo. For a buyer of fuel, steel or fertilizer, one wrong field on the B/L can mean cargo stuck in port, a rejected bank presentation and extra costs.\n\n## The three functions of a bill of lading\n\n- **Receipt.** Confirms the carrier received the goods in the stated quantity and apparent condition.\n- **Evidence of the contract of carriage.** The carrier's terms are on the reverse or incorporated by reference (for charter bills, the charter party).\n- **Document of title.** Handing over the original, endorsed where needed, transfers the right to take delivery. This is why cargo can be sold afloat or pledged to a bank.\n\nInternationally, most bills follow the Hague-Visby Rules, less often the Hamburg Rules; in Russia the Merchant Shipping Code (KTM RF) governs them. Rail and road have no equivalent: CIM/SMGS rail waybills and the CMR road consignment note travel with the cargo but are not documents of title.\n\n## Types of bill of lading\n\nThe key commercial difference is how the bill is made out: straight, to order or to bearer.\n\n[[fig:1]]\n\nBy timing, there is the **shipped on board** B/L (goods already loaded) and the **received for shipment** B/L. Banks under a letter of credit almost always require an on-board bill or a dated \"on board\" notation. You will also see liner bills from container lines, **charter party bills** (e.g. on a CONGENBILL form), the carrier's **master B/L** and the forwarder's **house B/L**. Simplified options are the **sea waybill** and **telex release** (surrendered B/L): cargo is released without a paper original, but it can no longer be traded on that document. Electronic bills of lading (eBL) are spreading too.\n\n## Clean vs claused bill of lading\n\nIf the master or agent adds a remark — \"drums dented\", \"bags torn\", \"quantity as declared by shipper\" — the bill becomes claused (\"dirty\"). Banks usually refuse a claused B/L under a letter of credit, and the buyer gets grounds for a claim. The standard \"said to contain\" wording on liquid or containerised cargo does not make a bill unclean on its own, but quantity is best confirmed by an independent surveyor's report.\n\n## What to check on a bill of lading\n\n| Field | What to look at |\n|---|---|\n| Shipper / Consignee | Matches the contract and L/C; \"to order\" or a named company |\n| Notify party | Who the line will notify on arrival |\n| Ports of loading and discharge | As in the contract and Incoterms rule |\n| Goods, weight, packages | Match the commercial invoice and packing list |\n| Date and on-board notation | Within the agreed shipment period |\n| Number of originals | Usually a full set of 3/3 |\n| Freight | \"Freight prepaid\" for CFR/CIF, \"collect\" for FOB |\n\n[[fig:2]]\n\n> Never release cargo or pay against a copy. Originals come as a full set: once one is surrendered the others are void, so all of them must travel the same chain. Delivering cargo without an original against a letter of indemnity (LOI) puts the risk on whoever signed that letter.\n\n## Bill of lading, letter of credit and deadlines\n\nUnder a [letter of credit](/blog/letter-of-credit) the B/L is the core of the document set. Under UCP 600, documents usually must be presented no later than 21 calendar days after the shipment date and within the L/C expiry. A typo in the consignee or port name can be a discrepancy and the bank may refuse payment. If documents travel slower than the vessel, cargo waits in port and the buyer pays storage and container demurrage. For the full list of papers see our [trade documents checklist](/blog/trade-documents-checklist).\n\n[[fig:3]]\n\n## Handling the bill of lading on the portal\n\nFind the product and supplier in the [catalog](/catalog?q=petroleum+products+sea+shipment) and agree the Incoterms rule and how documents will be handed over directly in your request. For payment, use a [safe escrow deal or trade finance](/finance): the seller is paid once you hold a checked document set, B/L included. If anything in the documents does not match, sort it out with the forwarder and the bank before the vessel arrives.",
+  "title": "Types of Bills of Lading, Their Particulars and Transfer Rules",
+  "metaTitle": "Bill of lading explained: types, clauses and originals",
+  "description": "What a B/L must contain, how straight, order and bearer bills are transferred, when a document is clean or claused, and how many originals to ask for in a sea shipment.",
+  "keywords": [
+    "bill of lading",
+    "types of bill of lading",
+    "order bill of lading",
+    "clean on board bill of lading",
+    "sea waybill vs bill of lading"
+  ],
+  "body": "A bill of lading (B/L) is the document a carrier issues once it has received the cargo. It proves receipt, evidences the contract of carriage by sea and entitles the holder to take delivery at the port of discharge. International shipments follow the Hague-Visby Rules, while for cargo loaded in Russian ports the Russian Merchant Shipping Code (KTM, Articles 142–149) sets the particulars, the types and the transfer rules. Types differ by how the document is transferred, when it is issued and whether it carries clauses.\n\n## Bill of lading particulars under the KTM and the Hague-Visby Rules\n\nThe B/L text is based on the shipper's signed application (Article 142). The shipper guarantees the accuracy of that data and compensates the carrier for losses caused by errors in it. Article 144(1) lists 11 particulars. They are the carrier, the port of loading with the date of receipt, the shipper, the port of discharge and the consignee. Then come the cargo description with marks, number of packages and weight, its apparent condition and packing, the freight payable by the consignee, the time and place of issue, the number of originals and the carrier's signature.\n\nThe Hague-Visby Rules are built in a similar way. Rule III(3) obliges the carrier, on the shipper's demand, to show the leading marks, the number of packages, the quantity or weight as furnished by the shipper, and the apparent order and condition of the goods. Under Rule III(4) the document is prima facie evidence of receipt of the goods as described. Once it has been transferred to a third party acting in good faith, proof to the contrary is no longer admissible.\n\n## Straight, order and bearer bills of lading\n\nArticle 146 of the KTM names three types. A straight B/L is issued to a named consignee, an order B/L to the order of the shipper or the consignee, and a bearer B/L to whoever holds it. An order document that does not say whose order it is made out to is treated as issued to the order of the shipper. Under Article 148 a straight B/L passes by a named endorsement or by assignment of the claim. An order B/L passes by a named or blank endorsement, and a bearer B/L by simple handover.\n\n[[fig:1]]\n\nOil products and metals are often resold while the vessel is still on its way to the discharge port, so an order B/L usually suits such cargoes. Each new owner acquires title by endorsement, and the carrier does not have to reissue anything. A straight B/L fits a deal where the consignee is known in advance and no resale in transit is planned.\n\n## Shipped on board, clean and claused documents\n\nA shipped on board B/L is issued after loading and names the vessel and the loading date (Article 144(2), Rule III(7)). A received for shipment document issued before loading is returned in exchange for an on board one, or the carrier adds the required notations to it.\n\nThe carrier adds a clause when the description, marks, number of packages or weight differ from what was actually received, or when it had no reasonable means of checking them (Article 145). If the apparent condition is not mentioned, the cargo is deemed to be in good order. A document without clauses about defects in the goods or packing is called clean. The buyer writes the requirement for a clean B/L into the contract, because any clause puts in doubt the quantity or condition of the parcel the carrier received.\n\nA waybill works differently. Instead of a B/L the shipper may ask for a sea waybill or another receipt (Article 143). The rules that make the B/L a document of title do not apply to a waybill: Articles 146–148, the second paragraph of Article 144(2) and Article 149(2). Handing a sea waybill to another person therefore does not pass title to the goods.\n\n[[fig:2]]\n\n## Originals of the bill of lading and control of the cargo\n\nThe shipper receives one or several originals, each showing the total number issued. Delivery happens only once. When the cargo has been delivered against the first original presented, the others become void (Article 147). Returning the cargo at the port of loading before departure, delivering it at an intermediate port or handing it to a different consignee is possible only against all originals or against security (Article 149).\n\nFor the contract we recommend naming the document type, for example a full set of clean shipped on board B/Ls made out to order. Add the ports of loading and discharge, the consignee and the number of originals, and repeat this wording in the [letter of credit terms](/blog/letter-of-credit). A typical seller's mistake is sending originals by separate couriers or keeping one copy in the office, although delivery will be made against any original. The time bar is short. Under the Hague-Visby Rules a suit against the carrier must be brought within one year of delivery or of the date when the goods should have been delivered. A quantity claim is therefore prepared straight after discharge, on fresh measurement results. Delivery terms are checked in the [Incoterms reference](/incoterms), the full shipping set is described in the article on [oil export documents](/blog/oil-products-export-documents), and offers with sea shipment are in the [petroleum products catalog](/catalog?q=petroleum+products).",
   "faq": [
-    {"q": "What is a bill of lading in simple terms?", "a": "It is the document a carrier issues when it receives cargo for shipment. It confirms receipt and the contract of carriage, and it gives the holder of the original the right to collect the cargo at destination."},
-    {"q": "What is the difference between a straight and an order bill of lading?", "a": "A straight B/L names a specific consignee and cargo is released only to that party. An order B/L is made out \"to order\" and transferred by endorsement, so the cargo can be resold while in transit."},
-    {"q": "What is a telex release?", "a": "The shipper surrenders the originals to the carrier at the loading port, and the line authorises release to the consignee without paper. It is faster, but the bill stops working as a document of title."},
-    {"q": "How many original bills of lading are issued?", "a": "Usually a full set of three originals (3/3). Cargo is released against the first one presented and the rest become void, which is why letters of credit normally ask for the full set."}
+    {
+      "q": "What is the difference between an order and a straight bill of lading?",
+      "a": "An order B/L is transferred by a named or blank endorsement, a straight one only by a named endorsement or by assignment of the claim (Article 148 of the Russian Merchant Shipping Code). That makes resale in transit easier with an order document."
+    },
+    {
+      "q": "What if the bill of lading does not mention the condition of the cargo?",
+      "a": "Under Article 145(2) of the Russian Merchant Shipping Code the cargo is then deemed to be in good apparent condition."
+    },
+    {
+      "q": "How many original bills of lading are issued?",
+      "a": "As many as the shipper asks for, with the total stated on each. After delivery against the first original presented, the others become void (Article 147)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Russian Merchant Shipping Code, Article 142. Issue of a bill of lading",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-142/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 144. Contents of a bill of lading",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-144/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 145. Clauses in a bill of lading",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-145/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 146. Types of bills of lading",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-146/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 148. Transfer of a bill of lading",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-148/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 143. Other documents instead of a bill of lading",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-143/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 147. Sets of originals",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-147/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 149. Right to dispose of the cargo",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-149/"
+    },
+    {
+      "title": "Hague-Visby Rules, Article III (Carriage of Goods by Sea Act 1971, Schedule)",
+      "url": "https://www.legislation.gov.uk/ukpga/1971/19/schedule/part/3/data.htm"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Straight, order and bearer bills", "columns": ["", "Straight", "Order", "Bearer"], "rows": [
-      {"label": "Consignee", "values": ["Named company", "\"To order\"", "Not named"]},
-      {"label": "Transfer", "values": ["Not or hardly", "By endorsement", "By handing over"]},
-      {"label": "Sale afloat", "values": ["No", "Yes", "Yes"]},
-      {"label": "Typical use", "values": ["Prepayment, affiliates", "L/C, trading", "Rare, high risk"]}
-    ]},
-    {"type": "steps", "title": "Life of a bill of lading", "steps": [
-      {"title": "Loading", "text": "Cargo on board, master or agent signs the B/L"},
-      {"title": "Issue to shipper", "text": "Seller receives the full set of originals"},
-      {"title": "Bank or buyer", "text": "Documents go via the L/C or against payment"},
-      {"title": "Endorsement", "text": "On resale an order B/L is endorsed over"},
-      {"title": "Cargo release", "text": "Consignee surrenders an original and takes delivery"}
-    ]},
-    {"type": "facts", "title": "Numbers worth knowing", "items": [
-      {"value": "3/3", "label": "Usual full set of originals"},
-      {"value": "21 days", "label": "Presentation period under UCP 600"},
-      {"value": "2 SDR/kg", "label": "Liability limit, Hague-Visby Rules"},
-      {"value": "666.67 SDR", "label": "Or per package, whichever is higher"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Bill of lading types by transfer, Articles 146 and 148 KTM",
+      "columns": [
+        "Type",
+        "Issued to",
+        "How it is transferred"
+      ],
+      "rows": [
+        {
+          "label": "Straight",
+          "values": [
+            "A named consignee",
+            "Named endorsement or assignment"
+          ]
+        },
+        {
+          "label": "Order",
+          "values": [
+            "Order of shipper or consignee",
+            "Named or blank endorsement"
+          ]
+        },
+        {
+          "label": "Bearer",
+          "values": [
+            "Holder of the document",
+            "Simple handover"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "A bill of lading from receipt to delivery",
+      "steps": [
+        {
+          "title": "Receipt",
+          "text": "B/L for cargo received, Art. 142"
+        },
+        {
+          "title": "Loading",
+          "text": "On board B/L with vessel and date"
+        },
+        {
+          "title": "Clauses",
+          "text": "Differences in marks, packages, weight"
+        },
+        {
+          "title": "Transfer",
+          "text": "Endorsement of an order B/L"
+        },
+        {
+          "title": "Delivery",
+          "text": "Against the first original, Art. 147"
+        }
+      ]
+    }
   ]
 }

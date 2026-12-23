@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "metaTitle has 'mill test certificate'. EN 10204 approved 8 Aug 2004, independence of inspection representative, intermediary rule, electronic/paper; GOST 31458-2015 from 01.08.2016 replacing 2012, 3.2 signatories, Annex A, paper originals/scanned copies confirmed. Overlaps metals-export-documents only on the intermediary rule; they link each other."
     },
     "es": {
       "verdict": "fail",

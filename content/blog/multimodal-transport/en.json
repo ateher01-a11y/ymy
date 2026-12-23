@@ -1,36 +1,105 @@
 {
-  "title": "Multimodal Transport: How It Works, Documents and Risks",
-  "description": "Multimodal transport of cargo by sea, rail and road under one contract: who is liable for the goods, which documents you need and how to plan transit times.",
-  "keywords": ["multimodal transport", "multimodal freight", "multimodal shipping from China", "intermodal vs multimodal", "multimodal transport operator", "combined transport bill of lading"],
-  "body": "Multimodal transport means moving cargo by two or more modes — sea, rail, road and sometimes air or river — under a single contract, with one party responsible from origin to the consignee's warehouse. For a buyer that means one rate, one set of transport documents and one counterparty for claims instead of three or four separate carriers. Below we explain how this differs from a simple combination of carriers, how liability is split and where time and money are usually lost.\n\n## Multimodal, intermodal and segmented delivery\n\nThe terms are often mixed up, yet they decide who is liable for the cargo at the hand-over between modes:\n\n- **Segmented delivery** — the buyer or forwarder signs separate contracts with the shipping line, the railway and the trucker. Each answers only for its own leg, and losses at transshipment have to be proven separately.\n- **Multimodal transport** — one multimodal transport operator (MTO) takes on the whole route and issues a single transport document.\n- **Intermodal transport** — a special case where the goods travel in one loading unit (container, swap body, flexitank) and are never handled themselves. There may still be several contracts.\n\n[[fig:1]]\n\n## Typical routes for B2B cargo\n\nFor wholesale shipments of industrial goods, chemicals, steel products and packed petroleum products, these combinations are the most common:\n\n| Route | Legs | Indicative transit |\n|---|---|---|\n| China — Moscow via Vladivostok | sea + rail + road | 25–45 days |\n| China — Moscow via Kazakhstan | rail + road | 18–30 days |\n| Turkey — central Russia via Novorossiysk | sea + rail or road | 12–25 days |\n| Europe/Asia — Russian regions via St Petersburg port | sea + rail + road | 15–35 days |\n\nTransit times depend heavily on port and border-crossing congestion, so the contract should fix the procedure for delay notices rather than a hard arrival date. For the all-rail option, see our guide to [China — Russia rail freight](/blog/rail-freight-china-russia).\n\n[[fig:2]]\n\n## Documents and legal framework\n\nIn multimodal transport the operator issues a through document — most often the FIATA multimodal bill of lading (FBL) or a shipping line's combined transport bill of lading. Inside the route each leg still has its own paperwork: the ocean bill of lading, the SMGS or CIM/SMGS rail waybill and the CMR road consignment note. Russian law treats such carriage as \"direct mixed transport\" (Article 788 of the Russian Civil Code) together with the transport codes, while international practice often refers to the UNCTAD/ICC Rules for Multimodal Transport Documents. The 1980 UN Convention on International Multimodal Transport of Goods never entered into force, so liability terms are set mainly by the contract.\n\nUse the Incoterms 2020 rules for any mode of transport — FCA, CPT, CIP, DAP, DPU, DDP. FOB, CFR and CIF are designed for sea and inland waterway carriage and fit poorly when the cargo is handed over in a container at a terminal; for a container delivered to a terminal, FCA or CPT is usually the logical choice.\n\n> Check which liability principle the operator applies: a \"network\" system (the limit of the leg where the loss happened) or a \"uniform\" system (one limit for the whole route). If the place of damage cannot be identified, compensation can differ many times over — discuss it with your lawyer and insurer before you sign.\n\n## What the rate includes and where the risks are\n\nA single door-to-door rate usually covers:\n\n1. Pick-up at the shipper's warehouse and export clearance.\n2. Sea or rail freight on the main leg.\n3. Terminal handling and transshipment at the port or border crossing.\n4. The inland rail or road leg to the buyer's warehouse.\n5. Surcharges (bunker, peak season, dangerous goods).\n\nOften excluded are import customs clearance, duties, insurance and container use beyond free time. The main risks are transshipment delays, demurrage and detention, damage during handling and liability gaps between legs. Insure the cargo for the whole route with one warehouse-to-warehouse policy rather than leg by leg.\n\n[[fig:3]]\n\n## How to arrange multimodal transport on the portal\n\nDescribe the cargo, origin and destination warehouse in the [logistics](/logistics) section — the platform suggests route options with different mode combinations and indicative transit times. To get competing rates from several operators and forwarders, post a [request for quotation](/rfq) stating the Incoterms rule and document requirements. You can source the goods themselves in the [catalog](/catalog?q=container+delivery) and pay through an escrow deal: the seller is paid once you confirm receipt of the cargo.",
+  "title": "How multimodal carriage works and who is liable on each leg",
+  "metaTitle": "Multimodal transport: documents, liability and Incoterms",
+  "description": "What multimodal carriage means in practice, how the UNCTAD/ICC Rules limit the operator's liability, what a through bill of lading does and which Incoterms rules fit.",
+  "keywords": [
+    "multimodal transport",
+    "multimodal transport document",
+    "multimodal operator liability",
+    "UNCTAD/ICC rules multimodal",
+    "Incoterms for multimodal"
+  ],
+  "body": "Multimodal transport is easiest to explain with an example: goods travel from shipper to consignee by two or more modes, say sea and rail, while the buyer wants one party responsible and one document for the whole route. Whether that is what you actually get depends on the contract: on which rules the transport document incorporates, who signs as carrier and how liability is split between the legs.\n\n## Multimodal transport documents and the UNCTAD/ICC Rules\n\nThe most common contractual basis is the set of UNCTAD/ICC Rules for multimodal documents published in 1992. They apply only when a contract of carriage incorporates them by reference; if the document does not mention them, they do not apply. Parties may also use them for port-to-port or single-mode traffic. Under the rules a multimodal operator (MTO) takes responsibility for the goods from the time it takes them in charge until delivery.\n\nThe liability of the MTO is limited. Unless the value of the goods was declared, Rule 6.1 caps it at 666.67 SDR per package or unit, or 2 SDR per kilogram of gross weight, whichever is higher. Where the contract includes no carriage by sea or inland waterway, the cap rises to 8.33 SDR per kilogram. Under Rule 6.2 items packed in a container or on a pallet count as separate units only if they are listed in the document, and Rule 6.5 limits liability for delay to the freight charged.\n\n[[fig:1]]\n\n## Through bill of lading and liability on each leg\n\nOn routes through Russian ports the documents follow Russian law as well. The Civil Code (Article 788) calls carriage by different modes under a single transport document \"direct mixed carriage\" and leaves the hand-over points, such as port to railway, to agreements between the carriers. More often the whole chain is organised by a forwarder, who under Article 801 may choose the route and modes, conclude carriage contracts in its own name and handle export and import formalities.\n\nAt sea, Article 174 of the Merchant Shipping Code matters. A through bill of lading may release the carrier from liability for loss, damage or delay on a leg performed by someone else, and the performing carrier is liable for the period the goods were in its hands. The burden of proving where the damage happened lies on the carrier.\n\n> A typical mistake is to read a through bill as a guarantee that one party answers for the whole route. Read the clause releasing the carrier for other legs before signing, or you may have to claim for inland damage against a carrier you never dealt with.\n\nRail law has a similar rule for ferry legs. Under Article 24 of SMGS the delivery time on the water leg is set by that leg's carrier, and 2 days are added for each transfer of goods to the water leg.\n\n## Incoterms 2020 rules for multimodal transport\n\nThe ICC divides the 11 Incoterms 2020 rules into two groups. Seven (EXW, FCA, CPT, CIP, DAP, DPU, DDP) suit any mode, multimodal carriage included, and four (FAS, FOB, CFR, CIF) are for sea and inland waterways only. Under CPT the seller pays carriage to the named destination, but risk passes to the buyer when the goods are handed to the first carrier. CIP adds compulsory insurance on Institute Cargo Clauses (A).\n\nFor a container that leaves the seller's warehouse, passes a port and continues overland, we recommend CPT or CIP instead of CFR and CIF. The reason is the moment risk passes: the sea rules tie it to the ship's rail, although the box left the seller's yard earlier and waited at the terminal before loading. More detail is in the [Incoterms reference](/incoterms) and in our [Incoterms 2020 guide](/blog/incoterms-2020-guide).\n\n[[fig:2]]\n\n## Organising a multimodal shipment\n\nStart by choosing one organiser: a forwarder under a forwarding contract, or a carrier issuing a through document. Then fix in the contract the route and modes, the liability on each leg, whether the UNCTAD/ICC Rules or another regime applies, the cargo insurance and the documents required at every hand-over. The bill of lading itself is explained in the article on [the bill of lading](/blog/bill-of-lading).\n\nDelivery schemes by mode are on the [logistics pages](/logistics), and offers for container delivery are in the [catalog](/catalog?q=container+delivery).",
   "faq": [
-    {"q": "What is the difference between multimodal and intermodal transport?", "a": "In multimodal transport one operator is responsible for the whole route under one contract and one document. Intermodal means the goods travel in one loading unit, such as a container, but there may be several contracts with carriers."},
-    {"q": "Who is liable for the cargo in multimodal transport?", "a": "The multimodal transport operator is liable to the cargo owner for the entire route, even when subcontractors perform individual legs. Liability limits depend on the contract and the applicable rules, so check them before signing."},
-    {"q": "Which Incoterms rule suits multimodal delivery?", "a": "Usually the rules for any mode of transport: FCA, CPT, CIP, DAP or DDP. FOB and CIF are designed for sea carriage and do not reflect hand-over of a container at a terminal."},
-    {"q": "Is multimodal transport cheaper than booking each leg separately?", "a": "The rate is not always lower, but the buyer saves on coordination, idle time and disputes between carriers. On long routes with several transshipments a single operator usually gives a more predictable transit time."}
+    {
+      "q": "What is the difference between multimodal and ordinary carriage?",
+      "a": "Multimodal carriage uses two or more modes under one contract and one document, with one operator answering to the shipper. Separate contracts with each carrier mean separate liability on each leg."
+    },
+    {
+      "q": "Do the UNCTAD/ICC Rules apply automatically?",
+      "a": "No. They apply only when the contract of carriage or the transport document incorporates them by reference."
+    },
+    {
+      "q": "Which Incoterms rules suit multimodal carriage?",
+      "a": "The ICC lists seven rules for any mode, multimodal included: EXW, FCA, CPT, CIP, DAP, DPU and DDP. FAS, FOB, CFR and CIF are for sea and inland waterway transport only."
+    }
+  ],
+  "sources": [
+    {
+      "title": "UNCTAD: UNCTAD/ICC Rules for Multimodal Transport Documents (TRADE/WP.4/INF.117/Corr.1)",
+      "url": "https://unctad.org/node/4183"
+    },
+    {
+      "title": "Russian Civil Code, Art. 788: direct mixed carriage (in Russian)",
+      "url": "https://sudact.ru/law/gk-rf-chast2/razdel-iv/glava-40/statia-788/"
+    },
+    {
+      "title": "Russian Civil Code, Art. 801: freight forwarding contract (in Russian)",
+      "url": "https://sudact.ru/law/gk-rf-chast2/razdel-iv/glava-41/statia-801/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Art. 174: through carriage (in Russian)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-8/statia-174/"
+    },
+    {
+      "title": "SMGS (as of 1 July 2026), Art. 24: delivery time (OSJD)",
+      "url": "https://osjd.org/api/media/resources/3921?action=download"
+    },
+    {
+      "title": "ICC: Incoterms rules, groups of rules by mode of transport",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Three ways to deliver cargo", "columns": ["", "Segmented", "Intermodal", "Multimodal"], "rows": [
-      {"label": "Contracts", "values": ["One per leg", "One or several", "One"]},
-      {"label": "Liable party", "values": ["Each carrier", "Depends on contract", "Operator (MTO)"]},
-      {"label": "Document", "values": ["One per leg", "One per leg", "Through (FBL)"]},
-      {"label": "Goods handled", "values": ["Possibly", "No, in container", "Usually in container"]},
-      {"label": "Claims", "values": ["To each carrier", "To each carrier", "To one operator"]}
-    ]},
-    {"type": "route", "title": "China — Moscow via Vladivostok", "mode": "sea", "points": [
-      {"name": "Shanghai", "note": "Container loading"},
-      {"name": "Vladivostok", "note": "Transfer to rail"},
-      {"name": "Trans-Siberian", "note": "Container train"},
-      {"name": "Moscow", "note": "Rail terminal"},
-      {"name": "Buyer's warehouse", "note": "Truck delivery"}
-    ]},
-    {"type": "steps", "title": "How to arrange multimodal transport", "steps": [
-      {"title": "Describe cargo", "text": "Weight, volume, packing, hazard class"},
-      {"title": "Choose Incoterms", "text": "FCA, CPT, CIP, DAP or DDP"},
-      {"title": "Request rates", "text": "Compare routes and transit times"},
-      {"title": "Check contract", "text": "Liability, limits, free time"},
-      {"title": "Insure cargo", "text": "One policy for the whole route"},
-      {"title": "Track", "text": "Status at every transshipment"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Who answers for the goods in multimodal delivery",
+      "columns": [
+        "Set-up",
+        "Document",
+        "Liability"
+      ],
+      "rows": [
+        {
+          "label": "Forwarder (Art. 801 Civil Code)",
+          "values": [
+            "Forwarding contract",
+            "Under the forwarding contract"
+          ]
+        },
+        {
+          "label": "Through bill (Art. 174 Merchant Shipping Code)",
+          "values": [
+            "One bill of lading",
+            "Each carrier for its own leg"
+          ]
+        },
+        {
+          "label": "Rail and ferry (Art. 24 SMGS)",
+          "values": [
+            "SMGS consignment note",
+            "Water-leg time set by its carrier"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Incoterms 2020 rules by mode of transport",
+      "items": [
+        {
+          "value": "7 rules",
+          "label": "for any mode, multimodal included"
+        },
+        {
+          "value": "4 rules",
+          "label": "for sea and inland waterways only"
+        },
+        {
+          "value": "ICC (A)",
+          "label": "insurance level under CIP"
+        }
+      ]
+    }
   ]
 }

@@ -1,35 +1,104 @@
 {
-  "title": "Exporting to Africa: Markets, Ports, Documents and Payment",
-  "description": "Exporting to Africa from Russia and the CIS: which markets to target, which ports to ship through, the pre-shipment certificates required and how to get paid safely.",
-  "keywords": ["exporting to Africa", "export to Africa", "shipping goods to Africa", "trade with Africa", "pre-shipment inspection Africa", "Africa export documents"],
-  "body": "Exporting to Africa is one of the fastest-growing directions for suppliers of petroleum products, fertilizers, steel, timber and machinery from Russia and the CIS. But Africa is 54 countries with different duties, standards and banking practices, and a one-contract-fits-the-continent approach does not work. Here is how to choose a market, build the logistics, clear mandatory pre-shipment certification and make sure you get paid.\n\n## Four regions, four different markets\n\nIt is easiest to split the continent into regions, each with its own ports, demand profile and import rules.\n\n- **North Africa** (Egypt, Algeria, Morocco, Tunisia) — closest to the Black Sea; large purchases of fuels, steel, timber and chemicals.\n- **West Africa** (Nigeria, Ghana, Côte d'Ivoire, Senegal) — strong demand for fuel, fertilizers and building materials; many intermediaries.\n- **East Africa** (Kenya, Tanzania, Ethiopia via Djibouti) — fertilizers, fuel, machinery; transit to landlocked countries.\n- **Southern Africa** (South Africa, Mozambique, Angola) — developed industry, demand for equipment, steel and chemicals; strict standards.\n\n[[fig:1]]\n\n## Logistics: ports and transit times\n\nMost cargo moves by sea. From Novorossiysk to North African ports it is typically about a week; to East Africa via the Suez Canal roughly 2–3 weeks. From St Petersburg to West Africa vessels sail around Europe, allow about 3–4 weeks. Liquid fuels go by product tanker, fertilizers and steel in bulk or containers, machinery as ro-ro or project cargo.\n\nPlan for congestion: in some ports (Lagos, Dar es Salaam, Mombasa) waiting for a berth can take from a few days to a couple of weeks, and demurrage falls on whoever is responsible for the freight. Inland delivery by road and the few rail lines often costs as much as the sea leg.\n\n[[fig:2]]\n\n## Mandatory certification and documents\n\nMany African countries require proof of conformity **before shipment** — without it the cargo is held or fined. This is issued by accredited inspection bodies in the country of export.\n\n| Country | Needed before shipment |\n|---|---|\n| Egypt | ACID number in the Advance Cargo Information (ACI) system, exporter registration |\n| Nigeria | SONCAP certificate for regulated goods, Form M opened at the importer's bank |\n| Kenya | Certificate of Conformity under the PVoC programme |\n| Tanzania, Uganda | Similar PVoC programmes |\n\nThe basic set is the contract, commercial invoice, packing list, bill of lading, [certificate of origin](/blog/certificate-of-origin), quality certificate and insurance policy. Lists of regulated goods change, so check them with the buyer and a customs broker before every new shipment.\n\n> Do not ship until the buyer has confirmed the import registration number (ACID, Form M, etc.) and you hold the certificate of conformity. Fixing this after the vessel sails usually costs more than any time you saved.\n\n## Payment and currency risk\n\nIn several countries access to hard currency is limited and importers may wait months for conversion. For new buyers a [letter of credit](/blog/letter-of-credit) works best, ideally confirmed by a bank you trust. Alternatives are a partial prepayment plus cash against documents, or an escrow safe deal. Open account terms without a track record are a high risk.\n\nBefore signing, check the buyer: registration, a real office and warehouse, bank references. A deal through a broker of a broker who asks for free samples and an upfront commission is a common fraud pattern.\n\n## Delivery terms and price\n\nFor Africa, CFR or CIF is the usual choice: the exporter charters the vessel, the buyer handles the port and inland delivery. DAP and DDP are possible but need a reliable partner on the ground. Build your price including freight, insurance, inspection and possible waiting time — together they often add a noticeable percentage to the goods value.\n\n[[fig:3]]\n\n## How to export to Africa through the marketplace\n\nOn the portal you can find goods and producers in the [catalog](/catalog?q=export+petroleum+products+fertilizers), calculate freight and the full cost to the destination port, check the buyer and pay through an escrow safe deal. If you are buying for an African market or need a supplier for a specific contract, post a [request for quotation](/rfq) and sellers will quote on the Incoterms basis you need.",
+  "title": "How Kenya PVoC and Nigeria SONCAP Shape Exports to Africa",
+  "metaTitle": "Exporting to Africa: PVoC for Kenya and SONCAP for Nigeria",
+  "description": "Pre-shipment certification for two large African markets: who issues the Kenyan CoC and the Nigerian PC and SC, when to apply and what the sales contract should say.",
+  "keywords": [
+    "exporting to africa",
+    "kenya pvoc certificate of conformity",
+    "soncap nigeria certificate",
+    "pre-shipment certification africa",
+    "export to kenya from russia"
+  ],
+  "body": "Exporting to Africa from Russia follows the rules of a specific country rather than of the continent, so this guide covers two large markets with mandatory certification before shipment, Kenya and Nigeria. In Kenya all imports shipped from 1 December 2015 need a certificate of conformity issued before shipment, while in Nigeria regulated products go through the SONCAP scheme with two certificates. Both programmes operate in the exporting country, so inspection and paperwork are planned together with the production and freight schedule, not after the vessel arrives.\n\n## PVoC certification for shipments to Kenya\n\nThe Kenya Bureau of Standards (KEBS) has run the Pre-Export Verification of Conformity (PVoC) programme since 29 September 2005. It rests on the Verification of Conformity to Kenya Standards of Imports Order (Legal Notice No. 78 of July 2005), made under the Standards Act (Cap 496). The check confirms that the goods meet Kenyan technical regulations, mandatory standards or approved specifications, and it is done in the country of export.\n\nThe importer must ensure that the consignment travels with a Certificate of Conformity (CoC) from an appointed PVoC agent. From shipments of 1 December 2015 the requirement was extended to all imports by a joint notice of KEBS and the Kenya Revenue Authority. The agent depends on the origin country. PVoC agents are listed on the KEBS website, and exporting countries are split between them by zone. Russia and other former Soviet countries fall into zone 6, where the KEBS table names SGS, so the CoC application for a shipment from Russia goes to SGS.\n\n[[fig:1]]\n\n## SONCAP certificates for Nigeria\n\nSONCAP of the Standards Organisation of Nigeria (SON) is a pre-shipment certification scheme for products that SON regulates. It uses two certificates, PC and SC. The Product Certificate (PC, in variants PC1, PC2 and PC3) is issued to the exporter, and the importer uses it to open Form M with the Central Bank of Nigeria. The SONCAP Certificate (SC) is obtained by the importer and is needed to process the PAAR and clear the cargo at any Nigerian port.\n\nBoth certificates are issued by accredited independent firms (IAFs) that carry out the assessment outside Nigeria on SON's behalf. The importer works through the SONCAP portal, and certificates are not issued without a FIRS tax identification number (TIN) registered for trade. Timing is the main risk. A typical exporter mistake is putting off the product certificate until the lot is ready. Without a PC the importer cannot open Form M, and the whole deal stalls before freight is even booked. The PC lead time is confirmed with the IAF in advance.\n\n[[fig:2]]\n\n## Planning inspection when exporting to Africa\n\nWe recommend appointing the inspection company and applying for the certificate at the contract stage, because the Kenyan CoC and the Nigerian SC are issued before shipment and the cargo will not clear customs without them. With the PVoC agent or IAF chosen early, inspection and sampling can take place at the shipper's warehouse instead of holding the container at the quay. Who pays matters as well. The contract states who pays for inspection and who is liable if the certificate is not ready by the loading date.\n\nApart from the destination certificates, the deal papers are best kept as a separate schedule: invoice, packing list, bill of lading and origin document. A standard list is in our [trade documents checklist](/blog/trade-documents-checklist), and origin paperwork is described in the article on the [certificate of origin](/blog/certificate-of-origin).\n\n## Delivery terms and payment for exports to Africa\n\nThe Incoterms 2020 rule decides who charters the vessel and who pays at the port of destination. It is therefore chosen together with the split of certification duties, and the rules can be compared in the [Incoterms reference](/incoterms). Codes must match too. The Harmonized System code is checked before applying to the agent, so that the description in the application, the invoice and the certificate is the same.\n\nOn YMY, payment is made by bank transfer under the contract between the buyer and the supplier, and a letter of credit or deferred payment is agreed between them. Before a first deal the [counterparty check](/check) shows the company profile, verification level, deals and disputes on YMY, the sanctions-list result and links to official registers. Supplier offers with export shipment are listed in the [catalog](/catalog?q=export).",
   "faq": [
-    {"q": "What goods from Russia are most often exported to Africa?", "a": "Traditionally grain, petroleum products, fertilizers, rolled steel, timber and machinery. The mix depends on the country: North Africa buys more fuel and steel, East Africa more fertilizers and equipment."},
-    {"q": "Is pre-shipment certification required for exporting to Africa?", "a": "For many countries, yes: Nigeria (SONCAP), Kenya and Tanzania (PVoC) and Egypt (ACI system) require documents before loading. Product lists change, so confirm the rules with the buyer and a broker."},
-    {"q": "How do I secure payment from an African buyer?", "a": "With new partners use a confirmed letter of credit or escrow. Open account is acceptable only with a proven buyer and with trade credit insurance."},
-    {"q": "How long does sea freight from Russia to Africa take?", "a": "Roughly: Novorossiysk to North Africa about a week, to East Africa 2–3 weeks, St Petersburg to West Africa 3–4 weeks. Add time for port waiting."}
+    {
+      "q": "Do I need a certificate of conformity to ship to Kenya?",
+      "a": "Yes. Under the PVoC programme the consignment must travel with a CoC from an appointed KEBS agent, and from shipments of 1 December 2015 this applies to all imports."
+    },
+    {
+      "q": "How does the SONCAP Product Certificate differ from the SONCAP Certificate?",
+      "a": "The Product Certificate (PC) is issued to the exporter, and the importer uses it to open Form M. The SONCAP Certificate (SC) is obtained by the importer to process the PAAR and clear the cargo at a Nigerian port."
+    },
+    {
+      "q": "Who issues the certificates for Kenya and Nigeria?",
+      "a": "For Kenya the CoC is issued by PVoC agents listed on the KEBS website; for shipments from Russia (zone 6) the KEBS table names SGS. For Nigeria the certificates are issued by accredited IAFs that assess the goods in the exporting country on behalf of SON."
+    }
+  ],
+  "sources": [
+    {
+      "title": "KEBS: Pre-Export Verification of Conformity (PVoC)",
+      "url": "https://kebs.org/pre-export-verification-of-conformity/"
+    },
+    {
+      "title": "Standards Organisation of Nigeria: What is SONCAP?",
+      "url": "https://son.gov.ng/?p=1000"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "African regions for an exporter", "columns": ["Region", "Key ports", "Main demand", "Import specifics"], "rows": [
-      {"label": "North", "values": ["Alexandria, Algiers, Casablanca", "Fuel, steel, timber", "ACI in Egypt"]},
-      {"label": "West", "values": ["Lagos, Tema, Abidjan, Dakar", "Fuel, fertilizers, construction", "SONCAP in Nigeria"]},
-      {"label": "East", "values": ["Mombasa, Dar es Salaam, Djibouti", "Fertilizers, fuel, machinery", "PVoC in Kenya, Tanzania"]},
-      {"label": "Southern", "values": ["Durban, Maputo, Luanda", "Machinery, steel, chemicals", "Strict standards"]}
-    ]},
-    {"type": "route", "title": "Sea route to East Africa", "mode": "sea", "points": [
-      {"name": "Novorossiysk", "note": "Loading"},
-      {"name": "Bosphorus", "note": "Into the Mediterranean"},
-      {"name": "Suez Canal", "note": "About a week at sea"},
-      {"name": "Djibouti", "note": "Hub for Ethiopia"},
-      {"name": "Mombasa", "note": "Roughly 2–3 weeks"}
-    ]},
-    {"type": "steps", "title": "An export deal with Africa step by step", "steps": [
-      {"title": "Check the buyer", "text": "Registration, warehouse, bank, history"},
-      {"title": "Country rules", "text": "Import registration and certification"},
-      {"title": "Contract and terms", "text": "Usually CFR or CIF, Incoterms 2020"},
-      {"title": "Payment security", "text": "Confirmed letter of credit or escrow"},
-      {"title": "Inspection and loading", "text": "Certificate of conformity, bill of lading"},
-      {"title": "Documents to buyer", "text": "Full set for customs at destination"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Pre-shipment certification for Kenya and Nigeria",
+      "columns": [
+        "Item",
+        "Kenya, PVoC",
+        "Nigeria, SONCAP"
+      ],
+      "rows": [
+        {
+          "label": "Regulator",
+          "values": [
+            "KEBS",
+            "SON"
+          ]
+        },
+        {
+          "label": "Scope",
+          "values": [
+            "All imports from 01.12.2015",
+            "Products regulated by SON"
+          ]
+        },
+        {
+          "label": "Shipment document",
+          "values": [
+            "CoC from a PVoC agent",
+            "PC to exporter, SC to importer"
+          ]
+        },
+        {
+          "label": "Issued by",
+          "values": [
+            "SGS for zone 6 (Russia)",
+            "Accredited IAFs"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "SONCAP certificates in a deal with Nigeria",
+      "steps": [
+        {
+          "title": "Assessment",
+          "text": "An IAF checks the product in the exporting country"
+        },
+        {
+          "title": "PC",
+          "text": "Product Certificate issued to the exporter"
+        },
+        {
+          "title": "Form M",
+          "text": "Importer opens it on the basis of the PC"
+        },
+        {
+          "title": "SC",
+          "text": "SONCAP Certificate obtained by the importer"
+        },
+        {
+          "title": "Release",
+          "text": "PAAR and customs at the Nigerian port"
+        }
+      ]
+    }
   ]
 }

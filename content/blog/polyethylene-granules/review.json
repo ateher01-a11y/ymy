@@ -18,7 +18,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Not confirmed in the opened sources: (1) 'it applies with a 2024 amendment' for GOST 16338-85: the cited Meganorm text shows only Amendment No. 1 (1986); remove or cite the amendment. (2) 'ASTM D1238 lists several polyethylene conditions, from 190 C/2.16 kg ... to 190 C/21.6 kg': UL Prospector returns 403, replace with a reachable source or drop. GOST 16337-2022 / 16338-85 codes, densities, 21.19 N / 49 N loads, 20308-005 recipe 20 for pressure pipe, spot-sample counts confirmed."
     },
     "es": {
       "verdict": "fail",

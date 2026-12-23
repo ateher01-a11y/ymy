@@ -1,29 +1,114 @@
 {
-  "title": "B2B Wholesale Marketplace: How It Works and How to Choose One",
-  "description": "What a B2B wholesale marketplace is, how it differs from B2C platforms and commodity exchanges, the main models and what a buyer should check before the first deal.",
-  "keywords": ["B2B wholesale marketplace", "online wholesale marketplace for businesses", "B2B procurement platform", "B2B marketplace suppliers", "industrial B2B marketplace", "how to choose a B2B marketplace"],
-  "body": "A B2B wholesale marketplace is an online platform where companies find suppliers, compare offers and close deals on bulk lots, from a few tonnes of fuel to wagonloads of steel. For a procurement manager it means collecting a dozen quotes in a day instead of a week of phone calls; for a seller it is a new sales channel without a sales office in every region. This guide explains how these platforms work, how they differ and how to tell whether a marketplace can be trusted with real money.\n\n## How a B2B wholesale marketplace differs from a regular one\n\nAt first glance a B2B platform looks like an online shop: a catalog, product pages, filters. The logic of the deal is different, though:\n\n- **the price depends on volume and delivery basis** — the same tonne costs one amount ex-depot and another delivered to your warehouse;\n- **the buyer is a company**, so you need a contract, a VAT invoice and closing documents (in Russia, the UPD universal transfer document);\n- **payment is often deferred** or goes through a protected account rather than a card at checkout;\n- **counterparty checks matter** — both sides must be real companies with a clear history;\n- **logistics is part of the deal** — rail, road, sea and Incoterms 2020 terms.\n\nIn short, a good wholesale marketplace puts in one window what a buyer used to assemble by hand: supplier search, price comparison, negotiation, contract, delivery and payment control.\n\n[[fig:1]]\n\n## Types of B2B platforms\n\nNot every platform that calls itself a marketplace solves the same problem. The main models are:\n\n1. **Catalog storefront** — suppliers list products and prices; the buyer picks and sends an order or a request.\n2. **Classifieds board** — the platform only connects the parties, while you handle the deal and payment yourself; this carries the most risk.\n3. **Tender platform** — the buyer publishes a request for quotation (RFQ), suppliers respond, sometimes with a reverse auction that pushes the price down.\n4. **Commodity exchange** — standard lots and exchange rules (for example SPIMEX, the St Petersburg exchange, for petroleum products); suited to large volumes via a broker.\n5. **Hybrid marketplace** — catalog, tenders, logistics, escrow and financing in one service.\n\nPlatforms are also **vertical** (one industry, such as petroleum products or building materials) or **horizontal** (everything). Vertical ones usually offer deeper filters by standard — GOST, EN, ASTM — and clearer quality documents.\n\n## What a trustworthy platform should offer\n\n| Feature | Why the buyer needs it |\n|---|---|\n| Supplier verification | Lower risk of shell companies and fake offers |\n| Delivered price | Offers compared to your door, not at the seller's depot |\n| Escrow or safe deal | Money reaches the seller only after acceptance |\n| Tenders and reverse auctions | Supplier competition lowers the price on large volumes |\n| Logistics and Incoterms | Clear who pays freight, insurance and duties |\n| Electronic documents | Contract, invoices and quality certificates in one place |\n| Ratings and deal history | Shows how the supplier performed before |\n\nHow protected payment works is covered in detail in our article on the [escrow safe deal](/blog/escrow-safe-deal-b2b).\n\n[[fig:2]]\n\n## How to choose a B2B wholesale marketplace\n\nBefore your first deal, answer a few questions:\n\n- Does the platform cover your category, with enough suppliers for real competition?\n- Who verifies sellers and what exactly is checked: registration, owners, court cases, delivery history?\n- Can you get a delivered price to your city and choose the delivery basis?\n- How is your money protected: escrow, letter of credit, payment after acceptance?\n- Who is liable if the wrong grade or a short quantity arrives, and how are disputes settled?\n- What is the fee and who pays it — buyer, seller or both?\n\nPlatforms earn money in different ways: supplier subscriptions, a commission on completed deals, paid promotion of listings. Search and requests are usually free for buyers, while escrow, logistics or financing may carry a separate fee — confirm the terms in advance.\n\n> Never pay a supplier directly, bypassing the platform's protection, even if they offer a discount for saving on the commission. Once you do, the platform can no longer refund you or help in a dispute.\n\n## How to buy wholesale on the YMY marketplace\n\nOn the portal you can find goods in the [catalog](/catalog?q=wholesale+supplier), see the delivered price to your city right away and check the seller's company. For a large volume or regular deliveries, post a [tender](/rfq): suppliers send their offers and a reverse auction brings the price down. Payment goes through the safe deal, and logistics can be booked in the same place. If you sell wholesale yourself, read [how suppliers join a B2B marketplace](/blog/supplier-onboarding-marketplace).",
+  "title": "How a wholesale B2B trading platform works from listing to delivery",
+  "metaTitle": "How a B2B marketplace for bulk trade works: offers to acceptance",
+  "description": "The path of one bulk purchase on a B2B platform: catalog offers with delivery, tenders and reverse auctions, checking the seller, the supply contract, payment and acceptance.",
+  "keywords": [
+    "b2b marketplace",
+    "B2B wholesale marketplace",
+    "industrial goods B2B platform",
+    "reverse auction for suppliers"
+  ],
+  "body": "The quickest way to see how a B2B marketplace works is to follow one request. A procurement manager finds offers in the catalog, compares them with delivery to the company's city, runs a tender if the lot is large, checks the seller and signs a supply contract with it. The platform brings the parties together and gives them tools to compare, while the goods, their quality and the money stay in the relationship between buyer and supplier.\n\n## Bulk trade on a B2B marketplace versus an online shop\n\nThe buyer here is a business purchasing for its own operations or for resale, and the deal is made under a supply contract signed by the two companies. There is no basket and no card checkout. Lot size, Incoterms rule and shipment schedule are agreed for a specific volume, and the invoice comes from the supplier, not from the platform.\n\nA catalog listing is rarely a final offer. What a tonne of petroleum product or rolled steel finally comes to depends on the delivery basis, the volume and the payment term, so the listing is a starting point for a request rather than a ready invoice. The figure the parties are bound by is the one in the contract.\n\n[[fig:1]]\n\n## Catalog offers with delivery to your city\n\nThe [petroleum products catalog](/catalog?q=petroleum+products) gathers offers from different suppliers, and for each one YMY works out the price delivered to the buyer's city. That puts shipments from a tank farm, a refinery or a port on the same basis. Comparing one seller's ex-warehouse figure with another's delivered figure gives an error equal to the whole difference in logistics, and on a long haul it can exceed the seller's discount.\n\nDelivery can also be recalculated separately in the [delivered price calculator](/tools) when you change the city, the mode of transport or the volume. For import and export the portal has references on Incoterms 2020 and HS codes, plus freight and route pages, so it is clear in advance who pays freight and insurance on the chosen rule.\n\n## Tenders and reverse auctions on a B2B marketplace\n\nFor a large lot or regular supplies, posting a [tender or reverse auction](/rfq) works better than choosing from the shop window. The buyer describes the grade, standard, volume, delivery basis and schedule, and suppliers submit offers. In a reverse auction they lower them during the bidding. The more precise the specification, the easier the answers are to compare, and how to write one is explained in the article on [writing an RFQ to suppliers](/blog/rfq-how-to-write).\n\nWinning a tender is not yet a signed contract. After the supplier is chosen, the parties still agree the text, and points of disagreement are settled before the first shipment, not after it.\n\n## Checking the seller before signing\n\nThe [counterparty check](/check) shows the company's YMY profile, verification level, deals, disputes and payment discipline on the portal, screens it against sanctions lists and links to official registers such as EGRUL, the arbitration case file and the bailiffs' database. It does not itself display court cases or debts from those registers; they open through the links. Finish the check before signing, because once a prepayment has gone out the buyer has little left to press with.\n\nA common beginner's mistake is to treat a seller's rating as a check of the lot. The rating reflects the company's discipline in past deals, while compliance of a particular shipment with the contract is confirmed by its quality certificate and by acceptance.\n\n## Supply contract, payment and acceptance\n\nYMY does not sell fuel or metal itself and does not guarantee quality. Quality is the supplier's responsibility under the contract and the quality certificate of the lot, so grade, standard and the acceptance procedure are written into the supply contract. Payment is made by bank transfer under the contract between the parties, and a letter of credit or deferred payment is agreed with the supplier. The portal only estimates cargo insurance; the policy is arranged with an insurer or through a forwarder.\n\nWhere the CISG governs the contract, Article 39 sets a deadline. The buyer loses the right to rely on a lack of conformity unless it notifies the seller, specifying the defect, within a reasonable time after it discovered or ought to have discovered it, and in any case within two years of handover unless a contractual guarantee period says otherwise. Inspect on arrival and send the notice in writing.\n\n[[fig:2]]",
   "faq": [
-    {"q": "What is the difference between a B2B and a B2C marketplace?", "a": "On a B2B platform companies buy from companies: the price depends on volume and delivery basis, the deal is formalised with a contract and VAT documents, and payment is often deferred or held in escrow."},
-    {"q": "Is it safe to buy from an unknown supplier on a marketplace?", "a": "Counterparty checks, ratings and deal history reduce the risk, but the key safeguard is escrow, where the seller is paid only after you accept the goods."},
-    {"q": "Who pays the fees on a B2B marketplace?", "a": "It depends on the platform: most often the supplier pays, through a subscription or a percentage of the deal. Search and requests are usually free for buyers; escrow, logistics and financing may be charged separately."},
-    {"q": "Which is better for large volumes: an exchange or a marketplace?", "a": "An exchange suits standard large lots bought through a broker. A marketplace is more flexible: you choose the basis, volume and delivery and can run a tender among several suppliers."}
+    {
+      "q": "Who is responsible for the quality of goods ordered through a B2B marketplace?",
+      "a": "The supplier, under the supply contract and the quality certificate of the lot. YMY does not sell the goods or guarantee their quality, so the grade and acceptance procedure are written into the contract."
+    },
+    {
+      "q": "How do I pay for a lot found on the platform?",
+      "a": "By bank transfer under the contract between buyer and supplier. A letter of credit or deferred payment is agreed with the supplier."
+    },
+    {
+      "q": "How fast must I report defective goods?",
+      "a": "Under Article 39 of the CISG, where it applies, within a reasonable time after you discovered or ought to have discovered the defect, and no later than two years after handover unless a contractual guarantee period differs."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CISG, Article 39: notice of lack of conformity (CISG-online)",
+      "url": "https://cisg-online.org/cisg-article-by-article/part-3/art.-39-cisg"
+    },
+    {
+      "title": "ICC: Incoterms rules",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Wholesale procurement channels", "columns": ["Channel", "Supplier choice", "Price transparency", "Payment protection"], "rows": [
-      {"label": "Direct from producer", "values": ["One", "Low", "By contract"]},
-      {"label": "Trader or dealer", "values": ["Several", "Medium", "By contract"]},
-      {"label": "Commodity exchange", "values": ["Many", "High", "Exchange clearing"]},
-      {"label": "Classifieds board", "values": ["Many", "Medium", "None"]},
-      {"label": "B2B marketplace", "values": ["Many", "High", "Escrow"]}
-    ]},
-    {"type": "steps", "title": "How a deal runs on a B2B marketplace", "steps": [
-      {"title": "Request", "text": "Catalog search or a tender for your volume"},
-      {"title": "Offers", "text": "Supplier prices delivered to your city"},
-      {"title": "Check", "text": "Rating, deal history and company data"},
-      {"title": "Contract and escrow", "text": "Money is held in a protected account"},
-      {"title": "Delivery and acceptance", "text": "Quantity, quality and documents checked"},
-      {"title": "Settlement", "text": "Seller is paid, buyer leaves a review"}
-    ]}
+    {
+      "type": "steps",
+      "title": "Path of a bulk deal on a B2B platform",
+      "steps": [
+        {
+          "title": "Catalog",
+          "text": "Supplier offers by grade and standard"
+        },
+        {
+          "title": "Delivery",
+          "text": "Comparison delivered to your city"
+        },
+        {
+          "title": "Tender",
+          "text": "Request or reverse auction in /rfq"
+        },
+        {
+          "title": "Check",
+          "text": "Profile, sanctions lists, registers"
+        },
+        {
+          "title": "Contract",
+          "text": "Supply terms, payment by transfer"
+        },
+        {
+          "title": "Acceptance",
+          "text": "Quantity and quality, written notice"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "What the platform does and what the contract decides",
+      "columns": [
+        "Stage",
+        "YMY platform",
+        "Contract with the supplier"
+      ],
+      "rows": [
+        {
+          "label": "Choice",
+          "values": [
+            "Catalog and tenders",
+            "Grade, standard, volume"
+          ]
+        },
+        {
+          "label": "Logistics",
+          "values": [
+            "Delivery calculation",
+            "Basis and schedule"
+          ]
+        },
+        {
+          "label": "Counterparty",
+          "values": [
+            "Profile and register links",
+            "Liability of the parties"
+          ]
+        },
+        {
+          "label": "Payment",
+          "values": [
+            "Does not process",
+            "Transfer, letter of credit, deferral"
+          ]
+        },
+        {
+          "label": "Quality",
+          "values": [
+            "Does not guarantee",
+            "Certificate and acceptance"
+          ]
+        }
+      ]
+    }
   ]
 }

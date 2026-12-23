@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Wrong figure: 'one or two calls for another 8, with acceptance if the total stays under three'. GOST 33757-2016 Table (AQL 6.5, lot up to 150): second sample 8, cumulative 16, Ac 3 / Re 4, so the lot is accepted if the total is three or fewer. Fix body (and keep figure consistent). EPAL data sheet, ISPM 15 (56 C/30 min, DH 60 C/1 min, bark 3 cm/50 cm2, 6 mm, plywood) and the rest of GOST confirmed."
     },
     "es": {
       "verdict": "fail",

@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "metaTitle 'Russian urea 46% N: GOST 2081 grades, granules and biuret' lacks main query 'urea fertilizer' and is a colon keyword list; rewrite with the query once near the start. Sources (GOST 2081-2010 + Amendment 2, White Rose 2015 paper) were not opened in this run because the metaTitle already blocks publication; on the rewrite verify especially 'grade A ... including ethanol production', Amendment 2 date 01.12.2021, Table 2/3 values and the 1.65/2.82/3.06 mm and 3.80 N/10-17 N figures."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

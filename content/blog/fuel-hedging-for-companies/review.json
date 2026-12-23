@@ -11,7 +11,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Lint ok, 'fuel hedging' in metaTitle. Blocker: CME HO claim (42,000 US gallons, ~159 m³, dollars and cents per gallon) not confirmed: the cmegroup contractSpecs page renders no spec text in this run. Replace the source with one that shows the spec in text (e.g. CME Rulebook chapter for NY Harbor ULSD) or drop the numbers from body, FAQ and fig 2. Confirmed: ICE gasoil (100 t, 118.35 m³ at 0.845, ARA incl. Flushing and Ghent, 16th–last day, physical), MOEX BR 10 bbl / BRM 1 bbl cash-settled monthly, EIA 51% 2004–2025, Resolution 1537 of 21.09.2023 diesel export ban, dp.ru 15.06.2026 SPIMEX European Russia index in RUB/t. Commercial words at the limit (price ×7): do not add more."
+      "notes": "fixed, awaiting re-review"
     },
     "de": {
       "verdict": "fail",

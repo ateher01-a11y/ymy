@@ -1,35 +1,91 @@
 {
-  "title": "Trade with India: Routes, Customs, Payments and B2B Deals",
-  "description": "Trade with India for wholesalers and exporters: Suez and North–South corridor routes, Indian customs, IEC and BIS rules, rupee payments and letters of credit.",
-  "keywords": ["trade with India", "export to India", "import from India", "Russia India trade", "INSTC North-South corridor", "Indian customs clearance", "shipping to India"],
-  "body": "Trade with India has become one of the main foreign trade directions for Russian and CIS companies: India buys crude oil, petroleum products, fertilizers, coal and sunflower oil, and ships medicines, machinery and spare parts, chemicals, textiles and food. Yet the Indian market does not work like China or Turkey — the routes are different, customs has its own rules, many goods need mandatory certification and payments take planning. Here is how to build a deal from the first quote to the final payment.\n\n## What moves in Russia–India trade\n\n| Direction | Main goods | Typical logistics |\n|---|---|---|\n| Russia → India | crude oil, fuel oil and products, fertilizers (urea, potash, NPK), thermal coal, sunflower oil, metals | tankers and bulk carriers, containers for oil and steel |\n| India → Russia | medicines and APIs, machinery and parts, chemicals, textiles, tea, rice, spices | containers, partly via the North–South corridor |\n\nMuch of the volume is raw materials, so Indian buyers are often large refineries, fertilizer importers and steel mills with strict requirements for specifications, surveys and paperwork.\n\n## Shipping routes to India\n\n- **By sea via the Suez Canal.** From St Petersburg, Ust-Luga or Novorossiysk to Nhava Sheva (JNPA), Mundra or Kandla. Liquid and dry bulk sail direct; containers usually go with transshipment, roughly 30–45 days.\n- **International North–South Transport Corridor (INSTC).** Rail to Astrakhan or Makhachkala, then across the Caspian or by rail via Azerbaijan or Kazakhstan and Turkmenistan, through Iran to Bandar Abbas and by sea to Mumbai. Shorter in distance, but with more transshipments and operators; the Iranian leg needs a separate restrictions check.\n- **Eastern Maritime Corridor Vladivostok–Chennai.** Suits cargo from Siberia and the Russian Far East, roughly 20–30 days.\n\nTransit times depend heavily on the line, transshipments and season, so always check the actual carrier schedule.\n\n[[fig:1]]\n\n## Indian customs: what an exporter must know\n\nEven when the buyer clears the goods, these rules decide whether your cargo is released:\n\n- **IEC** (Importer-Exporter Code) — the importer's registration with DGFT. Without it goods are not cleared in India.\n- **ITC(HS)** — India's 8-digit tariff nomenclature. The first 6 digits match the international HS code, after that national codes differ.\n- **Charges**: Basic Customs Duty (BCD), the Social Welfare Surcharge (as a rule 10% of BCD) and IGST at the GST rate for the product.\n- **BIS certification**: Quality Control Orders cover many steel, chemical, polymer and equipment items — without a BIS licence they cannot be imported. Food needs FSSAI clearance.\n- **Bill of Entry** is filed in the ICEGATE system, usually by a customs house agent (CHA).\n\nThere is no free trade agreement between the EAEU and India yet, so no duty preferences apply, but buyers and banks often still ask for a certificate of origin. Confirm rates and requirements with an Indian customs broker.\n\n[[fig:2]]\n\n## Payments: national currencies and letters of credit\n\nMost settlements are made in roubles, rupees or third-country currencies. Indian banks open Special Rupee Vostro Accounts for foreign partners under Reserve Bank of India rules, but accumulated rupees have to be spent or converted — build that into your price. Large Indian commodity buyers are used to letters of credit, and for new partners this is the clearest option; see our guide to the [letter of credit in trade](/blog/letter-of-credit). Payment routes change quickly, so agree every deal with your bank and currency control in advance.\n\n> Before shipping to a new Indian buyer, ask for their IEC and GSTIN and verify them in the public DGFT and GST registers, then run a [counterparty check](/check) on the company. Shipping on open account without this check is the most common way to lose money.\n\n## Common mistakes in deals with India\n\n1. **FOB price without freight.** Indian buyers usually compare offers on CFR or CIF Indian port terms.\n2. **Missing mandatory inspection.** Scrap metal and some other goods need pre-shipment inspection by an accredited agency.\n3. **Document discrepancies.** Invoice, bill of lading and certificate of origin must match exactly, or the bank will not pay under the letter of credit.\n4. **Port demurrage.** Release without BIS or under a wrong code drags on, and the idle time is paid by whichever party the contract makes responsible.\n\n[[fig:3]]\n\n## How to trade with India on the portal\n\nFind goods and suppliers in the [catalog](/catalog?q=export+to+India) and compare the delivered price to your port. If you are a buyer or need a large regular volume, post a [tender](/rfq) — suppliers will quote on your Incoterms. Settlement can run through a safe escrow deal: the seller is paid only after shipment and documents are confirmed.",
+  "title": "Rupee Payments and Customs Deadlines in Trade with India",
+  "metaTitle": "Exporting to India: rupee vostro accounts and Bill of Entry",
+  "description": "How rupee settlement through Special Rupee Vostro Accounts works, what to check in the bank route, and when the Bill of Entry must be filed for sea cargo into India.",
+  "keywords": [
+    "exporting to india",
+    "rupee vostro account srva",
+    "trade settlement in indian rupees",
+    "bill of entry deadline india",
+    "trade with india"
+  ],
+  "body": "Exporting to India from Russia starts with two decisions taken before the contract is signed. The first is in which currency and through which banks the money will move, the second is which party under the Incoterms rule handles freight and the data filed with Indian customs. The Reserve Bank of India (RBI) allowed settlement in rupees through Special Rupee Vostro Accounts in July 2022, and import documents in India are filed electronically through the ICEGATE portal.\n\n## Rupee payments when exporting to India through SRVA\n\nThe mechanism is set out in RBI A.P. (DIR Series) Circular No. 10 of 11 July 2022. Authorised Dealer Category-I banks in India open Special Rupee Vostro Accounts (SRVA) for correspondent banks of the partner country, and exports and imports under this arrangement can be invoiced and paid in Indian rupees. The exchange rate between the two currencies is market-determined. RBI's FAQ on the mechanism, updated on 30 July 2026, covers opening an SRVA, several such accounts held by one bank and the investment of balances. The correspondent may place the balance in Indian treasury bills and government securities within the limits. Which RBI document applies on the date of the deal is confirmed with the bank.\n\n[[fig:1]]\n\n## Letters of credit, advances and set-off\n\nSRVA transactions are documented and reported under the usual Indian foreign exchange rules (FEMA), and letters of credit are opened under UCP with an Incoterms delivery rule. An Indian exporter may receive a rupee advance subject to the bank's checks. Export proceeds may be set off against payments for imports with the same buyer and supplier, on the terms of RBI's directions on export of goods and services. How a documentary credit works is explained in the article on the [letter of credit](/blog/letter-of-credit).\n\nBefore signing a rupee contract we recommend getting from the Indian partner the name of its AD bank. Then confirm that this bank holds an SRVA with a correspondent your own bank works through, because under paragraph 3 of Circular No. 10 it is the Indian AD bank that opens the account under Regulation 7(1) of the FEMA (Deposit) Regulations, 2016. A frequent mistake looks like this: the currency and the contract amount are agreed, but the banking route is tested only at the first payment, when the goods have already sailed.\n\n## Bill of Entry deadlines for sea cargo into India\n\nIn India the import declaration, the Bill of Entry, is filed electronically through ICEGATE. After the Finance Act 2021 amended Section 46 of the Customs Act, 1962, the importer must file it before the end of the day preceding the vessel's arrival, weekends included, unless the Board sets another time. In any case it is filed no later than the end of the arrival day. CBIC listed the other cases in Circular No. 08/2021-Customs of 29 March 2021.\n\nUnder that circular, at a seaport cargo from Bangladesh, Maldives, Myanmar, Pakistan and Sri Lanka may be declared until the end of the arrival day. The previous-day rule applies to other countries, and at an inland container depot (ICD) it covers all imports. Late filing attracts late charges. The same circular dropped the requirement to quote the master bill of lading (MBL) in an advance declaration, so the house bill (HBL) is enough, while the option of adding the MBL later through ICEGATE with automatic approval is only proposed there. When selling CIF or CFR from a Russian port, the exporter therefore sends the Indian broker the invoice, packing list and bill of lading data before the vessel arrives. This deadline belongs in the contract.\n\n[[fig:2]]\n\n## Documents and partner checks for exporting to India\n\nThe invoice is issued in the contract currency, which under the SRVA scheme is rupees (paragraph 2 of Circular No. 10). The description of the goods and their HS code in the invoice must match what the Indian broker declares in the Bill of Entry. The packing list and bill of lading must agree with the invoice on description, number of packages and weight. Before the first shipment the YMY [counterparty check](/check) shows the company profile and verification level, its deals, disputes and payment discipline on the portal, a sanctions-list check and links to official registers.\n\nOn the portal, payment is made by bank transfer under the contract between the buyer and the supplier, and a letter of credit or deferred payment is agreed between them. Supplier offers with export shipment and delivery calculation are in the [YMY catalog](/catalog?q=export), and delivery rules are compared in the [Incoterms reference](/incoterms).",
   "faq": [
-    {"q": "What documents are needed to export to India?", "a": "Usually a contract, commercial invoice, packing list, bill of lading, certificate of origin and a quality or analysis certificate; some goods also need a BIS licence, FSSAI clearance or a pre-shipment inspection report. Confirm the full list with the buyer and their customs agent."},
-    {"q": "How long does shipping from Russia to India take?", "a": "A container via Suez takes roughly 30–45 days; the North–South corridor is usually faster but has more transshipments. The exact time depends on the carrier and destination port."},
-    {"q": "Which currency is used in trade with India?", "a": "Most often roubles, rupees or third-country currencies, including through Special Rupee Vostro Accounts at Indian banks. Agree the payment method with your bank before signing the contract."},
-    {"q": "Is there a free trade agreement between the EAEU and India?", "a": "Not yet; negotiations are under way. Indian duties are therefore paid at standard rates — check the current status before the deal."}
+    {
+      "q": "Can trade with India be settled in rupees?",
+      "a": "Yes. Since July 2022 RBI has allowed exports and imports to be invoiced and paid in rupees through Special Rupee Vostro Accounts (SRVA), which Indian AD banks open for correspondent banks of the partner country. The exchange rate is market-determined."
+    },
+    {
+      "q": "What can be done with a rupee balance on an SRVA?",
+      "a": "The balance can be invested in Indian debt instruments such as treasury bills and government securities, within the limits set by RBI."
+    },
+    {
+      "q": "When is the Bill of Entry filed for sea imports into India?",
+      "a": "Under Section 46 of the Customs Act as amended in 2021, before the end of the day preceding the vessel's arrival. For cargo from Bangladesh, Maldives, Myanmar, Pakistan and Sri Lanka, CBIC Circular No. 08/2021 allows filing until the end of the arrival day."
+    }
+  ],
+  "sources": [
+    {
+      "title": "RBI, A.P. (DIR Series) Circular No. 10 of 11.07.2022: International Trade Settlement in Indian Rupees",
+      "url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12358"
+    },
+    {
+      "title": "RBI FAQ: International Trade Settlement in INR (updated 30.07.2026)",
+      "url": "https://rbi.org.in/commonman/Upload/English/FAQs/PDFs/ITSIR16012025.pdf"
+    },
+    {
+      "title": "CBIC Circular No. 08/2021-Customs of 29.03.2021: clarifications on the changes in Section 46 of the Customs Act, 1962",
+      "url": "https://info.eepcindia.org/files/210331125522.pdf"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Three shipping routes to India", "columns": ["", "Via Suez", "North–South", "Vladivostok–Chennai"], "rows": [
-      {"label": "From", "values": ["St Petersburg, Novorossiysk", "Moscow, Astrakhan", "Vladivostok"]},
-      {"label": "Indian port", "values": ["Nhava Sheva, Mundra", "Mumbai (Nhava Sheva)", "Chennai"]},
-      {"label": "Transit", "values": ["30–45 days", "20–35 days", "20–30 days"]},
-      {"label": "Transshipments", "values": ["0–2", "3–5", "0–1"]},
-      {"label": "Best for", "values": ["Liquid, bulk, containers", "Containers, wagons", "Cargo from Russia's east"]}
-    ]},
-    {"type": "facts", "title": "What Indian customs checks", "items": [
-      {"value": "IEC", "label": "Importer code at DGFT"},
-      {"value": "8 digits", "label": "ITC(HS) product code"},
-      {"value": "BCD + SWS", "label": "Duty and surcharge"},
-      {"value": "IGST", "label": "Import tax"},
-      {"value": "BIS", "label": "Certification under QCO"}
-    ]},
-    {"type": "steps", "title": "A deal with an Indian buyer, step by step", "steps": [
-      {"title": "Check the buyer", "text": "IEC, GSTIN, company history"},
-      {"title": "Contract and terms", "text": "Usually CFR or CIF Indian port"},
-      {"title": "Payment", "text": "Letter of credit, escrow or part prepayment"},
-      {"title": "Shipment and documents", "text": "Bill of lading, invoice, certificates"},
-      {"title": "Customs in India", "text": "Bill of Entry via ICEGATE"}
-    ]}
+    {
+      "type": "steps",
+      "title": "A rupee payment through an SRVA",
+      "steps": [
+        {
+          "title": "Contract",
+          "text": "Amount and invoice in Indian rupees"
+        },
+        {
+          "title": "Bank in India",
+          "text": "AD bank opens an SRVA for the correspondent"
+        },
+        {
+          "title": "Payment",
+          "text": "Rupees are credited to the vostro account"
+        },
+        {
+          "title": "Exchange rate",
+          "text": "Market-determined"
+        },
+        {
+          "title": "Balance",
+          "text": "Can be invested in Indian government securities"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "India settlement and customs in dates and deadlines",
+      "items": [
+        {
+          "value": "11.07.2022",
+          "label": "RBI circular on rupee settlement"
+        },
+        {
+          "value": "SRVA",
+          "label": "Special Rupee Vostro Account"
+        },
+        {
+          "value": "Day before",
+          "label": "Bill of Entry: by end of day before arrival"
+        },
+        {
+          "value": "08/2021",
+          "label": "CBIC circular on filing deadlines"
+        }
+      ]
+    }
   ]
 }

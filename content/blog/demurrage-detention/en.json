@@ -1,34 +1,113 @@
 {
-  "title": "Demurrage and Detention: What They Are and How to Avoid Charges",
-  "description": "Demurrage and detention explained: the difference, when free time starts, who pays under Incoterms and how to cut container D&D charges and dispute wrong invoices.",
-  "keywords": ["demurrage and detention", "container demurrage", "container detention charges", "demurrage vs detention", "free time container", "D&D charges", "how to avoid demurrage"],
-  "body": "Demurrage and detention (D&D) are the charges a shipping line bills when its container stays with the consignee or shipper longer than the free time allowed. For an importer they are among the most painful logistics costs: the goods are paid for and already in port, yet the invoice keeps growing every day, and the daily rate steps up as time passes. This guide explains how demurrage differs from detention and storage, how free time is counted and what to do so you do not pay for someone else's steel box.\n\n## Demurrage vs detention vs storage\n\nAll three are time-based, but different parties charge them for different things:\n\n- **Demurrage** — the line's charge for a full container sitting at the port terminal beyond free time. On imports the clock runs from discharge off the vessel until the container leaves the terminal.\n- **Detention** — the line's charge for using the container outside the terminal: from gate-out full until the empty is returned to the depot. On exports, from empty pick-up until the full box is gated in.\n- **Storage** — charged by the terminal, not the line, for space in the yard. It can run in parallel with demurrage.\n\nSome lines merge demurrage and detention into one combined free time, so only the total number of days counts, not where the container was. In Russian and CIS practice both are often called simply \"demurrage\" (or \"excess use of the container\"), so always confirm which period your booking refers to.\n\n[[fig:1]]\n\n## How container free time is counted\n\nFree time is set in the line's tariff for a given port and equipment type. The standard is a few calendar days; for reefers and special equipment (open top, flat rack) it is usually shorter and the rates are higher. Once it expires, the daily rate rises in tiers: the first days are cheaper, later tiers cost two to four times more. A 40-foot container usually costs roughly twice as much as a 20-foot one.\n\nCheck in the tariff and the booking:\n\n1. Whether the clock starts on the discharge day or the day after.\n2. Calendar or working days, and whether weekends and holidays count.\n3. Separate or combined free time for demurrage and detention.\n4. Which tariff applies — the one valid on the booking date or on the discharge date.\n\n[[fig:2]]\n\n## Who pays demurrage and detention\n\nThe line bills the party to the contract of carriage — usually the consignee on imports and the shipper on exports, often via the freight forwarder. Incoterms 2020 do not regulate these charges directly, but the term shows who controls the box: under CFR and CIF, delays at the port of destination usually fall on the buyer; under DAP and DDP it depends more on who handles unloading and customs. To avoid disputes, state in the sales contract who pays for delays and from which day. See the [Incoterms reference](/incoterms) for the terms.\n\n> The most common reason for huge D&D bills is cargo stuck in customs. Free time does not stop for an inspection or a corrected declaration, so prepare the documents before the vessel arrives.\n\n## How to avoid demurrage and cut detention\n\n- **Negotiate extended free time** at booking — for regular volumes, lines and forwarders often grant 10–21 days instead of the standard allowance.\n- **Prepare customs in advance**: pre-lodged declaration, permits and HS codes before arrival. See our guide to [import customs clearance](/blog/customs-clearance-import).\n- **Plan unloading at the warehouse** so the truck does not queue for days.\n- **Return the empty to the nominated depot** — the wrong depot means extra costs.\n- **Consider shipper-owned containers (SOC)**: no line detention, but you carry the cost of buying, repairing and repositioning them.\n\n## How to check and dispute a D&D invoice\n\nCompare the invoice with the facts: discharge, gate-out and gate-in times from the equipment interchange receipts (EIR), the tariff on the booking date and the number of free days. If the line or terminal caused the delay — a skipped port call, no depot accepting empties, a release failure — record it in writing and ask for a waiver. File the claim within the deadline in the line's terms.\n\nDo not confuse container demurrage with demurrage under a tanker or bulk charter: there it is the charterer's payment for exceeding laytime under the charter party, and the rate usually runs to tens of thousands of dollars a day. More on this in our article on [product tanker freight](/blog/tanker-freight-product-tankers).\n\n[[fig:3]]\n\n## How to do it on the portal\n\nIn the [freight section](/freight) you can compare offers from lines and forwarders including free time, and in the [catalog](/catalog?q=shipping+containers) buy or lease your own containers. For regular shipments, post a [tender](/rfq) and put the required free time into the terms: carriers will compete not only on the rate but also on free days.",
+  "title": "Container Demurrage, Detention, Storage and Vessel Demurrage Explained",
+  "metaTitle": "Demurrage vs detention: free time on import and export boxes",
+  "description": "When container demurrage and detention start and stop on imports and exports, how storage differs from both, and how the Russian Merchant Shipping Code treats vessel demurrage.",
+  "keywords": [
+    "demurrage vs detention",
+    "container demurrage on import",
+    "container detention charges",
+    "container free time",
+    "vessel demurrage laytime"
+  ],
+  "body": "Demurrage vs detention comes down to where the carrier's container stands after its free time runs out. The first is charged for a loaded box still inside the port terminal, while detention applies to the line's container outside the terminal gate, at the consignee's or the shipper's premises. In tanker and bulk chartering the word means something else. Under Article 132 of the Russian Merchant Shipping Code (KTM), as in most charter parties, it is the payment for a vessel kept beyond laytime.\n\n## Container demurrage and detention on imports\n\nOn an import shipment the terminal charge starts when the vessel arrives or the box is discharged. It stops when the box leaves the terminal for delivery. Detention starts at the moment the loaded unit is taken out of the terminal and keeps running during the haul and the unloading at the consignee. It ends when the empty is returned to the line's depot.\n\nThe practical consequence for an importer is easy to trace: a late customs release adds days at the terminal, while slow unloading at your own warehouse adds detention days. If the import declaration is filed only after the vessel arrives, the free days go on clearance. So the invoice, packing list and bill of lading data reach the broker before the ship leaves the port of loading.\n\n## Demurrage and detention on export containers\n\nExports run the other way round. Detention runs from the moment the shipper picks up the empty from the depot until the loaded box reaches the terminal. The terminal charge then runs from the arrival of the loaded box until it is loaded on board or the vessel sails. Delivering a box before the terminal opens its receiving window for that sailing therefore makes the bill grow.\n\n[[fig:1]]\n\n## Terminal storage and free time\n\nStorage is paid for the space the unit occupies at a terminal, warehouse or container yard, counted from arrival to removal, on imports and on exports alike. Free time depends on the port, the line, the container type and the kind of storage. Some warehouses give none at all. Lines show free days and the last free day in their customer portals: at Maersk, for example, authorised parties see the number of free days, the last free date and the pick-up and return locations for full and empty containers.\n\nOur recommendation is to write the two allowances separately into the booking or the forwarding contract before shipment. Then check the last free day on the day the vessel arrives. Ocean rates and local charges for a lane can be compared on the [sea freight page](/freight).\n\n## Laytime and ship demurrage under the Russian Merchant Shipping Code\n\nCharter delays are calculated by other rules. Under Article 130 of the KTM, laytime is set by agreement of the parties or, failing that, by the custom of the port. It is counted in working days, hours and minutes from the day after notice of readiness is given. Time on demurrage under Article 131 is counted in calendar days from the end of laytime, including Sundays, public holidays and breaks caused by weather. Article 132 names the payment for that time: the charter party fixes its amount, otherwise port rates apply, and where there are none, the expenses of maintaining the ship and crew.\n\nOn delivery the consignee pays for delay at the port of discharge, and for delay at the port of loading if the bill of lading provides for it (Article 160). Until payment the carrier may hold the cargo. How laytime and the demurrage rate are written into a tanker charter party is covered in the article on [product tanker freight](/blog/tanker-freight-product-tankers).\n\n## Common mistakes with line charges and charter rates\n\nThe most frequent mistake is confusing a container line's charge with the charter payment under Article 132 and copying a charter rate into the sales contract. Container charges come from the line's local tariff, the charter rate comes from the charter party, and the two are counted by different rules. A second mistake is reading one combined free-time figure as if it were two separate allowances for the terminal and for the time outside the gate. How free days and local charges fit into a freight quote is explained in the article on [sea freight rates](/blog/sea-freight-rates), and containers for sale or lease are listed in the [catalog](/catalog?q=shipping+containers).\n\n[[fig:2]]",
   "faq": [
-    {"q": "What is the difference between demurrage and detention?", "a": "Demurrage is charged for a full container staying at the port terminal, detention for using the container outside the terminal until it is returned empty. Both are billed by the line; storage is billed by the terminal."},
-    {"q": "How many free days do you get for a container?", "a": "Usually a few calendar days under the line's tariff, fewer for reefers and special equipment. With regular volumes you can often negotiate 10–21 days at booking."},
-    {"q": "Does free time stop during a customs inspection?", "a": "As a rule, no: inspections and document delays are the consignee's risk. That is why the declaration and permits are best prepared before the vessel arrives."},
-    {"q": "Who pays demurrage under CIF?", "a": "Usually the buyer, because risk passes at loading and the delay happens at the port of destination. It is still safer to say so in the contract, as Incoterms do not regulate these charges."},
-    {"q": "Can a demurrage invoice be disputed?", "a": "Yes, if the dates do not match the interchange receipts, the wrong tariff was applied or the line or terminal caused the delay. File the claim within the deadline set in the line's terms."}
+    {
+      "q": "How many free days do you get on a container?",
+      "a": "It depends on the port, the line, the container type and the kind of storage, and some warehouses give no free time at all. Free days and the last free day are shown in the line's customer portal; at Maersk authorised parties can see them."
+    },
+    {
+      "q": "When does detention start on an import container?",
+      "a": "When the loaded container leaves the terminal. Detention ends when the empty container is returned to the line's depot."
+    },
+    {
+      "q": "How does vessel demurrage differ from container demurrage?",
+      "a": "Vessel demurrage under Article 132 of the Russian Merchant Shipping Code is paid for a ship kept beyond laytime under a charter. Container demurrage is charged by the line under its tariff for a box held at the terminal."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DHL Global Forwarding: demurrage, detention and storage charges",
+      "url": "https://www.dhl.com/ua-uk/home/global-forwarding/freight-forwarding-education-center/demurrage-detention-and-storage-charges.html"
+    },
+    {
+      "title": "Maersk: access to demurrage and detention details",
+      "url": "https://www.maersk.com/ru-ru/support/faqs/access-demurrage-and-detention-details"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 130. Laytime",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-130/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 131. Time on demurrage",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-131/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 132. Demurrage payment",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-132/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 160. Payments on delivery of cargo",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-6/statia-160/"
+    }
   ],
   "figures": [
-    {"type": "compare", "title": "Demurrage, detention and storage", "columns": ["", "Demurrage", "Detention", "Storage"], "rows": [
-      {"label": "Charged by", "values": ["Line", "Line", "Terminal"]},
-      {"label": "Where the box is", "values": ["At terminal", "Outside terminal", "At terminal"]},
-      {"label": "Starts (import)", "values": ["Discharge", "Gate-out full", "Discharge"]},
-      {"label": "Ends (import)", "values": ["Gate-out full", "Empty returned", "Gate-out full"]}
-    ]},
-    {"type": "steps", "title": "Import container journey and D&D clocks", "steps": [
-      {"title": "Discharge", "text": "Demurrage and terminal storage start"},
-      {"title": "Customs and release", "text": "Free time keeps running"},
-      {"title": "Gate-out full", "text": "Demurrage stops, detention starts"},
-      {"title": "Unloading at warehouse", "text": "Every day of waiting adds detention"},
-      {"title": "Empty returned", "text": "Detention stops, the line invoices"}
-    ]},
-    {"type": "facts", "title": "Free time and rate benchmarks", "items": [
-      {"value": "3–7 days", "label": "Standard free time"},
-      {"value": "10–21 days", "label": "Extended by agreement"},
-      {"value": "×2–4", "label": "Rate growth in later tiers"},
-      {"value": "≈ ×2", "label": "40' vs 20' container"}
-    ]}
+    {
+      "type": "compare",
+      "title": "Container demurrage, detention and storage",
+      "columns": [
+        "Charge",
+        "Where the box is",
+        "Import",
+        "Export"
+      ],
+      "rows": [
+        {
+          "label": "Demurrage",
+          "values": [
+            "At the port terminal",
+            "From discharge to gate-out",
+            "From gate-in to loading"
+          ]
+        },
+        {
+          "label": "Detention",
+          "values": [
+            "Outside the terminal",
+            "From gate-out to empty return",
+            "From empty pick-up to gate-in"
+          ]
+        },
+        {
+          "label": "Storage",
+          "values": [
+            "At terminal or warehouse",
+            "From arrival to removal",
+            "From arrival to removal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Vessel delay under the Russian Merchant Shipping Code",
+      "items": [
+        {
+          "value": "Working days",
+          "label": "Laytime, Art. 130"
+        },
+        {
+          "value": "Calendar",
+          "label": "Time on demurrage, Art. 131"
+        },
+        {
+          "value": "Demurrage",
+          "label": "Payment for that time, Art. 132"
+        },
+        {
+          "value": "Lien",
+          "label": "Cargo held until paid, Art. 160"
+        }
+      ]
+    }
   ]
 }

@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Not confirmed: the whole cargo worthy / WWT paragraph and FAQ attributed to CSI Group (source URL returns 404), and the IICL sentence; ISO 6346 structure (U/J/Z categories, BIC in Paris, check digit) is not in the cited GOST R 52524-2019 record page, which confirms only dates and ISO 6346:1995+Amd.3:2012. Give reachable sources (e.g. BIC page) or cut. CSC plate contents, Art. VI control, RMRS 5 years/30 months, ACEP 3.3.2, lost-plate rule confirmed."
     },
     "es": {
       "verdict": "fail",

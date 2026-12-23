@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Not confirmed: EAEU codes 'emulsion E-SBR in bales goes to 4002 19 100 0, solution S-SBR in bales to 4002 19 300 0, and the rest to 4002 19 900 0': neither IFCG page nor TKS notes show these subcodes; add a source that lists them or drop. Also 'an oil-extended grade is tested after the oil is removed' is not stated in the opened TKS text. Six-digit structure, 4002 19 200 0 SBS, up to 50% oil, Note 4 criteria, thioplastics, 4002 99 900 0, NBR+PVC confirmed."
     },
     "es": {
       "verdict": "fail",

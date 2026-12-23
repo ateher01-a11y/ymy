@@ -1,118 +1,113 @@
 {
-  "title": "Certificate of Origin: Types, Issuers and How to Get One",
-  "description": "Certificate of origin explained: preferential vs non-preferential, ST-1, Form A and general forms, who issues them, required documents and common mistakes.",
+  "title": "CT-1 and Form A origin certificates in trade with the EAEU",
+  "metaTitle": "Certificate of origin for EAEU trade: CT-1, Form A, thresholds",
+  "description": "Which origin document a trade with Russia and the Eurasian Economic Union needs: the CIS form CT-1, Form A for preferential imports, validity, value thresholds and contract terms.",
   "keywords": [
     "certificate of origin",
-    "certificate of origin form",
-    "preferential certificate of origin",
-    "non-preferential certificate of origin",
-    "chamber of commerce certificate of origin",
-    "rules of origin"
+    "CT-1 certificate",
+    "Form A certificate EAEU",
+    "preferential origin",
+    "non-preferential origin"
   ],
-  "body": "A certificate of origin is a document that states in which country goods were produced or sufficiently processed. It decides the duty rate the buyer pays, access to public tenders and sometimes whether a shipment can be cleared at all. Here is how the forms differ, who issues them and where mistakes usually happen.\n\n## Why a certificate of origin matters\n\nThe country of origin is not the country of dispatch. Diesel refined in Russia and shipped through a Turkish port remains Russian. A certificate is needed in three situations:\n\n- **tariff preferences** — under a free trade agreement the buyer pays a reduced or zero duty only with a certificate of the right form;\n- **non-tariff requirements** — some countries require a general certificate for any clearance, and letters of credit often list it among the documents;\n- **public procurement and trade remedies** — origin affects national treatment in tenders and the application of anti-dumping duties.\n\n## Preferential and non-preferential forms: ST-1, Form A, general\n\nThe form depends on the destination country and the trade regime. The main options when trading with Russia and the Eurasian Economic Union (EAEU):\n\n| Form | Purpose | Where it applies |\n|---|---|---|\n| ST-1 | Preferences under the CIS free trade agreement | Parties to the CIS FTA |\n| Form A | Preferences for goods from developing countries | Imports into the EAEU under its GSP scheme |\n| EAV etc. | EAEU free trade agreements with third countries | For example, Vietnam |\n| General form | Proof of origin without preferences | Any country, L/C, tender |\n\nThere is no customs border inside the EAEU, so ordinary movement of goods between Russia, Kazakhstan or Belarus needs no certificate. It may still be requested for public tenders or by contract. See our guide to [trade within the EAEU](/blog/eaeu-trade-rules).\n\n[[fig:1]]\n\n## Rules of origin: when goods are \"yours\"\n\nGoods originate in a country if they are **wholly obtained** there (mined, grown, caught) or have undergone **sufficient processing**. Sufficiency is usually tested by one of these criteria:\n\n1. **Change in tariff heading** — the HS code of the finished product at the 4-digit level differs from the codes of the foreign inputs.\n2. **Value-added rule** — the value of foreign materials stays below the threshold set by the agreement (around 50% of the product price in many agreements).\n\nMinimal operations do not confer origin: packing, sorting, filling into containers, simple mixing, labelling. A trader who buys fuel or chemicals and repacks them cannot obtain a certificate of its own country. The correct code is the starting point — check it in the [HS code lookup](/hs).\n\n## How to get a certificate of origin from the chamber of commerce\n\nIn Russia certificates of origin are issued by the chamber of commerce system — the Chamber of Commerce and Industry of the Russian Federation and regional chambers. A typical procedure:\n\n1. Application with documents: contract, commercial invoice, transport document, production details.\n2. Origin examination — an expert checks the cost breakdown, process and codes and issues an examination report.\n3. Filling in the form strictly from the invoice: description, quantity, weight, invoice number and date.\n4. Issue — usually 1–3 working days after the examination; express service is often available for an extra fee.\n\nA certificate can also be issued after shipment, marked \"issued retrospectively\", but not every country accepts it without questions.\n\n> Match the certificate against the invoice and bill of lading before sending originals: a mismatch in weight, description or invoice number is the most common reason for losing a preference and for L/C discrepancies.\n\n[[fig:2]]\n\n## Common mistakes and customs verification\n\nThe importing customs may send a verification request to the issuing authority. While it is pending, goods are usually released against payment or a guarantee of the full duty. Problems typically come from:\n\n- the wrong form for the destination country;\n- an HS code that differs from the customs declaration;\n- an expired certificate — for many forms validity is about 12 months from issue;\n- breaking the direct transport rule: goods went through a third country without proof that they were not processed there;\n- missing legalization where the destination requires it (common in parts of the Middle East and Africa).\n\nHow origin changes the final amount of payments is covered in our article on [import duty calculation](/blog/import-duties-calculation). Ask the buyer's customs broker about country-specific rules in advance.\n\n[[fig:3]]\n\n## Certificate of origin in a deal on the marketplace\n\nIn the [catalog](/catalog?q=certificate+of+origin) supplier profiles show which export documents they can provide. If you need goods with a specific certificate form, state it in your [request for quotation](/rfq) so suppliers include the cost and time of issuing it in the price. In an escrow deal the certificate can be added to the list of documents that must be checked before the seller is paid.",
+  "body": "A certificate of origin states the country where goods were produced, and the right form depends on what the importer wants from it. According to the ICC, chambers of commerce issue millions of them every year. In trade with Russia and the Eurasian Economic Union (EAEU) two preferential forms also matter. CT-1 serves the CIS free trade regime under the Agreement on the Rules of Determining the Country of Origin of Goods of 20 November 2009. Form A covers goods from developing and least developed countries that claim a tariff preference under the Rules approved by EEC Council Decision No. 60 of 14 June 2018.\n\n## Form CT-1 and the CIS free trade regime\n\nThe CIS Rules of 2009 set three conditions for free trade treatment (clause 5.1). The goods are shipped under a contract between residents of two parties to the Agreement, they originate in a party, and they do not leave the parties' territories, except for transit under customs control in unchanged condition. The customs of the importing country receive the original CT-1 or a declaration of origin (clause 6.1).\n\nA declaration of origin is an entry by the seller, manufacturer or shipper on the invoice or another commercial document. It replaces the certificate if the value of one consignment does not exceed the equivalent of USD 5,000 (clause 6.2). Above that, a CT-1 is required.\n\n[[fig:1]]\n\n## Who issues CT-1 and how long it is valid\n\nThe CT-1 is issued by the authorised body of the exporting country (clause 6.3). In Russia these are chambers of commerce and industry authorised by the Chamber of Commerce and Industry of the Russian Federation. The applicant is the exporter, the shipper or an agent with a power of attorney. One CT-1 covers one consignment, and for the free trade regime it can be used for 12 months from the date of issue (clause 6.4).\n\nBox 9 carries the origin criterion, which is one of three letters: \"П\" for goods wholly produced in the country, \"Д\" with the first four digits of the HS heading for goods that underwent sufficient processing, and \"К\" for cumulation. Minerals extracted from the country's subsoil count as wholly produced (clause 2.2). So crude oil and coal mined in the country qualify as \"П\", while for refined products the sufficient processing conditions are checked against the product's code in the [HS code reference](/hs).\n\n## Form A certificate of origin for imports into the EAEU\n\nForm A matters to an exporter from a developing or least developed country that is a beneficiary of the Union's unified system of tariff preferences. Clause 65 of Decision No. 60 sets the conditions. The preference is granted if the goods are on the list of preferential goods, their origin is confirmed, the direct consignment rule is met and the beneficiary country meets the requirements of administrative cooperation.\n\nForm A is valid for 12 months from the date of issue (clause 29). For a consignment with a customs value up to the equivalent of EUR 5,000, a declaration of origin by the manufacturer, seller or shipper in English or French is enough (clauses 32–34). Customs accept the original, a copy or an electronic certificate (clause 39), and if a copy appears not to match the original, they act under clause 40.\n\n[[fig:2]]\n\n## Typical errors with certificates of origin\n\nThe usual importer's mistake is to calculate the deal on the preferential duty and leave out of the contract the seller's obligation to deliver the CT-1 or Form A. We recommend writing into the contract the type of origin document, the date it is handed over and who bears the duty if customs refuse the preference. Without the document there is no preference, and the importer pays the full rate.\n\nThe second mistake is about consignments. A certificate is issued for one consignment, and it cannot be carried over to the next shipment of the same goods.\n\n## Where the origin document fits in the deal\n\nThe CT-1 or Form A travels with the invoice and transport documents and is presented before customs release. The full set of papers for a shipment is listed in the [trade documents checklist](/blog/trade-documents-checklist), delivery terms are in the [Incoterms reference](/incoterms), and supplier offers with delivery to your city are in the [catalog](/catalog?q=wholesale+import).",
   "faq": [
     {
-      "q": "Who issues a certificate of origin?",
-      "a": "In most countries, including Russia, chambers of commerce issue certificates of origin. Some preferential forms are issued by customs or a ministry, so check the rules of the exporting country."
+      "q": "How long is a CT-1 certificate valid?",
+      "a": "For the CIS free trade regime it can be used for 12 months from the date of issue, and it covers one consignment (clause 6.4 of the 2009 CIS Rules)."
     },
     {
-      "q": "What is the difference between preferential and non-preferential certificates?",
-      "a": "A preferential certificate lets the buyer claim a reduced duty under a trade agreement. A non-preferential (general) certificate only proves the country of origin, for customs, banks or tenders."
+      "q": "When is a CT-1 not needed?",
+      "a": "If the value of one consignment does not exceed the equivalent of USD 5,000, a declaration of origin is submitted instead (clause 6.2 of the Rules)."
     },
     {
-      "q": "How long is a certificate of origin valid?",
-      "a": "It depends on the form and agreement; many preferential certificates are valid for about 12 months from issue. Check the destination country's rules for the exact period."
+      "q": "Who issues Form A?",
+      "a": "The authorised body of the developing or least developed country where the goods originate. It is presented to EAEU customs to claim the tariff preference."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Agreement on the Rules of Determining the Country of Origin of Goods in the CIS, 20.11.2009 (EEC website, in Russian)",
+      "url": "https://eec.eaeunion.org/upload/medialibrary/1da/6m4j7wqcm154arqz4xoob5tletkazi6d/Pravila-SNG.pdf"
     },
     {
-      "q": "Can a trader get a certificate of origin for resold goods?",
-      "a": "Not of its own country unless the goods were sufficiently processed. The trader passes on the producer country's certificate obtained from the manufacturer."
+      "title": "Rules of origin for goods from developing and least developed countries (EEC Council Decision No. 60 of 14.06.2018, as amended by No. 49 of 14.05.2024, in Russian)",
+      "url": "https://eec.eaeunion.org/upload/medialibrary/dc8/kz4432n8enb7uyp83hshzcagsi3wm1gj/Pravila-proiskhozhdeniya-dlya-razvivayushchikhsya-i-naimenee-razvitykh-stran_GSP_obnovlen.pdf"
+    },
+    {
+      "title": "ICC World Chambers Federation: Certificates of Origin Guidelines",
+      "url": "https://iccwbo.org/business-solutions/certificates-of-origin/certificates-of-origin-guidelines/"
     }
   ],
   "figures": [
     {
       "type": "compare",
-      "title": "Main certificate of origin forms",
+      "title": "CT-1 and Form A",
       "columns": [
-        "",
-        "Duty preference",
-        "Used for"
+        "Parameter",
+        "CT-1",
+        "Form A"
       ],
       "rows": [
         {
-          "label": "ST-1",
+          "label": "Regime",
           "values": [
-            "Yes",
-            "CIS free trade area"
+            "CIS free trade",
+            "EAEU preferences"
           ]
         },
         {
-          "label": "Form A",
+          "label": "Issued by",
           "values": [
-            "Yes",
-            "Imports from developing countries"
+            "Body of the CIS exporting country",
+            "Body of the beneficiary country"
           ]
         },
         {
-          "label": "EAV",
+          "label": "Validity",
           "values": [
-            "Yes",
-            "EAEU–Vietnam FTA"
+            "12 months",
+            "12 months"
           ]
         },
         {
-          "label": "General form",
+          "label": "No certificate needed",
           "values": [
-            "No",
-            "Clearance, L/C, tender"
+            "Up to USD 5,000",
+            "Up to EUR 5,000"
+          ]
+        },
+        {
+          "label": "Legal basis",
+          "values": [
+            "CIS Rules 2009",
+            "EEC Council Decision No. 60"
           ]
         }
       ]
     },
     {
       "type": "steps",
-      "title": "How to get a certificate at the chamber",
+      "title": "CT-1 for an export consignment",
       "steps": [
         {
+          "title": "Contract",
+          "text": "Supply between residents of Agreement parties"
+        },
+        {
+          "title": "Criterion",
+          "text": "П, Д with the HS heading, or К"
+        },
+        {
           "title": "Application",
-          "text": "Contract, invoice, transport document"
-        },
-        {
-          "title": "Examination",
-          "text": "Cost breakdown, process and HS code check"
-        },
-        {
-          "title": "Form",
-          "text": "Data exactly as in the invoice"
+          "text": "Exporter or agent at the chamber of commerce"
         },
         {
           "title": "Issue",
-          "text": "Usually 1–3 working days"
+          "text": "One certificate per consignment"
         },
         {
-          "title": "Cross-check",
-          "text": "Certificate, invoice and B/L match"
-        }
-      ]
-    },
-    {
-      "type": "facts",
-      "title": "Certificate of origin in numbers",
-      "items": [
-        {
-          "value": "1–3 days",
-          "label": "Typical issue time"
-        },
-        {
-          "value": "~12 months",
-          "label": "Validity of many forms"
-        },
-        {
-          "value": "4 digits",
-          "label": "Change in HS heading"
-        },
-        {
-          "value": "~50%",
-          "label": "Common foreign content threshold"
+          "title": "Import",
+          "text": "Original or details to customs of the importing country"
         }
       ]
     }

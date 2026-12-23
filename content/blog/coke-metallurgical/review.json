@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "metaTitle 'Coke quality indices M40, M10, CSR and CRI: ISO 556 and 18894' lacks main query 'metallurgical coke' and is a colon keyword list; rewrite with the query once near the start. Also remove the closing staccato 'Without that link the figures cannot be compared. Ask for it.' (moral/command at section end). Source facts (GOST 5953-2020, GOST R 54250-2023) were not opened in this run because the metaTitle already blocks publication; verify them on the rewrite."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",

@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "metaTitle has 'letter of credit'. UCP 600 art. 3, 14(b) 5 banking days, 14(c) 21 days, 14(d), 16 single notice, 30(a)/(b) 10%/5%; GK 869(4) irrevocable unless stated, 871(2) five working days confirmed. Matches platform-facts (LC agreed with supplier, bank transfer standard)."
     },
     "es": {
       "verdict": "fail",

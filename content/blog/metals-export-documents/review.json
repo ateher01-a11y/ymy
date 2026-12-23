@@ -14,8 +14,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "en": {
-      "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "verdict": "pass",
+      "notes": "metaTitle has 'steel export documentation' (no OpenSEO data, plan en_keyword). GOST 7566-2018 from 01.02.2019, cl. 4.3.2, B.5.1/B.5.2, scans for copies; EN 10204 cl. 6 intermediary; NK 165 180 days and register with declaration and contract data confirmed."
     },
     "es": {
       "verdict": "fail",

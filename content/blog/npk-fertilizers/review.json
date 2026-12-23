@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "old draft, not rewritten yet"
+      "notes": "Lint ok, GOST 19691-84, GOST 2081-2010 (46.2% N), GOST 4568-95 and Cornell (20-5-10 example) confirmed; maths correct. Fix the language: 'Take 100 kg of a 20-5-10 product carries 20 kg of N...' is ungrammatical (e.g. 'So 100 kg of a 20-5-10 product carries...'); 'We would take that figure from the actual lot, so check the quality certificate...' reads as a calque, say plainly 'Take the nutrient content from the lot's quality certificate: grade, nitrogen...'."
     },
     "es": {
       "verdict": "fail",

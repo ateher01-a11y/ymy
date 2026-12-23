@@ -15,7 +15,7 @@
     },
     "en": {
       "verdict": "fail",
-      "notes": "Lint ok, 'aluminium ingot' in metaTitle. Blocker: 'Amendment No. 1 (from 1 June 2023)' not confirmed: the meganorm page gives only Rosstandart order No. 123-st of 13.03.2023, no 1 June 2023 date; cite the order or drop the date. Confirmed this run: GOST 11070-2019 (01.12.2019, replaces 11070-74, composition per GOST 11069, trapezoidal/T-shaped, small ≤30 kg, Fe:Si ≥1.2 with letter P and slanting stripe, bundles by agreement, certificate per batch, samples per melt, surface 3 small/1 large, double-sample retest for batch, geometry not rejection ground, melt number on every or 80% of ingots ≥10 mm, preheat ≥110 °C ≥2 h, label contents), LME three specs with P1020A and Al99.70 limits and pre-2010 legacy spec, GOST 4784-2019 replaces 4784-97, Annex B equivalents, Table 6 Si/Mg/Cu/Cr/Mn ranges and densities, Note 1 AD31 for coated profiles, Amendment 2 order 601-st 23.06.2025 from 01.09.2025 with new grades, AD31/33/35 untouched."
+      "notes": "fixed, awaiting re-review"
     },
     "es": {
       "verdict": "fail",
