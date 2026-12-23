@@ -56,10 +56,10 @@ fuel-sampling-surveyor	oil	независимый сюрвейер нефтеп�
 fuel-density-temperature-volume	oil	пересчёт литров в тонны дизель	litres to tonnes diesel density	как пересчитать литры дизеля в тонны	ru
 biodiesel-blends	oil	биодизель и смесевое топливо	biodiesel blends B7 B20	что такое биодизель B7 и B10	ru en
 used-oil-recycling	oil	отработанное масло сбор и переработка	used oil recycling	сбор и сдача отработанного масла	ru
-marine-lubricants-cylinder-oil	oil	судовые масла цилиндровые	marine lubricants cylinder oil	цилиндровое масло для судовых двигателей BN	ru en
+marine-lubricants-cylinder-oil	oil	судовые масла цилиндровые	marine lubricants cylinder oil	как выбрать BN цилиндрового масла для судового двигателя	ru en
 asphalt-plants-bitumen-supply	oil	поставка битума на АБЗ	bitumen supply asphalt plants	DROP: сливается с приёмкой битума на АБЗ (road-bitumen-wholesale)	-
-bitumen-emulsion	oil	битумная эмульсия оптом	bitumen emulsion bulk	битумная эмульсия ЭБК виды и применение	ru
-oil-terminal-services	oil	услуги нефтяного терминала	oil terminal services	какие услуги оказывает нефтяной терминал	ru en
+bitumen-emulsion	oil	битумная эмульсия оптом	bitumen emulsion bulk	виды битумной эмульсии ЭБК и их применение	ru
+oil-terminal-services	oil	услуги нефтяного терминала	oil terminal services	услуги нефтяного терминала для грузовладельца	ru en
 fuel-blending-gasoline-components	oil	компоненты бензина МТБЭ	gasoline blending components MTBE	компоненты бензина МТБЭ и алкилат	ru
 aviation-fuel-airport-supply	oil	заправка аэропортов авиатопливом	airport aviation fuel supply	DROP: узкая регулируемая тема, пересекается с ТС-1 и Jet A-1	-
 fuel-price-seasonality	oil	сезонность цен на дизель	diesel price seasonality	почему дизель дорожает осенью	ru
