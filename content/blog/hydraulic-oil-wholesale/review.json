@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.2,
+    "classicNausea": 4.36
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint clean; Advego water 62.2% (above 60% target), nausea 4.36. Confirmed: ISO 6743-4:2015 sample table (HL rust/oxidation, HM + anti-wear 'general hydraulic systems which include highly loaded components', HV 'construction and marine equipment', HG anti-stick/slip, HETG/HEPG/HEES/HEPR per ISO 15380, HFAE typically >95% water, HFC >35%, HFDR phosphate esters per ISO 12922); ГОСТ 17479.3-85 on meganorm (scope excludes industrial equipment, МГ-15-В example, groups А до 15 МПа/до 80 °C, Б до 25 МПа/>80 °C, В >25 МПа/>90 °C, classes 5–150, Приложение 2 А→HH, Б→HL, В→HM, В с загущающей→HV). Fix: (1) Both DIN 51524 sources are shop catalogue cards (dinmedia shows only title, date, pages, price): not a source for content. Unconfirmed: HVLP 'у него улучшена зависимость вязкости от температуры', FAQ 1 'Оба масла содержат противоизносные присадки, но у HVLP… за счёт загущающих присадок', 'масло без загущающих присадок густеет сильнее' (about HLP), 'областью применения в обеих названы преимущественно гидростатические приводы'. Add an openable source quoting DIN 51524-2/-3 content (e.g. a producer TDS) or state it through ISO HM/HV only. (2) Contradiction: 'Открытого документа, который ставит знак равенства между буквами DIN и категориями ISO, мы не нашли', yet the HM section concludes 'HLP нужного класса полностью закрывает задачу' and the mistake and FAQ treat HLP = HM, HVLP = HV. One method in body, figures and FAQ. (3) ГОСТ 17479.3-85 Приложение 2 maps to the 1982 ISO edition (printed 'ИСО 6074-4-82'), not ISO 6743-4:2015: say 'Приложение 2 сопоставляет группы с ISO 6743-4 редакции 1982 года'. (4) Fig 1 'HM и улучшенная вязкость на холоде': ISO says improved viscosity/temperature properties, write 'улучшенная вязкостно-температурная характеристика'. (5) Language: 'в цехе к ним мы относим, например, гидравлику прессов и станков' is clumsy; 'Переплачивать за HVLP здесь незачем' is a price claim without basis. Lower water toward 60%."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

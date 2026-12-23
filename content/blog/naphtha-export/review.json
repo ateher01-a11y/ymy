@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 56.7,
+    "classicNausea": 3.16
+  },
+  "langs": {
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint clean; Advego water 56.7%, nausea 3.16. Confirmed in EEC group 27 PDF: subheading note 4 (90 об.% or more incl. losses distil to 210 °C, ISO 3405 = ASTM D86), additional note 5 'специфический процесс' list (вакуумная дистилляция, крекинг, риформинг, полимеризация, алкилирование, изомеризация…), 2710 12 110 'для специфических процессов переработки', 2710 12 150 'для химических превращений…', motor gasolines 2710 12 411 0–2710 12 590 0 by octane. Fix: (1) Intent: the query is 'характеристики нафты для экспорта', but the article gives no characteristic value at all ('Цифры зависят от рынка и котировки… берут из действующей спецификации'); factParas only 6/10. Add confirmed values (paraffins, density at 15 °C, end of distillation, sulfur, chlorides, metals) from an openable published spec (producer/buyer spec or the ТУ on бензин прямогонный) naming the grade/edition, or reword ru_query to what the article actually answers. (2) Unsourced technical claims, also in fig 1: 'Завод пиролиза платит за парафины, потому что именно они дают выход олефинов', 'Риформингу нужна более тяжёлая фракция с нафтенами и ароматикой', 'Паспорт по российскому стандарту часто не содержит строк по хлору и металлам', 'Пределы по хлору и металлам в пиролизном сырье очень малы': sources contain only the customs tariff; add an openable source or remove. (3) Swap test fails: 'В контракте фиксируют метод испытаний по каждому показателю (ASTM или ISO), лабораторию… арбитражной пробы' and the whole list 'Что записать в экспортный контракт' (Incoterms, price formula, demurrage, inspector) fit any exported oil product unchanged: tie them to naphtha (which indicators, which methods) or cut and link /blog/oil-products-export-documents. (4) Moral at the end of a paragraph: delete 'Так продавец заранее знает свой дисконт.'"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
