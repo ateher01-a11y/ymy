@@ -7,6 +7,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
+import { t, type Locale } from "@/lib/i18n";
 
 export type GoodsCategory = { id: string; slug: string; name: unknown; icon: string | null; parentId: string | null; hsCodes: string[]; unit: string | null; madeFrom: string[] };
 
@@ -69,6 +70,26 @@ export async function goodsTree(): Promise<GoodsTree> {
   let tree = trees.get(rows);
   if (!tree) trees.set(rows, (tree = build(rows)));
   return tree;
+}
+
+/** One line of the header's catalog menu: a section or a group, its name in one language and its product count. */
+export type MenuItem = { slug: string; name: string; icon: string | null; count: number; groups: { slug: string; name: string }[] };
+
+/**
+ * The header's catalog menu in one language. It is on every page, and every cache entry a prerendered page reads is
+ * stored with that page: the full tree (all goods, ten languages) made each page's stored state ~0.7 MB and the build
+ * ran out of memory. This read keeps the entry to the few kilobytes the menu shows.
+ */
+export async function catalogMenu(lang: string): Promise<MenuItem[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOG_TAG);
+  const [tree, counts] = await Promise.all([goodsTree(), productCounts()]);
+  const name = (v: unknown) => t(v, lang as Locale);
+  return tree.sections.map((c) => ({
+    slug: c.slug, name: name(c.name), icon: c.icon, count: counts.get(c.slug) ?? 0,
+    groups: (tree.children.get(c.id) ?? []).map((g) => ({ slug: g.slug, name: name(g.name) })),
+  }));
 }
 
 export const categoryChildren = (tree: GoodsTree, slug: string) => tree.children.get(tree.bySlug.get(slug)?.id ?? "") ?? [];
