@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 55.1,
+    "classicNausea": 4.36
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint clean, advego ok (nausea 4,36, close to the 4,5 limit). Confirmed: GOST 11070-2019 (01.12.2019, replaces 11070-74, shapes, ≤30 kg, mould sets size, geometry not a rejection criterion, П letter and Fe:Si ≥1,2:1,0 with slanted stripe, batch/certificate, samples per melt, 3/1 ingots for surface, doubled resample, label fields, 10 mm marks, 110 °C 2 h) and GOST 4784-2019 (replaces 4784-97, Amendment 1 from 01.06.2023, table 6 АД31/АД33/АД35 Si/Mg/Cu/Cr/Mn/density, note 1 composition for anodised/painted profile, appendix Б analogues). Fail on two standards not in sources: 'ГОСТ 11069-2019' (intro and section 1; GOST 11070 refers only to undated 'ГОСТ 11069') and 'Требования к готовому прессованному профилю задаёт ГОСТ 8617-2018'. Add both texts to sources or drop the years/the sentence. Minor: appendix Б lists EN AW-6082 and EN AW-6351 for АД35 (and 6061A for АД33); the table shows only one, so say 'ближайший из аналогов' or add them."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

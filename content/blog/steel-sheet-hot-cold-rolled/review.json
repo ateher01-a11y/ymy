@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61.9,
+    "classicNausea": 4.12
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "fail",
+      "notes": "Lint clean, advego ok; thickness ranges, classes, order forms and all 9 tolerance values confirmed in GOST 19903-2015 table 3 and GOST 19904-90 table 2. Fix one unconfirmed standard: the sentence 'для тонкого проката это, например, ГОСТ 16523-97 на тонколистовой прокат из углеродистой стали качественной и обыкновенного качества общего назначения' cites a standard that is not in sources (neither source mentions 16523). Add the ГОСТ 16523-97 text to sources or name the ТУ in general terms. Minor: three one-sentence paragraphs (blockquote, 'Поверхность, пригодность…', 'Частая ошибка…'), around the 20% limit."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
