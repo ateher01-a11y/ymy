@@ -1,8 +1,8 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 64.7,
-    "classicNausea": 4.12
+    "water": 63.8,
+    "classicNausea": 4.24
   },
   "langs": {
     "ar": {
@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint ok; water 64.7 (limit 65, target 60). Confirmed: ГК ст. 867–869, 871 (п. 2 five working days, п. 3–4 face-value check), UCP 600 art. 1, 3, 6, 14(b)(c), 16, 30, 38 (transferable). Fix: 1) 'Опечатка в названии товара, разные веса в инвойсе и коносаменте, поздний коносамент дают право не платить': UCP 600 14(d) says data need not be identical, only must not conflict, and ISBP treats typing errors that do not change meaning as non-discrepant; drop 'опечатка' or say 'расхождение в описании товара в инвойсе с аккредитивом (ст. 18(c))'. 2) Art. 30(b): the 5% quantity tolerance also requires that total drawings do not exceed the credit amount; add it. 3) Bring water toward 60."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: 'опечатка' dropped; UCP 600 14(d) given exactly (need not be identical, must not conflict, read in context of the credit, the document and ISBP) with 18(c) invoice description example; 30(b) 5% tolerance with both conditions (quantity not in packing units/items, total drawings not exceeding the credit amount), checked against the UCP 600 text; water 64.7 → 63.8."
     },
     "tr": {
       "verdict": "fail",

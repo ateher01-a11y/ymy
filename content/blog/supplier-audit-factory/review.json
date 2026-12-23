@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 64.0,
+    "water": 63.3,
     "classicNausea": 4.24
   },
   "langs": {
@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint ok; water 64.0 (limit 65, target 60). Confirmed on iso.org/ANSI preview: ISO 19011:2026 4th ed. 2026-05 replaced 2018 (withdrawn 27.05.2026), 3 audit parties, 7 principles 4.2–4.8, clause 6.2–6.7 titles, TS 17012 and Annex A remote auditing; ISO 9001:2015 withdrawn 16.09.2026, replaced by ISO 9001:2026. Fix: 1) contents of 6.3 (plan: цели, критерии, площадка, даты, состав группы) and 6.5 (report contents) are not in any opened source (preview has only titles): cite a source with the text or say it generally. 2) Grammar: 'Качество отвечает поставщик по договору…' → 'За качество отвечает поставщик…'. 3) The «Мы советуем» line is advice (fine), but 'говорит о системе качества больше, чем папка процедур' and 'Это быстро' are unbacked claims; keep the reason concrete (traceability shows whether records link raw material, shift and tests). Bring water toward 60."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: plan and report contents no longer attributed to ISO 19011 clauses 6.3/6.5 (described as buyer practice; only confirmed stage titles keep numbers); grammar 'За качество отвечает поставщик'; 'Это быстро' and 'больше, чем папка процедур' replaced by a concrete reason (records link raw material lot, shift and test report); 'важный сигнал' removed. Water 63.3."
     },
     "tr": {
       "verdict": "fail",

@@ -1,8 +1,8 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 58.8,
-    "classicNausea": 3.0
+    "water": 58.6,
+    "classicNausea": 3.32
   },
   "langs": {
     "ar": {
@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint ok but warns only 4/12 paragraphs carry a number/standard/document. MERSİS 16 digits from vergi numarası, E-İlan to Türkiye Ticaret Sicili Gazetesi and 'Firma Sorgu' confirmed on ticaret.gov.tr (note: Firma Sorgu is for logged-in MERSİS users, say so). Fix: 1) ТР ТС 010/2011 was amended by Решение Совета ЕЭК от 13.03.2026 № 36 (in force 01.09.2026, alta.ru/tamdoc/11sr0823): cite the current edition; 'руководство по эксплуатации на русском языке' is now 'эксплуатационные документы на русском языке' (ст. 5 п. 11). 2) 'Через портал YMY платят банковским переводом…' suggests payment via the portal; per platform-facts it is a bank transfer under the buyer-supplier contract, reword. 3) raise fact density: the 'Где искать' and 'Доставка' paragraphs have no number or document."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: ТР ТС 010/2011 cited in the edition of Решение Совета ЕЭК № 36 (in force 01.09.2026), 'эксплуатационные документы на русском языке' (ст. 5 п. 11); Firma Sorgu stated as for logged-in MERSİS users; payment reworded to direct bank transfer under the buyer–supplier contract; 'Где искать' and 'Доставка' now carry EN 10204 3.1 and Инкотермс 2020 FOB/CIF; 'самая частая ошибка' → 'типичная ошибка'. Lint ok (factParas 7/11)."
     },
     "tr": {
       "verdict": "fail",

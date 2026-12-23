@@ -1,8 +1,8 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 62.2,
-    "classicNausea": 3.87
+    "water": 62.5,
+    "classicNausea": 3.74
   },
   "langs": {
     "ar": {
@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint ok, facts confirmed (Introduction: DPU, own transport; checklist: DDP caution, loading/unloading disputes). Fix: duplicates incoterms-2020-guide. The section 'Место назначения и выгрузка в договоре' repeats the guide's 'Как записать базис' (ICC: name the place precisely and the edition, 'вместо «DAP Москва» пишут адрес склада', checklist on loading/unloading disputes), and the DDP-checklist warning is the same sentence as in the guide. Keep only what is specific to DAP/DDP (who unloads under DAP/DDP vs DPU, how to word unloading when the seller's carriage contract includes it) and link the guide for the general wording rule. Also remove the meta lead-in 'Дальше в статье продавца называем экспортёром, а покупателя импортёром'."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: section repeating incoterms-2020-guide replaced by 'Выгрузка товара в месте назначения' (who unloads under DAP/DDP vs DPU, who pays when the seller's carriage contract includes unloading), guide linked for place/edition wording; DDP checklist sentence and own-transport repeat removed, customs angle kept (declarant in the import country, duties, VAT); meta lead-in removed."
     },
     "tr": {
       "verdict": "fail",

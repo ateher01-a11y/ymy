@@ -1,7 +1,7 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 58.8,
+    "water": 59.2,
     "classicNausea": 3.87
   },
   "langs": {
@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint ok. Confirmed: ГОСТ 7566-2018 from 01.02.2019 replacing ГОСТ 7566-94, Б.5.1/Б.5.2 contents, scans allowed, label net/gross on customer request (5.3.1), EN 10204 3.1/3.2 signatories and section 6, НК ст. 165 180 days and registry. Fix: 1) 'Чаще всего пакет возвращают из-за расхождения номеров плавок, массы или марки стали' is an unsupported statistic: reword as a risk ('Пакет возвращают, если…'). 2) 'банк или импортёр такой документ вправе отклонить': EN 10204 says nothing about banks; drop or say the document does not meet EN 10204 section 6. 3) Figure 'facts': '1 партия – Один документ о качестве' contradicts ГОСТ 7566-2018 4.3.2 (one document may cover several lots shipped in one wagon/vehicle to one customer): fix label, and mention 4.3.2 in the body if needed."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: statistic reworded as a condition ('Пакет возвращают на доработку, если…'); bank sentence replaced by 'не отвечает требованиям раздела 6 EN 10204'; figure fixed to ГОСТ 7566-2018 п. 4.3.2 (one document for lots in one wagon/vehicle to one customer) and 4.3.2 added to the body."
     },
     "tr": {
       "verdict": "fail",

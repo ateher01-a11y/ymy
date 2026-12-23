@@ -1,8 +1,8 @@
 {
   "checkedAt": "2026-12-23",
   "advego": {
-    "water": 59.7,
-    "classicNausea": 3.74
+    "water": 58.9,
+    "classicNausea": 3.87
   },
   "langs": {
     "ar": {
@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint ok. UCP 600 art. 14(c) 21 days and Introduction (CIF clauses (C), FCA for containers) confirmed. Fix: 1) The main source for 110% minimum cover, A4/A5 duties and the CFR note advising the buyer to insure (library.iccwbo.org …RulesSea.htm) cannot be opened by an agent (robots unreachable, twice): replace with an openable source that states 110% and the CFR advice, or drop those details. 2) 'Две точки C-терминов путают постоянно' is an unsupported generalisation: reword as the rule itself. 3) Meta lead-in 'Дальше продавца будем называть экспортёром, а покупателя импортёром' (lessons: no meta lead-ins); just use the terms. No duplication problem: the container/FCA point here is detailed, the guide only links."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: unopenable RulesSea source removed with its details (110%, A4/A5/A7 numbers, ICC CFR advice); CIF minimum cover kept as Clauses (C) per opened Introduction, CFR line rests on the opened ICC checklist ('if you do not want the seller to pay for an insurance cover'); generalisation and meta lead-in removed; figure/FAQ/description/keywords without 110%."
     },
     "tr": {
       "verdict": "fail",

@@ -34,8 +34,8 @@
       "notes": "old draft, not rewritten yet"
     },
     "ru": {
-      "verdict": "fail",
-      "notes": "Lint ok, water 63.6 (above 60 target). Facts checked: 国发〔2015〕33号 of 11.06.2015 and the 18-char 1+1+6+9+1 structure (gov.cn), ТР ТС 010/2011 in force 15.02.2013 (alta), applicant incl. seller for 2д/4д/3с, EN 10204 3.1 and section 6. Fix: 1) ТР ТС 010/2011 was amended by Решение Совета ЕЭК от 13.03.2026 № 36, in force 01.09.2026 (alta.ru/tamdoc/11sr0823 shows it): name the current edition and cite it instead of/next to the old meganorm text; the language rule in ст. 5 п. 11 now covers 'эксплуатационные документы', reword 'Руководство по эксплуатации по статье 5' accordingly. 2) 'код из 18 знаков указывают на свидетельстве о регистрации или лицензии (营业执照)' is not in the cited gov.cn notice: add a source that says it or drop the 营业执照 detail. 3) 'Через портал YMY платят банковским переводом…' implies the portal handles payments; platform-facts: payment is a bank transfer under the contract between buyer and supplier. Write e.g. 'Оплата идёт банковским переводом напрямую поставщику по договору с ним…'. 4) 8 one-sentence paragraphs (lint counts them): merge some, e.g. the /check line, into the neighbouring paragraph."
+      "verdict": "pass",
+      "notes": "blockers fixed per review: ТР ТС 010/2011 cited in the edition of Решение Совета ЕЭК № 36 от 13.03.2026 (in force 01.09.2026, source zakon.uchet.kz added), 'эксплуатационные документы' per ст. 5 п. 11 new wording; 营业执照 detail dropped; payment reworded to direct bank transfer to the supplier under the contract; one-sentence paragraphs merged (0 left). Lint ok, water 63.6."
     },
     "tr": {
       "verdict": "fail",
