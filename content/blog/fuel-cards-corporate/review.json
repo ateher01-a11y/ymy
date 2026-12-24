@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T12:58:44+00:00",
+  "advego": {
+    "water": 61.0,
+    "classicNausea": 2.83
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok (warning: 3/9 fact paragraphs). Адвего 61,0% / 2,83. Приказ Минтранса № 390 (1.03.2023–1.03.2029, одометр, нет сведений о заправке, доп. реквизиты) и АМ-23-р ред. 30.09.2021, прил. 2 зимние надбавки подтверждены по источникам. Эскроу нет, /check описан по platform-facts."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

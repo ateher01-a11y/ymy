@@ -1,0 +1,109 @@
+{
+  "title": "How a Steel Billet Differs From a Bloom and a Slab",
+  "metaTitle": "Steel billet, bloom and slab sections and GOST 380 grades",
+  "description": "Which mill each semi-finished product goes to, how Russian St3sp and St5sp read on a heat certificate, residual copper limits for scrap-based steel and the HS 7207 split.",
+  "keywords": [
+    "steel billet",
+    "steel slab",
+    "steel billets and slabs",
+    "St3sp GOST 380-2005",
+    "HS code 7207 semi-finished steel"
+  ],
+  "body": "A steel billet differs from a slab in cross-section and in the mill that will roll it. Square billets and the larger blooms go to long-product mills. The wide flat slab is rolled into plate, strip and coil. All three are made by continuous casting or by rolling an ingot, and the steel grade they carry is the one that ends up in the finished product.\n\n## Billets, blooms and slabs of steel by cross-section\n\nGOST 380-2005, the Russian standard for carbon steel of ordinary quality, names these products in its scope: ingots, blooms, slabs, sheet bar, and rolled and continuously cast billets. For a buyer the difference is practical, since metal for a section mill cannot go to a plate mill and vice versa. An enquiry therefore names the mill and the end product first and the section second.\n\nSmaller square billets are rolled into rebar, wire rod, rounds and angles. Blooms are larger and become beams and heavy sections. Slabs go to plate mills, while section size, length and tolerances are set by each works in its own technical specification (TU), and they should be copied into the contract word for word, otherwise a dispute about geometry has nothing to rest on.\n\n[[fig:1]]\n\n## Steel grades for billets and slabs under GOST 380-2005\n\nThe standard applies with Amendment No. 1, in force since 1 April 2016, and sets grades from St0 to St6sp. The letters after the number show deoxidation: kp for rimmed, ps for semi-killed and sp for killed steel. G is added when manganese reaches 0.80%. If the order does not state deoxidation, clause 3.4 lets the maker choose it, so \"St3\" without sp or ps leaves the decision to the works.\n\nIn the ladle analysis St3sp has 0.14–0.22% carbon, 0.40–0.65% manganese and 0.15–0.30% silicon. St3ps has less silicon, 0.05–0.15%. St5sp contains 0.28–0.37% carbon and 0.50–0.80% manganese. In all grades except St0, sulphur is no higher than 0.050%, phosphorus no higher than 0.040% and arsenic no higher than 0.080%.\n\n[[fig:2]]\n\n## Copper, chromium and nickel in scrap-based steel\n\nChromium, nickel and copper are allowed up to 0.30% each. For the scrap process GOST 380 permits copper up to 0.40% and chromium and nickel up to 0.35%, but then carbon in St3 grades is no higher than 0.20%. If a certificate shows copper above 0.30%, ask which clause allows it. Nitrogen is set separately by melting route: no more than 0.012% for electric-furnace steel and 0.010% for open-hearth and converter steel. On billets from scrap that line deserves the same attention as copper.\n\nA typical acceptance mistake is to check the chemistry of a billet or slab against Table 1 to the last digit. Table 1 describes the ladle sample, whereas for billets, ingots and rolled products the permitted deviations of Table 2 apply. For killed steel they are +0.03/−0.02% on carbon and +0.005% on sulphur and phosphorus. A claim that ignores these deviations is weak.\n\n## Contract specification for semi-finished steel\n\nWe would write the grade into the contract together with its deoxidation and the standard number, because \"St3\" and \"St3sp to GOST 380-2005\" mean different silicon. Then come the sulphur, phosphorus and residual limits if you need tighter values than the standard, the section and length to the mill's TU, and a certificate for every heat with its ladle analysis. Buyers used to EN or ASTM grades should quote the GOST grade with its chemistry instead of assuming an equivalent. Export paperwork for metal cargoes is covered in the article on [metals export documents](/blog/metals-export-documents).\n\n## HS code for steel billets and slabs\n\nSemi-finished products of iron or non-alloy steel fall under heading 7207, and within it the subheading turns on the carbon content and the shape of the cross-section, so a square St3sp billet, a St5sp billet with 0.28–0.37% carbon and a slab may each end up under a different code. The code therefore follows the heat chemistry and the section, and rates and measures are checked in the [HS code reference](/hs) and with a customs broker.\n\n## Comparing offers on YMY\n\nThe [billet and slab catalog](/catalog?q=steel+billet) shows offers with the delivered cost to your city, which the [delivered-price calculator](/tools) can also recalculate. For regular volumes a [tender](/rfq) with grade, section and schedule works better. Payment is by bank transfer under the contract with the supplier, and a letter of credit or deferred payment is agreed with that supplier.",
+  "faq": [
+    {
+      "q": "Is rebar rolled from billets or from slabs?",
+      "a": "Rebar, wire rod and rounds are rolled from square billets on section mills. Slabs go to plate and wide-strip mills."
+    },
+    {
+      "q": "How much sulphur does GOST 380-2005 allow in St3sp?",
+      "a": "No more than 0.050% sulphur and 0.040% phosphorus in the ladle sample. For billets the Table 2 deviation of +0.005% is added to these limits."
+    },
+    {
+      "q": "Why can scrap-based billets have more than 0.30% copper?",
+      "a": "GOST 380-2005 allows copper up to 0.40% for steel made by the scrap process, provided carbon in St3 grades is no higher than 0.20%. Otherwise the limit is 0.30%."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 380-2005 Carbon steel of ordinary quality. Grades, with Amendment No. 1 (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/2/gost_380-2005_mezhgosudarstvennyy_standart_stal.html"
+    },
+    {
+      "title": "EAEU code 7207 11: semi-finished products of non-alloy steel (Alta-Soft, in Russian)",
+      "url": "https://www.alta.ru/tnved/code/7207111100/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Billet, bloom and slab",
+      "columns": [
+        "",
+        "Billet",
+        "Bloom",
+        "Slab"
+      ],
+      "rows": [
+        {
+          "label": "Section",
+          "values": [
+            "Square",
+            "Large square",
+            "Flat rectangle"
+          ]
+        },
+        {
+          "label": "Mill",
+          "values": [
+            "Section mill",
+            "Heavy section mill",
+            "Plate mill"
+          ]
+        },
+        {
+          "label": "Product",
+          "values": [
+            "Rebar, wire rod",
+            "Beams, heavy sections",
+            "Plate, coil"
+          ]
+        },
+        {
+          "label": "Dimensions",
+          "values": [
+            "Per mill TU",
+            "Per mill TU",
+            "Per mill TU"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "St3sp under GOST 380-2005",
+      "items": [
+        {
+          "value": "0.14–0.22%",
+          "label": "Carbon"
+        },
+        {
+          "value": "0.40–0.65%",
+          "label": "Manganese"
+        },
+        {
+          "value": "≤0.050%",
+          "label": "Sulphur"
+        },
+        {
+          "value": "≤0.040%",
+          "label": "Phosphorus"
+        },
+        {
+          "value": "≤0.30%",
+          "label": "Cr, Ni, Cu each"
+        }
+      ]
+    }
+  ]
+}

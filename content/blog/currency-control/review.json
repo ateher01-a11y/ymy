@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.8,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "blocker fixed per review: unopened decrees 6819-У and 7333-У removed from text and sources; only the confirmed 181-И edition of 31.03.2026 is named"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

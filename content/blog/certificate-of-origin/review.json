@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T18:00:00Z",
+  "advego": {
+    "water": 64.8,
+    "classicNausea": 4.0
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean; CIS Rules 2009 pp. 2.2, 5.1, 6.1-6.4, column 9 criteria and EEC Rules No 60 pp. 29, 32-34, 39, 40, 65 confirmed. Water 64.8% is near the limit. 'In Russia CCI chambers authorised by the CCI RF' is not in the sources: optionally add a CCI RF source."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint clean; 'certificate of origin' in metaTitle. Confirmed this run: CIS Rules 2009 cl. 5.1 (a-e and the general-form footnote), 6.1, 6.2 USD 5,000, 6.3, 6.4 one consignment/12 months, criteria П/Д+4 digits/К, 2.2; EEC Decision No. 60 cl. 29 (12 months), 32-34 (EUR 5,000, English or French), 39, 65; ICC WCF (millions issued annually, used by businesses, banks and customs, accreditation chain 2012)."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

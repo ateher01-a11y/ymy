@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 60.6,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean. Facts checked against the source texts: GOST 32513-2023 (in force 03.02.2025, grades AI-80/92/95/98, RON/MON 92/83 and 95/85, density 725-780, induction 360 min, gums 5 mg/100 cm3, volatility classes and 35-80/35-100 kPa, FBP 215 °C, passport clause 7.2, 2 dm3 sample, 1-year storage), TR TS 013/2011 (annex 1 marking, annex 2 K5 limits, methanol absent in RF, K3/K4 deadlines 2014/2015), GOST 8226-2015 (600 rpm, 52 °C, reproducibility 0.7 CFR / 1.0 UIT). Payment sentence matches platform-facts. Non-blocking: storage is 'срок хранения', not 'гарантийный срок'; density/induction/gums come from GOST table 1, not TR TS annex 2, so the K5 paragraph could attribute them to GOST more clearly; water 60.6 sits just above the 60 target."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

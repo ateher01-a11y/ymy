@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 57.5,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok, Advego water 57.5%, nausea 3.46. All figures checked in ГОСТ Р 52128-2003 (classes, binder 50–70/50–60/55–60, mixing behaviour, 1/2 months, ≥5 °C, annex A uses) and ГОСТ Р 58952.1-2020 (1175-ст, replaces 52128 and 55420, from 01.12.2020, 12 marks, index ≤200/201–260/>260, lot per day, acceptance tests and retest, pH 1.8–4.5 / 9.5–12.0, steel or polymer tanks, no non-ferrous metals, weekly mixing, no gear pumps, kerosene 3–5 mm after 7 days, annual cleaning). The ЭБК→ЭБДК mapping is supported: 52128 names classes 1/2/3 fast/medium/slow decay, the same split as Б/С/М. Optional: say that this is the basis of the mapping."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

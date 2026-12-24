@@ -55,6 +55,70 @@ enum RfqFormat {
   LONG_TERM // framework contract with deliveries in lots
 }
 
+// BUY: the lot owner buys, bidders (suppliers) go down from the start price.
+// SELL: the lot owner sells, bidders (buyers) go up from the start price.
+enum RfqDirection {
+  BUY
+  SELL
+}
+
+enum BidStatus {
+  ACTIVE
+  WITHDRAWN
+  WON
+  LOST
+}
+
+enum BookingStatus {
+  REQUESTED
+  CONFIRMED
+  DECLINED
+  CANCELLED
+}
+
+enum DocKind {
+  CONTRACT
+  INVOICE
+  PACKING_LIST
+  BILL_OF_LADING
+  CERTIFICATE
+  CUSTOMS
+  INSPECTION
+  OTHER
+}
+
+enum PaymentStatus {
+  PENDING
+  HELD // in escrow, released to the seller when the buyer accepts the goods
+  RELEASED
+  CONFIRMED
+  FAILED
+  REFUNDED
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum CrmStage {
+  LEAD
+  QUALIFIED
+  PROPOSAL
+  NEGOTIATION
+  CUSTOMER
+  LOST
+}
+
+enum CrmActivityKind {
+  NOTE
+  CALL
+  EMAIL
+  MEETING
+  SYSTEM
+}
+
 enum DealStatus {
   NEGOTIATION
   CONTRACT
@@ -69,6 +133,8 @@ enum DealStatus {
 
 model Company {
   id          String      @id @default(cuid())
+  // Readable URL (/companies/ural-machinery-plant-a1b2c3); the id still opens the page and answers with a 301 to it.
+  slug        String?     @unique
   type        CompanyType
   name        String
   country     String // ISO 3166-1 alpha-2
@@ -83,93 +149,266 @@ model Company {
   // Rating is calculated only from completed deals.
   rating      Decimal?    @db.Decimal(3, 2)
   dealsDone   Int         @default(0)
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  // Set by platform staff: hides the company and signs its users out.
+  blocked     Boolean     @default(false)
+  // Invented demo company (seed data): hidden from visitors when Admin → Settings → "Demo data" is off.
+  demo        Boolean     @default(false)
 
-  members         Membership[]
-  products        Product[]
-  rfqs            Rfq[]            @relation("RfqBuyer")
-  bids            Bid[]
-  logisticsOffers LogisticsOffer[]
-  dealsAsBuyer    Deal[]           @relation("DealBuyer")
-  dealsAsSeller   Deal[]           @relation("DealSeller")
+  // Supplier's conditions of work, shown on its page (the old site's supplier card).
+  paymentMethods   String[] // SAFE_DEAL, BANK_TRANSFER, LC, DEFERRED, CARD_ON_DELIVERY, CASH
+  deferDays        Int?
+  termsCurrency    String?
+  minOrder         Decimal? @db.Decimal(18, 2)
+  deliveryCost     String?
+  freeDeliveryFrom Decimal? @db.Decimal(18, 2)
+  orderDays        Int[] // weekdays 1 (Mon) .. 7 (Sun) when orders are accepted
+  orderCutoff      String? // e.g. "14:00"
+  deliveryDays     Int[] // weekdays of dispatch / delivery
+  deliveryRegions  String[] // ISO countries served
+  returnPolicy     String?
+  // Discount from order sum: [{ "from": 10000, "percent": 3 }]
+  discounts        Json?
+  regularOffer     String?
+  awards           String[]
+  priceFileUrl     String?
+  inventorySystem  String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  members          Membership[]
+  partnerRates     PartnerRate[]
+  products         Product[]
+  rfqs             Rfq[]                 @relation("RfqBuyer")
+  bids             Bid[]
+  logisticsOffers  LogisticsOffer[]
+  bookings         SpaceBooking[]
+  dealMessages     DealMessage[]
+  dealDocuments    DealDocument[]
+  dealsAsBuyer     Deal[]                @relation("DealBuyer")
+  dealsAsSeller    Deal[]                @relation("DealSeller")
+  verifications    VerificationRequest[]
+  reviewsGiven     Review[]              @relation("ReviewAuthor")
+  reviewsGot       Review[]              @relation("ReviewTarget")
+  productReviews   ProductReview[]
+  crmOwned         CrmContact[]          @relation("CrmOwner")
+  crmAsContact     CrmContact[]          @relation("CrmCounterparty")
+  crmTasks         CrmTask[]             @relation("CrmTaskOwner")
+  invitations      Invitation[]
+  apiKeys          ApiKey[]
+  agentActions     AgentAction[]
+  webhookEndpoints WebhookEndpoint[]
+  importRuns       ImportRun[]
+  rfqQuestions     RfqQuestion[]         @relation("RfqQuestionAuthor")
+
+  // Trust: verification level 0..3 (documents → site visit → factory audit), audit report, video and 360° tour.
+  verifyLevel    Int       @default(0)
+  auditBy        String?
+  auditAt        DateTime?
+  auditReportUrl String?
+  videoUrl       String?
+  tourUrl        String?
+  // Corporate buying: orders above this amount (budgetCurrency) by plain members wait for approval.
+  approvalLimit  Decimal?  @db.Decimal(18, 2)
+  budgetMonthly  Decimal?  @db.Decimal(18, 2)
+  budgetCurrency String?
+  plan           String? // seller / carrier plan id from /pricing
+
+  conversations   ConversationMember[]
+  chatMessages    ChatMessage[]
+  freightTenders  FreightTender[]
+  freightBids     FreightBid[]
+  financeRequests FinanceRequest[]
+  purchaseLists   PurchaseList[]
+  // Set when the company came from claiming an unclaimed producer page (/producers/...).
+  producer        Producer?
+  // YMY's AI account manager for this company (src/lib/manager).
+  managed         ManagedAccount?
 
   @@index([type, country])
 }
 
 model User {
-  id           String       @id @default(cuid())
-  email        String       @unique
-  name         String?
-  passwordHash String?
-  locale       String       @default("en")
-  currency     String       @default("USD")
-  createdAt    DateTime     @default(now())
-  memberships  Membership[]
+  id              String          @id @default(cuid())
+  email           String          @unique
+  name            String?
+  passwordHash    String?
+  locale          String          @default("en")
+  currency        String          @default("USD")
+  // Platform staff: verification, moderation, disputes.
+  isAdmin         Boolean         @default(false)
+  // Set when the person opened a link mailed to this address; platform rights are never given without it.
+  emailVerifiedAt DateTime?
+  // Which edition of the terms and the privacy policy the person agreed to, and when.
+  termsVersion    String?
+  termsAcceptedAt DateTime?
+  createdAt       DateTime        @default(now())
+  memberships     Membership[]
+  sessions        Session[]
+  passwordResets  PasswordReset[]
+  emailTokens     EmailToken[]
+  dealEvents      DealEvent[]
+  dealMessages    DealMessage[]
+  crmManaged      CrmContact[]    @relation("CrmManager")
+  crmActivities   CrmActivity[]   @relation("CrmActivityUser")
+  crmTasks        CrmTask[]       @relation("CrmTaskAssignee")
+}
+
+// "Forgot password": a one-time link by e-mail; the database stores only the token's SHA-256 hash.
+model PasswordReset {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// "Confirm your e-mail": a one-time link, stored as a SHA-256 hash.
+model EmailToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Attempts counted by the throttle (src/lib/throttle.ts): sign-in, registration. Keys are hashes, rows live a day.
+model RateHit {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+  @@index([createdAt])
+}
+
+// Who got or lost platform staff rights, when and how.
+model StaffEvent {
+  id        String   @id @default(cuid())
+  email     String
+  action    String // grant | revoke
+  via       String // deploy | cli
+  createdAt DateTime @default(now())
+}
+
+// Database sessions: the browser cookie holds a random token, the database stores only its SHA-256 hash.
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model Membership {
-  id        String  @id @default(cuid())
-  userId    String
-  companyId String
-  role      String  @default("member") // owner | admin | member
-  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  id         String   @id @default(cuid())
+  userId     String
+  companyId  String
+  role       String   @default("member") // owner | admin | member
+  spendLimit Decimal? @db.Decimal(18, 2) // per-order limit for this person, company budget currency; null = company rule
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
   @@unique([userId, companyId])
 }
 
 model Category {
-  id       String     @id @default(cuid())
-  slug     String     @unique
-  name     Json // localized
-  icon     String?
-  parentId String?
-  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
-  children Category[] @relation("CategoryTree")
-  sort     Int        @default(0)
-  products Product[]
-  rfqs     Rfq[]
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  name          Json // localized
+  icon          String?
+  parentId      String?
+  parent        Category?      @relation("CategoryTree", fields: [parentId], references: [id])
+  children      Category[]     @relation("CategoryTree")
+  sort          Int            @default(0)
+  // Goods of the tree (prisma/data/goods): HS codes (the first is the main one), usual unit, raw materials it is made from (category slugs).
+  hsCodes       String[]       @default([])
+  unit          String?
+  madeFrom      String[]       @default([])
+  products      Product[]
+  rfqs          Rfq[]
+  producerItems ProducerItem[]
+
+  @@index([parentId])
 }
 
 model Product {
-  id            String     @id @default(cuid())
-  companyId     String
-  categoryId    String
-  slug          String     @unique
-  name          Json // localized
-  description   Json? // localized
-  brand         String?
-  originCountry String
-  unit          String     @default("pcs") // pcs, t, kg, m3, container...
-  currency      String
-  moq           Decimal    @db.Decimal(18, 3) // minimum order quantity
-  leadTimeDays  Int? // production / dispatch time
-  incoterms     Incoterm[]
+  id               String     @id @default(cuid())
+  companyId        String
+  categoryId       String
+  slug             String     @unique
+  // Earlier slugs of this product: their URLs answer with a 301 to the current one (see proxy.ts).
+  oldSlugs         String[]   @default([])
+  name             Json // localized
+  description      Json? // localized
+  brand            String?
+  originCountry    String
+  unit             String     @default("pcs") // pcs, t, kg, m3, container...
+  currency         String
+  moq              Decimal    @db.Decimal(18, 3) // minimum order quantity
+  leadTimeDays     Int? // production / dispatch time
+  incoterms        Incoterm[]
   // Manufacturer-defined characteristics: [{ "key": "Steel grade", "value": "S355" }]
-  attributes    Json?
-  certificates  String[]
-  images        String[]
-  published     Boolean    @default(true)
-  createdAt     DateTime   @default(now())
-  updatedAt     DateTime   @updatedAt
+  attributes       Json?
+  certificates     String[]
+  images           String[]
+  published        Boolean    @default(true)
+  // Seller's own article number: the key for API and feed updates.
+  sku              String?
+  stock            Decimal?   @db.Decimal(18, 3)
+  stockUpdatedAt   DateTime?
+  // Promotion: a discount in percent off every price tier, optionally until a date.
+  promoPercent     Int?
+  promoUntil       DateTime?
+  // Weight of one unit, for delivery estimates when the unit is not t / kg (pcs, m, m3...).
+  unitWeightKg     Decimal?   @db.Decimal(14, 3)
+  // Volume of one unit in m³, for volume-based delivery charges (light, bulky goods).
+  unitVolumeM3     Decimal?   @db.Decimal(14, 4)
+  // Customs commodity code (HS / ТН ВЭД): links analogues and country statistics.
+  hsCode           String?
+  // Production capacity in product units per month, how far it can grow and the days needed to get there.
+  capacityMonth    Decimal?   @db.Decimal(18, 3)
+  capacityMaxMonth Decimal?   @db.Decimal(18, 3)
+  capacityRampDays Int?
+  // Special cargo: GENERAL | DANGEROUS | REEFER | OVERSIZE; null = guessed from the HS code.
+  cargoClass       String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
 
-  company    Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  category   Category    @relation(fields: [categoryId], references: [id])
+  company    Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  category   Category        @relation(fields: [categoryId], references: [id])
   priceTiers PriceTier[]
+  rfqs       Rfq[]
+  cartItems  CartItem[]
+  favorites  Favorite[]
+  dealItems  DealItem[]
+  reviews    ProductReview[]
 
+  @@unique([companyId, sku])
+  @@index([oldSlugs], type: Gin)
   @@index([categoryId])
+  @@index([hsCode])
   @@index([companyId])
 }
 
 // Volume pricing: "from 1 / from 100 / from 1000 units".
 model PriceTier {
-  id        String  @id @default(cuid())
+  id        String   @id @default(cuid())
   productId String
-  minQty    Decimal @db.Decimal(18, 3)
-  price     Decimal @db.Decimal(18, 4)
+  minQty    Decimal  @db.Decimal(18, 3)
+  price     Decimal  @db.Decimal(18, 4)
   incoterm  Incoterm @default(EXW)
-  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@index([productId])
 }
@@ -177,50 +416,80 @@ model PriceTier {
 // Request for supply: a buyer posts a volume, suppliers compete with terms.
 // Designed so that standardized lots can later grow into a commodity exchange.
 model Rfq {
-  id              String    @id @default(cuid())
+  id              String       @id @default(cuid())
+  // Readable URL (/rfq/hot-rolled-coil-s355-2000-t-a1b2c3); the id still opens the page and answers with a 301 to it.
+  slug            String?      @unique
   buyerId         String
   categoryId      String?
   title           String
   description     String?
-  quantity        Decimal   @db.Decimal(18, 3)
+  quantity        Decimal      @db.Decimal(18, 3)
   unit            String
   destination     String // city / port, free text for now
   destCountry     String
-  targetPrice     Decimal?  @db.Decimal(18, 4)
+  targetPrice     Decimal?     @db.Decimal(18, 4)
   currency        String
-  format          RfqFormat @default(SEALED)
-  status          RfqStatus @default(OPEN)
+  format          RfqFormat    @default(SEALED)
+  direction       RfqDirection @default(BUY)
+  status          RfqStatus    @default(OPEN)
   closesAt        DateTime
-  verifiedOnly    Boolean   @default(true)
-  depositRequired Decimal?  @db.Decimal(18, 2)
-  createdAt       DateTime  @default(now())
+  verifiedOnly    Boolean      @default(true)
+  depositRequired Decimal?     @db.Decimal(18, 2)
+  // Optional link when the request started from a catalog product.
+  productId       String?
+  // Delivery terms the buyer wants quotes on, e.g. CIF / DAP; empty = any.
+  incoterms       Incoterm[]
+  // Lot terms in the old ymy.ru auction format.
+  hot             Boolean      @default(false) // "hot" lot: urgent, highlighted
+  oneOff          Boolean      @default(false) // one-off contract (vs. regular supply)
+  priceStep       Decimal?     @db.Decimal(18, 4) // open auction: minimal step down from the best price
+  paymentMethod   String? // one of PAYMENT_METHODS
+  deliveryBy      String? // SUPPLIER | BUYER | CARRIER
+  requirements    String? // requirements to goods and suppliers
+  docs            Json? // [{ title, url }] specification, drawings, contract draft
+  // Long-term contract: number of deliveries, days between them, date of the first one.
+  deliveries      Int?
+  deliveryEvery   Int?
+  firstDelivery   DateTime?
+  createdAt       DateTime     @default(now())
 
-  buyer    Company   @relation("RfqBuyer", fields: [buyerId], references: [id])
-  category Category? @relation(fields: [categoryId], references: [id])
-  bids     Bid[]
-  deal     Deal?
+  items     RfqItem[]
+  questions RfqQuestion[]
+  favorites RfqFavorite[]
+  buyer     Company       @relation("RfqBuyer", fields: [buyerId], references: [id])
+  category  Category?     @relation(fields: [categoryId], references: [id])
+  product   Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  bids      Bid[]
+  deals     Deal[]
 
   @@index([status, closesAt])
 }
 
 model Bid {
-  id           String   @id @default(cuid())
-  rfqId        String
-  supplierId   String
-  unitPrice    Decimal  @db.Decimal(18, 4)
-  currency     String
-  incoterm     Incoterm
-  leadTimeDays Int
-  paymentTerms String // e.g. "30% prepayment, 70% against B/L", "L/C at sight"
-  originCountry String?
+  id              String    @id @default(cuid())
+  rfqId           String
+  supplierId      String
+  unitPrice       Decimal   @db.Decimal(18, 4)
+  currency        String
+  incoterm        Incoterm
+  leadTimeDays    Int
+  paymentTerms    String // e.g. "30% prepayment, 70% against B/L", "L/C at sight"
+  originCountry   String?
   // Delivery options attached by the supplier or a carrier: [{ mode, price, days, offerId? }]
   deliveryOptions Json?
-  note         String?
-  createdAt    DateTime @default(now())
+  // Offered volume when less than the whole lot; null = the whole lot.
+  quantity        Decimal?  @db.Decimal(18, 3)
+  // Price per position of a multi-position lot: [{ itemId, price, quantity }]
+  items           Json?
+  note            String?
+  status          BidStatus @default(ACTIVE)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @default(now()) @updatedAt
 
   rfq      Rfq     @relation(fields: [rfqId], references: [id], onDelete: Cascade)
   supplier Company @relation(fields: [supplierId], references: [id])
 
+  @@unique([rfqId, supplierId])
   @@index([rfqId])
 }
 
@@ -244,36 +513,1381 @@ model LogisticsOffer {
   hot           Boolean       @default(false)
   // Optional auction for the free space; bids accepted until this time.
   auctionEndsAt DateTime?
+  active        Boolean       @default(true)
   createdAt     DateTime      @default(now())
 
-  carrier Company @relation(fields: [carrierId], references: [id])
+  carrier  Company        @relation(fields: [carrierId], references: [id])
+  bookings SpaceBooking[]
 
   @@index([originCountry, destCountry])
   @@index([hot, departsAt])
 }
 
 model Deal {
-  id         String     @id @default(cuid())
-  rfqId      String?    @unique
-  buyerId    String
-  sellerId   String
-  status     DealStatus @default(NEGOTIATION)
-  goodsTotal Decimal    @db.Decimal(18, 2)
-  freight    Decimal?   @db.Decimal(18, 2)
-  duties     Decimal?   @db.Decimal(18, 2)
-  currency   String
-  incoterm   Incoterm
-  createdAt  DateTime   @default(now())
-  updatedAt  DateTime   @updatedAt
+  id          String     @id @default(cuid())
+  rfqId       String?
+  buyerId     String
+  sellerId    String
+  status      DealStatus @default(NEGOTIATION)
+  goodsTotal  Decimal    @db.Decimal(18, 2)
+  freight     Decimal?   @db.Decimal(18, 2)
+  duties      Decimal?   @db.Decimal(18, 2)
+  // Cargo insurance premium; null = not arranged through the deal.
+  insurance   Decimal?   @db.Decimal(18, 2)
+  // Bank charges of the chosen payment method (L/C, guarantee, collection, transfer...).
+  bankFees    Decimal?   @db.Decimal(18, 2)
+  // Customs fees and broker, certificates, inspection, port storage, documents: everything else agreed.
+  otherCosts  Decimal?   @db.Decimal(18, 2)
+  // Freight entered in another currency: { amount, currency, rate, at }, converted at that rate and date.
+  freightFx   Json?
+  // Claims period after acceptance (days) and the dispute forum (see ARBITRATION in lib/landed-cost).
+  claimDays   Int?
+  arbitration String?
+  currency    String
+  incoterm    Incoterm
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
 
-  rfq    Rfq?    @relation(fields: [rfqId], references: [id])
-  buyer  Company @relation("DealBuyer", fields: [buyerId], references: [id])
-  seller Company @relation("DealSeller", fields: [sellerId], references: [id])
+  bidId           String?           @unique
+  // Orders placed from the cart: how the buyer wants to receive and pay.
+  deliveryMethod  String? // SUPPLIER | PICKUP | CARRIER
+  deliveryAddress String?
+  deliveryDate    DateTime?
+  paymentMethod   String? // SAFE_DEAL | BANK_TRANSFER | LC | DEFERRED | CARD_ON_DELIVERY
+  buyerComment    String?
+  // Company that last set prices or costs: the other side agrees to the contract.
+  termsBy         String?
+  // Company that opened the current dispute: only it (or an admin) withdraws it.
+  disputeBy       String?
+  // Operator's fee: rate fixed when the contract is agreed, amounts when the buyer accepts.
+  commissionRate  Decimal?          @db.Decimal(6, 3)
+  commission      Decimal?          @db.Decimal(18, 2)
+  acceptedTotal   Decimal?          @db.Decimal(18, 2)
+  payout          Decimal?          @db.Decimal(18, 2)
+  refunded        Decimal?          @db.Decimal(18, 2)
+  items           DealItem[]
+  changes         DealChange[]
+  bookings        SpaceBooking[]
+  rfq             Rfq?              @relation(fields: [rfqId], references: [id])
+  buyer           Company           @relation("DealBuyer", fields: [buyerId], references: [id])
+  seller          Company           @relation("DealSeller", fields: [sellerId], references: [id])
+  events          DealEvent[]
+  messages        DealMessage[]
+  documents       DealDocument[]
+  shipments       DealShipment[]
+  payments        Payment[]
+  reviews         Review[]
+  approval        String? // PENDING | REJECTED while a corporate buyer's manager decides; null = no approval needed / approved
+  approvalBy      String?
+  tracking        TrackingEvent[]
+  policies        InsurancePolicy[]
+  freightTenders  FreightTender[]
+
+  @@index([rfqId])
 }
 
-// Units of `quote` per 1 USD. Refreshed by a job later; seeded for now.
+// Units of `quote` per 1 USD; cryptocurrencies too (1 USD ≈ 0.0000105 BTC, hence 12 decimals).
+// Market rate per 1 USD (forex, refreshed daily) and the cost of converting into or out of the currency for a
+// cross-border payment, in percent (bank spread, controls, transfer; e.g. RUB settlements in foreign trade cost more).
 model CurrencyRate {
   quote     String   @id
-  perUsd    Decimal  @db.Decimal(20, 8)
+  perUsd    Decimal  @db.Decimal(24, 12)
+  spreadPct Decimal  @default(0.5) @db.Decimal(6, 3)
+  source    String?
   updatedAt DateTime @updatedAt
+}
+
+// A shipper's request for space on a carrier's offer. In an auction the price is the shipper's bid.
+model SpaceBooking {
+  id        String        @id @default(cuid())
+  offerId   String
+  shipperId String
+  quantity  Decimal       @db.Decimal(18, 3)
+  price     Decimal       @db.Decimal(18, 2) // per capacity unit, offer currency
+  cargo     String
+  dealId    String?
+  status    BookingStatus @default(REQUESTED)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @default(now()) @updatedAt
+
+  offer   LogisticsOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  shipper Company        @relation(fields: [shipperId], references: [id])
+  deal    Deal?          @relation(fields: [dealId], references: [id], onDelete: SetNull)
+
+  @@index([offerId])
+  @@index([shipperId])
+}
+
+// History of status changes and notable actions in a deal.
+model DealEvent {
+  id        String      @id @default(cuid())
+  dealId    String
+  userId    String?
+  status    DealStatus?
+  note      String?
+  createdAt DateTime    @default(now())
+
+  deal Deal  @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([dealId])
+}
+
+model DealMessage {
+  id        String   @id @default(cuid())
+  dealId    String
+  userId    String
+  companyId String
+  body      String
+  createdAt DateTime @default(now())
+
+  deal    Deal    @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id])
+  company Company @relation(fields: [companyId], references: [id])
+
+  @@index([dealId, createdAt])
+}
+
+// Documents are links for now (file storage comes with the production setup).
+model DealDocument {
+  id        String   @id @default(cuid())
+  dealId    String
+  companyId String
+  kind      DocKind
+  title     String
+  url       String
+  createdAt DateTime @default(now())
+
+  deal    Deal    @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [companyId], references: [id])
+
+  @@index([dealId])
+}
+
+// A payment in a deal. "provider" is the payment rail (manual bank transfer, escrow, crypto…);
+// providerRef is the id at that provider.
+model Payment {
+  id           String        @id @default(cuid())
+  dealId       String
+  amount       Decimal       @db.Decimal(18, 2)
+  currency     String
+  provider     String        @default("manual")
+  providerRef  String?
+  reference    String?
+  // What the payer needs: bank details, crypto address and network, checkout link.
+  instructions Json?
+  status       PaymentStatus @default(PENDING)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @default(now()) @updatedAt
+
+  deal Deal @relation(fields: [dealId], references: [id], onDelete: Cascade)
+
+  @@index([dealId])
+}
+
+// Every accepted or refused message of a payment provider. A provider's event id is applied once.
+model PaymentEvent {
+  id        String   @id @default(cuid())
+  provider  String
+  eventId   String
+  paymentId String?
+  status    String
+  amount    Decimal? @db.Decimal(18, 2)
+  currency  String?
+  outcome   String // applied | ignored | mismatch
+  createdAt DateTime @default(now())
+
+  @@unique([provider, eventId])
+  @@index([paymentId])
+}
+
+// Money set aside for a model call that is still running, so parallel calls cannot pass a spending limit together.
+model SpendHold {
+  id        String   @id @default(cuid())
+  kind      String
+  usd       Float
+  createdAt DateTime @default(now())
+
+  @@index([kind, createdAt])
+}
+
+// A company asks the platform to check its registration and documents.
+model VerificationRequest {
+  id         String       @id @default(cuid())
+  companyId  String
+  documents  Json // [{ title, url }]
+  note       String?
+  status     ReviewStatus @default(PENDING)
+  reviewerId String?
+  reviewNote String?
+  createdAt  DateTime     @default(now())
+  decidedAt  DateTime?
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+}
+
+// Each side of a closed deal rates the other once. Company.rating is the average.
+model Review {
+  id              String   @id @default(cuid())
+  dealId          String
+  authorCompanyId String
+  targetCompanyId String
+  score           Int
+  comment         String?
+  hidden          Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  deal   Deal    @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  author Company @relation("ReviewAuthor", fields: [authorCompanyId], references: [id])
+  target Company @relation("ReviewTarget", fields: [targetCompanyId], references: [id])
+
+  @@unique([dealId, authorCompanyId])
+  @@index([targetCompanyId])
+}
+
+// ---- CRM: each company's own view of its clients, suppliers and shippers ----
+
+model CrmContact {
+  id             String   @id @default(cuid())
+  ownerCompanyId String
+  // Set when the counterparty is a company on the platform; empty for outside contacts.
+  counterpartyId String?
+  name           String
+  contactPerson  String?
+  email          String?
+  phone          String?
+  country        String?
+  tags           String[]
+  stage          CrmStage @default(LEAD)
+  source         String   @default("manual") // manual, rfq, bid, deal, booking, import
+  managerId      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  owner        Company       @relation("CrmOwner", fields: [ownerCompanyId], references: [id], onDelete: Cascade)
+  counterparty Company?      @relation("CrmCounterparty", fields: [counterpartyId], references: [id], onDelete: SetNull)
+  manager      User?         @relation("CrmManager", fields: [managerId], references: [id], onDelete: SetNull)
+  activities   CrmActivity[]
+  tasks        CrmTask[]
+
+  @@unique([ownerCompanyId, counterpartyId])
+  @@index([ownerCompanyId, stage])
+}
+
+model CrmActivity {
+  id        String          @id @default(cuid())
+  contactId String
+  userId    String?
+  kind      CrmActivityKind @default(NOTE)
+  body      String
+  createdAt DateTime        @default(now())
+
+  contact CrmContact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  user    User?      @relation("CrmActivityUser", fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([contactId, createdAt])
+}
+
+model CrmTask {
+  id             String    @id @default(cuid())
+  ownerCompanyId String
+  contactId      String?
+  assigneeId     String?
+  title          String
+  dueAt          DateTime?
+  done           Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+
+  owner    Company     @relation("CrmTaskOwner", fields: [ownerCompanyId], references: [id], onDelete: Cascade)
+  contact  CrmContact? @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  assignee User?       @relation("CrmTaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  @@index([ownerCompanyId, done, dueAt])
+}
+
+// Invitation of a colleague into the company account.
+model Invitation {
+  id         String    @id @default(cuid())
+  companyId  String
+  email      String
+  role       String    @default("member")
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+// ---- Open API and integrations ----
+
+model ApiKey {
+  id          String    @id @default(cuid())
+  companyId   String
+  name        String
+  prefix      String // first characters, shown to tell keys apart
+  keyHash     String    @unique
+  scopes      String[] // read, write, order (agents may prepare orders and tenders)
+  // AI agent key: every call goes to the agent journal; money limits in USD (null = no auto-limit, everything waits for a person).
+  agent       Boolean   @default(false)
+  maxOrderUsd Decimal?  @db.Decimal(18, 2)
+  dailyUsd    Decimal?  @db.Decimal(18, 2)
+  createdById String?
+  lastUsedAt  DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  company Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  actions AgentAction[]
+}
+
+/**
+ * Journal of what AI agents did for a company (MCP, API, the site assistant), and actions waiting for a person's approval.
+ * Payment and signing are never done by an agent: they stay with a person on the deal page.
+ */
+model AgentAction {
+  id          String    @id @default(cuid())
+  companyId   String?
+  keyId       String?
+  via         String // mcp | api | assistant
+  tool        String
+  input       Json?
+  amountUsd   Decimal?  @db.Decimal(18, 2)
+  status      String    @default("DONE") // RUNNING | DONE | PENDING | APPROVED | REJECTED | FAILED | DENIED
+  reason      String? // why it waits or was denied: over_order_limit, over_daily_limit, no_limit, scope
+  result      Json?
+  client      String? // user agent / MCP client name
+  // Repeat of the same request returns the first result instead of a second order.
+  requestKey  String?
+  decidedById String?
+  decidedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  company Company? @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  key     ApiKey?  @relation(fields: [keyId], references: [id], onDelete: SetNull)
+
+  @@unique([keyId, requestKey])
+  @@index([companyId, createdAt])
+  @@index([status])
+}
+
+model WebhookEndpoint {
+  id        String   @id @default(cuid())
+  companyId String
+  url       String
+  // Shared secret for the HMAC signature; shown to the company so it can verify calls.
+  secret    String
+  events    String[]
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  company    Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  deliveries WebhookDelivery[]
+}
+
+model WebhookDelivery {
+  id           String   @id @default(cuid())
+  endpointId   String
+  event        String
+  payload      Json
+  status       String   @default("pending") // pending, sent, failed
+  responseCode Int?
+  attempts     Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  endpoint WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId, createdAt])
+}
+
+// Log of stock/price imports through the API, a CSV/YML feed or a pasted file.
+model ImportRun {
+  id        String   @id @default(cuid())
+  companyId String
+  source    String // api, csv, yml
+  total     Int
+  updated   Int
+  created   Int
+  errors    Json // [{ row, sku, error }]
+  createdAt DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, createdAt])
+}
+
+// Cart and favorites belong to an owner key: "u:<userId>" for signed-in users,
+// "g:<random>" for guests (cookie). A guest's cart moves to the user at sign-in.
+model CartItem {
+  id        String    @id @default(cuid())
+  ownerKey  String
+  productId String
+  quantity  Decimal   @db.Decimal(18, 3)
+  incoterm  Incoterm?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerKey, productId])
+}
+
+model Favorite {
+  ownerKey  String
+  productId String
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([ownerKey, productId])
+}
+
+// A line of an order (deal created from the cart). Name and price are copied at order time.
+model DealItem {
+  id        String   @id @default(cuid())
+  dealId    String
+  productId String?
+  name      Json
+  sku       String?
+  quantity  Decimal  @db.Decimal(18, 3)
+  unit      String
+  price     Decimal  @db.Decimal(18, 4)
+  oldPrice  Decimal? @db.Decimal(18, 4)
+  // Part of the quantity taken from the seller's stock when the contract was agreed (rest: production).
+  fromStock Decimal? @db.Decimal(18, 3)
+  // Quantity the buyer accepted on delivery.
+  accepted  Decimal? @db.Decimal(18, 3)
+  // Lot position this item was awarded for (deals from tenders).
+  rfqItemId String?
+
+  deal    Deal     @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([dealId])
+  @@index([productId])
+}
+
+// A buyer's review of a product (the old site's product reviews). One per company and product.
+model ProductReview {
+  id        String   @id @default(cuid())
+  productId String
+  companyId String
+  userId    String?
+  score     Int
+  text      String?
+  // Set when the reviewer's company has ordered this product on the platform.
+  verified  Boolean  @default(false)
+  hidden    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, companyId])
+  @@index([productId])
+}
+
+/**
+ * A position of a lot (old ymy.ru: "Позиция N" with quantity, description and comment).
+ */
+model RfqItem {
+  id          String  @id @default(cuid())
+  rfqId       String
+  sort        Int     @default(0)
+  name        String
+  quantity    Decimal @db.Decimal(18, 3)
+  unit        String
+  description String?
+
+  rfq Rfq @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+
+  @@index([rfqId])
+}
+
+/**
+ * Public question to the customer about a lot, with the customer's answer.
+ */
+model RfqQuestion {
+  id         String    @id @default(cuid())
+  rfqId      String
+  companyId  String
+  userId     String?
+  text       String
+  answer     String?
+  answeredAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  rfq     Rfq     @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  company Company @relation("RfqQuestionAuthor", fields: [companyId], references: [id])
+
+  @@index([rfqId])
+}
+
+/**
+ * Favorite lots, for guests (cookie key) and users, like product favorites.
+ */
+model RfqFavorite {
+  ownerKey  String
+  rfqId     String
+  createdAt DateTime @default(now())
+
+  rfq Rfq @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+
+  @@id([ownerKey, rfqId])
+}
+
+enum PostKind {
+  BLOG
+  NEWS
+}
+
+/**
+ * Blog articles and platform news (old ymy.ru "blog" and "news" modules). Texts are { lang: text }.
+ */
+model Post {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  kind        PostKind  @default(BLOG)
+  title       Json
+  excerpt     Json?
+  body        Json // paragraphs separated by blank lines
+  cover       String? // image URL
+  emoji       String?
+  topic       String? // SEO article group: oil, industry, trade (articles from content/blog)
+  faq         Json? // { lang: [{ q, a }] } — shown under the article and as FAQPage markup
+  keywords    Json? // { lang: ["key phrase", …] } — the article's semantics (JSON-LD), not shown as meta keywords
+  langs       String[]  @default([]) // languages the post is published in; empty = all
+  seo         Json? // { lang: { metaTitle, sources: [{ title, url }] } }
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  authorId    String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([published, publishedAt])
+  @@index([topic])
+}
+
+/**
+ * Questions and answers page (old "vopros" module), managed by admins.
+ */
+model FaqItem {
+  id        String   @id @default(cuid())
+  question  Json
+  answer    Json
+  sort      Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+enum InquiryKind {
+  SUPPLIER // "Оставить заявку" on the become-a-supplier page
+  CONTACT // contacts page form
+  QUESTION // question from the Q&A page
+  CALLBACK // "call me back" from the site chat widget
+  CHAT // site chat: the AI handed the client over to a manager
+}
+
+/**
+ * Messages from site forms, handled by admins.
+ */
+model Inquiry {
+  id        String      @id @default(cuid())
+  kind      InquiryKind
+  name      String
+  company   String?
+  email     String? // a callback request may leave only a phone
+  phone     String?
+  country   String?
+  message   String?
+  lang      String?
+  done      Boolean     @default(false)
+  userId    String?
+  chatId    String? // SupportChat it came from
+  createdAt DateTime    @default(now())
+
+  @@index([done, createdAt])
+}
+
+/// Test rate card for delivery estimates (₽ per t·km / m³·km by mode) and the active market scenario.
+model FreightRateCard {
+  id        String   @id @default("default")
+  scenario  String   @default("normal")
+  rates     Json
+  updatedAt DateTime @updatedAt
+}
+
+// Export statistics by commodity: UN Comtrade API (by HS heading, refreshed on a schedule) or the statbase.ru snapshot
+// (by SITC group). key = "HS:7208" or "SITC:<group name>"; one row per exporting country.
+model TradeStatGroup {
+  key       String   @id
+  label     String
+  source    String // COMTRADE | STATBASE
+  worldUsdM Decimal  @db.Decimal(18, 3)
+  countries Int
+  fetchedAt DateTime @default(now())
+}
+
+model TradeStat {
+  id      String  @id @default(cuid())
+  key     String
+  country String // ISO 3166-1 alpha-2
+  year    Int
+  usdM    Decimal @db.Decimal(18, 3)
+  rank    Int
+
+  @@unique([key, country])
+  @@index([key, rank])
+}
+
+// Import duty rates (MFN, ad valorem %) by importing customs territory and HS 6-digit subheading, from the World
+// Bank WITS / UNCTAD TRAINS database. territory = ISO2 country, or "EU" for the EU's common tariff.
+model TariffLine {
+  territory String
+  hs6       String
+  ratePct   Decimal @db.Decimal(8, 3)
+  specific  Boolean @default(false) // the line also has specific duties (per kg, per piece) not counted in ratePct
+
+  @@id([territory, hs6])
+}
+
+model TariffImport {
+  territory String   @id
+  year      Int?
+  lines     Int      @default(0)
+  status    String // OK | NODATA | ERROR
+  fetchedAt DateTime @default(now())
+}
+
+/// Official import tariff measures of a customs territory for one HS code (4 or 6 digits), refreshed weekly: MFN duty,
+/// preferences by origin, anti-dumping, countervailing, additional and over-quota duties, bans. Sources: EU and UK
+/// Trade Tariff API, USITC HTS, or a CSV uploaded by the operator (territory EAEU). `leaves`: src/lib/tariff-live.ts.
+model TariffMeasure {
+  territory String // EU | GB | US | EAEU | CA | BR | TR | NO | JP | AU
+  hs        String
+  source    String // XI | UK | CSV | OPEN (whole official tariff, see TariffFeed); USITC: by code
+  status    String // OK | NODATA | ERROR
+  leaves    Json     @default("[]")
+  fetchedAt DateTime @default(now())
+
+  @@id([territory, hs])
+}
+
+/// Loader of a whole official tariff (src/lib/open-tariffs): what is loaded and when it was last checked.
+model TariffFeed {
+  territory String    @id
+  status    String // OK | ERROR
+  version   String? // edition of the source; unchanged edition is not loaded again
+  lines     Int       @default(0) // national tariff lines
+  unread    Int       @default(0) // lines with a part of the rate that can't be counted
+  error     String?
+  checkedAt DateTime  @default(now())
+  loadedAt  DateTime?
+}
+
+/// Registry of open sources by country: official sites, tariffs, public price lists. Checked by turns, about a month for all.
+model OpenSource {
+  url       String    @id
+  country   String // ISO code; "*" for every country, or a union (EU, EAEU…)
+  level     String // NATIONAL | REGIONAL | WORLD (page of a country in a world base) | COMMON
+  topics    String[]
+  name      String
+  access    String // API | FILE | SITE | PAID
+  kind      String // LOADER: read into the calculation; WATCH: checked for changes, read by a person
+  status    String    @default("NEW") // NEW | OK | CLOSED (not for robots) | GONE | ERROR
+  http      Int?
+  hash      String?
+  checkedAt DateTime?
+  changedAt DateTime? // the last time the page or file changed
+  note      String? // what was read there and when
+
+  @@index([country])
+  @@index([checkedAt])
+}
+
+/// Price of a partner's service (customs broker, port, certification, insurance…). Approved rates replace the
+/// portal's estimates in the cost sheet, with the partner's name next to the amount.
+model PartnerRate {
+  id          String    @id @default(cuid())
+  companyId   String?
+  company     Company?  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  partnerName String? // price list entered by the operator for a partner without an account
+  kind        String // src/lib/partner-rates.ts PARTNER_KINDS
+  country     String // where the service is given
+  cityId      String? // src/lib/geo.ts city; empty = the whole country
+  hsPrefix    String?
+  unit        String // SHIPMENT | TON | TEU | TON_DAY | TEU_DAY | PCT
+  price       Decimal   @db.Decimal(18, 4)
+  minPrice    Decimal?  @db.Decimal(18, 2)
+  currency    String
+  validUntil  DateTime?
+  note        String?
+  status      String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status, country])
+  @@index([companyId])
+}
+
+/// Monthly world benchmark price of a commodity (World Bank Pink Sheet: prices from the main exchanges and markets), US dollars per the benchmark's unit.
+model CommodityPrice {
+  code  String
+  month String // "2026-11"
+  usd   Decimal @db.Decimal(16, 4)
+
+  @@id([code, month])
+  @@index([month])
+}
+
+/// Last load of world commodity prices from a source.
+model CommodityImport {
+  id        String   @id // "WB_PINK"
+  status    String // OK | ERROR | SNAPSHOT
+  lastMonth String?
+  series    Int      @default(0)
+  note      String?
+  fetchedAt DateTime @default(now())
+}
+
+/**
+ * A change of deal costs after the contract: applies only when the other side accepts it.
+ */
+model DealChange {
+  id         String    @id @default(cuid())
+  dealId     String
+  companyId  String
+  freight    Decimal?  @db.Decimal(18, 2)
+  duties     Decimal?  @db.Decimal(18, 2)
+  insurance  Decimal?  @db.Decimal(18, 2)
+  bankFees   Decimal?  @db.Decimal(18, 2)
+  otherCosts Decimal?  @db.Decimal(18, 2)
+  freightFx  Json?
+  status     String    @default("PENDING") // PENDING | ACCEPTED | REJECTED | WITHDRAWN
+  createdAt  DateTime  @default(now())
+  decidedAt  DateTime?
+
+  deal Deal @relation(fields: [dealId], references: [id], onDelete: Cascade)
+
+  @@index([dealId])
+}
+
+/**
+ * In-app notice for a company: the same events as webhooks, read in the account.
+ */
+model Notification {
+  id        String    @id @default(cuid())
+  companyId String
+  event     String
+  data      Json
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([companyId, readAt])
+}
+
+/**
+ * Operator settings editable in the admin, e.g. commissionRate.
+ */
+model PlatformSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+/**
+ * One delivery of a long-term contract: planned date and volume, shipment, the buyer's acceptance.
+ */
+model DealShipment {
+  id         String    @id @default(cuid())
+  dealId     String
+  seq        Int
+  dueDate    DateTime
+  quantity   Decimal   @db.Decimal(18, 3)
+  amount     Decimal   @db.Decimal(18, 2)
+  status     String    @default("PLANNED") // PLANNED | SHIPPED | ACCEPTED
+  shippedAt  DateTime?
+  accepted   Decimal?  @db.Decimal(18, 3)
+  acceptedAt DateTime?
+
+  deal Deal @relation(fields: [dealId], references: [id], onDelete: Cascade)
+
+  @@index([dealId])
+}
+
+/**
+ * Messenger: a thread between companies about a product, tender, transport offer, company or deal.
+ */
+model Conversation {
+  id          String   @id @default(cuid())
+  subject     String
+  contextType String? // PRODUCT | RFQ | OFFER | COMPANY | DEAL | FREIGHT
+  contextId   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  members  ConversationMember[]
+  messages ChatMessage[]
+
+  @@index([contextType, contextId])
+}
+
+model ConversationMember {
+  conversationId String
+  companyId      String
+  lastReadAt     DateTime?
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  company      Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, companyId])
+  @@index([companyId])
+}
+
+model ChatMessage {
+  id             String   @id @default(cuid())
+  conversationId String
+  userId         String
+  companyId      String
+  body           String
+  lang           String?
+  translations   Json? // { ru: "...", en: "..." } filled on demand
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  company      Company      @relation(fields: [companyId], references: [id])
+
+  @@index([conversationId, createdAt])
+}
+
+/**
+ * Cargo status: from carriers' systems (API), either side of the deal, or a carrier with a booking.
+ */
+model TrackingEvent {
+  id        String    @id @default(cuid())
+  dealId    String?
+  ref       String // container, bill of lading, AWB, wagon or truck number, upper case
+  mode      String? // SEA | RAIL | AIR | ROAD
+  status    String // booked | picked_up | departed | in_transit | transshipment | customs | arrived | delivered | delayed
+  location  String?
+  lat       Float?
+  lon       Float?
+  eta       DateTime?
+  note      String?
+  source    String    @default("manual") // manual | api | carrier
+  createdAt DateTime  @default(now())
+
+  deal Deal? @relation(fields: [dealId], references: [id], onDelete: Cascade)
+
+  @@index([ref])
+  @@index([dealId, createdAt])
+}
+
+/**
+ * Cargo insurance for one shipment of a deal. Without an insurer's API key it is a sandbox policy.
+ */
+model InsurancePolicy {
+  id         String   @id @default(cuid())
+  dealId     String
+  companyId  String
+  number     String   @unique
+  insurer    String
+  sumInsured Decimal  @db.Decimal(18, 2)
+  premium    Decimal  @db.Decimal(18, 2)
+  ratePct    Decimal  @db.Decimal(6, 3)
+  currency   String
+  mode       String?
+  route      String?
+  clauses    String   @default("ICC(A)")
+  status     String   @default("ISSUED") // QUOTED | ISSUED | CANCELLED
+  sandbox    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+
+  deal Deal @relation(fields: [dealId], references: [id], onDelete: Cascade)
+
+  @@index([dealId])
+}
+
+/**
+ * Competition for a transport job: carriers (and any company with transport) offer prices for the shipper's cargo.
+ */
+model FreightTender {
+  id            String    @id @default(cuid())
+  companyId     String
+  dealId        String?
+  origin        String // city id from geo.ts or free text
+  originCountry String
+  destination   String
+  destCountry   String
+  cargo         String
+  weightT       Decimal?  @db.Decimal(14, 3)
+  volumeM3      Decimal?  @db.Decimal(14, 3)
+  containers    Int?
+  mode          String? // preferred mode or null = any
+  readyDate     DateTime?
+  deadline      DateTime
+  currency      String
+  maxPrice      Decimal?  @db.Decimal(18, 2)
+  note          String?
+  status        String    @default("OPEN") // OPEN | AWARDED | CLOSED | CANCELLED
+  awardedBidId  String?   @unique
+  createdAt     DateTime  @default(now())
+
+  company Company      @relation(fields: [companyId], references: [id])
+  deal    Deal?        @relation(fields: [dealId], references: [id], onDelete: SetNull)
+  bids    FreightBid[] @relation("TenderBids")
+  awarded FreightBid?  @relation("TenderAward", fields: [awardedBidId], references: [id])
+
+  @@index([status, deadline])
+  @@index([originCountry, destCountry])
+}
+
+model FreightBid {
+  id          String   @id @default(cuid())
+  tenderId    String
+  carrierId   String
+  price       Decimal  @db.Decimal(18, 2) // total for the job
+  currency    String
+  transitDays Int
+  mode        String
+  validDays   Int      @default(7)
+  note        String?
+  status      String   @default("ACTIVE") // ACTIVE | WITHDRAWN | WON | LOST
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tender  FreightTender  @relation("TenderBids", fields: [tenderId], references: [id], onDelete: Cascade)
+  carrier Company        @relation(fields: [carrierId], references: [id])
+  wonOf   FreightTender? @relation("TenderAward")
+
+  @@unique([tenderId, carrierId])
+}
+
+/**
+ * Deferred payment, factoring, letters of credit, guarantees: applications passed to partner banks.
+ */
+model FinanceRequest {
+  id        String   @id @default(cuid())
+  companyId String
+  userId    String
+  kind      String // DEFERRED | FACTORING | LC | GUARANTEE | FREIGHT
+  amount    Decimal  @db.Decimal(18, 2)
+  currency  String
+  termDays  Int?
+  dealId    String?
+  note      String?
+  status    String   @default("NEW") // NEW | IN_REVIEW | APPROVED | DECLINED
+  decision  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([companyId])
+}
+
+/**
+ * A saved purchase list ("list of regular goods"): one click puts it into the cart.
+ */
+model PurchaseList {
+  id        String   @id @default(cuid())
+  companyId String
+  name      String
+  items     Json // [{ productId, quantity }]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+}
+
+/**
+ * Saved catalog search: new matches arrive as notifications.
+ */
+model SavedSearch {
+  id        String   @id @default(cuid())
+  companyId String
+  userId    String
+  name      String
+  query     String // catalog query string, e.g. "q=steel&category=metals"
+  lastCount Int      @default(0)
+  lastRunAt DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  @@index([companyId])
+}
+
+/**
+ * "Tell me when the price falls to …" for one product.
+ */
+model PriceAlert {
+  id          String    @id @default(cuid())
+  companyId   String
+  productId   String
+  targetPrice Decimal   @db.Decimal(18, 2)
+  currency    String
+  firedAt     DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@unique([companyId, productId])
+}
+
+/**
+ * Weekly freight index point per lane and mode, from rates on the platform.
+ */
+model FreightIndexPoint {
+  id     String   @id @default(cuid())
+  lane   String // e.g. "CN-RU:SEA"
+  week   DateTime // Monday 00:00 UTC
+  usd    Decimal  @db.Decimal(18, 2) // USD per unit
+  unit   String // TEU | t
+  sample Int
+
+  @@unique([lane, week])
+}
+
+/**
+ * Site chat widget: a visitor talks to the AI consultant; a manager can step in from the admin or by replying
+ * to the bot's message in Telegram. The visitor is known by an httpOnly cookie, not an account.
+ */
+model SupportChat {
+  id        String           @id @default(cuid())
+  lang      String
+  page      String? // page where the chat started
+  ipHash    String?
+  userId    String?
+  name      String?
+  contact   String? // phone / e-mail / messenger the visitor left
+  humanAt   DateTime? // last manager reply: the AI stays quiet for a while after it
+  done      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  messages  SupportMessage[]
+
+  @@index([done, updatedAt])
+  @@index([ipHash, createdAt])
+}
+
+model SupportMessage {
+  id        String      @id @default(cuid())
+  chatId    String
+  chat      SupportChat @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  role      String // user | assistant | operator
+  text      String
+  costUsd   Float? // what the AI reply cost (Claude API), for the bot's daily / monthly budget
+  createdAt DateTime    @default(now())
+
+  @@index([chatId, createdAt])
+  @@index([createdAt])
+}
+
+/// Site chat's answer base: approved answers go to visitors without calling the AI; new AI and manager answers wait for approval.
+model SupportAnswer {
+  id        String   @id @default(cuid())
+  lang      String
+  question  String
+  answer    String
+  source    String   @default("ai") // ai | operator | manual
+  approved  Boolean  @default(false)
+  hits      Int      @default(1) // how often this question was asked (candidates) or answered (approved)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([lang, approved])
+}
+
+// ---- Producer directory: companies from public sources that have not joined yet ----
+
+// Sales funnel of the operator: found → e-mailed → answered → claimed the page → added goods → first deal; or removed on request.
+enum ProducerStage {
+  FOUND
+  EMAILED
+  REPLIED
+  CLAIMED
+  PRODUCTS
+  DEAL
+  REMOVED
+}
+
+// An "unclaimed" company page built from public data (Wikidata, export rankings, the company's own site):
+// name, country, industry, site and what it makes. No prices or offers. The company claims it with an
+// e-mail on its own domain and then edits it as a normal supplier (Company), or asks to remove it.
+model Producer {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  name         String
+  // Name in the company's own script when it differs (e.g. 宝山钢铁, Газпром).
+  nativeName   String?
+  country      String // ISO 3166-1 alpha-2
+  city         String?
+  website      String?
+  // Lower-case host without "www.": a claim needs an e-mail on this domain (or its subdomain).
+  domain       String?
+  // Keys of src/lib/producers.ts INDUSTRIES ("steel", "mining", ...).
+  industries   String[]
+  // What it makes, from Wikidata "product or material produced": { en: [...], ru: [...] }.
+  products     Json?
+  // Short description from Wikidata: { en, ru, ... }.
+  about        Json?
+  // Description from the company's own site (meta description), in the site's language.
+  siteText     String?
+  founded      Int?
+  heavy        Boolean       @default(false)
+  // Where the record came from: "wikidata:Q123", "tim-2025:12".
+  source       String
+  // Public e-mails from the company's own site: for the operator's letters only, never shown on the page.
+  emails       String[]
+  // Secret in the invitation letter's links: one-click removal and "came from the letter" counting.
+  letterKey    String
+  stage        ProducerStage @default(FOUND)
+  stageAt      DateTime?
+  emailedAt    DateTime?
+  note         String?
+  views        Int           @default(0)
+  letterVisits Int           @default(0)
+  lastVisitAt  DateTime?
+  hidden       Boolean       @default(false)
+  companyId    String?       @unique
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  company Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  claims  ProducerClaim[]
+  managed ManagedAccount?
+  items   ProducerItem[]
+  asks    ItemRequest[]
+
+  @@index([country, hidden])
+  @@index([stage])
+}
+
+// "This is my company" or "remove this page": confirmed by a link sent to an e-mail on the company's domain,
+// or checked by the operator when the address is elsewhere.
+model ProducerClaim {
+  id          String    @id @default(cuid())
+  producerId  String
+  kind        String // claim | remove
+  email       String
+  name        String?
+  position    String?
+  phone       String?
+  message     String?
+  lang        String    @default("en")
+  // The address is on the company's own domain.
+  domainMatch Boolean   @default(false)
+  // pending (waiting for the e-mail link) | review (operator checks) | done | rejected
+  status      String    @default("pending")
+  tokenHash   String?   @unique
+  expiresAt   DateTime?
+  doneAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  producer Producer @relation(fields: [producerId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([producerId])
+}
+
+// Goods read from the companies' own sites (scripts/producer-items): not offers. The price is the one published there
+// on `seenAt`, shown as approximate; pictures are never copied. When the company claims its page they become its drafts.
+model ProducerItem {
+  id         String   @id @default(cuid())
+  // Hash of the source address: the same page gives the same row at the next collection.
+  key        String   @unique
+  slug       String   @unique
+  producerId String
+  categoryId String
+  name       String // as on the company's site, in `lang`
+  lang       String?
+  brand      String?
+  sku        String?
+  attributes Json // [{ key, value }]
+  price      Decimal? @db.Decimal(18, 4)
+  currency   String?
+  unit       String? // only when the site states it
+  sourceUrl  String
+  seenAt     DateTime @db.Date
+  // Lower-case name, brand, article number and characteristics for search.
+  search     String
+  // Words of `search` for the index, those of the name marked A (filled by the database).
+  words      Unsupported("tsvector")? @default(dbgenerated())
+  // Place among the company's goods: lists take one from each company in turn.
+  rank       Int      @default(0)
+  hidden     Boolean  @default(false)
+
+  producer Producer      @relation(fields: [producerId], references: [id], onDelete: Cascade)
+  category Category      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  asks     ItemRequest[]
+
+  @@index([categoryId, rank])
+  @@index([producerId])
+  @@index([rank, key])
+  @@index([words], type: Gin)
+}
+
+// "Send me photos and a quotation": a buyer's request for goods of a company that has not joined yet.
+// The operator passes it to the company; the buyer's contacts are not in the letter to it.
+model ItemRequest {
+  id         String   @id @default(cuid())
+  itemId     String?
+  producerId String
+  itemName   String
+  wants      String[] // PHOTO, QUOTE
+  name       String
+  company    String?
+  email      String
+  phone      String?
+  quantity   String?
+  city       String?
+  message    String?
+  lang       String   @default("en")
+  status     String   @default("NEW") // NEW | SENT (passed to the company) | ANSWERED | CLOSED
+  createdAt  DateTime @default(now())
+
+  item     ProducerItem? @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  producer Producer      @relation(fields: [producerId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([producerId])
+}
+
+// ---- AI account manager: one per company (registered or an unclaimed producer page) ----
+
+// Operator's funnel as the bot sees it; moves forward on its own from what the company does.
+enum ManagerStage {
+  NEW // page or account exists, no contact yet
+  CONTACTED // first letter sent
+  REPLIED // the company answered
+  CLAIMED // has an account on YMY
+  PROFILE // company card filled
+  PRODUCTS // goods added
+  ACTIVE // cards in good shape (score >= 80)
+  DEAL // first deal
+  LOST // said no / stopped answering
+}
+
+// The company's personal AI manager: who it is, how to reach it, what the bot remembers, what it waits for.
+model ManagedAccount {
+  id             String       @id @default(cuid())
+  companyId      String?      @unique
+  producerId     String?      @unique
+  name           String
+  lang           String       @default("en")
+  country        String?
+  // Main address the bot writes to, and every address known to belong to the company (to match replies).
+  email          String?
+  emails         String[]     @default([])
+  // Company's own Telegram chat with the YMY bot (linked from Account → AI manager).
+  telegramChatId String?      @unique
+  // Secret for links: Telegram linking, one-click unsubscribe.
+  key            String       @unique
+  stage          ManagerStage @default(NEW)
+  stageAt        DateTime?
+  // Bot's notes about the company: who is who, what they make, what was promised, preferences.
+  memory         String       @default("")
+  // Card completeness 0..100 (src/lib/manager/audit.ts), refreshed on every turn and by the cron.
+  score          Int?
+  // The company asked not to be written to: no letters or follow-ups at all, replies only when they write first.
+  optOut         Boolean      @default(false)
+  optOutAt       DateTime?
+  // Operator took over: the bot stays silent until then. paused = silent until switched back on.
+  humanUntil     DateTime?
+  paused         Boolean      @default(false)
+  // Waiting for the owner (deal terms, dispute, complaint, legal): shown first in Admin → AI managers.
+  escalated      Boolean      @default(false)
+  escalation     String?
+  escalatedAt    DateTime?
+  // Next proactive step (follow-up / reminder) and how many follow-ups went unanswered in a row.
+  nextAt         DateTime?
+  nextNote       String?
+  followups      Int          @default(0)
+  lastInAt       DateTime?
+  lastOutAt      DateTime?
+  // New message from the company not yet seen by the operator.
+  unread         Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  company  Company?         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  producer Producer?        @relation(fields: [producerId], references: [id], onDelete: SetNull)
+  messages ManagerMessage[]
+
+  @@index([nextAt])
+  @@index([escalated, updatedAt])
+  @@index([stage])
+}
+
+// One message in the company's history, on any channel.
+model ManagerMessage {
+  id         String   @id @default(cuid())
+  accountId  String
+  channel    String // email | site | telegram | note | system
+  direction  String // in | out | internal
+  author     String // company | bot | operator | system
+  subject    String?
+  text       String
+  // sent | draft (waits for the operator in draft mode) | failed | skipped (channel not set up)
+  status     String   @default("sent")
+  // E-mail Message-ID / provider id, to match replies and drop duplicates.
+  externalId String?
+  costUsd    Float?
+  createdAt  DateTime @default(now())
+
+  account ManagedAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId, createdAt])
+  @@index([createdAt])
+  @@index([externalId])
+}
+
+/// Work of the data assistant (src/lib/ai): what the model proposed, what the code found wrong with it, and the operator's
+/// decision. Nothing here reaches a price until the operator approves it.
+model AiReview {
+  id        String    @id @default(cuid())
+  key       String    @unique // the same event is not studied twice
+  kind      String // DATA (new tariff edition) | PRICES (partner's price list) | CHANGE (page of a source) | REPAIR (broken reader)
+  subject   String // territory, partner or address
+  title     String
+  status    String    @default("QUEUED") // QUEUED | RUNNING | READY | APPROVED | REJECTED | FAILED
+  attention Boolean   @default(false) // waits for the operator or is important
+  input     Json
+  output    Json?
+  problems  String[] // found by code, not by the model
+  model     String?
+  error     String?
+  tries     Int       @default(0)
+  createdAt DateTime  @default(now())
+  startedAt DateTime?
+  doneAt    DateTime?
+  decidedAt DateTime?
+  decidedBy String?
+
+  @@index([status, createdAt])
+  @@index([kind, createdAt])
+}
+
+/// Every call of the model with its cost. The row is written before the call with the highest possible cost.
+model AiCall {
+  id        String   @id @default(cuid())
+  task      String
+  model     String
+  usd       Float
+  tokensIn  Int?
+  tokensOut Int?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+/// Text and file links of a source's page at the last visit, to show what has changed at the next one.
+model SourceSnapshot {
+  url     String   @id
+  text    String
+  links   String[]
+  savedAt DateTime @default(now())
 }

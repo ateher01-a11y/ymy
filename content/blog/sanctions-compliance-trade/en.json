@@ -1,0 +1,96 @@
+{
+  "title": "How to run a sanctions check on a cross-border trade deal",
+  "metaTitle": "Sanctions screening of a trade deal: parties, owners, goods",
+  "description": "What a sanctions check on a foreign trade deal covers: every party and its owners, the OFAC 50 percent rule, goods, route and banks, Russian approval rules and the record to keep.",
+  "keywords": [
+    "sanctions screening",
+    "sanctions compliance",
+    "OFAC 50 percent rule",
+    "screening counterparties and owners"
+  ],
+  "body": "Sanctions screening of a trade deal answers three questions: is any participant, including owners and banks, restricted; are the goods and the route restricted; and does the deal need a licence or permit from a state body. The answer comes from the text of the specific sanctions regime, so the YMY editors only summarise official texts here, and a company gets the conclusion on its own deal from a lawyer who specialises in sanctions law.\n\n## Sanctions screening starts with the participants\n\nA deal has more participants than the two parties to the contract: buyer and seller, their owners, the consignee, the carrier, the forwarder, the paying and receiving banks and the insurer. Each of them is checked against the sanctions lists of the regimes that apply, and which regimes apply to the deal, given where the parties are registered, the payment currency and the banks involved, is a question for the lawyer.\n\nA match on the name alone proves nothing either way, so each participant is checked by registration number, address and dates.\n\n[[fig:1]]\n\n## Sanctions screening of owners and the OFAC 50 percent rule\n\nThe US regulator OFAC explains its 50 percent rule in FAQ 401. The property of entities owned, directly or indirectly, 50 percent or more in the aggregate by one or more blocked persons is itself considered blocked, even if the entity is not named on the SDN list. Shares of several blocked owners are added together, and indirect ownership is traced through the chain of companies.\n\nThe same FAQ gives an example. Blocked person X owns 50 percent of company A and 10 percent of company B, and A owns another 40 percent of B. X's aggregate interest in B is 50 percent, so B is blocked as well. OFAC openly urges companies to look into the ownership of their counterparties before a deal, which points to the typical mistake: screening only the counterparty and never opening up its shareholders. Other regimes have their own rules on ownership and control, and they are read in the regime's own guidance.\n\n## Russian rules for deals with foreign persons\n\nRussian Presidential Decree No. 81 of 1 March 2022 introduced a special procedure for certain deals between Russian residents and persons of foreign states that take unfriendly actions, as well as persons under their control, wherever registered. In the text of the decree these are rouble credits and loans to such persons and deals that transfer ownership of securities and real estate. Such deals go ahead only with permits from the Government Commission for Control over Foreign Investment.\n\nDecree No. 81 has later versions, and other decrees operate alongside it. The list of deals that need a permit is therefore checked against the current text together with a lawyer, especially for settlements, advance payments and deferred payment terms.\n\n## Goods, route and payment in the check\n\nRestrictions can also attach to the goods: to the HS code, the country of destination or the end use. The code is confirmed before the contract in the [HS code reference](/hs), and the route, transhipment ports and transit countries are checked in the same way as the participants. The payer's bank and the correspondent bank run their own screening, and a payment can stop even with a clean counterparty, so currency and bank are discussed in advance.\n\n[[fig:2]]\n\n## Recording the result of the check\n\nWe recommend keeping a record for every contract. It shows the date, the sources, any matches found and the decision with the name of the person who took it. A bank may ask for this record, and it helps in a dispute with the counterparty. The contract can include representations that the parties are not restricted and a right to suspend performance if restrictions appear, but the wording of such clauses is for a lawyer to draft. How these checks fit into the wider supplier picture is covered in the article on [supply chain risk management](/blog/supply-chain-risk).\n\n## Counterparty check on YMY\n\nThe [counterparty check](/check) on the portal shows the company's YMY profile, its verification level, deals, disputes and payment discipline on the platform, a sanctions list check and links to official Russian registers such as EGRUL, the arbitration case file and the bailiffs' database. It serves as a first filter and is not a legal opinion on the deal. Offers from verified suppliers are collected in the [catalog](/catalog?q=wholesale+suppliers).",
+  "faq": [
+    {
+      "q": "What is the OFAC 50 percent rule?",
+      "a": "An entity owned directly or indirectly 50 percent or more in the aggregate by blocked persons is itself considered blocked, even if it is not on the SDN list (OFAC FAQ 401)."
+    },
+    {
+      "q": "Is it enough to check the counterparty against the lists?",
+      "a": "No. Owners, banks, the carrier, the goods and the route are checked too. Whether a deal is permissible is decided with a lawyer who specialises in sanctions law."
+    },
+    {
+      "q": "Which deals need a permit under Russian Decree No. 81?",
+      "a": "In the text of the decree, rouble credits and loans to persons of unfriendly states and deals transferring ownership of securities and real estate. The decree has been amended, so the current version is checked with a lawyer."
+    }
+  ],
+  "sources": [
+    {
+      "title": "OFAC FAQ 401: 50 Percent Rule and indirect ownership",
+      "url": "https://ofac.treasury.gov/faqs/401"
+    },
+    {
+      "title": "Decree of the President of the Russian Federation No. 81 of 01.03.2022 on additional temporary economic measures (in Russian)",
+      "url": "https://www.zakonrf.info/ukaz-prezident-rf-81-01032022/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "steps",
+      "title": "Sanctions check of a foreign trade deal",
+      "steps": [
+        {
+          "title": "Participants",
+          "text": "Parties, consignee, carrier, banks"
+        },
+        {
+          "title": "Owners",
+          "text": "Direct and indirect shares, 50 percent rule"
+        },
+        {
+          "title": "Goods",
+          "text": "HS code, destination, end use"
+        },
+        {
+          "title": "Route",
+          "text": "Ports, transit, correspondent bank"
+        },
+        {
+          "title": "Decision",
+          "text": "Record of the check and the lawyer's view"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "50 percent rule: examples from FAQ 401",
+      "columns": [
+        "Example",
+        "X's share",
+        "Result"
+      ],
+      "rows": [
+        {
+          "label": "X owns 50% of A, A owns 50% of B",
+          "values": [
+            "50% of B indirectly",
+            "B blocked"
+          ]
+        },
+        {
+          "label": "X: 50% of A and B; A and B each 25% of C",
+          "values": [
+            "50% of C in aggregate",
+            "C blocked"
+          ]
+        },
+        {
+          "label": "X: 50% of A and 10% of B; A: 40% of B",
+          "values": [
+            "50% of B",
+            "B blocked"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T10:32:40.040301+00:00",
+  "advego": {
+    "water": 64.0,
+    "classicNausea": 4.12
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "only blocker (edition of EN column) fixed: text says figures follow DieselNet summary, EVS 2022+NA withdrawn 01.09.2025"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint clean. DieselNet opened: arctic cetane 49/49/48/47/47 with 51.0 where 98/70/EC applies, CI 46/43, density 820-845 (A-C) and 815-845 (D-F), 800-845/800-840 arctic, flash 55 °C, 10 mg/kg from 1.1.2009, CFPP +5..-20, cloud -10..-34. GOST figures match passed ru and its sources. Recommendation and typical mistake present."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

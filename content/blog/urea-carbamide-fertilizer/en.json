@@ -1,0 +1,111 @@
+{
+  "title": "Urea Grade A and Grade B Under GOST 2081-2010 Compared",
+  "metaTitle": "Urea fertilizer grades A and B in Russian GOST 2081-2010",
+  "description": "Which Russian urea grade is industrial and which is fertilizer, biuret and free ammonia limits, granule size and crush strength by sort, and how prills differ from granules.",
+  "keywords": [
+    "urea fertilizer",
+    "urea 46",
+    "prilled vs granular urea",
+    "GOST 2081-2010 urea grades",
+    "urea biuret limit"
+  ],
+  "body": "Russian urea fertilizer and industrial urea are made to one standard, GOST 2081-2010, which states the split plainly: grade A is produced for industry, including the production of ethanol and distillates from food raw materials, and grade B for crop production, livestock and retail sale. The tables show the difference. Grade A has a tighter biuret limit in its top sort and a limit on free ammonia. Grade B for crops has limits on granule size and granule strength.\n\n## Urea grades and their uses under GOST 2081-2010\n\nThe standard divides the product into two grades and splits grade B into two types with their own tables: for crop production and retail (Table 2) and for livestock (Table 3). A line reading \"urea grade B\" without the use and sort therefore defines nothing. Industrial product, including for ethanol, is supplied to Table 1, and material for crops and retail to Table 2.\n\nNitrogen in all tables sits in a narrow band of 46.0–46.3%, so the grade is chosen by impurities and granule form, not by nitrogen. The \"urea 46\" label on international offers tells a buyer no more than that band does. Compound products with nitrogen, phosphorus and potassium are covered in the article on [NPK fertilizers by formula](/blog/npk-fertilizers).\n\n[[fig:1]]\n\n## Industrial urea grade A, biuret and free ammonia\n\nFor industry the standard sets two sorts, premium and first, and the values below follow that order: nitrogen on a dry basis is at least 46.3% and 46.2%, and biuret is no more than 0.6% and 1.4%. Free ammonia is no more than 0.01% in crystalline product and 0.02% and 0.03% in granulated product. Hygroscopic water is capped at 0.3% and total water at 0.6%.\n\nNeither granule size nor static strength is set. If a plant doses the raw material by screw feeder and the fraction matters, the size requirement goes into the supply contract as a separate clause.\n\n## Granule size and strength of urea fertilizer for crops\n\nFor crop production there are three sorts, each with at least 46.2% nitrogen and no more than 1.4% biuret, and they differ in size distribution and strength. Granules of 1–4 mm make up at least 94% in every sort. Granules of 2–4 mm make up at least 70% in the premium sort and at least 50% in the first, and particles under 1 mm no more than 3% and 5%. Static granule strength is 1.4 MPa in the premium sort, 1.2 MPa in the first and 1.0 MPa in the second. Nothing may remain on a 6 mm screen, and free flow is 100%.\n\nThese values follow the text with Amendment No. 2, in force in Russia since 1 December 2021, so older contracts and passports may show different Table 2 figures. For spreading we would order the premium or first sort under Table 2, since the fines and weaker granules of the second sort produce dust and an uneven spread width.\n\n[[fig:2]]\n\n## Prilled and granular urea as a fertilizer\n\nInternational offers usually say whether the product is prilled or granular, and the difference can be measured. In a 2015 comparison of prilling and granulation, prills had a mass-mean diameter of 1.65 mm against 2.82 and 3.06 mm for two granulated samples. A prill failed at an average load of 3.80 N, while granules took 10–17 N.\n\nThe authors also note that granules are easier to handle and store, while prills dissolve in water faster. For spreaders, that points to granules. With a Russian supplier the Table 2 size classes are the way to fix this in the contract.\n\n## Feed urea, additives and the quality certificate\n\nProduct for livestock goes to Table 3: nitrogen at least 46.0%, biuret up to 3.0%, free ammonia up to 0.03% and hygroscopic water up to 0.3%. Its biuret limit is the loosest, so feed product must not be shipped instead of industrial. Clause 3.2.5 allows conditioning additives such as urea-formaldehyde resin or ammonium sulphate, and with them nitrogen may be as low as 45.5%.\n\nThe product is packed in 20 kg net bags, in 50 kg bags by agreement and in big bags of up to 1 t for farms. A typical buyer mistake is to compare offers by one line, \"nitrogen 46%\". The certificate should show the grade, the sort, the table number of the standard, the actual biuret and size distribution and any additives, because with additives nitrogen can be 45.5%. The standard classes the substance as moderately hazardous, class 3, with a workplace air limit of 10 mg/m³.\n\n## Comparing urea offers on YMY\n\nThe [urea catalog](/catalog?q=urea) shows supplier offers with delivery to your city, and the [delivered-price calculator](/tools) brings them to one basis. For a seasonal volume a [tender](/rfq) that states grade, sort, table number and packing works better. Payment is by bank transfer under the contract with the supplier, and a letter of credit or deferred payment is agreed with that supplier.",
+  "faq": [
+    {
+      "q": "Can grade A urea be applied as a fertilizer?",
+      "a": "The standard intends grade A for industry, while grade B for crops has separate limits on size distribution and granule strength. If grade A is used in the field, agree the fraction and strength with the supplier separately."
+    },
+    {
+      "q": "How much biuret does GOST 2081-2010 allow?",
+      "a": "For grade A no more than 0.6% in the premium sort and 1.4% in the first. For grade B in crop production 1.4% in all sorts, and up to 3.0% for livestock."
+    },
+    {
+      "q": "How do prilled and granular urea differ?",
+      "a": "In a 2015 comparison prills had a mass-mean diameter of 1.65 mm and granules 2.82–3.06 mm, and granules withstood 10–17 N against 3.80 N for prills. Granules are easier to handle and store, prills dissolve faster."
+    },
+    {
+      "q": "Why does a urea certificate show less than 46% nitrogen?",
+      "a": "With conditioning additives the standard allows nitrogen of at least 45.5%, and for feed urea grade B the norm is 46.0%. Check the additives and the table number against the contract."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 2081-2010 Carbamide. Specifications (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/14/gost_2081-2010_mezhgosudarstvennyy_standart_karbamid.html"
+    },
+    {
+      "title": "Amendment No. 2 to GOST 2081-2010 Carbamide. Specifications (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/prikaz/48/izmenenie_N_2_gost_2081-2010_karbamid_tekhnicheskie_usloviya.html"
+    },
+    {
+      "title": "Urea finishing process: prilling versus granulation (2015, White Rose Research Online)",
+      "url": "https://eprints.whiterose.ac.uk/id/eprint/97580/1/Urea%20prilling%20vs%20granulation%202015.pdf"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Urea grade A and grade B under GOST 2081-2010",
+      "columns": [
+        "Parameter",
+        "Grade A",
+        "Grade B (crops)"
+      ],
+      "rows": [
+        {
+          "label": "Use",
+          "values": [
+            "Industry, ethanol",
+            "Field and retail"
+          ]
+        },
+        {
+          "label": "Nitrogen, min",
+          "values": [
+            "46.3 / 46.2%",
+            "46.2%"
+          ]
+        },
+        {
+          "label": "Biuret, max",
+          "values": [
+            "0.6 / 1.4%",
+            "1.4%"
+          ]
+        },
+        {
+          "label": "Free ammonia",
+          "values": [
+            "Limited",
+            "Not limited"
+          ]
+        },
+        {
+          "label": "Granules 1–4 mm",
+          "values": [
+            "Not limited",
+            "At least 94%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Granule strength of grade B by sort",
+      "items": [
+        {
+          "value": "1.4 MPa",
+          "label": "Premium sort"
+        },
+        {
+          "value": "1.2 MPa",
+          "label": "First sort"
+        },
+        {
+          "value": "1.0 MPa",
+          "label": "Second sort"
+        }
+      ]
+    }
+  ]
+}

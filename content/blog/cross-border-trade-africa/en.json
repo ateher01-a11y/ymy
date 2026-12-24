@@ -1,0 +1,104 @@
+{
+  "title": "How Kenya PVoC and Nigeria SONCAP Shape Exports to Africa",
+  "metaTitle": "Exporting to Africa: PVoC for Kenya and SONCAP for Nigeria",
+  "description": "Pre-shipment certification for two large African markets: who issues the Kenyan CoC and the Nigerian PC and SC, when to apply and what the sales contract should say.",
+  "keywords": [
+    "exporting to africa",
+    "kenya pvoc certificate of conformity",
+    "soncap nigeria certificate",
+    "pre-shipment certification africa",
+    "export to kenya from russia"
+  ],
+  "body": "Exporting to Africa from Russia follows the rules of a specific country rather than of the continent, so this guide covers two large markets with mandatory certification before shipment, Kenya and Nigeria. In Kenya all imports shipped from 1 December 2015 need a certificate of conformity issued before shipment, while in Nigeria regulated products go through the SONCAP scheme with two certificates. Both programmes operate in the exporting country, so inspection and paperwork are planned together with the production and freight schedule, not after the vessel arrives.\n\n## PVoC certification for shipments to Kenya\n\nThe Kenya Bureau of Standards (KEBS) has run the Pre-Export Verification of Conformity (PVoC) programme since 29 September 2005. It rests on the Verification of Conformity to Kenya Standards of Imports Order (Legal Notice No. 78 of July 2005), made under the Standards Act (Cap 496). The check confirms that the goods meet Kenyan technical regulations, mandatory standards or approved specifications, and it is done in the country of export.\n\nThe importer must ensure that the consignment travels with a Certificate of Conformity (CoC) from an appointed PVoC agent, and from shipments of 1 December 2015 the requirement was extended to all imports by a joint notice of KEBS and the Kenya Revenue Authority. The agent depends on the origin country. PVoC agents are listed on the KEBS website, and exporting countries are split between them by zone. Russia and other former Soviet countries fall into zone 6, where the KEBS table names SGS, so the CoC application for a shipment from Russia goes to SGS.\n\n[[fig:1]]\n\n## SONCAP certificates for Nigeria\n\nSONCAP of the Standards Organisation of Nigeria (SON) is a pre-shipment certification scheme for products that SON regulates. It uses two certificates. The Product Certificate (PC, in variants PC1, PC2 and PC3) is issued to the exporter, and the importer uses it to open Form M with the Central Bank of Nigeria. The SONCAP Certificate (SC) is obtained by the importer and is needed to process the PAAR and clear the cargo at any Nigerian port.\n\nBoth certificates are issued by accredited independent firms (IAFs) that carry out the assessment outside Nigeria on SON's behalf, while the importer works through the SONCAP portal, and certificates are not issued without a FIRS tax identification number (TIN) registered for trade. Timing is the biggest risk here, and a typical exporter mistake is putting off the product certificate until the lot is ready. Without a PC the importer cannot open Form M, and the whole deal stalls before freight is even booked. Ask the IAF for the PC lead time in advance.\n\n[[fig:2]]\n\n## Planning inspection when exporting to Africa\n\nWe recommend appointing the inspection company and applying for the certificate at the contract stage, because the Kenyan CoC and the Nigerian SC are issued before shipment and the cargo will not clear customs without them. The contract also states who pays for inspection and who is liable if the certificate is not ready by the loading date.\n\nApart from the destination certificates, the deal papers are best kept as a separate schedule: invoice, packing list, bill of lading and origin document. A standard list is in our [trade documents checklist](/blog/trade-documents-checklist), and origin paperwork is described in the article on the [certificate of origin](/blog/certificate-of-origin).\n\n## Delivery terms and payment for exports to Africa\n\nThe Incoterms 2020 rule decides who charters the vessel and who pays at the port of destination, which is why it is chosen together with the split of certification duties, and the rules can be compared in the [Incoterms reference](/incoterms). Check the Harmonized System code before applying to the agent. The description in the application, the invoice and the certificate must match.\n\nOn YMY, payment is made by bank transfer under the contract between the buyer and the supplier, and a letter of credit or deferred payment is agreed between them. Before a first deal the [counterparty check](/check) shows the company profile, verification level, deals and disputes on YMY, the sanctions-list result and links to official registers. Supplier offers with export shipment are listed in the [catalog](/catalog?q=export).",
+  "faq": [
+    {
+      "q": "Do I need a certificate of conformity to ship to Kenya?",
+      "a": "Yes. Under the PVoC programme the consignment must travel with a CoC from an appointed KEBS agent, and from shipments of 1 December 2015 this applies to all imports."
+    },
+    {
+      "q": "How does the SONCAP Product Certificate differ from the SONCAP Certificate?",
+      "a": "The Product Certificate (PC) is issued to the exporter, and the importer uses it to open Form M. The SONCAP Certificate (SC) is obtained by the importer to process the PAAR and clear the cargo at a Nigerian port."
+    },
+    {
+      "q": "Who issues the certificates for Kenya and Nigeria?",
+      "a": "For Kenya the CoC is issued by PVoC agents listed on the KEBS website; for shipments from Russia (zone 6) the KEBS table names SGS. For Nigeria the certificates are issued by accredited IAFs that assess the goods in the exporting country on behalf of SON."
+    }
+  ],
+  "sources": [
+    {
+      "title": "KEBS: Pre-Export Verification of Conformity (PVoC)",
+      "url": "https://kebs.org/pre-export-verification-of-conformity/"
+    },
+    {
+      "title": "Standards Organisation of Nigeria: What is SONCAP?",
+      "url": "https://son.gov.ng/?p=1000"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Pre-shipment certification for Kenya and Nigeria",
+      "columns": [
+        "Item",
+        "Kenya, PVoC",
+        "Nigeria, SONCAP"
+      ],
+      "rows": [
+        {
+          "label": "Regulator",
+          "values": [
+            "KEBS",
+            "SON"
+          ]
+        },
+        {
+          "label": "Scope",
+          "values": [
+            "All imports from 01.12.2015",
+            "Products regulated by SON"
+          ]
+        },
+        {
+          "label": "Shipment document",
+          "values": [
+            "CoC from a PVoC agent",
+            "PC to exporter, SC to importer"
+          ]
+        },
+        {
+          "label": "Issued by",
+          "values": [
+            "SGS for zone 6 (Russia)",
+            "Accredited IAFs"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "SONCAP certificates in a deal with Nigeria",
+      "steps": [
+        {
+          "title": "Assessment",
+          "text": "An IAF checks the product in the exporting country"
+        },
+        {
+          "title": "PC",
+          "text": "Product Certificate issued to the exporter"
+        },
+        {
+          "title": "Form M",
+          "text": "Importer opens it on the basis of the PC"
+        },
+        {
+          "title": "SC",
+          "text": "SONCAP Certificate obtained by the importer"
+        },
+        {
+          "title": "Release",
+          "text": "PAAR and customs at the Nigerian port"
+        }
+      ]
+    }
+  ]
+}

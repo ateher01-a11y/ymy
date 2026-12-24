@@ -1,0 +1,126 @@
+{
+  "title": "Akaryakıtta doğal fire: petrol ürünlerinde normlar ve hesaplama",
+  "description": "Petrol ürünlerinde doğal fire: depolama ve taşımada kayıplar nereden çıkar, fire normları nasıl işler, fire nasıl gider yazılır ve eksik teslimden nasıl ayrılır.",
+  "keywords": [
+    "akaryakıt doğal fire",
+    "petrol ürünleri fire oranı",
+    "akaryakıt buharlaşma kaybı",
+    "transit kayıp toleransı",
+    "motorin teslimatında eksik miktar",
+    "tank depolama kayıpları"
+  ],
+  "body": "Akaryakıtta doğal fire, petrol ürünlerinin depolama, dolum, boşaltma ve taşıma sırasında hata ya da hırsızlık nedeniyle değil, ürünün fiziksel özellikleri nedeniyle uğradığı kaçınılmaz kütle kaybıdır. Benzin veya motorini onlarca tonluk partiler halinde teslim alan bir alıcı için yüzde birkaç onda bir bile ciddi bir tutara dönüşür; muhasebe ise neyin gider yazılabileceğini sorar. Bu yazıda firenin nereden kaynaklandığını, fire normlarının nasıl işlediğini ve eksik teslimle nasıl karıştırılmaması gerektiğini anlatıyoruz.\n\n## Doğal fire nedir, ne değildir\n\nDoğal fire, kalitesi değişmeden ürün kütlesinin azalmasıdır: hafif fraksiyonların buharlaşması, ürünün tank ve vagon tankı duvarlarına yapışması, tank temizliğinde ve contalardan teknik tolerans içinde oluşan kayıplar. Bunu üç farklı olgudan ayırmak gerekir:\n\n- **sıcaklıkla hacim değişimi** — litreler ısınınca genleşir, soğuyunca büzülür, ama kütle değişmez; bu bir dönüşümdür, kayıp değil (bkz. [litreyi tona çevirme](/blog/fuel-density-temperature-volume) yazımız);\n- **ölçüm belirsizliği** — gönderici ve alıcı rakamları arasındaki, yöntemin doğruluğu içinde kalan fark;\n- **eksik miktar** — norm ve belirsizliğin üzerindeki kayıplar: sızıntı, dökülme, eksik dolum, hırsızlık.\n\n## Petrol ürünlerinde kayıplar nereden çıkar\n\nAsıl kaynak buharlaşmadır. Ürün ne kadar hafif ve buhar basıncı ne kadar yüksekse kayıp o kadar büyüktür: benzin ve nafta motorinden çok daha fazla buharlaşır, fuel oil ise bu yolla neredeyse hiç kaybetmez. Sabit tavanlı bir tank \"nefes alır\": gündüz ısınan buhar dışarı itilir, her dolumda buhar-hava karışımı nefes vanasından çıkar. İç yüzer tavan, dış yüzer tavan ve buhar geri kazanımı bu kayıpları birkaç kat azaltır.\n\nİkinci kaynak elleçlemedir. Her dolum, boşaltma ve aktarma kaybı artırır: ürün duvarlarda, borularda ve hortumlarda kalır, üstten açık dolumda bir kısmı buharlaşır. Bu yüzden rafineri – vagon tankı – depo – tanker zincirinde fire aşama aşama birikir.\n\n[[fig:1]]\n\n## Fire normlarını kim belirler\n\nRusya'da petrol ürünlerinin doğal fire normları ayrı kararnamelerle belirlenmiştir: depolama için Enerji Bakanlığı'nın 13 Ağustos 2009 tarihli No. 364 kararnamesi, kabul ve sevk için 11 Ağustos 2011 tarihli No. 349 kararnamesi, demiryolu ve su yoluyla taşıma için Enerji ve Ulaştırma bakanlıklarının 1 Kasım 2010 tarihli ortak No. 527/236 kararnamesi. Normlar ton başına kilogram olarak verilir ve şunlara bağlıdır:\n\n1. **ürün grubu** (uçuculuğa göre) — benzinler, kerosenler, motorin, yağlar ve fuel oil;\n2. tesisin bulunduğu **iklim bölgesi**;\n3. **mevsim** — sonbahar-kış (1 Ekim – 31 Mart) ve ilkbahar-yaz (1 Nisan – 30 Eylül) dönemleri;\n4. **tank tipi** — yer üstü veya gömülü, yüzer tavanlı veya değil;\n5. **taşıma türü ve işlem** — demiryolu, karayolu, deniz, boru hattı, dolum veya boşaltma.\n\nNorm bir üst sınırdır, otomatik gider kaydı değildir: gerçek kayıp daha düşükse yalnızca gerçek kayıp yazılır. Uluslararası ticarette tek bir yasal norm yoktur. Buharlaşma kayıpları API MPMS (Bölüm 19) yöntemleriyle tahmin edilir; transit kayıp toleransı (in-transit loss) sözleşmede belirlenir ve deniz yoluyla taşınan yüklerde genellikle %0,2–0,5 civarındadır.\n\n## Fire nasıl hesaplanır ve gider yazılır\n\nHesap her parti ve her işlem için yapılır: ürün kütlesi, grubuna, mevsime ve işleme ait normla çarpılır ve teslim tutanaklarındaki gerçek eksikle karşılaştırılır. Rus vergi kanununa (Madde 254) göre norm içindeki fire malzeme gideridir. Normu aşan kayıplar sorumludan talep edilir; sorumlu bulunamazsa yalnızca belgelerle gider yazılabilir. Kendi ülkenizdeki muhasebe ve vergi uygulamasını mali müşavirinize danışın.\n\n[[fig:2]]\n\n## Tedarik sözleşmesinde fire, ölçüm hatası ve eksik\n\nTeslim alırken çıkan anlaşmazlıkların çoğu buharlaşmadan değil, tarafların farklı ölçüm yöntemlerinden kaynaklanır. Gönderici vagonu kantarda tartmış, alıcı ise tankta seviye ölçüp yoğunlukla çevirmişse %0,3–0,5'lik fark sadece yöntem belirsizliği olabilir. Petrol ürünlerinin kütle ölçümüne ilişkin Rus standardı GOST R 8.595-2004'e göre dolaylı statik yöntemin doğruluğu 120 ton ve üzeri partilerde yaklaşık ±%0,5, küçük partilerde daha düşüktür.\n\n> Sözleşmeye kütlenin belirlenme yöntemini, yoldaki firenin nasıl hesaplanacağını ve kabul edilebilir farkı yazın. Aksi halde teslimdeki her eksik, kaybın kime ait olduğu konusunda bir anlaşmazlığa dönüşür.\n\nBüyük partilerde bağımsız bir sörveyör atamak kârlıdır: raporu yükleme ve boşaltmada miktar ve kaliteyi kayda geçirir, taraflar yöntemleri değil rakamları konuşur.\n\n[[fig:3]]\n\n## Kayıpları azaltmak ve portalda akaryakıt satın almak\n\nFire azaltılabilir: hafif ürünleri yüzer tavanlı tanklarda saklayın, kapalı alttan dolum yapın, aktarma sayısını ve yaz aylarında depolama süresini kısaltın, nefes vanalarının bakımını yapın — ayrıntılar [tanklarda akaryakıt depolama](/blog/fuel-storage-tanks-rules) yazımızda. En basit yol, rafineri ile sahanız arasındaki ara halkaları azaltmaktır.\n\nPortalda [akaryakıt kataloğundan](/catalog?q=akaryakıt) tedarikçi bulabilir, şehrinize teslim fiyatını karşılaştırabilir ve düzenli hacimler için teslim şartlarını içeren bir [ihale](/rfq) açabilirsiniz: ölçüm yöntemi, tolerans ve sörveyör. Emanet hesaplı ödemede satıcı parayı yalnızca parti kabul edildikten sonra alır.",
+  "faq": [
+    {
+      "q": "Akaryakıtta doğal fireye neler girer?",
+      "a": "Kalite değişmeden buharlaşma, tank duvarlarına yapışma ve dolum, boşaltma, aktarma sırasındaki kaçınılmaz kayıplarla oluşan kütle kaybı. Sıcaklıkla hacim değişimi ve ölçüm belirsizliği fire sayılmaz."
+    },
+    {
+      "q": "Petrol ürünleri fire normları nerede belirlenir?",
+      "a": "Rusya'da depolama için Enerji Bakanlığı'nın 2009 tarihli No. 364, kabul ve sevk için 2011 tarihli No. 349 ve demiryolu ile su taşımacılığı için 2010 tarihli ortak No. 527/236 kararnameleriyle belirlenmiştir. Uluslararası ticarette tolerans genellikle sözleşmede kararlaştırılır."
+    },
+    {
+      "q": "Normu aşan kayıplar gider yazılabilir mi?",
+      "a": "Normu aşan kayıplar sorumludan talep edilir; sorumlu yoksa yalnızca belgelerle gider yazılabilir. Kesin uygulamayı mali müşavirinize danışın."
+    },
+    {
+      "q": "Akaryakıt teslimatında eksik miktar anlaşmazlığı nasıl önlenir?",
+      "a": "Sözleşmede kütle ölçüm yöntemini, kabul edilebilir farkı ve yoldaki firenin hesabını önceden belirleyin. Büyük partilerde yükleme ve boşaltmada bağımsız sörveyör kullanın."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Ürün grubuna göre uçuculuk ve kayıplar",
+      "columns": [
+        "Ürün",
+        "Uçuculuk",
+        "En çok nerede kaybedilir"
+      ],
+      "rows": [
+        {
+          "label": "Benzin, nafta",
+          "values": [
+            "Yüksek",
+            "Yaz depolaması, açık dolum"
+          ]
+        },
+        {
+          "label": "Jet yakıtı",
+          "values": [
+            "Orta",
+            "Uzun depolama, aktarmalar"
+          ]
+        },
+        {
+          "label": "Motorin",
+          "values": [
+            "Düşük",
+            "Dolum, boşaltma, yapışma"
+          ]
+        },
+        {
+          "label": "Fuel oil, yağlar",
+          "values": [
+            "Çok düşük",
+            "Vagon ve borularda kalıntı"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Doğal fire nasıl gider yazılır",
+      "steps": [
+        {
+          "title": "Kütleyi kaydet",
+          "text": "Teslim ve sevk tutanakları, tek yöntem"
+        },
+        {
+          "title": "Normu bul",
+          "text": "Ürün grubu, mevsim, bölge, işlem"
+        },
+        {
+          "title": "Sınırı hesapla",
+          "text": "Parti kütlesi × norm (kg/t)"
+        },
+        {
+          "title": "Gerçekle karşılaştır",
+          "text": "Gerçek kaybı yaz, en fazla norm kadar"
+        },
+        {
+          "title": "Fazlayı çöz",
+          "text": "Talep, sorumlu taraf, belgeler"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Fire hesabı için temel rakamlar",
+      "items": [
+        {
+          "value": "1.10–31.03",
+          "label": "Normların sonbahar-kış dönemi"
+        },
+        {
+          "value": "1.04–30.09",
+          "label": "Normların ilkbahar-yaz dönemi"
+        },
+        {
+          "value": "kg/t",
+          "label": "Fire normlarının birimi"
+        },
+        {
+          "value": "±%0,5",
+          "label": "Dolaylı yöntem doğruluğu, 120 t üzeri"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gossnab USSR Resolution No. 40 of 26.03.1986, note on the parts replaced by orders No. 364, No. 527/236 and No. 349 (in Russian)",
+      "url": "https://files.stroyinf.ru/Data2/1/4293830/4293830205.htm"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "title": "How to Run a Supplier Audit at the Factory under ISO 19011:2026",
+  "metaTitle": "Factory supplier audit: ISO 19011 plan, checklist and report",
+  "description": "A second-party audit of a supplier's plant step by step: when a site visit is needed, what ISO 19011:2026 says, the plan and checklist, what to see on the floor and the report.",
+  "keywords": [
+    "supplier audit",
+    "factory supplier audit",
+    "supplier audit checklist",
+    "factory audit",
+    "remote supplier audit"
+  ],
+  "body": "A supplier audit at the factory works best along the ISO 19011:2026 sequence: send the supplier a plan and the criteria, check production, quality control and the warehouse on site, then issue a report with nonconformities and deadlines for correcting them. In the standard's terms this is a second-party audit, because the buyer examines its own external provider, with its own staff or through a hired inspection company.\n\n## When a factory visit is needed\n\nA desk check such as the portal's [counterparty check](/check) tells you whether the company exists and how it has behaved. A site visit answers a different question: can this particular plant make your product consistently and at your volume? That is why a visit is planned before the first large contract, when production moves to another site, after repeated claims and before a long-term supply agreement.\n\nAn ISO 9001 certificate does not replace the visit. A certification body issues it after a third-party assessment. It confirms that the quality management system conforms to the standard, not that your product meets your requirements. ISO 9001:2015 has been withdrawn and replaced by ISO 9001:2026, so look at the edition on the certificate, the site address within its scope and the expiry date.\n\n## Three types of audit in ISO 19011:2026\n\nISO 19011:2026, the guidelines for auditing management systems, came out in May 2026 as the fourth edition and replaced ISO 19011:2018. It distinguishes three parties. A first party audits itself, a second party audits its external providers and other interested parties, and a third party performs certification audits and assessments for accreditation.\n\n[[fig:1]]\n\nSection 4 lists seven principles: integrity, fair presentation, due professional care, confidentiality, independence, an evidence-based approach and a risk-based approach. Two working rules follow for a buyer. Every finding in the report rests on evidence such as a record, a document, a photo or a sample, and the depth of checking grows with the risk the product carries for your plant or your customer.\n\n## Supplier audit plan and checklist\n\nSection 6 of ISO 19011 divides the work into six stages: initiating (6.2), preparing (6.3), conducting (6.4), preparing and distributing the report (6.5), completing (6.6) and follow-up (6.7). Before the visit the supplier receives a plan with the objective, the criteria from the contract, the site address, the dates, the team and the records to be shown on site.\n\nThe criteria come from the contract and the specification. A generic template does not fit. If the contract names a GOST, a technical specification or a drawing with tolerances, the checklist follows exactly those: how the plant controls the dimensions, the material grade and the packing. For steel and welded structures, add a check of material certificates, whose types are explained in the article on the [EN 10204 3.1 certificate](/blog/quality-certificates-materials).\n\n[[fig:2]]\n\n## What the team checks on the production floor\n\nOn site the team follows the product from incoming raw material to dispatch and asks for a record at each point, not a verbal account:\n\n- the legal entity and site address match the contract, invoice and certificates;\n- the number of lines, shifts and current load allow your volume within the contract period;\n- incoming inspection of raw material: reports, suppliers' certificates, a quarantine area for rejects;\n- in-process and final inspection: the laboratory, calibration of measuring equipment, test logs;\n- traceability from a lot number back to the raw material, the shift and the test results;\n- the warehouse, marking and packing, handling of nonconforming product and complaints.\n\nAsk the supplier to trace one real past lot from its certificate back to the raw material. The records then show at once whether the raw material lot, the shift and the test report are actually linked. A typical mistake is to take a trading company for the manufacturer while it walks you through somebody else's workshop. The legal entity and site address are checked against the documents at the start of the visit.\n\n## Remote supplier audit by video\n\nThe 2026 edition expands the guidance on remote auditing: it takes in material from ISO/IEC TS 17012, and Annex A describes remote methods and virtual locations. Choose the format by risk. A video walk-through with records on screen suits a repeat check of a known supplier or a check of corrections after an on-site visit. For a first large contract video is weaker than a visit, since the camera shows only what its operator chooses and you cannot take samples or measurements through it.\n\n## The audit report and the supply contract\n\nThe report records the objective, criteria, site, dates, team and conclusions. Each nonconformity is tied to a criterion and to evidence and gets an owner and a deadline. The follow-up stage confirms that the correction was made. If the supplier refuses to sign a correction plan, you learn this before paying and can walk away from the contract.\n\nThe conclusions then go into the contract: the buyer's right to a repeat visit and to pre-shipment inspection of a lot, packing and marking requirements, and the claims procedure. On YMY, suppliers are found in the [catalog of industrial goods](/catalog?q=industrial+equipment), and pre-shipment inspection terms can be set in a [tender](/rfq). Quality is the supplier's responsibility under the contract and the quality document, and payment goes by bank transfer under that contract, with a letter of credit or deferred payment agreed with the supplier.",
+  "faq": [
+    {
+      "q": "How is a supplier audit different from ISO 9001 certification?",
+      "a": "Certification is carried out by a certification body as a third-party audit of the whole management system. A second-party audit is run by the buyer against the criteria of its own contract and product."
+    },
+    {
+      "q": "Can a factory audit be done by video?",
+      "a": "ISO 19011:2026 describes remote audit methods in Annex A. For a first large contract a site visit is more reliable, while a video audit suits a repeat check of a known supplier or a check of corrections."
+    },
+    {
+      "q": "What happens to nonconformities after the audit?",
+      "a": "For each one the supplier names a correction, an owner and a deadline, and the buyer verifies it at the follow-up stage. Rights to a repeat audit and to pre-shipment inspection are written into the supply contract."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 19011:2026 Guidelines for auditing management systems (preview pages)",
+      "url": "https://webstore.ansi.org/preview-pages/ISO/preview_ISO+19011-2026.pdf"
+    },
+    {
+      "title": "ISO 19011:2018 on iso.org: withdrawn, replaced by ISO 19011:2026",
+      "url": "https://www.iso.org/standard/70017.html"
+    },
+    {
+      "title": "ISO 9001:2015 on iso.org: withdrawn, replaced by ISO 9001:2026",
+      "url": "https://www.iso.org/standard/62085.html"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Three types of audit in ISO 19011:2026",
+      "columns": [
+        "Party",
+        "Who audits",
+        "What is audited"
+      ],
+      "rows": [
+        {
+          "label": "First",
+          "values": [
+            "The organization itself",
+            "Its own management system"
+          ]
+        },
+        {
+          "label": "Second",
+          "values": [
+            "The buyer or its inspector",
+            "An external provider"
+          ]
+        },
+        {
+          "label": "Third",
+          "values": [
+            "Certification body",
+            "Conformity to the standard for a certificate"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Stages of a supplier audit",
+      "steps": [
+        {
+          "title": "Initiating",
+          "text": "Objective, contract criteria, site, team"
+        },
+        {
+          "title": "Preparing",
+          "text": "Plan and checklist based on the contract"
+        },
+        {
+          "title": "Conducting",
+          "text": "Product path, records, evidence"
+        },
+        {
+          "title": "Report",
+          "text": "Nonconformities tied to criteria"
+        },
+        {
+          "title": "Completing",
+          "text": "Report sent, audit closed"
+        },
+        {
+          "title": "Follow-up",
+          "text": "Corrections verified on time"
+        }
+      ]
+    }
+  ]
+}

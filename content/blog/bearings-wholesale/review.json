@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 57.1,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "ГОСТ 3189-2024 (введён 01.01.2025 взамен 3189-89; диаметры 00–03, кратные 5, 602/32; табл. 5 типов; табл. 7 материалов, Ю01 = наружное кольцо; префикс 125-3000205; исполнение по умолчанию) and ГОСТ 520-2011 (ряды классов, прил. Б: P0/ABEC-1…P2/ABEC-9, Т без аналога) confirmed on meganorm."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

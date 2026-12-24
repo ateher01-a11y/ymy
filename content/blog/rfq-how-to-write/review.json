@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.6,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "ст.24 ч.2/ч.10 п.1 (10 млн; 20 млн до 31.12.2027 per the note), ст.50 (2 рабочих дня) confirmed at source. Water 63.6% above the 60% target."
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "metaTitle has 'request for quotation'. FAR 13.004(a), GK 437(1), 44-FZ art. 24 (20 mln until 31.12.2027, 10 mln after), art. 50 two working days, 223-FZ art. 3 p.3.1 confirmed. Optional: only 4/12 paragraphs carry a number/standard; [[fig:2]] sits after the last paragraph."
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

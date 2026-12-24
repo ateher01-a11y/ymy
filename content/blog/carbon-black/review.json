@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 56.5,
+    "classicNausea": 2.83
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Facts all confirmed in this run (GOST 7885-86 table/notes 3-4, cl. 2.2-2.5, 3.1, 4.1, 7.2; Amendment 4; Harwick N234 sheet 120/125). Fix: 1) main query keywords[0] 'carbon black' is the generic head term (definition/uses intent) while the article answers 'carbon black grades' (= ru 'марки технического углерода'); make keywords[0] 'carbon black grades' (already in metaTitle) and re-run lint for exact count/H2 rules. 2) H1 'Rubber-Grade Carbon Black Grades Under GOST 7885-86' repeats grade/grades; e.g. 'Rubber Carbon Black Grades Under GOST 7885-86'. Fixed by the editor as the review asked: keywords[0] is now \"carbon black grades\" (already in metaTitle), H1 is \"Carbon black grades for rubber under GOST 7885-86\"; no facts changed; lint clean."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blocker fixed per review: space restored in ГОСТ 7885-86 everywhere"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

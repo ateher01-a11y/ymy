@@ -1,0 +1,65 @@
+{
+  "title": "Mill Test Certificate Types under EN 10204 and How to Check a 3.1",
+  "metaTitle": "EN 10204 3.1 mill test certificate vs 2.2 and 3.2 explained",
+  "description": "What an EN 10204 type 3.1 certificate contains, how it differs from 2.1, 2.2 and 3.2, which GOST standards use the same types, and how a buyer checks one against the steel.",
+  "keywords": [
+    "mill test certificate",
+    "EN 10204 3.1 material certificate",
+    "3.1 certificate",
+    "EN 10204 3.2 inspection certificate",
+    "GOST 31458-2015 inspection documents"
+  ],
+  "body": "A mill test certificate of type 3.1 under EN 10204 is the producer's inspection document with test results for the very lot shipped to you. It is validated by the manufacturer's authorised inspection representative, who must be independent of the manufacturing department. Types 2.1 and 2.2 carry no tests of your lot. Type 3.2 is also signed by an inspector acting for the purchaser.\n\n## Mill certificate types in EN 10204\n\nEN 10204:2004 was approved by CEN on 8 August 2004 and replaced the 1991 edition. It sets no requirements for the steel itself. What it defines is the type of document that confirms compliance with the order and who signs it.\n\n[[fig:1]]\n\nTypes 2.1 and 2.2 rest on non-specific inspection: the manufacturer tests products from the same process, not necessarily the lot being delivered. Types 3.1 and 3.2 rest on specific inspection, meaning tests on the products to be supplied or on samples taken from that lot. Buyers of steel for critical structures, pressure vessels and pipelines usually ask for 3.1 or 3.2, and the type has to be written into the purchase contract.\n\n## Russian GOST standards with the same document types\n\nRussian and other CIS mills supplying pipes and fittings work to GOST 31458-2015 on acceptance inspection documents, in force since 1 August 2016 in place of GOST 31458-2012. It uses the same designations. A type 3.1 document is signed by the manufacturer's authorised representative who is not involved in production, and a type 3.2 document is countersigned by a representative of state supervision or an inspection body. For metal products in general, types 2.1 to 3.2 are listed in Annex B of GOST 7566-2018.\n\nGOST 31458-2015 applies only to steel and cast-iron pipes and their fittings, not to plate, sections or forgings. That is why the contract names one standard under which the mill documents acceptance: EN 10204, GOST 7566-2018 or, for pipes, GOST 31458-2015.\n\n## What a mill test certificate shows\n\nUnder GOST 7566-2018 a quality document states the manufacturer, the customer, the order number, the date of issue, the wagon or vehicle number, the standard applied, the product name and dimensions, and the steel grade or strength class. Types 3.1 and 3.2 add the heat number and the chemical composition from the ladle sample or the finished product. For steel pipes, Annex A of GOST 31458-2015 also requires the pipe size, steel grade, lot or heat number, and the number and results of tests.\n\nWhich mechanical properties, impact values and other tests appear on the certificate depends on the product standard and the order. A mill is not obliged to run a test that neither the contract nor the standard asks for.\n\n## How to verify a 3.1 test certificate from a supplier\n\nCompare the heat number on the certificate with the marking on the steel, then check grade, dimensions and quantity against the invoice and the specification. The signature should come from the mill's inspection department. A common mistake is to accept a 3.1 certificate written by a trading company on its own letterhead. Under section 6 of EN 10204 an intermediary passes on the manufacturer's original document or a copy without any change, and the original must be available on request.\n\n[[fig:2]]\n\nEN 10204 allows documents to be kept and sent on paper or electronically. GOST 31458-2015 says the original is issued on paper unless agreed otherwise, while the manufacturer may send copies electronically, scans included. A doubtful copy is confirmed with the mill directly.\n\nWe recommend putting the document type and the list of tests into your [request for quotation](/rfq) before you choose a supplier, because after shipment a 2.2 cannot be turned into a 3.1 and the lot can no longer be tested. The supplier's registration and deal history on YMY are shown in the [counterparty check](/check), and pipe offers with delivery are collected in the [steel pipe catalog](/catalog?q=steel+pipes). The full paper set for an export lot is covered in the article on [steel export documentation](/blog/metals-export-documents).",
+  "faq": [
+    {
+      "q": "What is the difference between a 3.1 and a 2.2 certificate?",
+      "a": "A 2.2 document gives results of non-specific inspection of products from the same process and is confirmed by the manufacturer. A 3.1 certificate gives test results for the delivered lot and is validated by the manufacturer's inspection representative, independent of production."
+    },
+    {
+      "q": "Who signs an EN 10204 3.2 certificate?",
+      "a": "The manufacturer's authorised inspection representative together with the purchaser's representative or an inspector designated under official regulations. Under GOST 31458-2015 the second signature comes from state supervision or an inspection body."
+    },
+    {
+      "q": "Can a trader issue a 3.1 mill test certificate in its own name?",
+      "a": "No. Under EN 10204 an intermediary passes on the manufacturer's original document or a copy without changes."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EN 10204:2004 Metallic products. Types of inspection documents",
+      "url": "https://cdn.standards.iteh.ai/samples/19701/f39868a078a147a8bb694c9a69f4fa03/SIST-EN-10204-2004-EN-.pdf"
+    },
+    {
+      "title": "GOST 31458-2015 Steel and cast-iron pipes and fittings. Acceptance inspection documents",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/0/gost_31458-2015_ISO_10474_2013_mezhgosudarstvennyy_standart.html"
+    },
+    {
+      "title": "GOST 7566-2018 Metal products. Acceptance, marking, packing, transportation and storage",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/1/gost_7566-2018_mezhgosudarstvennyy_standart.html"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Document types under EN 10204:2004",
+      "columns": ["Type", "Inspection", "Test results", "Validated by"],
+      "rows": [
+        { "label": "2.1", "values": ["Non-specific", "No", "Manufacturer"] },
+        { "label": "2.2", "values": ["Non-specific", "Yes", "Manufacturer"] },
+        { "label": "3.1", "values": ["Specific", "Yes, for the lot", "Manufacturer's inspector"] },
+        { "label": "3.2", "values": ["Specific", "Yes, for the lot", "Inspector plus purchaser's or official inspector"] }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Checking a 3.1 certificate",
+      "steps": [
+        { "title": "Type", "text": "Contract names 3.1 and the list of tests" },
+        { "title": "Heat", "text": "Number matches the marking on the steel" },
+        { "title": "Data", "text": "Grade, size, quantity as in the invoice" },
+        { "title": "Signature", "text": "Mill inspection department" },
+        { "title": "Copy", "text": "Original available from the mill" }
+      ]
+    }
+  ]
+}

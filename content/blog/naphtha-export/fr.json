@@ -1,0 +1,130 @@
+{
+  "title": "Export de naphta : spécifications, prix et expédition",
+  "description": "Export de naphta (essence de distillation directe) : limites open spec, formules de prix Platts et Argus, FOB et CFR, ports, taille des cargaisons et documents.",
+  "keywords": [
+    "export de naphta",
+    "naphta",
+    "essence de distillation directe",
+    "naphta pétrochimique",
+    "prix du naphta FOB",
+    "naphta open spec",
+    "fournisseur de naphta"
+  ],
+  "body": "Le naphta, aussi appelé essence de distillation directe (straight-run), est la fraction légère issue de la distillation atmosphérique du pétrole brut et du condensat de gaz. Presque toutes les raffineries russes en produisent et le marché intérieur n’absorbe pas tout le volume : l’export de naphta est donc une activité régulière pour les raffineurs et les négociants. Les principaux acheteurs sont les vapocraqueurs et les unités de reformage d’Asie, de Turquie et du Moyen-Orient. Voici la qualité exigée, la formation du prix et la logistique d’une cargaison.\n\n## Qu’est-ce que le naphta et en quoi diffère-t-il de l’essence\n\nL’essence de distillation directe distille environ entre 30–35 °C et 160–180 °C et se compose surtout de paraffines et de naphtènes, avec peu d’aromatiques. Son indice d’octane est faible, généralement 50–70 RON : elle n’est pas utilisée comme carburant, le naphta est une matière première. Ses principaux débouchés :\n\n- **vapocraquage** : production d’éthylène et de propylène, où l’on recherche une forte teneur en paraffines ;\n- **reformage catalytique** : reformat à haut indice d’octane et aromatiques (benzène, toluène, xylènes), qui exige un naphta lourd riche en naphtènes et aromatiques (N+A) ;\n- **mélange et solvants** : après isomérisation ou hydrotraitement.\n\nDans les documents russes, le produit figure comme essence de distillation directe, naphta ou essence de gaz stable (BGS, s’il provient de condensat). Il n’existe pas de norme GOST unique : chaque raffinerie vend selon sa propre spécification technique, la qualité est donc fixée dans le contrat. Pour le carburant automobile, lisez notre guide sur [l’essence AI-92 et AI-95 en gros](/blog/gasoline-ai-92-95-wholesale).\n\n[[fig:1]]\n\n## Paramètres de qualité dans le contrat d’export\n\nLe commerce international s’appuie sur l’open spec, une spécification standard de naphta pour vapocraqueur à laquelle se réfèrent les cotations Platts et Argus. Limites habituelles :\n\n| Paramètre | Exigence typique | Méthode |\n|---|---|---|\n| Masse volumique à 15 °C | 0,65–0,74 kg/l | ASTM D4052 |\n| Paraffines | min. 65 % vol. | PIONA, ASTM D5134 |\n| Oléfines | max. 1 % vol. | PIONA |\n| Soufre | en général max. 0,05 % (500 ppm) | ASTM D5453 |\n| Distillation | point final max. 180–204 °C | ASTM D86 |\n| Chlorures organiques, métaux | traces seulement | ASTM D4929 et autres |\n\nPour un acheteur pétrochimique, les points critiques sont les chlorures, le mercure, l’arsenic, le plomb et les composés oxygénés (méthanol, MTBE) : même à l’état de traces, ils empoisonnent les catalyseurs, et la cargaison peut être refusée ou revendue avec une forte décote. Le contrat liste donc tous les paramètres, les méthodes ASTM ou ISO et le laboratoire dont le résultat fait foi.\n\n[[fig:2]]\n\n> Ne mélangez jamais du naphta de raffineries différentes dans une même cargaison sans analyse : la teneur en paraffines baisse, et un seul wagon-citerne contaminé peut gâcher tout le pétrolier.\n\n## Export de naphta : Incoterms, ports et taille de cargaison\n\nL’essence de distillation directe russe s’exporte surtout par mer. Les cargaisons sont constituées dans les terminaux de la Baltique (Oust-Louga, Saint-Pétersbourg) et de la mer Noire (Touapsé, Taman), qui reçoivent le produit en wagons-citernes. Le naphta étant léger, un wagon ne contient qu’environ 50–55 t ; un pétrolier MR (environ 30 000–35 000 t de naphta) demande donc plusieurs trains complets.\n\nLes vendeurs russes vendent le plus souvent **FOB** port de chargement, le fret et l’assurance restant à l’acheteur. Si le vendeur affrète le navire, on retient **CFR** ou **CIF**. La quantité est convenue avec une tolérance, généralement ±5–10 % au choix de la partie qui affrète.\n\n## Comment se forme le prix à l’export\n\nLe naphta se vend presque toujours sur formule : moyenne de la cotation Platts ou Argus sur une période de prix, plus ou moins un différentiel. Les références sont Naphtha CIF NWE (Europe du Nord-Ouest), FOB Med (Méditerranée) et CFR Japan (MOPJ) pour l’Asie. La période peut être le mois du connaissement ou quelques jours autour de sa date. Le différentiel reflète la qualité (paraffines, masse volumique), le fret jusqu’à la base de cotation, la taille de la cargaison et les conditions de paiement. Voir [Platts et Argus pour les produits pétroliers](/blog/platts-argus-price-benchmarks).\n\nLes droits d’exportation et restrictions temporaires russes évoluent. Le naphta relève de la sous-position SH 2710 12 (huiles légères) ; le code exact dépend de l’usage final, vérifiez-le avec les règles en vigueur auprès de votre commissionnaire en douane.\n\n## Documents et contrôles\n\nPour chaque cargaison à l’export, il faut :\n\n1. Un contrat avec spécification, tolérance de quantité, staries et surestaries.\n2. Le certificat de qualité de la raffinerie et les lettres de voiture ferroviaires jusqu’au terminal.\n3. La déclaration d’export et le certificat d’origine.\n4. Les certificats de quantité et de qualité d’un inspecteur indépendant et le connaissement.\n5. La fiche de données de sécurité (FDS) : le naphta est une marchandise dangereuse de classe 3, point d’éclair inférieur à −20 °C.\n\nAvant de conclure, vérifiez la contrepartie, sa banque et l’admissibilité de la livraison vers le pays de destination. La liste complète figure dans [les documents d’export des produits pétroliers](/blog/oil-products-export-documents).\n\n[[fig:3]]\n\n## Vendre ou acheter du naphta sur le portail\n\nLe [catalogue naphta](/catalog?q=naphta) réunit les offres de raffineries et de négociants avec base de livraison et spécification. L’acheteur peut publier un [appel d’offres](/rfq) pour une cargaison aux paramètres voulus, et les vendeurs proposent un différentiel par rapport à la cotation. Le règlement passe par une transaction sous séquestre ou une lettre de crédit : le vendeur n’est payé qu’après confirmation du chargement et de la qualité.",
+  "faq": [
+    {
+      "q": "Quelle différence entre naphta et essence ?",
+      "a": "Le naphta est une fraction de distillation directe d’indice d’octane d’environ 50–70, utilisée comme charge de vapocraqueurs et de reformeurs. L’essence commerciale est un carburant mélangé, additivé et conforme à une norme."
+    },
+    {
+      "q": "Quelle est la taille d’une cargaison de naphta à l’export ?",
+      "a": "Par mer, généralement des cargaisons MR d’environ 30 000–35 000 t ou LR1 d’environ 55 000–60 000 t. Les petits volumes partent en wagons-citernes d’environ 50–55 t chacun."
+    },
+    {
+      "q": "Quelle cotation sert à fixer le prix du naphta ?",
+      "a": "Le plus souvent Platts ou Argus Naphtha CIF NWE, FOB Med ou CFR Japan (MOPJ), en moyenne sur une période de prix, plus ou moins un différentiel."
+    },
+    {
+      "q": "Que signifie naphta open spec ?",
+      "a": "C’est la spécification standard pour vapocraqueur : au moins 65 % de paraffines, masse volumique 0,65–0,74 kg/l, oléfines jusqu’à 1 %, peu de soufre et pas d’oxygénés."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Types de naphta et usages",
+      "columns": [
+        "",
+        "Léger",
+        "Lourd",
+        "Pleine coupe"
+      ],
+      "rows": [
+        {
+          "label": "Intervalle de distillation",
+          "values": [
+            "PI–90 °C",
+            "90–180 °C",
+            "PI–180 °C"
+          ]
+        },
+        {
+          "label": "Hydrocarbures",
+          "values": [
+            "C5–C6",
+            "C7–C10",
+            "C5–C10"
+          ]
+        },
+        {
+          "label": "Usage principal",
+          "values": [
+            "Vapocraquage, isomérisation",
+            "Reformage, aromatiques",
+            "Vapocraquage, export"
+          ]
+        },
+        {
+          "label": "Paramètre clé",
+          "values": [
+            "Paraffines",
+            "Naphtènes + aromatiques",
+            "Paraffines, densité"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Naphta open spec typique",
+      "items": [
+        {
+          "value": "0,65–0,74",
+          "label": "Masse vol. à 15 °C, kg/l"
+        },
+        {
+          "value": "≥ 65 %",
+          "label": "Paraffines, vol."
+        },
+        {
+          "value": "≤ 1 %",
+          "label": "Oléfines, vol."
+        },
+        {
+          "value": "≤ 500 ppm",
+          "label": "Soufre"
+        },
+        {
+          "value": "30–180 °C",
+          "label": "Intervalle de distillation"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Expédition d’une cargaison de naphta",
+      "steps": [
+        {
+          "title": "Contrat",
+          "text": "Spécification, FOB ou CFR, formule de prix"
+        },
+        {
+          "title": "Chargement rail",
+          "text": "Wagons de 50–55 t de la raffinerie au terminal"
+        },
+        {
+          "title": "Terminal",
+          "text": "Constitution de la cargaison, analyse du bac"
+        },
+        {
+          "title": "Inspection",
+          "text": "Échantillons, quantité et qualité, connaissement"
+        },
+        {
+          "title": "Paiement",
+          "text": "Lettre de crédit ou séquestre"
+        }
+      ]
+    }
+  ]
+}

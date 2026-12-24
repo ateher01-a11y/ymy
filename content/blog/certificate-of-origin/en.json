@@ -1,0 +1,115 @@
+{
+  "title": "CT-1 and Form A origin certificates in trade with the EAEU",
+  "metaTitle": "Certificate of origin for EAEU trade: CT-1, Form A, thresholds",
+  "description": "Which origin document a trade with Russia and the Eurasian Economic Union needs: the CIS form CT-1, Form A for preferential imports, validity, value thresholds and contract terms.",
+  "keywords": [
+    "certificate of origin",
+    "CT-1 certificate",
+    "Form A certificate EAEU",
+    "preferential origin",
+    "non-preferential origin"
+  ],
+  "body": "A certificate of origin states the country where goods were produced, and the right form depends on what the importer wants from it. According to the ICC World Chambers Federation, chambers of commerce around the world issue millions of them every year. In trade with Russia and the Eurasian Economic Union (EAEU) two preferential forms also matter. CT-1 serves the CIS free trade regime under the Agreement on the Rules of Determining the Country of Origin of Goods of 20 November 2009. Form A covers goods from developing and least developed countries that claim a tariff preference under the Rules approved by EEC Council Decision No. 60 of 14 June 2018.\n\n## Non-preferential certificates from chambers of commerce\n\nMost such certificates carry no duty preference at all. The ICC describes them as documents that businesses, banks and customs officials use to authenticate the origin of exported goods, and chambers of commerce issue them. The ICC World Chambers Federation publishes Certificates of Origin Guidelines with a common set of procedures for issuing and verifying non-preferential certificates, and in 2012 it set up an accreditation chain for chambers that follow them. When a letter of credit or a contract asks for the document without naming a form, the parties should agree in writing which issuer and form the buyer's bank and customs will accept.\n\n## Form CT-1 and the CIS free trade regime\n\nClause 5.1 of the CIS Rules of 2009 grants free trade treatment when five conditions are met. The goods are shipped from one party to another under a contract between residents of those two parties (a). Title to the goods belongs to a resident of a party (b). If a private individual moves them, that person is a resident too (c). The goods stay within the parties' territories or cross third countries under documented customs control, unchanged apart from storage or transshipment (d). Finally, an origin document under clause 6.1 or 6.2 is presented (e). If any of them fails, the issuer gives a general-form certificate without the CT-1 mark and the preference is lost. The customs of the importing country receive the original CT-1 or a declaration of origin (clause 6.1).\n\nA declaration of origin is an entry by the seller, manufacturer or shipper on the invoice or another commercial document. It replaces the certificate if the value of one consignment does not exceed the equivalent of USD 5,000 (clause 6.2). Above that, a CT-1 is required.\n\n[[fig:1]]\n\n## Who issues CT-1 and how long it is valid\n\nThe CT-1 is issued by the authorised body of the exporting country (clause 6.3). The applicant is the exporter, the shipper or an agent with a power of attorney. One CT-1 covers one consignment, and for the free trade regime it can be used for 12 months from the date of issue (clause 6.4).\n\nBox 9 carries the origin criterion, which is one of three letters: \"П\" for goods wholly produced in the country, \"Д\" with the first four digits of the HS heading for goods that underwent sufficient processing, and \"К\" for cumulation. Minerals extracted from the country's subsoil count as wholly produced (clause 2.2). So crude oil and coal mined in the country qualify as \"П\", while for refined products the sufficient processing conditions are checked against the product's code in the [HS code reference](/hs).\n\n## Form A certificate of origin for imports into the EAEU\n\nForm A matters to an exporter from a developing or least developed country that is a beneficiary of the Union's unified system of tariff preferences. Clause 65 of Decision No. 60 sets the conditions. The preference is granted if the goods are on the list of preferential goods, their origin is confirmed, the direct consignment rule is met and the beneficiary country meets the requirements of administrative cooperation.\n\nForm A is valid for 12 months from the date of issue (clause 29). For a consignment with a customs value up to the equivalent of EUR 5,000, a declaration of origin by the manufacturer, seller or shipper in English or French is enough (clauses 32–34). Customs accept the original, a copy or an electronic certificate (clause 39), and if a copy appears not to match the original, they act under clause 40.\n\n[[fig:2]]\n\n## Typical errors with certificates of origin\n\nThe usual importer's mistake is to calculate the deal on the preferential duty and leave out of the contract the seller's obligation to deliver the CT-1 or Form A. We recommend writing into the contract the type of origin document, the date it is handed over and who bears the duty if customs refuse the preference. Without the document there is no preference, and the importer pays the full rate.\n\nThe second mistake is about consignments. A certificate is issued for one consignment, and it cannot be carried over to the next shipment of the same goods.\n\n## Where the origin document fits in the deal\n\nThe CT-1 or Form A travels with the invoice and transport documents and is presented before customs release. The full set of papers for a shipment is listed in the [trade documents checklist](/blog/trade-documents-checklist), delivery terms are in the [Incoterms reference](/incoterms), and supplier offers with delivery to your city are in the [catalog](/catalog?q=wholesale+import).",
+  "faq": [
+    {
+      "q": "How long is a CT-1 certificate valid?",
+      "a": "For the CIS free trade regime it can be used for 12 months from the date of issue, and it covers one consignment (clause 6.4 of the 2009 CIS Rules)."
+    },
+    {
+      "q": "When is a CT-1 not needed?",
+      "a": "If the value of one consignment does not exceed the equivalent of USD 5,000, a declaration of origin is submitted instead (clause 6.2 of the Rules)."
+    },
+    {
+      "q": "Who issues Form A?",
+      "a": "The authorised body of the developing or least developed country where the goods originate. It is presented to EAEU customs to claim the tariff preference."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Agreement on the Rules of Determining the Country of Origin of Goods in the CIS, 20.11.2009 (EEC website, in Russian)",
+      "url": "https://eec.eaeunion.org/upload/medialibrary/1da/6m4j7wqcm154arqz4xoob5tletkazi6d/Pravila-SNG.pdf"
+    },
+    {
+      "title": "Rules of origin for goods from developing and least developed countries (EEC Council Decision No. 60 of 14.06.2018, as amended by No. 49 of 14.05.2024, in Russian)",
+      "url": "https://eec.eaeunion.org/upload/medialibrary/dc8/kz4432n8enb7uyp83hshzcagsi3wm1gj/Pravila-proiskhozhdeniya-dlya-razvivayushchikhsya-i-naimenee-razvitykh-stran_GSP_obnovlen.pdf"
+    },
+    {
+      "title": "ICC World Chambers Federation: Certificates of Origin Guidelines (non-preferential COs, accreditation chain)",
+      "url": "https://iccwbo.org/business-solutions/certificates-of-origin/certificates-of-origin-guidelines/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "CT-1 and Form A",
+      "columns": [
+        "Parameter",
+        "CT-1",
+        "Form A"
+      ],
+      "rows": [
+        {
+          "label": "Regime",
+          "values": [
+            "CIS free trade",
+            "EAEU preferences"
+          ]
+        },
+        {
+          "label": "Issued by",
+          "values": [
+            "Body of the CIS exporting country",
+            "Body of the beneficiary country"
+          ]
+        },
+        {
+          "label": "Validity",
+          "values": [
+            "12 months",
+            "12 months"
+          ]
+        },
+        {
+          "label": "No certificate needed",
+          "values": [
+            "Up to USD 5,000",
+            "Up to EUR 5,000"
+          ]
+        },
+        {
+          "label": "Legal basis",
+          "values": [
+            "CIS Rules 2009",
+            "EEC Council Decision No. 60"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "CT-1 for an export consignment",
+      "steps": [
+        {
+          "title": "Contract",
+          "text": "Supply between residents of Agreement parties"
+        },
+        {
+          "title": "Criterion",
+          "text": "П, Д with the HS heading, or К"
+        },
+        {
+          "title": "Application",
+          "text": "Exporter or agent at the chamber of commerce"
+        },
+        {
+          "title": "Issue",
+          "text": "One certificate per consignment"
+        },
+        {
+          "title": "Import",
+          "text": "Original or details to customs of the importing country"
+        }
+      ]
+    }
+  ]
+}

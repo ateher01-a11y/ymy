@@ -1,0 +1,109 @@
+{
+  "title": "Demurrage vs detention for containers and how vessel demurrage differs",
+  "metaTitle": "Demurrage vs detention: free time on import and export boxes",
+  "description": "When container demurrage and detention start and stop on imports and exports, how storage differs from both, and how the Russian Merchant Shipping Code treats vessel demurrage.",
+  "keywords": [
+    "demurrage vs detention",
+    "container demurrage on import",
+    "container detention charges",
+    "container free time",
+    "vessel demurrage laytime"
+  ],
+  "body": "Demurrage vs detention comes down to where the carrier's container stands after its free time runs out. The first is charged for a loaded box still inside the port terminal, while detention applies to the line's container outside the terminal gate, at the consignee's or the shipper's premises. In tanker and bulk chartering the word means something else. Under Article 132 of the Russian Merchant Shipping Code (KTM) it is the payment for a vessel kept beyond laytime.\n\n## Container demurrage and detention on imports\n\nOn an import shipment demurrage starts when the vessel arrives or the box is discharged, and it stops when the box leaves the terminal for delivery. Detention starts at the moment the loaded unit is taken out of the terminal and keeps running during the haul and the unloading at the consignee. Detention ends when the empty is returned to the line's depot.\n\nThe practical consequence for an importer is easy to trace: a late customs release adds demurrage days at the terminal, while slow unloading at your own warehouse adds detention days. If the import declaration is filed only after the vessel arrives, the free days go on clearance. We would send the invoice, packing list and bill of lading data to the broker before the ship leaves the port of loading, so that the declaration can be prepared while the cargo is still at sea.\n\n## Demurrage and detention on export containers\n\nExports run the other way round. Detention runs from the moment the shipper picks up the empty from the depot until the loaded box reaches the terminal. Demurrage then runs from the arrival of the loaded box at the terminal until it is loaded on board or the vessel sails, so on exports the time between gate-in and loading is the part to plan with the forwarder.\n\n[[fig:1]]\n\n## Terminal storage and free time\n\nStorage is paid for the space the unit occupies at a terminal, warehouse or container yard, counted from arrival to removal, on imports and on exports alike. Free time depends on the port, the line, the container type and the kind of storage. Some warehouses give none at all. Ask for the free days of each charge in writing before the booking is confirmed.\n\nOur recommendation is to write the two allowances separately into the booking or the forwarding contract before shipment and to check the last free day with the line on the day the vessel arrives. Ocean rates and local charges for a lane can be compared on the [sea freight page](/freight).\n\n## Laytime and ship demurrage under the Russian Merchant Shipping Code\n\nCharter delays use other rules. Under Article 130 of the KTM, laytime is set by agreement of the parties or, failing that, by the custom of the port. It is counted in working days, hours and minutes from the day after notice of readiness is given. Time on demurrage under Article 131 is counted in calendar days from the end of laytime, including Sundays, public holidays and breaks caused by weather. Article 132 names the payment for that time: the charter party fixes its amount, otherwise port rates apply, and where there are none, the expenses of maintaining the ship and crew.\n\nOn delivery the consignee pays for delay at the port of discharge, and for delay at the port of loading if the bill of lading provides for it (Article 160). Until payment the carrier may hold the cargo. How laytime and the demurrage rate are written into a tanker charter party is covered in the article on [product tanker freight](/blog/tanker-freight-product-tankers).\n\n## Common mistakes with line charges and charter rates\n\nThe most frequent mistake is confusing a container line's charge with the charter payment under Article 132 and copying a charter rate into the sales contract. Container charges come from the line's local tariff, the charter rate comes from the charter party, and the two are counted by different rules. A second mistake is reading one combined free-time figure as if it were two separate allowances for the terminal and for the time outside the gate. How free days and local charges fit into a freight quote is explained in the article on [sea freight rates](/blog/sea-freight-rates), and containers for sale or lease are listed in the [catalog](/catalog?q=shipping+containers).\n\n[[fig:2]]",
+  "faq": [
+    {
+      "q": "How many free days do you get on a container?",
+      "a": "It depends on the port, the line, the container type and the kind of storage, and some warehouses give no free time at all. Ask the line or the forwarder for the free days of each charge in writing before booking."
+    },
+    {
+      "q": "When does detention start on an import container?",
+      "a": "When the loaded container leaves the terminal. Detention ends when the empty container is returned to the line's depot."
+    },
+    {
+      "q": "How does vessel demurrage differ from container demurrage?",
+      "a": "Vessel demurrage under Article 132 of the Russian Merchant Shipping Code is paid for a ship kept beyond laytime under a charter. Container demurrage is charged by the line under its tariff for a box held at the terminal."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DHL Global Forwarding: demurrage, detention and storage charges",
+      "url": "https://www.dhl.com/ua-uk/home/global-forwarding/freight-forwarding-education-center/demurrage-detention-and-storage-charges.html"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 130. Laytime",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-130/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 131. Time on demurrage",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-131/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 132. Demurrage payment",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-132/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 160. Payments on delivery of cargo",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-6/statia-160/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Container demurrage, detention and storage",
+      "columns": [
+        "Charge",
+        "Where the box is",
+        "Import",
+        "Export"
+      ],
+      "rows": [
+        {
+          "label": "Demurrage",
+          "values": [
+            "At the port terminal",
+            "From discharge to gate-out",
+            "From gate-in to loading"
+          ]
+        },
+        {
+          "label": "Detention",
+          "values": [
+            "Outside the terminal",
+            "From gate-out to empty return",
+            "From empty pick-up to gate-in"
+          ]
+        },
+        {
+          "label": "Storage",
+          "values": [
+            "At terminal or warehouse",
+            "From arrival to removal",
+            "From arrival to removal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Vessel delay under the Russian Merchant Shipping Code",
+      "items": [
+        {
+          "value": "Working days",
+          "label": "Laytime, Art. 130"
+        },
+        {
+          "value": "Calendar",
+          "label": "Time on demurrage, Art. 131"
+        },
+        {
+          "value": "Demurrage",
+          "label": "Payment for that time, Art. 132"
+        },
+        {
+          "value": "Lien",
+          "label": "Cargo held until paid, Art. 160"
+        }
+      ]
+    }
+  ]
+}

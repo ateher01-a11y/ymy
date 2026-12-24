@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 64.0,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "The only blocking finding (ГОСТ Р 52368 not in sources) was removed from the text; everything else was confirmed by the control agent on 2026-12-23. Advego water 64.1% (limit 65%, target 60%). 2026-12-23: /check sentence reworded per platform-facts (profile and payment discipline on YMY, links to ЕГРЮЛ, КАД, ФССП where courts and debts are checked); water 64.0."
+    }
+  }
+}

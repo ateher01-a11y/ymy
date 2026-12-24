@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 56.6,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean, advego ok. Confirmed in sources: GOST R 57837-2017 (01.05.2018, Amendment No. 1, types Б/Ш/К/С/ДБ/ДК, 20Б1 row 100/5,5/8,0/21,30 kg/184,40 cm3, order conditions incl. impact test not done unless ordered, length types, strength classes per GOST 27772/19281/535) and GOST 8240-97 (01.01.2002, 50–400 mm, 5 series, flange slope 4–10%, 7,85 g/cm3, masses 10У/16У/20У/30У, 20У vs 20П Wx 152/153 and Iy 113/134, length 2–12 m, 5% non-measured, +40 mm). m/t arithmetic correct. Minor, no block: 'проект обычно требует ударную вязкость при отрицательной температуре' is a general statement without source; 'сжатие с изгибом' omitted from the type-use note."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

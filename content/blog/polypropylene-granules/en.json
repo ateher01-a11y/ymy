@@ -1,0 +1,107 @@
+{
+  "title": "Polypropylene Grades Under GOST 26996-86 and Melt Flow Rate",
+  "metaTitle": "Polypropylene pellets: Russian grade codes and MFR windows",
+  "description": "How to read Russian polypropylene grade codes, which MFR window each grade has at 230 °C and 2.16 kg, and which grades the standard assigns to extrusion, yarn and moulding.",
+  "keywords": [
+    "polypropylene pellets",
+    "polypropylene melt flow index",
+    "GOST 26996-86 polypropylene",
+    "polypropylene homopolymer vs copolymer",
+    "polypropylene grade 21030"
+  ],
+  "body": "Polypropylene pellets made in Russia carry grade codes under GOST 26996-86 that tie directly to the melt flow rate (MFR): the last three digits equal ten times the MFR, and the first two give the production process and the type of material. One code therefore tells you whether the resin is a homopolymer or a copolymer with ethylene and which process it is meant for, profile extrusion, yarn or injection moulding.\n\n## How a polypropylene pellet grade code is built\n\nThe designation consists of the word \"polypropylene\" or \"copolymer\" and five digits. A first digit of 2 means polymerisation on complex organometallic catalysts at low pressure, and 0 means medium pressure. The second digit is the material: 1 for polypropylene, 2 for a propylene-ethylene copolymer. The stabilisation recipe number follows after a hyphen, then the quality class and the standard, for example \"Polypropylene 21020-02, class 1, GOST 26996-86\".\n\nColoured material also carries the colour and the colouring recipe: \"Polypropylene 21030-06, red, rec. 105, class 1\". The standard lists eleven low-pressure polypropylene grades (21003 to 21230), three copolymer grades (22007, 22015, 22030) and four medium-pressure grades (01003 to 01020).\n\nThe 1986 edition applies with amendments of 1988 and 1990. A draft standard to replace GOST 26996-86 was open for public comment until 27 July 2026, so check the edition named in the quality certificate with every new delivery.\n\n## Polypropylene melt flow index under GOST 26996-86\n\nPolypropylene MFR is measured at 230 °C under a 2.16 kg weight on an extrusion plastometer with a 2.095 mm die, after the sample has been held in the barrel for 4.5 minutes. A Russian figure can be set against a foreign data sheet only when the sheet names the same temperature and load, so ask for the test condition if it is missing. Polyethylene is tested at 190 °C, which is why polypropylene and polyethylene MFR values are never compared, even when the digits in the code match.\n\nEach grade has its own MFR window. For homopolymer 21003 it is 0.20–0.50 g/10 min, for 21020 1.6–2.4, for 21030 2.5–4.0, for 21060 4.1–8.0, for 21180 16–20 and for 21230 21–25 g/10 min. The copolymers run from 0.40 to 1.00 for 22007, 1.1 to 2.0 for 22015 and 2.1 to 4.0 g/10 min for 22030.\n\n[[fig:1]]\n\n## Choosing polypropylene pellets by process\n\nAnnex 2 of the standard links MFR to the process. Viscous low-MFR grades go to extrusion: 21003 for profiles and mouldings, 21007 for profiles and technical parts. Grades 21020 and 21030 are recommended for monofilament and film yarn, and 21020 for film as well. The most fluid grades, 21180 and 21230, are meant for fibre and nonwovens. For injection moulding of complex parts and disposable medical syringes the standard recommends 21060.\n\nCopolymers are chosen when the part needs higher impact strength. The standard recommends 22007 and 22015 for technical parts, cables and wires, 22015 also for containers, and 22030 for moulding. For food contact Annex 1 allows grades 01003, 01005, 01010, 01020, 21020, 21030, 21060 and 22030, and only with specified stabilisation and colouring recipes.\n\nA typical mistake is to look for a substitute by the last three digits and take 21030 instead of 22030. Their MFR is close, but 22030 is a copolymer recommended for high-impact moulding, while 21030 is a homopolymer for yarn, technical and household goods.\n\n## Quality class and MFR spread within a lot\n\nThe class sets how uniform the MFR is inside a lot. For 21020 the spread is no more than ±8% in premium class, ±15% in first and ±20% in second. Grade 21230 also has limits on the atactic fraction (no more than 1.0%, 2% and 3% by class) and the isotactic fraction (at least 96%). The standard does not recommend second class for electrical parts.\n\nWrite the grade, stabilisation recipe and class into the specification in full. The recipe from Table 5 sets resistance to heat and light ageing, and without its number the same grade may arrive with different stabilisation.\n\n[[fig:2]]\n\n## Lot, quality certificate and storage\n\nA lot is pelletised polymer of one grade and class, weighing at least 3 t, with one quality certificate. The certificate gives the producer, designation, lot number, production date, net weight and test results or a statement of conformity. The guarantee is 3 years from production. The pellets are combustible, and the standard gives an ignition temperature of 325–343 °C.\n\nOffers from plants and traders are in the [polypropylene catalog](/catalog?q=polypropylene), and delivery to your warehouse is worked out in the [delivered price calculator](/tools). The polyethylene code system is explained in the article on [HDPE and LDPE grades](/blog/polyethylene-granules), and a regular volume can go out as a [tender with your specification](/rfq).",
+  "faq": [
+    {
+      "q": "What does polypropylene grade 21030 mean?",
+      "a": "Under GOST 26996-86, 2 stands for low-pressure polymerisation, 1 for a propylene homopolymer and 030 for ten times the MFR. Its MFR window is 2.5–4.0 g/10 min."
+    },
+    {
+      "q": "At what conditions is polypropylene melt flow index measured?",
+      "a": "GOST 26996-86 uses 230 °C and a 2.16 kg weight. Polyethylene is tested at 190 °C, so the two are not compared directly, and a foreign data sheet is compared only when it states the same condition."
+    },
+    {
+      "q": "What is the minimum lot of polypropylene under GOST?",
+      "a": "A lot under GOST 26996-86 is at least 3 t of one grade and class with one quality certificate. This is an acceptance rule, not a supplier's minimum order."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 26996-86 Polypropylene and propylene copolymers. Specifications",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/6/gost_26996-86_polipropilen_i_sopolimery_propilena.html"
+    },
+    {
+      "title": "Draft GOST 26996 to replace GOST 26996-86: public comment (NormaCS)",
+      "url": "https://www.normacs.info/discussions/9951"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "MFR and use of grades under GOST 26996-86",
+      "columns": [
+        "Grade",
+        "MFR, g/10 min",
+        "Use"
+      ],
+      "rows": [
+        {
+          "label": "21003",
+          "values": [
+            "0.20–0.50",
+            "Profiles and mouldings"
+          ]
+        },
+        {
+          "label": "21020",
+          "values": [
+            "1.6–2.4",
+            "Monofilament, film yarn, film"
+          ]
+        },
+        {
+          "label": "21060",
+          "values": [
+            "4.1–8.0",
+            "Complex injection moulding"
+          ]
+        },
+        {
+          "label": "21180",
+          "values": [
+            "16–20",
+            "Fibre, nonwovens"
+          ]
+        },
+        {
+          "label": "22030",
+          "values": [
+            "2.1–4.0",
+            "High-impact moulding"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Conditions under GOST 26996-86",
+      "items": [
+        {
+          "value": "230 °C",
+          "label": "MFR test temperature"
+        },
+        {
+          "value": "2.16 kg",
+          "label": "Plastometer weight"
+        },
+        {
+          "value": "from 3 t",
+          "label": "Lot of one grade and class"
+        },
+        {
+          "value": "3 years",
+          "label": "Shelf-life guarantee"
+        }
+      ]
+    }
+  ]
+}

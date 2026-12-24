@@ -1,0 +1,36 @@
+{
+  "title": "GTİP kodu nasıl bulunur: adım adım HS kodu belirleme yöntemi",
+  "description": "GTİP kodu nasıl bulunur: HS kodunun yapısı, 6 Genel Yorum Kuralı, kodu nereden doğrulayacağınız ve Bağlayıcı Tarife Bilgisi (BTB) ile riski nasıl azaltacağınız.",
+  "keywords": ["GTİP kodu nasıl bulunur", "GTİP sorgulama", "HS kodu bulma", "gümrük tarife pozisyonu", "Genel Yorum Kuralları", "Bağlayıcı Tarife Bilgisi", "TN VED kodu"],
+  "body": "GTİP kodu nasıl bulunur, tedarikçi yalnızca ürün adı yazan bir fatura gönderdiğinde? Kod; gümrük vergisini, ithalat KDV'sini, sertifika veya izin gerekip gerekmediğini belirler. Bu yüzden sınırda değil, sözleşme imzalanmadan önce seçilir. Aşağıda gümrük müşavirlerinin kullandığı sınıflandırma yöntemini ve beyannamenin serbest dolaşımdan sonra düzeltilmesine yol açan tipik hataları bulacaksınız.\n\n## HS kodu nasıl oluşur\n\nDünya Gümrük Örgütü'nün Armonize Sistemi (HS) 200'den fazla ülkede kullanılır. İlk 6 hane neredeyse her yerde aynıdır, sonraki haneler ulusal ayrıntıdır:\n\n- **2 hane — fasıl** (ör. 84, makineler ve mekanik cihazlar);\n- **4 hane — pozisyon** (8413, sıvılar için pompalar);\n- **6 hane — HS alt pozisyonu** (8413 70, diğer santrifüj pompalar);\n- **8–12 hane — ulusal tarife satırı**: Türkiye'de 12 haneli GTİP, AB'de 8 haneli KN ve 10 haneli TARIC, Avrasya Ekonomik Birliği'nde (AEB: Rusya, Kazakistan, Belarus vb.) 10 haneli TN VED.\n\nDolayısıyla Çinli bir tedarikçinin verdiği 6 haneli kod iyi bir ipucudur ama nihai cevap değildir: kalan haneler ithalatçı ülkenin kurallarına göre seçilir.\n\n[[fig:1]]\n\n## Genel Yorum Kuralları (GYK)\n\nSınıflandırma anahtar kelime araması değildir. Tüm HS ülkelerinde aynı olan altı Genel Yorum Kuralı'na göre yapılır.\n\n1. **GYK 1** — pozisyon metinleri ile bölüm ve fasıl notları belirleyicidir; bölüm başlıkları yalnızca yol gösterir.\n2. **GYK 2(a)** — eksik veya demonte eşya, tamamlanmış eşyanın esas niteliğini taşıyorsa onun gibi sınıflandırılır. Üç sandıkta gelen bir takım tezgâhı yine takım tezgâhıdır.\n3. **GYK 2(b)** — karışımlar ve birden çok maddeden eşya 3. kurala yönlendirilir.\n4. **GYK 3** — iki pozisyon uyuyorsa seçilir: a) en özel tanım; b) esas niteliği veren madde veya bileşen (setler, karışımlar); c) numara sırasına göre en son pozisyon.\n5. **GYK 4** — hiçbir yere girmeyen eşya en çok benzediği eşyanın pozisyonuna girer.\n6. **GYK 5 ve 6** — ambalaj ve kutular genellikle eşyayı izler; alt pozisyonlar yalnızca aynı düzeyde karşılaştırılır.\n\n## GTİP kodu nasıl bulunur: adım adım yöntem\n\nTeknik tanımdan başlayın: ürün neden yapılmış, nasıl çalışır, ne için kullanılır, hangi halde sevk edilir. Ardından bölüm ve faslı bulun, notlarını okuyun (eşya çoğu zaman tam orada kapsam dışı bırakılır) ve GYK'yı yukarıdan aşağıya uygulayın. Seçilen kodu HS İzahnameleri, yayımlanmış sınıflandırma kararları ve ithalatçı ülkenin gümrük uygulamasıyla karşılaştırın.\n\n[[fig:2]]\n\nHammadde ve yakıtlarda kilit kriterler çoğu zaman kalite sertifikasından gelir; petrol ürünlerinde bunun nasıl işlediğini [HS kodu 2710](/blog/fuel-hs-codes-2710) yazısında anlattık.\n\n## Tipik hatalar ve maliyetleri\n\n| Hata | Sonuç |\n|---|---|\n| Kod eski beyannameden veya tedarikçiden alındı | Farklı oran, ek vergi ve KDV |\n| Fonksiyona değil isme göre sınıflandırma | Serbest dolaşımdan sonra düzeltme |\n| Yedek parça makineden ayrı sınıflandırıldı | XVI. Bölüm notları üzerinden ihtilaf |\n| Fasıl notları atlandı | Yanlış önlemler: sertifika, izin |\n\nYanlış kodda gümrük idaresi farkı faiziyle tahsil eder ve ceza uygulayabilir. Farkı önceden tahmin edebilirsiniz: [gümrük vergisi hesaplama](/blog/import-duties-calculation).\n\n> Ürün yeni, karmaşıksa veya olası kodların oranları çok farklıysa Ticaret Bakanlığı'ndan Bağlayıcı Tarife Bilgisi (BTB) isteyin. BTB gümrük idaresini genellikle 3 yıl bağlar, ancak süreç haftalar hatta aylar sürebilir: erken başvurun ve prosedürü gümrük müşavirinizle teyit edin.\n\n[[fig:3]]\n\n## Portalda HS kodu nasıl bulunur\n\nPortalda bir [HS ve TN VED kod rehberi](/hs) var: tanıma veya koda göre arayın, pozisyonun yapısını ve ilgili önlemleri görün. [Katalogdaki](/catalog?q=santrifüj+pompa) ürün kartlarında tedarikçiler kodu belirtir; satıcıdan teknik tanım isteyin ve ödemeden önce kodu kontrol edin. Büyük siparişlerde ihale açın ve sınıflandırma ile gümrük işlemlerinden kimin sorumlu olduğunu yazın; nihai kodu gümrük müşavirinizle kararlaştırın.",
+  "faq": [
+    {"q": "GTİP kodunu kendim bulabilir miyim?", "a": "Evet, beyan sahibi eşyayı GYK ve İzahnamelere göre kendisi sınıflandırabilir. Ancak hatadan o sorumludur; bu yüzden karmaşık durumlar gümrük müşavirine bırakılır veya BTB alınır."},
+    {"q": "HS kodu ile GTİP arasındaki fark nedir?", "a": "HS kodu dünya genelinde ortak olan ilk 6 hanedir. GTİP buna 6 hane daha ekler ve gümrük vergisi ile önlemler bu 12 haneli koda bağlıdır."},
+    {"q": "Tedarikçinin belgelerindeki kodu kullanabilir miyim?", "a": "Yalnızca başlangıç noktası olarak. Tedarikçi ihracat ülkesinin kodunu yazar ve genellikle sadece ilk 6 hane ithalatçı ülkenin tarifesiyle örtüşür."},
+    {"q": "Bağlayıcı Tarife Bilgisi nedir?", "a": "Belirli bir eşyanın nasıl sınıflandırılacağına dair, başvuru üzerine verilen yazılı karardır. Geçerlilik süresi boyunca, genellikle 3 yıl, gümrük idaresini bağlar."}
+  ],
+  "figures": [
+    {"type": "facts", "title": "Rakamlarla HS kodu", "items": [
+      {"value": "21", "label": "Armonize Sistem bölümü"},
+      {"value": "97", "label": "fasıl, ayrılmış 77 dahil"},
+      {"value": "6 hane", "label": "ortak HS kodu, 200+ ülke"},
+      {"value": "12 hane", "label": "Türkiye'de tam GTİP kodu"},
+      {"value": "6 kural", "label": "Genel Yorum Kuralları"}
+    ]},
+    {"type": "steps", "title": "GTİP kodu nasıl bulunur", "steps": [
+      {"title": "Ürünü tanımlayın", "text": "Madde, fonksiyon, kullanım, sevk hali"},
+      {"title": "Bölüm ve fasıl", "text": "Faslı bulun, notlarını okuyun"},
+      {"title": "GYK 1–6", "text": "Pozisyon, sonra alt pozisyon ve tarife satırı"},
+      {"title": "Doğrulayın", "text": "İzahnameler, kararlar, uygulama"},
+      {"title": "Teyit edin", "text": "Gümrük müşaviri veya BTB"}
+    ]},
+    {"type": "compare", "title": "Ülkelere göre kod uzunluğu ve bağlayıcı kararlar", "columns": ["Ülke", "Nomenklatür ve hane", "Bağlayıcı karar"], "rows": [
+      {"label": "AEB", "values": ["TN VED, 10 hane", "FGS ön kararı"]},
+      {"label": "AB", "values": ["KN 8, TARIC 10 hane", "BTI"]},
+      {"label": "ABD", "values": ["HTSUS, 10 hane", "CBP binding ruling"]},
+      {"label": "Çin", "values": ["10 hane", "Gümrük ön kararı"]},
+      {"label": "Türkiye", "values": ["GTİP, 12 hane", "BTB"]},
+      {"label": "Brezilya", "values": ["NCM, 8 hane", "Solução de Consulta"]}
+    ]}
+  ]
+}

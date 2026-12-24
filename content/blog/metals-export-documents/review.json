@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 59.2,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "metaTitle has 'steel export documentation' (no OpenSEO data, plan en_keyword). GOST 7566-2018 from 01.02.2019, cl. 4.3.2, B.5.1/B.5.2, scans for copies; EN 10204 cl. 6 intermediary; NK 165 180 days and register with declaration and contract data confirmed."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: statistic reworded as a condition ('Пакет возвращают на доработку, если…'); bank sentence replaced by 'не отвечает требованиям раздела 6 EN 10204'; figure fixed to ГОСТ 7566-2018 п. 4.3.2 (one document for lots in one wagon/vehicle to one customer) and 4.3.2 added to the body."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 56.0,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Confirmed in GOST 380-2005 with Amend. 1 (01.04.2016; cl. 3.4; G at Mn >=0.80%; St3sp/St3ps/St5sp C-Mn-Si; S <=0.050, P <=0.040, As <=0.080; Cr/Ni/Cu 0.30, scrap 0.40/0.35 with C <=0.20 in St3; N 0.012/0.010; Table 2 +0.03/-0.02 C, +0.005 S, P). Mill-section uses are general knowledge, without a source."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: 7207 11 now covers rectangular/square section narrower than twice the thickness; «катаная и непрерывнолитая» assigned to 7207 11 1 only."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

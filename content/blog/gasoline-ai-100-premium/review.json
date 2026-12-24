@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61.5,
+    "classicNausea": 4.0
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean; Advego water 61.5% (under the 65% limit, above the 60% target), classic nausea 4.0. Numbers checked against sources: ГОСТ 32513-2023 in force 03.02.2025 with grades АИ-80/92/95/98 only, MON 83/85/88, density 725–780 kg/m³, ethers C5+ 15%, ethanol 5%, combined sample ≥2 dm³, shelf life 1 year; ТР ТС 013/2011 К5: S 10 mg/kg, benzene 1%, aromatics 35%, olefins 18%, O 2.7%, MMA/Fe/Mn absent, Pb absent for RF, vapour pressure 35–80/35–100 kPa, passport includes additives and declaration (п. 4.13); ГОСТ 2517-2012 п. 6.7: 45 days from shipment. Optional polish, not blocking: the claim that aromatics and oxygen in premium gasoline sit 'closer to the limit than in АИ-92' has no source, so soften it or drop it; use one term instead of switching between 'сотый бензин', 'АИ-100' and 'премиальная марка'; reword 'свинец в России тоже' and 'в ... таре опечатанной'."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

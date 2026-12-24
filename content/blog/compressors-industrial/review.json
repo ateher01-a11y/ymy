@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.5,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "ГОСТ Р ИСО 8573-1-2016 (с 01.12.2017 взамен 2005; [A:B:C], дефис; масло 0,01/0,1/1/5; точка росы −70/−40/−20/+3/+10; частицы 20 000/400/10), ТР ТС 032/2013 ред. 26.09.2025 (воздух = группа 2, >0,05 МПа, >0,001 м³, PV>0,005; кат. 1–2 декларирование, 3–4 сертификация) and Решение № 36 (компрессоры декларируют, кроме горнодобывающих; кислородные шахтные в сертификации) confirmed. Water 63.5% under 65% limit, above 60% target. 2026-12-23 correction: EEC Council Decision No. 36 (docs.eaeunion.org/documents/461/10603/, opened) takes effect 01.09.2026, but the new annex 3 list applies from 01.04.2028; dates in the text corrected accordingly, lint and Advego re-checked."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

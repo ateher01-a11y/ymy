@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.2,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: confirmed in meganorm Data/560/56059.pdf via pdftotext: table 1 азот марки Б 34,4/34,4/34,0 (А не нормируется); original п. 8.3 «кратковременное (до 15 сут) … не выше 30 °С и влажности воздуха не более 50 %» (replaced by Изм. 2), now attributed to п. 8.3; п. 8.1 полувагоны for марка Б in certified single-use МКР and hoppers of alloy steel/coated (Изм.: марки А и Б); п. 8.2 закрытые палубные суда; п. 3.4.2 «Беречь от солнечных лучей». Lead now says Правила противопожарного режима and dangerous-goods rules apply alongside ГОСТ 2-2013."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

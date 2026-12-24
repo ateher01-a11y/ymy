@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61.6,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok. Confirmed: TT Club SL25 (not approved packaging under IMDG, so DG not carried; 80 drums ≈ 16 000 l vs 24 000 l; ±3%; ≤1000 l/min; container defects; CTU Code; rail risk, entire cargo can be lost); TT Talk (PAS 1008: 24 000 kg / 24 000 l, 2g rail impact); ITCO TG07 (5 y, 2.5 y ±3 months, 3 months after expiry). UN 1202 for diesel is in the rta.government.bg PDF (q. 15). That source is an ADR exam-question list, so replacing it with ADR/IMDG Table A is advisable. Water 61.6% is above the 60% target but within the limit. ADR FL/AT re-check 2026-12-23: the ru text makes no FL/AT/flash-point claim, nothing wrong on this point."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint ok. Confirmed in this run: TT Club SL25 (not approved packaging under IMDG, DG not carried; 80 drums ≈16,000 l vs 24,000 l; ±3%; 24,000 kg; ≤1,000 l/min; overfilling damages the CTU; container defects; CTU Code + COA CoP; some operators may not recommend rail; entire cargo can be lost); TT Talk (PAS 1008 24,000 kg/24,000 l, 2g rail impact); ITCO TG07 (5 y, 2.5 y within 3 months, 3 months after expiry). UN 1202 for diesel confirmed only in the Bulgarian RTA ADR question list: replace with ADR/IMDG Dangerous Goods List as a source. Minor: compare row 'Tests: None' for the bag sits oddly next to the PAS 1008 rail test; say 'No periodic tests'."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

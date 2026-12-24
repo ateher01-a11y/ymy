@@ -1,0 +1,154 @@
+{
+  "title": "How to choose the HS code 2710 line for petroleum products",
+  "metaTitle": "HS code 2710 explained: diesel, gasoline and fuel oil lines",
+  "description": "How distillation, sulphur and intended use decide the HS 2710 subheading for gasoline, jet fuel, diesel and fuel oil, with EAEU ten-digit examples and neighbouring headings.",
+  "keywords": [
+    "hs code 2710",
+    "HS code 2710 petroleum",
+    "hs code for diesel",
+    "2710 19 gas oil sulphur",
+    "heading 2710 notes"
+  ],
+  "body": "The right HS code 2710 line for a petroleum product follows from three things in its quality certificate: distillation by ASTM D86, sulphur content and intended use. Heading 2710 covers petroleum oils other than crude and preparations containing 70% or more by weight of petroleum oils, where those oils are the basic constituent. The six-digit subheadings are shared worldwide, while the national digits below them differ, and the examples here come from the EAEU tariff used for Russian and Kazakh cargoes.\n\n## Light, middle and heavy distillates under the chapter 27 notes\n\nThe boundaries between groups are set in the notes to chapter 27 and are checked by distillation under ISO 3405 (ASTM D86). Light distillates distil 90% or more by volume, including losses, at 210 °C: motor gasoline, naphtha, white spirit. Medium distillates such as kerosene and jet fuel distil less than 90% at 210 °C but 65% or more at 250 °C. A heavy distillate distils less than 65% at 250 °C.\n\nWithin heavy distillates, gas oils distil 85% or more at 350 °C. Fuel oils are defined among the remaining heavy distillates by colour and viscosity. EAEU additional note 1 to chapter 27 treats a heavy distillate as mazut only when all tests are met together: initial boiling point of 200 °C or more by ASTM D86, no more than 17% by volume distilling up to 350 °C by ASTM D1160, and an open-cup flash point of at least 90 °C by ASTM D92. For navy fuel oil F5 under GOST 10585 the limits differ: up to 22% of such fractions and a closed-cup flash point of at least 80 °C by ASTM D93. Compare the whole certificate with the note, not just one figure.\n\n[[fig:1]]\n\n## HS code for diesel, jet fuel and gasoline in 2710 12 and 2710 19\n\nSubheading 2710 12 groups light distillates. Motor gasoline is split by octane number and lead content, and separate lines exist for aviation gasoline, white spirit and feedstock for specific processes and chemical transformation. The declared purpose of a light distillate decides its line, which matters for [naphtha shipped for export](/blog/naphtha-export).\n\nSubheading 2710 19 holds medium and heavy distillates. Kerosene-type jet fuel goes to 2710 19 210 0. Diesel fuel with sulphur up to 0.05% by weight belongs to 2710 19 42, and seasonal grades have their own ten-digit lines, so summer diesel is declared as 2710 19 421 0. Class K5 diesel under GOST 32511-2013 contains no more than 10 mg/kg of sulphur, that is 0.001%, and therefore falls into 2710 19 42 as well. Gas oils with more than 0.05% but no more than 0.2% sulphur go to 2710 19 46, and those above 0.2% to 2710 19 48.\n\n## Fuel oil lines by sulphur content\n\nFuel oils for other purposes are divided into four sulphur bands: up to 1% (2710 19 62), over 1% up to 2% (2710 19 64), over 2% up to 2.8% (2710 19 66) and over 2.8% (2710 19 68). Within each band mazut has its own ten-digit line, for example 2710 19 620 1 for mazut with no more than 1% sulphur. All these lines, like the diesel lines above, are for other purposes. Products sent to specific processes carry separate codes: 2710 19 310 0 and 2710 19 350 0 for gas oils, 2710 19 510 1 and 2710 19 550 1 for mazut. Lubricants are classified by use: engine, hydraulic, gear and electrical insulating grades.\n\n[[fig:2]]\n\n## Products with biodiesel and waste oils\n\nOnce biodiesel is added, the product leaves 2710 12 and 2710 19 for subheading 2710 20, where gas oils and fuel oils are again split by sulphur. Waste oils go to 2710 91 if they contain polychlorinated biphenyls, terphenyls or polybrominated biphenyls, and to 2710 99 in all other cases.\n\n## Neighbouring headings in chapter 27\n\nMany errors happen at the edges of the heading. Crude oil belongs to 2709, liquefied propane and butane to 2711, paraffin wax and petroleum jelly to 2712, petroleum coke and bitumen to 2713. A mixture with less than 70% petroleum by weight falls outside 2710 altogether, and its code is found elsewhere in the nomenclature.\n\n## How to confirm the HS code 2710 line before shipment\n\nA typical mistake is to copy the code from the supplier's old declaration without checking it against the certificate of the current lot. We recommend writing down sulphur, distillation and density from the certificate, finding the line in the [HS code reference](/hs) and keeping that calculation with the certificate for a customs audit. For a disputed product such as a blended fuel, agree the code with a customs broker before the first delivery. The paperwork for a cargo leaving Russia is described in the article on [export documents for petroleum products](/blog/oil-products-export-documents), and [petroleum product offers](/catalog?q=petroleum+products) in the catalogue show the code on the product card. Duty rates on the date of import or export should be confirmed with your broker.",
+  "faq": [
+    {
+      "q": "What is the HS code for diesel fuel?",
+      "a": "Internationally diesel falls under subheading 2710 19. In the EAEU tariff diesel with sulphur up to 0.05% by weight is 2710 19 42, and summer diesel is declared as 2710 19 421 0; Euro 5 (K5) diesel with up to 10 mg/kg sulphur belongs here too."
+    },
+    {
+      "q": "How does a light oil differ from a medium oil in HS 2710?",
+      "a": "A light oil distils 90% by volume or more at 210 °C by ASTM D86. A medium oil distils less than 90% at 210 °C and 65% or more at 250 °C."
+    },
+    {
+      "q": "Where does a blend with less than 70% petroleum oils go?",
+      "a": "Heading 2710 covers products with 70% or more petroleum oils by weight. A blend with a lower share is classified in other headings, and the code is best confirmed with a customs broker."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EAEU Common Customs Tariff, chapter 27: headings 2709–2713, notes and EAEU additional notes",
+      "url": "https://www.alta.ru/ett/gruppa27.html"
+    },
+    {
+      "title": "EAEU CN 2710 19 421 0: summer diesel fuel",
+      "url": "https://www.alta.ru/tnved/code/2710194210/"
+    },
+    {
+      "title": "EAEU CN 2710 19 620 1: mazut with sulphur up to 1% by weight",
+      "url": "https://www.alta.ru/tnved/code/2710196201/"
+    },
+    {
+      "title": "GOST 32511-2013 (EN 590:2009) Diesel fuel EURO. Specifications",
+      "url": "https://www.nge.ru/g_32511-2013.htm"
+    },
+    {
+      "title": "EAEU CN 2710 19 210 0: jet fuel",
+      "url": "https://www.alta.ru/tnved/code/2710192100/"
+    },
+    {
+      "title": "EAEU CN 2710 19 460 0: gas oils for other purposes, sulphur over 0.05% up to 0.2%",
+      "url": "https://www.alta.ru/tnved/code/2710194600/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Distillates in heading 2710 by ASTM D86",
+      "columns": [
+        "Group",
+        "Distillation test",
+        "Examples"
+      ],
+      "rows": [
+        {
+          "label": "Light",
+          "values": [
+            "≥ 90% vol at 210 °C",
+            "Gasoline, naphtha"
+          ]
+        },
+        {
+          "label": "Medium",
+          "values": [
+            "< 90% at 210 °C, ≥ 65% at 250 °C",
+            "Kerosene, jet fuel"
+          ]
+        },
+        {
+          "label": "Heavy",
+          "values": [
+            "< 65% vol at 250 °C",
+            "Gas oils, fuel oil, lube oils"
+          ]
+        },
+        {
+          "label": "Gas oils",
+          "values": [
+            "≥ 85% vol at 350 °C",
+            "Diesel fuel"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Gas oils and fuel oils by sulphur",
+      "columns": [
+        "Subheading",
+        "Sulphur, % wt",
+        "Product"
+      ],
+      "rows": [
+        {
+          "label": "2710 19 42",
+          "values": [
+            "up to 0.05",
+            "Diesel fuel"
+          ]
+        },
+        {
+          "label": "2710 19 46",
+          "values": [
+            "0.05–0.2",
+            "Gas oils"
+          ]
+        },
+        {
+          "label": "2710 19 48",
+          "values": [
+            "over 0.2",
+            "Gas oils"
+          ]
+        },
+        {
+          "label": "2710 19 62",
+          "values": [
+            "up to 1",
+            "Fuel oils, mazut"
+          ]
+        },
+        {
+          "label": "2710 19 64",
+          "values": [
+            "1–2",
+            "Fuel oils, mazut"
+          ]
+        },
+        {
+          "label": "2710 19 66",
+          "values": [
+            "2–2.8",
+            "Fuel oils, mazut"
+          ]
+        },
+        {
+          "label": "2710 19 68",
+          "values": [
+            "over 2.8",
+            "Fuel oils, mazut"
+          ]
+        }
+      ]
+    }
+  ]
+}

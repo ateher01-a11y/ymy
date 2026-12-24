@@ -1,0 +1,132 @@
+{
+  "title": "How 304 and 316 stainless grades differ in composition and service",
+  "metaTitle": "304 vs 316 stainless steel compared by molybdenum and chlorides",
+  "description": "How 304 and 316 differ under ISO 15510, how each behaves in chloride water and acids, which GOST 5632-2014 grades come closest and what to check in the mill certificate.",
+  "keywords": [
+    "304 vs 316 stainless steel",
+    "aisi 304 vs 316",
+    "will 304 stainless rust in water",
+    "316 stainless GOST equivalent",
+    "ISO 15510 composition"
+  ],
+  "body": "The 304 vs 316 stainless steel question comes down to one element, molybdenum. In Table 1 of ISO 15510:2010, where each grade carries a number containing its old AISI designation, X5CrNiMo17-12-2 (4401-316-00-I) has 2.00–3.00% molybdenum and 10.0–13.0% nickel. X5CrNi18-10 (4301-304-00-I) has no molybdenum and 8.0–10.5% nickel. Chromium is slightly lower in the 316 grade, at 16.0–18.0% against 17.5–19.5%.\n\n## Chemical composition of AISI 304 and 316 under ISO 15510\n\nISO 15510 brings together stainless compositions from ISO, ASTM, EN, JIS and GB standards, and Table 1 gives heat analysis. The middle three digits of the ISO number, the standard explains, in most cases repeat the middle of the UNS number and allow reference to the obsolete AISI numbers. We rely on the 2010 edition; a 2014 edition was published later, and a contract cites whichever is current.\n\nFour grades share the same limits for silicon (max 1.00%), manganese (2.00%), phosphorus (0.045%) and nitrogen (0.10%). Carbon is capped at 0.07% for X5CrNi18-10 and at 0.08% for X5CrNiMo17-12-2. The low-carbon grades X2CrNi18-9 (4307-304-03-I) and X2CrNiMo17-12-2 (4404-316-03-I) contain no more than 0.030% carbon. X2CrNi18-9 keeps chromium at 17.5–19.5%, while X2CrNiMo17-12-2 has 16.5–18.5% chromium with the same 2.00–3.00% molybdenum and 10.0–13.0% nickel.\n\n[[fig:1]]\n\n## Will 304 rust in water? Chloride and temperature limits\n\nIn water the answer depends on chlorides and temperature. In a 2022 Digital Refining article on cooling water, Allen Feltzin of Becht gives a critical pitting temperature of 40 °C for type 304 at 300 ppm chloride and 70 °C for type 316 at 500 ppm. Cracking is another matter. He puts the stress corrosion cracking threshold for both alloys at 50 °C once chlorides exceed 100 ppm. So 316 buys a wider pitting margin. It is not immune to cracking in warm chloride water, and above that temperature the choice moves to other alloys.\n\n## 304 vs 316 in acids and at goods receipt\n\nThe Russian standard GOST 5632-2014 shows where molybdenum earns its place in its advisory Annex A. Molybdenum-bearing 10Kh17N13M2T is recommended for welded structures in boiling phosphoric and sulphuric acid, 10% acetic acid and sulphate media, and 03Kh17N14M3 for the same duty when higher resistance to intergranular and knife-line corrosion is needed. The annex gives the molybdenum-free 304 analogues other work: 08Kh18N10 for cold-rolled sheet and strip for spot-welded parts, and 03Kh18N11 for nitric acid and nitrate media at elevated temperature. For sulphuric, phosphoric or acetic media you order a 316 grade, whereas for nitric service the standard does not ask you to pay for molybdenum.\n\nReceipt is simpler. Check the molybdenum line in the mill certificate. In the 304 family it is not specified, while in the 316 family it must be 2.00–3.00%. If a supplier calls the material \"316\" and the document has no molybdenum value, we would not accept the batch before a sample is analysed, because sheet of the two families looks identical.\n\n## GOST 5632 equivalents for 304 and 316\n\nGOST 5632-2014 has been in force since 1 January 2015 and does not use AISI designations, so equivalents are matched by composition. Closest to the 304 family by chromium and nickel is 08Kh18N10 (carbon max 0.08%, chromium 17.00–19.00%, nickel 9.00–11.00%). Low-carbon 03Kh18N11 (carbon max 0.030%, chromium 17.00–19.00%, nickel 10.50–12.50%) matches X2CrNi18-9 on carbon. Molybdenum grade 03Kh17N14M3 has 16.80–18.30% chromium, 13.50–15.00% nickel and 2.20–2.80% molybdenum.\n\nThe ranges overlap only in part. Two examples show it. A heat of 08Kh18N10 with 17.2% chromium meets GOST but fails X5CrNi18-10, whose lower chromium limit is 17.5%. The nickel of 03Kh17N14M3 does not fit X2CrNiMo17-12-2 at all and is closer to X2CrNiMo18-14-3 (4435-316-91-I), which has 12.5–15.0% nickel and 2.50–3.00% molybdenum. The widely sold 12Kh18N10T is not a 304 grade: it allows up to 0.12% carbon and titanium from 5×C to 0.80%.\n\n[[fig:2]]\n\n## A typical ordering mistake\n\nA frequent error is an enquiry for \"316 or equivalent\" with no standard. The supplier can then ship a GOST 5632 heat that formally matches an analogue but falls outside the foreign grade on nickel or chromium, and the buyer has nothing to prove substitution with. A complete line names the product form, the grade, the standard with the grade number, the dimensions and a requirement for the actual heat analysis, molybdenum included, in the certificate.\n\n## Comparing stainless suppliers on YMY\n\nOffers in the [stainless catalog](/catalog?q=stainless+steel+AISI) show the [delivered cost to your city](/tools). How to read the quality document for a batch is explained in the article on [EN 10204 3.1 material certificates](/blog/quality-certificates-materials), and before the first payment the supplier goes through the [counterparty check](/check). Payment is by bank transfer under the contract with the supplier, and a letter of credit or deferred payment is agreed with them.",
+  "faq": [
+    {
+      "q": "Which is better, 304 or 316 stainless steel?",
+      "a": "Neither in general. 316 adds 2.00–3.00% molybdenum and suits chloride water and sulphuric, phosphoric or acetic media, while for nitric acid service GOST 5632-2014 recommends molybdenum-free grades of the 304 type."
+    },
+    {
+      "q": "What is the GOST equivalent of AISI 304?",
+      "a": "08Kh18N10 under GOST 5632-2014 is closest by composition, but its chromium range of 17.00–19.00% does not coincide with the 17.5–19.5% of X5CrNi18-10 in ISO 15510, so compliance is checked on the actual heat analysis."
+    },
+    {
+      "q": "How can 316 be told from 304 at receipt?",
+      "a": "By the certificate and a composition analysis: the 316 family has 2.00–3.00% molybdenum under ISO 15510, the 304 family has none specified. The sheets look the same."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Composition under ISO 15510:2010, Table 1, %",
+      "columns": [
+        "Grade",
+        "Carbon, max",
+        "Chromium",
+        "Nickel",
+        "Molybdenum"
+      ],
+      "rows": [
+        {
+          "label": "X5CrNi18-10 (304)",
+          "values": [
+            "0.07",
+            "17.5–19.5",
+            "8.0–10.5",
+            "not specified"
+          ]
+        },
+        {
+          "label": "X2CrNi18-9 (304L)",
+          "values": [
+            "0.030",
+            "17.5–19.5",
+            "8.0–10.5",
+            "not specified"
+          ]
+        },
+        {
+          "label": "X5CrNiMo17-12-2 (316)",
+          "values": [
+            "0.08",
+            "16.0–18.0",
+            "10.0–13.0",
+            "2.00–3.00"
+          ]
+        },
+        {
+          "label": "X2CrNiMo17-12-2 (316L)",
+          "values": [
+            "0.030",
+            "16.5–18.5",
+            "10.0–13.0",
+            "2.00–3.00"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Closest grades under GOST 5632-2014, %",
+      "columns": [
+        "GOST grade",
+        "Closer to",
+        "Chromium",
+        "Nickel",
+        "Molybdenum"
+      ],
+      "rows": [
+        {
+          "label": "08Kh18N10",
+          "values": [
+            "304",
+            "17.00–19.00",
+            "9.00–11.00",
+            "none"
+          ]
+        },
+        {
+          "label": "03Kh18N11",
+          "values": [
+            "304L by carbon",
+            "17.00–19.00",
+            "10.50–12.50",
+            "none"
+          ]
+        },
+        {
+          "label": "03Kh17N14M3",
+          "values": [
+            "316, Mo family",
+            "16.80–18.30",
+            "13.50–15.00",
+            "2.20–2.80"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISO 15510:2010 Stainless steels. Chemical composition (preview with Table 1)",
+      "url": "https://cdn.standards.iteh.ai/samples/43159/02b35612087f41b88a85ed96d4ee79b9/ISO-15510-2010.pdf"
+    },
+    {
+      "title": "GOST 5632-2014 Corrosion-resistant, heat-resistant and creep-resistant steels and alloys. Grades",
+      "url": "https://meganorm.ru/Data2/1/4293768/4293768317.htm"
+    },
+    {
+      "title": "Digital Refining (A. Feltzin, Becht): susceptibility of 304/304L and 316/316L to chlorides in cooling water",
+      "url": "https://digitalrefining.com/article/1002873/susceptibility-of-type-304-304l-and-316-316l-austenitic-stainless-steels-to-chlorides-in-cooling-water"
+    }
+  ]
+}

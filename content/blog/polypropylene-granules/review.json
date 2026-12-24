@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 56.5,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint ok, metaTitle has 'polypropylene pellets'. GOST 26996-86 confirms code structure, 21020-02 and 21030-06 examples, 11+3+4 grades, 230 °C/2.16 kg/2.095 mm/4.5 min, all quoted MFR windows, Annex 2 uses, Annex 1 food-contact grades, 21020 spread ±8/15/20, 21230 atactic 1.0/2/3 and isotactic 96, second class not for electrical parts, lot ≥3 t, 3-year guarantee, ignition 325–343 °C, amendments 1988/1990; NormaCS confirms the draft's comment period to 27.07.2026."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

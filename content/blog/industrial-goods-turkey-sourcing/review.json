@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 58.6,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: ТР ТС 010/2011 cited in the edition of Решение Совета ЕЭК № 36 (in force 01.09.2026), 'эксплуатационные документы на русском языке' (ст. 5 п. 11); Firma Sorgu stated as for logged-in MERSİS users; payment reworded to direct bank transfer under the buyer–supplier contract; 'Где искать' and 'Доставка' now carry EN 10204 3.1 and Инкотермс 2020 FOB/CIF; 'самая частая ошибка' → 'типичная ошибка'. Lint ok (factParas 7/11). 2026-12-23 correction: EEC Council Decision No. 36 (docs.eaeunion.org/documents/461/10603/, opened) takes effect 01.09.2026, but the new annex 3 list applies from 01.04.2028; dates in the text corrected accordingly, lint and Advego re-checked."
+    },
+    "tr": {
+      "verdict": "pass",
+      "notes": "2026-12-23 review: lint clean; confirmed in this run: MERSİS (kayıt/değişiklik/terkin, E-İlan en geç iki saat), SSS 6 and 11 (16 haneli numara from vergi no / T.C. kimlik no; 'Sorgular' > 'Firma Sorgu' for logged-in users), EN 10204 4.1 and clause 6, EEC Council Decision No. 36 (13.03.2026, in force 01.09.2026, parts from 01.04.2028), TR CU 010/2011 Russian-language manual (art. 5 p. 11) and annex 3. Fix: (1) 'Rusya'dan veya başka bir ülkeden alım yapıyorsanız' means 'if you buy from Russia'; write 'Rusya'da veya başka bir ülkede bulunan bir alıcıysanız ve MERSİS hesabınız yoksa'. (2) 'taşımayı kimin kiralayacağı' is a calque of зафрахтует; write 'taşıyıcıyı kimin ayarlayıp navlunu kimin ödeyeceği'. (3) Applicant sentence is inaccurate: under TR CU 010/2011 a seller may also be the applicant in batch certification scheme 3c, not only in some declaration schemes; write 'bazı şemalarda (ör. parti sertifikasyonu 3c ve bazı beyan şemaları) satıcı'. (4) Minor: 'Parti sevkiyattan önce fabrikada görülür' → 'fabrikada kontrol edilir'. Last blockers were wording only (facts confirmed by that review); the editor applied exactly the listed fixes (change list kept in the thread), checked the diff and lint; no new facts added."
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.0,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint clean; 'hot briquetted iron' in metaTitle. Confirmed in GOST 805-95 (grades, Si, P classes, S categories, pigs 18/30/45/55 kg, 50 mm, cl. 4.7, 4.9.1), alta.ru 7203 10 000 0 (export duty-free, import 5%), alta notes to 7203 (no melting, >80% Fe met., spongy, atomised -> 7203 90), IIMA (DRI (A): >650 °C, >5,000 kg/m3, <=5% fines under 6.35 mm). Minor: H2 'in the charge instead of scrap' says nothing about scrap."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

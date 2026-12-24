@@ -1,3 +1,4 @@
+import { urlKey } from "@/lib/slug";
 import type { Prisma } from "@prisma/client";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
@@ -5,7 +6,7 @@ import { countryName, formatMoney, formatNumber } from "@/lib/money";
 
 type ProductWithRelations = Prisma.ProductGetPayload<{ include: { company: true; category: true; priceTiers: true } }>;
 type RfqWithRelations = Prisma.RfqGetPayload<{ include: { buyer: true; category: true; _count: { select: { bids: true } } } }>;
-type OfferWithCarrier = Prisma.LogisticsOfferGetPayload<{ include: { carrier: true } }>;
+type OfferWithCarrier = Prisma.LogisticsOfferGetPayload<object> & { carrier: { name: string } };
 
 const modeIcon: Record<string, string> = { SEA: "🚢", RAIL: "🚆", AIR: "✈️", ROAD: "🚚", MULTIMODAL: "🔀" };
 
@@ -22,9 +23,9 @@ export function ProductCard({ p, lang, dict }: { p: ProductWithRelations; lang: 
   return (
     <article className="flex flex-col rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
       <div className="text-xs text-slate-500">{t(p.category.name, lang)}</div>
-      <h3 className="mt-1 font-semibold leading-snug">{t(p.name, lang)}</h3>
+      <h3 className="mt-1 font-semibold leading-snug"><a href={`/${lang}/products/${p.slug}`} className="hover:text-blue-700 hover:underline">{t(p.name, lang)}</a></h3>
       <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-600">
-        <span>{p.company.name}</span>
+        <a href={`/${lang}/companies/${urlKey(p.company)}`} className="hover:text-blue-700 hover:underline">{p.company.name}</a>
         {p.company.verified && <VerifiedBadge label={dict.catalog.verified} />}
       </div>
       {lowest && (
@@ -44,6 +45,14 @@ export function ProductCard({ p, lang, dict }: { p: ProductWithRelations; lang: 
             <dd className="text-right">{p.leadTimeDays} {dict.catalog.days}</dd>
           </>
         )}
+        {p.stock != null && (
+          <>
+            <dt>{dict.catalog.stock}</dt>
+            <dd className={`text-right ${Number(p.stock) > 0 ? "text-emerald-700" : "text-slate-400"}`}>
+              {Number(p.stock) > 0 ? `${formatNumber(p.stock, lang)} ${p.unit}` : dict.catalog.outOfStock}
+            </dd>
+          </>
+        )}
       </dl>
       <div className="mt-3 flex flex-wrap gap-1">
         {p.incoterms.map((i) => (
@@ -61,7 +70,7 @@ export function RfqCard({ r, lang, dict }: { r: RfqWithRelations; lang: Locale; 
         <span className="rounded bg-blue-50 px-1.5 py-0.5 font-medium text-blue-700">{dict.rfq.format[r.format]}</span>
         <span className="text-slate-500">{dict.rfq.closes}: {dateFmt(r.closesAt, lang)}</span>
       </div>
-      <h3 className="mt-2 font-semibold leading-snug">{r.title}</h3>
+      <h3 className="mt-2 font-semibold leading-snug"><a href={`/${lang}/rfq/${urlKey(r)}`} className="hover:text-blue-700 hover:underline">{r.title}</a></h3>
       <div className="mt-1 text-xs text-slate-600">
         {r.buyer.name} · {countryName(r.buyer.country, lang)}
       </div>
@@ -90,7 +99,7 @@ export function OfferCard({ o, lang, dict }: { o: OfferWithCarrier; lang: Locale
         {o.hot && <span className="rounded bg-orange-100 px-1.5 py-0.5 font-semibold text-orange-700">🔥 {dict.logistics.hot}</span>}
       </div>
       <h3 className="mt-2 font-semibold">
-        {o.origin} → {o.destination}
+        <a href={`/${lang}/logistics/${o.id}`} className="hover:text-blue-700 hover:underline">{o.origin} → {o.destination}</a>
       </h3>
       <div className="text-xs text-slate-500">
         {countryName(o.originCountry, lang)} → {countryName(o.destCountry, lang)}

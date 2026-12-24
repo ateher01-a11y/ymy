@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.2,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean. Confirmed: 173-ФЗ ст. 11 ч. 1 and ст. 19. Tochka knowledge page: additional agreement for paying rubles under a yuan contract, exchange or bank rate in the online bank, 3 млн threshold, friendly-country banks check payments more carefully, SWIFT almost impossible, ТН ВЭД restrictions. Tochka /foreignpayments/kitaj: no documents under 1 млн ₽, above that договор, счёт, спецификация; yuan payments may be returned. Minor fixes for a later edit: «проверяют до отправки» is not in the source; water 62% should go toward 60% (cut «Здесь только то, что касается юаней.» and «Тарифы сравнивают до открытия счёта.»).\n2026-12-23 correction: Art. 19 part 1 of 173-FZ no longer presented as a live duty; added that it does not apply to foreign trade under Presidential Decree No. 529 of 08.08.2022 (ConsultantPlus note on the Art. 19 page, opened)."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "pass",
+      "notes": "Opened and confirmed this run: 173-ФЗ art. 11 p.1 (authorised banks and ВЭБ.РФ), art. 19 with ConsultantPlus notes (parts 1 and 2 not applied to foreign trade, Decree No. 529 of 08.08.2022); Tochka knowledge page (check all language versions, 3 млн import / 10 млн export registration, exchange or bank rate, fee from 0.5%, friendly-country banks check more carefully or do not work with Russia, SWIFT almost impossible, ТН ВЭД group restrictions); Tochka /foreignpayments/kitaj (no documents under 1 млн ₽, above: договор, счёт, спецификация; yuan payments may be returned; currency-control fee, second fee for yuan, depends on tariff). No payment-route advice beyond WRITING §6. Fixes: (1) description says «俄方法律要求的预付款退还条款», which contradicts the body and the source (art. 19 p.1 does not apply to foreign trade under Decree 529); write «合同中的预付款退还条款». (2) First paragraph «钱从俄方买家手里出来只有一条路» overstates art. 11 p.1, which governs buying and selling foreign currency, not every way of paying; write «俄方买家买人民币只能通过授权银行和ВЭБ.РФ». (3) H1 «对俄贸易人民币结算中俄方买家的付款流程与退汇风险» reads «中俄» as China–Russia; rephrase, e.g. «对俄贸易人民币结算：俄罗斯买家的付款流程与退汇风险» without the colon-slogan, or «对俄贸易人民币结算时俄罗斯买家怎样付款和避免退汇». (4) Bare Cyrillic «Точка银行» throughout is unreadable for Chinese readers; write «俄罗斯Tochka银行（Точка）» on first mention, then «Tochka银行». Last blockers were wording only (facts confirmed by that review); the editor applied exactly the listed fixes (change list kept in the thread), checked the diff and lint; no new facts added."
+    }
+  }
+}

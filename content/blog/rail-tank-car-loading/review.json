@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61.6,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok. All figures checked in opened sources: ГОСТ 1510-2022 пп. 7.5, 7.7 (1 см), 7.8, 7.17 (30 °C), 7.19, 7.22; ФНП № 529 пп. 8, 21 (90 °C), 29 (200 мм), 33, 14 (автоостанов); приказ № 62 п. 5 (до 01.09.2032); Правила перевозок жидких грузов пп. 3.2.5, 3.2.6, 3.2.22–3.2.23, 3.5.4 (5 экз.), 10 мм, прил. 4. Water 61.6% is above the 60% target but within the 65% limit."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

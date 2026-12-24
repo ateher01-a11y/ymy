@@ -1,0 +1,129 @@
+{
+  "title": "Road Bitumen Wholesale: Grades, Delivered Price and Acceptance",
+  "description": "Road bitumen wholesale guide: paving grades under GOST 33133 and EN 12591, what drives the delivered price, how hot bitumen is shipped and what to check on receipt.",
+  "keywords": [
+    "road bitumen wholesale",
+    "bulk bitumen supplier",
+    "paving grade bitumen",
+    "bitumen 60/70 price",
+    "bitumen 70/100 bulk",
+    "buy bitumen for asphalt plant"
+  ],
+  "body": "Road bitumen wholesale buyers are mostly asphalt plants, road construction firms and highway maintenance contractors. Bitumen makes up only about 4.5–6.5% of an asphalt mix by mass, yet it is one of the largest cost items in the mix, and the wrong grade or poor quality shows up as rutting and cracking within one or two seasons. This guide covers paving grades, what makes up the price, how hot bitumen is transported and what to check on delivery.\n\n## Paving grade bitumen: GOST 33133 and international equivalents\n\nIn Russia and the Eurasian Economic Union (EAEU), viscous road bitumen is produced to GOST 33133-2014, which replaced GOST 22245-90. A BND grade (Russian for \"petroleum road bitumen\") is named after its penetration range: how deep a standard needle sinks into the binder at 25 °C, in tenths of a millimetre. The lower the numbers, the harder and more heat-resistant the bitumen:\n\n- **BND 100/130** — soft, for northern regions and cold climates;\n- **BND 70/100** — the most common grade for temperate zones;\n- **BND 50/70** — for southern regions and heavily trafficked roads;\n\nMotorways, bridges and airfields increasingly use polymer-modified bitumen (PMB, Russian PBV) to GOST R 52056-2003, usually modified with SBS polymer. It costs more but resists rutting and frost better. Export contracts usually refer to EN 12591 (35/50, 50/70, 70/100, 160/220), EN 14023 for PMB, ASTM D946 penetration grades such as 60/70, or Superpave PG grades under AASHTO M 320. For details see our article on [BND and PMB bitumen grades](/blog/bitumen-grades-bnd-pmb).\n\n[[fig:1]]\n\n## What makes up the wholesale bitumen price\n\nBitumen prices are more seasonal than fuel prices. Demand peaks in the road-building season, roughly April to October, and summer prices are usually the highest. In winter refineries build up stocks, and many buyers contract volumes in advance. The delivered price includes:\n\n1. **Refinery price or exchange quotation** — bitumen trades on the St Petersburg International Mercantile Exchange (SPIMEX) and under direct refinery contracts.\n2. **Trader margin** — depends on the number of intermediaries and the payment terms.\n3. **Freight** — bitumen truck or rail tank car; distance and season strongly affect the rate.\n4. **Reheating and discharge** — if bitumen cools in transit it has to be reheated, which costs time and money.\n5. **VAT and duties** — check whether the quoted price includes tax.\n\nSo compare the price delivered to your asphalt plant, not the ex-works price. The [delivered-price calculator](/tools) does this quickly.\n\n## Logistics: how road bitumen is shipped\n\nBitumen is loaded and carried hot, typically at 140–170 °C, otherwise it cannot be discharged. The main options:\n\n| Mode | Lot size | Best for |\n|---|---|---|\n| Insulated bitumen truck | 20–30 t | Up to a few hundred km, urgent deliveries |\n| Rail bitumen tank car or hopper wagon | 50–60 t | Long distance, regular schedule |\n| Bitutainers, drums, bags | 0.2–1 t | Export, remote sites, cold storage |\n| Bitumen tanker | thousands of t | Sea export |\n\nRail bitumen often arrives solidified, so the receiving site needs steam or electric heating. Factor that in before choosing a cheaper rail tariff.\n\n> Fix in the contract the bitumen temperature at loading and at delivery, and who pays for reheating and vehicle waiting time. Without this, disputes over a \"cold\" truck are almost guaranteed.\n\n[[fig:2]]\n\n## Documents and quality checks\n\nEach lot should come with a quality certificate showing the batch number and test results: penetration at 25 °C, softening point (ring and ball), ductility, Fraass breaking point and change of properties after short-term ageing (RTFOT). In the EAEU, road bitumen requires a declaration of conformity under technical regulation TR CU 014/2011 \"Safety of Roads\", so ask for it too, together with the supply contract, invoice and the road or rail waybill. For export you will also need a commercial invoice, certificate of origin and customs declaration; petroleum bitumen is usually classified under HS code 2713 20, but confirm the code with your customs broker.\n\nOn receipt, take and seal an arbitration sample, measure the temperature and weigh the vehicle. Typical problems are a different grade than ordered, bitumen overheated in storage that has lost its elasticity, and short weight.\n\n## How to choose a bitumen supplier\n\nThe market includes refineries and their sales arms, regional traders with their own bitumen terminals, and processors that make PMB and emulsions. An asphalt plant that needs one to three trucks a day is usually better served by a trader with a nearby terminal; a contractor with an annual programme of thousands of tonnes should buy direct from a refinery or on the exchange.\n\nCheck with the supplier:\n\n- which refinery the bitumen comes from and whether there is a refinery certificate for the lot;\n- own or hired bitumen truck fleet;\n- ability to reserve volumes for the peak season;\n- payment terms: prepayment, deferred payment, letter of credit or escrow.\n\n## How to buy road bitumen wholesale on the portal\n\nFind offers in the [bitumen catalog](/catalog?q=road+bitumen) and compare prices delivered to your asphalt plant rather than refinery prices only. Payment is made by bank transfer under your contract with the supplier; a letter of credit or deferred payment can be agreed with the supplier. If you need a full season's volume or a regular delivery schedule, post a [tender](/rfq): suppliers quote their prices and a reverse auction pushes them down through competition.\n\n[[fig:3]]",
+  "faq": [
+    {
+      "q": "What volume counts as wholesale for road bitumen?",
+      "a": "Wholesale usually starts from one bitumen truck, about 20–30 tonnes. Large-scale purchases are rail lots from 50–60 tonnes and annual contracts for thousands of tonnes."
+    },
+    {
+      "q": "Which grade should I choose: 70/100 or 50/70?",
+      "a": "70/100 is the main grade for temperate climates, while 50/70 is chosen for warmer regions and heavy traffic. The final grade is set by the road design and its climate zone."
+    },
+    {
+      "q": "When is the best time to buy road bitumen?",
+      "a": "Usually off-season: in winter and early spring prices tend to be lower than in summer. Contracting volume in advance with storage at the supplier often pays off."
+    },
+    {
+      "q": "How does GOST 33133 compare with EN 12591?",
+      "a": "Both standards classify bitumen by penetration at 25 °C, and the grades are close: BND 50/70 corresponds to 50/70 under EN 12591. Test sets and limits differ, so name the exact standard in the contract."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Road bitumen grades and equivalents",
+      "columns": [
+        "Grade",
+        "Penetration, 0.1 mm",
+        "EN 12591 equivalent",
+        "Typical use"
+      ],
+      "rows": [
+        {
+          "label": "BND 100/130",
+          "values": [
+            "100–130",
+            "≈ 100/150",
+            "North, cold climate"
+          ]
+        },
+        {
+          "label": "BND 70/100",
+          "values": [
+            "70–100",
+            "70/100",
+            "Temperate zone"
+          ]
+        },
+        {
+          "label": "BND 50/70",
+          "values": [
+            "50–70",
+            "50/70",
+            "South, heavy traffic"
+          ]
+        },
+        {
+          "label": "PMB (PBV)",
+          "values": [
+            "by grade",
+            "PMB, EN 14023",
+            "Motorways, bridges"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Road bitumen in numbers",
+      "items": [
+        {
+          "value": "4.5–6.5 %",
+          "label": "Bitumen share in asphalt mix"
+        },
+        {
+          "value": "140–170 °C",
+          "label": "Transport temperature"
+        },
+        {
+          "value": "20–30 t",
+          "label": "One bitumen truck"
+        },
+        {
+          "value": "50–60 t",
+          "label": "Rail tank car"
+        },
+        {
+          "value": "2713 20",
+          "label": "HS code"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to buy bitumen for the season",
+      "steps": [
+        {
+          "title": "Grade and volume",
+          "text": "Based on design, climate and plant schedule"
+        },
+        {
+          "title": "Delivered prices",
+          "text": "Compare offers to your own site"
+        },
+        {
+          "title": "Supplier check",
+          "text": "Source refinery, certificate, declaration, fleet"
+        },
+        {
+          "title": "Contract",
+          "text": "Temperature, reheating, waiting time, payment"
+        },
+        {
+          "title": "Acceptance",
+          "text": "Sample, temperature, weight, lot certificate"
+        }
+      ]
+    }
+  ]
+}

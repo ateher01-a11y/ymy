@@ -1,0 +1,91 @@
+{
+  "title": "Oil terminal services in a storage and transshipment contract",
+  "metaTitle": "What an oil terminal does for a cargo owner and what to sign",
+  "description": "Services a cargo owner buys from a petroleum terminal: tank storage under GOST 1510, export samples under GOST 2517-2012, EAEU customs warehouse rules and FOB or FCA loading.",
+  "keywords": [
+    "oil terminal",
+    "oil terminal services",
+    "petroleum tank storage",
+    "export sample retention GOST 2517",
+    "customs warehouse EAEU"
+  ],
+  "body": "An oil terminal sells a cargo owner five services: receipt of the parcel from rail, pipeline, truck or tanker, storage in a tank, sampling and quantity measurement, loading onto the next mode of transport and, where needed, storage under customs control. The contract follows the same list. At each step a different document records the quantity and quality of the parcel, so each step needs its own clause.\n\n## Storage of oil products at the terminal under GOST 1510-2022\n\nThe terminal takes product from rail tank cars, a pipeline, road tankers or a vessel and places it in its tank farm. In Russia the storage rules come from GOST 1510-2022, in force since 1 January 2023 in place of GOST 1510-84. Clause 8.5 requires petroleum products to be kept in separate serviceable tanks intended for them. Clause 8.6 assigns tanks to groups of products and allows the same grade to be filled on top of a remainder if the blend still meets its standard. A cargo owner therefore chooses between two options. In a dedicated tank the parcel never meets another client's product, while in a shared tank you get back the grade rather than your own batch.\n\nUnder clause 5.14 every batch travels with a quality passport stating the grade, the reference standard, the test results, the sampling date and the batch number. The storage agreement fixes the free storage period and the start of paid storage. It also sets how mass is measured at receipt and at loading, and when responsibility for quantity passes. The route of a parcel from rail car to vessel is described in the guide to [petroleum transshipment at port](/blog/oil-products-transshipment-port).\n\n[[fig:1]]\n\n## Export and arbitration samples at an oil products terminal\n\nFor a seaborne export cargo, GOST 2517-2012 splits the combined sample into five parts. One goes to the laboratory and two are kept for arbitration. One stays on board, and one is passed to the receiver. Sampling levels and the ratio of spot samples are the same as at any inland depot, so the difference for an exporter lies in these extra parts and in how long they are kept.\n\nThe standard names the retention period for an export sample twice: 3 months in clause 6.7 and 4 months in clause 6.9. Write a specific period into the agreement, together with the place where samples are stored and the procedure for releasing them at the buyer's request. If the buyer appoints an independent inspector, the inspector attends sampling and seals their own parts. The contract states in advance who pays for analysis and inspection and whose result prevails when the figures differ. What the inspector checks during loading is covered in the article on [independent cargo surveyors](/blog/fuel-sampling-surveyor).\n\n## Customs warehouse services under the EAEU Customs Code\n\nSome Russian terminals also hold customs warehouse status. Under Article 155 of the EAEU Customs Code, foreign goods in a customs warehouse are kept without payment of import duties and taxes and retain their status as foreign goods. They may be placed there if their shelf life or sale period exceeds 180 calendar days on the date of declaration (Article 156). The maximum storage period under Article 157 is 3 years.\n\nArticle 158 permits operations to keep the goods intact, inspection and measurement, movement within the warehouse and, with customs permission, sampling and preparation for sale and transport. The classification code must not change and the goods may not be used for their purpose. The parcel can still be sold while it sits there. How a particular operation is treated is a question for your customs broker before the cargo arrives.\n\n[[fig:2]]\n\n## Loading under FOB or FCA and choosing a terminal\n\nLoading into a tanker, barge, rail tank cars or road tankers has to match the Incoterms 2020 rule in the sales contract. FOB belongs to the rules for sea and inland waterway transport and names a port of shipment, so it needs a terminal with a berth in that port. FCA works for any mode of transport. Its named place of delivery may be a terminal or a depot with a rail loading rack. How risk and charges pass under each rule is set out in the [Incoterms reference](/incoterms).\n\n> Before signing, we advise asking the terminal for the list of parameters its own laboratory tests. A common mistake is to learn after loading that a required parameter goes to an outside laboratory, and the quality passport is delayed while the vessel waits.\n\nTerminals and ports can be compared by route and transport mode on the [ports page](/ports), and supplier offers with storage and loading terms are listed in the [petroleum products catalog](/catalog?q=petroleum+products).",
+  "faq": [
+    {
+      "q": "How long does a terminal keep an export sample of a petroleum product?",
+      "a": "GOST 2517-2012 gives 3 months in clause 6.7 and 4 months in clause 6.9. Put the exact period and the storage place into the terminal agreement."
+    },
+    {
+      "q": "How long can goods stay in a terminal's customs warehouse?",
+      "a": "Under Article 157 of the EAEU Customs Code, no longer than 3 years from placement under the customs warehouse procedure."
+    },
+    {
+      "q": "Can a parcel be sold while it is in a customs warehouse?",
+      "a": "Yes. Article 158 of the EAEU Customs Code allows transactions with goods in a customs warehouse, but the goods may not be used for their purpose."
+    }
+  ],
+  "figures": [
+    {
+      "type": "steps",
+      "title": "A parcel's path through an oil terminal",
+      "steps": [
+        {
+          "title": "Receipt",
+          "text": "Rail cars, pipeline, tanker"
+        },
+        {
+          "title": "Storage",
+          "text": "Dedicated or shared tank"
+        },
+        {
+          "title": "Sample",
+          "text": "Export sample in 5 parts"
+        },
+        {
+          "title": "Measurement",
+          "text": "Mass at receipt and loading"
+        },
+        {
+          "title": "Loading",
+          "text": "Under the Incoterms 2020 rule"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Customs warehouse under the EAEU Customs Code",
+      "items": [
+        {
+          "value": "3 years",
+          "label": "Maximum storage period, Art. 157"
+        },
+        {
+          "value": "180 days",
+          "label": "Minimum shelf life of goods, Art. 156"
+        },
+        {
+          "value": "0",
+          "label": "Import duties not paid during storage, Art. 155"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 2517-2012 Petroleum and petroleum products. Methods of sampling",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/15/gost_2517-2012_mezhgosudarstvennyy_standart_neft_i.html"
+    },
+    {
+      "title": "EAEU Customs Code, Chapter 23: customs warehouse procedure (Articles 155–162)",
+      "url": "https://www.tks.ru/codex_eaes/1000000023/"
+    },
+    {
+      "title": "GOST 1510-2022 Petroleum and petroleum products. Marking, packaging, transportation and storage",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_1510-2022_mezhgosudarstvennyy_standart_neft_i.html"
+    },
+    {
+      "title": "International Trade Administration: Know Your Incoterms (Incoterms 2020)",
+      "url": "https://www.trade.gov/print/pdf/node/79"
+    }
+  ]
+}

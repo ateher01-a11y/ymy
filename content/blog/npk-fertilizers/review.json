@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.7,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint ok; 'npk fertilizer' in metaTitle. Confirmed in sources opened this run: GOST 19691-84 (two grades A 1:1:1 17-18% / B 1:1.5:1.5 13-14% N, 19-20% P and K2O, water-soluble 15/16%, upper limits may be exceeded, water 0.8% at shipment, 1-4 mm ≥94%, <1 mm ≤3%, 3 MPa, 100% flowability, quarterly tests, MKR-1.0 up to 1 t, bags ≤50 kg ±1 kg, bulk by agreement, ≤40 °C, 10 tiers, class 3, weak oxidizer, 6/18 months), Cornell 20-5-10 = %N-%P2O5-%K2O, GOST 2081-2010 grade B 46.2% N, GOST 4568-95 first grade 60% K2O. Rate maths checks (316 kg, 41 kg N, 353 kg, 65 kg urea). Recommendation (compare per kg of limiting nutrient) and typical mistake present; no conflict with platform-facts."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: lead pair changed to 16-16-16 and 8-20-20 (equal sum 48%)."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

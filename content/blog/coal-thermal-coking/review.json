@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 59.1,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint clean; GOST 25543-2013 Table 2 (Ro, 24 MJ/kg, Vdaf 8%), Table 12 coking and ship-furnace lists, anthracite A exclusion, blending only by agreement, in force 1.1.2015, and EAEU 2701 12 100 0 'coking coal' (alta.ru) confirmed."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: typical-mistake sentence split, unsupported supplier-practice clause removed; «показатель свободного вспучивания SI»."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "pass",
+      "notes": "Lint clean (keywords[0] 俄罗斯动力煤和炼焦煤 in metaTitle). Confirmed in meganorm GOST 25543-2013: in force 01.01.2015; table 2 Ro/24 MJ/kg/Vdaf 8%; table 9 subtypes by y and SI; table 12 coking list, 2.1/2.2 combustion (all brown/anthracite + non-coking hard coal, А excluded for факельно-слоевые топки), 2.4 ship furnaces Д, ДГ, СС, А, Т; 8.3 brand per seam; 8.5 blending only by agreement with ratios and batch/month/quarter tolerances; 8.6 washed products take the raw coal brand. alta.ru: 2701 = уголь каменный, 2701 12 = битуминозный, 2701 12 100 0 = коксующийся. Natural Chinese, recommendation and typical mistake present. Optional polish: H1 «按GOST…区分…的煤种与牌号» reads stiff; «贵方城市» is odd in a blog voice."
+    }
+  }
+}

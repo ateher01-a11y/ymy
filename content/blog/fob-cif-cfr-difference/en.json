@@ -1,0 +1,72 @@
+{
+  "title": "FOB vs CIF vs CFR under Incoterms 2020 for Sea Shipments",
+  "metaTitle": "FOB vs CIF and CFR: who pays freight and insurance at sea",
+  "description": "Who books the ship, who pays freight and who insures the cargo under FOB, CFR and CIF, where risk passes, how US FOB terms differ and which rule suits bulk or containers.",
+  "keywords": [
+    "fob vs cif",
+    "FOB vs CIF vs CFR",
+    "cif vs cfr",
+    "who pays freight on FOB",
+    "fob cif cfr"
+  ],
+  "body": "FOB vs CIF comes down to who books the ship and who insures the cargo, because under Incoterms 2020 all three common sea rules, FOB, CFR and CIF, pass the risk at the same point: when the goods are on board the vessel at the port of shipment. Under FOB the buyer arranges the vessel and pays the freight. Under CFR the seller pays the freight to the port of destination, and under CIF the seller pays the freight and also buys cargo insurance for the buyer.\n\n## Freight and insurance under FOB, CFR and CIF\n\nUnder FOB (Free On Board) the seller delivers the goods on board a vessel nominated by the buyer, and from that moment the buyer carries the risk. The seller has no obligation to contract for carriage or insurance. So who pays freight on FOB shipping? The buyer, who also chooses the vessel.\n\nUnder CFR (Cost and Freight) the seller contracts for carriage to the named port of destination on usual terms and at its own expense. The risk still passes at the port of shipment once the goods are loaded, so during the voyage the cargo is at the buyer's risk even though the seller paid the freight. The seller is not obliged to insure, and the ICC checklist suggests CFR when the buyer does not want the seller to pay for cover.\n\nUnder CIF (Cost, Insurance and Freight) the seller does everything it does under CFR and also insures the cargo at its own expense. Minimum cover corresponds to Institute Cargo Clauses (C), which cover a list of named perils, and the parties may agree wider cover. Export clearance under all three rules is the seller's job, while import customs and duties are the buyer's.\n\n[[fig:1]]\n\n## How FOB and CIF offers compare in contract value\n\nA CFR amount includes the freight, a CIF amount includes freight and the insurance premium, and a FOB amount stops at the ship's rail in the port of shipment. Offers on different rules are therefore compared only after they are brought to one basis. To a FOB offer the buyer adds its own freight rate and insurance and gets a figure comparable with CIF to the same destination port.\n\nThe C rules have two different points. Risk passes at the port of shipment, while the seller's charges run to the port of destination, which is why the contract says CIF Mersin Incoterms 2020 although delivery under the rule took place at loading. If a ship carrying a CFR cargo sinks on the way, the loss falls on the buyer, and that buyer should insure the cargo itself.\n\n## FOB in Incoterms and FOB in US domestic sales\n\nThe question of how FOB can differ from FOB usually comes from US practice. Section 2-319 of the Uniform Commercial Code has its own F.O.B. terms. With F.O.B. the place of shipment, the seller ships the goods there and bears the expense and risk of putting them into the carrier's possession. With F.O.B. the place of destination, the seller transports the goods at its own expense and risk to that place and tenders delivery there. A quote that names a US inland point may be read under the UCC, so an international contract should spell out FOB with the port and the words Incoterms 2020.\n\n## Typical FOB mistake with containers\n\nICC addresses this mistake in its notes to FOB. Exporters use the rule for containers that they hand to a terminal several days before loading, where the box is already out of their control, while under FOB the risk passes only on board. For that case ICC recommends FCA. For the same reason multimodal shipments use CPT instead of CFR and CIP instead of CIF, and CIP in the 2020 edition carries the wider Clauses (A) cover.\n\n[[fig:2]]\n\nFor bulk and liquid cargo loaded straight on board, such as petroleum products in tankers, fertilizers, rolled steel and coal, the three sea rules fit well. The full set of eleven rules is explained in the article on [Incoterms 2020 explained](/blog/incoterms-2020-guide).\n\n## Is FOB or CIF better for the buyer\n\nFOB suits a buyer that has its own forwarder, known freight rates and an insurer, because it then chooses the vessel, the laycan and the line itself. CFR and CIF make sense when the seller gets a better freight rate on its route, although the buyer then gives up the choice of ship. Under CIF we advise checking the insurance clauses in the contract: Clauses (C) cover fewer risks than (A), so for valuable cargo the cover is extended in a separate clause.\n\nWhen payment is by letter of credit, the bank normally asks for an on-board bill of lading, and under UCP 600 the original transport documents are presented no later than 21 calendar days after shipment. How a bank examines those documents is shown in the article on the [letter of credit](/blog/letter-of-credit).\n\n## Freight rates and delivery terms on YMY\n\nSea freight rates by route are published in the [sea freight section](/freight), the eleven rules are broken down in the [Incoterms reference](/incoterms), and supplier offers with their delivery terms appear in the [catalog](/catalog?q=petroleum+products+by+sea). Payment goes by bank transfer under the contract with the supplier, and a letter of credit or deferred payment is agreed with that supplier.",
+  "faq": [
+    {
+      "q": "Who pays freight in CIF?",
+      "a": "The seller pays freight and minimum insurance to the named port of destination. The risk still passes to the buyer when the goods are on board at the port of shipment."
+    },
+    {
+      "q": "What insurance must the seller buy under CIF?",
+      "a": "Under Incoterms 2020 the minimum is Institute Cargo Clauses (C). Wider cover, for example Clauses (A), is written into the contract separately."
+    },
+    {
+      "q": "Is FOB or CIF better?",
+      "a": "FOB is better for a buyer with its own forwarder, freight rates and insurer, because it controls the vessel. CIF is convenient when the seller has cheaper freight on the route, but check that the insurance cover is wide enough."
+    },
+    {
+      "q": "Can FOB be used for container shipments?",
+      "a": "ICC advises against it: containers are handed to the terminal before loading, while FOB risk passes only on board. FCA fits containers, and CPT or CIP fit multimodal carriage."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ICC, Incoterms 2020 Checklist and Flowcharts (2024)",
+      "url": "https://library.iccwbo.org/content/clp/Others/incoterms_2020_checklist_2024-update.pdf"
+    },
+    {
+      "title": "ICC, Incoterms 2020: Introduction",
+      "url": "https://library.iccwbo.org/content/tfb/BOOKS/BK_0049/BK_0049_03_Introduction.htm"
+    },
+    {
+      "title": "Uniform Commercial Code § 2-319. F.O.B. and F.A.S. Terms (Cornell LII)",
+      "url": "https://www.law.cornell.edu/ucc/2/2-319"
+    },
+    {
+      "title": "ICC Uniform Customs and Practice for Documentary Credits, UCP 600 (text)",
+      "url": "https://eclass-b.uoa.gr/modules/document/file.php/LAW1023/UCP%20600.pdf"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "FOB, CFR and CIF under Incoterms 2020",
+      "columns": ["Obligation", "FOB", "CFR", "CIF"],
+      "rows": [
+        { "label": "Contract of carriage", "values": ["Buyer", "Seller", "Seller"] },
+        { "label": "Cargo insurance", "values": ["Not required", "Not required", "Seller, Clauses (C)"] },
+        { "label": "Risk passes", "values": ["On board, port of shipment", "On board, port of shipment", "On board, port of shipment"] },
+        { "label": "Export clearance", "values": ["Seller", "Seller", "Seller"] },
+        { "label": "Import and duties", "values": ["Buyer", "Buyer", "Buyer"] }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Sea rules in figures",
+      "items": [
+        { "value": "(C)", "label": "Minimum insurance under CIF" },
+        { "value": "4", "label": "Sea rules: FAS, FOB, CFR, CIF" },
+        { "value": "FCA", "label": "Instead of FOB for containers" }
+      ]
+    }
+  ]
+}

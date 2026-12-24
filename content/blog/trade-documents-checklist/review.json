@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 59.8,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok; Advego water 59.8, nausea 3.61. Confirmed this run on tks.ru: TK EAEU art.108 p.1 (14 sub-items; sub-items 1, 4, 5, 6, 10), p.2, p.3 with exceptions; art.89 road (seller and buyer per commercial documents, HS code at least 6 digits, gross weight), sea (general declaration, cargo declaration, crew list), rail (transfer statement, stations, 6-digit code, gross weight in kg, container numbers); KTM 143, 144 on sudact."
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint ok. Confirmed: EAEU CC art.89 (road and rail data incl. 6-digit code, gross weight in kg, container numbers; ship general and cargo declarations, crew list), art.108 p.1 (14 sub-paragraphs, sub.1, 4, 5, 6, 10), p.2, p.3; KTM 143, 144, 148; CMR art.1 and 4. Stage structure, recommendation and typical mistake present."
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

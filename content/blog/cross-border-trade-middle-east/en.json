@@ -1,0 +1,105 @@
+{
+  "title": "Trade with the Middle East under UAE, Saudi and Iranian Import Rules",
+  "metaTitle": "Export to UAE and Gulf markets: duty base, SABER, Iran FTA",
+  "description": "How to export to the UAE, Saudi Arabia and Iran from Russia: UAE duty and VAT on the CIF value, how SABER clears regulated goods and what the EAEU and Iran FTA changes.",
+  "keywords": [
+    "export to uae",
+    "uae customs duty cif",
+    "saber saudi arabia registration",
+    "eaeu iran free trade agreement",
+    "trade with the middle east"
+  ],
+  "body": "Before you price an export to UAE importers or to buyers in Saudi Arabia and Iran, sort the three countries by their import rules. Each one changes the contract in a different place. In the UAE the importer pays duty and VAT on a value that includes freight and insurance, Saudi Arabia clears regulated products only through the SABER platform, and a free trade agreement between the EAEU and Iran has been in force since 15 May 2025. These three conditions decide the delivery rule, the document set and which party answers for getting the cargo admitted.\n\n## Import duty and its base when you export to the UAE\n\nThe official UAE government portal u.ae states that customs tariffs in the country range from 0 to 5% and gives the Dubai tariff as 5% of the value of the goods on a CIF basis, that is, cost, insurance and freight; alcoholic drinks carry 50% and cigarettes 100%. Import VAT comes on top: Federal Decree-Law No. 8 of 2017 sets a standard rate of 5% (Article 3), makes the importer liable for it (Article 4) and charges it on the customs value including insurance and freight, plus customs fees and any excise tax paid on import (Article 35). A typical exporter mistake is selling FOB and quoting the importer clearance charges calculated on the FOB amount, because both the duty and the VAT base include freight and insurance, and the difference surfaces only when the goods arrive. The rate for a specific HS code is still confirmed with the importer or a UAE customs broker before the offer goes out. So when selling FOB or FCA, the offer states which value the buyer's duty estimate was based on. How charges and risks are split between the parties is shown in the [Incoterms reference](/incoterms).\n\n[[fig:1]]\n\n## Shipping regulated goods to Saudi Arabia through SABER\n\nThe US International Trade Administration describes SABER as an online tool of the Saudi standards body SASO that links importers, SASO-approved certification bodies and Saudi customs. It replaces the earlier certificate of conformity and pre-shipment inspection. For a regulated product the importer registers it and an approved certification body assesses conformity. If the product passes, it gets a certificate of conformity, and the importer then receives a shipment certificate and sends it to customs. For an unregulated product the importer self-declares it with technical files and also receives a shipment certificate. That page describes the 2018 rollout. After December 2018 customs were to clear only products logged in SABER, and current requirements are checked with SASO.\n\nWe recommend agreeing in writing with the importer, before the contract is signed, whether the product is regulated and who registers it in SABER. Without a record in the system the cargo will not be released. The Harmonized System code is worth checking early in the [HS code reference](/hs), because both regulation and the duty rate depend on it.\n\n[[fig:2]]\n\n## The EAEU and Iran free trade agreement\n\nThe full free trade agreement between the EAEU, its member states and Iran entered into force on 15 May 2025. It replaced the interim agreement that had applied since 2019 to a limited list of goods. According to ALTA, it gives mutual preferential access for 90% of tariff lines, and Iran's average import duty on goods from the EAEU is to fall from 20% to 4.5%.\n\nThe preference applies only to goods whose origin is proven under the agreement's rules. Without such proof there is no reduced rate. Which origin document a given item needs is checked against the agreement text and confirmed with a customs broker, and the general rules on origin certificates are explained in the article on the [certificate of origin](/blog/certificate-of-origin). For Iran sanctions screening comes first. The counterparty and its bank are checked before the contract is signed, not after shipment.\n\n## Documents and payment when you export to the UAE and the Gulf\n\nThe basic set for a sea shipment is the same across the region: a contract with an Incoterms 2020 rule, an invoice, a packing list, a bill of lading and a document of origin. Destination requirements such as SABER come on top. The list is best attached to the contract as a separate schedule, with the responsible party named against each line, and the full list for a cross-border deal is in our [trade documents checklist](/blog/trade-documents-checklist).\n\nOn YMY, payment is made by bank transfer under the contract between the buyer and the supplier, and a letter of credit or deferred payment is agreed between them. Before a first deal with a new buyer from the region, the [counterparty check](/check) shows the company's profile and verification level on YMY, its deal and dispute history, the sanctions-list result and links to official registers. For regular volumes an importer can post a tender or reverse auction and compare offers on equal terms for volume, delivery rule and schedule. Current export offers are listed in the [catalog](/catalog?q=export).",
+  "faq": [
+    {
+      "q": "On what value is UAE import duty calculated?",
+      "a": "According to the UAE government portal, tariffs range from 0 to 5%, and in Dubai the rate is 5% of the CIF value, meaning the goods plus insurance and freight. Import VAT of 5% under Federal Decree-Law No. 8 of 2017 is charged on the customs value with freight and insurance, plus customs fees and excise; the rate for your HS code is confirmed with a UAE customs broker."
+    },
+    {
+      "q": "What is SABER and who registers the goods in it?",
+      "a": "SABER is SASO's online conformity tool that links importers, approved certification bodies and Saudi customs. The shipment certificate is issued to the importer, so the contract states which party prepares the SABER documents."
+    },
+    {
+      "q": "What duties does Iran apply to goods from Russia?",
+      "a": "Since 15 May 2025 the EAEU and Iran free trade agreement has been in force: according to ALTA, preferences cover 90% of tariff lines, and Iran's average duty on EAEU goods is to fall from 20% to 4.5%. The rate for a specific code is checked in the agreement text."
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. International Trade Administration: Saudi Arabia, testing, inspection and certification (SABER)",
+      "url": "https://www.trade.gov/saudi-arabia-testing-inspection-and-certification"
+    },
+    {
+      "title": "ALTA: the full EAEU and Iran free trade agreement entered into force (in Russian)",
+      "url": "https://www.alta.ru/ts_news/119082/"
+    },
+    {
+      "title": "UAE Government portal u.ae: customs tariffs and fees (0–5%, Dubai 5% of CIF value, alcohol 50%, cigarettes 100%)",
+      "url": "https://u.ae/information-and-services/finance-and-investment/taxation/clearing-the-customs-and-paying-customs-duty"
+    },
+    {
+      "title": "UAE Ministry of Finance: Federal Decree-Law No. 8 of 2017 on VAT, Articles 3, 4 and 35 (English translation)",
+      "url": "https://mof.gov.ae/wp-content/uploads/2025/12/Federal-Decree-Law-No.-8-of-2017-and-amendments-en-3.12.25.pdf"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Import rules in three countries of the region",
+      "columns": [
+        "Country",
+        "Main import condition",
+        "What to put in the contract"
+      ],
+      "rows": [
+        {
+          "label": "UAE",
+          "values": [
+            "5% duty on CIF, 5% import VAT",
+            "Which value the duty estimate uses"
+          ]
+        },
+        {
+          "label": "Saudi Arabia",
+          "values": [
+            "Release only through SABER",
+            "Who registers product and shipment"
+          ]
+        },
+        {
+          "label": "Iran",
+          "values": [
+            "FTA with EAEU from 15.05.2025",
+            "Proof of origin of the goods"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "A regulated product into Saudi Arabia through SABER",
+      "steps": [
+        {
+          "title": "Registration",
+          "text": "The product is entered in SABER"
+        },
+        {
+          "title": "SASO body",
+          "text": "An approved body assesses conformity"
+        },
+        {
+          "title": "Certificate",
+          "text": "A product certificate of conformity is issued"
+        },
+        {
+          "title": "Shipment",
+          "text": "The importer gets a shipment certificate"
+        },
+        {
+          "title": "Customs",
+          "text": "Release based on SABER data"
+        }
+      ]
+    }
+  ]
+}

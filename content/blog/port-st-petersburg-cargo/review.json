@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 60.7,
+    "classicNausea": 4.36
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean; all registry figures (147 berths, 21 713,63 m, 13/347/50 m, 111 004 thousand t, liquid/dry/ro-ro/TEU, tanks 341,6/251,5, ПКТ, Петролеспорт, ПНТ, Газпромнефть Терминал СПб, ТРАНСОЙЛ, МП СПб, ББТ) confirmed on rulaws.ru. Minor: the registry has no stated operator count; '30 операторов' matches the 30-name list in section 8, but 'около 30' or 'в списке 30 операторов' would be safer. Water 60.7% is close to the limit."
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint en ok; metaTitle has 'port of saint petersburg russia'. All register figures confirmed in AD-39-r (ed. 24.07.2023) on rulaws: entry Б-1, 30 operators, 147 berths, 21,713.63 m, 111,004 kt (19,780 / 37,232.8 / 750 kt, 4,312.6k TEU), 13/347/50 m, tanks 341.6 / 251.5 kt, year-round with icebreakers; PKT berths 82-87, 5 berths, 1,250k TEU, 547.7k m2, berth limits; PNT 7 berths, 15,000 kt, 338.84 kt, berths 3-4 11/240/45; Petrolesport 13 berths 14,016 kt incl. 1,000k TEU, 2,016 kt dry; MP SPb 29 berths 9,734.6 / 9,399.8 kt; BBT 2 berths 8,200 kt, 11 m, chemicals 251 kt; Gazpromneft 800 kt 6.3 m; TRANSOIL 240 kt 6.5 m. Optional polish: write 'the port of Saint Petersburg, Russia' with a comma in the intro."
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

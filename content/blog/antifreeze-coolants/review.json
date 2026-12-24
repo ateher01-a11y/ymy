@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 58.8,
+    "classicNausea": 4
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: G-class ↔ TL 774 mapping now only G11=TL 774 C, G12++=TL 774 G, G13=TL 774 J, each confirmed on Liqui Moly KFS 11/12++/13 approval lists (D/F and L dropped, fig. 1 rebuilt); new H2 on G12 vs G13 from those pages (same glycol hybrid base, different norm; KFS 12++ also MB 325.5/325.6, MAN 324 Si-OAT); Wikipedia chemistry claims and source removed; п. 3.5 wording «в малых партиях не менее трёх единиц»."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

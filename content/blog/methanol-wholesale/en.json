@@ -1,0 +1,118 @@
+{
+  "title": "Russian Methanol Grades A and B Under GOST 2222-2025 Compared With IMPCA",
+  "metaTitle": "Methanol grades: GOST 2222-2025 A and B vs IMPCA spec",
+  "description": "Where Russian grade A and grade B methanol are used, how their limits compare with the IMPCA reference specification, and how methanol is sampled, stored and shipped as UN 1230.",
+  "keywords": [
+    "methanol grades",
+    "IMPCA methanol specification",
+    "GOST 2222-2025 methanol",
+    "methanol UN 1230 transport",
+    "grade A methanol"
+  ],
+  "body": "Russian methanol grades are set by GOST 2222, and since 1 March 2026 product is made to the new edition, GOST 2222-2025, in two grades: A for organic synthesis and B for the gas industry, extraction and fuel. On the world market the usual yardstick is the IMPCA Methanol Reference Specifications, so a buyer of Russian methanol needs to know how grade A compares with it. Methanol travels as a class 3 dangerous good under UN 1230, in bulk tanks or in steel drums and cans.\n\n## Methanol grades A and B and where they are used\n\nAnnex A of GOST 2222-2025 recommends grade A for basic organic synthesis. Grade B serves the oil and gas industry for removing hydrate plugs in pipelines and testing wells, forestry chemicals and pharmaceuticals for extraction, and power units as fuel. For synthesis we advise grade A only, because grade B allows ten times more chlorides and sulfur and fifty times more volatile iron.\n\nThe new edition replaced the previous one. State the year of the standard in the contract, and check in the quality certificate which edition the lot was tested to.\n\n## Quality certificate limits for Russian methanol\n\nTable 1 of the standard sets 16 properties. Common to both grades are a colourless clear liquid, density of 0.790–0.792 g/cm³ at 20 °C, a boiling range of 64.0–65.5 °C and full miscibility with water without turbidity. The grades differ in impurities.\n\n[[fig:1]]\n\nElectrical conductivity, ethanol, colour and ammonia are specified for grade A only. When product ships from a tank, the producer may test the combined sample only for appearance, density, miscibility, water and permanganate time. If you need the other properties, write a full lot analysis into the contract. A typical buyer's mistake is to accept a grade B certificate with good water and density as fit for synthesis, although its chlorides and iron do not meet grade A.\n\n## How GOST methanol grades compare with the IMPCA specification\n\nThe IMPCA Reference Specifications, version 9 of 10 June 2021, require purity of at least 99.85% on a dry basis, water of no more than 0.100%, chloride and sulfur of no more than 0.5 mg/kg each, iron in solution of no more than 0.10 mg/kg and a permanganate time of at least 60 minutes at 15 °C. Grade A is tighter on water at 0.05%. Its chloride and sulfur limits of 0.0001% equal 1 mg/kg, twice the IMPCA ceiling, and GOST measures volatile iron while IMPCA measures iron in solution, so the two figures are not the same test.\n\nSo a cargo bought as GOST grade A is not automatically on-spec for an IMPCA contract. If you resell on IMPCA terms, name IMPCA as the quality basis in the purchase contract and ask for an analysis by its methods, such as ASTM E1064 for water and ASTM D1363 for permanganate time. IMPCA also limits acetone to 30 mg/kg and ethanol to 50 mg/kg, which the Russian certificate does not report in that form.\n\n## Safety in receiving and storage\n\nGOST 2222-2025 classes methanol as a highly flammable liquid: flash point 6 °C, autoignition 440 °C, flammability limits of 6.98–35.5% by volume. By its effect on people it is hazard class 3, a dose of 30 g taken by mouth is fatal, and it passes through intact skin. Workplace air limits are 15 mg/m³ as a single maximum and 5 mg/m³ as a shift average. The store therefore needs supply and exhaust ventilation and explosion-proof electrics, pipelines are earthed, and staff wear goggles, rubber gloves and a gas mask with an A, AX or SX filter.\n\n## Transport of methanol in bulk and packages\n\nUnder the UN Recommendations methanol is class 3, UN 1230, proper shipping name METHANOL; Russian rail adds classification code 3222 and emergency card 319. In bulk it moves in rail tank cars, tank containers and road tankers. Packed product goes in steel drums and cans or in combination packaging certified for dangerous goods, and the standard bans galvanised packaging and containers made of dielectric material. Options for liquids in tank containers are compared in the article on [flexitanks and ISO tanks](/blog/flexitank-iso-tank-liquids), and routes for hazardous cargo are on the [logistics page](/logistics).\n\n[[fig:2]]\n\n## Lot sampling and shelf life\n\nFor delivery in tank cars, a lot is all cars filled at the same time. Spot samples of at least 250 cm³ are taken from each car and each road tanker compartment at 250 mm above the bottom; from drums and cans, 5% of units but no fewer than two. If any property fails, the analysis is repeated on a double sample, and its result applies to the whole lot. The guarantee is six months from production, so match the production date on the certificate to your consumption plan.\n\n## Finding methanol suppliers on YMY\n\nOffers in the [methanol catalog](/catalog?q=methanol) are compared with delivery to your city, and for regular volumes with a set grade and schedule a [tender](/rfq) works better. Before the first payment, look at the supplier's profile and deal history in the [counterparty check](/check). Payment goes by bank transfer under the contract with the supplier, and a letter of credit or deferral is agreed with that supplier; quality is the supplier's responsibility under the contract and the certificate.",
+  "faq": [
+    {
+      "q": "How does grade A methanol differ from grade B?",
+      "a": "Under GOST 2222-2025 grade A has tighter limits for water (0.05% against 0.08%), chlorides, sulfur and iron, and only grade A is tested for ethanol, colour and conductivity. Grade A is for organic synthesis, grade B for the gas industry, extraction and fuel."
+    },
+    {
+      "q": "Does GOST grade A methanol meet IMPCA?",
+      "a": "Not automatically. Grade A is tighter on water, but its chloride and sulfur limits of 1 mg/kg are twice the IMPCA limit of 0.5 mg/kg, so an IMPCA contract needs an analysis by IMPCA methods."
+    },
+    {
+      "q": "What is the UN number for methanol?",
+      "a": "UN 1230, class 3, proper shipping name METHANOL. Russian rail also uses classification code 3222 and emergency card 319."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 2222-2025 Technical methanol. Specifications (in force from 01.03.2026)",
+      "url": "https://meganorm.ru/mega_doc/norm_update_01122025/gost_gosudarstvennyj-standart/0/gost_2222-2025_mezhgosudarstvennyy_standart_metanol.html"
+    },
+    {
+      "title": "GOST 2222-2025 record in the Meganorm database",
+      "url": "https://meganorm.ru/Index/85/85909.htm"
+    },
+    {
+      "title": "IMPCA Methanol Reference Specifications, version 9, June 2021 (Methanol Institute)",
+      "url": "https://www.methanol.org/wp-content/uploads/2021/11/IMPCA-Ref-Spec-01-July-2021.pdf"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "GOST 2222-2025 limits for grades A and B",
+      "columns": [
+        "Property, max",
+        "Grade A",
+        "Grade B"
+      ],
+      "rows": [
+        {
+          "label": "Water",
+          "values": [
+            "0.05%",
+            "0.08%"
+          ]
+        },
+        {
+          "label": "Aldehydes and ketones",
+          "values": [
+            "0.003%",
+            "0.008%"
+          ]
+        },
+        {
+          "label": "Chlorides",
+          "values": [
+            "0.0001%",
+            "0.001%"
+          ]
+        },
+        {
+          "label": "Sulfur",
+          "values": [
+            "0.0001%",
+            "0.001%"
+          ]
+        },
+        {
+          "label": "Volatile iron",
+          "values": [
+            "0.00001%",
+            "0.0005%"
+          ]
+        },
+        {
+          "label": "Permanganate time, min",
+          "values": [
+            "60 min",
+            "30 min"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Methanol as a dangerous good",
+      "items": [
+        {
+          "value": "UN 1230",
+          "label": "UN number, class 3"
+        },
+        {
+          "value": "6 °C",
+          "label": "flash point"
+        },
+        {
+          "value": "3222",
+          "label": "Russian rail code"
+        },
+        {
+          "value": "6 months",
+          "label": "shelf-life guarantee"
+        }
+      ]
+    }
+  ]
+}
