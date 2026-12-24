@@ -323,20 +323,21 @@ model Membership {
 }
 
 model Category {
-  id       String     @id @default(cuid())
-  slug     String     @unique
-  name     Json // localized
-  icon     String?
-  parentId String?
-  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
-  children Category[] @relation("CategoryTree")
-  sort     Int        @default(0)
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  name          Json // localized
+  icon          String?
+  parentId      String?
+  parent        Category?      @relation("CategoryTree", fields: [parentId], references: [id])
+  children      Category[]     @relation("CategoryTree")
+  sort          Int            @default(0)
   // Goods of the tree (prisma/data/goods): HS codes (the first is the main one), usual unit, raw materials it is made from (category slugs).
-  hsCodes  String[]   @default([])
-  unit     String?
-  madeFrom String[]   @default([])
-  products Product[]
-  rfqs     Rfq[]
+  hsCodes       String[]       @default([])
+  unit          String?
+  madeFrom      String[]       @default([])
+  products      Product[]
+  rfqs          Rfq[]
+  producerItems ProducerItem[]
 
   @@index([parentId])
 }
@@ -1658,6 +1659,8 @@ model Producer {
   company Company?        @relation(fields: [companyId], references: [id], onDelete: SetNull)
   claims  ProducerClaim[]
   managed ManagedAccount?
+  items   ProducerItem[]
+  asks    ItemRequest[]
 
   @@index([country, hidden])
   @@index([stage])
@@ -1687,6 +1690,66 @@ model ProducerClaim {
   producer Producer @relation(fields: [producerId], references: [id], onDelete: Cascade)
 
   @@index([status])
+  @@index([producerId])
+}
+
+// Goods read from the companies' own sites (scripts/producer-items): not offers. The price is the one published there
+// on `seenAt`, shown as approximate; pictures are never copied. When the company claims its page they become its drafts.
+model ProducerItem {
+  id         String   @id @default(cuid())
+  // Hash of the source address: the same page gives the same row at the next collection.
+  key        String   @unique
+  slug       String   @unique
+  producerId String
+  categoryId String
+  name       String // as on the company's site, in `lang`
+  lang       String?
+  brand      String?
+  sku        String?
+  attributes Json // [{ key, value }]
+  price      Decimal? @db.Decimal(18, 4)
+  currency   String?
+  unit       String? // only when the site states it
+  sourceUrl  String
+  seenAt     DateTime @db.Date
+  // Lower-case name, brand, article number and characteristics for search.
+  search     String
+  // Place among the company's goods: lists take one from each company in turn.
+  rank       Int      @default(0)
+  hidden     Boolean  @default(false)
+
+  producer Producer      @relation(fields: [producerId], references: [id], onDelete: Cascade)
+  category Category      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  asks     ItemRequest[]
+
+  @@index([categoryId, rank])
+  @@index([producerId])
+  @@index([rank, key])
+}
+
+// "Send me photos and a quotation": a buyer's request for goods of a company that has not joined yet.
+// The operator passes it to the company; the buyer's contacts are not in the letter to it.
+model ItemRequest {
+  id         String   @id @default(cuid())
+  itemId     String?
+  producerId String
+  itemName   String
+  wants      String[] // PHOTO, QUOTE
+  name       String
+  company    String?
+  email      String
+  phone      String?
+  quantity   String?
+  city       String?
+  message    String?
+  lang       String   @default("en")
+  status     String   @default("NEW") // NEW | SENT (passed to the company) | ANSWERED | CLOSED
+  createdAt  DateTime @default(now())
+
+  item     ProducerItem? @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  producer Producer      @relation(fields: [producerId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
   @@index([producerId])
 }
 

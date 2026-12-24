@@ -12,6 +12,11 @@ import { flag } from "@/components/site/blocks";
 import { pageMeta, sentences } from "@/lib/seo";
 import { urlKey } from "@/lib/slug";
 import { JsonLd } from "@/components/site/json-ld";
+import { goodsTree } from "@/lib/goods";
+import { findItems, type ItemTile } from "@/lib/producer-items";
+import { ItemCard } from "@/components/site/producer-items";
+import { TileGrid } from "@/components/site/product-tile";
+import type { GoodsTree } from "@/lib/goods";
 import { producerLd } from "@/lib/structured-data";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 
@@ -75,12 +80,13 @@ async function Producer({ params, searchParams }: { params: PageProps<"/[lang]/p
     take: 8,
     select: { slug: true, name: true },
   });
-  return <View lang={lang} dict={dict} p={p} similar={similar} letterKey={fromLetter ? p.letterKey : undefined} />;
+  const [items, tree] = await Promise.all([findItems({ lang, producerId: p.id, take: 60 }), goodsTree()]);
+  return <View lang={lang} dict={dict} p={p} items={items.items} tree={tree} similar={similar} letterKey={fromLetter ? p.letterKey : undefined} />;
 }
 
 type P = NonNullable<Awaited<ReturnType<typeof db.producer.findUnique>>>;
 
-function View({ lang, dict, p, similar, letterKey }: { lang: Locale; dict: Dictionary; p: P; similar: { slug: string; name: string }[]; letterKey?: string }) {
+function View({ lang, dict, p, items, tree, similar, letterKey }: { lang: Locale; dict: Dictionary; p: P; items: ItemTile[]; tree: GoodsTree; similar: { slug: string; name: string }[]; letterKey?: string }) {
   const t = dict.producers;
   const prods = productList(p.products, lang);
   const about = tr(p.about, lang);
@@ -141,7 +147,7 @@ function View({ lang, dict, p, similar, letterKey }: { lang: Locale; dict: Dicti
           <section className="mt-6 text-sm">
             <h2 className="mb-2 text-xl text-black">{t.contacts}</h2>
             {site && <p>{t.website}: <a href={site} target="_blank" rel="nofollow noopener noreferrer" className="text-brand hover:underline">{p.domain ?? p.website}</a></p>}
-            <p className="mt-2 text-muted">{t.noPrices}</p>
+            {items.length === 0 && <p className="mt-2 text-muted">{t.noPrices}</p>}
           </section>
 
           <div className="mt-8 border border-line p-5">
@@ -149,6 +155,14 @@ function View({ lang, dict, p, similar, letterKey }: { lang: Locale; dict: Dicti
             <p className="mt-1 text-sm text-slate-600">{t.buyText}</p>
             <Link href={`/${lang}/rfq/new`} className="mt-3 inline-block bg-brand px-5 py-2 text-white">{t.buyCta}</Link>
           </div>
+
+          {items.length > 0 && (
+            <section className="mt-8" data-testid="producer-items">
+              <h2 className="mb-2 text-xl text-black">{dict.producerItems.title}</h2>
+              <p className="mb-4 text-sm text-muted">{dict.producerItems.note}</p>
+              <TileGrid>{items.map((i) => <ItemCard key={i.id} i={i} tree={tree} lang={lang} dict={dict} />)}</TileGrid>
+            </section>
+          )}
 
           {similar.length > 0 && (
             <section className="mt-8">

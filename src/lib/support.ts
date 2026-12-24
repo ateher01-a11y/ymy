@@ -251,16 +251,16 @@ async function mailLead(subject: string, text: string) {
   }).catch(() => null);
 }
 
-const KIND_RU: Record<string, string> = { SUPPLIER: "Заявка поставщика", CONTACT: "Сообщение с сайта", QUESTION: "Вопрос", CALLBACK: "Просят перезвонить", CHAT: "Клиент из чата ждёт менеджера" };
+const KIND_RU: Record<string, string> = { SUPPLIER: "Заявка поставщика", CONTACT: "Сообщение с сайта", QUESTION: "Вопрос", CALLBACK: "Просят перезвонить", CHAT: "Клиент из чата ждёт менеджера", ITEM: "Запрос фото и КП по товару производителя" };
 
 /** A new site request (any form): Telegram + e-mail to the operator. Never throws. */
-export async function notifyInquiry(i: { id: string; kind: string; name: string; company?: string | null; email?: string | null; phone?: string | null; message?: string | null; lang?: string | null; chatId?: string | null }) {
+export async function notifyInquiry(i: { id: string; kind: string; name: string; company?: string | null; email?: string | null; phone?: string | null; message?: string | null; lang?: string | null; chatId?: string | null; tab?: string }) {
   const lines = [
     `🔔 ${KIND_RU[i.kind] ?? i.kind}`,
     `${i.name}${i.company ? `, ${i.company}` : ""}`,
     [i.phone, i.email].filter(Boolean).join(" · "),
     i.message ? `\n${i.message.slice(0, 1500)}` : "",
-    `\n${i.chatId ? adminLink(i.chatId) : `${siteBase()}/ru/admin?tab=inquiries`}${i.chatId ? `\n#c_${i.chatId}` : ""}`,
+    `\n${i.chatId ? adminLink(i.chatId) : `${siteBase()}/ru/admin?tab=${i.tab ?? "inquiries"}`}${i.chatId ? `\n#c_${i.chatId}` : ""}`,
   ].filter(Boolean);
   const text = lines.join("\n");
   await Promise.all([telegram(text), mailLead(`YMY: ${KIND_RU[i.kind] ?? i.kind} — ${i.name}`, text)]).catch(() => null);

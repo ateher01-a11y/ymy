@@ -12,6 +12,7 @@ import { requireAdmin } from "@/lib/admin";
 import { dbAll as db } from "@/lib/db";
 import { getDictionary, hasLocale, type Locale } from "@/lib/i18n";
 import { mailConfigured, sendMail } from "@/lib/mail";
+import { itemsToDrafts } from "@/lib/producer-items";
 import { FREE_MAIL, emailOnDomain } from "@/lib/producers";
 import { setSetting } from "@/lib/settings";
 import { entitySlug } from "@/lib/slug";
@@ -117,8 +118,9 @@ async function takeOver(producerId: string, email: string, name: string | null, 
     }
     await tx.membership.create({ data: { userId: user.id, companyId: company.id, role: "owner" } });
     await tx.producer.update({ where: { id: p.id }, data: { companyId: company.id, stage: "CLAIMED", stageAt: new Date() } });
+    await itemsToDrafts(tx, p.id, company.id, p.country);
     return { user, company, producer: p };
-  });
+  }, { timeout: 30_000 });
 }
 
 /** The link from the e-mail: the address is proven, so the account is created (or joined) and signed in. */

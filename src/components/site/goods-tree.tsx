@@ -78,7 +78,7 @@ export function GoodsInside({ lang, dict, tree, counts, slug }: Props & { slug: 
 }
 
 /** One kind of goods: HS codes, usual unit, what it is made from and what is made of it, tender and sale buttons. */
-export function GoodsCard({ lang, dict, tree, counts, slug }: Props & { slug: string }) {
+export function GoodsCard({ lang, dict, tree, counts, slug, offers }: Props & { slug: string; offers: number }) {
   const c = tree.bySlug.get(slug);
   if (!c?.hsCodes.length) return null;
   const g = dict.goods;
@@ -86,7 +86,6 @@ export function GoodsCard({ lang, dict, tree, counts, slug }: Props & { slug: st
   const used = tree.usedFor(c);
   const also = (tree.children.get(c.parentId ?? "") ?? []).filter((x) => x.id !== c.id);
   const units = dict.lot.units as Record<string, string>;
-  const offers = counts.get(slug) ?? 0;
   return (
     <section className="mb-8 space-y-6 border border-line bg-white p-5" data-testid="goods-card">
       <dl className="flex flex-wrap gap-x-10 gap-y-3 text-sm">
