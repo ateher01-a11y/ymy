@@ -10,7 +10,7 @@ import { availableParallelism, tmpdir } from "node:os";
 import { join } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { readGoodsTree } from "../../prisma/goods-tree";
-import type { ItemRow } from "../../prisma/producer-items";
+import { itemKey, type ItemRow } from "../../prisma/producer-items";
 import { COMMODITIES, FARM, FOOD, INDUSTRY } from "./commodities";
 import { GAPS, GAPS_RETAIL } from "./gaps";
 import { LEXICON } from "./lexicon";
@@ -294,6 +294,16 @@ async function main() {
   writeFileSync(report, JSON.stringify({ stat, out, missed } satisfies Part));
 }
 
+/** Goods that a person moved to another kind, left out or renamed after reading the list. */
+function readCorrections() {
+  const lines = readFileSync(join(__dirname, "corrections.tsv"), "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
+  return new Map(lines.map((l) => {
+    const [key, fix] = l.split("\t");
+    if (fix !== "-" && !fix.startsWith("=") && !sectionOf.has(fix)) throw new Error(`corrections.tsv: "${fix}" is not in the tree`);
+    return [key, fix] as const;
+  }));
+}
+
 function finish(parts: Part[], report?: string) {
   const stat = parts.map((p) => p.stat).reduce((a, b) => Object.fromEntries(Object.entries(a).map(([k, v]) => [k, v + b[k as keyof Stat]])) as Stat);
   const urls = new Set<string>();
@@ -301,7 +311,13 @@ function finish(parts: Part[], report?: string) {
   const few = new Set(GAPS_RETAIL.map(target)), taken = new Map<string, number>();
   const weight = (r: ItemRow) => (r.price != null ? 0 : r.attrs?.length ? 1 : 2);
   const spare = new Set(parts.flatMap((p) => p.out).filter((r) => few.has(r.cat)).sort((a, b) => weight(a) - weight(b) || a.url.localeCompare(b.url)).filter((r) => { const n = taken.get(r.cat) ?? 0; taken.set(r.cat, n + 1); return n >= MAX_OF_RETAIL_KIND; }));
-  const out = parts.flatMap((p) => p.out).filter((r) => !spare.has(r) && !urls.has(r.url) && urls.add(r.url));
+  const fixes = readCorrections();
+  const out = parts.flatMap((p) => p.out).filter((r) => !spare.has(r) && !urls.has(r.url) && urls.add(r.url)).flatMap((r) => {
+    const fix = fixes.get(itemKey(r.url));
+    if (!fix) return [r];
+    if (fix === "-") return [];
+    return [fix.startsWith("=") ? { ...r, name: fix.slice(1) } : { ...r, cat: fix }];
+  });
   stat.kept = out.length;
   stat.priced = out.filter((r) => r.price != null).length;
   const hash = new Map(out.map((r) => [r, createHash("sha256").update(r.url).digest("hex")] as const));

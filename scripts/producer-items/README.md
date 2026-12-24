@@ -15,6 +15,8 @@ have not joined: marked "approximate price", without photos, with a button that 
    (`lexicon.ts` and the tree's own names) and writes `prisma/data/producer-items.jsonl.gz`. Lines of step 2 are taken
    only when the whole line is the name of a commodity (`commodities.ts`, `gaps.ts`) and the company's industry fits. Goods of an unclear kind, news,
    services, arms, alcohol, tobacco and medicines are left out; the report lists a sample of what found no place.
+   At the end the hand-made `corrections.tsv` is applied: a line moves one product to another kind, leaves it out (`-`) or
+   renames it (`=Name`). The key is the hash of the page's address, so the corrections survive a new build.
 4. The next deployment loads the file (`prisma/producer-items.ts`). Goods missing from it go, hidden ones stay hidden.
 
 When a company confirms its page, its goods become unpublished drafts in its account and leave the directory.
