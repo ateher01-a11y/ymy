@@ -9,10 +9,11 @@ DATABASE_URL="$DIRECT" npx prisma migrate deploy
 # every branch wakes the database for minutes, so previews only migrate.
 if [ "$VERCEL_ENV" = preview ] && [ "$VERCEL_GIT_COMMIT_REF" != demo ]; then
   echo "Preview of $VERCEL_GIT_COMMIT_REF: data loading skipped"
+  # The articles' pictures are files of the build, so a preview draws its own.
+  npx tsx scripts/blog-build.ts --images
 else
   DATABASE_URL="$DIRECT" npx tsx scripts/deploy-db.ts
   DATABASE_URL="$DIRECT" npx tsx --require ./scripts/server-only.cjs scripts/load-tariffs.ts
+  DATABASE_URL="$DIRECT" npx tsx scripts/blog-build.ts
 fi
-# Draws the articles' pictures into the build, so previews need it too.
-DATABASE_URL="$DIRECT" npx tsx scripts/blog-build.ts
 npx next build
