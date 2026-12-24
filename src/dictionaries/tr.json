@@ -2305,5 +2305,12 @@
     "mineCta": "Şirketi onaylayın ve fiyatları güncelleyin",
     "empty": "Bu filtrelere uyan üretici ürünü yok.",
     "homeTitle": "Yaklaşık fiyatlı üretici ürünleri"
+  },
+  "searchNote": {
+    "fixed": "“{q}” için sonuçlar gösteriliyor.",
+    "wider": "Bu filtrelerle “{q}” için sonuç yok. Filtresiz ürünler gösteriliyor.",
+    "similar": "“{q}” için henüz tam eşleşme yok. Benzer ürünler gösteriliyor.",
+    "any": "“{q}” ile benzer bir şey bulunamadı. Katalogdaki diğer ürünler gösteriliyor.",
+    "ask": "“{q}” için talep yayınla"
   }
 }

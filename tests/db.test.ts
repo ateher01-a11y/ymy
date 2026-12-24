@@ -4,6 +4,7 @@ import { gated } from "@/lib/agent/actions";
 import { placeBid } from "@/lib/bids";
 import { releaseStock } from "@/lib/deal-stock";
 import { applyPaymentEvent } from "@/lib/payments/events";
+import { resetSearchWords } from "@/lib/search";
 import { findItems, itemsToDrafts } from "@/lib/producer-items";
 import { grantStaff } from "@/lib/staff";
 import { forgive, tooMany } from "@/lib/throttle";
@@ -121,6 +122,7 @@ test("producers' goods: found by words and price, put away when hidden, become d
   // The loader clears goods that left the file, so it runs on a database made for tests only.
   assert.equal((await loadProducerItems(db as never, rows)).items, 3);
   const rates = { USD: 1, EUR: 0.9 };
+  resetSearchWords();
   const find = (f: object) => findItems({ lang: "en", q: `pump ${id}`, rates, ...f });
   assert.equal((await find({})).total, 3);
   assert.deepEqual((await find({ priceMax: 150, currency: "USD" })).items.map((i) => i.price), [90]);
@@ -138,4 +140,25 @@ test("producers' goods: found by words and price, put away when hidden, become d
   assert.equal(drafts.flatMap((d) => d.priceTiers).length, 1);
   await db.producer.update({ where: { id: p.id }, data: { companyId: owner.id } });
   assert.equal((await find({})).total, 0);
+});
+
+test("search: a request always gets goods, and says when they are only close", async () => {
+  const id = uid();
+  const word = `zorvex${id.replace(/\d/g, "q")}`;
+  const p = await db.producer.create({ data: { slug: `sm-${id}`, name: `Smelter ${id}`, country: "DE", domain: `s${id}.example`, industries: ["metals"], source: `test:s${id}`, emails: [], letterKey: uid() } });
+  const group = await db.category.create({ data: { slug: `grp-${id}`, name: { en: `${word} goods` } } });
+  const sold = await db.category.create({ data: { slug: `sold-${id}`, parentId: group.id, name: { en: "Ingots", ru: "Болванки" } } });
+  await db.category.create({ data: { slug: `none-${id}`, parentId: group.id, name: { en: "Kwyjibo", ru: "Квижибо" } } });
+  await db.producerItem.create({ data: { key: id, slug: `ingot-${id}`, producerId: p.id, categoryId: sold.id, name: "Barrenblock", lang: "de", attributes: [], sourceUrl: `https://s${id}.example/1`, seenAt: new Date(), search: "barrenblock" } });
+  resetSearchWords();
+  const find = (q: string, f: object = {}) => findItems({ lang: "ru", q, ...f });
+  const mine = async (q: string, f: object = {}) => { const r = await find(q, f); return [r.match, r.items.some((i) => i.slug === `ingot-${id}`)]; };
+  assert.deepEqual(await mine("barrenblock"), ["exact", true]);
+  assert.deepEqual(await mine("barenblok"), ["exact", true], "misspelt");
+  assert.deepEqual(await mine("болванка"), ["exact", true], "the kind's name in another language and form");
+  assert.deepEqual(await mine(word), ["exact", true], "the name of the group covers the goods inside");
+  assert.deepEqual(await mine("квижибо"), ["similar", true], "nobody sells it: goods next to it");
+  assert.deepEqual(await mine("barrenblock", { origin: "FR" }), ["wider", true], "not from that country");
+  assert.equal((await find("ъъъщщщыыы")).match, "any");
+  assert.ok((await find("ъъъщщщыыы")).total > 0);
 });

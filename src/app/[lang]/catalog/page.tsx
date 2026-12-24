@@ -24,8 +24,9 @@ import { benchName } from "@/components/site/world-price";
 import { cityName } from "@/lib/geo";
 import { listMeta } from "@/lib/seo";
 import { categoryChildren, findGoods, goodsTree, productCounts } from "@/lib/goods";
-import { ItemsSection } from "@/components/site/producer-items";
+import { ItemsSection, SearchNote } from "@/components/site/producer-items";
 import { ITEMS_PER_PAGE, findItems, itemCountries, itemCounts, itemsFirstPage } from "@/lib/producer-items";
+import { planCategories, searchPlan } from "@/lib/search";
 import { GoodsCard, GoodsChips, GoodsInside, GoodsPath, GoodsSections } from "@/components/site/goods-tree";
 
 export const generateMetadata = listMeta("/catalog", (d) => d.seo.catalog);
@@ -159,15 +160,21 @@ async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; d
   const inside = cat ? categoryChildren(tree, cat.slug) : [];
   const leaf = !!cat?.hsCodes.length;
   // Search also looks through the tree: "каучук" leads to the kinds of rubber even while nobody sells them yet.
-  const matches = q ? findGoods(tree, q) : hs ? findGoods(tree, hs) : [];
+  const plan = q && live ? await searchPlan(q) : null;
+  const matches = plan ? planCategories(tree, plan) : hs ? findGoods(tree, hs) : [];
   const filtered = !!(want || world || bench || hs || toParam || maxDays != null || q || origin || incoterm || supplier || priceMin != null || priceMax != null || promo || hits || fresh);
 
   // Goods read from producers' own sites: beside the offers, for the filters that make sense without a seller's terms.
   const itemsPage = Math.max(1, Math.min(5000, Math.floor(num(sp.mp) ?? 1)));
-  const itemsFit = !(want || world || bench || incoterm || supplier || promo || hits || fresh || maxDays != null) && page === 1;
-  const goodsOf = !itemsFit || (hs && !q) ? { total: 0, items: [] }
+  const termsFit = !(want || world || bench || incoterm || supplier || promo || hits || fresh || maxDays != null);
+  // A search that found no offers still shows goods, even with filters only offers can meet.
+  const itemsFit = page === 1 && (termsFit || (!!q && total === 0));
+  const read = !itemsFit || (hs && !q) ? { total: 0, items: [], match: "exact" as const }
     : live ? await findItems({ lang, category: active, q, origin, priceMin, priceMax, currency: fx.display, rates: fx.rates, sort: sort === "cheap" || sort === "expensive" ? sort : undefined, page: itemsPage })
-    : await itemsFirstPage(lang, active);
+    : { ...(await itemsFirstPage(lang, active)), match: "exact" as const };
+  const match = total > 0 ? "exact" : read.match === "exact" && !termsFit && read.total > 0 ? "wider" : read.match;
+  // Goods that are only close to the request are shown when no seller has the asked ones.
+  const goodsOf = total > 0 && read.match !== "exact" ? { total: 0, items: [] } : read;
   const itemsHref = (n: number) => {
     const qs = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === "string" && v && k !== "mp" ? [[k, v]] : [])));
     if (n > 1) qs.set("mp", String(n));
@@ -194,6 +201,7 @@ async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; d
         </div>
       </div>
       {!cat && !filtered && page === 1 && copy.intro && <p className="-mt-2 mb-8 max-w-3xl text-[17px] leading-7 text-slate-700">{copy.intro}</p>}
+      {q && live && <SearchNote lang={lang} dict={dict} q={q} fixed={plan?.fixed} match={match} />}
       {matches.length > 0 && (
         <section className="mb-8 border border-line bg-tile-light/50 p-5" data-testid="goods-matches">
           <h2 className="mb-3 font-medium">{dict.goods.matches}</h2>

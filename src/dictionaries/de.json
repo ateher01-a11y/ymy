@@ -2305,5 +2305,12 @@
     "mineCta": "Unternehmen bestätigen und Preise aktualisieren",
     "empty": "Keine Herstellerwaren für diese Filter.",
     "homeTitle": "Waren von Herstellern mit Richtpreisen"
+  },
+  "searchNote": {
+    "fixed": "Ergebnisse für „{q}“.",
+    "wider": "Mit diesen Filtern gibt es nichts zu „{q}“. Angezeigt werden Waren ohne Filter.",
+    "similar": "Noch kein genauer Treffer für „{q}“. Angezeigt werden ähnliche Waren.",
+    "any": "Nichts Ähnliches zu „{q}“ gefunden. Angezeigt werden andere Waren des Katalogs.",
+    "ask": "Anfrage für „{q}“ einstellen"
   }
 }

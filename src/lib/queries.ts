@@ -6,7 +6,7 @@ import { Prisma, type Incoterm, type TransportMode } from "@prisma/client";
 import { db, plain } from "@/lib/db";
 import { openTrips } from "@/lib/trips";
 import type { Rates } from "@/lib/money";
-import { queryTerms } from "@/lib/search-terms";
+import { planSql, searchPlan, type SearchColumns } from "@/lib/search";
 import { CATALOG_TAG, MARKET_TAG, goodsTree, inCategory, productCounts } from "@/lib/goods";
 import { cacheLife, cacheTag } from "next/cache";
 import { oneLang } from "@/lib/i18n";
@@ -41,20 +41,23 @@ export async function getProducts(opts: ProductFilter = {}) {
   return findProducts(opts);
 }
 
+const PRODUCT_COLUMNS: SearchColumns = { words: Prisma.sql`x.words`, text: Prisma.sql`o.text`, name: Prisma.sql`o.name`, category: Prisma.sql`o."categoryId"`, company: Prisma.sql`o.company` };
+
 async function findProducts(opts: ProductFilter) {
-  // Full-text-ish search over every language of the name, the brand and the seller's SKU.
+  // Every word of the request in the name, characteristics, brand or SKU, or naming the goods' part of the catalog; closest first.
   let ids: string[] | undefined;
-  if (opts.q?.trim()) {
-    // Every word of the query, or one of its equivalents (grades in other standards), in the name, characteristics, brand or SKU.
-    const hay = Prisma.sql`translate(lower(name::text || ' ' || coalesce(attributes::text, '') || ' ' || coalesce(brand, '') || ' ' || coalesce(sku, '')), 'ё', 'е')`;
-    const terms = queryTerms(opts.q);
-    const cond = terms.map((alts) => Prisma.sql`(${Prisma.join(alts.map((w) => Prisma.sql`${hay} LIKE ${`%${w.replace(/[\\%_]/g, "\\$&")}%`}`), " OR ")})`);
-    const rows = cond.length
-      ? await db.$queryRaw<{ id: string }[]>`SELECT id FROM "Product" WHERE published AND ${Prisma.join(cond, " AND ")}`
-      : [];
-    ids = rows.map((r) => r.id);
+  const plan = opts.q ? await searchPlan(opts.q) : null;
+  if (plan) {
+    const sql = planSql(plan, PRODUCT_COLUMNS);
+    ids = (await db.$queryRaw<{ id: string }[]>`SELECT id FROM (
+        SELECT "Product".id, "Product"."categoryId", "Product"."createdAt", lower(co.name) AS company,
+          translate(lower("Product".name::text), 'ё', 'е') AS name,
+          translate(lower("Product".name::text || ' ' || coalesce("Product".attributes::text, '') || ' ' || coalesce("Product".brand, '') || ' ' || coalesce("Product".sku, '')), 'ё', 'е') AS text
+        FROM "Product" JOIN "Company" co ON co.id = "Product"."companyId" WHERE published
+      ) o CROSS JOIN LATERAL (SELECT setweight(to_tsvector('simple', o.name), 'A') || to_tsvector('simple', o.text) AS words) x
+      WHERE ${sql.fits} ORDER BY ${sql.score} DESC, o."createdAt" DESC`).map((r) => r.id);
   }
-  return db.product.findMany({
+  const products = await db.product.findMany({
     where: {
       published: true,
       company: { blocked: false },
@@ -69,8 +72,11 @@ async function findProducts(opts: ProductFilter) {
     },
     include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } },
     orderBy: { createdAt: "desc" },
-    take: opts.take,
+    take: ids ? undefined : opts.take,
   });
+  if (!ids) return products;
+  const place = new Map(ids.map((id, i) => [id, i]));
+  return products.sort((a, b) => place.get(a.id)! - place.get(b.id)!).slice(0, opts.take);
 }
 
 /*

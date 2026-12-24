@@ -2305,5 +2305,12 @@
     "mineCta": "Confirmar a empresa e atualizar preços",
     "empty": "Nenhum produto de fabricantes corresponde a estes filtros.",
     "homeTitle": "Produtos de fabricantes com preços aproximados"
+  },
+  "searchNote": {
+    "fixed": "Resultados para “{q}”.",
+    "wider": "Nada para “{q}” com estes filtros. Mostramos produtos sem filtros.",
+    "similar": "Ainda não há correspondência exata para “{q}”. Mostramos produtos semelhantes.",
+    "any": "Nada semelhante a “{q}” foi encontrado. Mostramos outros produtos do catálogo.",
+    "ask": "Publicar um pedido de “{q}”"
   }
 }
