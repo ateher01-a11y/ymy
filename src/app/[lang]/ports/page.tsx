@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RefNav } from "@/components/site/ref-nav";
 import { cityName } from "@/lib/geo";
-import { getDictionary, hasLocale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
 import { PORTS } from "@/lib/reference";
 import { pageMeta } from "@/lib/seo";
@@ -13,7 +13,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/ports">): 
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const r = (await getDictionary(lang)).bx.ref;
-  return pageMeta({ lang, path: "/ports", title: r.portsTitle, description: r.portsIntro });
+  const copy = await pageCopy(lang, "ports");
+  return pageMeta({ lang, path: "/ports", title: copy.title ?? r.portsTitle, description: copy.description ?? r.portsIntro });
 }
 
 export default async function PortsPage({ params }: PageProps<"/[lang]/ports">) {
@@ -21,6 +22,7 @@ export default async function PortsPage({ params }: PageProps<"/[lang]/ports">) 
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const r = dict.bx.ref;
+  const copy = await pageCopy(lang, "ports");
   const by = new Map<string, typeof PORTS>();
   for (const p of PORTS) by.set(p.country, [...(by.get(p.country) ?? []), p]);
   const countries = [...by.keys()].sort((a, b) => countryName(a, lang).localeCompare(countryName(b, lang), lang));
@@ -29,8 +31,8 @@ export default async function PortsPage({ params }: PageProps<"/[lang]/ports">) 
       <RefNav lang={lang} dict={dict} trail={[{ label: r.portsTitle }]} />
       <ListLd lang={lang} name={r.portsTitle} items={countries.flatMap((c) => by.get(c)!.map((p) => ({ path: `/ports/${p.id}`, name: cityName(p, lang) })))} />
       <div>
-        <h1 className="text-2xl font-bold text-navy">{r.portsTitle}</h1>
-        <p className="mt-1 max-w-3xl text-slate-600">{r.portsIntro}</p>
+        <h1 className="text-2xl font-bold text-navy">{copy.h1 ?? r.portsTitle}</h1>
+        <p className="mt-1 max-w-3xl text-slate-600">{copy.intro ?? r.portsIntro}</p>
       </div>
       <div className="columns-1 gap-6 text-sm sm:columns-2 lg:columns-3" data-testid="ports">
         {countries.map((c) => (

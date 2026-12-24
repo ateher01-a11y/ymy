@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RefNav } from "@/components/site/ref-nav";
 import { INCOTERMS } from "@/data/incoterms";
-import { getDictionary, hasLocale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { termSetLd } from "@/lib/structured-data";
@@ -12,7 +12,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/incoterms"
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const r = (await getDictionary(lang)).bx.ref;
-  return pageMeta({ lang, path: "/incoterms", title: r.incotermsTitle, description: r.incotermsIntro });
+  const copy = await pageCopy(lang, "incoterms");
+  return pageMeta({ lang, path: "/incoterms", title: copy.title ?? r.incotermsTitle, description: copy.description ?? r.incotermsIntro });
 }
 
 export default async function IncotermsPage({ params }: PageProps<"/[lang]/incoterms">) {
@@ -20,6 +21,7 @@ export default async function IncotermsPage({ params }: PageProps<"/[lang]/incot
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const r = dict.bx.ref;
+  const copy = await pageCopy(lang, "incoterms");
   const who = (x: "buyer" | "seller") => (x === "seller" ? <span className="text-brand">{r.sellerShort}</span> : <span className="text-amber-700">{r.buyerShort}</span>);
   const txt = (x: (typeof INCOTERMS)[number]) => (lang === "ru" ? x.ru : x.en);
   return (
@@ -27,8 +29,8 @@ export default async function IncotermsPage({ params }: PageProps<"/[lang]/incot
       <RefNav lang={lang} dict={dict} trail={[{ label: r.incotermsTitle }]} />
       <JsonLd data={termSetLd("/incoterms", lang, r.incotermsTitle, INCOTERMS.map((x) => ({ code: x.code, name: txt(x)[0], description: txt(x)[2], url: `/${lang}/incoterms#${x.code}` })))} />
       <div>
-        <h1 className="text-2xl font-bold text-navy">{r.incotermsTitle}</h1>
-        <p className="mt-1 max-w-3xl text-slate-600">{r.incotermsIntro}</p>
+        <h1 className="text-2xl font-bold text-navy">{copy.h1 ?? r.incotermsTitle}</h1>
+        <p className="mt-1 max-w-3xl text-slate-600">{copy.intro ?? r.incotermsIntro}</p>
       </div>
       <div className="overflow-x-auto border border-line bg-white" data-testid="incoterms-table">
         <table className="w-full text-sm">

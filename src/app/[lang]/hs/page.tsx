@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { RefNav } from "@/components/site/ref-nav";
 import { HS_CHAPTERS } from "@/data/hs-chapters";
-import { getDictionary, hasLocale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy } from "@/lib/i18n";
 import { productsByChapter } from "@/lib/reference";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
@@ -14,7 +14,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/hs">): Pro
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const r = (await getDictionary(lang)).bx.ref;
-  return pageMeta({ lang, path: "/hs", title: r.hsTitle, description: r.hsIntro });
+  const copy = await pageCopy(lang, "hs");
+  return pageMeta({ lang, path: "/hs", title: copy.title ?? r.hsTitle, description: copy.description ?? r.hsIntro });
 }
 
 /* The list of chapters is rendered outside any <Suspense>, so it is in <main> of the first HTML response. */
@@ -23,14 +24,15 @@ export default async function HsPage({ params, searchParams }: PageProps<"/[lang
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const r = dict.bx.ref;
+  const copy = await pageCopy(lang, "hs");
   const counts = await productsByChapter();
   return (
     <div className="space-y-6">
       <RefNav lang={lang} dict={dict} trail={[{ label: r.hsTitle }]} />
       <JsonLd data={termSetLd("/hs", lang, r.hsTitle, Object.entries(HS_CHAPTERS).map(([ch, n]) => ({ code: ch, name: lang === "ru" ? n[1] : n[0], url: `/${lang}/hs/${ch}` })))} />
       <div>
-        <h1 className="text-2xl font-bold text-navy">{r.hsTitle}</h1>
-        <p className="mt-1 max-w-3xl text-slate-600">{r.hsIntro}</p>
+        <h1 className="text-2xl font-bold text-navy">{copy.h1 ?? r.hsTitle}</h1>
+        <p className="mt-1 max-w-3xl text-slate-600">{copy.intro ?? r.hsIntro}</p>
       </div>
       <Suspense fallback={null}>
         <CodeSearch lang={lang} searchParams={searchParams} />

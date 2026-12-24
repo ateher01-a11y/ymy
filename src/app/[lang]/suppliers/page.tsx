@@ -1,7 +1,7 @@
 import { urlKey } from "@/lib/slug";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import Link from "next/link";
 import { getSuppliers, supplierList, unclaimedProducers } from "@/lib/queries";
 import { EmptyNote, PageTitle, flag } from "@/components/site/blocks";
@@ -18,10 +18,12 @@ export default async function Suppliers({ params, searchParams }: PageProps<"/[l
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "suppliers");
   return (
     <div>
       <PageLd lang={lang} dict={dict} path="/suppliers" name={dict.site.suppliersTitle} type="CollectionPage" />
-      <PageTitle>{dict.site.suppliersTitle}</PageTitle>
+      <PageTitle>{copy.h1 ?? dict.site.suppliersTitle}</PageTitle>
+      {copy.intro && <p className="-mt-4 mb-8 max-w-3xl text-[17px] leading-7 text-slate-700">{copy.intro}</p>}
       <ProducersLink lang={lang} dict={dict} />
       {/* The list without a search is prerendered; a search (?q=) streams in over it. */}
       <Suspense fallback={<List lang={lang} dict={dict} />}><Search lang={lang} dict={dict} searchParams={searchParams} /></Suspense>

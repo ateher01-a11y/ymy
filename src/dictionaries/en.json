@@ -2764,11 +2764,14 @@
     "home": {
       "title": "B2B wholesale marketplace: industry, trade, logistics",
       "h1": "B2B wholesale marketplace for industrial goods and freight",
-      "description": "Manufacturers, suppliers, buyers and carriers from many countries. Volume prices, delivered price with freight and duties, tenders and deals with documents."
+      "description": "Manufacturers, suppliers, buyers and carriers from many countries. Volume prices, delivered price with freight and duties, tenders and deals with documents.",
+      "intro": "YMY is a B2B wholesale marketplace for bulk and large-volume purchases of metals, chemicals, equipment, building materials, energy products and agricultural goods. Every offer in the catalog shows its minimum order, volume price tiers and a delivered estimate to the buyer's city by sea, rail, road or air, duties included. When nothing fits, a buyer posts a tender or a reverse auction and suppliers send their terms. Buyer and supplier sign the contract directly: payment is a bank transfer to the supplier, and a letter of credit or deferred payment is agreed with them."
     },
     "catalog": {
       "title": "Wholesale catalog of industrial goods from manufacturers",
-      "description": "Metals, chemicals, machinery, building materials, energy and agro wholesale. Prices by volume, minimum order, stock and delivered price to your city."
+      "description": "Metals, chemicals, machinery, building materials, energy and agro wholesale. Prices by volume, minimum order, stock and delivered price to your city.",
+      "h1": "Wholesale catalog of industrial products from suppliers",
+      "intro": "The wholesale catalog of industrial products is built from offers by manufacturers, distributors and trading companies. Sections follow industries and HS codes, so each item shows which product group it belongs to. A product card gives the minimum order, volume price tiers, country of origin, Incoterms and lead time. Enter a quantity and a delivery city and the catalog recalculates offers with transport; for exchange-traded goods it also shows whether the seller is above or below the world benchmark. If an item is missing or the volume is large, post a purchase request."
     },
     "category": {
       "title": "{name} wholesale: prices from manufacturers and suppliers",
@@ -2776,11 +2779,15 @@
     },
     "suppliers": {
       "title": "Manufacturers and suppliers for wholesale buying",
-      "description": "Verified manufacturers, distributors and trading companies with ratings from completed deals, terms of work, payment methods and delivery regions."
+      "description": "Verified manufacturers, distributors and trading companies with ratings from completed deals, terms of work, payment methods and delivery regions.",
+      "h1": "Find wholesale suppliers among manufacturers and distributors",
+      "intro": "To find wholesale suppliers, start with the companies that list their own products on YMY: manufacturers, distributors and trading houses from many countries. Companies whose registration documents the platform has checked come first, followed by those with more completed deals. Each entry shows the country, city, company type and number of products in the catalog. Before signing a contract, open the counterparty check: it collects the verification level, disputes and payment record on YMY, a sanctions-list check and links to official registers."
     },
     "brands": {
       "title": "Brands of industrial goods wholesale",
-      "description": "Brands sold wholesale on YMY: manufacturers, range and wholesale prices by volume with delivery cost."
+      "description": "Brands sold wholesale on YMY: manufacturers, range and wholesale prices by volume with delivery cost.",
+      "h1": "Industrial product brands sold by YMY suppliers",
+      "intro": "This list holds the industrial product brands under which suppliers sell items in the YMY catalog, with the number of products currently on sale next to each name. A brand appears as soon as one seller adds a product of it. The brand page gathers offers from different suppliers, so one make can be compared by minimum order, delivery terms and lead time and then recalculated with delivery to your city."
     },
     "brand": {
       "title": "{name}: brand products wholesale",
@@ -2810,23 +2817,33 @@
     },
     "blog": {
       "title": "Articles on wholesale buying, foreign trade and logistics",
-      "description": "Articles on wholesale trade, import and export, logistics, customs and trade finance, and news of the YMY marketplace."
+      "description": "Articles on wholesale trade, import and export, logistics, customs and trade finance, and news of the YMY marketplace.",
+      "h1": "Articles on wholesale purchasing, foreign trade and logistics",
+      "intro": "Articles on wholesale purchasing are written by the YMY editors for buyers, fuel managers, traders, exporters and importers. The blog has three sections, petroleum products, industrial goods, and trade, with platform news kept apart. We explain how to read a quality certificate and a product standard, how to inspect a delivery, and which delivery terms and documents suit a deal. Standards and figures are checked against primary sources, linked under each article. Articles carry no current prices: see the catalog for live offers."
     },
     "faq": {
       "title": "Questions and answers on buying and selling wholesale",
-      "description": "Answers about YMY: registration, company verification, payment, delivery, customs duties, commission and tenders."
+      "description": "Answers about YMY: registration, company verification, payment, delivery, customs duties, commission and tenders.",
+      "h1": "Questions and answers about wholesale buying and selling on YMY",
+      "intro": "These are the questions buyers and suppliers ask most often about wholesale buying and selling on YMY: who can buy, how to connect a company and upload products, how auctions and delivery work. On payment: money goes by bank transfer under the contract between the companies, a letter of credit or deferred payment is agreed between them, and an escrow-style safe deal that holds funds until acceptance is not available yet. If your question is not here, ask it in the form below."
     },
     "hits": {
       "title": "Best sellers: most ordered wholesale goods",
-      "description": "Wholesale goods ordered most often on YMY: prices by volume, minimum order and delivered price to your city."
+      "description": "Wholesale goods ordered most often on YMY: prices by volume, minimum order and delivered price to your city.",
+      "h1": "Wholesale best sellers in the YMY catalog",
+      "intro": "Wholesale best sellers are ranked from platform data, not picked by hand. Products that appear in deals most often come first, then items buyers most often request in tenders, then offers from sellers with more completed deals. The section holds 40 items from every industry in the catalog. Each shows the minimum order, volume price tiers and lead time, and the delivered estimate to your city opens in the product card."
     },
     "novelties": {
       "title": "New in the wholesale catalog",
-      "description": "New goods from manufacturers and suppliers on YMY: prices by volume, minimum order, stock and delivery cost to your city."
+      "description": "New goods from manufacturers and suppliers on YMY: prices by volume, minimum order, stock and delivery cost to your city.",
+      "h1": "New wholesale products from manufacturers and suppliers",
+      "intro": "New wholesale products are the 40 items that manufacturers and suppliers added to the YMY catalog most recently, newest first. The section helps if you follow the range in your industry or look for a second source of a product you already buy. Each card gives the minimum order, volume price tiers, country of origin and delivery terms. If the item is not here either, post a purchase request and suppliers will send offers."
     },
     "promos": {
       "title": "Wholesale promotions and discounts",
-      "description": "Wholesale goods on discount from manufacturers and suppliers: promotion dates, prices by volume and delivered price to your city."
+      "description": "Wholesale goods on discount from manufacturers and suppliers: promotion dates, prices by volume and delivered price to your city.",
+      "h1": "Wholesale deals and discounts from suppliers",
+      "intro": "This section collects the wholesale deals and discounts that suppliers have announced in their product cards, largest discounts first. When a promotion has an end date, the card shows it, and the product leaves the section after that date. Before ordering, compare the total with delivery to your city: a discount at a distant warehouse can be eaten up by transport, and a regular offer nearby may cost less."
     },
     "developers": {
       "title": "API and MCP for developers and AI agents",
@@ -2853,6 +2870,14 @@
       "lead": "Ships in {days} days.",
       "certs": "Certificates: {certs}.",
       "tail": "Get the delivered price with freight and duties to your city."
+    },
+    "about": {
+      "h1": "About YMY, a B2B platform for wholesale trade",
+      "intro": "YMY is a B2B platform for wholesale trade in industrial goods, petroleum products and raw materials, for bulk and large-volume orders. The platform does not sell goods itself: sellers list offers, and the buyer signs a contract directly with the supplier and pays them by bank transfer. Quality is the supplier's responsibility under the contract and the quality certificate. The platform provides the catalog with delivered estimates, tenders and auctions, freight search, counterparty checks and references for HS codes, Incoterms and seaports."
+    },
+    "contacts": {
+      "h1": "YMY contacts and feedback form",
+      "intro": "Contact YMY if you are a buyer, supplier or carrier with a question about the platform, your company or a specific deal. A written question is best sent through the form on this page: give your company, the topic and, for a deal, its number, so no details need to be clarified later. Suppliers who are about to join should first read the page on how to become a supplier."
     }
   },
   "assistant": {

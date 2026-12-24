@@ -1,6 +1,6 @@
 import { slugBase } from "@/lib/slug";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { brandList } from "@/lib/queries";
 import { EmptyNote, NameTile, PageTitle } from "@/components/site/blocks";
 import { sectionMeta } from "@/lib/seo";
@@ -12,10 +12,12 @@ export default async function Brands({ params }: PageProps<"/[lang]/brands">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "brands");
   return (
     <div>
       <PageLd lang={lang} dict={dict} path="/brands" name={dict.site.brandsTitle} type="CollectionPage" />
-      <PageTitle>{dict.site.brandsTitle}</PageTitle>
+      <PageTitle>{copy.h1 ?? dict.site.brandsTitle}</PageTitle>
+      {copy.intro && <p className="-mt-4 mb-8 max-w-3xl text-[17px] leading-7 text-slate-700">{copy.intro}</p>}
       <List lang={lang} dict={dict} />
     </div>
   );

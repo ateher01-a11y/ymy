@@ -67,3 +67,16 @@ export function t(value: unknown, locale: Locale): string {
   }
   return typeof value === "string" ? value : "";
 }
+
+/** Search copy of a section page: its title, description, H1 and intro paragraph (dictionary "seo.<page>"). */
+export type PageCopy = { title?: string; description?: string; h1?: string; intro?: string };
+
+/**
+ * The page copy a language wrote for itself, without the English fallback: these texts are written per market for
+ * its search queries, so a language that has none of its own keeps its older heading and intro instead of English.
+ */
+export async function pageCopy(locale: Locale, page: string): Promise<PageCopy> {
+  const own = (await dictionaries[locale]()) as unknown as { seo?: Record<string, PageCopy | undefined> };
+  const v = own.seo?.[page];
+  return v && typeof v === "object" ? v : {};
+}

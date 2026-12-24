@@ -1,7 +1,7 @@
 import { getFavoriteIds } from "@/lib/cart";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, t, type Dictionary, type Locale } from "@/lib/i18n";
 import { getPromos, sectionTiles } from "@/lib/queries";
 import { ProductTile, TileGrid } from "@/components/site/product-tile";
 import { EmptyNote, PageTitle } from "@/components/site/blocks";
@@ -14,10 +14,12 @@ export default async function Promos({ params }: PageProps<"/[lang]/promos">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "promos");
   return (
     <div>
       <PageLd lang={lang} dict={dict} path="/promos" name={dict.site.menu.promos} type="CollectionPage" />
-      <PageTitle>{dict.site.menu.promos}</PageTitle>
+      <PageTitle>{copy.h1 ?? dict.site.menu.promos}</PageTitle>
+      {copy.intro && <p className="-mt-4 mb-8 max-w-3xl text-[17px] leading-7 text-slate-700">{copy.intro}</p>}
       <Suspense fallback={<List lang={lang} dict={dict} />}><List lang={lang} dict={dict} live /></Suspense>
     </div>
   );

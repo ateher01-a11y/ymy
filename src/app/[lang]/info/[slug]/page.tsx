@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { SupplierLanding } from "@/components/site/supplier-landing";
 import { InquiryForm } from "@/components/inquiry-form";
 import { Suspense } from "react";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { publicCommissionRate } from "@/lib/settings";
 import { PageTitle } from "@/components/site/blocks";
 import type { Metadata } from "next";
@@ -21,13 +21,14 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/info/[slug
   const { lang, slug } = await params;
   if (!hasLocale(lang) || !(slugs as readonly string[]).includes(slug) || slug === "blog") return {};
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, slug);
   if ((LEGAL as readonly string[]).includes(slug)) {
     const doc = dict.legal.docs[slug as (typeof LEGAL)[number]];
-    return pageMeta({ lang, path: `/info/${slug}`, title: doc.title, description: doc.intro });
+    return pageMeta({ lang, path: `/info/${slug}`, title: copy.title ?? doc.title, description: copy.description ?? doc.intro });
   }
   const page = dict.pages[slug as Exclude<Slug, (typeof LEGAL)[number]>];
   const body = Array.isArray(page.body) ? page.body.join(" ") : String(page.body ?? "");
-  return pageMeta({ lang, path: `/info/${slug}`, title: page.title, description: body });
+  return pageMeta({ lang, path: `/info/${slug}`, title: copy.title ?? page.title, description: copy.description ?? body });
 }
 
 export async function generateStaticParams() {
@@ -43,15 +44,17 @@ export default async function InfoPage({ params }: PageProps<"/[lang]/info/[slug
   if (!hasLocale(lang) || !(slugs as readonly string[]).includes(slug)) notFound();
   const dict = await getDictionary(lang);
   if (slug === "blog") redirect(`/${lang}/blog`);
-  if (slug === "how") return <><PageLd lang={lang} dict={dict} path="/info/how" name={dict.pages.how.title} description={dict.content.how.heroText} /><SupplierLanding lang={lang} dict={dict} /></>;
-  if ((LEGAL as readonly string[]).includes(slug)) return <LegalDoc lang={lang} dict={dict} id={slug as (typeof LEGAL)[number]} />;
+  const copy = await pageCopy(lang, slug);
+  if (slug === "how") return <><PageLd lang={lang} dict={dict} path="/info/how" name={dict.pages.how.title} description={dict.content.how.heroText} /><SupplierLanding lang={lang} dict={dict} h1={copy.h1} intro={copy.intro} /></>;
+  if ((LEGAL as readonly string[]).includes(slug)) return <LegalDoc lang={lang} dict={dict} id={slug as (typeof LEGAL)[number]} h1={copy.h1} />;
   const page = dict.pages[slug as Exclude<Slug, (typeof LEGAL)[number]>];
   return (
     <article className="max-w-3xl">
       <PageLd lang={lang} dict={dict} path={`/info/${slug}`} name={page.title} type={slug === "about" ? "AboutPage" : slug === "contacts" ? "ContactPage" : "WebPage"} />
       <nav className="mb-4 text-sm text-muted"><Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {page.title}</nav>
-      <PageTitle>{page.title}</PageTitle>
+      <PageTitle>{copy.h1 ?? page.title}</PageTitle>
       <div className="space-y-4 text-[17px] leading-7 text-slate-700">
+        {copy.intro && <p>{copy.intro}</p>}
         {slug === "requisites" ? <Requisites body={page.body} /> : page.body.map((p) => <p key={p}>{p}</p>)}
       </div>
       {slug === "legal" && (
@@ -79,14 +82,14 @@ export default async function InfoPage({ params }: PageProps<"/[lang]/info/[slug
 }
 
 /** A platform document (draft until reviewed by a lawyer); the fee rate comes from the operator's setting. */
-async function LegalDoc({ lang, dict, id }: { lang: Locale; dict: Dictionary; id: "terms" | "privacy" }) {
+async function LegalDoc({ lang, dict, id, h1 }: { lang: Locale; dict: Dictionary; id: "terms" | "privacy"; h1?: string }) {
   const doc = dict.legal.docs[id];
   const rate = String(await publicCommissionRate()); // the operator's setting, cached until it is saved again
   return (
     <article className="max-w-3xl" data-testid={`legal-${id}`}>
       <PageLd lang={lang} dict={dict} path={`/info/${id}`} name={doc.title} description={doc.intro} parents={[{ path: "/info/legal", name: dict.pages.legal.title }]} />
       <nav className="mb-4 text-sm text-muted"><Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/info/legal`} className="hover:underline">{dict.pages.legal.title}</Link> / {doc.title}</nav>
-      <PageTitle>{doc.title}</PageTitle>
+      <PageTitle>{h1 ?? doc.title}</PageTitle>
       <p className="mb-4 border border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-900" data-testid="legal-draft">{dict.legal.draft}</p>
       <p className="mb-6 text-[17px] leading-7 text-slate-700">{doc.intro}</p>
       {doc.sections.map((sec) => (

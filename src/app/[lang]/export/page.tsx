@@ -5,7 +5,7 @@ import { countryCodes } from "@/lib/countries";
 import { tariffTerritories } from "@/lib/reference";
 import { VAT } from "@/lib/duties";
 import { countriesWithTariff, FEATURED, marketOf } from "@/lib/export-market";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatNumber } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
 
@@ -13,7 +13,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/export">):
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = (await getDictionary(lang)).bx.export;
-  return pageMeta({ lang, path: "/export", title: t.hubTitle, description: t.hubText });
+  const copy = await pageCopy(lang, "export");
+  return pageMeta({ lang, path: "/export", title: copy.title ?? t.hubTitle, description: copy.description ?? t.hubText });
 }
 
 /** Export by country: the choice of the market. Rendered from a cached read, so both lists are in the first HTML. */
@@ -22,12 +23,13 @@ export default async function ExportPage({ params }: PageProps<"/[lang]/export">
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const t = dict.bx.export;
+  const copy = await pageCopy(lang, "export");
   return (
     <div className="space-y-10">
       <header>
         <nav className="text-sm text-muted" aria-label="breadcrumbs"><Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {t.menu}</nav>
-        <h1 className="mt-3 text-[30px] leading-tight text-black">{t.hubTitle}</h1>
-        <p className="mt-2 max-w-3xl text-muted">{t.hubText}</p>
+        <h1 className="mt-3 text-[30px] leading-tight text-black">{copy.h1 ?? t.hubTitle}</h1>
+        <p className="mt-2 max-w-3xl text-muted">{copy.intro ?? t.hubText}</p>
       </header>
       <section>
         <h2 className="text-2xl text-navy">{t.hubFeatured}</h2>

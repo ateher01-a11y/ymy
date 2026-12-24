@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy } from "@/lib/i18n";
 import { WEBHOOK_EVENTS } from "@/lib/webhooks";
 import { sectionMeta, siteBase } from "@/lib/seo";
 import { TOOLS } from "@/lib/agent/tools";
@@ -31,6 +31,7 @@ export default async function DevelopersPage({ params }: PageProps<"/[lang]/deve
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "developers");
   const t = dict.developers;
   const site = siteBase();
   const base = `${site}/api/v1`;
@@ -38,8 +39,8 @@ export default async function DevelopersPage({ params }: PageProps<"/[lang]/deve
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
       <PageLd lang={lang} dict={dict} path="/developers" name={t.title} description={t.intro} />
-      <h1 className="text-3xl font-bold">{t.title}</h1>
-      <p className="mt-2 text-slate-600">{t.intro}</p>
+      <h1 className="text-3xl font-bold">{copy.h1 ?? t.title}</h1>
+      <p className="mt-2 text-slate-600">{copy.intro ?? t.intro}</p>
       <p className="mt-3 text-sm">
         <Link href={`/${lang}/account/integrations`} className="font-medium text-blue-700">{t.getKey} →</Link>
         <span className="mx-2 text-slate-300">|</span>

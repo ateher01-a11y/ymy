@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { getRates } from "@/lib/queries";
 import { catalogMenu } from "@/lib/goods";
 import { countryName } from "@/lib/money";
@@ -20,6 +20,7 @@ export default async function AuctionPage({ params, searchParams }: PageProps<"/
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "rfq");
   // The auction without filters or a visitor is prerendered from cached reads; the visitor's own view streams in over it.
   return (
     <div>
@@ -29,8 +30,8 @@ export default async function AuctionPage({ params, searchParams }: PageProps<"/
       </nav>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{dict.lots.title}</h1>
-          <p className="mt-2 max-w-3xl text-sm text-muted">{dict.lots.subtitle}</p>
+          <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{copy.h1 ?? dict.lots.title}</h1>
+          <p className="mt-2 max-w-3xl text-sm text-muted">{copy.intro ?? dict.lots.subtitle}</p>
         </div>
         <Link href={`/${lang}/rfq/new`} className="bg-brand px-8 py-3 text-white hover:bg-[#003eff]">+ {dict.lots.newLot}</Link>
       </div>

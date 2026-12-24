@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { departuresDefault, findDepartures, getRouteCountries } from "@/lib/queries";
 import { pageMeta } from "@/lib/seo";
@@ -13,19 +13,21 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/schedules"
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = (await getDictionary(lang)).bx.sched;
-  return pageMeta({ lang, path: "/schedules", title: t.title, description: t.intro });
+  const copy = await pageCopy(lang, "schedules");
+  return pageMeta({ lang, path: "/schedules", title: copy.title ?? t.title, description: copy.description ?? t.intro });
 }
 
 export default async function SchedulesPage({ params, searchParams }: PageProps<"/[lang]/schedules">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "schedules");
   return (
     <div className="space-y-6">
       <PageLd lang={lang} dict={dict} path="/schedules" name={dict.bx.sched.title} description={dict.bx.sched.intro} />
       <div>
-        <h1 className="text-2xl font-bold text-navy">{dict.bx.sched.title}</h1>
-        <p className="mt-1 max-w-3xl text-slate-600">{dict.bx.sched.intro}</p>
+        <h1 className="text-2xl font-bold text-navy">{copy.h1 ?? dict.bx.sched.title}</h1>
+        <p className="mt-1 max-w-3xl text-slate-600">{copy.intro ?? dict.bx.sched.intro}</p>
       </div>
       {/* The schedule without filters is prerendered from a cached read; the visitor's filters stream in over it. */}
       <Suspense fallback={<Schedules lang={lang} dict={dict} q={{}} />}>

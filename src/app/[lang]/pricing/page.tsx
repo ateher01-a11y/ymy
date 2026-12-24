@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { savePlanPrices } from "@/app/actions/settings";
 import { getCurrentUser } from "@/lib/auth";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatNumber } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
 import { publicCommissionRate, publicSetting } from "@/lib/settings";
@@ -14,20 +14,22 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/pricing">)
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = (await getDictionary(lang)).bx.pricing;
-  return pageMeta({ lang, path: "/pricing", title: t.title, description: t.intro });
+  const copy = await pageCopy(lang, "pricing");
+  return pageMeta({ lang, path: "/pricing", title: copy.title ?? t.title, description: copy.description ?? t.intro });
 }
 
 export default async function PricingPage({ params }: PageProps<"/[lang]/pricing">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "pricing");
   const t = dict.bx.pricing;
   return (
     <div className="space-y-8">
       <PageLd lang={lang} dict={dict} path="/pricing" name={t.title} description={t.intro} />
       <div className="text-center">
-        <h1 className="text-3xl font-bold text-navy">{t.title}</h1>
-        <p className="mx-auto mt-2 max-w-3xl text-slate-600">{t.intro}</p>
+        <h1 className="text-3xl font-bold text-navy">{copy.h1 ?? t.title}</h1>
+        <p className="mx-auto mt-2 max-w-3xl text-slate-600">{copy.intro ?? t.intro}</p>
       </div>
       <Plans lang={lang} dict={dict} />
     </div>

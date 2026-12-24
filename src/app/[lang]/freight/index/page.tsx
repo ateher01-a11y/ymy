@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getFreightIndex, PUBLIC_INDICES, type IndexLane } from "@/lib/freight-index";
 import { cityById, cityName } from "@/lib/geo";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatMoney } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
 import { PageLd } from "@/components/site/page-ld";
@@ -13,21 +13,23 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/freight/in
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = (await getDictionary(lang)).bx.index;
-  return pageMeta({ lang, path: "/freight/index", title: t.title, description: t.intro });
+  const copy = await pageCopy(lang, "freightIndex");
+  return pageMeta({ lang, path: "/freight/index", title: copy.title ?? t.title, description: copy.description ?? t.intro });
 }
 
 export default async function FreightIndexPage({ params }: PageProps<"/[lang]/freight/index">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "freightIndex");
   const t = dict.bx.index;
   return (
     <div className="space-y-6">
       <PageLd lang={lang} dict={dict} path="/freight/index" name={t.title} description={t.intro} parents={[{ path: "/freight", name: dict.bx.index.freight }]} />
       <nav className="text-sm text-muted"><Link href={`/${lang}/freight`} className="hover:underline">{dict.bx.index.freight}</Link> / {t.title}</nav>
       <div>
-        <h1 className="text-2xl font-bold text-navy">{t.title}</h1>
-        <p className="mt-1 max-w-3xl text-slate-600">{t.intro}</p>
+        <h1 className="text-2xl font-bold text-navy">{copy.h1 ?? t.title}</h1>
+        <p className="mt-1 max-w-3xl text-slate-600">{copy.intro ?? t.intro}</p>
       </div>
       <Suspense fallback={<div className="h-64 animate-pulse bg-slate-200" />}>
         <Index lang={lang} dict={dict} />

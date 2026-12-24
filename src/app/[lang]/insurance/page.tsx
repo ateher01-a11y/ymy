@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatMoney, formatNumber, type Rates } from "@/lib/money";
 import { INSURER_CONNECTED } from "@/config/payments";
 import { getRates } from "@/lib/queries";
@@ -14,7 +14,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/insurance"
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const dict = await getDictionary(lang);
-  return pageMeta({ lang, path: "/insurance", title: dict.bx.insurance.title, description: dict.bx.insurance.intro });
+  const copy = await pageCopy(lang, "insurance");
+  return pageMeta({ lang, path: "/insurance", title: copy.title ?? dict.bx.insurance.title, description: copy.description ?? dict.bx.insurance.intro });
 }
 
 /** Cargo insurance: premium calculator and how a policy is bought for a deal's shipment. */
@@ -23,13 +24,14 @@ export default async function InsurancePage({ params, searchParams }: PageProps<
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const x = dict.bx.insurance;
+  const copy = await pageCopy(lang, "insurance");
   const { rates } = await defaultFx(lang);
   return (
     <div className="space-y-8">
       <PageLd lang={lang} dict={dict} path="/insurance" name={x.title} description={x.intro} />
       <header>
-        <h1 className="text-[30px] leading-tight text-black">{x.title}</h1>
-        <p className="mt-2 max-w-3xl text-muted">{x.intro}</p>
+        <h1 className="text-[30px] leading-tight text-black">{copy.h1 ?? x.title}</h1>
+        <p className="mt-2 max-w-3xl text-muted">{copy.intro ?? x.intro}</p>
       </header>
       {/* The empty calculator (cached rates) is prerendered; the visitor's figures and fresh rates stream in over it. */}
       <Suspense fallback={<Calculator lang={lang} dict={dict} sp={{}} rates={rates} />}>

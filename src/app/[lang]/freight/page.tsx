@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatMoney, formatNumber } from "@/lib/money";
 import { cityById, cityName } from "@/lib/geo";
 import { getDestination } from "@/lib/delivery";
@@ -24,11 +24,12 @@ export default async function FreightPage({ params, searchParams }: PageProps<"/
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "freight");
   return (
     <div>
       <PageLd lang={lang} dict={dict} path="/freight" name={dict.freight.title} description={dict.freight.subtitle} />
-      <PageTitle>{dict.freight.title}</PageTitle>
-      <p className="-mt-4 mb-6 max-w-3xl text-muted">{dict.freight.subtitle}</p>
+      <PageTitle>{copy.h1 ?? dict.freight.title}</PageTitle>
+      <p className="-mt-4 mb-6 max-w-3xl text-muted">{copy.intro ?? dict.freight.subtitle}</p>
       <div className="mb-6 flex flex-wrap gap-2 text-sm" data-testid="freight-links">
         <Link href={`/${lang}/freight/tenders`} className="bg-brand px-4 py-2 text-white">{dict.bx.ft.menu}</Link>
         <Link href={`/${lang}/schedules`} className="border border-brand px-4 py-2 text-brand">{dict.bx.sched.menu}</Link>
