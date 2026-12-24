@@ -2,7 +2,7 @@ import Link from "next/link";
 import { saveSearch } from "@/app/actions/alerts";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, t, type Dictionary, type Locale } from "@/lib/i18n";
 import { catalogFilterLists, catalogFirstPage, getHits, getOriginCountries, getProducts, getSuppliers } from "@/lib/queries";
 import { defaultFx, getFx } from "@/lib/fx-server";
 import { inDisplay } from "@/lib/fx";
@@ -146,6 +146,7 @@ async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; d
   const total = first ? first.total : products.length;
   const c = dict.catalog;
   const f = dict.catalogPage;
+  const copy = await pageCopy(lang, "catalog");
   const path = tree.path(active);
   const cat = path.at(-1);
   const inside = cat ? categoryChildren(tree, cat.slug) : [];
@@ -160,7 +161,7 @@ async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; d
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/catalog`} className="hover:underline">{c.title}</Link>{cat && <> / <GoodsPath lang={lang} path={path} /></>}
       </nav>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{cat ? t(cat.name, lang) : c.title}</h1>
+        <h1 className="text-[30px] leading-tight text-black sm:text-[36px]">{cat ? t(cat.name, lang) : copy.h1 ?? c.title}</h1>
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <Link href={`/${lang}/compare`} className="text-brand hover:underline">⚖ {dict.bx.compare.title}</Link>
           <Link href={`/${lang}/cart/quick`} className="text-brand hover:underline">{dict.bx.quick.link}</Link>
@@ -173,6 +174,7 @@ async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; d
           )}
         </div>
       </div>
+      {!cat && !filtered && page === 1 && copy.intro && <p className="-mt-2 mb-8 max-w-3xl text-[17px] leading-7 text-slate-700">{copy.intro}</p>}
       {matches.length > 0 && (
         <section className="mb-8 border border-line bg-tile-light/50 p-5" data-testid="goods-matches">
           <h2 className="mb-3 font-medium">{dict.goods.matches}</h2>

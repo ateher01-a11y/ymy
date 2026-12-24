@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatNumber } from "@/lib/money";
 import { INDUSTRIES, INDUSTRY, industryName } from "@/lib/producers";
 import { PageTitle, flag } from "@/components/site/blocks";
@@ -53,14 +53,15 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
   if (!hasLocale(lang)) return {};
   const sp = await searchParams;
   const t = (await getDictionary(lang)).producers;
+  const copy = await pageCopy(lang, "producers");
   const country = one(sp.country)?.toUpperCase();
   const cn = country && /^[A-Z]{2}$/.test(country) ? countryName(country, lang) : "";
   const filtered = Boolean(one(sp.q) || one(sp.industry) || (Number(one(sp.page)) || 1) > 1);
   return pageMeta({
     lang,
     path: cn ? `/producers?country=${country!.toLowerCase()}` : "/producers",
-    title: cn ? t.seoCountryTitle.replace("{country}", cn) : t.seoTitle,
-    description: cn ? t.seoCountryDescription.replace("{country}", cn) : t.seoDescription,
+    title: cn ? t.seoCountryTitle.replace("{country}", cn) : copy.title ?? t.seoTitle,
+    description: cn ? t.seoCountryDescription.replace("{country}", cn) : copy.description ?? t.seoDescription,
     noindex: filtered,
   });
 }
@@ -69,10 +70,11 @@ export default async function ProducersPage({ params, searchParams }: PageProps<
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "producers");
   return (
     <div>
-      <PageTitle>{dict.producers.title}</PageTitle>
-      <p className="-mt-4 mb-6 max-w-3xl text-muted">{dict.producers.intro}</p>
+      <PageTitle>{copy.h1 ?? dict.producers.title}</PageTitle>
+      <p className="-mt-4 mb-6 max-w-3xl text-muted">{copy.intro ?? dict.producers.intro}</p>
       {/* The whole directory's first page is prerendered from a cached read; a country, an industry, a search or page 2+ streams in over it. */}
       <Suspense fallback={<><DirectoryLd lang={lang} dict={dict} country="" /><Directory lang={lang} dict={dict} sp={{}} /></>}>
         <Visitor lang={lang} dict={dict} searchParams={searchParams} />

@@ -5,7 +5,7 @@ import { applyFinance } from "@/app/actions/finance";
 import { getCurrentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { FINANCE_KINDS } from "@/lib/finance";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatMoney } from "@/lib/money";
 import { getRates } from "@/lib/queries";
 import { pageMeta } from "@/lib/seo";
@@ -15,7 +15,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/finance">)
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const dict = await getDictionary(lang);
-  return pageMeta({ lang, path: "/finance", title: dict.bx.finance.title, description: dict.bx.finance.intro });
+  const copy = await pageCopy(lang, "finance");
+  return pageMeta({ lang, path: "/finance", title: copy.title ?? dict.bx.finance.title, description: copy.description ?? dict.bx.finance.intro });
 }
 
 /** Trade finance: deferred payment for buyers, factoring for exporters, L/C, guarantees, freight financing. */
@@ -24,12 +25,13 @@ export default async function FinancePage({ params, searchParams }: PageProps<"/
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const f = dict.bx.finance;
+  const copy = await pageCopy(lang, "finance");
   return (
     <div className="space-y-8">
       <PageLd lang={lang} dict={dict} path="/finance" name={f.title} description={f.intro} />
       <header>
-        <h1 className="text-[30px] leading-tight text-black">{f.title}</h1>
-        <p className="mt-2 max-w-3xl text-muted">{f.intro}</p>
+        <h1 className="text-[30px] leading-tight text-black">{copy.h1 ?? f.title}</h1>
+        <p className="mt-2 max-w-3xl text-muted">{copy.intro ?? f.intro}</p>
       </header>
       <div className="grid gap-4 md:grid-cols-3">
         {FINANCE_KINDS.map((k) => (

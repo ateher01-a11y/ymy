@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
 import { getLogisticsOffers, getRouteCountries, logisticsDefault } from "@/lib/queries";
 import { OfferCard } from "@/components/cards";
@@ -14,14 +14,15 @@ export default async function LogisticsPage({ params, searchParams }: PageProps<
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "logistics");
 
   return (
     <div>
       <PageLd lang={lang} dict={dict} path="/logistics" name={dict.logistics.title} description={dict.logistics.subtitle} type="CollectionPage" />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">{dict.logistics.title}</h1>
-          <p className="mb-6 mt-1 text-slate-600">{dict.logistics.subtitle}</p>
+          <h1 className="text-2xl font-bold">{copy.h1 ?? dict.logistics.title}</h1>
+          <p className="mb-6 mt-1 max-w-3xl text-slate-600">{copy.intro ?? dict.logistics.subtitle}</p>
         </div>
         <div className="flex flex-wrap gap-2">
         <Link href={`/${lang}/freight`} className="rounded-md border border-blue-700 px-4 py-2 font-semibold text-blue-700 hover:bg-blue-50" data-testid="find-delivery">🔎 {dict.logistics.findDelivery}</Link>

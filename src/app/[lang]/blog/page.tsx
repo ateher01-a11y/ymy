@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, t, type Dictionary, type Locale } from "@/lib/i18n";
 import { blogFirstPage, countPosts, getPosts, type PostCardRow } from "@/lib/content";
 import { PostCard } from "@/components/site/post-card";
 import { EmptyNote, PageTitle } from "@/components/site/blocks";
@@ -14,10 +14,12 @@ export default async function BlogPage({ params, searchParams }: PageProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "blog");
   return (
     <div>
       <nav className="mb-4 text-sm text-muted"><Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {dict.content.blog}</nav>
-      <PageTitle>{dict.content.blog}</PageTitle>
+      <PageTitle>{copy.h1 ?? dict.content.blog}</PageTitle>
+      {copy.intro && <p className="-mt-4 mb-8 max-w-3xl text-[17px] leading-7 text-slate-700">{copy.intro}</p>}
       {/* The first page without filters is prerendered from a cached read; a topic, news or page 2+ streams in over it. */}
       <Suspense fallback={<List lang={lang} dict={dict} sp={{}} />}>
         <Visitor lang={lang} dict={dict} searchParams={searchParams} />

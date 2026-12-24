@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatMoney, countryName } from "@/lib/money";
 import { BENCHMARKS, EXCHANGES, EXCHANGE, type Benchmark, type Exchange } from "@/lib/commodities";
 import { getWorldStats } from "@/lib/commodities-server";
@@ -19,12 +19,13 @@ export default async function ExchangesPage({ params }: PageProps<"/[lang]/excha
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "exchanges");
   const d = dict.world.page;
   return (
     <div>
       <PageLd lang={lang} dict={dict} path="/exchanges" name={d.title} description={d.intro} />
-      <PageTitle>{d.title}</PageTitle>
-      <p className="-mt-4 mb-8 max-w-3xl text-muted">{d.intro}</p>
+      <PageTitle>{copy.h1 ?? d.title}</PageTitle>
+      <p className="-mt-4 mb-8 max-w-3xl text-muted">{copy.intro ?? d.intro}</p>
       <Suspense fallback={<div className="h-96" />}>
         <Benchmarks lang={lang} dict={dict} />
       </Suspense>

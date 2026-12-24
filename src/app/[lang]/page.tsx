@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { getFavoriteIds } from "@/lib/cart";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, t, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, t, type Dictionary, type Locale } from "@/lib/i18n";
 import { getBrands, getCategories, getHits, getLogisticsOffers, getOpenRfqs, getProducts, getSuppliers } from "@/lib/queries";
 import { OfferCard, RfqCard } from "@/components/cards";
 import { ProductTile, TileRow, Zagolovok } from "@/components/site/product-tile";
@@ -23,12 +23,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "home");
   const s = dict.site;
 
   return (
     <div>
       {/* The page's one H1: what the site is, in words people search with. */}
       <h1 className="mb-4 text-[20px] leading-snug text-navy sm:text-[24px]">{dict.seo.home.h1}</h1>
+      {copy.intro && <p className="mb-6 max-w-4xl text-[16px] leading-7 text-slate-700">{copy.intro}</p>}
       <RequestForm lang={lang} dict={dict} />
       <Suspense fallback={<div className="mb-8 h-6" />}>
         <Directory lang={lang} dict={dict} />

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TrackingView } from "@/components/site/tracking";
 import { db } from "@/lib/db";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { classifyRef, normRef } from "@/lib/tracking";
 import { PageLd } from "@/components/site/page-ld";
@@ -12,7 +12,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/track">) {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const dict = await getDictionary(lang);
-  return pageMeta({ lang, path: "/track", title: dict.bx.track.title, description: dict.bx.track.intro });
+  const copy = await pageCopy(lang, "track");
+  return pageMeta({ lang, path: "/track", title: copy.title ?? dict.bx.track.title, description: copy.description ?? dict.bx.track.intro });
 }
 
 /**
@@ -24,12 +25,13 @@ export default async function TrackPage({ params, searchParams }: PageProps<"/[l
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const x = dict.bx.track;
+  const copy = await pageCopy(lang, "track");
   // Everything but the looked-up number is prerendered; the form with the number and its events stream in.
   return (
     <div className="space-y-6">
       <PageLd lang={lang} dict={dict} path="/track" name={x.title} description={x.intro} />
-      <h1 className="text-[30px] leading-tight text-black">{x.title}</h1>
-      <p className="max-w-3xl text-sm text-muted">{x.intro}</p>
+      <h1 className="text-[30px] leading-tight text-black">{copy.h1 ?? x.title}</h1>
+      <p className="max-w-3xl text-sm text-muted">{copy.intro ?? x.intro}</p>
       <Suspense fallback={<TrackForm lang={lang} dict={dict} raw="" />}>
         <Lookup lang={lang} dict={dict} searchParams={searchParams} />
       </Suspense>

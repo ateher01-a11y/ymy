@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatMoney, formatNumber } from "@/lib/money";
 import { sectionMeta, siteBase } from "@/lib/seo";
 import { answerRequest } from "@/lib/agent/tools";
@@ -19,13 +19,14 @@ export default async function AssistantPage({ params, searchParams }: PageProps<
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "assistant");
   const a = dict.assistant;
   return (
     <div className="space-y-8">
       <div>
         <PageLd lang={lang} dict={dict} path="/assistant" name={a.title} description={a.lead} />
-        <PageTitle>✨ {a.title}</PageTitle>
-        <p className="max-w-3xl text-slate-700">{a.lead}</p>
+        <PageTitle>{copy.h1 ?? `✨ ${a.title}`}</PageTitle>
+        <p className="max-w-3xl text-slate-700">{copy.intro ?? a.lead}</p>
       </div>
       {/* The empty form with its examples is prerendered; a request (?q=) and its answer stream in over it. */}
       <Suspense fallback={<Assistant lang={lang} dict={dict} q="" />}>

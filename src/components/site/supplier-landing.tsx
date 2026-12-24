@@ -18,7 +18,7 @@ const ICONS = ["🤝", "📣", "💳", "🎧", "📊", "🔄"];
  * "Стать поставщиком" page of the old ymy.ru (how.php), with live figures instead of fixed ones. The figures,
  * suppliers and articles are cached reads (hourly), so the page is prerendered whole; only the form streams later.
  */
-export async function SupplierLanding({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+export async function SupplierLanding({ lang, dict, h1, intro }: { lang: Locale; dict: Dictionary; h1?: string; intro?: string }) {
   const h = dict.content.how;
   const [{ companies, products, countries, lots, suppliers }, { posts }] = await Promise.all([landingFigures(), blogFirstPage(lang, 3)]);
   const countryOpts = countryCodes.map((code) => ({ code, name: countryName(code, lang) })).sort((a, b) => a.name.localeCompare(b.name, lang));
@@ -26,8 +26,8 @@ export async function SupplierLanding({ lang, dict }: { lang: Locale; dict: Dict
     <div className="space-y-16">
       <nav className="text-sm text-muted"><Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / {dict.pages.how.title}</nav>
       <section className="-mt-10 border border-navy bg-[linear-gradient(110deg,#c4e2ff_0%,#edf6ff_55%,#c4e2ff_100%)] px-8 py-12 sm:px-12" data-testid="how-hero">
-        <h1 className="text-[36px] font-bold leading-tight text-navy sm:text-[44px]">{h.heroTitle}</h1>
-        <p className="mt-3 max-w-2xl text-lg text-navy">{h.heroText}</p>
+        <h1 className="text-[36px] font-bold leading-tight text-navy sm:text-[44px]">{h1 ?? h.heroTitle}</h1>
+        <p className="mt-3 max-w-2xl text-lg text-navy">{intro ?? h.heroText}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#apply" className="bg-brand px-10 py-3 text-lg text-white hover:bg-[#003eff]">{h.apply}</a>
           <Link href={`/${lang}/register`} className="border border-brand bg-white px-8 py-3 text-lg text-brand hover:bg-brand hover:text-white">{dict.site.register}</Link>

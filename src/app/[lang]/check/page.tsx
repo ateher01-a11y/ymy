@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { LevelBadge } from "@/components/site/trust";
 import { getCurrentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatNumber } from "@/lib/money";
 import { GLOBAL_CHECKS, REGISTRIES, screenSanctions } from "@/lib/registries";
 import { pageMeta } from "@/lib/seo";
@@ -18,20 +18,22 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/check">): 
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = (await getDictionary(lang)).bx.check;
-  return pageMeta({ lang, path: "/check", title: t.title, description: t.intro });
+  const copy = await pageCopy(lang, "check");
+  return pageMeta({ lang, path: "/check", title: copy.title ?? t.title, description: copy.description ?? t.intro });
 }
 
 export default async function CheckPage({ params, searchParams }: PageProps<"/[lang]/check">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const copy = await pageCopy(lang, "check");
   const t = dict.bx.check;
   return (
     <div className="space-y-6">
       <PageLd lang={lang} dict={dict} path="/check" name={t.title} description={t.intro} />
       <div>
-        <h1 className="text-2xl font-bold text-navy">{t.title}</h1>
-        <p className="mt-1 max-w-3xl text-slate-600">{t.intro}</p>
+        <h1 className="text-2xl font-bold text-navy">{copy.h1 ?? t.title}</h1>
+        <p className="mt-1 max-w-3xl text-slate-600">{copy.intro ?? t.intro}</p>
       </div>
       {/* The empty search form is prerendered; a search or a dossier (query) streams in over it. */}
       <Suspense fallback={<div className="space-y-4"><CheckForm dict={dict} q="" /></div>}>

@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { getDictionary, hasLocale, type Dictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, hasLocale, pageCopy, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import { pageMeta } from "@/lib/seo";
 import { ListLd, PageLd } from "@/components/site/page-ld";
@@ -13,7 +13,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/freight/te
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const dict = await getDictionary(lang);
-  return pageMeta({ lang, path: "/freight/tenders", title: dict.bx.ft.title, description: dict.bx.ft.intro });
+  const copy = await pageCopy(lang, "freightTenders");
+  return pageMeta({ lang, path: "/freight/tenders", title: copy.title ?? dict.bx.ft.title, description: copy.description ?? dict.bx.ft.intro });
 }
 
 /** Transport competitions: shippers post a job, carriers compete with their price. */
@@ -22,13 +23,14 @@ export default async function TendersPage({ params, searchParams }: PageProps<"/
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const f = dict.bx.ft;
+  const copy = await pageCopy(lang, "freightTenders");
   return (
     <div className="space-y-6">
       <PageLd lang={lang} dict={dict} path="/freight/tenders" name={f.title} description={f.intro} type="CollectionPage" parents={[{ path: "/freight", name: dict.freight.title }]} />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[30px] leading-tight text-black">{f.title}</h1>
-          <p className="mt-1 max-w-3xl text-sm text-muted">{f.intro}</p>
+          <h1 className="text-[30px] leading-tight text-black">{copy.h1 ?? f.title}</h1>
+          <p className="mt-1 max-w-3xl text-sm text-muted">{copy.intro ?? f.intro}</p>
         </div>
         <Link href={`/${lang}/freight/tenders/new`} className="bg-brand px-5 py-2.5 text-white" data-testid="ft-new">{f.create}</Link>
       </div>
