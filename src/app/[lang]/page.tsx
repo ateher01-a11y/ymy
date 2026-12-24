@@ -15,6 +15,9 @@ import { connection } from "next/server";
 import { db } from "@/lib/db";
 import { formatNumber } from "@/lib/money";
 import { VesselMap } from "@/components/site/vessel-map";
+import { goodsTree } from "@/lib/goods";
+import { itemCounts, itemsFirstPage } from "@/lib/producer-items";
+import { ItemCard } from "@/components/site/producer-items";
 import { sectionMeta } from "@/lib/seo";
 
 export const generateMetadata = sectionMeta("", (d) => d.seo.home);
@@ -55,6 +58,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section>
         <Suspense fallback={null}>
           <NewProducts lang={lang} dict={dict} head={<Zagolovok title={s.mayLike} href={`/${lang}/novelties`} linkLabel={s.showAll} />} />
+        </Suspense>
+      </section>
+
+      <section className="mb-14">
+        <Suspense fallback={null}>
+          <ProducerGoods lang={lang} dict={dict} head={<Zagolovok title={dict.producerItems.homeTitle} href={`/${lang}/catalog#producer-goods`} linkLabel={s.showAll} />} />
         </Suspense>
       </section>
 
@@ -200,14 +209,15 @@ async function Tiles({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 }
 
 async function PopularCategories({ lang }: { lang: Locale }) {
-  const cats = await getCategories();
+  const [cats, items] = await Promise.all([getCategories(), itemCounts()]);
+  const count = (c: (typeof cats)[number]) => c._count.products + (items.get(c.slug) ?? 0);
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
       {cats.map((c) => (
         <Link key={c.id} href={`/${lang}/catalog/${c.slug}`} className="flex flex-col items-center gap-3 rounded-sm border border-line bg-white px-4 py-6 text-center transition hover:border-brand hover:shadow-md">
           <span className="text-4xl">{c.icon}</span>
           <span className="text-sm font-medium">{t(c.name, lang)}</span>
-          {c._count.products > 0 && <span className="text-xs text-muted">{c._count.products}</span>}
+          {count(c) > 0 && <span className="text-xs text-muted">{formatNumber(count(c), lang)}</span>}
         </Link>
       ))}
     </div>
@@ -219,6 +229,13 @@ async function NewProducts({ lang, dict, head }: { lang: Locale; dict: Dictionar
   if (!products.length) return null;
   const favs = await getFavoriteIds();
   return <>{head}<TileRow>{products.map((p) => <ProductTile key={p.id} p={p} lang={lang} dict={dict} fav={favs.has(p.id)} />)}</TileRow></>;
+}
+
+/** Goods from the producers' own sites, one of each company. */
+async function ProducerGoods({ lang, dict, head }: { lang: Locale; dict: Dictionary; head: ReactNode }) {
+  const [{ items }, tree] = await Promise.all([itemsFirstPage(lang, undefined, 16, true), goodsTree()]);
+  if (!items.length) return null;
+  return <>{head}<TileRow>{items.map((i) => <ItemCard key={i.id} i={i} tree={tree} lang={lang} dict={dict} />)}</TileRow></>;
 }
 
 async function Hits({ lang, dict, head }: { lang: Locale; dict: Dictionary; head: ReactNode }) {

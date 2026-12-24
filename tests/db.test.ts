@@ -4,8 +4,10 @@ import { gated } from "@/lib/agent/actions";
 import { placeBid } from "@/lib/bids";
 import { releaseStock } from "@/lib/deal-stock";
 import { applyPaymentEvent } from "@/lib/payments/events";
+import { findItems, itemsToDrafts } from "@/lib/producer-items";
 import { grantStaff } from "@/lib/staff";
 import { forgive, tooMany } from "@/lib/throttle";
+import { loadProducerItems } from "../prisma/producer-items";
 import { D, apiKey, bid, company, db, product, rfq, uid } from "./helpers";
 
 before(async () => {
@@ -107,4 +109,33 @@ test("staff: rights go only to a confirmed address, and it is recorded", async (
   await db.user.update({ where: { email }, data: { emailVerifiedAt: new Date() } });
   assert.deepEqual(await grantStaff(db as never, [email]), [email]);
   assert.equal(await db.staffEvent.count({ where: { email } }), 1);
+});
+
+test("producers' goods: found by words and price, put away when hidden, become drafts when the company joins", async () => {
+  const id = uid();
+  const p = await db.producer.create({ data: { slug: `maker-${id}`, name: `Maker ${id}`, country: "DE", domain: `${id}.example`, industries: ["machinery"], source: `test:${id}`, emails: [], letterKey: uid() } });
+  const group = await db.category.create({ data: { slug: `machines-${id}`, name: { en: "Machines" } } });
+  const cat = await db.category.create({ data: { slug: `pumps-${id}`, parentId: group.id, name: { en: "Pumps", ru: `Насосы${id}` } } });
+  const row = (n: number, price: number | null, currency: string | null) => ({ producer: p.slug, cat: cat.slug, name: `Pump ${id} model ${n}`, lang: "en", brand: null, sku: `S${n}`, attrs: [{ key: "Power", value: `${n} kW` }], price, currency, unit: null, url: `https://${id}.example/${n}`, at: "2026-12-24", rank: n });
+  const rows = [row(1, 90, "EUR"), row(2, 300, "USD"), row(3, null, null)];
+  // The loader clears goods that left the file, so it runs on a database made for tests only.
+  assert.equal((await loadProducerItems(db as never, rows)).items, 3);
+  const rates = { USD: 1, EUR: 0.9 };
+  const find = (f: object) => findItems({ lang: "en", q: `pump ${id}`, rates, ...f });
+  assert.equal((await find({})).total, 3);
+  assert.deepEqual((await find({ priceMax: 150, currency: "USD" })).items.map((i) => i.price), [90]);
+  assert.deepEqual((await find({ sort: "expensive" })).items.map((i) => i.price), [300, 90, null]);
+  assert.equal((await find({ q: `насосы${id} model` })).total, 3, "a word in another language finds the kind of goods");
+  await db.producerItem.updateMany({ where: { producerId: p.id, rank: 2 }, data: { hidden: true } });
+  assert.equal((await find({})).total, 2);
+  await loadProducerItems(db as never, rows);
+  assert.equal((await find({})).total, 2, "a new load does not bring a hidden item back");
+  const owner = await company();
+  await db.$transaction((tx) => itemsToDrafts(tx as never, p.id, owner.id, p.country));
+  const drafts = await db.product.findMany({ where: { companyId: owner.id }, include: { priceTiers: true } });
+  assert.equal(drafts.length, 2);
+  assert.ok(drafts.every((d) => !d.published));
+  assert.equal(drafts.flatMap((d) => d.priceTiers).length, 1);
+  await db.producer.update({ where: { id: p.id }, data: { companyId: owner.id } });
+  assert.equal((await find({})).total, 0);
 });

@@ -24,6 +24,8 @@ import { benchName } from "@/components/site/world-price";
 import { cityName } from "@/lib/geo";
 import { listMeta } from "@/lib/seo";
 import { categoryChildren, findGoods, goodsTree, productCounts } from "@/lib/goods";
+import { ItemsSection } from "@/components/site/producer-items";
+import { ITEMS_PER_PAGE, findItems, itemCountries, itemCounts, itemsFirstPage } from "@/lib/producer-items";
 import { GoodsCard, GoodsChips, GoodsInside, GoodsPath, GoodsSections } from "@/components/site/goods-tree";
 
 export const generateMetadata = listMeta("/catalog", (d) => d.seo.catalog);
@@ -88,15 +90,20 @@ async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; d
   const buyer = (v: number, cur: string) => inDisplay(v, cur, fx).value;
   // The default view reads only the first page; the visitor's view reads every match (filters, sorting, pages).
   const first = live ? null : await catalogFirstPage(active, PER_PAGE);
-  const [tree, counts, found, lists, favs, hitList] = await Promise.all([
+  const [tree, offers, itemsBy, itemFrom, found, lists, favs, hitList] = await Promise.all([
     goodsTree(),
     productCounts(),
+    itemCounts(),
+    itemCountries(),
     first ? first.products : getProducts({ categorySlug: active, q, hs, origin, incoterm, companyId: supplier, promo, newDays: fresh ? 30 : undefined }),
     live ? Promise.all([getOriginCountries(), getSuppliers()]).then(([origins, suppliers]) => ({ origins, suppliers })) : catalogFilterLists(),
     live ? getFavoriteIds() : new Set<string>(),
     hits ? getHits(1000) : Promise.resolve([]),
   ]);
-  const { origins, suppliers } = lists;
+  const { suppliers } = lists;
+  const origins = [...new Set([...lists.origins, ...itemFrom])].sort((a, b) => countryName(a, lang).localeCompare(countryName(b, lang), lang));
+  // What the tree shows beside a category: sellers' offers and goods from the producers' own sites together.
+  const counts = new Map(tree.all.map((x) => [x.slug, (offers.get(x.slug) ?? 0) + (itemsBy.get(x.slug) ?? 0)] as const));
   const now = first?.at;
   // The price the buyer would really pay per unit: the tier of the wanted quantity, or of the minimum order when none is given.
   const priceAt = new Map(found.map((p) => [p.id, lotFor(p, want ?? { qty: Number(p.moq) || 1, unit: "auto" }, now)?.unitPrice ?? Math.min(...p.priceTiers.map((x) => applyPromo(Number(x.price), p, now)))] as const));
@@ -155,6 +162,18 @@ async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; d
   const matches = q ? findGoods(tree, q) : hs ? findGoods(tree, hs) : [];
   const filtered = !!(want || world || bench || hs || toParam || maxDays != null || q || origin || incoterm || supplier || priceMin != null || priceMax != null || promo || hits || fresh);
 
+  // Goods read from producers' own sites: beside the offers, for the filters that make sense without a seller's terms.
+  const itemsPage = Math.max(1, Math.min(5000, Math.floor(num(sp.mp) ?? 1)));
+  const itemsFit = !(want || world || bench || incoterm || supplier || promo || hits || fresh || maxDays != null) && page === 1;
+  const goodsOf = !itemsFit || (hs && !q) ? { total: 0, items: [] }
+    : live ? await findItems({ lang, category: active, q, origin, priceMin, priceMax, currency: fx.display, rates: fx.rates, sort: sort === "cheap" || sort === "expensive" ? sort : undefined, page: itemsPage })
+    : await itemsFirstPage(lang, active);
+  const itemsHref = (n: number) => {
+    const qs = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === "string" && v && k !== "mp" ? [[k, v]] : [])));
+    if (n > 1) qs.set("mp", String(n));
+    return `/${lang}/catalog${active ? `/${active}` : ""}${qs.size ? `?${qs}` : ""}#producer-goods`;
+  };
+
   return (
     <>
       <nav className="mb-4 text-sm text-muted">
@@ -182,7 +201,7 @@ async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; d
         </section>
       )}
       {!filtered && page === 1 && (!cat ? <GoodsSections lang={lang} dict={dict} tree={tree} counts={counts} />
-        : leaf ? <GoodsCard lang={lang} dict={dict} tree={tree} counts={counts} slug={cat.slug} />
+        : leaf ? <GoodsCard lang={lang} dict={dict} tree={tree} counts={counts} offers={offers.get(cat.slug) ?? 0} slug={cat.slug} />
         : <GoodsInside lang={lang} dict={dict} tree={tree} counts={counts} slug={cat.slug} />)}
       {(filtered || page > 1) && !leaf && !matches.length && <div className="mb-8"><GoodsChips lang={lang} list={cat ? inside : tree.sections} counts={counts} /></div>}
 
@@ -259,12 +278,12 @@ async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; d
       </form>
 
       {bench && <p className="mb-2 text-sm" data-testid="bench-filter">{dict.world.benchFilter.replace("{name}", benchName(bench, lang))} · <Link href={`/${lang}/exchanges`} className="text-brand hover:underline">{dict.world.all}</Link></p>}
-      <p className="mb-4 text-sm text-muted">{c.found}: {total}</p>
+      {(total > 0 || goodsOf.total === 0) && <p className="mb-4 text-sm text-muted">{c.found}: {total}</p>}
       {notConvertible > 0 && want && <p className="mb-4 text-sm text-amber-700" data-testid="qty-hidden">{dict.lot.hidden.replace("{n}", String(notConvertible)).replace("{unit}", unitLabel(want.unit, dict))}</p>}
 
       {products.length === 0 ? (
         // An empty kind of goods already offers the same buttons in its card above.
-        leaf && !filtered ? null : <EmptyNote dict={dict} rfq={`/${lang}/rfq/new?${new URLSearchParams(Object.entries({ title: q ?? "", category: active ?? "", quantity: want ? String(want.qty) : "", unit: want && want.unit !== "auto" ? want.unit : "", destination: ctx ? cityName(ctx.to, lang) : "", destCountry: ctx?.to.country ?? "" }).filter(([, v]) => v))}`} />
+        (leaf && !filtered) || goodsOf.total > 0 ? null : <EmptyNote dict={dict} rfq={`/${lang}/rfq/new?${new URLSearchParams(Object.entries({ title: q ?? "", category: active ?? "", quantity: want ? String(want.qty) : "", unit: want && want.unit !== "auto" ? want.unit : "", destination: ctx ? cityName(ctx.to, lang) : "", destCountry: ctx?.to.country ?? "" }).filter(([, v]) => v))}`} />
       ) : (
         <>
           {calc && ctx && (
@@ -290,6 +309,7 @@ async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; d
           )}
         </>
       )}
+      {goodsOf.items.length > 0 && <ItemsSection lang={lang} dict={dict} tree={tree} items={goodsOf.items} total={goodsOf.total} page={itemsPage} perPage={ITEMS_PER_PAGE} pageHref={itemsHref} converted={live} />}
       {/* Structured data once per page: in the visitor's view, which also knows the page number and filters. */}
       {live && <CatalogLd lang={lang} dict={dict} category={active} page={page} products={!filtered && sort === "new" ? products.slice((page - 1) * PER_PAGE, page * PER_PAGE) : null} />}
     </>

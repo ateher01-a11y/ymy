@@ -3,6 +3,7 @@ import type { Prisma, ProducerStage } from "@prisma/client";
 import { bulkProducers, decideProducerClaim, setProducersIndex, updateProducer } from "@/app/actions/producers";
 import { dbAll as db } from "@/lib/db";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { ItemRequests } from "@/components/admin-item-requests";
 import { countryName, formatNumber } from "@/lib/money";
 import { getSetting } from "@/lib/settings";
 import { urlKey } from "@/lib/slug";
@@ -62,6 +63,8 @@ export async function AdminProducers({ lang, dict, sp }: { lang: Locale; dict: D
           ))}
         </div>
       </section>
+
+      <ItemRequests lang={lang} />
 
       <section className={`${card} p-4`}>
         <h2 className="mb-3 font-semibold">{t.claims}</h2>

@@ -16,6 +16,7 @@ import { applyPinkSnapshot, refreshPinkSheet } from "../src/lib/pink-sheet";
 import { applyDemoWorldPrices } from "../prisma/world-prices";
 import { applyEntitySlugs, applyReadableSlugs } from "../prisma/readable-slugs";
 import { applyProducers } from "../prisma/producers";
+import { applyProducerItems } from "../prisma/producer-items";
 import { applyGoodsTree } from "../prisma/goods-tree";
 import { applyDemoContent, applyDemoExtras, applyDemoLots, applyDemoTerms, dictionaryFaq } from "../prisma/demo-extras";
 
@@ -49,6 +50,9 @@ async function main() {
   // Producer directory (unclaimed company pages from public data): only when prisma/data/producers.jsonl.gz changed.
   const producers = await applyProducers(db);
   if (producers) console.log(`Producer directory: ${producers.added} added, ${producers.updated} refreshed`);
+  // Goods from those companies' own sites, with approximate prices: only when prisma/data/producer-items.jsonl.gz changed.
+  const items = await applyProducerItems(db);
+  if (items) console.log(`Goods of the producer directory: ${items.items} of ${items.companies} companies, ${items.removed} removed`);
   const texts = await applyProductTexts(db);
   if (texts) console.log(`Product descriptions written or updated: ${texts}`);
   const stats = await applyStatbaseSnapshot(db);
