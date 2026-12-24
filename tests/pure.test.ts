@@ -1,3 +1,4 @@
+import { closest, conceptsOf, otherLayout, stem, toCyrillic } from "@/lib/search-words";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Prisma } from "@prisma/client";
@@ -101,4 +102,19 @@ test("visitor address: what the visitor writes in x-forwarded-for is not believe
   const h = (o: Record<string, string>) => ({ get: (k: string) => o[k] ?? null });
   assert.equal(clientIp(h({ "x-real-ip": "5.5.5.5", "x-forwarded-for": "1.1.1.1" })), "5.5.5.5");
   assert.equal(clientIp(h({ "x-forwarded-for": "1.1.1.1, 5.5.5.5" })), "5.5.5.5");
+});
+
+test("search words: forms of a word meet, different words stay apart", () => {
+  for (const [a, b] of [["насос", "насосы"], ["станок", "станки"], ["сталь", "стали"], ["медь", "медью"], ["pump", "pumps"], ["огурцы", "огурец"]]) assert.equal(stem(a), stem(b), `${a} ~ ${b}`);
+  for (const [a, b] of [["медь", "мёд"], ["уголь", "угол"], ["рис", "риск"], ["сталь", "хрусталь"]]) assert.notEqual(stem(a), stem(b), `${a} ≠ ${b}`);
+});
+
+test("search words: misspellings, the other keyboard layout, meanings", () => {
+  const known = new Map([["насос", 100], ["подшипник", 100], ["медь", 100], ["pump", 100]]);
+  for (const [typo, right] of [["нассос", "насос"], ["падшипник", "подшипник"], ["насс", "насос"], ["pmup", "pump"]]) assert.equal(closest(typo, known)?.word, right);
+  assert.equal(closest("трактор", known), null);
+  assert.equal(otherLayout("yfcjc"), "насос");
+  assert.equal(toCyrillic("nasos"), "насос");
+  assert.ok(conceptsOf("металлы").some((c) => c.slugs.includes("metals")));
+  assert.ok(conceptsOf("медный").some((c) => c.words.includes("copper")));
 });

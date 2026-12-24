@@ -1714,6 +1714,8 @@ model ProducerItem {
   seenAt     DateTime @db.Date
   // Lower-case name, brand, article number and characteristics for search.
   search     String
+  // Words of `search` for the index, those of the name marked A (filled by the database).
+  words      Unsupported("tsvector")? @default(dbgenerated())
   // Place among the company's goods: lists take one from each company in turn.
   rank       Int      @default(0)
   hidden     Boolean  @default(false)
@@ -1725,6 +1727,7 @@ model ProducerItem {
   @@index([categoryId, rank])
   @@index([producerId])
   @@index([rank, key])
+  @@index([words], type: Gin)
 }
 
 // "Send me photos and a quotation": a buyer's request for goods of a company that has not joined yet.

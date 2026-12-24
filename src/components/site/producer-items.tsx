@@ -6,7 +6,7 @@ import { unitLabel } from "@/components/site/landed";
 import type { GoodsTree } from "@/lib/goods";
 import { t, type Dictionary, type Locale } from "@/lib/i18n";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
-import type { ItemTile } from "@/lib/producer-items";
+import type { ItemMatch, ItemTile } from "@/lib/producer-items";
 
 /** Stands where a photo would be: the section's sign and "photos on request" (pictures of other sites are not copied). */
 export function NoPhoto({ icon, label, className = "" }: { icon: string | null | undefined; label: string; className?: string }) {
@@ -47,6 +47,19 @@ export function ItemCard({ i, tree, lang, dict, converted = false }: { i: ItemTi
         <Link href={`${href}#ask`} className="mt-3 block border border-brand px-3 py-2 text-center text-sm text-brand hover:bg-brand hover:text-white">{x.ask}</Link>
       </div>
     </article>
+  );
+}
+
+/** Says honestly what the results are: the corrected request, goods outside the filters, similar goods, or just the catalog; with a button to post the request. */
+export function SearchNote({ lang, dict, q, fixed, match }: { lang: Locale; dict: Dictionary; q: string; fixed: string | null | undefined; match: ItemMatch }) {
+  const n = dict.searchNote;
+  if (match === "exact" && !fixed) return null;
+  const asked = match === "any" ? q : fixed ?? q;
+  return (
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border border-line bg-tile-light px-4 py-3 text-sm" data-testid="search-note" data-match={match}>
+      <p>{fixed && match !== "any" && <>{n.fixed.replace("{q}", fixed)} </>}{match !== "exact" && n[match].replace("{q}", asked)}</p>
+      {match !== "exact" && <Link href={`/${lang}/rfq/new?${new URLSearchParams({ title: q })}`} rel="nofollow" className="border border-brand px-3 py-1.5 text-brand hover:bg-brand hover:text-white">{n.ask.replace("{q}", q)}</Link>}
+    </div>
   );
 }
 

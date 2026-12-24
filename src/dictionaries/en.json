@@ -4558,5 +4558,12 @@
     "mineCta": "Confirm the company and update prices",
     "empty": "No goods from manufacturers match these filters.",
     "homeTitle": "Goods from manufacturers with approximate prices"
+  },
+  "searchNote": {
+    "fixed": "Showing results for “{q}”.",
+    "wider": "Nothing for “{q}” with these filters. Showing goods without the filters.",
+    "similar": "No exact match for “{q}” yet. Showing similar goods.",
+    "any": "Nothing similar to “{q}” was found. Showing other goods of the catalog.",
+    "ask": "Post a request for “{q}”"
   }
 }
