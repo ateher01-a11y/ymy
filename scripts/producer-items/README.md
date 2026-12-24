@@ -13,7 +13,7 @@ have not joined: marked "approximate price", without photos, with a button that 
    This step collects those short names with the page they stand on, under the same rules.
 3. `npx tsx scripts/producer-items/build.ts <out dir> [report.json]` sorts the goods into the catalog's tree
    (`lexicon.ts` and the tree's own names) and writes `prisma/data/producer-items.jsonl.gz`. Lines of step 2 are taken
-   only when the whole line is the name of a commodity (`commodities.ts`) and the company's industry fits. Goods of an unclear kind, news,
+   only when the whole line is the name of a commodity (`commodities.ts`, `gaps.ts`) and the company's industry fits. Goods of an unclear kind, news,
    services, arms, alcohol, tobacco and medicines are left out; the report lists a sample of what found no place.
 4. The next deployment loads the file (`prisma/producer-items.ts`). Goods missing from it go, hidden ones stay hidden.
 

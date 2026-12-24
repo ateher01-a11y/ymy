@@ -12,6 +12,7 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { readGoodsTree } from "../../prisma/goods-tree";
 import type { ItemRow } from "../../prisma/producer-items";
 import { COMMODITIES, FARM, FOOD, INDUSTRY } from "./commodities";
+import { GAPS, GAPS_RETAIL } from "./gaps";
 import { LEXICON } from "./lexicon";
 
 type Raw = { name: string; lang: string | null; sku: string | null; brand: string | null; attrs: { key: string; value: string }[]; price: number | null; currency: string | null; unit: string | null; crumbs: string[]; url: string; at: string };
@@ -26,6 +27,7 @@ const MAX_PER_KIND = 12;
 /** Retail goods (clothes, phones, cosmetics …): the shops of those makers would fill the catalog, so few from each, and only with a price or characteristics. */
 const RETAIL = ["Футболки и трикотаж", "Одежда мужская и женская", "Обувь повседневная и рабочая", "Сумки, ремни, чемоданы", "Постельное бельё и полотенца", "Телефоны, компьютеры и электроника", "Косметика и парфюмерия", "Игрушки и детские товары", "Спортивные товары", "Канцелярские товары", "Посуда и кухонные принадлежности", "Матрасы и спальные принадлежности", "Корма для домашних животных", "Ковры и покрытия текстильные", "Витамины"];
 const RETAIL_PER_COMPANY = 3;
+const MAX_OF_RETAIL_KIND = 30;
 const decode = (s: string) => {
   let x = s;
   for (let i = 0; i < 2; i++) x = x.replace(/&amp;/g, "&").replace(/&#0?39;|&apos;|&#8217;/g, "’").replace(/&quot;|&#34;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
@@ -74,7 +76,9 @@ function compile(src: string) {
   const plain = src2.filter((p) => !CJK.test(p)), cjk = src2.filter((p) => CJK.test(p));
   return new RegExp([...(plain.length ? [`(?<![\\p{L}\\p{N}])(?:${plain.join("|")})`] : []), ...cjk].join("|"), "giu");
 }
-const RETAIL_SLUGS = new Set(RETAIL.map(target));
+const RETAIL_SLUGS = new Set([...RETAIL, ...GAPS_RETAIL].map(target));
+/** Words of gaps.ts are wider, so on a card they count only as its main word: the first one of "пледы шерстяные", the last one of "wool blankets". */
+const GAP_RULES = GAPS.flatMap((g) => g.kinds.map(([ru, src]) => ({ for: g.for, slug: target(ru), re: compile(src), starts: starts(src) })));
 const RULES = LEXICON.map(([ru, src]) => ({ slug: target(ru), re: compile(src), starts: starts(src) }));
 
 // The tree's own names: a whole name of two words or more found in the product's name.
@@ -105,12 +109,21 @@ function byWords(text: string, first: boolean): string | null {
   }
   return best?.slug ?? null;
 }
+function byGaps(text: string, lang: string | null, industries: string[]): string | null {
+  const head = text.split(CUT)[0].trim(), first = /[а-яё]/iu.test(text) || HEAD_FIRST.has(lang ?? "");
+  const b = beginnings(head);
+  for (const r of GAP_RULES) if (mayFit(r.starts, b) && (!r.for || r.for.some((i) => industries.includes(i)))) for (const m of head.matchAll(r.re)) if (first ? m.index === 0 : m.index + m[0].length >= head.length) return r.slug;
+  return null;
+}
 /** A clothing or food maker does not sell rolled steel: such a match is a coincidence of words. */
 const HEAVY = new Set(["metals", "ores", "energy", "recycling", "rubber", "chemicals"]);
 const LIGHT_ONLY = (industries: string[]) => industries.length > 0 && industries.every((i) => ["textiles", "food", "beverages", "furniture", "agro"].includes(i));
 /** Metals and ores come from metal companies; "forged" wheels of a car shop are car parts. */
 const METAL_FIRM = ["steel", "nonferrous", "metalwork", "mining", "conglomerate", "trade", "building", "machinery", "manufacturing", "chemicals", "construction"];
 const misfit = (cat: string, industries: string[]) => (LIGHT_ONLY(industries) && HEAVY.has(sectionOf.get(cat)!)) || (["metals", "ores"].includes(sectionOf.get(cat)!) && industries.length > 0 && !industries.some((i) => METAL_FIRM.includes(i)));
+/** "Агрегат цементировочный" is no cement and "линия печенья" is no biscuit: machines do not go to the sections of materials and food. */
+const MACHINE = compile("агрегат|станок|станк[аи]_|машин|аппарат|установк|оборудован|котел|котёл|камер[аы]_|лини[яи]_|дробилк|бетоноуклад|бетонн\\S* завод|бетоносмес|смесител|манипулятор|насос|транспортер|транспортёр|конвейер|дозатор|пресс_|печ[ьи]_|сепаратор|бункер|питател|фиксатор магнит|магнитн\\S* фиксатор|металлоформ|опалубк|форм\\S* для|ковш|цех_|виброплит|вибростол|шнек|тележк|погрузчик|резак|мельниц|фасовк|(machine|equipment|mixer|plant|crusher|line|pump|oven|cutter|grinder|press|machinery|conveyor)s?$");
+const GOODS_NOT_MACHINES = new Set(["agro", "ingredients", "construction", "metals", "ores", "wood", "textiles", "chemicals", "energy", "leather", "recycling"]);
 /** After "of", "with" or a comma a metal or a plastic is what the product is made of, not what it is. */
 const offHeavy = (slug: string | null) => (slug && HEAVY.has(sectionOf.get(slug)!) ? null : slug);
 const memo = new Map<string, string | null>();
@@ -126,7 +139,7 @@ function kindOf(text: string, lang: string | null): string | null {
 const sectionOf = new Map<string, string>();
 for (const n of nodes) sectionOf.set(n.slug, n.parent ? (sectionOf.get(n.parent) ?? n.parent) : n.slug);
 
-const NOT_GOODS = compile("the history of|gamme de|copper wire crusher|cable granulator|(properties|inspection|thickness|appearance)$|surface treatment for|manufacturer & supplier|срещу|революция|試作品|prototype|skins?_$|branchen|industrien_|projekty|success stor|academy|akademie|award|passport|certificat|zertifikat|datasheet|datenblatt|stellen|\\(m\\/w|dealer|händler|contact us|kontakt_|showroom|exhibition|messe_|trade fair|conference|report_|sustainab|nachhaltig|lease|leasing|finanz|insurance|price list|preisliste|click & collect|modelling_|virtual tour|recondition|refurbish|pre-owned|second hand|used_|restposten|necklace|earrings?_|bracelet|pendants?_|jewel|collier_|ohrring|armband_|halskette|brincos?_|colar_|pulseira|серьги|браслет|колье|alignment|scale model|entretien|changement|manufacturers?,? (factory|suppliers?)|expands_|improves_|introduc(es|ing)_|launch(es)?_|presents_|announc|l[öo]sung(en)?_|herstellung|produktionsverf|vermahlung|technolog(y|ies|ie|ien)_|verfahren_|sortiment|our products|applications?$|industries_|accessor(y|ies)$|zubehör$|versand|shipping (cost|protect|insur)|sample_|swatch|решени[ея]_|технологи|производство_|склад_|news_|blog|career|vacanc|job_|press release|faq|about us|our (story|team|history)|privacy|terms_|recipes?_|services?_|repair|rental|consult|training_|course|webinar|warranty|gift ?card|voucher|donat|membership|subscription|event_|project_|projects_|case stud|sdk_|software|download|catalog(ue)?s?_|productcatalog|brochure|how (to|do)|what is|why |best |top \\d|vs\\.?_|guide_|review_|новост|ваканс|услуг|ремонт|сервис|статьи|рецепт|отзыв|aktuelles|karriere|dienstleist|service_|katalog_|downloads?_|noticias|notícias|servicios|serviços|receitas?_|recetas?_|actualit|recette|services_|haber|hizmet|hoofdpagina|新闻|招聘|服务|供应商$|お知らせ|採用");
+const NOT_GOODS = compile("vending machine in |when to change|the history of|gamme de|copper wire crusher|cable granulator|(properties|inspection|thickness|appearance)$|surface treatment for|manufacturer & supplier|срещу|революция|試作品|prototype|skins?_$|branchen|industrien_|projekty|success stor|academy|akademie|award|passport|certificat|zertifikat|datasheet|datenblatt|stellen|\\(m\\/w|dealer|händler|contact us|kontakt_|showroom|exhibition|messe_|trade fair|conference|report_|sustainab|nachhaltig|lease|leasing|finanz|insurance|price list|preisliste|click & collect|modelling_|virtual tour|recondition|refurbish|pre-owned|second hand|used_|restposten|necklace|earrings?_|bracelet|pendants?_|jewel|collier_|ohrring|armband_|halskette|brincos?_|colar_|pulseira|серьги|браслет|колье|alignment|scale model|entretien|changement|manufacturers?,? (factory|suppliers?)|expands_|improves_|introduc(es|ing)_|launch(es)?_|presents_|announc|l[öo]sung(en)?_|herstellung|produktionsverf|vermahlung|technolog(y|ies|ie|ien)_|verfahren_|sortiment|our products|applications?$|industries_|accessor(y|ies)$|zubehör$|versand|shipping (cost|protect|insur)|sample_|swatch|решени[ея]_|технологи|производство_|склад_|news_|blog|career|vacanc|job_|press release|faq|about us|our (story|team|history)|privacy|terms_|recipes?_|services?_|repair|rental|consult|training_|course|webinar|warranty|gift ?card|voucher|donat|membership|subscription|event_|project_|projects_|case stud|sdk_|software|download|catalog(ue)?s?_|productcatalog|brochure|how (to|do)|what is|why |best |top \\d|vs\\.?_|guide_|review_|новост|ваканс|услуг|ремонт|сервис|статьи|рецепт|отзыв|aktuelles|karriere|dienstleist|service_|katalog_|downloads?_|noticias|notícias|servicios|serviços|receitas?_|recetas?_|actualit|recette|services_|haber|hizmet|hoofdpagina|新闻|招聘|服务|供应商$|お知らせ|採用");
 const REGULATED = compile("náboje|slot gacor|judi|casino|peptides?_|research use only|liquor|vodka|whisk|cognac|brandy|liqueur|wines?_|champagne|prosecco|beers?_|lager_|rum_|gin_|tequila|sake_|cider|водк|вино|пиво|коньяк|наливк|настойк|шампанск|wein_|weine_|sekt_|bier_|biere_|schnaps|likör|vino_|vinos_|cerveza|cerveja|vinho|cachaça|licor|vins?_|bière|birra|grappa|şarap|bira_|víno|pivo_|wódka|白酒|啤酒|葡萄酒|日本酒|焼酎|cigar|tobacco|vape|e-?liquid|nicotin|shisha|сигар|табак|кальян|tabak_|zigar|tabaco|烟草|电子烟|cbd_|hemp flower|cannabis|thc_|rifle|pistol|firearm|shotgun|ammunition|holster|suppressor|silencer|bayonet|knuckle|tactical knife|pepper spray|stun gun|взрывч|оруж|ружь|винтов(к|ок)|патрон\\S* (калибр|охот)|waffe|munition_|armas?_|sex toy|vibrator_ (rabbit|wand)|dildo|lingerie sexy|tablets? \\d+ ?mg|\\d+ ?mg_|antibiotic|injection_|таблетк|ампул|лекарств|medicament|arzneimittel|tabletten");
 /** A shared expression with the "g" flag remembers its place, so it starts from zero each time. */
 const hit = (re: RegExp, s: string) => { re.lastIndex = 0; return re.test(s); };
@@ -138,8 +151,8 @@ const isGood = (i: Raw) => !hit(NOT_GOODS, i.name) && !hit(REGULATED, i.name) &&
 const MAX_LINES_PER_COMPANY = 16;
 /** After the name a line may state the grade: "Отливки из чугуна СЧ20", "Пшеница 3 класс". */
 const whole = (src: string) => new RegExp(`^(?:${compile(src).source})(?: (?:из|для|марк|гост|сорт|класс|ту|grade|[\\d№"«]).{0,45})?$`, "iu");
-const compileKinds = (g: { for: string[]; kinds: [string, string][] }) => ({ for: new Set(g.for), kinds: g.kinds.map(([ru, src]) => ({ slug: target(ru), re: whole(src), starts: starts(src) })) });
-const BARE = [...COMMODITIES, ...INDUSTRY].map(compileKinds);
+const compileKinds = (g: { for: string[] | null; kinds: [string, string][] }) => ({ for: g.for && new Set(g.for), kinds: g.kinds.map(([ru, src]) => ({ slug: target(ru), re: whole(src), starts: starts(src) })) });
+const BARE = [...COMMODITIES, ...INDUSTRY, ...GAPS].map(compileKinds);
 const FOOD_KINDS = compileKinds(FOOD);
 const FARM_KINDS = compileKinds(FARM);
 type Kinds = ReturnType<typeof compileKinds>;
@@ -175,12 +188,14 @@ function lineKind(name: string, tag: Line["k"], p: Producer, farm: "all" | "seed
   // The phosphate and a map differ by letters' case only.
   if (name === "MAP") return p.industries.includes("fertilizers") ? target("Аммофос (MAP)") : null;
   const bare = name.toLowerCase().replace(/\s*\([^)]*\)\s*/g, " ").replace(/[,;:]\s.*$/u, "").trim();
+  // "Нихромовый", "углеродных материалов", "Кремний (Si), %": a piece of a sentence or a row of a table of composition.
+  if (/^[а-яё-]+(ый|ые|ая|ых|ыми|ами|ах)$/u.test(bare) || /^[а-яё-]+(ых|их|ыми|ого) /u.test(bare) || /%|\((si|mn|cr|ni|cu|mo|c|s|p)\)/i.test(name)) return null;
   if (!bare || bare.split(" ").length > 9 || /\d:\d\d:\d/.test(bare)) return null;
   const inds = p.industries;
   if (inds.includes("agro") && farm !== "no") for (const k of kindsNamed(FARM_KINDS, bare)) if (farm === "all" || FARM_ONLY_SEEDS.has(k.slug)) return k.slug;
   // A first cell of a table on a food maker's page is a row of the nutrition facts or an allergen.
-  if (tag !== "li" && inds.some((i) => FOOD_KINDS.for.has(i))) for (const k of kindsNamed(FOOD_KINDS, bare)) return k.slug;
-  if (maker) for (const g of BARE) if (inds.some((i) => g.for.has(i))) for (const k of kindsNamed(g, bare)) return k.slug;
+  if (tag !== "li" && inds.some((i) => FOOD_KINDS.for!.has(i))) for (const k of kindsNamed(FOOD_KINDS, bare)) return k.slug;
+  if (maker) for (const g of BARE) if (!g.for || inds.some((i) => g.for!.has(i))) for (const k of kindsNamed(g, bare)) return k.slug;
   return null;
 }
 
@@ -226,12 +241,13 @@ async function main() {
       const bare = i.price == null && !i.attrs.length && !i.sku && !/[\s\d]/.test(i.name) && !CJK.test(i.name);
       if (i.name.length < 3 || !/^https?:\/\//.test(i.url) || bare || !isGood(i)) { stat.notGoods++; continue; }
       const crumbs = i.crumbs.filter((c) => c.toLowerCase() !== i.name.toLowerCase());
-      const own = kindOf(i.name, i.lang);
-      const cat = own ?? [...crumbs].reverse().slice(0, 2).map((c) => kindOf(c, i.lang)).find(Boolean) ?? null;
       const facts = i.price != null || i.attrs.length > 0;
+      const own = kindOf(i.name, i.lang) ?? byGaps(i.name, i.lang, p.industries);
+      const near = [...crumbs].reverse().slice(0, 2);
+      const cat = own ?? near.map((c) => kindOf(c, i.lang)).find(Boolean) ?? (facts || i.sku ? near.map((c) => byGaps(c, i.lang, p.industries)).find(Boolean) : null) ?? null;
       // The section of the site alone is a weak hint for retail goods.
       if (cat && RETAIL_SLUGS.has(cat) && (!facts || !own)) { stat.notGoods++; continue; }
-      if (!cat || misfit(cat, p.industries) || !farmFits(cat, i.name, p.industries)) { stat.noKind++; missed.push(`${p.industries.join(",")} | ${i.name} | ${crumbs.join(" > ")}`); continue; }
+      if (!cat || (GOODS_NOT_MACHINES.has(sectionOf.get(cat)!) && hit(MACHINE, i.name.split(CUT)[0])) || misfit(cat, p.industries) || !farmFits(cat, i.name, p.industries)) { stat.noKind++; missed.push(`${p.industries.join(",")} | ${i.name} | ${crumbs.join(" > ")}`); continue; }
       const fam = family(i.name);
       const url = i.url.split("#")[0];
       if (seen.has(fam) || urls.has(url)) { stat.variants++; continue; }
@@ -281,7 +297,11 @@ async function main() {
 function finish(parts: Part[], report?: string) {
   const stat = parts.map((p) => p.stat).reduce((a, b) => Object.fromEntries(Object.entries(a).map(([k, v]) => [k, v + b[k as keyof Stat]])) as Stat);
   const urls = new Set<string>();
-  const out = parts.flatMap((p) => p.out).filter((r) => !urls.has(r.url) && urls.add(r.url));
+  // Every brand of clothes has "Jackets" on its site; the catalog needs a sample of such kinds, the cards with facts first.
+  const few = new Set(GAPS_RETAIL.map(target)), taken = new Map<string, number>();
+  const weight = (r: ItemRow) => (r.price != null ? 0 : r.attrs?.length ? 1 : 2);
+  const spare = new Set(parts.flatMap((p) => p.out).filter((r) => few.has(r.cat)).sort((a, b) => weight(a) - weight(b) || a.url.localeCompare(b.url)).filter((r) => { const n = taken.get(r.cat) ?? 0; taken.set(r.cat, n + 1); return n >= MAX_OF_RETAIL_KIND; }));
+  const out = parts.flatMap((p) => p.out).filter((r) => !spare.has(r) && !urls.has(r.url) && urls.add(r.url));
   stat.kept = out.length;
   stat.priced = out.filter((r) => r.price != null).length;
   const hash = new Map(out.map((r) => [r, createHash("sha256").update(r.url).digest("hex")] as const));
