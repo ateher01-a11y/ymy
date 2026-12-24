@@ -46,3 +46,6 @@ next-env.d.ts
 
 # SEO article pictures, drawn by scripts/blog-build.ts
 /public/blog/
+
+# python (scripts/producer-items)
+__pycache__/

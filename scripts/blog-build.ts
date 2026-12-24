@@ -164,6 +164,7 @@ async function main() {
       }
     }
     const slotOf = new Map(queued.map((r, i) => [r.topic.slug, slots[i]]));
+    // Only the slug comes back: whole articles in ten languages are ~14 MB of database traffic on every build.
     let created = 0, updated = 0;
     for (const { topic, arts } of ordered) {
       const json = (pick: (a: Article, l: Lang) => unknown) => Object.fromEntries(LANGS.filter((l) => arts[l]).map((l) => [l, pick(arts[l], l)])) as Prisma.InputJsonObject;
@@ -182,10 +183,10 @@ async function main() {
       };
       if (existing.has(topic.slug)) {
         const slot = slotOf.get(topic.slug);
-        await db.post.update({ where: { slug: topic.slug }, data: { ...data, ...(slot ? { publishedAt: slot } : held.has(topic.slug) ? { publishedAt: null } : {}) } });
+        await db.post.update({ where: { slug: topic.slug }, data: { ...data, ...(slot ? { publishedAt: slot } : held.has(topic.slug) ? { publishedAt: null } : {}) }, select: { slug: true } });
         updated++;
       } else {
-        await db.post.create({ data: { slug: topic.slug, ...data, publishedAt: slotOf.get(topic.slug) ?? null } });
+        await db.post.create({ data: { slug: topic.slug, ...data, publishedAt: slotOf.get(topic.slug) ?? null }, select: { slug: true } });
         created++;
       }
     }

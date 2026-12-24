@@ -8,9 +8,17 @@ have not joined: marked "approximate price", without photos, with a button that 
    25 goods of a site. Takes facts only: name, brand, article number, characteristics, published price, address of the
    page and date. Texts and pictures are not collected. A repeated run skips the sites already in the folder; for fresh
    prices use a new folder. About two hours for the whole directory.
-2. `npx tsx scripts/producer-items/build.ts <out dir> [report.json]` sorts the goods into the catalog's tree
-   (`lexicon.ts` and the tree's own names) and writes `prisma/data/producer-items.jsonl.gz`. Goods of an unclear kind, news,
+2. `python3 -I scripts/producer-items/lines.py prisma/data/producers.jsonl.gz <out dir> --industries steel,agro --shard 0/4`
+   Makers of metals, raw materials and farm goods have no shop: they name what they make in menus, headings and lists.
+   This step collects those short names with the page they stand on, under the same rules.
+3. `npx tsx scripts/producer-items/build.ts <out dir> [report.json]` sorts the goods into the catalog's tree
+   (`lexicon.ts` and the tree's own names) and writes `prisma/data/producer-items.jsonl.gz`. Lines of step 2 are taken
+   only when the whole line is the name of a commodity (`commodities.ts`, `gaps.ts`) and the company's industry fits. Goods of an unclear kind, news,
    services, arms, alcohol, tobacco and medicines are left out; the report lists a sample of what found no place.
-3. The next deployment loads the file (`prisma/producer-items.ts`). Goods missing from it go, hidden ones stay hidden.
+4. The next deployment loads the file (`prisma/producer-items.ts`). Goods missing from it go, hidden ones stay hidden.
 
 When a company confirms its page, its goods become unpublished drafts in its account and leave the directory.
+
+To add companies, write a list `site|name|country|city|industries[|trusted]` and run
+`python3 -I scripts/producer-items/add-producers.py prisma/data/producers.jsonl.gz list.txt`: a company is added when its
+site answers and names it. Then run steps 1 and 2 with `--only` / `--source web:` for the new ones and step 3 for all.
