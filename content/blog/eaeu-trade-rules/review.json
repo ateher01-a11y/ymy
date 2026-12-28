@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.3,
+    "classicNausea": 4.0
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean. The Protocol (annex 18) text on klerk, edition dated 25.05.2023, was checked this run: p.3, p.4 items 1-4, p.5 (180 days from shipment, shipment date definition), p.7 second paragraph incl. 21.1, p.19 (20th day), p.20 items 1-7 and copies of items 2-8. NK 165 p.9 (180 days from the export procedure) was also checked. There is one recommendation and one typical mistake, and the text agrees with platform-facts. Nausea is 4.0, close to the limit. Optional: merge the short pair 'похожа на обычный экспорт. Документы при этом другие.' into one sentence."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

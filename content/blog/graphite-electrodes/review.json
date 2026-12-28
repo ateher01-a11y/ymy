@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 54.3,
+    "classicNausea": 4.12
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Main query 'graphite electrode' in metaTitle (mid-title; could move nearer the start). Current densities 35/30/25/20 A/cm², Table 4 resistivity, cl. 5.11, 317T4L, 8 mm/20 mm defects, 0.2/0.3 mm, 1 nipple per piece, no guaranteed storage life confirmed in GOST R 57613-2017 PDF (files.stroyinf.ru/Data/649/64941.pdf, linked from the cited page); 8545 11 002 0 >520–650 mm confirmed on ifcg."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Checked against the ГОСТ Р 57613-2017 PDF (status: действует): grades and letters, current densities 35/30/25/20 A/cm², resistivity 225–750 mm, example 317T4L, one nipple per electrode, screwed-in nipple for 250–750 mm, white line, 5.4/5.8/5.9/5.2 defect limits, 5.11, lot = one graphitisation campaign, packaging, no shelf life; 8545 11 002 0 >520–650 mm confirmed on ifcg. Minor fix suggested, not blocking: write 'глубже 8 мм' twice in the acceptance section; the unit is missing."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

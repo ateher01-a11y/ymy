@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.3,
+    "classicNausea": 4.24
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint clean; main query in metaTitle. Confirmed this run in ACEA General requirements: self-certification, EELQMS letter of conformance, accredited test laboratories, ATIEL Code mandatory, members may require other parameters or tighter limits, must state ACEA class and category, two-digit year of implementation of severity level, older editions withdrawn, edition list (2016 HD rev. 3, 2022 HD rev. 17.10.2023, 2024 HD 15.10.2024, 2027 HD 01.01.2027, 2021 LD rev. 01.05.2022, 2023 LD 12.09.2023). Clear recommendation and two typical mistakes; quality responsibility wording matches platform-facts."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Confirmed by ACEA General requirements (self-certification, EELQMS, ATIEL CoP mandatory, only signatories of the letter of conformance, class+category on labels, minimum level, old editions withdrawn) and Infineum (15.10.2024, rev.1 18.12.2024, mandatory from 01.10.2025, F01-24 only XW-30 low HTHS). Own use (three kinds of marking + what to put in the order), recommendation and typical mistake present, portal not-guarantee statement matches platform-facts.md. Minor: Castrol page (MB 228.51 example) not opened; water 63.3% is above the 60% target, below the 65% limit; 'Категория ACEA всегда идёт с кодом года' could say 'в официальном обозначении'."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

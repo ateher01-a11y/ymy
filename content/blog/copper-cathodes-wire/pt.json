@@ -1,0 +1,36 @@
+{
+  "title": "Catodo de cobre e vergalhão de cobre: graus, preço LME e inspeção",
+  "description": "Catodo de cobre e vergalhão de cobre no atacado: Grau A e Cu-ETP, preço LME mais prêmio, embalagem, códigos NCM/HS e como se proteger de cargas falsificadas.",
+  "keywords": ["catodo de cobre", "vergalhão de cobre", "catodo de cobre grau A", "vergalhão de cobre 8 mm", "preço do cobre LME prêmio", "cobre no atacado"],
+  "body": "O catodo de cobre e o vergalhão de cobre são os dois produtos básicos do comércio de cobre refinado: o catodo sai da eletrólise e é refundido, e o vergalhão é fundido e laminado a partir dele para abastecer fábricas de fios e cabos. Ambos são negociados com base na LME mais um prêmio, então o comprador precisa entender não só o grau, mas também a fórmula de preço, a embalagem e a verificação da carga. Veja como os dois diferem, quais documentos pedir e onde se perde dinheiro com mais frequência.\n\n## Catodo de cobre: graus e normas\n\nO catodo é uma placa de cobre refinado de cerca de 1 m² e normalmente 50–150 kg, obtida por eletrólise. A referência internacional é o **Grau A** pela EN 1978 (Cu-CATH-1) e ASTM B115, com cerca de 99,99% de cobre; catodos Grau A de marcas registradas podem ser entregues em armazéns da LME. Na Rússia e na CEI valem a GOST 859-2014 e a GOST 546-2001: **M00k** (no mínimo 99,99% Cu), além de M0k e M1k, com mais impurezas.\n\nOs catodos são embarcados em fardos de 2–3 t cintados com fita de aço, sem palete. Um lote LME tem 25 t, aproximadamente a carga de um contêiner de 20 pés.\n\n## Vergalhão de cobre: Cu-ETP e Cu-OF\n\nO vergalhão é uma barra redonda, quase sempre de 8 mm de diâmetro (há também de 12,5–20 mm), enrolada em bobinas de 3–5 t. É fabricado pela EN 1977 e ASTM B49 e, na Rússia, pela GOST R 53803-2010. Há duas tecnologias principais:\n\n- **lingotamento e laminação contínuos (Cu-ETP, CW004A)** — cobre eletrolítico com oxigênio controlado; a maior parte do mercado, para cabos de energia e fios de enrolamento;\n- **upcast (Cu-OF, CW008A)** — cobre isento de oxigênio para fios finos, fios esmaltados e eletrônica exigente.\n\nParâmetros-chave: condutividade de no mínimo 100–101% IACS, resistividade elétrica, alongamento e superfície (sem carepa nem cavidades).\n\n[[fig:1]]\n\n## Como se forma o preço do cobre\n\nOs contratos quase sempre usam fórmula: **cotação LME + prêmio**. No catodo, o prêmio reflete região e marca (Europa, Ásia, entrega em Roterdã ou Xangai); no vergalhão soma-se um prêmio de conversão. Combine com clareza o período de cotação: média do mês de embarque, do mês seguinte ou uma data fixa. Saiba mais no guia sobre [preços dos metais na LME](/blog/metal-pricing-lme).\n\nO pagamento costuma ocorrer em duas etapas: fatura provisória de 90–95% do valor no embarque e fatura final após pesagem, análise e fechamento do período de cotação.\n\n[[fig:2]]\n\n## Códigos HS e documentos\n\n| Produto | Código HS | Norma principal |\n|---|---|---|\n| Catodos e seções de catodos | 7403 11 | EN 1978, ASTM B115 |\n| Vergalhão (seção acima de 6 mm) | 7408 11 | EN 1977, ASTM B49 |\n\nPara cada lote, peça: certificado de qualidade com análise química (para o vergalhão, certificado tipo 3.1 pela EN 10204), romaneio de pesos e packing list, certificado de origem e conhecimento de embarque ou guia ferroviária. Para catodos de marca LME, comprovante do registro da marca. Confirme o código NCM exato e os tributos com seu despachante aduaneiro.\n\n> O cobre está entre os metais mais falsificados. Placas pintadas, fardos com chumbo no meio e certificados sem inspeção independente são golpes típicos. Se o preço estiver muito abaixo da LME e o vendedor exigir pagamento antecipado integral, desista.\n\n## Como verificar uma carga\n\nEm embarques grandes, contrate um inspetor independente: ele pesa os fardos ou bobinas, confere marcações e números de lote, coleta amostras e lacra o contêiner. Verifique também o vendedor — histórico, processos e armazém real — com a [checagem de contraparte](/check). Sucata de cobre e cobre secundário seguem outras regras e preços e nunca devem ser vendidos como catodo.\n\n[[fig:3]]\n\n## Como comprar cobre no portal\n\nNo [catálogo de cobre](/catalog?q=catodo+de+cobre+vergalhão) compare ofertas por grau, base de entrega e preço posto no destino. Para volumes regulares, publique uma [cotação/licitação](/rfq): os fornecedores ofertam pela fórmula LME mais prêmio, e o pagamento via conta garantia (escrow) só é liberado ao vendedor após inspeção e aceite.",
+  "faq": [
+    {"q": "Qual a diferença entre catodo de cobre e vergalhão?", "a": "O catodo é uma placa de cobre refinado por eletrólise que é refundida. O vergalhão é uma barra, geralmente de 8 mm, fundida e laminada a partir do catodo e depois trefilada em fios e cabos."},
+    {"q": "O que significa cobre Grau A?", "a": "É o catodo de mais alta qualidade pela EN 1978 (Cu-CATH-1) e ASTM B115, com cerca de 99,99% de cobre. O equivalente russo é o grau M00k pela GOST 546-2001."},
+    {"q": "Como é calculado o preço do vergalhão de cobre?", "a": "Em geral, cotação LME do período acordado mais prêmio regional do catodo e prêmio de conversão. A base de entrega e as condições de pagamento alteram o prêmio."},
+    {"q": "Qual o pedido mínimo comum de cobre?", "a": "Muitas vezes um contêiner ou um lote LME, cerca de 25 t. O vergalhão pode ser vendido a partir de uma ou duas bobinas, mas com prêmio maior."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Catodo de cobre x vergalhão", "columns": ["", "Catodo", "Vergalhão"], "rows": [
+      {"label": "Forma", "values": ["Placa de cerca de 1 m²", "Barra de 8 mm em bobina"]},
+      {"label": "Normas", "values": ["EN 1978, ASTM B115", "EN 1977, ASTM B49"]},
+      {"label": "Graus", "values": ["Grau A, M00k", "Cu-ETP, Cu-OF"]},
+      {"label": "Embalagem", "values": ["Fardos de 2–3 t", "Bobinas de 3–5 t"]},
+      {"label": "Código HS", "values": ["7403 11", "7408 11"]},
+      {"label": "Preço", "values": ["LME + prêmio", "LME + prêmio + conversão"]}
+    ]},
+    {"type": "steps", "title": "Como funciona um negócio de cobre", "steps": [
+      {"title": "Contrato", "text": "Grau, marca, fórmula LME + prêmio, período de cotação"},
+      {"title": "Garantia de pagamento", "text": "Carta de crédito ou conta escrow"},
+      {"title": "Embarque e inspeção", "text": "Pesagem, amostras, lacres do inspetor"},
+      {"title": "Fatura provisória", "text": "90–95% do valor contra documentos"},
+      {"title": "Fatura final", "text": "Após análise e fechamento da cotação"}
+    ]},
+    {"type": "facts", "title": "O cobre em números", "items": [
+      {"value": "≥ 99,99%", "label": "Cobre no catodo Grau A"},
+      {"value": "8 mm", "label": "Diâmetro usual do vergalhão"},
+      {"value": "≥ 100% IACS", "label": "Condutividade"},
+      {"value": "25 t", "label": "Lote LME"},
+      {"value": "8,96 g/cm³", "label": "Densidade do cobre"}
+    ]}
+  ]
+}

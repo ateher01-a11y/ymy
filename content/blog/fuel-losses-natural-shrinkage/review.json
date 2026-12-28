@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.8,
+    "classicNausea": 3.16
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok. All norms checked against order 364 (rulaws.ru live + saved copy): table 1 2(2) 3000–5000 m³ 0,085/0,420, pontoon 0,025/0,100; table 3 groups 4/5 0,030/0,061 and 0,008/0,016; groups 4/5 split at −10 °C; Moscow, SPb, Moscow and Leningrad oblasts 2(2), Krasnodar 3(2); notes ×1,5 above 30 °C, larger norm at season change, vapour recovery; table 4 for >1 month; orders 527/236 (01.11.2010) and 349 (11.08.2011) confirmed on stroyinf; art. 254 pp.2 p.7 confirmed. Arithmetic is correct. Optional: the AZS norms 0,105→0,225 do not rise steadily (2(3) 0,173 < 2(2) 0,184), so write 'от 0,105 … до 0,225' rather than 'растёт'. Water 62.8% is above the 60% target but within the limit."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet\n2026-12-23 correction: orders '364 and 365' replaced with 364 (storage), 349 of 11.08.2011 (receipt/dispatch) and 527/236 of 01.11.2010 (rail/water), per the opened note in Gossnab Resolution No. 40 (files.stroyinf.ru); ru already correct, unchanged."
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet\n2026-12-23 correction: orders '364 and 365' replaced with 364 (storage), 349 of 11.08.2011 (receipt/dispatch) and 527/236 of 01.11.2010 (rail/water), per the opened note in Gossnab Resolution No. 40 (files.stroyinf.ru); ru already correct, unchanged."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

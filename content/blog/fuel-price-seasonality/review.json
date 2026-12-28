@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 64.0,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: 1) профицит заменён формулировкой Коммерсанта 07.10.2026 (ожидание излишков по летнему топливу); 2) индекс: летний по dp.ru 15.06.2026 (открыт, 77,177 тыс. руб./т, СПбМТСБ), зимний и межсезонный по Коммерсанту, dp.ru добавлен в sources; 3) «акцизы, НДС, демпфер» удалено; № 1537 сверено на alta.ru (21.09.2023, 2710 19 421 0–429 0, бензин по № 1564, № 243 от 29.02.2024, до 21.03.2024 вкл.). Lint ok, Адвего 64,0/3,74."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

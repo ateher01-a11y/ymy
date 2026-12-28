@@ -1,0 +1,100 @@
+{
+  "title": "How Petroleum Transshipment at Port Terminals Works",
+  "metaTitle": "Petroleum transshipment at port: rail cars, tank farm, tanker",
+  "description": "How an oil products parcel moves from rail tank cars through a tank farm into a tanker under GOST 1510-2022, how it is sampled under GOST 2517-2012 and how laytime runs.",
+  "keywords": [
+    "petroleum transshipment at port",
+    "oil terminal transshipment",
+    "oil terminal tank farm loading",
+    "tanker loading sampling gost 2517",
+    "notice of readiness laytime"
+  ],
+  "body": "Petroleum transshipment at port terminals in Russia follows the chain rail car or pipeline, shore storage, tanker. The parcel is received at the unloading rack, built up in shore storage to a cargo-size lot and loaded into the vessel under GOST 1510-2022. Quantity and quality are recorded twice, ashore and on board, and those figures end up in the bill of lading. A ship to ship transfer, where the cargo goes directly from one tanker to another without shore storage, falls under separate IMO rules and is not covered here.\n\n## Receiving petroleum products by rail at the port terminal\n\nGOST 1510-2022 has applied since 1 January 2023 in place of GOST 1510-84. Clause 3.30 defines an oil depot as a complex of facilities and devices for receiving, storing and transshipping from one mode of transport to another. A note to it distinguishes transshipment, refinery and distribution depots, and a sea terminal works as a transshipment depot. Clause 7.15 places the unloading and loading of rail tank cars on sidings equipped with loading racks, and clause 7.19 prohibits filling with a free-falling stream.\n\nThe wagons arrive under seals applied by railway transport rules (clause 7.22), and the seal numbers are checked against the waybill. Under clause 5.11 of GOST 2517-2012 a sample from a rail car may be taken 10 minutes after filling ends, while a shore tank is sampled no earlier than 2 hours after filling.\n\n## Building a ship lot in the port tank farm\n\nBefore the vessel arrives the lot is accumulated ashore. Storage capacity limits the parcel size. At PNT in the Big Port of Saint Petersburg, for example, the Register of Seaports lists storage for 338.84 thousand t of oil products, so a lot larger than the free part of that volume has to be split or shipped in stages. Its berths and vessel limits are covered in the article on [cargo terminals of the port of Saint Petersburg](/blog/port-st-petersburg-cargo).\n\nThe range of services and the contract with a terminal are described in the article on [oil terminal services](/blog/oil-terminal-services).\n\n[[fig:1]]\n\n## Tanker arrival and laytime\n\nCharters add their own clock. The carrier gives the charterer written notice of the vessel's readiness to load. Under Article 129 of the Russian Merchant Shipping Code the notice may only be given from the port of loading or the usual waiting place. Laytime runs from the day after the notice (Article 130), and time when loading did not proceed for reasons on the charterer's side counts as laytime (paragraph 3). Once laytime is used up the vessel goes on demurrage, which is paid for, so the lot is planned against the laycan in the charter party.\n\nCargo compartments are prepared for loading according to Table V.1 in Appendix V of GOST 1510-2022 (clause 7.4), and the type of preparation depends on the previous cargo and the one to be loaded. High-viscosity products such as fuel oil, bitumen and lubricants are carried in vessels with heating (clause 7.23).\n\n## Sampling and quantity when loading a tanker\n\nUnder clause 4.10 of GOST 2517-2012 a sample from a cargo compartment with a product level above 3,000 mm is taken from three levels and mixed in a 1:3:1 ratio. At 3,000 mm or below it is taken from two levels in a 3:1 ratio. For a vessel with one grade, the composite sample is made from every compartment of 1,000 m³ and over and at least 25% of the smaller ones, including the first and last loaded. Under clause 5.11, a sample from a sea-going tanker's compartment may be taken 30 minutes after its loading ends. The arbitration sample of an export oil product is kept for 4 months (clause 6.9).\n\n[[fig:2]]\n\nShore and ship figures can differ, so we would name in the sales contract whose figure is final for the invoice, the terminal's tank figure or the vessel's figure, before the tanker berths. Bill types and remarks are a separate subject, covered in our article on the bill of lading.\n\n## Common mistakes in petroleum transshipment at port\n\nThe cargo owner's typical mistake is scheduling refinery dispatch to the contract date instead of the vessel's laycan and the storage capacity. Then either rail cars wait to unload or the tanker waits for the cargo, and demurrage is paid on both sides. Both delays cost money. We recommend agreeing the wagon schedule and the storage volume for the lot with the terminal before the laycan is fixed in the charter party. Terminals and berths are compared on the [ports page](/ports), and export offers are in the [petroleum products catalog](/catalog?q=petroleum+products).",
+  "faq": [
+    {
+      "q": "How soon after loading can a sample be taken from a ship's tank?",
+      "a": "Under clause 5.11 of GOST 2517-2012 a sample from a sea-going tanker's tank may be taken 30 minutes after loading of the tank ends, and from a shore tank no earlier than 2 hours after filling."
+    },
+    {
+      "q": "How long is the arbitration sample of an export oil product kept?",
+      "a": "Under clause 6.9 of GOST 2517-2012 the sample of an oil product for export is kept for 4 months in case of disputes, and a crude oil sample for 3 months."
+    },
+    {
+      "q": "When may a tanker give notice of readiness to load?",
+      "a": "Under Article 129 of the Russian Merchant Shipping Code the carrier gives written notice only when the vessel is in the port of loading or at the usual waiting place of that port."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 1510-2022 Petroleum and petroleum products. Marking, packaging, transportation and storage (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_1510-2022_mezhgosudarstvennyy_standart_neft_i.html"
+    },
+    {
+      "title": "GOST 2517-2012 Petroleum and petroleum products. Sampling methods (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/15/gost_2517-2012_mezhgosudarstvennyy_standart_neft_i.html"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 129. Notice of readiness",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-129/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 130. Laytime",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-2_3/statia-130/"
+    },
+    {
+      "title": "Rosmorrechflot order No. AD-39-r of 12.03.2010 (as amended 24.07.2023): Big Port of Saint Petersburg in the Register of Seaports (in Russian)",
+      "url": "https://rulaws.ru/acts/Rasporyazhenie-Rosmorrechflota-ot-12.03.2010-N-AD-39-r/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "route",
+      "title": "An oil products parcel through a sea terminal",
+      "mode": "rail",
+      "points": [
+        {
+          "name": "Tank cars",
+          "note": "Seals checked against the waybill"
+        },
+        {
+          "name": "Unloading rack",
+          "note": "Unloading under GOST 1510-2022 cl. 7.15"
+        },
+        {
+          "name": "Tank farm",
+          "note": "Ship lot accumulated"
+        },
+        {
+          "name": "Berth",
+          "note": "Loading of the tanker"
+        },
+        {
+          "name": "Bill of lading",
+          "note": "Quantity and clauses"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Sampling and retention times under GOST 2517-2012",
+      "items": [
+        {
+          "value": "10 min",
+          "label": "After filling a rail tank car"
+        },
+        {
+          "value": "2 h",
+          "label": "After filling a shore tank"
+        },
+        {
+          "value": "30 min",
+          "label": "After loading a ship's tank"
+        },
+        {
+          "value": "4 months",
+          "label": "Retention of an export product sample"
+        }
+      ]
+    }
+  ]
+}

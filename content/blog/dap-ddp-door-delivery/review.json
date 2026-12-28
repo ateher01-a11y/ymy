@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.5,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "lint ok; 'dap vs ddp' in metaTitle and first sentence. Confirmed this run on ICC library: DAP/DDP A2 'at the disposal of the buyer on the arriving means of transport ready for unloading', B9 unloading costs on buyer, A5 no insurance obligation, CIP A5 insurance at seller's cost, DPU A2 seller unloads, DDP A7 seller does import clearance; ICC Introduction para 22 (DDP may be physically or legally difficult, consider DAP/DPU) and DAT renamed DPU. Clear recommendation (DAP for importer with broker) and typical mistake; payment wording matches platform-facts. Distinct from incoterms-2020-guide and fob-cif-cfr-difference."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: section repeating incoterms-2020-guide replaced by 'Выгрузка товара в месте назначения' (who unloads under DAP/DDP vs DPU, who pays when the seller's carriage contract includes unloading), guide linked for place/edition wording; DDP checklist sentence and own-transport repeat removed, customs angle kept (declarant in the import country, duties, VAT); meta lead-in removed."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

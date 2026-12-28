@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.2,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Сверено с ГОСТ 17479.4-87 (18 классов, диапазоны 32/46/68/100/220, ISO 3448, буквы групп и подгрупп, табл. 5–6: Г-С=HM, Т-Д=CB, перечень ТР ТС 030/2012) и ГОСТ 20799-2022 (введён 01.07.2023 вместо ГОСТ 20799-88, марки И-12А…И-50А с обозначениями, вязкостью и вспышкой, тара ГОСТ 1510/30766/13950/33756, гарантийный срок хранения 5 лет). Мелочь на будущее: точнее «гарантийный срок хранения 5 лет»; вода 62,2% выше цели 60%."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

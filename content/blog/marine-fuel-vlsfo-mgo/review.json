@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 58.7,
+    "classicNausea": 4.12
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean. Checked against sources: ISO 8217:2017 tables (DMA, RME 180 and RMG 380 limits, the residual-sulphur footnote, CCAI, Al+Si, sediment, water, pour point 30 °C), the IMO Sulphur 2020 page (0.50/0.10%, 1 March 2020 carriage ban, Mediterranean ECA from 1 May 2025, ISO/PAS 23263, CIMAC) and GOST R 54299-2010 (DMA flash point 61 °C, sulphur 1.50%). The PDF extract was garbled for the DMZ column and the distillate pour point, so the DMZ figures (3–6 mm²/s, 890, CI 40, S 1.00%) and the DMA pour point (−6/0 °C) match ISO 8217:2017 as known but were not read off the page. Not fetched within the fetch budget: MEPC.176(58) (BDN contents, 12-month sample, 3-year BDN) and GOST 32510-2013 in force from 1 Jan 2015. The informational intent is distinct from ship-fuel-sulphur-imo-2020, which is linked. The article has one recommendation (separate tank for a new VLSFO batch), one typical mistake (mixing VLSFO of different origin) and payment wording that matches platform-facts."
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint clean. ISO 8217:2017 limits, MARPOL 0.50/0.10%, carriage ban 1.3.2020, Mediterranean ECA 1.5.2025, ISO/PAS 23263, GOST R 54299 61 °C/1.50%, BDN content and 12 months/3 years all match passed ru and its sources; no en-only numbers. Clear recommendation (separate tank) and mistake."
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.3,
+    "classicNausea": 4.24
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint ok. Confirmed in this run in EAEU CCT chapter 27 (alta.ru): 70% wt; 210/250/350 °C ISO 3405 boundaries and 85% gas-oil rule; EAEU add. note 1 (200 °C, 17%/22% F5 GOST 10585, 80 °C D93, 90 °C D92); 2710 19 42/421 0 summer, 210 0 jet, 310 0/350 0, 46/48, 62–68 bands and mazut lines 510 1/550 1/620 1; 2710 20; 2710 91/99; neighbours 2709, 2711–2713. Recommendation and typical mistake present. Minor: 'Many errors happen at the edges of the heading' is an unsourced generalisation; rephrase as advice ('check the neighbouring headings')."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ru ok. По ЕТТ ЕАЭС гр. 27 (alta.ru) подтверждены: 70 мас.%, границы лёгких/средних/тяжёлых дистиллятов и газойлей, доп. примечание 1 (200 °C, 17%/22%, 90 °C D92 / 80 °C D93, Ф5), 2710 19 42/46/48, 62–68, 210 0, 310 0, 350 0, 510 1/9, 550 1/9, 2710 20, 91, 99; 2710 19 421 0 = летнее. Тошнота 4,24 близко к пределу, вода 62,3% выше цели."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

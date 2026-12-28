@@ -1,0 +1,115 @@
+{
+  "title": "How an Argus price assessment for oil products is made",
+  "metaTitle": "Argus price assessment for diesel: method, basis, formula",
+  "description": "How an Argus assessment for diesel cargoes and barges is made, what the IOSCO principles require of reporting agencies and what to write into a contract formula.",
+  "keywords": [
+    "argus price assessment",
+    "Argus diesel 10 ppm cif NWE",
+    "Argus European Products methodology",
+    "assessment-based contract formula",
+    "IOSCO principles for PRAs"
+  ],
+  "body": "An Argus price assessment is a daily valuation of one product on one delivery basis, made by a reporting agency under a methodology it publishes, in the way the IOSCO principles for such agencies require. Export and import contracts for diesel, gasoline and fuel oil build their formulas on these numbers, so a buyer who signs such a formula should know what data goes into it.\n\n## IOSCO principles behind an Argus price assessment\n\nIn 2012 the International Organization of Securities Commissions (IOSCO) adopted principles for oil price reporting agencies (PRAs). Under them an agency discloses its methodology and uses data in a set order: concluded transactions first, then bids and offers, then other market information (principle 2.2). Where transactions are not given priority, the agency explains why. It keeps the records behind each assessment for at least five years (principle 2.10).\n\nAn assessment remains the agency's own valuation, with no exchange order book or clearing house behind it. On a day without deals the figure rests on bids, offers and other information, and that is a normal part of the methodology rather than a failure.\n\n## How the Argus price assessment for diesel cargoes and barges works\n\nThe Argus European Products methodology in its November 2026 edition sets a timing window for each assessment. For French diesel 10 ppm cif NWE cargoes and German diesel 10 ppm fob NWE barges it is 8:30 to 17:30 London time, while French diesel 10 ppm cif ARA cargoes of 30,000 to 60,000 t and 90,000 to 100,000 t have a shorter window of 8:30 to 16:30. The cif NWE cargo, basis cif Le Havre, is assessed as a differential to the front ICE gasoil futures contract, and the outright figure is that differential added to the futures settlement. German diesel barges fob Rotterdam, Amsterdam or Antwerp are also taken from the ICE settlement. Usually this is the volume-weighted average of EFP trades, that is exchanges of futures for physical product.\n\nThe 3,000 t rule does not apply to diesel. The same document describes it for Eurobob gasoline barges: if trades meeting the Argus criteria add up to less than 3,000 t, the agency adds its 16:30 London market assessment based on bids, offers and other data to the weighted average and gives it the volume missing up to 3,000 t.\n\n[[fig:1]]\n\n## Delivery basis and parcel size in the assessment name\n\nThe name of an assessment sets the product, the quality, the basis and the parcel size. Argus standardises diesel cargoes cif NWE at 25,000 to 30,000 t delivered 10 to 25 days ahead, and fob barges at 1,000 to 2,000 t loading 2 to 15 days ahead. The 10 ppm limit means no more than 10 mg/kg of sulphur, the EN 590 grade. Both are published in dollars per tonne.\n\nThis leads to a frequent mistake. A buyer of a 5,000 t parcel accepts a formula based on the cif cargo quote, although in size and logistics the fob barge quote plus freight is closer to the actual deal. The spread between the two includes sea delivery, so a premium quoted against the wrong basis cannot be compared with offers from other suppliers.\n\n[[fig:2]]\n\n## Writing an agency quote into the contract formula\n\nA typical formula reads: the average assessment over a period, plus or minus a premium in dollars per tonne. The period is defined in different ways, for example the average over the month of loading, over five quotation days around the bill of lading date, or over the week before delivery. The shorter the period, the more the sum paid for the parcel depends on market moves on particular days.\n\nWe recommend writing the full assessment name exactly as the agency publishes it, the unit, the averaging rule and what happens when no assessment is published on a day of the averaging period. Name one agency only, since each publishes its own methodology. If a supplier proposes a formula on another agency's quote, such as Platts, ask for that agency's methodology guide and check the same points in it: basis, parcel size, period and timing. Ways to limit the risk of such a formula are covered in the article on [fuel hedging for companies](/blog/fuel-hedging-for-companies).\n\n## Agency assessments and exchange indices in Russia\n\nOn the Russian domestic market the reference is exchange trading, with indices published by the exchange rather than by an agency; the venues are listed on the [petroleum exchanges page](/exchanges). Offers are easier to compare in one currency and on one basis, which the [diesel fuel catalogue](/catalog?q=diesel+fuel) and the [delivery calculator](/tools) show for your city.",
+  "faq": [
+    {
+      "q": "How does an Argus assessment differ from exchange trading?",
+      "a": "An exchange index comes from cleared trades on the exchange. The agency derives its assessment by its own methodology from deals, bids, offers and other information, in the order set by the IOSCO principles."
+    },
+    {
+      "q": "Does the Argus 3,000 t rule apply to diesel barges?",
+      "a": "No. In the Argus European Products methodology the 3,000 t threshold with a 16:30 London assessment is described for Eurobob gasoline barges. Diesel 10 ppm barges are usually the volume-weighted average of EFP trades."
+    },
+    {
+      "q": "What should the contract say if no assessment is published on a pricing day?",
+      "a": "Either the missing day is dropped from the averaging period or the nearest published day is used, and that rule is fixed in advance. Agree separately on a replacement if the agency discontinues the assessment."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Argus diesel 10 ppm: cargo and barge",
+      "columns": [
+        "",
+        "Cargo cif NWE",
+        "Barge fob ARA"
+      ],
+      "rows": [
+        {
+          "label": "Parcel size",
+          "values": [
+            "25,000–30,000 t",
+            "1,000–2,000 t"
+          ]
+        },
+        {
+          "label": "Delivery window",
+          "values": [
+            "Delivered in 10–25 days",
+            "Loading in 2–15 days"
+          ]
+        },
+        {
+          "label": "Method",
+          "values": [
+            "Differential to ICE gasoil futures",
+            "Volume-weighted EFP trades"
+          ]
+        },
+        {
+          "label": "Timing",
+          "values": [
+            "8:30–17:30 London",
+            "8:30–17:30 London"
+          ]
+        },
+        {
+          "label": "Unit",
+          "values": [
+            "$/t",
+            "$/t"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Argus assessments and IOSCO principles in figures",
+      "items": [
+        {
+          "value": "8:30–17:30",
+          "label": "Cargo cif NWE and barge fob ARA window, London"
+        },
+        {
+          "value": "8:30–16:30",
+          "label": "French 10 ppm cif ARA cargo window, London"
+        },
+        {
+          "value": "3,000 t",
+          "label": "Trade threshold for Eurobob gasoline barges"
+        },
+        {
+          "value": "16:30",
+          "label": "Market assessment if Eurobob trades fall short"
+        },
+        {
+          "value": "5 years",
+          "label": "Record keeping for each assessment (IOSCO 2.10)"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "IOSCO. Principles for Oil Price Reporting Agencies, FR06/12, 5 October 2012",
+      "url": "https://www.iosco.org/library/pubdocs/pdf/IOSCOPD391.pdf"
+    },
+    {
+      "title": "Argus European Products: methodology and specifications guide, November 2026",
+      "url": "https://www.argusmedia.com/-/media/project/argusmedia/mainsite/english/documents-and-files/methodology/argus-european-products.pdf?rev=-1"
+    },
+    {
+      "title": "GOST 32511-2013 (EN 590:2009) Diesel fuel EURO. Specifications",
+      "url": "https://www.nge.ru/g_32511-2013.htm"
+    }
+  ]
+}

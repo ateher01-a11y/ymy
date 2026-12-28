@@ -1,0 +1,114 @@
+{
+  "title": "How a wholesale B2B trading platform works from listing to delivery",
+  "metaTitle": "How a B2B marketplace for bulk trade works: offers to acceptance",
+  "description": "The path of one bulk purchase on a B2B platform: catalog offers with delivery, tenders and reverse auctions, checking the seller, the supply contract, payment and acceptance.",
+  "keywords": [
+    "b2b marketplace",
+    "B2B wholesale marketplace",
+    "industrial goods B2B platform",
+    "reverse auction for suppliers"
+  ],
+  "body": "The quickest way to see how a B2B marketplace works is to follow one request. A procurement manager finds offers in the catalog, compares them with delivery to the company's city, runs a tender if the lot is large, checks the seller and signs a supply contract with it. The platform brings the parties together and gives them tools to compare, while the goods, their quality and the money stay in the relationship between buyer and supplier.\n\n## Bulk trade on a B2B marketplace versus an online shop\n\nThe buyer here is a business purchasing for its own operations or for resale, and the deal is made under a supply contract signed by the two companies. There is no basket and no card checkout. Lot size, Incoterms rule and shipment schedule are agreed for a specific volume, and the invoice comes from the supplier, not from the platform.\n\nA catalog listing is rarely a final offer. What a tonne of petroleum product or rolled steel finally comes to depends on the delivery basis, the volume and the payment term, so the listing is a starting point for a request rather than a ready invoice. The figure the parties are bound by is the one in the contract.\n\n[[fig:1]]\n\n## Catalog offers with delivery to your city\n\nThe [petroleum products catalog](/catalog?q=petroleum+products) gathers offers from different suppliers, and for each one YMY works out the price delivered to the buyer's city. That puts shipments from a tank farm, a refinery or a port on the same basis. Comparing one seller's ex-warehouse figure with another's delivered figure gives an error equal to the whole difference in logistics, and on a long haul it can exceed the seller's discount.\n\nDelivery can also be recalculated separately in the [delivered price calculator](/tools) when you change the city, the mode of transport or the volume. For import and export the portal has references on Incoterms 2020 and HS codes, plus freight and route pages, so it is clear in advance who pays freight and insurance on the chosen rule.\n\n## Tenders and reverse auctions on a B2B marketplace\n\nFor a large lot or regular supplies, posting a [tender or reverse auction](/rfq) works better than choosing from the shop window. The buyer describes the grade, standard, volume, delivery basis and schedule, and suppliers submit offers. In a reverse auction they lower them during the bidding. The more precise the specification, the easier the answers are to compare, and how to write one is explained in the article on [writing an RFQ to suppliers](/blog/rfq-how-to-write).\n\nWinning a tender is not yet a signed contract. After the supplier is chosen, the parties still agree the text, and points of disagreement are settled before the first shipment, not after it.\n\n## Checking the seller before signing\n\nThe [counterparty check](/check) shows the company's YMY profile, verification level, deals, disputes and payment discipline on the portal, screens it against sanctions lists and links to official registers such as EGRUL, the arbitration case file and the bailiffs' database. It does not itself display court cases or debts from those registers; they open through the links. Finish the check before signing, because once a prepayment has gone out the buyer has little left to press with.\n\nA common beginner's mistake is to treat a seller's rating as a check of the lot. The rating reflects the company's discipline in past deals, while compliance of a particular shipment with the contract is confirmed by its quality certificate and by acceptance.\n\n## Supply contract, payment and acceptance\n\nYMY does not sell fuel or metal itself and does not guarantee quality. Quality is the supplier's responsibility under the contract and the quality certificate of the lot, so grade, standard and the acceptance procedure are written into the supply contract. Payment is made by bank transfer under the contract between the parties, and a letter of credit or deferred payment is agreed with the supplier. The portal only estimates cargo insurance; the policy is arranged with an insurer or through a forwarder.\n\nWhere the CISG governs the contract, Article 39 sets a deadline. The buyer loses the right to rely on a lack of conformity unless it notifies the seller, specifying the defect, within a reasonable time after it discovered or ought to have discovered it, and in any case within two years of handover unless a contractual guarantee period says otherwise. Inspect on arrival and send the notice in writing.\n\n[[fig:2]]",
+  "faq": [
+    {
+      "q": "Who is responsible for the quality of goods ordered through a B2B marketplace?",
+      "a": "The supplier, under the supply contract and the quality certificate of the lot. YMY does not sell the goods or guarantee their quality, so the grade and acceptance procedure are written into the contract."
+    },
+    {
+      "q": "How do I pay for a lot found on the platform?",
+      "a": "By bank transfer under the contract between buyer and supplier. A letter of credit or deferred payment is agreed with the supplier."
+    },
+    {
+      "q": "How fast must I report defective goods?",
+      "a": "Under Article 39 of the CISG, where it applies, within a reasonable time after you discovered or ought to have discovered the defect, and no later than two years after handover unless a contractual guarantee period differs."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CISG, Article 39: notice of lack of conformity (CISG-online)",
+      "url": "https://cisg-online.org/cisg-article-by-article/part-3/art.-39-cisg"
+    },
+    {
+      "title": "ICC: Incoterms rules",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "steps",
+      "title": "Path of a bulk deal on a B2B platform",
+      "steps": [
+        {
+          "title": "Catalog",
+          "text": "Supplier offers by grade and standard"
+        },
+        {
+          "title": "Delivery",
+          "text": "Comparison delivered to your city"
+        },
+        {
+          "title": "Tender",
+          "text": "Request or reverse auction in /rfq"
+        },
+        {
+          "title": "Check",
+          "text": "Profile, sanctions lists, registers"
+        },
+        {
+          "title": "Contract",
+          "text": "Supply terms, payment by transfer"
+        },
+        {
+          "title": "Acceptance",
+          "text": "Quantity and quality, written notice"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "What the platform does and what the contract decides",
+      "columns": [
+        "Stage",
+        "YMY platform",
+        "Contract with the supplier"
+      ],
+      "rows": [
+        {
+          "label": "Choice",
+          "values": [
+            "Catalog and tenders",
+            "Grade, standard, volume"
+          ]
+        },
+        {
+          "label": "Logistics",
+          "values": [
+            "Delivery calculation",
+            "Basis and schedule"
+          ]
+        },
+        {
+          "label": "Counterparty",
+          "values": [
+            "Profile and register links",
+            "Liability of the parties"
+          ]
+        },
+        {
+          "label": "Payment",
+          "values": [
+            "Does not process",
+            "Transfer, letter of credit, deferral"
+          ]
+        },
+        {
+          "label": "Quality",
+          "values": [
+            "Does not guarantee",
+            "Certificate and acceptance"
+          ]
+        }
+      ]
+    }
+  ]
+}

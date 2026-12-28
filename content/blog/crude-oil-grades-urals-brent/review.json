@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.1,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: 1) фраза о дисконте после 2022 года удалена; 2) водород в предложении про EIA inputs-and-outputs убран, формулировка по источнику (тяжёлая нефть дороже в переработке, высокая сера нежелательна); 3) API→кг/м³ помечен как наш пересчёт по формуле EIA °API = 141,5/SG − 131,5 при 60 °F (15,6 °C), EIA Glossary добавлен в sources. Lint ok, Адвего 63,1/3,74."
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint ok; keywords[0] 'urals vs brent' in metaTitle; intent informational, no overlap with platts-argus/refinery topics. Confirmed this run: Argus Oct 2026 3Q26 qualities (29.81-30.89 API, 1.68-1.73% S, Belarus 1.75%, 7.1707-7.2187 bl/t, Siberian Light 35.10/0.55, ESPO 35.03/0.60) and Dated+differential netback scheme; BP Brent 38.0/0.42; GOST R 51858-2020 order 726-st, classes, type densities at 20/15 C, letter 'э', export paraffin/fraction note; ConsultantPlus Urals price/Kc with Minekonomrazvitiya. Minor: fig.2 '0.61-1.80'/'1.81-3.50' better as 'over 0.60 to 1.80' like the body."
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

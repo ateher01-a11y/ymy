@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T18:00:00Z",
+  "advego": {
+    "water": 61.9,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean; 381-FZ art. 2, GK 506, 507 (30 days, damages), 513 confirmed. Portal claims match platform-facts.md (no escrow, /check scope, insurance estimate only, no quality guarantee)."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint clean; 'B2B marketplace' in metaTitle. Payment, insurance, quality and /check statements match platform-facts.md (no escrow). Confirmed: CISG Art. 39 (reasonable time, two years from handover unless inconsistent with contractual guarantee); ICC Incoterms page. Minor: only two sources, both generic; fine since the rest is platform description."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

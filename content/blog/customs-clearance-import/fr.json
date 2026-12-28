@@ -1,0 +1,129 @@
+{
+  "title": "Dédouanement import en Russie et dans l'UEEA : étapes et documents",
+  "description": "Dédouanement import étape par étape : documents à préparer, dépôt de la déclaration en douane, délai de mainlevée et erreurs qui font perdre du temps aux importateurs.",
+  "keywords": [
+    "dédouanement import",
+    "procédure de dédouanement à l'importation",
+    "documents pour importer",
+    "commissionnaire en douane",
+    "déclaration en douane d'importation",
+    "délai de mainlevée"
+  ],
+  "body": "Le dédouanement import est la chaîne d'étapes qui fait passer une marchandise étrangère en libre pratique en Russie et dans l'Union économique eurasiatique (UEEA) : ce n'est qu'après la mainlevée qu'on peut la vendre, la transformer et l'inscrire en stock. Déposer la déclaration prend quelques heures, mais les erreurs de préparation étirent la procédure sur des semaines de stockage payant en magasin sous douane. Voici la procédure, les documents à réunir et le rôle du commissionnaire en douane.\n\n## Dédouanement import : les étapes une à une\n\nDans l'UEEA, la procédure est fixée par le Code des douanes de l'Union et la déclaration se dépose uniquement sous forme électronique. Un envoi commercial type suit ces étapes :\n\n1. **Préparation avant l'expédition** : contrat, facture commerciale, code tarifaire (l'UEEA utilise la nomenclature TN VED à 10 chiffres), autorisations et estimation des droits. Fixez le code tôt : il détermine le droit de douane et la certification (voir [comment trouver le code SH](/blog/hs-code-classification)).\n2. **Arrivée et dépôt temporaire** : la marchandise arrive au point de passage frontalier ou dans un magasin de dépôt temporaire (SVKh) ; si le dédouanement a lieu dans un bureau intérieur, elle y est acheminée sous transit.\n3. **Dépôt de la déclaration (DT)** : le déclarant ou un représentant en douane enregistré la dépose avec une signature électronique qualifiée ; la déclaration anticipée est possible.\n4. **Paiement** : redevance de dédouanement, droit de douane, TVA à l'importation et, pour certains produits, accise ; les fonds sont généralement versés d'avance sur le compte unique du redevable.\n5. **Contrôle douanier** : le système de gestion des risques décide si un contrôle documentaire suffit ou s'il faut des pièces supplémentaires, une visite physique ou des échantillons.\n6. **Mainlevée** : la marchandise est enlevée du magasin et les données de la DT servent de base à la comptabilité et à la déduction de la TVA.\n\n[[fig:1]]\n\n## Documents pour importer\n\nLe dossier de base est presque le même pour toutes les marchandises ; le reste dépend du code et du pays d'origine :\n\n- contrat de commerce international avec spécifications, facture commerciale, liste de colisage ;\n- documents de transport : connaissement (B/L), CMR ou lettre de voiture ferroviaire SMGS ;\n- justificatifs de la valeur en douane : ordres de paiement, factures de fret et d'assurance s'ils ne sont pas inclus dans le prix ;\n- certificat d'origine si vous demandez un droit préférentiel (voir notre article sur le [certificat d'origine](/blog/certificate-of-origin)) ;\n- autorisations : déclaration ou certificat de conformité aux règlements techniques de l'UEEA et, le cas échéant, licences ou certificats phytosanitaires ;\n- le numéro unique de contrat attribué par la banque lorsque le contrat doit être enregistré au titre du contrôle des changes.\n\n> Vérifiez avant l'expédition que la désignation, la quantité, le poids et la valeur concordent dans tous les documents. Un écart entre facture, liste de colisage et document de transport est la cause la plus fréquente de demandes de pièces et de mainlevée retardée.\n\n## Valeur en douane et droits à payer\n\nTout se calcule à partir de la valeur en douane. La méthode principale est la valeur transactionnelle : prix facturé plus frais de transport jusqu'à la frontière de l'UEEA, assurance et certains autres ajustements, conformément à l'Accord de l'OMC sur l'évaluation. Si la douane doute du prix, elle peut demander des pièces, accorder la mainlevée contre garantie et rectifier la valeur ensuite. Taux et formules sont détaillés dans l'article sur le [calcul des droits de douane](/blog/import-duties-calculation), et le coût total jusqu'à votre entrepôt s'estime avec le [calculateur](/tools).\n\n## Dédouaner soi-même ou passer par un commissionnaire en douane\n\nTout importateur disposant d'une signature électronique et d'un accès à la déclaration électronique peut être déclarant. En pratique, les envois ponctuels ou complexes sont confiés à un représentant en douane inscrit au registre du Service fédéral des douanes. Il est solidairement responsable avec le déclarant et connaît la pratique du bureau concerné.\n\n[[fig:2]]\n\nSi vous ne voulez pas gérer la douane, achetez en DDP selon les Incoterms 2020 : le vendeur prend en charge le dédouanement import, mais le prix est plus élevé et vous contrôlez moins le classement et la valeur.\n\n## Délai de mainlevée et causes de retard\n\nEn règle générale, la douane doit accorder la mainlevée dans les quelques heures qui suivent l'enregistrement de la déclaration, et certaines déclarations à faible risque sont libérées automatiquement. Le délai s'allonge en cas de visite, de prélèvement d'échantillons ou de contrôle de la valeur. Le dépôt temporaire sans dédouanement est limité, généralement jusqu'à 4 mois, et chaque jour est facturé. Après la mainlevée, la douane peut contrôler l'opération pendant 3 ans au plus : conservez tout le dossier.\n\n[[fig:3]]\n\n## Organiser une importation sur la plateforme\n\nDans le [catalogue](/catalog?q=importation+équipement), trouvez la marchandise et comparez les offres selon les conditions de livraison : EXW ou FOB avec votre propre dédouanement, ou DDP livré à destination. Demandez au fournisseur le code tarifaire et les projets de documents avant de payer, et réglez via une transaction sous séquestre (escrow) : les fonds sont libérés après la mainlevée et la réception. Pour des livraisons régulières, lancez un appel d'offres en précisant qui assure le dédouanement. Validez les détails avec votre commissionnaire avant de signer.",
+  "faq": [
+    {
+      "q": "Combien de temps dure le dédouanement import ?",
+      "a": "Avec un dossier complet, l'enregistrement et la mainlevée prennent de quelques heures à un jour ouvré. En cas de visite, d'échantillons ou de contrôle de la valeur, cela peut aller de plusieurs jours à plusieurs semaines."
+    },
+    {
+      "q": "Peut-on dédouaner sans commissionnaire en douane ?",
+      "a": "Oui, l'importateur peut être déclarant s'il dispose d'une signature électronique qualifiée et d'un accès à la déclaration électronique. Pour les marchandises complexes et les envois ponctuels, un commissionnaire fait souvent gagner du temps et évite des erreurs."
+    },
+    {
+      "q": "Qui paie le dédouanement en DDP ?",
+      "a": "En DDP, le vendeur assure le dédouanement et paie droits et taxes, ce coût étant inclus dans le prix. En EXW, FCA, FOB, CIF et DAP, c'est l'acheteur qui dédouane à l'import."
+    },
+    {
+      "q": "Que se passe-t-il en cas d'erreur dans la déclaration ?",
+      "a": "Avant la mainlevée, les données peuvent être corrigées ; après, on dépose une rectification de la déclaration. Une erreur de code ou de valeur peut entraîner des compléments de droits, des intérêts de retard et des amendes."
+    }
+  ],
+  "figures": [
+    {
+      "type": "steps",
+      "title": "Étapes du dédouanement import",
+      "steps": [
+        {
+          "title": "Préparation",
+          "text": "Contrat, facture, code, autorisations"
+        },
+        {
+          "title": "Arrivée et dépôt",
+          "text": "Frontière, transit, dépôt temporaire"
+        },
+        {
+          "title": "Déclaration (DT)",
+          "text": "Électronique avec signature qualifiée"
+        },
+        {
+          "title": "Paiements",
+          "text": "Redevance, droit, TVA, accise éventuelle"
+        },
+        {
+          "title": "Contrôle",
+          "text": "Documents, visite, échantillons"
+        },
+        {
+          "title": "Mainlevée",
+          "text": "Enlèvement de la marchandise"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Qui dédouane l'import : options",
+      "columns": [
+        "",
+        "Soi-même",
+        "Commissionnaire",
+        "Livraison DDP"
+      ],
+      "rows": [
+        {
+          "label": "Qui dépose la déclaration",
+          "values": [
+            "Importateur",
+            "Commissionnaire pour l'importateur",
+            "Vendeur ou son agent"
+          ]
+        },
+        {
+          "label": "Ce qu'il faut à l'acheteur",
+          "values": [
+            "Signature, logiciel, savoir-faire",
+            "Contrat et documents",
+            "Le contrat seul"
+          ]
+        },
+        {
+          "label": "Maîtrise du code et de la valeur",
+          "values": [
+            "Totale",
+            "Élevée",
+            "Faible"
+          ]
+        },
+        {
+          "label": "Adapté à",
+          "values": [
+            "Imports simples et réguliers",
+            "La plupart des envois",
+            "Achats ponctuels"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Délais à connaître",
+      "items": [
+        {
+          "value": "jusqu'à 4 h",
+          "label": "Délai général de mainlevée"
+        },
+        {
+          "value": "jusqu'à 4 m",
+          "label": "Dépôt temporaire en magasin"
+        },
+        {
+          "value": "jusqu'à 3 ans",
+          "label": "Contrôles après mainlevée"
+        },
+        {
+          "value": "6",
+          "label": "Méthodes d'évaluation en douane"
+        }
+      ]
+    }
+  ]
+}

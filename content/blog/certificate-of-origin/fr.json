@@ -1,0 +1,120 @@
+{
+  "title": "Certificat d'origine : types, émetteurs et démarches",
+  "description": "Certificat d'origine expliqué : préférentiel ou non préférentiel, formulaires ST-1, Form A et général, qui le délivre, pièces à fournir et erreurs fréquentes.",
+  "keywords": [
+    "certificat d'origine",
+    "certificat d'origine CCI",
+    "origine préférentielle",
+    "origine non préférentielle",
+    "obtenir un certificat d'origine",
+    "règles d'origine"
+  ],
+  "body": "Le certificat d'origine est le document qui atteste dans quel pays une marchandise a été fabriquée ou a fait l'objet d'une transformation suffisante. Il conditionne le droit de douane payé par l'acheteur, l'accès aux marchés publics et parfois la possibilité même de dédouaner l'envoi. Voici les formulaires existants, qui les délivre et où se produisent les erreurs les plus courantes.\n\n## À quoi sert un certificat d'origine\n\nLe pays d'origine n'est pas le pays d'expédition. Un gazole raffiné en Russie et chargé dans un port turc reste russe. Le certificat est nécessaire dans trois cas :\n\n- **préférences tarifaires** — dans le cadre d'un accord de libre-échange, l'acheteur ne bénéficie d'un droit réduit ou nul qu'avec le bon formulaire ;\n- **exigences non tarifaires** — certains pays exigent un certificat général pour tout dédouanement, et les crédits documentaires le mentionnent souvent ;\n- **marchés publics et défense commerciale** — l'origine influe sur le traitement national dans les appels d'offres et sur les droits antidumping.\n\n## Origine préférentielle et non préférentielle : ST-1, Form A et formulaire général\n\nLe formulaire dépend du pays de destination et du régime commercial. Les principales options pour commercer avec la Russie et l'Union économique eurasiatique (UEEA) :\n\n| Formulaire | Objet | Champ d'application |\n|---|---|---|\n| ST-1 | Préférences de l'accord de libre-échange de la CEI | Pays de la zone de libre-échange de la CEI |\n| Form A | Préférences pour les produits des pays en développement | Importations dans l'UEEA selon son SPG |\n| EAV et autres | Accords de libre-échange de l'UEEA avec des pays tiers | Par exemple le Vietnam |\n| Formulaire général | Preuve d'origine sans préférence | Tout pays, crédit documentaire, appel d'offres |\n\nIl n'y a pas de frontière douanière à l'intérieur de l'UEEA : la circulation normale entre la Russie, le Kazakhstan ou le Bélarus ne requiert pas de certificat. Il peut toutefois être demandé pour un appel d'offres ou par contrat, voir le [commerce au sein de l'UEEA](/blog/eaeu-trade-rules).\n\n[[fig:1]]\n\n## Règles d'origine : quand la marchandise est « la vôtre »\n\nUne marchandise est originaire d'un pays si elle y a été **entièrement obtenue** (extraite, cultivée, pêchée) ou y a subi une **transformation suffisante**. On le vérifie généralement selon l'un de ces critères :\n\n1. **Changement de position tarifaire** — le code SH du produit fini à 4 chiffres diffère de ceux des intrants étrangers.\n2. **Critère de valeur** — la valeur des matières non originaires reste sous le seuil fixé par l'accord (souvent environ 50 % du prix).\n\nLes opérations minimales ne confèrent pas l'origine : emballage, triage, mise en récipients, simple mélange, étiquetage. Un négociant qui achète du carburant ou des produits chimiques et les reconditionne ne peut pas obtenir le certificat de son propre pays. Le point de départ est le bon code : vérifiez-le dans la [recherche de codes SH](/hs).\n\n## Obtenir un certificat d'origine auprès de la chambre de commerce\n\nEn Russie, les certificats d'origine sont délivrés par le réseau des chambres de commerce : la Chambre de commerce et d'industrie de la Fédération de Russie et les chambres régionales (en France, les CCI). La démarche type :\n\n1. Demande avec pièces : contrat, facture commerciale, document de transport, informations de fabrication.\n2. Examen de l'origine — un expert contrôle le calcul des coûts, le procédé et les codes, puis établit un rapport.\n3. Remplissage du formulaire strictement selon la facture : désignation, quantité, poids, numéro et date.\n4. Délivrance — généralement sous 1 à 3 jours ouvrés après l'examen ; un service express payant existe souvent.\n\nLe certificat peut aussi être délivré après l'expédition, avec la mention « délivré a posteriori », mais tous les pays ne l'acceptent pas sans questions.\n\n> Comparez le certificat avec la facture et le connaissement avant d'envoyer les originaux : un écart de poids, de désignation ou de numéro de facture est la cause la plus fréquente de perte de la préférence et de réserves sur le crédit documentaire.\n\n[[fig:2]]\n\n## Erreurs fréquentes et contrôle douanier\n\nLa douane du pays d'importation peut demander une vérification à l'organisme émetteur. En attendant, la marchandise est en général mainlevée contre paiement ou garantie du droit plein. Les problèmes viennent souvent :\n\n- d'un formulaire inadapté au pays de destination ;\n- d'un code SH différent de celui de la déclaration en douane ;\n- d'un certificat périmé — pour beaucoup de formulaires, la validité est d'environ 12 mois à compter de la délivrance ;\n- du non-respect de la règle du transport direct : transit par un pays tiers sans preuve d'absence de transformation ;\n- de l'absence de légalisation lorsque le pays de destination l'exige (fréquent dans une partie du Moyen-Orient et de l'Afrique).\n\nL'effet de l'origine sur le montant final des droits est détaillé dans l'article sur le [calcul des droits de douane](/blog/import-duties-calculation). Vérifiez à l'avance les règles du pays avec le commissionnaire en douane de l'acheteur.\n\n[[fig:3]]\n\n## Le certificat d'origine dans une transaction sur la marketplace\n\nDans le [catalogue](/catalog?q=certificat+origine), les fiches fournisseurs indiquent les documents d'export qu'ils peuvent fournir. Si vous avez besoin d'un formulaire précis, indiquez-le dans votre [demande de prix](/rfq) : les fournisseurs intégreront le coût et le délai d'émission dans leur offre. Dans une transaction sous séquestre (escrow), le certificat peut figurer parmi les documents vérifiés avant le paiement du vendeur.",
+  "faq": [
+    {
+      "q": "Qui délivre le certificat d'origine ?",
+      "a": "Dans la plupart des pays, dont la Russie et la France, ce sont les chambres de commerce. Certains formulaires préférentiels relèvent de la douane ou d'un ministère : vérifiez les règles du pays exportateur."
+    },
+    {
+      "q": "Quelle différence entre origine préférentielle et non préférentielle ?",
+      "a": "La preuve d'origine préférentielle permet à l'acheteur d'obtenir un droit réduit grâce à un accord. Le certificat non préférentiel, ou général, prouve seulement le pays d'origine pour la douane, les banques ou les appels d'offres."
+    },
+    {
+      "q": "Combien de temps un certificat d'origine est-il valable ?",
+      "a": "Cela dépend du formulaire et de l'accord ; beaucoup de certificats préférentiels sont valables environ 12 mois. Le délai exact relève des règles du pays de destination."
+    },
+    {
+      "q": "Un négociant peut-il obtenir un certificat d'origine pour une marchandise revendue ?",
+      "a": "Pas celui de son propre pays si la marchandise n'a pas été suffisamment transformée. Il transmet le certificat du pays de fabrication fourni par le producteur."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Principaux formulaires de certificat d'origine",
+      "columns": [
+        "",
+        "Préférence tarifaire",
+        "Usage"
+      ],
+      "rows": [
+        {
+          "label": "ST-1",
+          "values": [
+            "Oui",
+            "Zone de libre-échange CEI"
+          ]
+        },
+        {
+          "label": "Form A",
+          "values": [
+            "Oui",
+            "Import des pays en développement"
+          ]
+        },
+        {
+          "label": "EAV",
+          "values": [
+            "Oui",
+            "ALE UEEA–Vietnam"
+          ]
+        },
+        {
+          "label": "Formulaire général",
+          "values": [
+            "Non",
+            "Dédouanement, crédit doc., appel d'offres"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Obtenir le certificat à la chambre",
+      "steps": [
+        {
+          "title": "Demande",
+          "text": "Contrat, facture, document de transport"
+        },
+        {
+          "title": "Examen",
+          "text": "Coûts, procédé et code SH"
+        },
+        {
+          "title": "Formulaire",
+          "text": "Données identiques à la facture"
+        },
+        {
+          "title": "Délivrance",
+          "text": "Généralement 1 à 3 jours ouvrés"
+        },
+        {
+          "title": "Contrôle",
+          "text": "Certificat, facture et B/L concordent"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Le certificat d'origine en chiffres",
+      "items": [
+        {
+          "value": "1–3 jours",
+          "label": "Délai usuel de délivrance"
+        },
+        {
+          "value": "~12 mois",
+          "label": "Validité de nombreux formulaires"
+        },
+        {
+          "value": "4 chiffres",
+          "label": "Changement de position SH"
+        },
+        {
+          "value": "~50 %",
+          "label": "Seuil courant de matières étrangères"
+        }
+      ]
+    }
+  ]
+}

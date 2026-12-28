@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 58.1,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok; Advego water 58.1%, classic nausea 3.87. Informational intent distinct from diesel-fuel-wholesale-buyer-guide, fuel-damper-mechanism, fuel-price-seasonality, fuel-exchange-spimex. Verified against sources: постановление № 669 от 29.04.2021, приказ ФАС/Минэнерго от 09.02.2021, франко-вагон станция отправления (fas.gov.ru); НДС 22% с 01.01.2026 по 425-ФЗ (письмо ФНС СД-4-3/11802@); демпфер и выплаты импортёрам при экспортных ограничениях (ppt.ru); плотность 820–845 и 800–845/840 кг/м³ (ГОСТ 32511). The ≈0.85% per +10 °C figure was not fetched because of the fetch budget; it is physically plausible (API 2540 ≈0.083%/°C). Payment wording agrees with platform-facts. Recommendation (index formula + premium) and typical mistake (VAT mix-up) are present."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

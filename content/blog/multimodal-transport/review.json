@@ -1,0 +1,48 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 63.3,
+  "classicNausea": 3.74
+ },
+ "langs": {
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "en": {
+   "verdict": "pass",
+   "notes": "Lint clean; query in metaTitle. Confirmed: UNCTAD/ICC Rules (apply only when incorporated, Rule 6.1 666.67 SDR/2 SDR per kg, 6.2 container listing, 6.3 8.33 SDR/kg without sea, 6.5 delay capped at freight); GK Art. 788 and 801; KTM Art. 174 (release for other legs, burden of proof on carrier, performing carrier liable); SMGS Art. 24 (water-leg time set by its carrier, +2 days per transfer to water leg); ICC 7+4 groups, CIP = ICC (A). Minor: 'Rail law has a similar rule for ferry legs' is not similar to Art. 174, say 'Rail law adds its own rule for ferry legs'."
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ru": {
+   "verdict": "pass"
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

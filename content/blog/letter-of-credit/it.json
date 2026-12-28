@@ -1,0 +1,137 @@
+{
+  "title": "Lettera di credito nel commercio estero: come funziona, tipi e costi",
+  "description": "Lettera di credito nel commercio estero spiegata: tipi secondo le NUU 600, flusso del pagamento, documenti, discrepanze frequenti e commissioni bancarie per proteggere le vendite all'estero.",
+  "keywords": [
+    "lettera di credito nel commercio estero",
+    "credito documentario",
+    "lettera di credito UCP 600",
+    "lettera di credito confermata",
+    "pagamento con lettera di credito",
+    "costi lettera di credito"
+  ],
+  "body": "La lettera di credito nel commercio estero è uno strumento di pagamento con cui la banca dell'acquirente si impegna a pagare il venditore non appena questi presenta documenti perfettamente conformi alle condizioni del credito. Il venditore ottiene l'impegno di una banca al posto della promessa di un acquirente poco conosciuto, e l'acquirente sa che il denaro parte solo contro i documenti di spedizione. Vediamo come funziona un credito documentario, quale tipo scegliere per forniture di prodotti petroliferi e industriali e dove le presentazioni falliscono più spesso.\n\n## Che cos'è la lettera di credito e quali regole la disciplinano\n\nDi solito le parti sono quattro: l'acquirente (ordinante), la banca emittente che apre il credito, la banca del venditore (avvisante e talvolta confermante) e il venditore (beneficiario). Il principio fondamentale: le banche operano su documenti, non su merci. Se i documenti sono conformi, la banca deve pagare anche se la merce si rivela sbagliata. La qualità si tutela quindi con un'ispezione indipendente e con il contratto, non con il credito.\n\nI crediti internazionali sono quasi sempre emessi secondo le Norme e Usi Uniformi della CCI, NUU 600 (UCP 600), e le banche esaminano i documenti secondo la Prassi Bancaria Internazionale Standard (ISBP). In Russia i crediti interni sono regolati dal Codice civile (artt. 867–873), perciò un contratto con una controparte russa dovrebbe indicare espressamente l'assoggettamento alle UCP 600.\n\n## Come funziona un credito documentario, passo dopo passo\n\n1. Le parti fissano nel contratto tipo di credito, importo, banche, scadenza, data ultima di spedizione ed elenco dei documenti.\n2. L'acquirente presenta la richiesta alla propria banca, che emette il credito di norma con messaggio SWIFT MT700.\n3. La banca del venditore ne verifica l'autenticità e lo notifica al beneficiario.\n4. Il venditore spedisce la merce e raccoglie i documenti.\n5. La banca esamina i documenti: le UCP 600 concedono al massimo cinque giorni lavorativi bancari.\n6. In assenza di discrepanze la banca paga a vista o alla data differita concordata.\n\n[[fig:1]]\n\n## Tipi di lettera di credito\n\n| Tipo | Che cosa significa | Quando usarlo |\n|---|---|---|\n| Irrevocabile | Non modificabile senza il consenso delle parti; per le UCP 600 ogni credito è irrevocabile | Soluzione base |\n| Confermata | Una seconda banca, di solito nel paese del venditore, aggiunge il proprio impegno | Rischio banca o paese elevato |\n| A pagamento differito | Pagamento dopo un termine concordato, spesso 30–180 giorni | L'acquirente chiede una dilazione |\n| Trasferibile | Il beneficiario trasferisce parte del credito al proprio fornitore | Intermediazione e trading |\n| Rotativa (revolving) | L'importo si ricostituisce dopo ogni spedizione | Forniture regolari programmate |\n| Standby | Paga solo se l'acquirente non paga | Commercio in conto aperto |\n\n## Documenti del credito e discrepanze frequenti\n\nPer un carico di prodotti petroliferi o di acciaio la banca richiede di solito:\n\n- fattura commerciale entro l'importo del credito;\n- serie completa di polizze di carico originali (vedi la guida sulla [polizza di carico](/blog/bill-of-lading)), oppure lettera di vettura ferroviaria o CMR;\n- certificato di qualità e quantità di un ispettore indipendente;\n- certificato d'origine, packing list e, per CIF o CIP, polizza assicurativa.\n\nNel commercio petrolifero le polizze originali arrivano spesso dopo il carico, per questo molti crediti ammettono il pagamento contro una lettera di manleva del venditore (LOI) al posto degli originali.\n\nLe discrepanze più comuni: nomi e indirizzi non coerenti, quantità fuori tolleranza, spedizione o presentazione tardiva, numero errato di originali, firme mancanti. La banca può rifiutare il pagamento e addebitare una commissione per discrepanze. L'acquirente può accettarle, ma allora il venditore torna a dipendere dalla sua buona volontà, proprio il rischio che la lettera di credito doveva eliminare.\n\n> Concordate la bozza del credito prima di firmare il contratto e verificate ogni condizione: il venditore può soddisfarla da solo? Richiedere un documento firmato dall'acquirente trasforma di fatto il credito in una semplice dilazione di pagamento.\n\n[[fig:2]]\n\n## Quanto costa una lettera di credito e come confrontarla\n\nLe commissioni dipendono da banca, paese e importo. Come riferimento: l'apertura costa di solito una frazione di punto percentuale dell'importo per trimestre di validità, con un minimo; notifica e modifiche sono a importo fisso; la conferma va da frazioni di punto a qualche punto annuo secondo il rischio della banca emittente; si aggiungono esame documenti e discrepanze. In genere ogni parte paga la propria banca, ma è meglio scriverlo nel contratto. Le tariffe esatte sono nel foglio informativo della vostra banca.\n\nPer l'acquirente c'è anche un costo nascosto: la banca blocca liquidità a copertura oppure utilizza un fido. In Russia e in altri paesi con controllo valutario, le date di pagamento devono coincidere con quelle del contratto registrato presso la banca.\n\nPer operazioni nazionali e importi minori un [pagamento sicuro con escrow](/blog/escrow-safe-deal-b2b) è di solito più semplice ed economico; la lettera di credito conviene per grandi spedizioni internazionali con un nuovo partner.\n\n[[fig:3]]\n\n## Come gestire un'operazione con lettera di credito sul portale\n\nTrovate un fornitore nel [catalogo](/catalog?q=gasolio+all'ingrosso) e concordate resa, volume e calendario. Nella sezione [finanza commerciale](/finance) potete scegliere lo strumento di pagamento — lettera di credito, escrow o factoring — e concordare in anticipo con il venditore l'elenco dei documenti. Così le condizioni di pagamento sono pronte alla firma del contratto, non dopo la spedizione.",
+  "faq": [
+    {
+      "q": "Che differenza c'è tra lettera di credito e garanzia bancaria?",
+      "a": "Con la lettera di credito la banca paga nel normale svolgimento dell'operazione contro i documenti di spedizione. La garanzia o lo standby pagano solo se una parte è inadempiente."
+    },
+    {
+      "q": "Chi paga le commissioni della lettera di credito?",
+      "a": "Di solito ciascuna parte paga la propria banca: l'acquirente l'apertura, il venditore notifica e conferma. Si può concordare una ripartizione diversa, ma va scritta nel contratto."
+    },
+    {
+      "q": "Cosa succede se la banca trova una discrepanza?",
+      "a": "La banca può rifiutare il pagamento. Il venditore può correggere e ripresentare i documenti entro la scadenza, oppure l'acquirente può accettare le discrepanze, e allora il pagamento dipende dal suo consenso."
+    },
+    {
+      "q": "La lettera di credito protegge dalla merce di scarsa qualità?",
+      "a": "No, la banca esamina solo i documenti. Per tutelare la qualità inserite tra i documenti richiesti il certificato di un ispettore indipendente."
+    }
+  ],
+  "figures": [
+    {
+      "type": "steps",
+      "title": "Come funziona un credito documentario",
+      "steps": [
+        {
+          "title": "Contratto",
+          "text": "Tipo, importo, termini e documenti"
+        },
+        {
+          "title": "Emissione",
+          "text": "La banca dell'acquirente apre il credito"
+        },
+        {
+          "title": "Notifica",
+          "text": "La banca del venditore verifica e avvisa"
+        },
+        {
+          "title": "Spedizione",
+          "text": "Il venditore raccoglie i documenti"
+        },
+        {
+          "title": "Esame",
+          "text": "Fino a 5 giorni lavorativi bancari"
+        },
+        {
+          "title": "Pagamento",
+          "text": "A vista o alla data differita"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Termini e tolleranze chiave delle UCP 600",
+      "items": [
+        {
+          "value": "5 giorni",
+          "label": "Giorni lavorativi per esaminare i documenti"
+        },
+        {
+          "value": "21 giorni",
+          "label": "Per presentare dopo la spedizione se non indicato"
+        },
+        {
+          "value": "±10%",
+          "label": "Tolleranza su importo o quantità con «circa»"
+        },
+        {
+          "value": "±5%",
+          "label": "Tolleranza di quantità per merci sfuse e liquide"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Lettera di credito, escrow e pagamento anticipato",
+      "columns": [
+        "",
+        "Lettera di credito",
+        "Escrow",
+        "Anticipato"
+      ],
+      "rows": [
+        {
+          "label": "Rischio venditore",
+          "values": [
+            "Basso",
+            "Basso",
+            "Nessuno"
+          ]
+        },
+        {
+          "label": "Rischio acquirente",
+          "values": [
+            "Basso",
+            "Basso",
+            "Alto"
+          ]
+        },
+        {
+          "label": "Fa scattare il pagamento",
+          "values": [
+            "Documenti",
+            "Accettazione merce",
+            "Contratto"
+          ]
+        },
+        {
+          "label": "Costo",
+          "values": [
+            "Commissioni bancarie",
+            "Commissione servizio",
+            "Minimo"
+          ]
+        },
+        {
+          "label": "Ideale per",
+          "values": [
+            "Grandi export",
+            "Operazioni sul portale",
+            "Partner fidati"
+          ]
+        }
+      ]
+    }
+  ]
+}

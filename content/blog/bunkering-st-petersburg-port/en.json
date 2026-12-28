@@ -1,0 +1,115 @@
+{
+  "title": "How to order ship bunkering in the port of St Petersburg",
+  "metaTitle": "Ship bunkering in St Petersburg: SECA fuel, BDN and port rules",
+  "description": "How to order bunkers in the Big Port of St Petersburg: SECA fuel grades, the enquiry and confirmation, port rules on booms and road tankers, MARPOL sample and BDN.",
+  "keywords": [
+    "ship bunkering",
+    "bunkering St Petersburg port",
+    "bunker delivery note BDN",
+    "MARPOL fuel sample",
+    "Baltic SECA fuel"
+  ],
+  "body": "Ship bunkering in the Big Port of St Petersburg starts with an enquiry that the ship's agent or operator sends to a supplier: vessel data, place and delivery window, fuel grade under ISO 8217 and quantity in metric tonnes. Then the delivery is agreed with the terminal. A MARPOL sample is drawn on board during transfer, and the supplier issues a bunker delivery note (BDN) that is compared with tank soundings before anyone signs it.\n\n## Fuel grade for ship bunkering in the Baltic SECA\n\nThe Baltic Sea is a sulphur Emission Control Area (SECA) with a 0.10% limit on fuel used on board. Outside such areas the limit since 2020 is 0.50%. A vessel without a scrubber therefore orders DMA or DMZ distillate, or a residual fuel with no more than 0.10% sulphur, for its stay in port and the passage across the Baltic. VLSFO with its 0.50% cap is taken for steaming outside the SECA or by a ship with an approved exhaust gas cleaning system.\n\nThe order states the ISO 8217 category with its edition, for example ISO 8217:2017, and the sulphur limit on a separate line. The trade names MGO and VLSFO are not defined in the standard. Under ISO 8217:2017 the flash point of DMA, DMZ, DMB and all RM grades is at least 60 °C, and of DMX at least 43 °C. How the grades differ in viscosity and density is explained in the article on [VLSFO and MGO marine fuels](/blog/marine-fuel-vlsfo-mgo).\n\n## Bunker enquiry and confirmation\n\nA bunker enquiry gives the vessel name and IMO number, flag, ETA, berth or anchorage, grade and quantity in metric tonnes, the quantity tolerance and the delivery method, by barge or by road tanker. The supplier answers with a bunker confirmation: delivery window, payment terms and a reference to its general terms, which usually hold the claims procedure. Check it against the enquiry line by line.\n\nA typical mistake is to order \"MGO\" without a category and sulphur limit. ISO 8217:2017 allows DMA up to 1.00% sulphur, so the supplier formally meets the order while the vessel receives fuel it may not use in the Baltic.\n\n[[fig:1]]\n\n## St Petersburg port rules for ship bunkering\n\nSince 1 March 2026 the Big Port of St Petersburg has operated under compulsory regulations approved by Order No. 191 of the Russian Ministry of Transport of 24 June 2025. A vessel is enclosed by booms throughout bunkering and cargo operations, except at berths listed in the regulations. No booms are set while ice is forming.\n\nBunkering from a road tanker is allowed only at berths where the technical passport of the hydraulic structure permits it. The harbour master sends the list of such berths to terminal operators every year and whenever it changes. So the agent asks the terminal operator whether the berth is on that list before ordering a road tanker. With a barge alongside, the open question is who sets the booms and who pays for them.\n\n## MARPOL sample and bunker delivery note\n\nThe BDN and the sample are governed by regulation 18 of MARPOL Annex VI and the sampling guidelines in resolution MEPC.182(59), which apply to ships of 400 gross tonnage and above. The BDN shows the vessel name and IMO number, port, date of commencement of delivery, name, address and telephone of the supplier, product name, quantity in metric tonnes, density at 15 °C, sulphur in % m/m, flash point and the supplier's signed declaration that the fuel meets the sulphur limit. It is kept on board for three years.\n\nThe MARPOL sample is taken at the ship's receiving manifold by the drip method, continuously throughout the delivery covered by one BDN. It holds at least 400 ml. The container is filled to about 90%. Then the supplier's representative seals it with a uniquely numbered seal in the presence of the ship's representative, and both sign the label. The sample stays under the ship's control until the fuel is substantially consumed, and in any case for at least 12 months from delivery.\n\nCommercial samples for the ship, the supplier and the laboratory are drawn in the same process. MEPC.182(59) allows the MARPOL sample seal number to be entered in the BDN, and we advise writing down the seal numbers of all samples in the BDN or a sampling record, since in a quality dispute it is otherwise hard to show which sample belongs to the delivery.\n\n[[fig:2]]\n\n## Quantity gauging and note of protest\n\nThe quantity in the BDN comes from soundings of the barge tanks before and after transfer, corrected to 15 °C and converted to metric tonnes through density. The ship's engineer sounds the receiving tanks at the same time. Both sides record and compare the figures on the spot. If the difference exceeds the tolerance in the confirmation, or seal numbers do not match the documents, the master signs the BDN with a remark and hands the supplier a written note of protest before the barge leaves. The surveyor's role in gauging and sampling is covered in the article on [independent petroleum surveyors](/blog/fuel-sampling-surveyor).\n\n> When a gauging error would be expensive, we would bring in an independent surveyor before the barge arrives: the surveyor records both sides' soundings and the sampling, and either party can rely on the report in a dispute.\n\n## Ordering marine fuel through YMY\n\nSupplier offers are listed in the [marine fuel catalogue](/catalog?q=marine+fuel). For regular calls a [supply tender](/rfq) can be published with grade, quantity, delivery window and berth, and the supplier is screened before the first deal with the [counterparty check](/check). Payment is by bank transfer under the supplier contract, and a letter of credit or deferred payment is agreed with the supplier. Customs treatment of fuel as ship's stores is confirmed with the agent or a customs broker.",
+  "faq": [
+    {
+      "q": "What fuel does a vessel need while in St Petersburg port?",
+      "a": "The Baltic is a SECA, so sulphur in fuel used on board may not exceed 0.10%: DMA, DMZ or residual fuel with that limit. Fuel with more sulphur is allowed only with an approved exhaust gas cleaning system."
+    },
+    {
+      "q": "Can a ship be bunkered from a road tanker at the berth?",
+      "a": "Only at berths where the technical passport of the hydraulic structure allows it. The harbour master sends the list of such berths to terminal operators, so the agent checks it with the operator."
+    },
+    {
+      "q": "How long are the MARPOL sample and the BDN kept?",
+      "a": "The MARPOL sample stays on board until the fuel is substantially consumed, but at least 12 months from delivery. The BDN is kept on board for three years."
+    },
+    {
+      "q": "Who seals the sample during bunkering?",
+      "a": "The supplier's representative fits a uniquely numbered seal in the presence of the ship's representative, and both sign the sample label."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Order No. 191 of the Russian Ministry of Transport of 24.06.2025: compulsory regulations for the Big Port of St Petersburg",
+      "url": "https://pravo.ppt.ru/prikaz/mintrans/n-191-321407"
+    },
+    {
+      "title": "IMO Resolution MEPC.176(58): Revised MARPOL Annex VI (regulations 14 and 18, appendix V)",
+      "url": "https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.176(58).pdf"
+    },
+    {
+      "title": "IMO Resolution MEPC.362(79): amendments to appendix V of Annex VI (flash point in the BDN)",
+      "url": "https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.362(79).pdf"
+    },
+    {
+      "title": "IMO Resolution MEPC.182(59): guidelines for sampling of fuel oil for compliance with Annex VI",
+      "url": "https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.182(59).pdf"
+    },
+    {
+      "title": "IMO: IMO 2020, cutting sulphur oxide emissions",
+      "url": "https://www.imo.org/en/MediaCentre/HotTopics/Pages/Sulphur-2020.aspx"
+    },
+    {
+      "title": "ISO 8217:2017 Tables 1 and 2: marine distillate and residual fuels (extract)",
+      "url": "https://www.sustainable-ships.org/s/2-ISO-8217-2017-Tables-1-and-2-1-1.pdf"
+    }
+  ],
+  "figures": [
+    {
+      "type": "steps",
+      "title": "How a bunker delivery is ordered",
+      "steps": [
+        {
+          "title": "Enquiry",
+          "text": "Vessel, IMO, ETA, place, ISO 8217 grade, tonnes"
+        },
+        {
+          "title": "Confirmation",
+          "text": "Check grade, sulphur and quantity tolerance"
+        },
+        {
+          "title": "Terminal",
+          "text": "Berth for road tanker, boom enclosure"
+        },
+        {
+          "title": "Soundings",
+          "text": "Barge and ship tanks before transfer"
+        },
+        {
+          "title": "Sample",
+          "text": "Drip sampling at the manifold, seals"
+        },
+        {
+          "title": "BDN",
+          "text": "Compare with soundings, protest if needed"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "MARPOL figures for bunkering in the Baltic",
+      "items": [
+        {
+          "value": "0.10%",
+          "label": "Fuel sulphur in a SECA"
+        },
+        {
+          "value": "≥ 400 ml",
+          "label": "MARPOL sample volume"
+        },
+        {
+          "value": "≥ 12 months",
+          "label": "Sample kept on board"
+        },
+        {
+          "value": "3 years",
+          "label": "BDN kept on board"
+        },
+        {
+          "value": "≥ 60 °C",
+          "label": "Flash point DMA/DMZ/RM"
+        }
+      ]
+    }
+  ]
+}

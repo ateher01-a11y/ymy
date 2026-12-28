@@ -1,0 +1,126 @@
+{
+  "title": "Choosing between a flexitank and an ISO tank for bulk liquids",
+  "metaTitle": "Flexitank vs ISO tank: hazmat rules, volume and test dates",
+  "description": "Which liquids may not travel in a flexibag, how 24,000 litres and payload weight limit the load, how to prepare the box, the rail impact test and ISO tank test dates.",
+  "keywords": [
+    "flexitank",
+    "flexitank vs ISO tank",
+    "ISO tank",
+    "flexibag container",
+    "tank container test"
+  ],
+  "body": "The choice between a flexitank, which the trade also calls a flexibag, and an ISO tank starts with the hazard classification of the product, and only then come volume, weight and route. Dangerous liquids, including diesel fuel under UN 1202, cannot travel in a bag. A non-hazardous liquid such as an unclassified oil can ship in a single-use bag of up to 24,000 litres inside an ordinary 20-foot container.\n\n## Flexitank or ISO tank for dangerous goods\n\nAccording to the cargo insurer TT Club, a flexibag is not recognised as packaging under the International Maritime Dangerous Goods (IMDG) Code, so dangerous goods may not be carried in it. Operators accept only non-regulated liquids and additionally screen out products with certain GHS hazard classes. For a dangerous liquid the option that remains is a reusable tank container, which has to pass periodic tests.\n\nA typical mistake is to book a bag by product name without opening the safety data sheet. If its transport section gives a UN number, you need a tank container.\n\n## Flexitank volume and payload weight\n\nTT Club notes that a standard 20-foot box holds about 80 drums, roughly 16,000 litres, while a flexibag in the same box takes up to 24,000 litres. The BSI PAS 1008 specification covers bags carrying no more than 24,000 kg and 24,000 litres, and the limits on the container's plate must not be exceeded either.\n\nPAS 1008 and the code of practice of the Container Owners Association (COA), both cited by TT Club, require filling within ±3% of the nominal volume and a cargo mass of no more than 24,000 kg. TT Club also advises a filling rate of no more than 1,000 litres per minute. Overfilling damages the container. A dense product reaches the weight limit before the volume limit: at 1.2 t/m³, 24 tonnes is only 20,000 litres, so the bag is ordered to suit the density of the product.\n\n[[fig:1]]\n\n## Preparing the container for a flexibag\n\nBags are almost always loaded into 20-foot general purpose containers, and the box has to be sound. The doors must open easily. Inside there should be no nails or screws, splinters, broken floor, distorted walls, sharp weld edges or dents in the side panels, because any of these defects can puncture the bag. TT Club suggests reading its guidance together with the CTU Code of IMO, ILO and UNECE and with the COA code of practice, which list these defects.\n\n## Rail transport and the PAS 1008 impact test\n\nFor rail, a flexibag has to pass the PAS 1008 impact test, which simulates acceleration or braking of 2g. Some operators do not recommend rail at all, since the loads on the bag and the box are high there, and a burst bag can mean losing the whole cargo, as TT Club points out. For a route with a rail leg we therefore advise choosing a bag with a confirmed impact test and stating this in the booking with the forwarder.\n\n## ISO tank periodic and intermediate tests\n\nUnder the guidance of the International Tank Container Organisation (ITCO), a portable tank is tested every 5 years, with an intermediate test at 2.5 years that may be done within 3 months of that date. Once the test date has passed, the tank may not be filled or offered for transport. A tank filled before the expiry date may still travel for up to 3 months, so ask the operator for the test dates before you book.\n\n[[fig:2]]\n\n## Bulk liquids and delivery options on YMY\n\nOffers of oils that ship in containers are listed in the [base oil catalogue](/catalog?q=base+oil), and sea routes with freight rates are shown in the [freight section](/freight). Door-to-door options for your city are compared under [logistics](/logistics). Payment runs by bank transfer under the contract with the supplier. Grades and properties of the oils themselves are described in the article on [SN 150 and SN 500 base oils](/blog/base-oils-sn-150-500).",
+  "faq": [
+    {
+      "q": "Can diesel fuel be shipped in a flexibag?",
+      "a": "No. Diesel is a dangerous good (UN 1202), and a flexibag is not recognised as packaging under the IMDG Code, so it travels in a tank container."
+    },
+    {
+      "q": "How much liquid fits in a flexibag?",
+      "a": "Up to 24,000 litres in a 20-foot container, against about 16,000 litres in 80 drums. The cargo mass must stay at or below 24,000 kg, so a dense product limits the volume."
+    },
+    {
+      "q": "How often is an ISO tank tested?",
+      "a": "Every 5 years, with an intermediate test at 2.5 years that may be done within 3 months of that date. A tank whose test has expired may not be filled."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Flexibag and ISO tank compared",
+      "columns": [
+        "Criterion",
+        "Flexibag",
+        "ISO tank"
+      ],
+      "rows": [
+        {
+          "label": "Dangerous goods",
+          "values": [
+            "No, not packaging under IMDG",
+            "Yes, with valid tests"
+          ]
+        },
+        {
+          "label": "Use",
+          "values": [
+            "Single-use bag",
+            "Reusable tank container"
+          ]
+        },
+        {
+          "label": "Volume",
+          "values": [
+            "Up to 24,000 l",
+            "Per tank plate"
+          ]
+        },
+        {
+          "label": "Cargo mass",
+          "values": [
+            "Max 24,000 kg",
+            "Per tank rating"
+          ]
+        },
+        {
+          "label": "Rail",
+          "values": [
+            "After PAS 1008 test (2g)",
+            "Under transport rules"
+          ]
+        },
+        {
+          "label": "Tests",
+          "values": [
+            "None",
+            "Every 2.5 and 5 years"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "A flexibag in a 20-foot container in figures",
+      "items": [
+        {
+          "value": "24,000 l",
+          "label": "Maximum bag volume under PAS 1008"
+        },
+        {
+          "value": "±3%",
+          "label": "Fill tolerance against nominal volume"
+        },
+        {
+          "value": "1,000 l/min",
+          "label": "Maximum filling rate"
+        },
+        {
+          "value": "16,000 l",
+          "label": "About 80 drums in the same box"
+        },
+        {
+          "value": "2g",
+          "label": "Rail impact test under PAS 1008"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "TT Club StopLoss 25: Flexitanks in the supply chain (2024)",
+      "url": "https://www.ttclub.com/fileadmin/uploads/tt-club/Documents/files/tt-club/stop-loss/ttc-sl25-flexitanks.pdf"
+    },
+    {
+      "title": "TT Club: Implementing standards for flexitanks (PAS 1008, COA)",
+      "url": "https://www.ttclub.com/news-and-resources/news/article/tt-talk-implementing-standards-for-flexitanks/"
+    },
+    {
+      "title": "ITCO TG07: Periodic and Intermediate Inspection and Test (March 2021)",
+      "url": "https://international-tank-container.org/storage/uploads/ITCO_TG07_Periodic_Intermediate_Inspection_and_Test.pdf"
+    },
+    {
+      "title": "Bulgarian Road Transport Administration: ADR questions on UN 1202, 1203, 1223",
+      "url": "https://www.rta.government.bg/upload/4072/otvoreni-vuprosi-UN-1202-1203-1223.pdf"
+    }
+  ]
+}

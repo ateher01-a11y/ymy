@@ -1,0 +1,137 @@
+{
+  "title": "Crédit documentaire à l'international : fonctionnement, types et coûts",
+  "description": "Crédit documentaire (lettre de crédit) dans le commerce international : types selon les RUU 600, déroulé du paiement, documents, réserves fréquentes et frais bancaires pour sécuriser vos ventes.",
+  "keywords": [
+    "crédit documentaire",
+    "lettre de crédit commerce international",
+    "crédit documentaire RUU 600",
+    "crédit documentaire confirmé",
+    "paiement par crédit documentaire",
+    "coût d'un crédit documentaire"
+  ],
+  "body": "Le crédit documentaire, ou lettre de crédit dans le commerce international, est une technique de paiement par laquelle la banque de l'acheteur s'engage à payer le vendeur dès qu'il présente des documents strictement conformes aux conditions du crédit. Le vendeur obtient l'engagement d'une banque au lieu de la promesse d'un acheteur peu connu, et l'acheteur sait que l'argent ne part que contre les documents d'expédition. Voyons comment fonctionne un crédit documentaire, quel type choisir pour des livraisons de produits pétroliers et industriels.\n\n## Qu'est-ce qu'un crédit documentaire et quelles règles s'appliquent\n\nUn crédit documentaire réunit en général quatre parties : l'acheteur (donneur d'ordre), la banque émettrice qui ouvre le crédit, la banque du vendeur (notificatrice et parfois confirmatrice) et le vendeur (bénéficiaire). Principe essentiel : les banques traitent des documents, pas des marchandises. Si les documents sont conformes, la banque doit payer, même si la cargaison n'est pas la bonne. La qualité se protège donc par une inspection indépendante et par le contrat, pas par le crédit.\n\nLes crédits internationaux sont presque toujours soumis aux Règles et Usances Uniformes de la CCI, RUU 600 (UCP 600), et les banques examinent les documents selon la Pratique Bancaire Internationale Standard (ISBP). En Russie, les crédits domestiques sont régis par le Code civil (art. 867–873) : un contrat avec une partie russe doit donc préciser expressément que le crédit est soumis aux RUU 600.\n\n## Le déroulé d'un crédit documentaire, étape par étape\n\n1. Les parties fixent dans le contrat le type de crédit, le montant, les banques, la date de validité, la date limite d'expédition et la liste des documents.\n2. L'acheteur en fait la demande à sa banque, qui émet le crédit, généralement par message SWIFT MT700.\n3. La banque du vendeur vérifie son authenticité et le notifie au bénéficiaire.\n4. Le vendeur expédie la marchandise et réunit la liasse documentaire.\n5. La banque examine les documents : les RUU 600 lui accordent au maximum cinq jours ouvrés bancaires.\n6. En l'absence de réserves, la banque paie à vue ou à l'échéance différée convenue.\n\n[[fig:1]]\n\n## Les types de crédit documentaire\n\n| Type | Principe | Quand l'utiliser |\n|---|---|---|\n| Irrévocable | Non modifiable sans l'accord des parties ; selon les RUU 600, tout crédit est irrévocable | Cas de base |\n| Confirmé | Une seconde banque, souvent dans le pays du vendeur, ajoute son engagement | Risque banque ou pays élevé |\n| À paiement différé | Paiement après un délai convenu, souvent 30 à 180 jours | L'acheteur veut un crédit fournisseur |\n| Transférable | Le bénéficiaire transfère une partie du crédit à son fournisseur | Négoce et intermédiation |\n| Revolving | Le montant se reconstitue après chaque expédition | Livraisons régulières planifiées |\n| Stand-by | Ne paie que si l'acheteur ne paie pas | Commerce en compte ouvert |\n\n## Documents exigés et réserves fréquentes\n\nPour une cargaison de produits pétroliers ou d'acier, la banque demande en général :\n\n- une facture commerciale dans la limite du montant du crédit ;\n- un jeu complet de connaissements originaux (voir notre guide du [connaissement](/blog/bill-of-lading)), ou une lettre de voiture ferroviaire ou CMR ;\n- un certificat de qualité et de quantité d'un inspecteur indépendant ;\n- un certificat d'origine, une liste de colisage et, en CIF ou CIP, une police d'assurance.\n\nDans le négoce pétrolier, les connaissements originaux arrivent souvent après la cargaison ; de nombreux crédits autorisent donc le paiement contre une lettre d'indemnité du vendeur (LOI) en lieu et place des originaux.\n\nLes réserves les plus courantes : noms et adresses incohérents, quantité hors tolérance, expédition ou présentation tardive, mauvais nombre d'originaux, signatures manquantes. La banque peut refuser de payer et facturer des frais de réserves. L'acheteur peut les lever, mais le vendeur dépend alors à nouveau de sa bonne volonté.\n\n> Validez le projet de crédit avant de signer le contrat et testez chaque condition : le vendeur peut-il la remplir seul ? Exiger un document signé par l'acheteur transforme en pratique le crédit en simple paiement à terme.\n\n[[fig:2]]\n\n## Combien coûte un crédit documentaire et avec quoi le comparer\n\nLes frais dépendent de la banque, du pays et du montant. À titre indicatif : l'ouverture coûte en général une fraction de pour cent du montant par trimestre de validité, avec un minimum ; la notification et les amendements sont forfaitaires ; la confirmation va d'une fraction de pour cent à plusieurs pour cent par an selon le risque de la banque émettrice ; s'ajoutent les frais d'examen et de réserves. Chaque partie paie habituellement sa propre banque, mais mieux vaut l'écrire dans le contrat.\n\nL'acheteur supporte aussi un coût caché : la banque bloque des fonds en couverture ou mobilise une ligne de crédit. En Russie et dans d'autres pays soumis au contrôle des changes, les dates de paiement doivent correspondre au contrat enregistré auprès de la banque.\n\nPour les opérations domestiques et les petits montants, une [transaction sécurisée par séquestre](/blog/escrow-safe-deal-b2b) est souvent plus simple et moins chère ; le crédit documentaire se justifie pour de grosses expéditions internationales avec un nouveau partenaire.\n\n[[fig:3]]\n\n## Comment mener une opération par crédit documentaire sur le portail\n\nTrouvez un fournisseur dans le [catalogue](/catalog?q=gazole+en+gros) et convenez de la base de livraison, du volume et du calendrier. Dans la rubrique [financement du commerce](/finance), choisissez l'instrument de paiement — crédit documentaire, séquestre ou affacturage — et fixez à l'avance la liste des documents avec le vendeur.",
+  "faq": [
+    {
+      "q": "Quelle différence entre crédit documentaire et garantie bancaire ?",
+      "a": "Avec un crédit documentaire, la banque paie dans le cours normal de l'opération contre les documents d'expédition. Une garantie ou un stand-by ne paie que si une partie est défaillante."
+    },
+    {
+      "q": "Qui paie les frais du crédit documentaire ?",
+      "a": "En général chaque partie paie sa banque : l'acheteur l'ouverture, le vendeur la notification et la confirmation. Une autre répartition est possible, mais elle doit figurer au contrat."
+    },
+    {
+      "q": "Que se passe-t-il si la banque relève une réserve ?",
+      "a": "La banque peut refuser de payer. Le vendeur peut corriger et représenter les documents avant la date de validité, ou l'acheteur peut lever les réserves, et le paiement dépend alors de son accord."
+    },
+    {
+      "q": "Le crédit documentaire protège-t-il contre une marchandise de mauvaise qualité ?",
+      "a": "Non, la banque n'examine que les documents. Pour protéger la qualité, exigez le certificat d'un inspecteur indépendant parmi les documents du crédit."
+    }
+  ],
+  "figures": [
+    {
+      "type": "steps",
+      "title": "Le déroulé d'un crédit documentaire",
+      "steps": [
+        {
+          "title": "Contrat",
+          "text": "Type, montant, délais et documents"
+        },
+        {
+          "title": "Émission",
+          "text": "La banque de l'acheteur ouvre le crédit"
+        },
+        {
+          "title": "Notification",
+          "text": "La banque du vendeur vérifie et informe"
+        },
+        {
+          "title": "Expédition",
+          "text": "Le vendeur réunit les documents"
+        },
+        {
+          "title": "Examen",
+          "text": "Jusqu'à 5 jours ouvrés bancaires"
+        },
+        {
+          "title": "Paiement",
+          "text": "À vue ou à échéance différée"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Délais et tolérances clés des RUU 600",
+      "items": [
+        {
+          "value": "5 jours",
+          "label": "Jours ouvrés pour examiner les documents"
+        },
+        {
+          "value": "21 jours",
+          "label": "Pour présenter après expédition, à défaut"
+        },
+        {
+          "value": "±10 %",
+          "label": "Tolérance sur montant ou quantité avec « environ »"
+        },
+        {
+          "value": "±5 %",
+          "label": "Tolérance de quantité pour le vrac et les liquides"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Crédit documentaire, séquestre et paiement d'avance",
+      "columns": [
+        "",
+        "Crédit documentaire",
+        "Séquestre",
+        "Paiement d'avance"
+      ],
+      "rows": [
+        {
+          "label": "Risque vendeur",
+          "values": [
+            "Faible",
+            "Faible",
+            "Aucun"
+          ]
+        },
+        {
+          "label": "Risque acheteur",
+          "values": [
+            "Faible",
+            "Faible",
+            "Élevé"
+          ]
+        },
+        {
+          "label": "Déclencheur du paiement",
+          "values": [
+            "Documents",
+            "Réception",
+            "Contrat"
+          ]
+        },
+        {
+          "label": "Coût",
+          "values": [
+            "Frais bancaires",
+            "Frais de service",
+            "Minimal"
+          ]
+        },
+        {
+          "label": "Idéal pour",
+          "values": [
+            "Gros export",
+            "Opérations du portail",
+            "Partenaires fiables"
+          ]
+        }
+      ]
+    }
+  ]
+}

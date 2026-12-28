@@ -1,0 +1,137 @@
+{
+  "title": "Akkreditiv im Außenhandel: Ablauf, Arten, Dokumente und Kosten",
+  "description": "Akkreditiv im Außenhandel einfach erklärt: Arten nach ERA 600, Ablauf der Zahlung, Dokumente, typische Unstimmigkeiten und Bankgebühren – so sichern Sie Geschäfte mit ausländischen Partnern ab.",
+  "keywords": [
+    "Akkreditiv im Außenhandel",
+    "Dokumentenakkreditiv",
+    "Akkreditiv ERA 600",
+    "bestätigtes Akkreditiv",
+    "Zahlung per Akkreditiv",
+    "Akkreditiv Kosten"
+  ],
+  "body": "Ein Akkreditiv im Außenhandel ist eine Zahlungsform, bei der sich die Bank des Käufers verpflichtet, an den Verkäufer zu zahlen, sobald dieser Dokumente vorlegt, die genau den Akkreditivbedingungen entsprechen. Der Verkäufer erhält ein Zahlungsversprechen einer Bank statt nur das eines wenig bekannten Käufers, und der Käufer weiß, dass das Geld nur gegen Versanddokumente fließt. Wir zeigen, wie ein Dokumentenakkreditiv funktioniert, welche Art zu Lieferungen von Mineralölprodukten und Industriegütern passt und woran die Dokumentenprüfung am häufigsten scheitert.\n\n## Was ein Akkreditiv ist und welche Regeln gelten\n\nAn einem Akkreditiv sind meist vier Parteien beteiligt: der Käufer (Auftraggeber), die eröffnende Bank, die Bank des Verkäufers (avisierende und gegebenenfalls bestätigende Bank) und der Verkäufer (Begünstigter). Der wichtigste Grundsatz: Banken befassen sich mit Dokumenten, nicht mit Waren. Sind die Papiere konform, muss die Bank zahlen – auch wenn die Ware nicht stimmt. Die Qualität sichern Sie daher über unabhängige Inspektion und den Kaufvertrag, nicht über das Akkreditiv.\n\nInternationale Akkreditive unterliegen fast immer den Einheitlichen Richtlinien und Gebräuchen der ICC, ERA 600 (UCP 600); geprüft wird nach dem Internationalen Standard Bankpraxis (ISBP). In Russland regelt das Zivilgesetzbuch (Art. 867–873) inländische Akkreditive; im Vertrag mit einem russischen Partner sollte daher ausdrücklich stehen, dass das Akkreditiv den ERA 600 unterliegt.\n\n## Ablauf eines Dokumentenakkreditivs Schritt für Schritt\n\n1. Die Parteien legen im Vertrag Art, Betrag, Banken, Verfalldatum, spätestes Verladedatum und die Dokumentenliste fest.\n2. Der Käufer beantragt das Akkreditiv bei seiner Bank, die es meist per SWIFT-Nachricht MT700 eröffnet.\n3. Die Bank des Verkäufers prüft die Echtheit und avisiert das Akkreditiv dem Begünstigten.\n4. Der Verkäufer verschifft die Ware und stellt den Dokumentensatz zusammen.\n5. Die Bank prüft die Dokumente – nach ERA 600 höchstens fünf Bankarbeitstage.\n6. Ohne Unstimmigkeiten zahlt die Bank bei Sicht oder zum vereinbarten späteren Termin.\n\n[[fig:1]]\n\n## Arten von Akkreditiven\n\n| Art | Bedeutung | Wann sinnvoll |\n|---|---|---|\n| Unwiderruflich | Änderung nur mit Zustimmung der Parteien; nach ERA 600 ist jedes Akkreditiv unwiderruflich | Standardfall |\n| Bestätigt | Eine zweite Bank, meist im Land des Verkäufers, haftet zusätzlich | Hohes Bank- oder Länderrisiko |\n| Mit hinausgeschobener Zahlung | Zahlung nach vereinbarter Frist, oft 30–180 Tage | Käufer braucht ein Zahlungsziel |\n| Übertragbar | Begünstigter überträgt einen Teil an seinen Lieferanten | Zwischenhandel und Trading |\n| Revolvierend | Betrag lebt nach jeder Teillieferung wieder auf | Regelmäßige Lieferungen nach Plan |\n| Standby | Zahlt nur, wenn der Käufer nicht zahlt | Handel auf offene Rechnung |\n\n## Akkreditivdokumente und typische Unstimmigkeiten\n\nFür eine Partie Mineralölprodukte oder Stahl verlangt die Bank in der Regel:\n\n- eine Handelsrechnung innerhalb des Akkreditivbetrags;\n- einen vollen Satz Original-Konnossemente (mehr im Beitrag [zum Konnossement](/blog/bill-of-lading)) oder einen Bahnfrachtbrief bzw. CMR;\n- ein Qualitäts- und Mengenzertifikat eines unabhängigen Inspektors;\n- ein Ursprungszeugnis, eine Packliste und bei CIF oder CIP eine Versicherungspolice.\n\nIm Ölhandel treffen die Original-Konnossemente oft nach der Ware ein; deshalb erlauben Akkreditive häufig die Zahlung gegen einen Garantiebrief des Verkäufers (LOI) anstelle der Originale.\n\nHäufige Unstimmigkeiten sind abweichende Namen und Adressen, Mengen außerhalb der Toleranz, verspätete Verladung oder Vorlage, eine falsche Zahl von Originalen und fehlende Unterschriften. Die Bank kann die Zahlung verweigern und eine Gebühr für Unstimmigkeiten berechnen. Der Käufer kann darauf verzichten – dann hängt der Verkäufer aber wieder vom guten Willen des Käufers ab, also genau von dem Risiko, das das Akkreditiv ausschließen sollte.\n\n> Stimmen Sie den Akkreditiventwurf vor Vertragsunterzeichnung ab und prüfen Sie jede Bedingung: Kann der Verkäufer sie allein erfüllen? Die Forderung nach einem vom Käufer unterschriebenen Dokument macht das Akkreditiv faktisch zu einem einfachen Zahlungsziel.\n\n[[fig:2]]\n\n## Was ein Akkreditiv kostet und womit man es vergleicht\n\nDie Gebühren hängen von Bank, Land und Betrag ab. Als Orientierung: Die Eröffnung kostet meist einen Bruchteil eines Prozents des Betrags pro Quartal Laufzeit mit Mindestgebühr; Avisierung und Änderungen sind Pauschalen; die Bestätigung reicht je nach Risiko der eröffnenden Bank von Bruchteilen eines Prozents bis zu mehreren Prozent pro Jahr; hinzu kommen Prüf- und Unstimmigkeitsgebühren. Üblicherweise trägt jede Partei die Kosten ihrer Bank – das sollte im Vertrag stehen. Genaue Sätze finden Sie im Preisverzeichnis Ihrer Bank.\n\nFür den Käufer gibt es versteckte Kosten: Die Bank sperrt entweder Guthaben als Deckung oder belastet eine Kreditlinie. In Russland und anderen Ländern mit Devisenkontrolle sollten die Zahlungstermine zum Vertrag passen, der bei der Bank registriert ist.\n\nFür Inlandsgeschäfte und kleinere Beträge ist ein [Treuhandgeschäft (Escrow)](/blog/escrow-safe-deal-b2b) meist einfacher und günstiger; das Akkreditiv lohnt sich bei großen grenzüberschreitenden Lieferungen mit einem neuen Partner.\n\n[[fig:3]]\n\n## So wickeln Sie ein Akkreditivgeschäft über das Portal ab\n\nFinden Sie einen Lieferanten im [Katalog](/catalog?q=Diesel+Großhandel) und vereinbaren Sie Lieferbasis, Menge und Zeitplan. Im Bereich [Handelsfinanzierung](/finance) wählen Sie das Zahlungsinstrument – Akkreditiv, Escrow oder Factoring – und stimmen die Dokumentenliste vorab mit dem Verkäufer ab. So stehen die Zahlungsbedingungen bei Vertragsunterzeichnung fest und nicht erst nach der Verladung.",
+  "faq": [
+    {
+      "q": "Was ist der Unterschied zwischen Akkreditiv und Bankgarantie?",
+      "a": "Beim Akkreditiv zahlt die Bank im normalen Geschäftsablauf gegen Versanddokumente. Eine Garantie oder ein Standby-Akkreditiv zahlt nur, wenn eine Partei ihre Pflicht nicht erfüllt."
+    },
+    {
+      "q": "Wer trägt die Akkreditivgebühren?",
+      "a": "Meist zahlt jede Partei ihre eigene Bank: der Käufer die Eröffnung, der Verkäufer Avisierung und Bestätigung. Eine andere Aufteilung ist möglich, muss aber im Vertrag stehen."
+    },
+    {
+      "q": "Was passiert bei Unstimmigkeiten in den Dokumenten?",
+      "a": "Die Bank kann die Zahlung verweigern. Der Verkäufer kann die Dokumente bis zum Verfalldatum korrigiert erneut vorlegen, oder der Käufer verzichtet auf die Unstimmigkeiten – dann hängt die Zahlung von seiner Zustimmung ab."
+    },
+    {
+      "q": "Schützt ein Akkreditiv vor mangelhafter Ware?",
+      "a": "Nein, die Bank prüft nur Dokumente. Zum Schutz der Qualität sollte das Zertifikat eines unabhängigen Inspektors zu den Akkreditivdokumenten gehören."
+    }
+  ],
+  "figures": [
+    {
+      "type": "steps",
+      "title": "Ablauf eines Dokumentenakkreditivs",
+      "steps": [
+        {
+          "title": "Vertrag",
+          "text": "Art, Betrag, Fristen und Dokumente"
+        },
+        {
+          "title": "Eröffnung",
+          "text": "Bank des Käufers eröffnet das Akkreditiv"
+        },
+        {
+          "title": "Avisierung",
+          "text": "Bank des Verkäufers prüft und informiert"
+        },
+        {
+          "title": "Verladung",
+          "text": "Verkäufer stellt die Dokumente zusammen"
+        },
+        {
+          "title": "Prüfung",
+          "text": "Bis zu 5 Bankarbeitstage"
+        },
+        {
+          "title": "Zahlung",
+          "text": "Bei Sicht oder zum späteren Termin"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Wichtige Fristen und Toleranzen nach ERA 600",
+      "items": [
+        {
+          "value": "5 Tage",
+          "label": "Bankarbeitstage für die Prüfung"
+        },
+        {
+          "value": "21 Tage",
+          "label": "Vorlage nach Verladung, falls nichts vereinbart"
+        },
+        {
+          "value": "±10%",
+          "label": "Toleranz bei Betrag oder Menge mit „circa“"
+        },
+        {
+          "value": "±5%",
+          "label": "Mengentoleranz bei Schütt- und Flüssiggut"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Akkreditiv, Escrow und Vorauskasse",
+      "columns": [
+        "",
+        "Akkreditiv",
+        "Escrow",
+        "Vorauskasse"
+      ],
+      "rows": [
+        {
+          "label": "Risiko Verkäufer",
+          "values": [
+            "Gering",
+            "Gering",
+            "Keines"
+          ]
+        },
+        {
+          "label": "Risiko Käufer",
+          "values": [
+            "Gering",
+            "Gering",
+            "Hoch"
+          ]
+        },
+        {
+          "label": "Zahlungsauslöser",
+          "values": [
+            "Dokumente",
+            "Warenabnahme",
+            "Vertrag"
+          ]
+        },
+        {
+          "label": "Kosten",
+          "values": [
+            "Bankgebühren",
+            "Servicegebühr",
+            "Minimal"
+          ]
+        },
+        {
+          "label": "Geeignet für",
+          "values": [
+            "Großer Export",
+            "Portalgeschäfte",
+            "Vertraute Partner"
+          ]
+        }
+      ]
+    }
+  ]
+}

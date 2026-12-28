@@ -1,0 +1,111 @@
+{
+  "title": "EN 590 diesel specification compared with Russian GOST 32511",
+  "metaTitle": "EN590 diesel vs GOST 32511: flash point, cetane, sulphur",
+  "description": "Line-by-line comparison of EN 590 and GOST 32511-2013 for buyers of Russian diesel: K3 to K5 sulphur classes, winter flash point, cetane and contract wording.",
+  "keywords": [
+    "en590 diesel",
+    "en590 10ppm",
+    "en 590 diesel specification",
+    "GOST 32511 vs EN 590",
+    "winter diesel flash point EN 590"
+  ],
+  "body": "Diesel offered as EN590 diesel 10ppm from a Russian refinery usually ships with a quality passport issued under GOST 32511-2013, the Russian standard modified from EN 590:2009+A1:2010. For summer grades the two documents match almost line by line, so the passport figures can be read against the European table directly. The gaps are in the winter and arctic classes, where GOST allows a lower flash point and a lower cetane number, and in the environmental classes K3 and K4, which EN 590 does not have at all.\n\n## How GOST 32511 relates to the EN590 diesel standard\n\nGOST 32511-2013 \"Diesel fuel EURO. Specifications\" is a modified version of EN 590:2009+A1:2010, which means that some sections and limits were changed when it was adopted. It has applied since 1 January 2015. Amendment No. 1 followed in 2019 (protocol 123-P), so ask the seller for the text that includes it.\n\nEN 590:2009 and EN 590:2022 cover diesel with up to 7.0% v/v FAME; B10 falls under EN 16734. The EN 590 figures below follow the DieselNet summary table and are not tied to one edition. The Estonian EVS catalogue lists EVS-EN 590:2022+NA:2022 as withdrawn from 1 September 2025, so the edition in force on the contract date has to be checked in a national standards catalogue. A contract that says \"EN 590\" with no year tends to end in a dispute after loading.\n\n## EN590 diesel specification: summer and winter limits\n\nTable 1 of the Russian standard repeats the European limits for the temperate grades A to F, with one exception. In the DieselNet summary of EN 590 and the Fuel Quality Directive, grades D to F have a density minimum of 815 kg/m³, while GOST keeps 820 kg/m³. The cold filter plugging point (CFPP) of each grade is the same, from +5 °C for grade A down to −20 °C for grade F.\n\n| Property | EN 590 | GOST 32511-2013 |\n|---|---|---|\n| Cetane number, grades A–F | ≥ 51.0 | ≥ 51.0 |\n| Cetane number, classes 0–4 | ≥ 51.0 in the EU, 49–47 elsewhere | 49–47 |\n| Cetane index | ≥ 46.0 (A–F, 0–2), ≥ 43.0 (3–4) | ≥ 46.0 (A–F, 0–2), ≥ 43.0 (3–4) |\n| Density at 15 °C, grades A–F, kg/m³ | 820–845 (A–C), from 815 (D–F) | 820–845 |\n| Density at 15 °C, classes 0–4, kg/m³ | 800–845 (0–1), 800–840 (2–4) | 800–845 (0–1), 800–840 (2–4) |\n| Sulphur, mg/kg | ≤ 10 | ≤ 10 (K5), 50 (K4), 350 (K3) |\n| Polycyclic aromatics, % m/m | ≤ 8 | ≤ 8 |\n| Water, mg/kg | ≤ 200 | ≤ 200 |\n| Lubricity, µm | ≤ 460 | ≤ 460 |\n| FAME, % v/v | ≤ 7.0 | ≤ 7.0 |\n| Flash point, °C | ≥ 55 | ≥ 55 (0–1), ≥ 40 (2), ≥ 30 (3–4) |\n\nDistillation, viscosity at 40 °C (2.0 to 4.5 mm²/s), carbon residue, ash and copper strip corrosion are the same in both.\n\nFor the arctic classes 0 to 4 the cold properties are the same in both standards: CFPP from −20 to −44 °C, cloud point from −10 to −34 °C, density from 800 kg/m³. Cetane differs. GOST accepts 49 to 47, whereas EN 590 allows those values only outside the countries covered by Directive 98/70/EC and asks for 51.0 inside the EU, as for summer grades.\n\n[[fig:1]]\n\n## Sulphur limit of EN590 10ppm and classes K3, K4, K5\n\nEN 590 has a single sulphur limit of 10 mg/kg, mandatory for road diesel in the EU since 2009. Following technical regulation TR CU 013/2011, GOST 32511 keeps three environmental classes, K3, K4 and K5, with 350, 50 and 10 mg/kg. The class is part of the grade name (DT-Z-K5). Only K5 matches the 10ppm figure in a trader's offer. A K4 cargo will be rejected by a buyer who ordered EN 590 even if every other line of the passport is in range.\n\n## Flash point of winter and arctic classes\n\nThe closed-cup flash point diverges for classes 2 to 4. EN 590 requires at least 55 °C for all fuel, while Table 3 of GOST 32511 allows 40 °C for class 2 and 30 °C for classes 3 and 4; classes 0 and 1 have the same 55 °C minimum in both. Light fractions give a CFPP of −38 or −44 °C and pull the flash point down. Such fuel passes GOST and may fail EN 590.\n\nThe usual mistake on an export deal is to treat a class 3 DT-Z-K5 as equal to arctic class 3 under EN 590. Cold filter plugging and cloud point limits coincide, yet a buyer will reject a cargo with a flash point of 35 °C, so the passport value is checked before loading and anything under 55 °C means the fuel does not meet EN 590.\n\n[[fig:2]]\n\n## GOST grade codes and the quality passport\n\nEN 590 names diesel by grade A to F or class 0 to 4 with no letter code. Section 3 of GOST 32511 adds one: DT-L (grades A to D), DT-E (grades E and F), DT-Z (classes 0 to 3) and DT-A (class 4).\n\nGOST also covers acceptance, transport (UN 1202) and warranty. Its section 9 lists what the batch passport contains: grade, reference to the standard, limits, actual test results, number and date of issue. Check it against the contract before acceptance, not after discharge.\n\n## Writing EN 590 into an export contract\n\nWe recommend writing into the specification the EN 590 edition chosen by the buyer, the grade or class, and two separate lines: flash point of at least 55 °C for classes 2 to 4 and a cetane number of at least 51.0 for winter and arctic fuel bound for the EU. A GOST 32511 passport can be fully in range while the buyer's claim under EN 590 is still justified. Test methods come from the chosen EN 590 edition.\n\nSummer K5 fuel under GOST 32511 meets EN 590 on flash point and cetane. Winter classes 0 and 1 match the European flash point, but cetane needs checking: at 49 the fuel fails inside the EU. The winter class is chosen for the destination climate, and the sample that proves it is taken as described in the guide to [fuel sampling by an independent surveyor](/blog/fuel-sampling-surveyor). Supplier offers that state the standard and grade are listed in the [EN 590 diesel catalogue](/catalog?q=diesel+EN+590), and a seller can be screened with the [counterparty check](/check).",
+  "faq": [
+    {
+      "q": "Does Russian DT-Z-K5 diesel meet EN 590?",
+      "a": "Only if the flash point is at least 55 °C and, for delivery into the EU, the cetane number is at least 51.0. GOST 32511 allows 40 and 30 °C flash for classes 2 to 4 and cetane 49 to 47 for classes 0 to 4, so both figures are checked in the batch passport."
+    },
+    {
+      "q": "Can K4 diesel be sold as EN590 10ppm?",
+      "a": "No. EN 590 limits sulphur to 10 mg/kg, while class K4 allows 50 mg/kg. Only class K5 matches the European limit."
+    },
+    {
+      "q": "Which EN 590 edition should the contract name?",
+      "a": "The edition the buyer specifies, with year and amendments, after checking its status in a national standards catalogue. A withdrawn edition is not written into the specification, and flash point and density are checked against the limits of the named edition."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 32511-2013 (EN 590:2009) Diesel fuel EURO. Specifications",
+      "url": "https://www.nge.ru/g_32511-2013.htm"
+    },
+    {
+      "title": "DieselNet: EU automotive diesel fuel specifications (EN 590)",
+      "url": "https://dieselnet.com/standards/eu/fuel_automotive.php"
+    },
+    {
+      "title": "EVS-EN 590:2022 Automotive fuels. Diesel. Requirements and test methods",
+      "url": "https://evs.ee/en/evs-en-590-2022"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Flash point of winter and arctic diesel",
+      "columns": [
+        "Class",
+        "EN 590",
+        "GOST 32511-2013"
+      ],
+      "rows": [
+        {
+          "label": "Class 0",
+          "values": [
+            "min 55 °C",
+            "min 55 °C"
+          ]
+        },
+        {
+          "label": "Class 1",
+          "values": [
+            "min 55 °C",
+            "min 55 °C"
+          ]
+        },
+        {
+          "label": "Class 2",
+          "values": [
+            "min 55 °C",
+            "min 40 °C"
+          ]
+        },
+        {
+          "label": "Class 3",
+          "values": [
+            "min 55 °C",
+            "min 30 °C"
+          ]
+        },
+        {
+          "label": "Class 4",
+          "values": [
+            "min 55 °C",
+            "min 30 °C"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "What GOST 32511 adds to EN 590",
+      "items": [
+        {
+          "value": "350 mg/kg",
+          "label": "Sulphur, class K3"
+        },
+        {
+          "value": "50 mg/kg",
+          "label": "Sulphur, class K4"
+        },
+        {
+          "value": "30 °C",
+          "label": "Minimum flash point, classes 3 and 4"
+        },
+        {
+          "value": "DT-L…DT-A",
+          "label": "Letter codes by fuel type"
+        }
+      ]
+    }
+  ]
+}

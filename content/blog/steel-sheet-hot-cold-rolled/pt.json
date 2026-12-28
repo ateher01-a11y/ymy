@@ -1,0 +1,36 @@
+{
+  "title": "Chapa laminada a quente e a frio: diferenças, normas e compra",
+  "description": "Chapa de aço laminada a quente e a frio: espessuras, superfície, tolerâncias, graus EN, ASTM e GOST, peso da chapa e como comprar aço plano no atacado.",
+  "keywords": ["chapa laminada a quente e a frio", "chapa de aço laminada a quente atacado", "chapa fina a frio", "peso da chapa de aço", "bobina laminada a quente", "chapa decapada"],
+  "body": "A chapa laminada a quente e a frio é o produto plano de maior volume no comércio de aço: vai para estruturas metálicas, tanques, peças de máquinas, telhas metálicas e eletrodomésticos. As duas parecem iguais, mas diferem em precisão dimensional, acabamento, conformabilidade e preço. Escolher errado custa caro: pagar o ágio do laminado a frio onde o quente bastava, ou gerar refugo na prensa usando quente no lugar do frio. Veja as diferenças, as normas e como comprar no atacado.\n\n## Laminado a quente x laminado a frio\n\n**A chapa laminada a quente** (chapa grossa ou chapa preta) é laminada a partir de uma placa (slab) acima de 900 °C. O aço quente deforma com facilidade, por isso a faixa vai de cerca de 1,5–2 mm até 50 mm ou mais. A superfície tem carepa de laminação e as tolerâncias de espessura são de décimos de milímetro. Normas dimensionais: EN 10051 e EN 10029; na Rússia, GOST 19903-2015.\n\n**A chapa laminada a frio** (chapa fina a frio) parte de uma bobina a quente: é decapada em ácido, laminada em temperatura ambiente até normalmente 0,35–3 mm (a GOST 19904-90 vai até 5 mm), depois recozida e passada no laminador de encruamento (skin-pass). A superfície é lisa e clara, as tolerâncias são de centésimos de milímetro e o material estampa e pinta bem. É a base do aço galvanizado e pré-pintado.\n\nNo meio fica a **chapa a quente decapada e oleada** (HRPO): sem carepa, mas com tolerâncias de laminado a quente. Serve para soldar e pintar sem pagar a laminação a frio.\n\n[[fig:1]]\n\n## Graus de aço e normas\n\nPara estruturas pede-se chapa a quente ASTM A36, S235JR ou S355J2 (EN 10025-2); no material de origem russa, St3sp (GOST 14637-89, GOST 380-2005) e o baixa liga 09G2S (GOST 19281-2014), tenaz até cerca de −40…−70 °C. A chapa a frio para estampagem é DC01–DC04 (EN 10130), ASTM A1008 ou 08ps e 08Yu pelas GOST 9045-93 e GOST 16523-97.\n\nNão existe equivalência exata: compare sempre química e propriedades mecânicas.\n\n| Grau russo | Europa (EN) | EUA (ASTM) | China (GB) |\n|---|---|---|---|\n| St3sp (quente) | S235JR, EN 10025-2 | A36, A1011 | Q235B |\n| 09G2S (quente) | próximo do S355J2 | próximo do A572 Gr50 | Q355B |\n| 08ps, 08Yu (frio) | DC01–DC04, EN 10130 | A1008 CS/DS | SPCC/DC01 |\n\n## Bobina ou chapa, formatos e peso\n\nO aço plano é entregue em **bobinas** (normalmente 5–25 t), **chapas cortadas** e **fitas** (bobinas cortadas longitudinalmente). Formatos comuns: 1250×2500, 1500×3000 e 1500×6000 mm. A bobina é mais barata por tonelada, mas exige linha de corte própria; a chapa atende pequenas serralherias e obras.\n\nA fórmula do peso é simples: 1 m² de aço com 1 mm pesa 7,85 kg. Uma chapa 2×1250×2500 mm pesa cerca de 49 kg; uma de 10×1500×6000 mm, cerca de 707 kg. As usinas costumam laminar no lado negativo da tolerância, então o peso real pode ficar 1–3% abaixo do teórico.\n\n[[fig:2]]\n\n> Defina no contrato se o pagamento é por peso real de balança ou por peso teórico. Em algumas centenas de toneladas, 2% de diferença são várias toneladas de aço.\n\n## Documentos e inspeção no recebimento\n\nExija em cada lote um certificado de inspeção 3.1 conforme EN 10204, com número de corrida, composição química e ensaios. No recebimento, confira as etiquetas das bobinas ou fardos com o certificado, meça a espessura com micrômetro em vários pontos e verifique planicidade, ferrugem e bordas. Na alfândega, laminados planos com 600 mm de largura ou mais entram nas posições SH/NCM 7208 (a quente) e 7209 (a frio); os mais estreitos, na 7211. Confirme o código na [consulta de códigos HS](/hs) e com seu despachante aduaneiro. Sobre a documentação de exportação, veja [documentos para exportar aço](/blog/metals-export-documents).\n\n[[fig:3]]\n\n## Como comprar chapa de aço no portal\n\nNo [catálogo](/catalog?q=chapa+laminada+a+quente) filtre por espessura, grau e forma de fornecimento: bobina ou chapa. Compare o preço entregue, não o preço de depósito: a [calculadora](/tools) soma o frete ferroviário ou rodoviário até sua cidade. O laminado a frio costuma custar mais que o a quente do mesmo grau, e os preços acompanham as cotações de matérias-primas; veja [preços dos metais na LME](/blog/metal-pricing-lme). Para volumes recorrentes, publique uma [cotação](/rfq): os fornecedores enviam preços e o pagamento em custódia (escrow) só é liberado após o aceite do lote.",
+  "faq": [
+    {"q": "Como diferenciar a olho chapa laminada a quente e a frio?", "a": "A chapa a quente tem superfície escura com carepa e bordas levemente arredondadas; a frio é lisa, cinza-clara e com bordas retas. A verificação segura é o certificado e a norma na etiqueta."},
+    {"q": "Qual chapa usar em estruturas metálicas?", "a": "Para pórticos, plataformas e tanques usa-se normalmente chapa a quente A36, S235 ou S355: é mais barata e existe em grandes espessuras. A frio é para precisão, estampagem e superfícies aparentes."},
+    {"q": "Quanto pesa uma chapa de aço?", "a": "Um metro quadrado de aço com 1 mm pesa cerca de 7,85 kg. Multiplique a área em m² pela espessura em mm e por 7,85 para ter o peso teórico em quilos."},
+    {"q": "Vale mais a pena comprar bobina ou chapa cortada?", "a": "A bobina é mais barata por tonelada se você tem linha de corte própria. Sem ela, o custo do corte costuma ser compensado por menos sucata e manuseio mais simples."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Chapa laminada a quente e a frio", "columns": ["", "A quente", "A frio"], "rows": [
+      {"label": "Espessura", "values": ["1,5 a 50+ mm", "0,35–3 (até 5) mm"]},
+      {"label": "Superfície", "values": ["Com carepa", "Lisa, clara"]},
+      {"label": "Tolerância", "values": ["Décimos de mm", "Centésimos de mm"]},
+      {"label": "Norma russa", "values": ["GOST 19903-2015", "GOST 19904-90"]},
+      {"label": "Norma EN", "values": ["EN 10025, EN 10051", "EN 10130, EN 10131"]},
+      {"label": "Uso típico", "values": ["Estruturas, tanques", "Estampagem, revestidos"]}
+    ]},
+    {"type": "bars", "title": "Peso de 1 m² de chapa de aço", "unit": "kg", "note": "Peso teórico, densidade 7,85 g/cm³", "bars": [
+      {"label": "1 mm", "value": 7.85, "display": "7,85"},
+      {"label": "2 mm", "value": 15.7, "display": "15,7"},
+      {"label": "4 mm", "value": 31.4, "display": "31,4"},
+      {"label": "6 mm", "value": 47.1, "display": "47,1"},
+      {"label": "10 mm", "value": 78.5, "display": "78,5"}
+    ]},
+    {"type": "steps", "title": "Inspeção de um lote de chapas", "steps": [
+      {"title": "Certificado", "text": "Corrida, química, ensaios, GOST ou EN"},
+      {"title": "Etiquetas", "text": "A etiqueta confere com o documento"},
+      {"title": "Medidas", "text": "Espessura com micrômetro em vários pontos"},
+      {"title": "Superfície", "text": "Ferrugem, amassados, ondulação, bordas"},
+      {"title": "Peso", "text": "Pesar e comparar com o peso teórico"}
+    ]}
+  ]
+}

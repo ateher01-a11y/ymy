@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 56.8,
+    "classicNausea": 4.36
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "ГОСТ Р ИСО 13442-2017 (циклы 150 м/10 км/ч, 600 м/25 км/ч, 4 км; PR и 1–3 звезды; LI 125=1650, 146=3000, 167=5450 кг) and ГОСТ 8430-2003 (5 типов протектора, 18.00-25/1600R24/29.5-29, маркировка, дата 4 цифры, партия ≤4000 шт., 3 уплотнительных кольца, вертикальное хранение, прил. Г A2/A8/B) confirmed."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

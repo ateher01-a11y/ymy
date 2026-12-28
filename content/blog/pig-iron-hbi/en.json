@@ -1,0 +1,119 @@
+{
+  "title": "How Pig Iron Differs From Hot Briquetted Iron in Specs and Shipping",
+  "metaTitle": "Hot briquetted iron and pig iron compared for steelmakers",
+  "description": "Basic pig iron is cast in pigs to GOST 805-95, HBI is reduced without melting. Grades, phosphorus classes, HS codes, sea transport rules and comparing offers by metallic iron.",
+  "keywords": [
+    "hot briquetted iron",
+    "pig iron HBI export",
+    "basic pig iron GOST 805-95",
+    "HBI HS code 7203",
+    "HBI IMSBC Code DRI (A)"
+  ],
+  "body": "Pig iron and hot briquetted iron (HBI) both feed steel furnaces, yet they are made, specified and shipped differently. Russian basic pig iron is cast in pigs to GOST 805-95. HBI belongs to the direct reduction products which, under the explanatory notes to the customs nomenclature, are obtained from ore without melting it. Each therefore has its own specification, its own HS code and its own rules for carriage by sea.\n\n## Basic pig iron grades under GOST 805-95\n\nGOST 805-95 divides the metal into groups by use and composition: P1 and P2 for steelmaking, PL1 and PL2 for foundries, phosphoric PF1–PF3 and high-quality PVK1–PVK3. Silicon sets the grade: P1 has over 0.5 up to 0.9% Si, P2 up to 0.5%, PL1 over 0.9 up to 1.2% and PL2 over 0.5 up to 0.9%.\n\nWithin a grade the metal is split further into groups by manganese, classes by phosphorus and categories by sulphur. For P1 and P2, class A means phosphorus not above 0.1%, class B not above 0.2% and class V not above 0.3%. Sulphur categories 1 to 5 cap it at values from 0.01 to 0.05%. High-quality PVK holds phosphorus to 0.020–0.050% and sulphur to 0.015–0.025%, depending on class and category.\n\nA full designation in the contract therefore has grade, group, class and category. A bare \"P1\" with no phosphorus class leaves open the figure a steelmaker cares about most.\n\n[[fig:1]]\n\n## Pigs, broken pieces and the quality certificate\n\nThe metal is cast into pigs with no notch or with one or two notches, at most 50 mm thick at the notch. The standard offers maximum pig masses of 18, 30, 45 or 55 kg, so the size is agreed to suit the buyer's charging equipment. Broken pieces of up to 2 kg may make up no more than 2% of the lot under clause 4.7, except in P2, PF3 and PVK3 and in PL1 and PL2 cast in small pigs, where up to 4% is allowed.\n\nCarbon is not set in the main tables. Under clause 4.9.1 foundry grades PL1 and PL2 are made with 4.0–4.5% carbon only at the buyer's request, so that condition goes into the contract. The certificate for a lot shows the grade, group, class and category, chemistry, mass, lot number and a reference to GOST 805-95.\n\n## What hot briquetted iron is in customs terms\n\nIn the EAEU tariff HBI falls under 7203 10 000 0, products obtained by direct reduction of ore. The alta.ru card for the code shows export from the Union free of duty, while the 5% base rate applies to imports into it. The explanatory notes to heading 7203 say these products come from ore in lumps or granules, or from concentrate in briquettes and pellets, reduced directly without melting. They usually hold more than 80% metallic iron by mass, have a spongy structure and are used for steelmaking.\n\nThe notes separate this product, by its rough porous surface, from the spongy product of atomised molten pig iron, which has a rounded surface and goes to 7203 90 000 0. GOST 805-95 does not cover HBI. We advise fixing metallic Fe and the other parameters in the contract specification as numbers.\n\nA typical mistake when comparing offers is to set the tonnage price of briquettes against that of pigs with no adjustment for metallic Fe. A tonne of briquettes with 80% metallic Fe gives the furnace less metal than a tonne with 90%, so the fair basis is the cost per tonne of Fe in the charge.\n\n[[fig:2]]\n\n## Shipping HBI by sea under the IMSBC Code\n\nBriquettes travel in bulk as DRI (A). According to the IIMA guide on HBI quality, the IMSBC Code schedule for this cargo requires briquettes moulded at a temperature above 650 °C with a density above 5,000 kg/m³. Fines and small particles under 6.35 mm may not exceed 5% by weight.\n\nAsk the seller for the fines result together with the shipping documents, since that figure ties the cargo to the DRI (A) schedule. The route and vessel options for dry bulk are covered on the [freight page](/freight).\n\n## Pig iron and briquetted iron in the charge instead of scrap\n\nGOST 805-95 intends basic grades for conversion into steel or for remelting in foundries, and the explanatory notes give steelmaking as the use of heading 7203 products. Alloys for deoxidation are covered in the article on [ferrosilicon grades](/blog/ferroalloys).\n\nOffers are listed in the [pig iron and HBI catalog](/catalog?q=pig+iron). The HS code for export can be checked in the [HS code reference](/hs), and a regular shipment with a GOST 805-95 grade or an HBI specification can go out as a [tender](/rfq).",
+  "faq": [
+    {
+      "q": "How much silicon is in P1 and P2 pig iron?",
+      "a": "Under GOST 805-95 P1 has over 0.5 up to 0.9% silicon and P2 up to 0.5%. Phosphorus and sulphur are set by the class and category in the designation."
+    },
+    {
+      "q": "What is the HS code for HBI?",
+      "a": "HBI belongs to products obtained by direct reduction of iron ore, EAEU code 7203 10 000 0. A customs broker confirms the final code."
+    },
+    {
+      "q": "What does the IMSBC Code require for HBI?",
+      "a": "As quoted by the IIMA, the DRI (A) schedule requires briquettes moulded above 650 °C with density above 5,000 kg/m³ and no more than 5% fines under 6.35 mm."
+    },
+    {
+      "q": "Why compare HBI offers by metallic iron?",
+      "a": "Metallic iron in direct reduced products is usually above 80%, and its share decides how much metal the furnace receives. Compare the cost per tonne of iron, not per tonne of briquettes."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 805-95 Pig iron. Specifications (in Russian)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/4/gost_805-95_chugun_peredelnyy_tekhnicheskie_usloviya_vveden.html"
+    },
+    {
+      "title": "Explanatory notes to the EAEU nomenclature, heading 7203 (in Russian)",
+      "url": "https://www.alta.ru/poyasnenia/P7203/"
+    },
+    {
+      "title": "EAEU code 7203 10 000 0, products of direct reduction of iron ore, duty rates (in Russian)",
+      "url": "https://www.alta.ru/tnved/code/7203100000/"
+    },
+    {
+      "title": "IIMA: Guide to HBI quality assessment",
+      "url": "https://www.metallics.org/wp-content/uploads/2025/08/IIMA_Guide_HBI_Quality_Assessment.pdf"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Basic pig iron and HBI",
+      "columns": [
+        "Parameter",
+        "Pig iron",
+        "HBI"
+      ],
+      "rows": [
+        {
+          "label": "Production",
+          "values": [
+            "Smelting, casting into pigs",
+            "Ore reduction without melting"
+          ]
+        },
+        {
+          "label": "Standard",
+          "values": [
+            "GOST 805-95",
+            "Producer specification"
+          ]
+        },
+        {
+          "label": "What is limited",
+          "values": [
+            "Si, Mn, P, S by grade",
+            "Metallic iron"
+          ]
+        },
+        {
+          "label": "Form",
+          "values": [
+            "Pigs of 18–55 kg max",
+            "Lumps, granules, briquettes"
+          ]
+        },
+        {
+          "label": "Metallic iron",
+          "values": [
+            "Not specified",
+            "Usually above 80%"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "P1 pig iron under GOST 805-95",
+      "items": [
+        {
+          "value": "0.5–0.9%",
+          "label": "Silicon (over 0.5 to 0.9)"
+        },
+        {
+          "value": "≤ 0.1%",
+          "label": "Phosphorus, class A"
+        },
+        {
+          "value": "≤ 0.01%",
+          "label": "Sulphur, category 1"
+        },
+        {
+          "value": "≤ 2%",
+          "label": "Broken pieces in a lot"
+        }
+      ]
+    }
+  ]
+}

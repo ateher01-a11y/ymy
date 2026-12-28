@@ -1,0 +1,137 @@
+{
+  "title": "Transport maritime de vrac sec : navires, affrètement, staries",
+  "description": "Transport maritime de vrac sec pour chargeurs : quel vraquier choisir, affrètement au voyage ou à temps, staries, surestaries, draft survey et documents à prévoir.",
+  "keywords": [
+    "transport maritime de vrac sec",
+    "transport de vrac solide",
+    "fret vraquier",
+    "affrètement au voyage",
+    "staries et surestaries",
+    "draft survey",
+    "Code IMSBC"
+  ],
+  "body": "Le transport maritime de vrac sec consiste à acheminer charbon, céréales, engrais, minerai, ciment, soufre ou granulats en vrac dans les cales d'un vraquier, sans emballage ni conteneur. Pour des lots de plusieurs milliers de tonnes, c'est la solution la moins chère à la tonne, mais aussi la plus négociée : coût et risque dépendent moins d'un tarif que des clauses de l'affrètement — taille du navire, cadences, staries et méthode de pesée. Voici comment cela fonctionne et où acheteurs et exportateurs perdent le plus souvent de l'argent.\n\n## Quelles marchandises voyagent en vrac et ce qu'exige le Code IMSBC\n\nOn distingue les vracs majeurs (minerai de fer, charbon, céréales) et mineurs (engrais, ciment, soufre, ferraille, granulats, sel, sucre brut). Le transport par mer relève du Code maritime international des cargaisons solides en vrac (Code IMSBC), qui définit trois groupes :\n\n- **Groupe A** — peuvent se liquéfier si trop humides (concentrés de minerai, certains charbons) ; certificat d'humidité et de TML (limite d'humidité admissible pour le transport) obligatoire ;\n- **Groupe B** — dangers chimiques (nitrate d'ammonium, soufre, certains engrais) ;\n- **Groupe C** — ni liquéfiables ni dangereux (la plupart des céréales, pierre concassée, nombreux minerais).\n\nLe chargeur remet au capitaine une déclaration de cargaison avant le chargement. Les céréales suivent des règles de stabilité propres et sont souvent fumigées en cale. Pour le détail par produit, voir [charbon thermique et charbon à coke](/blog/coal-thermal-coking) et [logistique de l'export d'engrais](/blog/fertilizer-export-logistics).\n\n## Quelle taille de vraquier choisir\n\nPlus le navire est grand, moins le fret à la tonne est cher, mais plus le tirant d'eau du port et la taille du lot comptent. Classes typiques :\n\n| Classe | Port en lourd, milliers de t (env.) | Usage |\n|---|---|---|\n| Caboteur / fleuve-mer | 3–7 | Baltique, mer Noire et d'Azov, voies intérieures |\n| Handysize | 25–40 | Petits ports, engrais et acier |\n| Supramax / Ultramax | 50–66 | Polyvalent : charbon, céréales, grues de bord |\n| Panamax / Kamsarmax | 65–85 | Charbon et céréales sur longues routes |\n| Capesize | 150–210 | Minerai et charbon, ports profonds seulement |\n\n[[fig:1]]\n\nSupramax et Handysize disposent en général de leurs propres grues à bennes. La quantité est presque toujours fixée avec option, par exemple « 50 000 t à 10 % en plus ou en moins au choix de l'armateur » (MOLOO) : reprenez cette tolérance dans votre contrat de vente.\n\n## Affrètement au voyage, à temps ou contrat de tonnage\n\nPour un lot ponctuel, on affrète un navire au voyage : on paie un fret à la tonne, l'armateur supporte soutes et frais portuaires. Les chargeurs réguliers préfèrent un contrat de tonnage (COA), une série de voyages selon une formule convenue. En affrètement à temps, on loue navire et équipage pour une période et l'affréteur paie soutes et ports ; c'est l'outil des traders et opérateurs.\n\n[[fig:2]]\n\nDans une charte-partie au voyage (formulaire type GENCON 94), vérifiez qui paie la manutention. Les clauses FIO, FIOS et FIOT signifient que chargement, déchargement, arrimage et nivelage sont à la charge de la marchandise, pas de l'armateur. Le lien avec l'Incoterm est expliqué dans [FOB, CFR et CIF](/blog/fob-cif-cfr-difference).\n\n## Staries, surestaries et dispatch\n\nLes staries (laytime) sont le temps pendant lequel le navire peut rester à quai sans surcoût, par exemple « 10 000 t par jour SHINC » (dimanches et fêtes inclus) ou SHEX (exclus). Elles courent en général après la remise de la Notice of Readiness (NOR) et un délai de grâce.\n\n- **Surestaries (demurrage)** — dues pour chaque jour au-delà des staries ; selon le marché et la taille du navire, de quelques milliers à plusieurs dizaines de milliers de dollars par jour.\n- **Dispatch (prime de célérité)** — récompense pour une opération plus rapide, traditionnellement la moitié des surestaries.\n\n> Ne promettez jamais à un armateur ou à un acheteur une cadence que le terminal ne vous a pas garantie par écrit. Files d'attente, pluie (céréales, engrais) ou manque de wagons pèsent sur celui qui a signé cette cadence.\n\n## Pesée de la cargaison et documents\n\nLa quantité à bord est le plus souvent établie par draft survey : on lit les tirants d'eau avant et après chargement, corrigés du ballast, des soutes et de l'eau douce. La précision est d'environ ±0,3–0,5 % ; fixez dans le contrat quel expert et quelle méthode (draft survey ou pont-bascule) font foi.\n\nDocuments habituels : charte-partie et recap, déclaration de cargaison IMSBC, certificats de qualité et d'origine, certificat d'humidité/TML pour le groupe A, certificat phytosanitaire pour les céréales, mate's receipt, connaissement, rapport de draft survey, certificat de poids et constat de propreté des cales. Poids et désignation du connaissement doivent correspondre au crédit documentaire.\n\n[[fig:3]]\n\n## Organiser un transport en vrac sur le portail\n\nComparez taux et routes dans la rubrique [fret maritime](/freight), choisissez un port de chargement au bon tirant d'eau dans [ports](/ports) et, pour un lot aux dates ouvertes, publiez un [appel d'offres transport](/rfq) : armateurs et courtiers proposent navire et fret, une enchère inversée fait baisser le prix. Ce qui détermine le fret lui-même est expliqué dans l'article sur les [taux de fret maritime](/blog/sea-freight-rates). La marchandise — charbon, engrais, granulats — est au [catalogue](/catalog?q=charbon+engrais+vrac).",
+  "faq": [
+    {
+      "q": "À partir de quel volume le vrac est-il moins cher que le conteneur ?",
+      "a": "En général à partir de quelques milliers de tonnes d'une marchandise homogène. Les lots de 3 à 5 milliers de tonnes partent sur caboteurs et navires fleuve-mer ; en dessous, conteneur ou big bag sont souvent plus avantageux."
+    },
+    {
+      "q": "Que sont les surestaries en transport de vrac ?",
+      "a": "C'est le paiement dû à l'armateur pour chaque jour d'immobilisation du navire au-delà des staries prévues dans la charte-partie. Le taux et le mode de calcul y sont fixés à l'avance."
+    },
+    {
+      "q": "Comment mesure-t-on le poids de la cargaison sur un vraquier ?",
+      "a": "Le plus souvent par draft survey : un expert indépendant lit les tirants d'eau avant et après chargement et les convertit en tonnes. La précision est d'environ ±0,3–0,5 %."
+    },
+    {
+      "q": "Que signifie FIOS dans une charte-partie ?",
+      "a": "Free In and Out, Stowed : chargement, déchargement et arrimage sont payés par la marchandise, pas par l'armateur. Que ce soit le vendeur ou l'acheteur dépend de l'Incoterm du contrat de vente."
+    }
+  ],
+  "figures": [
+    {
+      "type": "bars",
+      "title": "Classes de vraquiers par port en lourd",
+      "unit": "milliers de t",
+      "note": "Valeurs approximatives",
+      "bars": [
+        {
+          "label": "Fleuve-mer",
+          "value": 5,
+          "display": "3–7"
+        },
+        {
+          "label": "Handysize",
+          "value": 33,
+          "display": "25–40"
+        },
+        {
+          "label": "Supramax",
+          "value": 58,
+          "display": "50–66"
+        },
+        {
+          "label": "Panamax",
+          "value": 78,
+          "display": "65–85"
+        },
+        {
+          "label": "Capesize",
+          "value": 180,
+          "display": "150–210"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Modes d'affrètement d'un vraquier",
+      "columns": [
+        "",
+        "Au voyage",
+        "À temps",
+        "Contrat de tonnage"
+      ],
+      "rows": [
+        {
+          "label": "Paiement",
+          "values": [
+            "Fret à la tonne",
+            "Taux journalier",
+            "Fret à la tonne"
+          ]
+        },
+        {
+          "label": "Soutes et ports",
+          "values": [
+            "Armateur",
+            "Affréteur",
+            "Armateur"
+          ]
+        },
+        {
+          "label": "Risque d'attente",
+          "values": [
+            "Surestaries",
+            "Affréteur",
+            "Surestaries"
+          ]
+        },
+        {
+          "label": "Pour qui",
+          "values": [
+            "Lot ponctuel",
+            "Trader, opérateur",
+            "Export régulier"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Déroulé d'un voyage en vrac",
+      "steps": [
+        {
+          "title": "Affrètement",
+          "text": "Demande, offre, recap et charte-partie"
+        },
+        {
+          "title": "Notice of Readiness",
+          "text": "Le navire arrive, les staries commencent"
+        },
+        {
+          "title": "Chargement et draft survey",
+          "text": "Tirants d'eau avant et après, poids à bord"
+        },
+        {
+          "title": "Connaissement",
+          "text": "Émission du B/L et des documents"
+        },
+        {
+          "title": "Déchargement et décompte",
+          "text": "Time sheet, surestaries ou dispatch, fret"
+        }
+      ]
+    }
+  ]
+}

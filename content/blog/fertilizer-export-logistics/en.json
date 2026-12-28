@@ -1,0 +1,108 @@
+{
+  "title": "Fertilizer export logistics from the rail wagon to the ship's hold",
+  "metaTitle": "Fertilizer export by rail and sea under GOST and IMSBC rules",
+  "description": "How Russian ammonium nitrate and potash reach the ship: wagons and packing under GOST, IMSBC schedules and groups, temperature control at loading, marking and the shipper's documents.",
+  "keywords": [
+    "fertilizer export",
+    "fertilizer export logistics",
+    "imsbc ammonium nitrate based fertilizer",
+    "potash shipping by rail",
+    "fertilizer cargo marking"
+  ],
+  "body": "Fertilizer export logistics differs from domestic haulage because sea carriage rules sit on top of the product standard. Ammonium nitrate based fertilizers in bulk are loaded under the schedules of the IMSBC Code, and the shipper's marking and documents must match what the vessel will check. Properties and grades of potassium chloride are covered separately in the article on [potash fertilizer](/blog/potash-fertilizer); here the lot is followed from wagon to hold.\n\n## Rail delivery of fertilizers to the export port under GOST\n\nUnder GOST 2-2013, ammonium nitrate may be carried by any mode of transport except air, and bags and flexible bulk containers travel by rail in covered wagons. Grade B is allowed in open gondola wagons in flexible containers, while bulk grades A and B travel in hopper wagons. For export by rail the standard refers to the contract and to international rules. Potassium chloride follows a different standard, GOST 4568-95. In bulk it travels in self-discharging wagons, and its bags are made into unit loads, which in a covered wagon are stacked two rows across and two tiers high.\n\nAt a warehouse near the port, shelf life matters for potash. GOST 4568-95 guarantees 6 months of storage. The period runs from the date of manufacture, so the remainder is checked before loading if the lot waits for a ship. For mixed rail and water carriage GOST 4568-95 requires MK-L, MKO-S or MKR-1.0 S containers and allows the single-use MKR-1.0 M only from April to October inclusive. Carrying the summer packing pattern over to a winter shipment on such a route is a typical exporter's mistake.\n\n## IMSBC group of a fertilizer for sea export\n\nThe IMSBC Code has three schedules for bulk ammonium nitrate based fertilizers: UN 2067, UN 2071 and non-hazardous. As Indian Register of Shipping Technical Circular No. 076/2018 recalls, schedules UN 2067 and UN 2071 belong to Group B, cargoes with a chemical hazard that could give rise to a dangerous situation on a ship. The non-hazardous product is in Group C. Such cargo neither liquefies nor has a chemical hazard.\n\nThe circular was issued after an INTERCARGO report on an incident with a cargo declared as non-hazardous. Where there is doubt it advises a precautionary approach, loading under Group B conditions until the shipper confirms otherwise. We recommend settling the schedule early, before the vessel is nominated. An exporter that declares Group C without the manufacturer's documents risks the ship demanding Group B carriage, which pushes the loading schedule back.\n\n[[fig:1]]\n\n## Port loading and cargo temperature control\n\nUnder GOST 2-2013 the temperature of ammonium nitrate before bagging must not exceed 50 °C. Packed product goes by water in closed-deck vessels, or on deck if the stack is stowed, secured and fully covered. For bulk potash GOST 4568-95 describes only river transport, without transshipment en route and in holds with closed hatches, and the sea leg follows the IMSBC rules discussed in the article on [bulk cargo shipping](/blog/bulk-cargo-shipping). Circular No. 076/2018 recommends checking whether cargo temperature is measured and recorded regularly. It also points to the hold's electrical equipment. Lights and other devices there must be intrinsically safe and match the list in the ship's Document of Compliance.\n\nHeating of the cargo calls for a separate written plan. When ammonium nitrate based cargo heats strongly, a CO2 fire-extinguishing system does not work, as the same circular notes with reference to the IMSBC emergency procedures. Large volumes of water and maximum ventilation are needed, hot work is restricted and bunkering is not allowed under IMSBC requirements. That is why the terminal and the ship agree in writing, in advance, on the loading sequence and on what to do if the cargo heats up.\n\n[[fig:2]]\n\n## Marking and documents for a fertilizer export lot\n\nTransport marking of ammonium nitrate under GOST 2-2013 follows GOST 14192 with the handling marks Keep away from sunlight and Keep dry. It includes hazard class 5.1, classification code 5113 and UN number 1942, and on the railway emergency card No. 509 applies. The standard requires a GOST 19433 hazard label on every package. It also notes that international dangerous goods rules provide for the inscription OVER PACK on overpacks, which shows that all packages inside are marked.\n\nFor bulk cargo, Circular No. 076/2018 suggests the crew check whether the description in the shipper's or manufacturer's papers matches the IMSBC schedule and, if necessary, ask for cargo test results. The export contract therefore states the product standard and grade, the IMSBC schedule with its group and the party that hands test results to the vessel. The commercial set (contract, invoice, packing list, bill of lading, origin document) is the same as for any cross-border deal. Offers from producers and traders are in the [portal catalog](/catalog?q=fertilizers), and payment is made by bank transfer under the contract with the supplier, with a letter of credit or deferred payment agreed with that supplier.",
+  "faq": [
+    {
+      "q": "Which IMSBC group applies to ammonium nitrate based fertilizers?",
+      "a": "Schedules UN 2067 and UN 2071 belong to Group B, cargoes with a chemical hazard. The non-hazardous ammonium nitrate based fertilizer is in Group C; where in doubt, IRClass Circular No. 076/2018 advises loading under Group B conditions."
+    },
+    {
+      "q": "What marking does a bagged export lot of ammonium nitrate need?",
+      "a": "Under GOST 2-2013 every package carries a hazard label with class 5.1, classification code 5113 and UN number 1942. Overpacks are marked OVER PACK under international dangerous goods rules."
+    },
+    {
+      "q": "Can potash be shipped in MKR-1.0 M bags in winter?",
+      "a": "Not by combined rail and water transport: GOST 4568-95 allows the single-use MKR-1.0 M container only from April to October inclusive, and in winter MK-L, MKO-S or MKR-1.0 S are used."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 2-2013 Ammonium nitrate. Specifications, with amendments No. 1 and 2 (in Russian)",
+      "url": "https://meganorm.ru/Data/560/56059.pdf"
+    },
+    {
+      "title": "GOST 4568-95 Potassium chloride. Specifications (in Russian)",
+      "url": "https://meganorm.ru/Data2/1/4294823/4294823808.htm"
+    },
+    {
+      "title": "Indian Register of Shipping, Technical Circular No. 076/2018: Carriage of Ammonium Nitrate Based Fertilizer",
+      "url": "https://www.irclass.org/media/3858/technical-circular-no76.pdf"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "IMSBC schedules for ammonium nitrate based fertilizers",
+      "columns": [
+        "Schedule",
+        "Group",
+        "What it means"
+      ],
+      "rows": [
+        {
+          "label": "UN 2067",
+          "values": [
+            "B",
+            "Chemical hazard on board"
+          ]
+        },
+        {
+          "label": "UN 2071",
+          "values": [
+            "B",
+            "Chemical hazard on board"
+          ]
+        },
+        {
+          "label": "Non-hazardous",
+          "values": [
+            "C",
+            "Does not liquefy, no chemical hazard"
+          ]
+        },
+        {
+          "label": "When in doubt",
+          "values": [
+            "B",
+            "Until the shipper confirms otherwise"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "An export fertilizer lot from wagon to hold",
+      "steps": [
+        {
+          "title": "Wagon",
+          "text": "Wagon type and packing under the product GOST"
+        },
+        {
+          "title": "Port warehouse",
+          "text": "Shelf life and packing checked"
+        },
+        {
+          "title": "IMSBC schedule",
+          "text": "Group B or C before vessel nomination"
+        },
+        {
+          "title": "Loading",
+          "text": "Temperature records, closed holds"
+        },
+        {
+          "title": "Documents",
+          "text": "Marking, cargo description, test results"
+        }
+      ]
+    }
+  ]
+}

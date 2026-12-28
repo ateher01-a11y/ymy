@@ -1,0 +1,130 @@
+{
+  "title": "Esportazione di virgin nafta: specifiche, prezzo e spedizione",
+  "description": "Esportazione di virgin nafta (benzina di prima distillazione): limiti open spec, formule di prezzo Platts e Argus, FOB e CFR, porti, dimensioni del carico e documenti.",
+  "keywords": [
+    "esportazione di virgin nafta",
+    "virgin nafta",
+    "benzina di prima distillazione",
+    "nafta petrolchimica",
+    "prezzo nafta FOB",
+    "nafta open spec",
+    "fornitore di nafta"
+  ],
+  "body": "La virgin nafta, detta anche benzina di prima distillazione (straight-run), è la frazione leggera della distillazione atmosferica del greggio e del condensato di gas. Quasi tutte le raffinerie russe la producono e il mercato interno non ne assorbe l’intero volume, perciò l’esportazione di virgin nafta è un’attività stabile per raffinatori e trader. I principali acquirenti sono gli steam cracker e gli impianti di reforming in Asia, Turchia e Medio Oriente. Questa guida spiega in cosa la nafta differisce dalla benzina commerciale, cosa verifica l’acquirente, come si forma il prezzo all’esportazione e come si spedisce un carico.\n\n## Cos’è la nafta e in cosa differisce dalla benzina\n\nLa benzina di prima distillazione bolle all’incirca tra 30–35 °C e 160–180 °C ed è composta soprattutto da paraffine e nafteni, con una piccola quota di aromatici. Il numero di ottano è basso, in genere 50–70 RON, quindi non si usa come carburante: la nafta è una materia prima. Gli impieghi principali sono:\n\n- **steam cracking**: produzione di etilene e propilene, dove conta un alto tenore di paraffine;\n- **reforming catalitico**: reformato ad alto ottano e aromatici (benzene, toluene, xileni), serve nafta pesante con alto contenuto di nafteni più aromatici (N+A);\n- **blending e solventi**: dopo isomerizzazione o idrotrattamento.\n\nNei documenti russi il prodotto compare come benzina di prima distillazione, nafta o benzina di gas stabile (BGS, se ottenuta da condensato). Non esiste una norma GOST unica: ogni raffineria vende secondo una propria specifica tecnica, per cui all’esportazione la qualità si fissa nel contratto. Per il carburante per auto leggete la nostra guida alla [benzina AI-92 e AI-95 all’ingrosso](/blog/gasoline-ai-92-95-wholesale).\n\n[[fig:1]]\n\n## Parametri di qualità nel contratto di esportazione\n\nIl commercio internazionale si basa sulla cosiddetta open spec, una specifica standard di nafta da cracking a cui fanno riferimento le quotazioni Platts e Argus. Limiti tipici:\n\n| Parametro | Requisito tipico | Metodo |\n|---|---|---|\n| Densità a 15 °C | 0,65–0,74 kg/l | ASTM D4052 |\n| Paraffine | min. 65 % vol. | PIONA, ASTM D5134 |\n| Olefine | max. 1 % vol. | PIONA |\n| Zolfo | di solito max. 0,05 % (500 ppm) | ASTM D5453 |\n| Distillazione | punto finale max. 180–204 °C | ASTM D86 |\n| Cloruri organici, metalli | solo tracce | ASTM D4929 e altri |\n\nPer un acquirente petrolchimico sono critici cloruri, mercurio, arsenico, piombo e ossigenati (metanolo, MTBE): anche in tracce avvelenano i catalizzatori e il carico può essere rifiutato o rivenduto con un forte sconto. Il contratto elenca quindi tutti i parametri, i metodi ASTM o ISO e il laboratorio il cui risultato è definitivo.\n\n[[fig:2]]\n\n> Non miscelate in un unico carico nafta di raffinerie diverse senza analisi: il tenore di paraffine si diluisce e i cloruri o gli ossigenati di una sola ferrocisterna possono rovinare l’intera petroliera.\n\n## Esportazione di nafta: rese, porti e dimensione del carico\n\nLa benzina di prima distillazione russa viaggia soprattutto via mare. I carichi si accumulano nei terminal del Baltico (Ust-Luga, San Pietroburgo) e del Mar Nero (Tuapse, Taman), che ricevono il prodotto in ferrocisterne. Essendo leggera, una ferrocisterna contiene solo circa 50–55 t, quindi una petroliera MR (circa 30.000–35.000 t di nafta) richiede diversi treni completi. Le petroliere LR1 caricano circa 55.000–60.000 t.\n\nI venditori russi vendono per lo più **FOB** porto di carico, con nolo e assicurazione a carico dell’acquirente. Se è il venditore a noleggiare la nave, si usa **CFR** o **CIF**. La quantità si concorda con una tolleranza, di solito ±5–10 % a opzione di chi noleggia la nave.\n\n## Come si forma il prezzo all’esportazione\n\nLa nafta si prezza quasi sempre a formula: media della quotazione Platts o Argus nel periodo di prezzo, più o meno un differenziale. I riferimenti sono Naphtha CIF NWE (Nord-Ovest Europa), FOB Med (Mediterraneo) e CFR Japan (MOPJ) per l’Asia. Il periodo può essere il mese della polizza di carico o alcuni giorni attorno alla sua data. Il differenziale riflette qualità (paraffine, densità), nolo fino alla base della quotazione, dimensione del carico e condizioni di pagamento. Approfondite in [Platts e Argus per i prodotti petroliferi](/blog/platts-argus-price-benchmarks).\n\nDazi all’esportazione e restrizioni temporanee russe cambiano nel tempo. La virgin nafta rientra nella sottovoce SA 2710 12 (oli leggeri); il codice esatto dipende dall’uso finale, quindi verificatelo insieme alle regole vigenti con il vostro spedizioniere doganale.\n\n## Documenti e verifiche\n\nPer ogni carico all’esportazione servono:\n\n1. Contratto con specifica, tolleranza sulla quantità, stallie e controstallie.\n2. Certificato di qualità della raffineria e lettere di vettura ferroviaria fino al terminal.\n3. Dichiarazione di esportazione e certificato di origine.\n4. Certificati di quantità e qualità di un ispettore indipendente e polizza di carico.\n5. Scheda di dati di sicurezza (SDS): la nafta è merce pericolosa di classe 3 con punto di infiammabilità inferiore a −20 °C.\n\nPrima dell’accordo verificate controparte, banca e ammissibilità della consegna nel Paese di destinazione. L’elenco completo è nell’articolo sui [documenti per l’esportazione di prodotti petroliferi](/blog/oil-products-export-documents).\n\n[[fig:3]]\n\n## Come vendere o comprare nafta sul portale\n\nIl [catalogo della virgin nafta](/catalog?q=virgin+nafta) raccoglie offerte di raffinerie e trader con resa e specifica. L’acquirente può pubblicare una [gara](/rfq) per un carico con i parametri richiesti e i venditori quotano un differenziale sulla quotazione di riferimento. Il pagamento avviene tramite operazione con deposito a garanzia (escrow) o lettera di credito: il venditore incassa solo dopo la conferma di carico e qualità.",
+  "faq": [
+    {
+      "q": "Che differenza c’è tra nafta e benzina?",
+      "a": "La nafta è una frazione di prima distillazione con numero di ottano di circa 50–70 e serve come materia prima per cracking e reforming. La benzina commerciale è un carburante miscelato con additivi conforme a una norma sui carburanti."
+    },
+    {
+      "q": "Quanto è grande un carico di nafta all’esportazione?",
+      "a": "Via mare si spediscono di solito carichi MR di circa 30.000–35.000 t o LR1 di circa 55.000–60.000 t. Volumi minori viaggiano in ferrocisterne da circa 50–55 t ciascuna."
+    },
+    {
+      "q": "Quale quotazione si usa per il prezzo della nafta?",
+      "a": "Per lo più Platts o Argus Naphtha CIF NWE, FOB Med o CFR Japan (MOPJ), mediate su un periodo di prezzo, più o meno un differenziale."
+    },
+    {
+      "q": "Cosa significa nafta open spec?",
+      "a": "È la specifica standard da cracking: almeno 65 % di paraffine, densità 0,65–0,74 kg/l, olefine fino all’1 %, zolfo basso e assenza di ossigenati."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Tipi di nafta e loro impieghi",
+      "columns": [
+        "",
+        "Leggera",
+        "Pesante",
+        "Full range"
+      ],
+      "rows": [
+        {
+          "label": "Intervallo di ebollizione",
+          "values": [
+            "PIE–90 °C",
+            "90–180 °C",
+            "PIE–180 °C"
+          ]
+        },
+        {
+          "label": "Idrocarburi",
+          "values": [
+            "C5–C6",
+            "C7–C10",
+            "C5–C10"
+          ]
+        },
+        {
+          "label": "Impiego",
+          "values": [
+            "Cracking, isomerizzazione",
+            "Reforming, aromatici",
+            "Cracking, export"
+          ]
+        },
+        {
+          "label": "Parametro chiave",
+          "values": [
+            "Paraffine",
+            "Nafteni + aromatici",
+            "Paraffine, densità"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Nafta open spec tipica",
+      "items": [
+        {
+          "value": "0,65–0,74",
+          "label": "Densità a 15 °C, kg/l"
+        },
+        {
+          "value": "≥ 65 %",
+          "label": "Paraffine, vol."
+        },
+        {
+          "value": "≤ 1 %",
+          "label": "Olefine, vol."
+        },
+        {
+          "value": "≤ 500 ppm",
+          "label": "Zolfo"
+        },
+        {
+          "value": "30–180 °C",
+          "label": "Intervallo di ebollizione"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Come si spedisce un carico di nafta",
+      "steps": [
+        {
+          "title": "Contratto",
+          "text": "Specifica, FOB o CFR, formula di prezzo"
+        },
+        {
+          "title": "Carico ferroviario",
+          "text": "Ferrocisterne da 50–55 t verso il terminal"
+        },
+        {
+          "title": "Terminal",
+          "text": "Accumulo del carico e analisi del serbatoio"
+        },
+        {
+          "title": "Ispezione",
+          "text": "Campioni, quantità e qualità, polizza"
+        },
+        {
+          "title": "Pagamento",
+          "text": "Lettera di credito o deposito a garanzia"
+        }
+      ]
+    }
+  ]
+}

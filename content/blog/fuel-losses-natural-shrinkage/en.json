@@ -1,0 +1,126 @@
+{
+  "title": "Natural Loss of Petroleum Products: Norms, Calculation, Write-Off",
+  "description": "Natural loss of petroleum products explained: where storage and transit losses come from, how loss norms work, how to write them off and tell them from short delivery.",
+  "keywords": [
+    "natural loss of petroleum products",
+    "petroleum product loss allowance",
+    "fuel evaporation losses",
+    "in-transit loss tolerance",
+    "fuel shrinkage in storage",
+    "short delivery of fuel"
+  ],
+  "body": "Natural loss of petroleum products is the unavoidable reduction in fuel mass during storage, loading, discharge and transport, caused by the physical properties of the product rather than by error or theft. For a buyer receiving gasoline or diesel in lots of tens of tonnes, fractions of a percent turn into real money, and for the accounts team they raise the question of what can be expensed. This guide explains where the loss comes from, how loss norms work and how to tell natural loss from short delivery.\n\n## What natural loss is and what it is not\n\nNatural loss means a reduction in product mass while its quality stays the same: evaporation of light fractions, product clinging to the walls of tanks and tank cars, losses during tank cleaning and through seals within technical tolerances. It should be kept apart from three other things:\n\n- **thermal volume change** — litres expand when warm and contract when cold, but the mass does not change; this is a conversion, not a loss (see our guide on [converting litres to tonnes](/blog/fuel-density-temperature-volume));\n- **measurement uncertainty** — the gap between shipper and receiver figures within the accuracy of the measuring method;\n- **shortage** — losses beyond the norms and the measurement uncertainty: spills, leaks, short loading, theft.\n\n## Where petroleum product losses come from\n\nThe main source is evaporation. The lighter the product and the higher its vapour pressure, the more it loses: gasoline and naphtha evaporate far more than diesel, while fuel oil loses almost nothing this way. A fixed-roof tank \"breathes\": during the day warm vapour is pushed out, and every filling displaces the vapour-air mixture through the breather valve. Internal floating roofs, external floating roofs and vapour recovery cut these losses several times over.\n\nThe second source is handling. Every loading, discharge and transfer adds to the loss: product stays on walls, in pipelines and hoses, and part of it evaporates during open (top) loading. So the loss along a refinery – rail tank car – depot – road tanker chain builds up stage by stage.\n\n[[fig:1]]\n\n## Loss norms: who sets them\n\nIn Russia, norms of natural loss of petroleum products were set by separate orders: Ministry of Energy order No. 364 of 13 August 2009 for storage, Ministry of Energy order No. 349 of 11 August 2011 for receipt and dispatch, and joint order No. 527/236 of 1 November 2010 of the Ministries of Energy and Transport for carriage by rail and water. They are set in kilograms per tonne of product and depend on:\n\n1. **product group** by volatility — gasolines, kerosenes, diesel, oils and fuel oils;\n2. **climate zone** of the facility;\n3. **season** — the autumn-winter period (1 October – 31 March) and the spring-summer period (1 April – 30 September);\n4. **tank type** — above-ground or buried, with or without a floating roof;\n5. **transport mode and operation** — rail, road, water, pipeline, loading or discharge.\n\nA norm is a ceiling, not an automatic write-off: if actual losses are lower, only the actual figure is written off. International trade has no single statutory norm. Evaporative losses are estimated with API MPMS methods (Chapter 19), and the in-transit loss tolerance is set in the contract — for seaborne cargoes typically somewhere around 0.2–0.5%.\n\n## How to calculate and write off the loss\n\nThe calculation is done for each lot and each operation: the product mass is multiplied by the norm for its group, season and operation, and the result is compared with the actual shortage in the receiving reports. Under Russian tax law (Tax Code Art. 254) loss within the norms counts as a material expense. Losses above the norms are claimed from those responsible, and if nobody is found liable they can be written off only with supporting documents. Check the accounting and tax treatment with your accountant or tax adviser.\n\n[[fig:2]]\n\n## Natural loss, measurement error and shortage in the supply contract\n\nMost disputes at receipt are caused not by evaporation but by the parties measuring differently. If the shipper weighed the tank car on a scale and the receiver dipped the tank and converted by density, a gap of 0.3–0.5% may be nothing more than method uncertainty. Under GOST R 8.595-2004, the Russian standard for measuring petroleum mass, the indirect static method is accurate to about ±0.5% for lots of 120 tonnes and more, and less accurate for smaller lots.\n\n> Write the method of determining mass, the treatment of in-transit loss and the acceptable discrepancy into the contract. Without them, any shortfall at receipt becomes an argument about whose loss it is.\n\nFor large lots it pays to appoint an independent surveyor: the survey report records quantity and quality at loading and discharge, so the parties argue about figures, not methods.\n\n[[fig:3]]\n\n## How to cut losses and buy petroleum products on the portal\n\nLosses can be reduced: keep light products in floating-roof tanks, use closed bottom loading, cut the number of transfers and the summer storage time, and maintain breather valves — more in our guide to [petroleum storage tank rules](/blog/fuel-storage-tanks-rules). The simplest lever is fewer links between the refinery and your site.\n\nOn the portal you can find suppliers in the [petroleum products catalog](/catalog?q=petroleum+products), compare the delivered price to your city and, for regular volumes, post a [tender](/rfq) with receipt terms: measuring method, discrepancy tolerance and surveyor. With an escrow deal the seller is paid only after the lot has been accepted.",
+  "faq": [
+    {
+      "q": "What counts as natural loss of petroleum products?",
+      "a": "Mass lost through evaporation, product clinging to tank walls and unavoidable losses during loading, discharge and transfer, with quality unchanged. Thermal volume change and measurement uncertainty are not natural loss."
+    },
+    {
+      "q": "Where are the loss norms for petroleum products set?",
+      "a": "In Russia they were set by Ministry of Energy order No. 364 of 2009 for storage, order No. 349 of 2011 for receipt and dispatch, and joint order No. 527/236 of 2010 for rail and water transport. Values in kg per tonne depend on product group, climate zone, season and tank type; elsewhere tolerances are usually agreed in the contract."
+    },
+    {
+      "q": "Can losses above the norm be expensed?",
+      "a": "Losses above the norm are claimed from the responsible party; if none is found, they can be written off only with supporting documents. Check the exact treatment with your accountant or tax adviser."
+    },
+    {
+      "q": "How do I avoid disputes over short delivery of fuel?",
+      "a": "Agree in the contract on the method of measuring mass, the acceptable discrepancy and the treatment of in-transit loss. For large lots, appoint an independent surveyor at loading and discharge."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Volatility and losses by product group",
+      "columns": [
+        "Product",
+        "Volatility",
+        "Where most is lost"
+      ],
+      "rows": [
+        {
+          "label": "Gasoline, naphtha",
+          "values": [
+            "High",
+            "Summer storage, open loading"
+          ]
+        },
+        {
+          "label": "Jet kerosene",
+          "values": [
+            "Medium",
+            "Long storage, transfers"
+          ]
+        },
+        {
+          "label": "Diesel fuel",
+          "values": [
+            "Low",
+            "Loading, discharge, clingage"
+          ]
+        },
+        {
+          "label": "Fuel oil, lubes",
+          "values": [
+            "Minimal",
+            "Residue in tank cars and pipes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to write off natural loss",
+      "steps": [
+        {
+          "title": "Record the mass",
+          "text": "Receipt and dispatch reports, one method"
+        },
+        {
+          "title": "Find the norm",
+          "text": "Product group, season, zone, operation"
+        },
+        {
+          "title": "Calculate the limit",
+          "text": "Lot mass × norm in kg/t"
+        },
+        {
+          "title": "Compare with actual",
+          "text": "Write off actual loss, capped at the norm"
+        },
+        {
+          "title": "Handle the excess",
+          "text": "Claim, liable party, documents"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Key figures for loss accounting",
+      "items": [
+        {
+          "value": "1 Oct–31 Mar",
+          "label": "Autumn-winter norm period"
+        },
+        {
+          "value": "1 Apr–30 Sep",
+          "label": "Spring-summer norm period"
+        },
+        {
+          "value": "kg/t",
+          "label": "Unit of loss norms"
+        },
+        {
+          "value": "±0.5%",
+          "label": "Indirect method accuracy, 120 t+"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gossnab USSR Resolution No. 40 of 26.03.1986, note on the parts replaced by orders No. 364, No. 527/236 and No. 349 (in Russian)",
+      "url": "https://files.stroyinf.ru/Data2/1/4293830/4293830205.htm"
+    }
+  ]
+}

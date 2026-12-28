@@ -1,0 +1,34 @@
+{
+  "title": "ADR tehlikeli madde taşımacılığı: benzin ve motorin kuralları",
+  "description": "Akaryakıt için ADR tehlikeli madde taşımacılığı: UN numaraları, tanker işaretleme, SRC5 belgesi, araç uygunluk belgesi, taşıma evrakı ve gönderenin yükümlülükleri.",
+  "keywords": ["ADR tehlikeli madde taşımacılığı", "akaryakıt taşımacılığı ADR", "ADR tanker şartları", "SRC5 belgesi", "UN 1202 motorin sınıf 3", "turuncu plaka ADR"],
+  "body": "ADR tehlikeli madde taşımacılığı kuralları toptan akaryakıt teslimatlarının neredeyse tamamını kapsar: benzin, motorin, gazyağı ve birçok solvent sınıf 3, yani alevlenir sıvılardır. Kurallara uyum yalnızca taşıyıcının işi değildir: gönderen ve aracı kiralayan alıcı da tanker uygun değilse veya evrak hatalıysa ceza ve beklemeyle karşılaşabilir. Akaryakıt alıcısı ve göndericisinin bilmesi gerekenleri özetledik.\n\n## ADR nedir ve nerede uygulanır\n\nADR, Tehlikeli Malların Karayoluyla Uluslararası Taşınmasına İlişkin Avrupa Anlaşmasıdır (Rusçası ДОПОГ). Türkiye'de Tehlikeli Malların Karayoluyla Taşınması Hakkında Yönetmelik ile yurt içi taşımalara da uygulanır; 1994'ten beri taraf olan Rusya da ADR'yi ülke içinde uygular. Diğer taşıma türlerinde aynı sınıflandırmayla benzer kurallar vardır:\n\n- **demiryolu** — Avrupa'da RID, BDT'de SMGS Ek 2 (bkz. [demiryolu tanker vagonu dolumu](/blog/rail-tank-car-loading));\n- **deniz** — IMDG Kod;\n- **hava** — ICAO Teknik Talimatları / IATA kuralları.\n\nHer sistemde yük UN numarası, sınıf ve ambalaj grubu ile tanımlanır; bunlar sözleşmede ve taşıma evrakında yer almalıdır.\n\n## Petrol ürünleri nasıl sınıflandırılır\n\nHafif petrol ürünleri neredeyse her zaman sınıf 3'tür. Ambalaj grubu (AG) parlama ve kaynama noktasına bağlıdır: ne kadar düşükse kurallar o kadar sıkıdır.\n\n[[fig:1]]\n\nYüksek parlama noktalı ağır fuel oil ve kalıntılar çoğu zaman sınıf 3 dışında kalır; UN 3082 (sınıf 9, çevre için tehlikeli madde) ya da sıcak taşınıyorsa UN 3256 olarak sınıflandırılabilir. Kesin kaydı üreticinin güvenlik bilgi formundan (SDS) alın, asla \"benzetmeyle\" belirlemeyin.\n\n## Sürücü, araç ve işaretleme\n\nTanker sürücüsü ADR temel eğitimini ve tank uzmanlık eğitimini tamamlar; ADR sürücü belgesi 5 yıl geçerlidir (Türkiye'de ayrıca SRC5 belgesi aranır). Tanker araç için **ADR uygunluk belgesi** gerekir ve muayeneden sonra her yıl yenilenir. Benzin için FL tipi araç gerekir; motorinde izin verilen araç tipi belgede yazar — yükle karşılaştırın.\n\nTanker işaretlemesi:\n\n- önde ve arkada 40×30 cm turuncu plakalar; tankta üstte tehlike tanımlama numarası (Kemler kodu), altta UN numarası;\n- iki yanda ve arkada sınıf 3 büyük etiketleri (alevli kırmızı eşkenar dörtgen);\n- ürün öyle sınıflandırılmışsa çevre için tehlikeli madde işareti.\n\nAraçta: yangın söndürücüler (7,5 tonun üzerinde toplam en az 12 kg), takoz, iki uyarı işareti, yelekler, el feneri, KKD ve sızıntı kiti bulunmalıdır.\n\n[[fig:2]]\n\n## Her sefer için evrak\n\nMürettebatta şunlar bulunmalı:\n\n1. **Taşıma evrakı** ve ADR bilgileri: UN numarası, uygun sevkiyat adı, etiket numarası, ambalaj grubu, tünel kısıtlama kodu ve miktar.\n2. **Yazılı talimatlar** — mürettebatın anladığı dilde.\n3. **Sürücünün ADR belgesi** ve **aracın uygunluk belgesi**.\n4. Her mürettebat için fotoğraflı kimlik.\n\nADR 1.8.3'e göre tehlikeli madde gönderen, dolduran veya taşıyan şirketler bir tehlikeli madde güvenlik danışmanı (TMGD) atar; kadrolu ya da dışarıdan olabilir.\n\n> Bidon ve varillerdeki küçük miktarlar kısmen muaftır: taşıma birimi başına motorinde yaklaşık 1.000 litre, benzinde 333 litre sınırı vardır (ADR 1.1.3.6). Yine de yangın söndürücü ve taşıma evrakındaki bilgiler zorunludur; tankerler hiçbir zaman muaf değildir.\n\n## Dolum ve boşaltma: gönderenin sorumluluğu\n\nDolum ve boşaltma en riskli işlemlerdir. Dolduran (terminal ya da depo) dolumdan önce araç ve sürücü belgelerini kontrol eder, belgesi süresi dolmuş veya işaretlemesi eksik tankeri reddeder. Sahadaki adımlar:\n\n[[fig:3]]\n\nBenzin genellikle alttan, buhar geri kazanımıyla doldurulur; statik elektriği önlemek için başta dolum hızı düşük tutulur. Teslimat ve hacim kabulü için [tankerle akaryakıt teslimatı](/blog/fuel-truck-delivery-wholesale) yazımıza bakın.\n\n## Portal üzerinden taşıma nasıl planlanır\n\n[Petrol ürünleri kataloğunda](/catalog?q=toptan+motorin+teslimat) tedarikçileri bulun ve ADR onaylı tankerle teslim edilen teklifleri seçin: her ilanda teslim bazı ve taşıma türü yazar. Düzenli seferler için UN numarası, hacim ve araç şartlarını belirterek [teslimatlı ihale](/rfq) açın — taşıyıcılar ADR maliyetini baştan fiyata katar. İlk teslimattan önce sürücü ve araç belgelerinin kopyalarını isteyin.",
+  "faq": [
+    {"q": "Tankerle motorin taşımak ADR gerektirir mi?", "a": "Evet. Motorin sınıf 3 tehlikeli maddedir (UN 1202) ve tankerlere ADR'nin tamamı uygulanır. Yalnızca ambalajlı küçük miktarlar, araç başına yaklaşık 1.000 litreye kadar, kısmen muaftır."},
+    {"q": "ADR sürücü belgesi kaç yıl geçerli?", "a": "Beş yıl. Yenilemek için sürücü süre dolmadan tazeleme eğitimine katılır ve sınavı geçer."},
+    {"q": "Turuncu plakadaki 33 ve 1203 ne anlama gelir?", "a": "Üstteki sayı tehlike tanımlama numarasıdır (33 = kolay alevlenir sıvı), alttaki UN numarasıdır (1203 = benzin). Motorinde genellikle 30 ve 1202 yazar."},
+    {"q": "ADR ihlalinden kim sorumlu, taşıyıcı mı gönderen mi?", "a": "Tüm tarafların yükümlülüğü vardır: gönderen sınıflandırır ve evrakı düzenler, dolduran aracı kontrol eder, taşıyıcı mürettebat ve ekipmandan sorumludur. Paylaşımı sözleşmede belirleyin."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Akaryakıtın ADR sınıflandırması", "columns": ["", "Benzin", "Motorin", "Gazyağı"], "rows": [
+      {"label": "UN numarası", "values": ["UN 1203", "UN 1202", "UN 1223"]},
+      {"label": "Sınıf", "values": ["3", "3", "3"]},
+      {"label": "Ambalaj grubu", "values": ["II", "III", "III"]},
+      {"label": "Kemler kodu", "values": ["33", "30", "30"]},
+      {"label": "1.1.3.6 sınırı", "values": ["333 L", "1.000 L", "1.000 L"]}
+    ]},
+    {"type": "facts", "title": "Tanker için temel ADR şartları", "items": [
+      {"value": "5 yıl", "label": "Sürücü belgesi"},
+      {"value": "1 yıl", "label": "Araç uygunluk belgesi"},
+      {"value": "40×30 cm", "label": "Turuncu plaka"},
+      {"value": "≥12 kg", "label": "Söndürücü, > 7,5 t"}
+    ]},
+    {"type": "steps", "title": "Depoda tehlikeli madde tankeri dolumu", "steps": [
+      {"title": "Belge kontrolü", "text": "Sürücü ve araç belgeleri geçerli mi"},
+      {"title": "İşaretleme", "text": "Plakalar ve etiketler yüke uygun"},
+      {"title": "Topraklama", "text": "Kapaklar açılmadan önce bağlayın"},
+      {"title": "Dolum ve mühür", "text": "Seviyeyi izleyin, gözleri mühürleyin"},
+      {"title": "Evrak", "text": "ADR bilgili taşıma evrakı ve talimatlar"}
+    ]}
+  ]
+}

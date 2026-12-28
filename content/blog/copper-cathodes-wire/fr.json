@@ -1,0 +1,36 @@
+{
+  "title": "Cathodes de cuivre et fil machine : nuances, prix LME et contrôle",
+  "description": "Cathodes de cuivre et fil machine en cuivre en gros : Grade A et Cu-ETP, prix LME plus prime, emballage, codes SH et comment éviter les cargaisons frauduleuses.",
+  "keywords": ["cathodes de cuivre", "fil machine cuivre", "cathode cuivre grade A", "fil machine cuivre 8 mm", "prix cuivre LME prime", "cuivre en gros"],
+  "body": "Les cathodes de cuivre et le fil machine en cuivre sont les deux produits de base du négoce de cuivre raffiné : les cathodes sortent de l'électrolyse et sont refondues, le fil machine est coulé et laminé à partir d'elles pour alimenter les tréfileries et câbleries. Tous deux se négocient sur la base du LME plus une prime : l'acheteur doit donc maîtriser la nuance, mais aussi la formule de prix, l'emballage et le contrôle de la marchandise. Voici leurs différences, les documents à exiger et les pièges les plus fréquents.\n\n## Cathodes de cuivre : nuances et normes\n\nUne cathode est une plaque de cuivre raffiné d'environ 1 m² et de 50 à 150 kg en général, obtenue par électrolyse. La référence internationale est le **Grade A** selon EN 1978 (Cu-CATH-1) et ASTM B115, avec environ 99,99 % de cuivre ; les cathodes Grade A de marques enregistrées sont livrables dans les entrepôts du LME. En Russie et dans la CEI s'appliquent GOST 859-2014 et GOST 546-2001 : **M00k** (au moins 99,99 % Cu), ainsi que M0k et M1k, plus chargées en impuretés.\n\nLes cathodes sont expédiées en paquets de 2 à 3 t cerclés d'acier, sans palette. Un lot LME fait 25 t, soit à peu près un conteneur de 20 pieds.\n\n## Fil machine en cuivre : Cu-ETP et Cu-OF\n\nLe fil machine est un rond, le plus souvent de 8 mm (aussi de 12,5 à 20 mm), enroulé en couronnes de 3 à 5 t. Il est produit selon EN 1977 et ASTM B49, et en Russie selon GOST R 53803-2010. Deux procédés dominent :\n\n- **coulée et laminage en continu (Cu-ETP, CW004A)** — cuivre électrolytique à oxygène contrôlé ; l'essentiel du marché, pour câbles d'énergie et fils de bobinage ;\n- **upcast (Cu-OF, CW008A)** — cuivre sans oxygène pour fils fins, fils émaillés et électronique exigeante.\n\nParamètres clés : conductivité d'au moins 100 à 101 % IACS, résistivité, allongement et état de surface (sans calamine ni soufflures).\n\n[[fig:1]]\n\n## Comment se forme le prix du cuivre\n\nLes contrats sont presque toujours à formule : **cotation LME + prime**. Pour les cathodes, la prime reflète la région et la marque (Europe, Asie, livraison Rotterdam ou Shanghai) ; pour le fil machine s'ajoute une prime de transformation. Fixez clairement la période de cotation : moyenne du mois d'embarquement, du mois suivant ou date fixe. Pour aller plus loin, lisez notre article sur [les prix des métaux au LME](/blog/metal-pricing-lme).\n\nLe paiement se fait souvent en deux temps : facture provisoire de 90 à 95 % de la valeur à l'embarquement, puis facture finale après pesée, analyse et clôture de la période de cotation.\n\n[[fig:2]]\n\n## Codes SH et documents\n\n| Produit | Code SH | Norme principale |\n|---|---|---|\n| Cathodes et sections de cathodes | 7403 11 | EN 1978, ASTM B115 |\n| Fil machine (section supérieure à 6 mm) | 7408 11 | EN 1977, ASTM B49 |\n\nPour chaque lot, exigez : certificat de qualité avec analyse chimique (pour le fil machine, certificat de type 3.1 selon EN 10204), liste de poids et de colisage, certificat d'origine, connaissement ou lettre de voiture ferroviaire. Pour des cathodes de marque LME, la preuve de l'enregistrement de la marque. Faites confirmer le code et les droits par votre commissionnaire en douane.\n\n> Le cuivre est l'un des métaux les plus contrefaits. Plaques peintes, paquets lestés de plomb et certificats sans inspection indépendante sont des schémas classiques. Si le prix est nettement sous le LME et que le vendeur exige un prépaiement total, renoncez.\n\n## Comment contrôler une cargaison\n\nPour les gros volumes, mandatez un inspecteur indépendant : il pèse les paquets ou couronnes, vérifie marquages et numéros de lot, prélève des échantillons et plombe le conteneur. Vérifiez aussi le vendeur — historique, litiges, entrepôt réel — avec la [vérification de contrepartie](/check). La ferraille de cuivre et le cuivre secondaire obéissent à d'autres règles et prix et ne doivent jamais être vendus comme cathode.\n\n[[fig:3]]\n\n## Acheter du cuivre sur le portail\n\nDans le [catalogue cuivre](/catalog?q=cathodes+de+cuivre+fil+machine), comparez les offres par nuance, base de livraison et prix rendu. Pour des volumes réguliers, lancez un [appel d'offres](/rfq) : les fournisseurs proposent une formule LME plus prime, et le paiement en séquestre (escrow) n'est versé au vendeur qu'après inspection et réception.",
+  "faq": [
+    {"q": "Quelle différence entre cathode de cuivre et fil machine ?", "a": "La cathode est une plaque de cuivre raffiné par électrolyse, destinée à la refonte. Le fil machine est un rond, généralement de 8 mm, coulé et laminé à partir de cathodes puis tréfilé en fil et câble."},
+    {"q": "Que signifie cuivre Grade A ?", "a": "C'est la cathode de plus haute qualité selon EN 1978 (Cu-CATH-1) et ASTM B115, avec environ 99,99 % de cuivre. L'équivalent russe est la nuance M00k selon GOST 546-2001."},
+    {"q": "Comment est calculé le prix du fil machine en cuivre ?", "a": "En général, cotation LME de la période convenue plus une prime régionale sur cathode et une prime de transformation. La base de livraison et les conditions de paiement font varier la prime."},
+    {"q": "Quelle quantité minimale pour acheter du cuivre en gros ?", "a": "Souvent un conteneur ou un lot LME, soit environ 25 t. Le fil machine peut se vendre dès une ou deux couronnes, mais avec une prime plus élevée."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Cathode de cuivre ou fil machine", "columns": ["", "Cathode", "Fil machine"], "rows": [
+      {"label": "Forme", "values": ["Plaque d'environ 1 m²", "Rond 8 mm en couronne"]},
+      {"label": "Normes", "values": ["EN 1978, ASTM B115", "EN 1977, ASTM B49"]},
+      {"label": "Nuances", "values": ["Grade A, M00k", "Cu-ETP, Cu-OF"]},
+      {"label": "Emballage", "values": ["Paquets de 2–3 t", "Couronnes de 3–5 t"]},
+      {"label": "Code SH", "values": ["7403 11", "7408 11"]},
+      {"label": "Prix", "values": ["LME + prime", "LME + prime + transformation"]}
+    ]},
+    {"type": "steps", "title": "Déroulement d'une affaire de cuivre", "steps": [
+      {"title": "Contrat", "text": "Nuance, marque, formule LME + prime, période de cotation"},
+      {"title": "Sécurisation du paiement", "text": "Lettre de crédit ou séquestre"},
+      {"title": "Chargement et inspection", "text": "Pesée, échantillons, scellés de l'inspecteur"},
+      {"title": "Facture provisoire", "text": "90–95 % de la valeur contre documents"},
+      {"title": "Facture finale", "text": "Après analyse et clôture de la cotation"}
+    ]},
+    {"type": "facts", "title": "Le cuivre en chiffres", "items": [
+      {"value": "≥ 99,99 %", "label": "Cuivre dans la cathode Grade A"},
+      {"value": "8 mm", "label": "Diamètre courant du fil machine"},
+      {"value": "≥ 100% IACS", "label": "Conductivité"},
+      {"value": "25 t", "label": "Lot LME"},
+      {"value": "8,96 g/cm³", "label": "Densité du cuivre"}
+    ]}
+  ]
+}

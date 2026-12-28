@@ -1,0 +1,99 @@
+{
+  "title": "How LME metal prices are set in the official and settlement quotes",
+  "metaTitle": "LME metal prices explained through official and settlement quotes",
+  "description": "How the London Metal Exchange sets its official and settlement quotes in the Ring, how cash differs from 3-month and how to write an LME-based formula into a physical contract.",
+  "keywords": [
+    "lme metal prices",
+    "LME official price",
+    "LME settlement price",
+    "LME cash and 3-month",
+    "LME premium in physical contracts"
+  ],
+  "body": "LME metal prices are set by rules published in the benchmark methodology of the London Metal Exchange. The official quote comes from the last bids and offers in the second open-outcry Ring session. The settlement figure equals the official offer for the cash date. Settlement is what most often sits in a physical copper or aluminium contract, and the parties add a premium or discount on top.\n\n## Which reference quotes the LME publishes for metals\n\nThe exchange publishes several reference values, each with its own purpose. They are quoted in US dollars per metric tonne, and the closing values are also published in yen, sterling and euro.\n\n| Quote | Basis | Time, GMT |\n|---|---|---|\n| Official and Settlement | Last bid and offer of the second Ring session | 12:30–13:25 |\n| Unofficial | Afternoon reference | 15:00–15:35 |\n| Closing | End-of-day reference | 17:50 |\n| Asian Reference | VWAP of 3-month on LMEselect, Al, Cu, Zn | Early morning |\n\nA common buyer mistake is to compare the closing quote from a news feed with an invoice calculated on settlement. They are different values, taken at different times under different rules. A gap per tonne between them does not by itself mean that the seller miscalculated, so ask which quote the invoice used before you dispute it.\n\n## How the LME sets official metal quotes in the Ring\n\nUnder the methodology (version 2.0), each member of the quotation committee who traded in the session submits its view of the last bid and offer for each prompt date. The committee reconciles them, applies expert judgement and adjusts for the spread if it widened just before the end of the session. Cobalt uses the first Ring session and all other metals the second.\n\nAbout five minutes after the trading period ends, a provisional value appears in green on the board around the Ring. For the next five minutes dealers may object orally to the committee chair, and then the official value is shown in red.\n\n[[fig:1]]\n\nIf the Ring saw few trades, the 3-month quote is derived from cash plus the cash-to-3-month spread called on the floor. If that is missing too, electronic platform data are used together with the previous evening's assessment. Later dates are built from 3-month.\n\n## Prompt dates, cash, 3-month and the spread\n\nThe LME trades for prompt dates, by which a warrant, the warehouse receipt, must be delivered. For copper and aluminium the dates run daily out to three months, weekly from three to six months and monthly from the seventh to the 123rd month. Liquidity has traditionally concentrated in the 3-month contract with its rolling prompt date, while third-Wednesday contracts act as monthly futures.\n\nUnder the methodology, settlement equals the official offer for the cash prompt date, so it prices metal for the nearest delivery rather than three months out. That is why the 3-month figure from a market report is the wrong base for a contract that names cash settlement. The spread sits between them, and its sign changes with the market.\n\n## LME metal quotes in a physical contract\n\nAccording to a 2018 note by the exchange, producer and consumer take a common reference and negotiate only the premium or discount. The premium reflects the delivery location, the grade of material and its impurities, and the terms of delivery including the port of loading.\n\nWe recommend writing four things into the contract: which quote applies (cash settlement, official 3-month or the monthly average of settlement), the quotational period, the source of the quote and the premium as a separate line. Anyone can then repeat the calculation from exchange data without arguing about method.\n\nA seller who offers \"monthly average cash settlement of the shipment month plus premium\" gives a workable formula, but the buyer should still check that the month, the averaging rule and the premium appear in the contract in exactly the words the invoice will later use, since any gap between the two documents becomes a dispute about which reading applies.\n\n[[fig:2]]\n\nQuality rules for the underlying metal are covered in the articles on [copper cathode and wire rod requirements](/blog/copper-cathodes-wire) and [aluminium ingot grades](/blog/aluminium-ingots-profiles). Offers with delivery cost are listed in the [copper cathode catalog](/catalog?q=copper+cathode). The [delivered-cost calculator](/tools) works out delivery to your city, and other trading venues are reviewed on the [exchanges page](/exchanges).",
+  "faq": [
+    {
+      "q": "How does the LME official price differ from settlement?",
+      "a": "The official price is published as a bid and offer pair for each prompt date. Settlement equals the official offer for the cash date and is used for physically settled futures and many physical contracts."
+    },
+    {
+      "q": "When does the LME publish official prices?",
+      "a": "According to the exchange's guide, the official price window is 12:30–13:25 GMT. The closing price in US dollars is published at 17:50."
+    },
+    {
+      "q": "What is the LME copper lot size?",
+      "a": "25 tonnes of Grade A copper cathodes. Aluminium and zinc also trade in 25-tonne lots, nickel in 6 tonnes and tin in 5 tonnes."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LME Official Prices: Benchmark Methodology, version 2.0",
+      "url": "https://lme.com/-/media/Files/About/Regulation/Benchmark-Regulation/LME-Benchmark-Methodology-Official-Prices.pdf"
+    },
+    {
+      "title": "A Guide to the LME (2022)",
+      "url": "https://www.lme.com/-/media/Files/Education/Online-resources/Brochures/A-Guide-to-the-LME-2022.pdf"
+    },
+    {
+      "title": "LME Insight: How are LME reference prices used in physical metals contracts? (2018)",
+      "url": "https://www.lme.com/-/media/Images/Page-Tree/Education/LME-insight/LME-Insight_How-are-LME-reference-prices-used-in-physical-metals-contracts-4pp-for-print.pdf"
+    }
+  ],
+  "figures": [
+    {
+      "type": "steps",
+      "title": "How the LME official quote is published",
+      "steps": [
+        {
+          "title": "Ring",
+          "text": "Second session, last bid and offer"
+        },
+        {
+          "title": "Committee",
+          "text": "Member estimates and spread adjustment"
+        },
+        {
+          "title": "Provisional",
+          "text": "After about 5 minutes, green on the board"
+        },
+        {
+          "title": "Objections",
+          "text": "Five minutes for oral objections"
+        },
+        {
+          "title": "Official",
+          "text": "Shown in red; settlement = cash offer"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Lot sizes of the main LME contracts",
+      "items": [
+        {
+          "value": "25 t",
+          "label": "Copper Grade A"
+        },
+        {
+          "value": "25 t",
+          "label": "Primary aluminium"
+        },
+        {
+          "value": "25 t",
+          "label": "Zinc 99.995%"
+        },
+        {
+          "value": "25 t",
+          "label": "Lead 99.97%"
+        },
+        {
+          "value": "6 t",
+          "label": "Nickel 99.80%"
+        },
+        {
+          "value": "5 t",
+          "label": "Tin 99.85%"
+        }
+      ]
+    }
+  ]
+}

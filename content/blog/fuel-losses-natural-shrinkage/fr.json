@@ -1,0 +1,120 @@
+{
+  "title": "Pertes naturelles des produits pétroliers : normes et calcul",
+  "description": "Pertes naturelles des produits pétroliers : d'où viennent les pertes au stockage et au transport, comment fonctionnent les normes de freinte et comment les distinguer d'un manquant.",
+  "keywords": [
+    "pertes naturelles des produits pétroliers",
+    "freinte carburant",
+    "freinte de route produits pétroliers",
+    "pertes par évaporation",
+    "tolérance de perte en transit",
+    "manquant à la livraison de gazole"
+  ],
+  "body": "Les pertes naturelles des produits pétroliers, ou freinte, désignent la diminution inévitable de la masse de carburant pendant le stockage, le chargement, le déchargement et le transport, due aux propriétés physiques du produit et non à une erreur ou à un vol. Sur des lots de dizaines de tonnes, quelques dixièmes de pour cent deviennent de vraies sommes, et la comptabilité se demande ce qui peut passer en charges. Voyons d'où vient la freinte, comment fonctionnent les normes et comment ne pas la confondre avec un manquant.\n\n## Ce qu'est la perte naturelle, et ce qu'elle n'est pas\n\nOn entend par perte naturelle une baisse de la masse du produit sans changement de qualité : évaporation des fractions légères, produit resté sur les parois des bacs et des wagons-citernes, pertes au nettoyage et par les joints dans les tolérances techniques. Il faut la distinguer de trois autres phénomènes :\n\n- **la variation de volume avec la température** — les litres se dilatent à la chaleur et se contractent au froid, mais la masse ne change pas ; c'est une conversion, pas une perte (voir notre guide [litres et tonnes](/blog/fuel-density-temperature-volume)) ;\n- **l'incertitude de mesure** — l'écart entre les chiffres de l'expéditeur et du destinataire dans la précision de la méthode ;\n- **le manquant** — les pertes au-delà des normes et de l'incertitude : fuites, déversements, chargement incomplet, vol.\n\n## D'où viennent les pertes de produits pétroliers\n\nLa source principale est l'évaporation. Plus le produit est léger et sa pression de vapeur élevée, plus il perd : l'essence et le naphta s'évaporent bien davantage que le gazole, tandis que le fioul lourd ne perd presque rien par cette voie. Un bac à toit fixe « respire » : le jour, la vapeur chaude est expulsée, et chaque remplissage chasse le mélange air-vapeur par la soupape de respiration. Écrans flottants, toits flottants et récupération des vapeurs réduisent ces pertes de plusieurs fois.\n\nLa deuxième source est la manutention. Chaque chargement, déchargement et transfert ajoute des pertes : le produit reste sur les parois, dans les tuyauteries et les flexibles, et une partie s'évapore lors du chargement ouvert par le haut. Le long de la chaîne raffinerie – wagon-citerne – dépôt – camion-citerne, la freinte s'additionne ainsi étape par étape.\n\n[[fig:1]]\n\n## Normes de pertes naturelles : qui les fixe\n\nEn Russie, les normes de pertes naturelles des produits pétroliers ont été approuvées en 2009 par arrêtés du ministère de l'Énergie (n° 364 et n° 365), séparément pour le stockage et pour la réception, l'expédition et le transport. Elles s'expriment en kilogrammes par tonne et dépendent :\n\n1. **du groupe de produit** selon la volatilité — essences, kérosènes, gazole, huiles et fiouls ;\n2. **de la zone climatique** du site ;\n3. **de la saison** — période automne-hiver (1er octobre – 31 mars) et printemps-été (1er avril – 30 septembre) ;\n4. **du type de bac** — aérien ou enterré, avec ou sans toit flottant ;\n5. **du mode de transport et de l'opération** — rail, route, voie d'eau, pipeline, chargement ou déchargement.\n\nLa norme est un plafond, pas une passation automatique en charges : si la perte réelle est inférieure, seule la perte réelle est constatée. Dans le commerce international, il n'existe pas de norme légale unique. Les pertes par évaporation s'estiment selon l'API MPMS (chapitre 19) et la tolérance de perte en transit (in-transit loss) est fixée au contrat — pour les cargaisons maritimes, généralement autour de 0,2–0,5 %.\n\n## Calculer et comptabiliser la freinte\n\nLe calcul se fait par lot et par opération : la masse du produit est multipliée par la norme de son groupe, de la saison et de l'opération, puis comparée au manquant réel des procès-verbaux de réception. Selon le code fiscal russe (art. 254), la perte dans les normes est une charge matière. Les pertes au-delà sont réclamées au responsable ; faute de responsable identifié, elles ne se comptabilisent qu'avec justificatifs. Vérifiez le traitement comptable et fiscal dans votre pays avec votre expert-comptable.\n\n[[fig:2]]\n\n## Freinte, erreur de mesure et manquant dans le contrat de fourniture\n\nLa plupart des litiges à la réception ne viennent pas de l'évaporation mais de méthodes de mesure différentes. Si l'expéditeur a pesé le wagon sur bascule et que le destinataire a jaugé le bac puis converti par la densité, un écart de 0,3–0,5 % peut n'être que l'incertitude des méthodes. Selon la norme russe GOST R 8.595-2004 sur la mesure de la masse des produits pétroliers, la méthode statique indirecte est précise à environ ±0,5 % pour les lots de 120 tonnes et plus, et moins pour les petits lots.\n\n> Inscrivez au contrat la méthode de détermination de la masse, le traitement de la freinte de route et l'écart admis. Sinon, tout manquant à la réception devient un litige sur la question de savoir à qui revient la perte.\n\nPour les gros lots, mandatez un inspecteur indépendant : son rapport fixe quantité et qualité au chargement et au déchargement.\n\n[[fig:3]]\n\n## Réduire les pertes et acheter des produits pétroliers sur le portail\n\nLa freinte peut être réduite : stocker les produits légers dans des bacs à écran flottant, charger en source fermée par le bas, limiter les transferts et la durée de stockage en été, entretenir les soupapes — plus de détails dans notre guide sur le [stockage en bacs](/blog/fuel-storage-tanks-rules).\n\nSur le portail, trouvez des fournisseurs dans le [catalogue des produits pétroliers](/catalog?q=produits+pétroliers), comparez le prix rendu dans votre ville et, pour des volumes réguliers, publiez un [appel d'offres](/rfq) avec les conditions de réception : méthode de mesure, tolérance et inspecteur. Avec le paiement sous séquestre, le vendeur n'est payé qu'après acceptation du lot.",
+  "faq": [
+    {
+      "q": "Qu'entend-on par pertes naturelles des produits pétroliers ?",
+      "a": "La masse perdue par évaporation, par adhérence aux parois des bacs et lors des pertes inévitables au chargement, au déchargement et au transfert, sans changement de qualité. La variation de volume avec la température et l'incertitude de mesure n'en font pas partie."
+    },
+    {
+      "q": "Où sont fixées les normes de freinte des carburants ?",
+      "a": "En Russie, dans des arrêtés du ministère de l'Énergie de 2009 (n° 364 et n° 365) pour le stockage et pour la réception, l'expédition et le transport. Dans le commerce international, la tolérance est généralement convenue au contrat."
+    },
+    {
+      "q": "Les pertes au-delà de la norme sont-elles déductibles ?",
+      "a": "Les pertes excédentaires sont réclamées au responsable ; à défaut, elles ne se comptabilisent qu'avec justificatifs. Vérifiez le traitement exact avec votre expert-comptable ou conseiller fiscal."
+    },
+    {
+      "q": "Comment éviter un litige sur un manquant à la livraison de carburant ?",
+      "a": "Convenez au contrat de la méthode de mesure de la masse, de l'écart admis et du traitement de la freinte de route. Pour les gros lots, mandatez un inspecteur indépendant au chargement et au déchargement."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Volatilité et pertes par groupe de produits",
+      "columns": [
+        "Produit",
+        "Volatilité",
+        "Où l'on perd le plus"
+      ],
+      "rows": [
+        {
+          "label": "Essence, naphta",
+          "values": [
+            "Élevée",
+            "Stockage en été, chargement ouvert"
+          ]
+        },
+        {
+          "label": "Kérosène aviation",
+          "values": [
+            "Moyenne",
+            "Stockage long, transferts"
+          ]
+        },
+        {
+          "label": "Gazole",
+          "values": [
+            "Faible",
+            "Chargement, déchargement, adhérence"
+          ]
+        },
+        {
+          "label": "Fioul lourd, huiles",
+          "values": [
+            "Minimale",
+            "Restes dans wagons et tuyaux"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Comptabiliser la perte naturelle",
+      "steps": [
+        {
+          "title": "Relever la masse",
+          "text": "PV de réception et d'expédition, une méthode"
+        },
+        {
+          "title": "Trouver la norme",
+          "text": "Groupe, saison, zone, opération"
+        },
+        {
+          "title": "Calculer le plafond",
+          "text": "Masse du lot × norme en kg/t"
+        },
+        {
+          "title": "Comparer au réel",
+          "text": "Perte réelle, dans la limite de la norme"
+        },
+        {
+          "title": "Traiter l'excédent",
+          "text": "Réclamation, responsable, justificatifs"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Chiffres clés de la freinte",
+      "items": [
+        {
+          "value": "1/10–31/3",
+          "label": "Période automne-hiver des normes"
+        },
+        {
+          "value": "1/4–30/9",
+          "label": "Période printemps-été des normes"
+        },
+        {
+          "value": "kg/t",
+          "label": "Unité des normes de pertes"
+        },
+        {
+          "value": "±0,5 %",
+          "label": "Précision méthode indirecte, dès 120 t"
+        }
+      ]
+    }
+  ]
+}

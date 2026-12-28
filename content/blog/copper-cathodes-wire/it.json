@@ -1,0 +1,36 @@
+{
+  "title": "Catodi di rame e vergella di rame: gradi, prezzo LME e controllo carico",
+  "description": "Catodi di rame e vergella di rame all'ingrosso: Grade A e Cu-ETP, prezzo LME più premio, imballaggio, codici doganali e come difendersi da carichi falsi.",
+  "keywords": ["catodi di rame", "vergella di rame", "catodi di rame grado A", "vergella rame 8 mm", "prezzo rame LME premio", "rame all'ingrosso"],
+  "body": "I catodi di rame e la vergella di rame sono i due prodotti di base del commercio di rame raffinato: i catodi escono dal reparto di elettrolisi e vengono rifusi, la vergella si ottiene da essi per colata e laminazione e rifornisce i produttori di cavi e fili. Entrambi si quotano sulla LME più un premio, quindi chi compra deve conoscere non solo il grado, ma anche la formula di prezzo, l'imballaggio e il modo di verificare la merce. Vediamo le differenze, i documenti da chiedere e dove si perdono più spesso soldi.\n\n## Catodi di rame: gradi e norme\n\nIl catodo è una lastra di rame raffinato di circa 1 m² e in genere 50–150 kg, prodotta per elettrolisi. Il riferimento internazionale è il **Grade A** secondo EN 1978 (Cu-CATH-1) e ASTM B115, con circa il 99,99 % di rame; i catodi Grade A di marchi registrati sono consegnabili nei magazzini LME. In Russia e nella CSI valgono GOST 859-2014 e GOST 546-2001: **M00k** (almeno 99,99 % Cu), più M0k e M1k con più impurità.\n\nI catodi viaggiano in fasci di 2–3 t reggiati con nastro d'acciaio, senza pallet. Un lotto LME è di 25 t, circa il carico di un container da 20 piedi.\n\n## Vergella di rame: Cu-ETP e Cu-OF\n\nLa vergella è un tondo, quasi sempre da 8 mm (esiste anche da 12,5–20 mm), avvolto in rotoli da 3–5 t. Si produce secondo EN 1977 e ASTM B49 e in Russia secondo GOST R 53803-2010. Le tecnologie principali sono due:\n\n- **colata e laminazione continua (Cu-ETP, CW004A)** — rame elettrolitico con ossigeno controllato; la gran parte del mercato, per cavi di energia e filo per avvolgimenti;\n- **upcast (Cu-OF, CW008A)** — rame privo di ossigeno per filo sottile, filo smaltato ed elettronica esigente.\n\nParametri chiave: conducibilità di almeno 100–101 % IACS, resistività elettrica, allungamento e stato della superficie (senza scaglie né cavità).\n\n[[fig:1]]\n\n## Come si forma il prezzo del rame\n\nI contratti sono quasi sempre a formula: **quotazione LME + premio**. Per i catodi il premio riflette regione e marchio (Europa, Asia, consegna Rotterdam o Shanghai); per la vergella si aggiunge un premio di trasformazione. Concordate con chiarezza il periodo di quotazione: media del mese d'imbarco, del mese successivo o una data fissa. Approfondite nella guida ai [prezzi dei metalli LME](/blog/metal-pricing-lme).\n\nIl pagamento avviene di solito in due fasi: fattura provvisoria per il 90–95 % del valore all'imbarco e fattura finale dopo pesatura, analisi e chiusura del periodo di quotazione.\n\n[[fig:2]]\n\n## Codici doganali e documenti\n\n| Prodotto | Codice HS | Norma principale |\n|---|---|---|\n| Catodi e sezioni di catodi | 7403 11 | EN 1978, ASTM B115 |\n| Vergella (sezione oltre 6 mm) | 7408 11 | EN 1977, ASTM B49 |\n\nPer ogni lotto chiedete: certificato di qualità con analisi chimica (per la vergella un certificato 3.1 secondo EN 10204), distinta pesi e packing list, certificato d'origine, polizza di carico o lettera di vettura ferroviaria. Per catodi di marchio LME, la prova della registrazione del marchio. Verificate codice e dazi con il vostro spedizioniere doganale.\n\n> Il rame è tra i metalli più contraffatti. Lastre verniciate, fasci con piombo all'interno e certificati senza ispezione indipendente sono schemi tipici. Se il prezzo è molto sotto la LME e il venditore chiede il pagamento anticipato totale, rinunciate.\n\n## Come verificare un carico\n\nPer grandi spedizioni incaricate un ispettore indipendente: pesa fasci o rotoli, controlla marcature e numeri di lotto, preleva campioni e sigilla il container. Verificate anche il venditore — storia aziendale, contenziosi, magazzino reale — con il [controllo della controparte](/check). Il rottame di rame e il rame secondario seguono regole e prezzi diversi e non vanno mai spacciati per catodo.\n\n[[fig:3]]\n\n## Come comprare rame sul portale\n\nNel [catalogo del rame](/catalog?q=catodi+di+rame+vergella) confrontate le offerte per grado, resa e prezzo franco destino. Per volumi regolari pubblicate una [gara](/rfq): i fornitori quotano con la formula LME più premio e il pagamento tramite deposito a garanzia (escrow) arriva al venditore solo dopo ispezione e accettazione.",
+  "faq": [
+    {"q": "Che differenza c'è tra catodo di rame e vergella?", "a": "Il catodo è una lastra di rame raffinato per elettrolisi che viene rifusa. La vergella è un tondo, di solito da 8 mm, colato e laminato dal catodo e poi trafilato in filo e cavo."},
+    {"q": "Cosa significa rame Grade A?", "a": "È il catodo di massima qualità secondo EN 1978 (Cu-CATH-1) e ASTM B115 con circa il 99,99 % di rame. L'equivalente russo è il grado M00k secondo GOST 546-2001."},
+    {"q": "Come si calcola il prezzo della vergella di rame?", "a": "Di solito come quotazione LME del periodo concordato più un premio regionale del catodo e un premio di trasformazione. Resa e condizioni di pagamento modificano il premio."},
+    {"q": "Qual è l'ordine minimo tipico per il rame?", "a": "Spesso un container o un lotto LME, circa 25 t. La vergella si trova anche da uno o due rotoli, ma con un premio più alto."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Catodo di rame e vergella a confronto", "columns": ["", "Catodo", "Vergella"], "rows": [
+      {"label": "Forma", "values": ["Lastra di circa 1 m²", "Tondo 8 mm in rotolo"]},
+      {"label": "Norme", "values": ["EN 1978, ASTM B115", "EN 1977, ASTM B49"]},
+      {"label": "Gradi", "values": ["Grade A, M00k", "Cu-ETP, Cu-OF"]},
+      {"label": "Imballaggio", "values": ["Fasci da 2–3 t", "Rotoli da 3–5 t"]},
+      {"label": "Codice HS", "values": ["7403 11", "7408 11"]},
+      {"label": "Prezzo", "values": ["LME + premio", "LME + premio + trasformazione"]}
+    ]},
+    {"type": "steps", "title": "Come si svolge un affare sul rame", "steps": [
+      {"title": "Contratto", "text": "Grado, marchio, formula LME + premio, periodo di quotazione"},
+      {"title": "Garanzia di pagamento", "text": "Lettera di credito o deposito escrow"},
+      {"title": "Carico e ispezione", "text": "Pesatura, campioni, sigilli dell'ispettore"},
+      {"title": "Fattura provvisoria", "text": "90–95 % del valore contro documenti"},
+      {"title": "Fattura finale", "text": "Dopo analisi e chiusura della quotazione"}
+    ]},
+    {"type": "facts", "title": "Il rame in cifre", "items": [
+      {"value": "≥ 99,99 %", "label": "Rame nel catodo Grade A"},
+      {"value": "8 mm", "label": "Diametro tipico della vergella"},
+      {"value": "≥ 100% IACS", "label": "Conducibilità"},
+      {"value": "25 t", "label": "Lotto LME"},
+      {"value": "8,96 g/cm³", "label": "Densità del rame"}
+    ]}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Travi in acciaio e profili UPN all'ingrosso: profili, norme e qualità",
+  "description": "Travi in acciaio e profili UPN all'ingrosso: equivalenze GOST con IPE, HEA e UPN, qualità dell'acciaio, peso al metro e confronto del prezzo franco cantiere.",
+  "keywords": ["travi in acciaio all'ingrosso", "profili UPN ingrosso", "travi IPE HEA prezzo", "travi a doppio T", "fornitori travi in acciaio", "equivalenza travi GOST"],
+  "body": "Le travi in acciaio e i profili UPN all'ingrosso costituiscono l'ossatura di capannoni industriali, pipe rack, ponti, telai di macchinari e solai. A differenza del tondino, un profilo o una qualità d'acciaio sbagliati non fanno solo sprecare metallo: compromettono il calcolo strutturale. Questa guida spiega come si leggono le sigle dei profili russi e della CSI, come si confrontano con IPE, HEA e UPN, come calcolare il peso e come valutare le offerte di profilati.\n\n## Tipi di travi a doppio T e profili a U\n\nLa trave a doppio T ha un'anima e due ali; il profilo a U (canale) ha entrambe le ali dallo stesso lato. Le principali norme della CSI sono:\n\n- **GOST R 57837-2017** — travi laminate a caldo con ali a facce parallele (sostituisce GOST 26020-83); serie B (normali), Sh (ad ali larghe), K (per colonne) e D (aggiuntive);\n- **GOST 8239-89** — travi con facce interne delle ali inclinate, misure da 10 a 60;\n- **GOST 8240-97** — profili a U laminati a caldo: U (ali inclinate), P (ali parallele), E (economici), L (leggeri), S (speciali);\n- **GOST 8278-83** — profili a U piegati a freddo da lamiera, più leggeri ed economici, ma per altri carichi.\n\nIl numero è l'altezza del profilo in centimetri: 20B1 è una trave normale alta circa 200 mm, prima misura; 16P è un profilo a U da 160 mm con ali parallele. Le travi B vanno bene per i solai, le K per i pilastri, le Sh quando serve più rigidezza laterale.\n\n[[fig:1]]\n\n## Qualità dell'acciaio: St3, S255 o 09G2S\n\nLo stesso profilo viene laminato con acciai diversi, e questo determina prezzo e impiego.\n\n| Qualità | Norma | Equivalente vicino | Impiego tipico |\n|---|---|---|---|\n| St3sp / St3ps | GOST 380-2005, GOST 535-2005 | S235JR, Q235B | Carpenteria generale, telai, piattaforme |\n| S245 / S255 | GOST 27772-2015 | S235–S275 | Strutture per l'edilizia |\n| 09G2S / S345 | GOST 19281-2014, GOST 27772 | S355J2, Q355B | Clima freddo, carichi elevati |\n\nPer strutture non riscaldate in zone fredde i progettisti richiedono di solito acciaio basso legato con resilienza garantita a temperature sotto zero. Se il progetto prevede S345 o S355, sostituirlo con acciaio comune «allo stesso prezzo» non è ammesso senza l'approvazione dello strutturista.\n\n## Come calcolare peso e prezzo\n\nI profilati si vendono a tonnellata ma si progettano in metri. Si converte con il peso teorico al metro della norma: un profilo 20U pesa circa 18,4 kg/m, una trave 20B1 circa 22,4 kg/m. Il peso reale del lotto può discostarsi di qualche punto percentuale per le tolleranze di spessore, quindi il contratto deve indicare se si paga a peso effettivo (pesa) o teorico.\n\n[[fig:2]]\n\nIl prezzo a tonnellata comprende di solito:\n\n1. il prezzo base del profilo e della qualità d'acciaio;\n2. un extra per lunghezze fisse o taglio a misura;\n3. un extra per piccoli lotti o assortimento incompleto;\n4. il trasporto con bilico o carro ferroviario aperto, più lo scarico.\n\nConfrontate il prezzo franco cantiere, non il listino del magazzino: il [calcolatore del prezzo con consegna](/tools) mostra prezzo, nolo e oneri in un'unica cifra.\n\n> La lunghezza standard di una trave è 12 m, mentre la lunghezza interna di un container da 40 piedi supera di poco i 12 m. Per l'import in container ordinate lunghezze fisse di 11,7–11,8 m, altrimenti l'acciaio andrà tagliato.\n\n## Documenti e collaudo\n\nOgni lotto ha un certificato di qualità (in Russia secondo GOST 7566-2018; nel commercio internazionale un certificato di ispezione EN 10204 tipo 3.1) con numero di colata, qualità, caratteristiche meccaniche e analisi chimica. Il numero di colata sul cartellino del fascio deve coincidere con il certificato. Al ricevimento controllate altezza, spessore di anima e ali con il calibro, rettilineità, sfogliature e ripiegature, e pesate il camion. Travi e profili a U laminati a caldo rientrano nella voce doganale SA 7216. Per i documenti di esportazione leggete la guida sui [documenti per l'export di acciaio](/blog/metals-export-documents).\n\n[[fig:3]]\n\n## Come acquistare travi e profili sul portale\n\nCercate il profilo nel [catalogo dei profilati](/catalog?q=travi+acciaio+profili+UPN), confrontate le offerte di magazzini e acciaierie con consegna nella vostra città e verificate il venditore prima di pagare. Se avete una distinta con decine di misure per un cantiere, pubblicate una [gara](/rfq): i fornitori quotano l'intero elenco e un'asta al ribasso riduce il totale. Con il pagamento in escrow il venditore incassa solo dopo l'accettazione del materiale.",
+  "faq": [
+    {"q": "Una trave GOST è uguale a una IPE o HEA?", "a": "Sono simili ma non identiche: dimensioni e caratteristiche della sezione differiscono leggermente. Ogni sostituzione va verificata dallo strutturista."},
+    {"q": "Che differenza c'è tra 20B1, 20Sh1 e 20K1?", "a": "Sono tutte alte circa 200 mm ma con larghezza e spessore delle ali diversi. B è una trave normale, Sh ad ali larghe, K un profilo da pilastro con il peso al metro più alto."},
+    {"q": "In cosa differiscono i profili a U della serie U e P?", "a": "Nella serie U le facce interne delle ali sono inclinate, nella P parallele. Il peso è simile, ma la P è più comoda per giunti bullonati e saldati."},
+    {"q": "In che lunghezze vengono fornite le travi?", "a": "Di solito in lunghezza fissa di 12 m; sono comuni anche 6, 9 e 11,7 m o lunghezze commerciali da 4 a 12 m. Il taglio a misura ha in genere un sovrapprezzo."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Profili ed equivalenti EN vicini", "columns": ["Profilo", "Norma", "Ali", "Equivalente EN"], "rows": [
+      {"label": "Trave B", "values": ["GOST R 57837", "Parallele", "IPE"]},
+      {"label": "Trave Sh", "values": ["GOST R 57837", "Parallele", "HEA"]},
+      {"label": "Trave K", "values": ["GOST R 57837", "Parallele", "HEB / HEM"]},
+      {"label": "Trave normale", "values": ["GOST 8239-89", "Inclinate", "IPN"]},
+      {"label": "Profilo U serie U", "values": ["GOST 8240-97", "Inclinate", "UPN"]},
+      {"label": "Profilo U serie P", "values": ["GOST 8240-97", "Parallele", "UPE"]}
+    ]},
+    {"type": "bars", "title": "Peso al metro del profilo a U, serie U", "unit": "kg/m", "note": "Peso teorico secondo GOST 8240-97, indicativo", "bars": [
+      {"label": "10U", "value": 8.59, "display": "8,6"},
+      {"label": "12U", "value": 10.4, "display": "10,4"},
+      {"label": "16U", "value": 14.2, "display": "14,2"},
+      {"label": "20U", "value": 18.4, "display": "18,4"},
+      {"label": "24U", "value": 24.0, "display": "24,0"},
+      {"label": "30U", "value": 31.8, "display": "31,8"},
+      {"label": "40U", "value": 48.3, "display": "48,3"}
+    ]},
+    {"type": "facts", "title": "Dati logistici dei profilati", "items": [
+      {"value": "12 m", "label": "Lunghezza fissa tipica"},
+      {"value": "11,7–11,8 m", "label": "Lunghezza per container 40 piedi"},
+      {"value": "fino a 20 t", "label": "Bilico, indicativo"},
+      {"value": "fino a 69–70 t", "label": "Carro ferroviario aperto"},
+      {"value": "7216", "label": "Voce SA"}
+    ]}
+  ]
+}

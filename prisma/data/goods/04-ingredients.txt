@@ -1,0 +1,51 @@
+# ingredients|🧂|Пищевые ингредиенты и бакалея|Food ingredients and groceries|食品配料及杂货|Lebensmittelzutaten und Trockenwaren|Ingredientes alimentarios y abarrotes|Ingredienti alimentari e drogheria|Ingrédients alimentaires et épicerie|Gıda bileşenleri ve bakkaliye|مكونات غذائية وبقالة|Ingredientes alimentícios e mercearia
+## Мука, крахмал, солод|Flour, starch and malt|面粉、淀粉及麦芽|Mehl, Stärke und Malz|Harina, almidón y malta|Farina, amido e malto|Farine, amidon et malt|Un, nişasta ve malt|الدقيق والنشا والملت|Farinha, amido e malte
+1101||Мука пшеничная|Wheat flour|小麦粉|Weizenmehl|Harina de trigo|Farina di frumento|Farine de blé|Buğday unu|دقيق القمح|Farinha de trigo
+1102||Мука ржаная, кукурузная, рисовая|Rye, corn and rice flour|黑麦粉、玉米粉及米粉|Roggen-, Mais- und Reismehl|Harina de centeno, maíz y arroz|Farina di segale, mais e riso|Farine de seigle, maïs et riz|Çavdar, mısır ve pirinç unu|دقيق الجاودار والذرة والأرز|Farinha de centeio, milho e arroz
+110812||Крахмал кукурузный|Corn starch|玉米淀粉|Maisstärke|Almidón de maíz|Amido di mais|Amidon de maïs|Mısır nişastası|نشا الذرة|Amido de milho
+110813||Крахмал картофельный|Potato starch|马铃薯淀粉|Kartoffelstärke|Fécula de patata|Fecola di patate|Fécule de pomme de terre|Patates nişastası|نشا البطاطس|Fécula de batata
+350510||Крахмал модифицированный и декстрины|Modified starch and dextrins|变性淀粉及糊精|Modifizierte Stärke und Dextrine|Almidón modificado y dextrinas|Amido modificato e destrine|Amidon modifié et dextrines|Modifiye nişasta ve dekstrin|نشا معدل ودكسترين|Amido modificado e dextrinas
+1107||Солод|Malt|麦芽|Malz|Malta|Malto|Malt|Malt|ملت|Malte
+110900||Клейковина пшеничная (глютен)|Wheat gluten|小麦蛋白(谷朊粉)|Weizengluten|Gluten de trigo|Glutine di frumento|Gluten de blé|Buğday gluteni|جلوتين القمح|Glúten de trigo
+## Сахар и подсластители|Sugar and sweeteners|糖及甜味剂|Zucker und Süßungsmittel|Azúcar y edulcorantes|Zucchero e dolcificanti|Sucre et édulcorants|Şeker ve tatlandırıcılar|السكر والمحليات|Açúcar e adoçantes
+170199||Сахар белый|White sugar|白糖|Weißzucker|Azúcar blanco|Zucchero bianco|Sucre blanc|Beyaz şeker|سكر أبيض|Açúcar branco
+170114||Сахар-сырец тростниковый|Raw cane sugar|原糖|Rohrohrzucker|Azúcar de caña en bruto|Zucchero grezzo di canna|Sucre de canne brut|Ham kamış şekeri|سكر قصب خام|Açúcar bruto de cana
+170230||Глюкоза, декстроза и патока|Glucose, dextrose and syrups|葡萄糖、右旋糖及糖浆|Glukose, Dextrose und Sirupe|Glucosa, dextrosa y jarabes|Glucosio, destrosio e sciroppi|Glucose, dextrose et sirops|Glikoz, dekstroz ve şuruplar|جلوكوز ودكستروز وشراب|Glicose, dextrose e xaropes
+170219||Лактоза|Lactose|乳糖|Laktose|Lactosa|Lattosio|Lactose|Laktoz|لاكتوز|Lactose
+290544||Сорбит, маннит, ксилит|Sorbitol, mannitol and xylitol|山梨醇、甘露醇及木糖醇|Sorbit, Mannit und Xylit|Sorbitol, manitol y xilitol|Sorbitolo, mannitolo e xilitolo|Sorbitol, mannitol et xylitol|Sorbitol, mannitol ve ksilitol|سوربيتول ومانيتول وزيليتول|Sorbitol, manitol e xilitol
+## Белки, загустители, добавки|Proteins, thickeners and additives|蛋白、增稠剂及添加剂|Proteine, Verdickungsmittel und Zusatzstoffe|Proteínas, espesantes y aditivos|Proteine, addensanti e additivi|Protéines, épaississants et additifs|Proteinler, kıvam artırıcılar ve katkılar|البروتينات والمكثفات والإضافات|Proteínas, espessantes e aditivos
+210610||Изоляты и концентраты белка (соя, горох)|Protein isolates and concentrates (soy, pea)|大豆及豌豆蛋白|Proteinisolate und -konzentrate (Soja, Erbse)|Aislados y concentrados de proteína (soja, guisante)|Isolati e concentrati proteici (soia, pisello)|Isolats et concentrés de protéines (soja, pois)|Protein izolat ve konsantreleri (soya, bezelye)|عزلات ومركزات البروتين (صويا، بازلاء)|Isolados e concentrados proteicos (soja, ervilha)
+3503||Желатин|Gelatine|明胶|Gelatine|Gelatina|Gelatina|Gélatine|Jelatin|جيلاتين|Gelatina
+3501||Казеин и казеинаты|Casein and caseinates|酪蛋白及酪蛋白酸盐|Kasein und Kaseinate|Caseína y caseinatos|Caseina e caseinati|Caséine et caséinates|Kazein ve kazeinatlar|كازين وكازينات|Caseína e caseinatos
+130232||Камеди: гуаровая, рожкового дерева|Guar and locust bean gums|瓜尔胶及刺槐豆胶|Guar- und Johannisbrotkernmehl|Gomas guar y garrofín|Gomme di guar e carruba|Gommes de guar et de caroube|Guar ve keçiboynuzu gamı|صمغ الغوار والخروب|Gomas guar e alfarroba
+130220||Пектин|Pectin|果胶|Pektin|Pectina|Pectina|Pectine|Pektin|بكتين|Pectina
+130231||Агар-агар и каррагинан|Agar and carrageenan|琼脂及卡拉胶|Agar und Carrageen|Agar y carragenina|Agar e carragenina|Agar et carraghénane|Agar ve karragenan|أجار وكاراجينان|Ágar e carragena
+391390||Ксантановая камедь|Xanthan gum|黄原胶|Xanthan|Goma xantana|Gomma xantana|Gomme xanthane|Ksantan gam|صمغ الزانثان|Goma xantana
+291814||Кислота лимонная|Citric acid|柠檬酸|Zitronensäure|Ácido cítrico|Acido citrico|Acide citrique|Sitrik asit|حمض الستريك|Ácido cítrico
+292320||Лецитин|Lecithin|卵磷脂|Lecithin|Lecitina|Lecitina|Lécithine|Lesitin|ليسيثين|Lecitina
+210210||Дрожжи|Yeast|酵母|Hefe|Levadura|Lievito|Levure|Maya|خميرة|Fermento (levedura)
+2936|kg|Витамины|Vitamins|维生素|Vitamine|Vitaminas|Vitamine|Vitamines|Vitaminler|فيتامينات|Vitaminas
+2922||Аминокислоты (лизин, метионин, треонин)|Amino acids (lysine, methionine, threonine)|氨基酸(赖氨酸、蛋氨酸、苏氨酸)|Aminosäuren (Lysin, Methionin, Threonin)|Aminoácidos (lisina, metionina, treonina)|Aminoacidi (lisina, metionina, treonina)|Acides aminés (lysine, méthionine, thréonine)|Amino asitler (lizin, metiyonin, treonin)|أحماض أمينية (ليسين، ميثيونين، ثريونين)|Aminoácidos (lisina, metionina, treonina)
+330210|kg|Ароматизаторы пищевые|Food flavourings|食用香精|Lebensmittelaromen|Aromas alimentarios|Aromi alimentari|Arômes alimentaires|Gıda aromaları|نكهات غذائية|Aromas alimentares
+3203|kg|Красители пищевые натуральные|Natural food colours|天然食用色素|Natürliche Lebensmittelfarben|Colorantes alimentarios naturales|Coloranti alimentari naturali|Colorants alimentaires naturels|Doğal gıda boyaları|ملونات غذائية طبيعية|Corantes alimentares naturais
+3507|kg|Ферменты промышленные|Industrial enzymes|工业酶|Industrielle Enzyme|Enzimas industriales|Enzimi industriali|Enzymes industrielles|Endüstriyel enzimler|إنزيمات صناعية|Enzimas industriais
+## Полуфабрикаты для пищевых производств|Semi-finished food products|食品半成品|Lebensmittel-Halbfabrikate|Semielaborados alimentarios|Semilavorati alimentari|Produits alimentaires intermédiaires|Gıda yarı mamulleri|منتجات غذائية نصف مصنعة|Semielaborados alimentícios
+180310||Какао тёртое|Cocoa mass|可可液块|Kakaomasse|Pasta de cacao|Massa di cacao|Pâte de cacao|Kakao kitlesi|كتلة الكاكاو|Massa de cacau
+180400||Какао-масло|Cocoa butter|可可脂|Kakaobutter|Manteca de cacao|Burro di cacao|Beurre de cacao|Kakao yağı|زبدة الكاكاو|Manteiga de cacau
+180500||Какао-порошок|Cocoa powder|可可粉|Kakaopulver|Cacao en polvo|Cacao in polvere|Poudre de cacao|Kakao tozu|مسحوق الكاكاو|Cacau em pó
+180620||Шоколад и глазурь для кондитеров|Industrial chocolate and coatings|工业巧克力及涂层|Kuvertüre und Glasuren|Chocolate y coberturas industriales|Cioccolato e coperture industriali|Chocolat et nappages industriels|Endüstriyel çikolata ve kaplamalar|شوكولاتة وطلاءات صناعية|Chocolate e coberturas industriais
+200290||Паста томатная|Tomato paste|番茄酱(浓缩)|Tomatenmark|Pasta de tomate|Concentrato di pomodoro|Concentré de tomate|Domates salçası|معجون الطماطم|Polpa de tomate concentrada
+2009||Соки концентрированные|Juice concentrates|浓缩果汁|Saftkonzentrate|Zumos concentrados|Succhi concentrati|Jus concentrés|Meyve suyu konsantresi|عصائر مركزة|Sucos concentrados
+200799||Пюре и наполнители фруктовые|Fruit purees and fillings|水果泥及馅料|Fruchtpürees und -füllungen|Purés y rellenos de fruta|Puree e farciture di frutta|Purées et fourrages de fruits|Meyve püresi ve dolguları|هريس وحشوات الفواكه|Purês e recheios de frutas
+220710|l|Спирт этиловый|Ethyl alcohol|乙醇(食用酒精)|Ethylalkohol|Alcohol etílico|Alcol etilico|Alcool éthylique|Etil alkol|كحول إيثيلي|Álcool etílico
+## Бакалея и готовые продукты|Groceries and packaged food|杂货及包装食品|Trockenwaren und Fertigprodukte|Abarrotes y alimentos envasados|Alimentari confezionati|Épicerie et produits emballés|Bakkaliye ve paketli gıda|البقالة والأغذية المعبأة|Mercearia e alimentos embalados
+190219||Макаронные изделия|Pasta|意大利面食|Teigwaren|Pasta alimenticia|Pasta|Pâtes alimentaires|Makarna|معكرونة|Massas alimentícias
+1602||Консервы мясные|Canned meat|肉类罐头|Fleischkonserven|Conservas de carne|Carne in scatola|Conserves de viande|Et konservesi|لحوم معلبة|Carne enlatada
+1604||Консервы рыбные|Canned fish|鱼罐头|Fischkonserven|Conservas de pescado|Pesce in scatola|Conserves de poisson|Balık konservesi|أسماك معلبة|Conservas de peixe
+2005||Консервы овощные|Canned vegetables|蔬菜罐头|Gemüsekonserven|Conservas vegetales|Verdure in scatola|Conserves de légumes|Sebze konservesi|خضروات معلبة|Conservas de legumes
+1704||Кондитерские изделия сахарные|Sugar confectionery|糖果|Zuckerwaren|Confitería de azúcar|Confetteria|Confiserie|Şekerleme|حلويات سكرية|Confeitaria de açúcar
+1806||Шоколад и шоколадные изделия|Chocolate products|巧克力制品|Schokoladenwaren|Chocolates|Prodotti di cioccolato|Produits en chocolat|Çikolata ürünleri|منتجات الشوكولاتة|Produtos de chocolate
+1905||Печенье, вафли, хлебобулочные изделия|Biscuits, wafers and bakery|饼干、华夫及烘焙食品|Kekse, Waffeln und Backwaren|Galletas, barquillos y panadería|Biscotti, wafer e prodotti da forno|Biscuits, gaufrettes et boulangerie|Bisküvi, gofret ve unlu mamuller|بسكويت وويفر ومخبوزات|Biscoitos, wafers e panificados
+2103||Соусы и приправы|Sauces and seasonings|调味酱及调味品|Saucen und Würzmittel|Salsas y condimentos|Salse e condimenti|Sauces et condiments|Sos ve çeşniler|صلصات وبهارات|Molhos e temperos
+2201|l|Вода питьевая и напитки|Bottled water and soft drinks|瓶装水及饮料|Wasser und Erfrischungsgetränke|Agua embotellada y refrescos|Acqua e bibite|Eaux et boissons|Şişe suyu ve içecekler|مياه معبأة ومشروبات|Água engarrafada e bebidas
+2104||Супы, детское питание и продукты быстрого приготовления|Soups, baby food and instant meals|汤料、婴儿食品及方便食品|Suppen, Babynahrung und Fertiggerichte|Sopas, alimentos infantiles e instantáneos|Zuppe, alimenti per l'infanzia e istantanei|Soupes, aliments bébé et plats instantanés|Çorba, bebek maması ve hazır gıda|حساء وأغذية أطفال ووجبات سريعة التحضير|Sopas, alimentos infantis e instantâneos

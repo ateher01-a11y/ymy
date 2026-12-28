@@ -1,0 +1,36 @@
+{
+  "title": "How to Find an HS Code: A Step-by-Step Classification Method",
+  "description": "How to find an HS code for your product: code structure, the 6 General Interpretative Rules, where to verify a code and how to get a binding ruling.",
+  "keywords": ["how to find an HS code", "HS code lookup", "tariff classification", "General Interpretative Rules", "binding tariff ruling", "HS code by product description", "TN VED EAEU code"],
+  "body": "How to find an HS code when your supplier sent nothing but an invoice with a product name? The code sets the duty rate, import VAT, whether you need certificates or licences, so it should be chosen before the contract is signed, not at the border. Below is the working classification method customs brokers use, plus the typical mistakes that lead to a declaration being amended after release.\n\n## How an HS code is built\n\nThe Harmonized System (HS) of the World Customs Organization is used by more than 200 countries. The first 6 digits are the same almost everywhere; further digits are national detail:\n\n- **2 digits — chapter** (e.g. 84, machinery and mechanical appliances);\n- **4 digits — heading** (8413, pumps for liquids);\n- **6 digits — HS subheading** (8413 70, other centrifugal pumps);\n- **8–12 digits — national tariff line**, which carries the duty rate and controls: CN/TARIC in the EU, HTSUS in the US, TN VED (10 digits) in the Eurasian Economic Union (EAEU: Russia, Kazakhstan, Belarus, Armenia, Kyrgyzstan).\n\nSo a 6-digit code from a Chinese or Turkish supplier is a good hint, not a final answer: the remaining digits must be chosen under the rules of the importing country.\n\n[[fig:1]]\n\n## The General Interpretative Rules (GIR)\n\nClassification is not a keyword search. It follows six General Rules for the Interpretation of the HS, identical in every HS country.\n\n1. **GIR 1** — the terms of the headings and the section and chapter notes decide; section titles are for reference only.\n2. **GIR 2(a)** — incomplete or unassembled goods are classified as the finished article if they have its essential character. A machine tool shipped in three crates is still a machine tool.\n3. **GIR 2(b)** — mixtures and goods of several materials are sent on to rule 3.\n4. **GIR 3** — between two possible headings choose: (a) the most specific description; (b) the material or component giving the essential character (sets, mixtures); (c) the heading that comes last in numerical order.\n5. **GIR 4** — goods that fit nowhere go to the heading for the most akin goods.\n6. **GIR 5 and 6** — packing and cases normally follow the goods, and subheadings are compared only at the same level, by the same rules.\n\n## How to find an HS code: the step-by-step method\n\nStart from a technical description: what the product is made of, how it works, what it is used for and in what form it is shipped. Then find the section and chapter, read their notes (goods are often excluded right there) and work through the GIR from the top. Check the chosen code against the WCO Explanatory Notes, published classification decisions and rulings of the importing country.\n\n[[fig:2]]\n\nFor raw materials and fuels the key criteria often come from the quality certificate — see how this works for petroleum in [HS code 2710](/blog/fuel-hs-codes-2710).\n\n## Typical mistakes and what they cost\n\n| Mistake | Consequence |\n|---|---|\n| Code copied from an old declaration or the supplier | Different rate, extra duty and VAT |\n| Classified by name, not by function | Declaration amended after release |\n| Spare part classified apart from the machine | Dispute over the notes to Section XVI |\n| Chapter notes ignored | Wrong controls: certificates, licences |\n\nWith a wrong code customs reassess duties with interest and may impose penalties. You can estimate the difference in advance — see [import duty calculation](/blog/import-duties-calculation).\n\n> If the product is new, complex or the rates of the candidate codes differ a lot, apply for an advance or binding ruling (BTI in the EU, CBP ruling in the US, a preliminary decision of the Federal Customs Service in Russia). It binds customs, typically for about 3 years, but takes weeks to months — apply early and check the procedure with your broker.\n\n[[fig:3]]\n\n## How to find an HS code on the portal\n\nThe portal has an [HS and TN VED code directory](/hs): search by description or by code, see the structure of the heading and related measures. Suppliers state the code in product cards in the [catalog](/catalog?q=centrifugal+pumps) — ask the seller for a technical description and check the code before payment. For large orders, post a tender and state who is responsible for classification and customs clearance; agree the final code with your customs broker.",
+  "faq": [
+    {"q": "Can I find an HS code myself?", "a": "Yes, the declarant may classify goods under the GIR and Explanatory Notes. But the declarant is liable for errors, so complex cases go to a broker or a binding ruling."},
+    {"q": "What is the difference between an HS code and a national tariff code?", "a": "The HS code is the first 6 digits shared worldwide. National tariffs add 2–6 more digits, and the duty rate and import controls are attached to that full code."},
+    {"q": "Can I use the code from the supplier's documents?", "a": "Only as a starting point. The supplier gives the export country's code, and usually only the first 6 digits match the importing country's tariff."},
+    {"q": "What is a binding tariff ruling?", "a": "A written decision by customs on how a specific product is classified, issued on request. It binds customs for its validity period, typically around 3 years, unless the rules change."}
+  ],
+  "figures": [
+    {"type": "facts", "title": "The HS code in numbers", "items": [
+      {"value": "21", "label": "sections of the Harmonized System"},
+      {"value": "97", "label": "chapters, incl. reserved 77"},
+      {"value": "6 digits", "label": "shared HS code, 200+ countries"},
+      {"value": "10 digits", "label": "full EAEU TN VED code"},
+      {"value": "6 rules", "label": "General Interpretative Rules"}
+    ]},
+    {"type": "steps", "title": "How to find an HS code", "steps": [
+      {"title": "Describe the goods", "text": "Material, function, use, form of shipment"},
+      {"title": "Section and chapter", "text": "Find the chapter and read its notes"},
+      {"title": "GIR 1–6", "text": "Heading, then subheading and tariff line"},
+      {"title": "Verify", "text": "Explanatory Notes, rulings, practice"},
+      {"title": "Confirm", "text": "Customs broker or binding ruling"}
+    ]},
+    {"type": "compare", "title": "Code length and binding rulings by country", "columns": ["Country", "Nomenclature and digits", "Binding ruling"], "rows": [
+      {"label": "EAEU", "values": ["TN VED, 10 digits", "FCS preliminary decision"]},
+      {"label": "EU", "values": ["CN 8, TARIC 10 digits", "BTI"]},
+      {"label": "USA", "values": ["HTSUS, 10 digits", "CBP binding ruling"]},
+      {"label": "China", "values": ["10 digits", "Customs advance ruling"]},
+      {"label": "Turkey", "values": ["GTİP, 12 digits", "BTB"]},
+      {"label": "Brazil", "values": ["NCM, 8 digits", "Solução de Consulta"]}
+    ]}
+  ]
+}

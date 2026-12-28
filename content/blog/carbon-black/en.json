@@ -1,0 +1,125 @@
+{
+  "title": "Carbon black grades for rubber under GOST 7885-86",
+  "metaTitle": "Carbon black grades under GOST 7885-86: iodine, DBP and lots",
+  "description": "Russian P234, P324 and P514 blacks with their iodine and DBP limits, pellet and powder forms, lot acceptance, and why digits shared with ASTM names do not make grades equal.",
+  "keywords": [
+    "carbon black grades",
+    "carbon black",
+    "furnace carbon black",
+    "GOST 7885-86",
+    "iodine number DBP absorption"
+  ],
+  "body": "Russian rubber-grade carbon black is made to GOST 7885-86, which applies with Amendment No. 4 in force since 1 January 2009 and lists ten grades: P245, P234, K354, P324, P514, P701, P702, P705, P803 and T900. The letter shows the production process, and the grade description gives activity, fineness and structure. Outside Russia rubber blacks are named under the ASTM D1765 classification, with names such as N234, and the two systems do not map digit for digit.\n\n## How GOST grade letters and activity are set\n\nP stands for furnace black made from liquid hydrocarbon feedstock, K for channel black produced in a diffusion flame from natural or associated gas, and T for thermal black made by thermal decomposition of natural gas. The exception is P701, which is made from natural gas, alone or with liquid feedstock added.\n\nBy activity P245 is highly active, P234, K354 and P324 are active, P514 is medium-active, P701, P702 and P705 are semi-active, and P803 and T900 are low-active. Structure is high in P245, medium in P234 and P324 and low in K354. The difference shows in the table of limits below.\n\n[[fig:1]]\n\n## Iodine number and DBP absorption under GOST 7885-86\n\nIodine number is specified for four grades: P245 at 121 ± 6 g/kg, P234 at 105 ± 6 g/kg, P324 at 84 ± 6 g/kg and P514 at 43 ± 4 g/kg. It falls with activity. Dibutyl phthalate (DBP) absorption reflects structure: P245 at 103 ± 5 cm³/100 g, P234 at 101 ± 4, P705 at 110 ± 5 and P701 at 65 ± 5.\n\nFor P234 and P514, the grades meant for mechanical rubber goods, the pH of a water slurry is 7–9. In P245 and P234 the gap between specific adsorption surface and specific external surface may not exceed 10 m²/g. No grade may contain foreign matter.\n\n## Swapping an imported carbon black grade for a GOST one\n\nGOST 7885-86 gives no ASTM equivalent for any of its grades. A typical mistake is to treat P234 as N234 because the digits match. The match is in the name only. The Russian standard defines P234 by its own limits, an iodine number of 105 ± 6 g/kg and DBP absorption of 101 ± 4 cm³/100 g, and nothing in it ties those figures to a foreign grade. N234 sits elsewhere: a Sid Richardson N234 data sheet marketed by Harwick Standard lists typical iodine adsorption of 120 mg/g (ASTM D1510) and an oil absorption number of 125 cc/100 g (ASTM D2414), which it says agree with the ASTM D1765 target values.\n\nWe recommend comparing the certificate of the Russian lot with the specification of the grade it replaces, value by value, and running a trial compound before switching the line. Check which test method stands behind each figure, because a structure value measured by one method cannot simply be set against one measured by another.\n\n## Pelletised and powder carbon black grades\n\nP245, P234, K354, P324, P514, P701 and P702 are made only as pellets. P705 and P803 come in both forms, and T900 is made as powder. For the powder form DBP absorption is 120 ± 5 cm³/100 g for P705 and 93 ± 7 cm³/100 g for P803, with ash of no more than 0.20% in both.\n\nHere the mistake is ordering P803 or P705 without the form and then checking the lot against the pellet table. Write the grade with the form and the pelletising method (dry or wet) into the contract, because the acceptance limits depend on them.\n\n[[fig:2]]\n\n## Quality certificate and lot acceptance\n\nA lot under GOST 7885-86 is one grade, no more than 60 t, with one quality certificate. It gives the producer, grade, pelletising method, lot number, production date, net weight, test results and the standard. For bagged product the buyer samples 2% of the bags in the lot, and no fewer than five bags when the lot has up to 250. The combined sample is 0.5 kg or more.\n\nEvery grade has a shelf life of 12 months from production, so match the date on the certificate to your mixing schedule. Amendment No. 4 rates the product as hard to ignite, not self-heating and not prone to spontaneous combustion, with a self-ignition point above 250 °C. A fire from an open flame is put out with steam or finely sprayed water, followed by 48 hours of watching for smouldering.\n\nOffers from plants and traders are in the [catalog of rubber-grade blacks](/catalog?q=carbon+black), and a seller can be screened with the [counterparty check](/check). The elastomers for the same compounds are described in the article on [types of synthetic rubber](/blog/rubber-synthetic), and a regular volume can go out as a [tender with the grade and form](/rfq).",
+  "faq": [
+    {
+      "q": "What does the letter P mean in a Russian black grade?",
+      "a": "Under GOST 7885-86 P is furnace black, K is channel black and T is thermal black."
+    },
+    {
+      "q": "Is P234 the same as N234?",
+      "a": "No. GOST 7885-86 defines P234 by its own limits, an iodine number of 105 ± 6 g/kg and DBP absorption of 101 ± 4 cm³/100 g, and declares no foreign equivalent. Compare certificate values and run a trial compound before switching."
+    },
+    {
+      "q": "How long can it be stored?",
+      "a": "GOST 7885-86 sets a shelf life of 12 months from production for every grade, provided transport and storage rules are kept."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 7885-86 Carbon black for rubber production. Specifications (Amendment No. 4)",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/21/gost_7885-86_mezhgosudarstvennyy_standart_uglerod.html"
+    },
+    {
+      "title": "Amendment No. 4 to GOST 7885-86",
+      "url": "https://meganorm.ru/mega_doc/norm/prikaz/48/izmenenie_N_4_gost_7885-86_uglerod_tekhnicheskiy_dlya.html"
+    },
+    {
+      "title": "N234 Carbon Black, typical properties (Harwick Standard / Sid Richardson data sheet)",
+      "url": "https://www.harwick.com/files/tds/N234_CARBON_BLACK.PDF"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Carbon black grades under GOST 7885-86",
+      "columns": [
+        "Grade",
+        "Activity",
+        "DBP absorption, cm³/100 g"
+      ],
+      "rows": [
+        {
+          "label": "P245",
+          "values": [
+            "highly active",
+            "103 ± 5"
+          ]
+        },
+        {
+          "label": "P234",
+          "values": [
+            "active",
+            "101 ± 4"
+          ]
+        },
+        {
+          "label": "P324",
+          "values": [
+            "active",
+            "100 ± 5"
+          ]
+        },
+        {
+          "label": "P514",
+          "values": [
+            "medium-active",
+            "101 ± 4"
+          ]
+        },
+        {
+          "label": "P701",
+          "values": [
+            "semi-active",
+            "65 ± 5"
+          ]
+        },
+        {
+          "label": "P705",
+          "values": [
+            "semi-active",
+            "110 ± 5"
+          ]
+        },
+        {
+          "label": "P803",
+          "values": [
+            "low-active",
+            "83 ± 7"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Iodine number under GOST 7885-86, g/kg",
+      "items": [
+        {
+          "value": "121 ± 6",
+          "label": "P245"
+        },
+        {
+          "value": "105 ± 6",
+          "label": "P234"
+        },
+        {
+          "value": "84 ± 6",
+          "label": "P324"
+        },
+        {
+          "value": "43 ± 4",
+          "label": "P514"
+        }
+      ]
+    }
+  ]
+}

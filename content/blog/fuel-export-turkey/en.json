@@ -1,0 +1,101 @@
+{
+  "title": "How to export petroleum products to Turkey under EPDK rules",
+  "metaTitle": "How petroleum exports to Turkey work under EPDK and Russian rules",
+  "description": "What to check before shipping fuel to Turkey: the current Russian ban on diesel exports, the buyer's EPDK import licence, sea Incoterms, sampling and export documents.",
+  "keywords": [
+    "petroleum exports to Turkey",
+    "EPDK fuel import licence",
+    "Turkish Petroleum Market Law 5015",
+    "Russian diesel export ban",
+    "fuel export Incoterms"
+  ],
+  "body": "Petroleum exports to Turkey from Russia start with two checks: whether the product may leave Russia at all on the planned date, and whether the Turkish buyer holds a licence from the regulator EPDK to import fuel. Incoterms, freight and documents are discussed only after both answers are known.\n\n## Russian bans that affect petroleum exports to Turkey\n\nRussian Government Decree No. 954 of 30 July 2026, as amended by Decree No. 1436 of 31 October 2026, bans commercial exports of diesel fuel, marine fuel and gasoils until 31 January 2027 inclusive. The ban also covers shipments by refineries themselves, which earlier had until 31 October 2026. Paragraph 2 of the decree exempts international transit, humanitarian aid, fuel in vehicles' technical tanks, ship and aircraft stores, supplies to certain Russian facilities and organisations abroad and other special cases, some of them in unpublished provisions. The list is narrow. According to a tks.ru report of 31 October 2026, the government intended to let about 2.15 million tonnes go abroad in November 2026, but that figure is a plan rather than confirmed permits.\n\nUntil 31 January 2027 a commercial diesel export therefore needs a specific legal basis under Decree No. 954, and the seller should name that basis in the contract before delivery periods are set. The status of gasoline and other products is checked separately on the contract date, because the government has extended and amended these temporary bans repeatedly. Third-country sanctions that touch banks, insurance and freight are reviewed by a lawyer before the contract is signed.\n\n[[fig:1]]\n\n## EPDK import licence of the Turkish buyer\n\nThe Turkish market is governed by the Petroleum Market Law No. 5015, adopted on 4 December 2003 and in force since its publication on 20 December 2003 (Resmî Gazete No. 25322). Under Article 9, oil and fuel from abroad may be bought only by holders of a refinery or distributor licence and by licensed bunker supply companies (ihrakiye teslim şirketi). A distributor imports only the fuel types listed in its licence, and only after notifying EPDK that the import matches its marketing forecast.\n\nImports pass through authorised customs posts. Those posts need equipment for technical measurement. Under Article 4, licence holders must supply fuel that meets the technical regulations of the EPDK Board, so the quality figures of the cargo are checked against Turkish requirements before loading.\n\nA typical mistake is to sign with a Turkish trader who has no distributor licence and to assume that someone will clear the cargo somehow. We would ask for the number and a copy of the EPDK licence before sending a commercial offer.\n\n[[fig:2]]\n\n## Incoterms and shipping for fuel exports to Turkey\n\nSeaborne parcels are usually sold FOB, CFR or CIF under Incoterms 2020, and these rules apply only to sea and inland waterway transport. Under FOB the importer arranges freight and insurance, whereas under CIF the seller takes them on. The differences are set out in the [Incoterms reference](/incoterms), and the choice of ship and freight rates in the article on [product tanker chartering](/blog/tanker-freight-product-tankers).\n\nRoutes and discharge ports can be compared on the [sea routes page](/routes). Voyage time, laytime and demurrage go into the contract, otherwise time at the berth falls on whichever side did not agree the terms.\n\n## Quality, sampling and export documents\n\nAt export loading, quantity and quality are usually confirmed by an independent surveyor, whose work and sampling are covered in the article on [inspection at petroleum loading](/blog/fuel-sampling-surveyor). Under clause 6.2 of GOST 2517-2012 the composite sample for seaborne export is split into five parts. That clause sets no storage period. Clause 6.7 gives 45 days for petroleum products in general and 3 months for export shipments, while clause 6.9, written for products intended for export, sets 4 months. Keep the arbitration sample for 4 months under clause 6.9 and fix the period in the contract because the two clauses differ.\n\nThe Russian export declaration is filed under a code in HS heading 2710 with the contract, the invoice and the quality passport of the batch attached. Duty rates and declaration rules on the loading date are confirmed with a customs broker.\n\n## Suppliers and counterparty checks\n\nOffers with their loading basis are listed in the [petroleum products catalogue](/catalog?q=petroleum+products). The Russian counterparty can be screened with the [counterparty check](/check), and the Turkish side is asked for its EPDK licence. Payment on the portal runs by bank transfer under the contract with the supplier, and a letter of credit is agreed with the supplier separately.",
+  "faq": [
+    {
+      "q": "Can diesel be exported from Russia to Turkey right now?",
+      "a": "Decree No. 954 as amended by No. 1436 bans exports of diesel, marine fuel and gasoils until 31 January 2027, including shipments by refineries. Only the cases listed in paragraph 2 of the decree are exempt, so an ordinary commercial deal needs a specific legal basis under it."
+    },
+    {
+      "q": "Who in Turkey may buy imported fuel?",
+      "a": "Under Article 9 of Law No. 5015, holders of an EPDK refinery or distributor licence and licensed bunker supply companies."
+    },
+    {
+      "q": "Which Incoterms rule suits a seaborne fuel delivery?",
+      "a": "Usually FOB, CFR or CIF under Incoterms 2020. Under FOB the buyer arranges freight and insurance, under CIF the seller does."
+    }
+  ],
+  "figures": [
+    {
+      "type": "steps",
+      "title": "Checks before exporting fuel to Turkey",
+      "steps": [
+        {
+          "title": "Russian bans",
+          "text": "Diesel and gasoils banned until 31.01.2027 save decree exemptions"
+        },
+        {
+          "title": "EPDK licence",
+          "text": "Refinery or distributor"
+        },
+        {
+          "title": "Basis",
+          "text": "FOB, CFR or CIF under Incoterms 2020"
+        },
+        {
+          "title": "Inspection",
+          "text": "Surveyor, sampling to GOST 2517-2012"
+        },
+        {
+          "title": "Declaration",
+          "text": "HS heading 2710, quality passport"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Who may import fuel into Turkey under Law No. 5015",
+      "columns": [
+        "Licence",
+        "Right to import",
+        "Condition"
+      ],
+      "rows": [
+        {
+          "label": "Refinery",
+          "values": [
+            "Crude oil and fuel",
+            "EPDK licence"
+          ]
+        },
+        {
+          "label": "Distributor",
+          "values": [
+            "Fuel types in the licence",
+            "Notice to EPDK"
+          ]
+        },
+        {
+          "label": "Bunker supply (ihrakiye)",
+          "values": [
+            "Fuel for ships",
+            "EPDK licence"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Russian diesel export ban extended to 31 January 2027 (Decree No. 1436 of 31.10.2026 amending No. 954)",
+      "url": "https://www.tks.ru/news/nearby/2026/10/31/0003/zapret-na-eksport-diztopliva-iz-rossii-prodlen-do-kontsa-yanvarya-2027-goda/"
+    },
+    {
+      "title": "Petrol Piyasası Kanunu No. 5015 (Resmî Gazete 20.12.2003/25322)",
+      "url": "https://www.lexpera.com.tr/mevzuat/kanunlar/petrol-piyasasi-kanunu-5015"
+    },
+    {
+      "title": "GOST 2517-2012 Oil and petroleum products. Sampling methods",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/15/gost_2517-2012_mezhgosudarstvennyy_standart_neft_i.html"
+    }
+  ]
+}

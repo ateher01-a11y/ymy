@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.6,
+    "classicNausea": 4.24
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean. All limits (п. 4.2, MMA 1,3/1,0/отсутствие, oxygenates, aromatics 42/35, olefins 18, benzene 5/1, O2 2,7%, RON/MON 80/76, ГОСТ 32513-2023 from 03.02.2025, п. 4.5, AI-92/95/98 octane, Belarus MMA ban) confirmed in ТР ТС 013 and ГОСТ 32513-2023. Water 62.6% is above the 60% target but within the 65% limit; optional polish: the short sentence 'Октан её не спасает.' repeats the previous one."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

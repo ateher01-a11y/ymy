@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 57.1,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: grammar («доля хлорида натрия … его»). Confirmed in meganorm Data/536/53620.pdf (table 1 read from the rendered page 5, clauses via pdftotext): NaCl ТР 0,05 / ТД 3,5 / РМ-А 0,024 / РМ-Б 0,040; Fe РМ-А 0,0015, ТД 0,03 as Fe2O3; п. 8.3 tank code L4BN and stainless/rubber-lined tanks for medicine and artificial fibre; п. 8.5 heating below 10 °C; п. 9.2 one-year guarantee; п. 3.4.2 ТД in steel drums 50–180 dm³ (now named). Clause numbers added in body."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

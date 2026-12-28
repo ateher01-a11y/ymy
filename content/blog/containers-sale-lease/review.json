@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.6,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "lint ok; main query 'used shipping container' in metaTitle. Checked in sources this run: BIC (U/J/Z, check digit, 1972 ISO adoption, only BIC-registered codes in transport/customs docs), CSC Russian text (plate fields incl. 1.8 g stacking and racking load, Art. VI control limited to plate), RS Rules 2015 (first exam ≤5 years, then ≤30 months; ACEP thorough exam at major repair/refurbishment/on-off-hire, 3.3.2 at least every 30 months), stroyinf GOST R 52524-2019 (in force 01.01.2020, ISO 6346:1995+Amd.3:2012), CSI grading (CW implies valid CSC, WWT not safe for cargo unless CSC, IICL strictest). Recommendation and typical mistake present; no platform-facts conflict."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: ГОСТ Р 52524-2005 replaced by ГОСТ Р 52524-2019 (in force 01.01.2020, MOD to ISO 6346:1995 incl. Amd.3:2012; U/J/Z and BIC confirmed in the 2019 text, files.stroyinf.ru/Index/71/71640.htm) in body, FAQ and sources; ACEP full examination at least every 30 months per RS Rules 3.3.2 added to body and FAQ"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

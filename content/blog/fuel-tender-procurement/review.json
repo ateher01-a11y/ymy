@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T13:30:00+00:00",
+  "advego": {
+    "water": 62.2,
+    "classicNausea": 3.0
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ru ok; Advego water 62.2% (target ≤60), nausea 3.0. Confirmed: 223-ФЗ ст. 3.2 ч. 17/19 (конкурс, аукцион ≥15 days before end of applications), ч. 21 (запрос котировок ≥5 working days), ч. 23 (запрос предложений ≥7 working days before it is held), ч. 15 (contract 10–20 days after the final protocol, other terms on approval/complaint), consultant ред. 08.08.2024; ТР ТС 013/2011 п. 4.13 passport per batch and its contents, ст. 6 declaration before release, К-class as «классификационный код»; ДТ-З-К5 per ГОСТ 32511-2013. Platform claims (tenders/reverse auctions on /rfq, bank transfer, LC/deferral with supplier) match platform-facts. Non-blocking: the lead «Как подготовить тендер на поставку топлива, решают четыре блока документации» reads like a pasted query; consider «Чтобы подготовить тендер на поставку топлива, нужны четыре блока документации: …»."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

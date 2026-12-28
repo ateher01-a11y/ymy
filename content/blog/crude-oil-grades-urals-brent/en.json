@@ -1,0 +1,136 @@
+{
+  "title": "Urals vs Brent crude oil grades compared",
+  "metaTitle": "Urals vs Brent crude: sulphur, API gravity and pricing basis",
+  "description": "How Urals and Brent crude differ in sulphur and density, which GOST R 51858-2020 class each falls into, and how Argus links Urals prices to North Sea Dated.",
+  "keywords": [
+    "urals vs brent",
+    "urals crude",
+    "crude oil grades Urals Brent",
+    "Urals sulphur and API gravity",
+    "North Sea Dated Urals differential"
+  ],
+  "body": "Urals vs Brent comes down first to sulphur and density. The Argus methodology for Russian crude exports, last updated in October 2026, uses third-quarter 2026 qualities of 29.81–30.89° API and 1.68–1.73% sulphur for seaborne Urals, depending on the loading port. Pipeline deliveries to Belarus are given at 1.75%. The BP assay of Brent Blend gives 38.0° API and 0.42% sulphur. The second difference is their role: Argus builds Urals export netbacks from the North Sea Dated benchmark plus a Urals differential.\n\n## Crude oil grades by API gravity, sulphur and density\n\nMost of the market describes crude by API gravity, where a higher figure means a lighter oil. Argus also gives a conversion factor for each grade, 7.1707–7.2187 barrels per tonne for the Russian blend. By our own calculation with 0.158987 m³ per barrel, that is roughly 871–877 kg/m³. The figure helps when a contract is written in tonnes and a quote in barrels.\n\nThe fullest classification of crude for Russian supplies is the national standard GOST R 51858-2020, approved by Rosstandart order No. 726-st of 1 October 2020. It has four sulphur classes. Low-sulphur goes up to 0.60%, sulphurous over 0.60 to 1.80%, high-sulphur over 1.80 to 3.50% and extra high-sulphur above 3.50%. With 1.68–1.75% sulphur, the Russian blend falls into class 2, close to its upper limit of 1.80%. Brent Blend, at 0.42%, is class 1.\n\nIts second axis is density, which gives five types. Table 2 states each limit at both 20 °C and 15 °C: extra light up to 830.0 kg/m³ (833.7 at 15 °C), light up to 850.0 (853.6), medium up to 870.0 (873.5), heavy up to 895.0 (898.4) and bituminous above that. At roughly 871–877 kg/m³ it sits on the border between medium and heavy. So the type of a specific parcel is read from its passport, checking which of the two temperatures it uses. For export crude the letter \"e\" (э) is added to the type, and fraction yield and paraffin content are taken into account.\n\n[[fig:1]]\n\n## How Argus links Urals crude to North Sea Dated\n\nIn the Argus netback table, the export price at Primorsk, Ust-Luga or Novorossiysk starts from the average of North Sea Dated assessments for the month. The average Urals differential for the month of loading is then applied. Loading costs and pipeline tariffs from Nizhnevartovsk in West Siberia are deducted. Pipeline deliveries to Slovakia and Hungary follow the same scheme with their own differentials for the month of delivery.\n\nThe same methodology lists several Russian grades side by side. Siberian Light at Novorossiysk is given at 35.10° API and 0.55% sulphur, and ESPO Blend at Kozmino at 35.03° API and 0.60%, so not every Russian export crude is sour.\n\n## Urals crude and its official monthly value\n\nThe data published for Russia's mineral extraction tax on oil give the average Urals price in US dollars per barrel for each month, with the Ministry of Economic Development named as the source. Together with the average dollar rate, it feeds the Kc coefficient and the tax per tonne. This figure matters for producers rather than for a buyer's contract.\n\n## Urals vs Brent: why the two grades are valued differently\n\nThe gap starts with quality, because a sulphurous class 2 crude with a medium-to-heavy density yields a different product slate than a light, low-sulphur one. The Argus scheme shows that quality is only part of the price. The differential is set by the market for each month of loading. Transport to the port is a separate line. A typical trader's mistake is to carry one blend's differential over to another without reading the passport, even though two class 2 crudes can belong to different density types.\n\n[[fig:2]]\n\n## What the crude grade means for buyers of oil products\n\nThe crude grade shapes a refinery's product slate, not the quality of finished fuel. Diesel sold under EN 590 or GOST 32511 has to meet that standard whatever crude it came from. We advise comparing offers by the product passport and grade, not by the crude behind them.\n\nWhich products come out of a barrel or a tonne of crude in Russia and the US is covered in the article on [refinery product yields](/blog/refinery-products-yield), and how quotes are assessed is explained in [Platts and Argus benchmarks](/blog/platts-argus-price-benchmarks). Offers with delivery to your city are in the [petroleum products catalog](/catalog?q=petroleum+products), and trading venues are listed on the [commodity exchanges page](/exchanges).",
+  "faq": [
+    {
+      "q": "How is the Urals price linked to Brent?",
+      "a": "In the Argus netback scheme, Urals at Baltic and Black Sea ports is priced as the monthly average of North Sea Dated assessments plus the average Urals differential for the month of loading."
+    },
+    {
+      "q": "Where is the official monthly Urals value published?",
+      "a": "The average monthly Urals price in dollars per barrel is published for calculating Russia's mineral extraction tax on oil, with the Ministry of Economic Development as its source."
+    },
+    {
+      "q": "Is Urals a sour crude?",
+      "a": "Yes. Argus uses third-quarter 2026 Urals sulphur of 1.68–1.73% for seaborne cargoes and 1.75% for pipeline deliveries to Belarus, which is class 2, sulphurous, under GOST R 51858-2020 (over 0.60 to 1.80%). Brent Blend at 0.42% in the BP assay is class 1, low-sulphur."
+    },
+    {
+      "q": "What is the density of Urals in kg/m³?",
+      "a": "Argus gives Urals conversion factors of 7.1707–7.2187 barrels per tonne, which by our calculation is roughly 871–877 kg/m³. The exact density of a parcel is taken from its passport."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Urals and Brent: quality and pricing",
+      "columns": [
+        "Indicator",
+        "Brent",
+        "Urals"
+      ],
+      "rows": [
+        {
+          "label": "Sulphur, % mass",
+          "values": [
+            "0.42",
+            "1.68–1.75"
+          ]
+        },
+        {
+          "label": "API gravity, °",
+          "values": [
+            "38.0",
+            "29.81–30.89"
+          ]
+        },
+        {
+          "label": "GOST R 51858 class",
+          "values": [
+            "1, low-sulphur",
+            "2, sulphurous"
+          ]
+        },
+        {
+          "label": "Source",
+          "values": [
+            "BP assay",
+            "Argus, 3Q26"
+          ]
+        },
+        {
+          "label": "Price basis",
+          "values": [
+            "North Sea Dated",
+            "Dated + differential"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Crude sulphur classes, GOST R 51858-2020",
+      "columns": [
+        "Class",
+        "Name",
+        "Sulphur, % mass"
+      ],
+      "rows": [
+        {
+          "label": "1",
+          "values": [
+            "Low-sulphur",
+            "up to 0.60"
+          ]
+        },
+        {
+          "label": "2",
+          "values": [
+            "Sulphurous",
+            "0.61–1.80"
+          ]
+        },
+        {
+          "label": "3",
+          "values": [
+            "High-sulphur",
+            "1.81–3.50"
+          ]
+        },
+        {
+          "label": "4",
+          "values": [
+            "Extra high-sulphur",
+            "above 3.50"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Argus Russian Crude Exports methodology (last updated October 2026): 3Q26 qualities and netback formulas",
+      "url": "https://www.argusmedia.com/-/media/Files/methodology/argus-russian-crude-exports.ashx"
+    },
+    {
+      "title": "BP crude assays: Brent Blend (API 38.0, sulphur 0.42 wt%)",
+      "url": "https://www.bp.com/en/global/bp-trading-and-shipping/documents-and-downloads/technical-downloads/crudes-assays.html"
+    },
+    {
+      "title": "GOST R 51858-2020 Crude oil. General specifications",
+      "url": "https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/11/gost_r_51858-2020_natsionalnyy_standart_rossiyskoy.html"
+    },
+    {
+      "title": "ConsultantPlus: data for calculating the mineral extraction tax on oil, average Urals price (archive 2022–2025)",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_50642/047c581bec40b8591bc810ad13f28cb982c95335/"
+    }
+  ]
+}

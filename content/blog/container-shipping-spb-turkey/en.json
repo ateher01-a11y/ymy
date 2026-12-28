@@ -1,0 +1,102 @@
+{
+  "title": "Container shipping from St Petersburg to Turkey step by step",
+  "metaTitle": "Shipping to Turkey from St Petersburg: container line guide",
+  "description": "How a container moves from St Petersburg to a Turkish port: line schedules under Russian maritime law, export clearance, the bill of lading, the right Incoterms rule and the charges.",
+  "keywords": [
+    "shipping to turkey",
+    "container shipping St Petersburg Turkey",
+    "sea freight Russia to Turkey",
+    "FCA for containers"
+  ],
+  "body": "Container shipping to Turkey from St Petersburg runs on regular sea lines: the exporter books space with the line operator, delivers the loaded box to the terminal, clears export under the EAEU Customs Code and receives a bill of lading. There is no single transit time for the route. It is built from the vessel schedule, any transhipment and the work of the ports, so you read it in the schedule of a specific line for the sailing date.\n\n## Line schedules and transit time for shipping to Turkey\n\nChapter VII.1 of the Russian Merchant Shipping Code sets rules for registered sea lines, so check first whether the service you book is registered under it. If it is, Article 114.4 obliges the operator to set its schedule for at least the next three months and names the mandatory ports of call, their order and the planned dates of arrival at the port of destination. A deviation of up to four days is allowed. The schedule together with the maximum charge for carrying a unit of cargo must be posted free of charge on the operator's website.\n\nWhatever the line, take the voyage time from the schedule of the chosen sailing rather than from an advert promising delivery in so many days, and ask the operator for the planned arrival date in Turkey in writing.\n\n[[fig:1]]\n\n## What the full door-to-door time includes\n\nThe whole journey is longer than the sea passage. From the shipper's warehouse to the consignee it includes trucking the container to the terminal before the cut-off, waiting for the vessel, the passage itself, transhipment at an intermediate port if the service is not direct, discharge and release in Turkey. Transhipment and port delays make most of the difference between services, so ask whether the sailing is direct and, if not, where the box changes ships.\n\nWhere Russian law governs the carriage, Article 170(2) of the Code caps the carrier's liability for delay at the amount of freight payable under the contract. A line will not pay for an expensive standstill at the buyer's plant, and that risk belongs in the sales contract.\n\n## Booking and documents when shipping to Turkey\n\nEverything starts with the booking. The exporter reserves a sailing and either receives an empty container or brings the cargo to the terminal. The goods are then placed under the export procedure, which under Article 140 of the EAEU Customs Code means paying export duties where they apply and observing prohibitions and restrictions. Import clearance in Turkey and the consignee's document pack are confirmed with a customs broker on the Turkish side.\n\nOnce the cargo is accepted, the carrier issues a bill of lading at the shipper's request (Article 142). Article 144 lists its contents: the carrier, ports of loading and discharge, shipper, consignee, description of the goods, number of packages, weight, apparent condition of the packing, and the freight if the consignee pays it. Types of bill and how to handle them are covered in the article on [the bill of lading](/blog/bill-of-lading).\n\n> A typical mistake is to write \"1 container\" on the bill without the number of packages inside. Under Article 170(4) of the Code, and under the same rule in Article IV, rule 5(c) of the Hague-Visby Rules, the whole box then counts as one package, and the limit of liability for loss is calculated as for one package.\n\n[[fig:2]]\n\n## Incoterms rule for a container\n\nThe ICC splits the 11 Incoterms 2020 rules into seven for any mode of transport, multimodal carriage included, and four for sea and inland waterways only. Under FOB the seller delivers on board the vessel; under FCA it hands the goods to the carrier at a named place. A container is handed over at the terminal well before it goes on board, so we recommend FCA, CPT or CIP: risk passes when the box is delivered, not on board, where the seller no longer controls it. If the buyer's bank needs an on-board bill of lading, Incoterms 2020 allows the parties to agree on one under FCA as well. The rules are summarised in the [Incoterms reference](/incoterms).\n\n## Freight, local charges and container detention\n\nThe freight is agreed with the line. A quotation shows ocean freight, surcharges and terminal charges at both ends as separate lines, so offers are compared on the complete list. If the consignee is to pay the freight, Article 144 requires the bill of lading to say so, and the sales contract should name the party that pays local charges at each end. Free time for the container and detention rates are explained in the article on [demurrage and detention](/blog/demurrage-detention).\n\nRoutes and ports can be compared on the [freight and routes pages](/freight), and a box for your shipment can be found in the [catalog of shipping containers](/catalog?q=shipping+containers).",
+  "faq": [
+    {
+      "q": "How long does a container take from St Petersburg to Turkey?",
+      "a": "There is no single figure: it depends on the line's schedule, transhipment and port work. A registered line publishes planned arrival dates, and Russian maritime law allows a deviation of up to four days."
+    },
+    {
+      "q": "FOB or FCA for a container?",
+      "a": "FCA suits a container better: the seller hands the goods to the carrier at a named place such as the terminal, and risk passes then. The ICC groups FOB with the rules for sea and inland waterway transport with delivery on board."
+    },
+    {
+      "q": "Is the line liable if the vessel arrives late?",
+      "a": "Under Article 170 of the Russian Merchant Shipping Code the carrier's liability for delay does not exceed the freight. Losses beyond that are allocated in the sales contract."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Russian Merchant Shipping Code, Article 114.4. Conditions of carriage on a sea line (in Russian)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-vii.1/statia-114.4/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 142. Issue of a bill of lading (in Russian)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-142/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 144. Contents of a bill of lading (in Russian)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-3_2/statia-144/"
+    },
+    {
+      "title": "Russian Merchant Shipping Code, Article 170. Limitation of the carrier's liability (in Russian)",
+      "url": "https://sudact.ru/law/ktm-rf/glava-viii/ss-8/statia-170/"
+    },
+    {
+      "title": "Hague-Visby Rules, Article IV (Carriage of Goods by Sea Act 1971, Schedule)",
+      "url": "https://www.legislation.gov.uk/ukpga/1971/19/schedule"
+    },
+    {
+      "title": "EAEU Customs Code, Chapter 21: export procedure, Articles 139–140 (in Russian)",
+      "url": "https://www.tks.ru/codex_eaes/1000000021/"
+    },
+    {
+      "title": "ICC: Incoterms rules, groups of rules and 2020 changes",
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "facts",
+      "title": "Sea line schedule under Article 114.4 of the Merchant Shipping Code",
+      "items": [
+        {
+          "value": "≥ 3 months",
+          "label": "period the operator sets the schedule for"
+        },
+        {
+          "value": "≤ 4 days",
+          "label": "allowed deviation from the schedule"
+        },
+        {
+          "value": "free",
+          "label": "schedule and maximum charge on the operator's website"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Container shipment to Turkey",
+      "steps": [
+        {
+          "title": "Booking",
+          "text": "Sailing on the line schedule, direct or with transhipment"
+        },
+        {
+          "title": "Terminal",
+          "text": "Deliver the container before the cut-off"
+        },
+        {
+          "title": "Export",
+          "text": "Export procedure under Art. 139–140 EAEU Customs Code"
+        },
+        {
+          "title": "Bill of lading",
+          "text": "Packages inside the box, weight, consignee"
+        },
+        {
+          "title": "Release",
+          "text": "Freight and charges paid, clearance by a broker in Turkey"
+        }
+      ]
+    }
+  ]
+}

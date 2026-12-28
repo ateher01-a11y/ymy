@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 57,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "ГОСТ ISO 898-1-2014 (IDT; классы 4.6–12.9; 425 °C для 8.8+; 08.8; M1,6–M39, M8x1–M39x3; −50…+150 °C; маркировка d ≥ 5 мм; продавец со своим знаком = изготовитель; 12.9 с осторожностью) and ГОСТ ISO 898-2-2015 (типы 0/1/2, табл. 2 сочетаний, замена более прочной гайкой, разрыв болта как признак неправильной затяжки) confirmed."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

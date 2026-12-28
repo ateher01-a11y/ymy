@@ -1,0 +1,109 @@
+{
+  "title": "Graphite Electrode Grades UHP, HP and RP and How to Accept a Lot",
+  "metaTitle": "UHP, SHP, HP and RP graphite electrode specs for arc furnaces",
+  "description": "How UHP, SHP, HP and RP electrodes differ under GOST R 57613-2017 in current density and resistivity, how to write the order with its nipple and how to inspect a lot.",
+  "keywords": [
+    "graphite electrode",
+    "graphite electrodes",
+    "uhp graphite electrode",
+    "graphite electrode nipple 4TPIL",
+    "electric arc furnace electrode grades"
+  ],
+  "body": "A graphite electrode for an electric arc furnace is ordered by grade, and the grade follows the furnace: UHP for ultra-high power, HP for medium power and RP for low power, with SHP in between. Russian mills make them to GOST R 57613-2017. It sets the permissible current density at up to 35 A/cm² for UHP, 30 for SHP, 25 for HP and 20 A/cm² for RP. An order that names only the letters leaves resistivity, diameter, length and the nipple open, so the specification should state all of them.\n\n## Graphite electrode grades UHP, SHP, HP and RP under GOST R 57613-2017\n\nThe standard has applied since 1 August 2018 and covers products from 75 to 750 mm in diameter together with their nipples. They are used in arc steelmaking furnaces, refining ferroalloy and submerged-arc furnaces, ladle furnaces and DC furnaces.\n\nGOST names four grades, ЭГСП-UHP, ЭГПК-SHP, ЭГП-HP and ЭГ-RP, and the Latin part is the one an international buyer reads. UHP goes into ultra-high-power arc furnaces and powerful ladle furnaces, SHP into high-power arc and ladle furnaces, HP into medium-power furnaces and RP into low-power ones. The Cyrillic prefix describes the product itself, for example П for impregnated and К for composite. Nipples come in two grades, НС (special) and Н.\n\n[[fig:1]]\n\n## Resistivity and strength of graphite electrodes by grade\n\nSpecific electrical resistivity is the figure that separates the grades on a quality certificate. For diameters of 225–750 mm, Table 4 of the standard gives 7.0–11.0 µΩ·m for RP, 5.0–7.5 for HP, 4.5–6.5 for SHP and 4.0–6.0 µΩ·m for UHP. Lower resistivity means the column heats less at the same current, which is why a more powerful furnace needs a higher grade.\n\nThe certificate also lists flexural strength, bulk density and the coefficient of thermal expansion with limits that depend on grade. A nipple must not have a higher resistivity than the product it is supplied with. Clause 5.11 lets the mill ship material with other physical and mechanical properties if the customer agrees, and this is where buyers get caught. A contract that says only UHP 600 mm allows a lot with different properties to pass as agreed. We recommend quoting GOST R 57613-2017 or the mill's technical specification in the contract together with the limit values, because the certificate will later be checked against exactly those numbers.\n\n## How the designation and nipple are written in an order\n\nThe designation combines nominal diameter, length and the nipple socket. The example in the standard reads ЭГСП-UHP 600×2400×317T4L: the ultra-high-power grade, a diameter of 600 mm and a length of 2400 mm, a socket for a 317 mm nipple with a thread pitch of 4 threads per inch (6.35 mm), and L for a long nipple. The matching nipple is written НС 317T4L.\n\nSupply comes as a set with one nipple per piece. Sizes of 250–750 mm arrive with the nipple screwed into one end and with protective plugs, while separate nipple deliveries are possible by agreement. On products from 250 mm a white line near the bottom of the socket marks the limit of the clamping zone in the holder.\n\n[[fig:2]]\n\n## Lot inspection on arrival\n\nUnder the standard, a lot is the output of one graphitization campaign, meaning one load of the graphitizing furnace, covered by one quality document. That document names the supplier, the standard, grade and diameter and the measured properties. When one shipment mixes material from different campaigns, each lot needs its own document.\n\nVisual inspection starts with the surface. It looks for cracks, end chips deeper than 8 mm with a total length over 40 mm, and surface defects deeper than 8 mm and longer than 20 mm, while structural cracks and defects under 5 mm are not counted. The end face may deviate from square by up to 0.2 mm for diameters up to 300 mm and 0.3 mm for 350–600 mm, and the threads may show no more than two damaged turns of 5–15 mm each.\n\n## Packing, transport and the HS code\n\nThe pieces travel in transport packs agreed with the buyer, and in open rail wagons they must be packed. The standard sets no guaranteed storage life. The mill answers for conformity as long as the transport and storage conditions are met. Ends and threads are the parts most easily damaged by an impact during unloading, so inspect them at once and record any chip in the acceptance report.\n\nFurnace electrodes fall under HS subheading 8545.11. In the EAEU tariff the national code depends on diameter: 8545 11 002 0, for example, covers round graphitized pieces over 520 mm but not over 650 mm in diameter. Duty and import paperwork in your country are a question for your customs broker, and the [HS code reference](/hs) helps with the first digits.\n\n## Comparing offers on YMY\n\nThe [catalog of electrodes for arc furnaces](/catalog?q=graphite+electrodes) shows supplier offers with the delivered price to your city, and a regular need can go out as a [tender](/rfq) with grade, diameter and nipple in the specification. Before the first shipment, open the supplier's profile in the [counterparty check](/check). The same submerged-arc furnaces are covered from the product side in our article on [ferroalloys](/blog/ferroalloys). Payment goes by bank transfer under the contract with the supplier, who is responsible for lot quality under that contract and the quality document.",
+  "faq": [
+    {
+      "q": "What is the difference between UHP and HP graphite electrodes?",
+      "a": "Under GOST R 57613-2017 a UHP electrode is rated for current density up to 35 A/cm² and HP up to 25 A/cm². For diameters of 225–750 mm, UHP resistivity is 4.0–6.0 µΩ·m against 5.0–7.5 µΩ·m for HP."
+    },
+    {
+      "q": "What does 317T4L mean in an electrode designation?",
+      "a": "It is the socket for a 317 mm nipple with a thread pitch of 4 threads per inch (6.35 mm), and L stands for a long nipple."
+    },
+    {
+      "q": "Are graphite electrodes supplied with nipples?",
+      "a": "Yes, the standard provides one nipple per electrode. Sizes of 250–750 mm come with the nipple screwed into one end and with protective plugs; separate nipple supply is possible by agreement."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST R 57613-2017 Graphitized electrodes and nipples. Specifications",
+      "url": "https://files.stroyinf.ru/Index/64/64941.htm"
+    },
+    {
+      "title": "EAEU tariff code 8545 11 002 0: graphitized electrodes for furnaces",
+      "url": "https://www.ifcg.ru/kb/tnved/8545110020/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Electrode grades under GOST R 57613-2017",
+      "columns": [
+        "Furnace type",
+        "Grade",
+        "Current density, up to",
+        "Resistivity 225–750 mm, µΩ·m"
+      ],
+      "rows": [
+        {
+          "label": "Ultra-high power",
+          "values": [
+            "ЭГСП-UHP",
+            "35 A/cm²",
+            "4.0–6.0"
+          ]
+        },
+        {
+          "label": "High power",
+          "values": [
+            "ЭГПК-SHP",
+            "30 A/cm²",
+            "4.5–6.5"
+          ]
+        },
+        {
+          "label": "Medium power",
+          "values": [
+            "ЭГП-HP",
+            "25 A/cm²",
+            "5.0–7.5"
+          ]
+        },
+        {
+          "label": "Low power",
+          "values": [
+            "ЭГ-RP",
+            "20 A/cm²",
+            "7.0–11.0"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Accepting a lot of electrodes",
+      "steps": [
+        {
+          "title": "Document",
+          "text": "Grade, diameter, properties, one graphitization campaign"
+        },
+        {
+          "title": "Set",
+          "text": "One nipple per electrode, plugs"
+        },
+        {
+          "title": "Surface",
+          "text": "Cracks, end chips deeper than 8 mm"
+        },
+        {
+          "title": "Thread",
+          "text": "No more than two damaged threads of 5–15 mm"
+        },
+        {
+          "title": "Report",
+          "text": "Record unloading damage at once"
+        }
+      ]
+    }
+  ]
+}

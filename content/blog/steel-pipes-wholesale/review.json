@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.0,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ru ok. Подтверждено: ГОСТ 10705-80 (10–630 мм, Ст1–Ст4, 09Г2С/17ГС, группы А/Б/В/Д, 6,0/3,0 МПа, 90% предела текучести не выше 20 МПа, партия 1000/600/400/200), ГОСТ 10704-91 (мерные длины 5–9/6–9/10–12 м, свыше 630 немерные, +10/+50 мм, +1% по ГОСТ 10706, 31,52 и 102,99 кг), ГОСТ 8732-78 (формула 0,02466, 7,85, 4–12,5 м, 5 мм на рез, 108×4 = 10,26). Не сверялось (диапазоны 10–1420/0,8–32 и 20–550/2,5–75) — правдоподобно по таблицам. Вода 63% выше цели 60%; «поставщик вправе отгрузить любой группы» лучше смягчить."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

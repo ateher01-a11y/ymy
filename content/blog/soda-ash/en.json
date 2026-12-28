@@ -1,0 +1,35 @@
+{
+  "title": "Soda Ash Wholesale: Dense vs Light Grades, Packing and Buying",
+  "description": "Soda ash wholesale guide: dense and light sodium carbonate grades, GOST 5100-85 specs, bags, big bags and bulk rail delivery, documents and quality checks.",
+  "keywords": ["soda ash wholesale", "buy soda ash in bulk", "dense soda ash", "light soda ash", "sodium carbonate supplier", "soda ash 99.2%"],
+  "body": "Soda ash wholesale means buying sodium carbonate (Na₂CO₃) by the tonne or by the wagon for glass plants, detergent makers, chemical producers and metallurgy. It looks like a simple white powder, yet dense and light soda ash differ in bulk density, dust and end use, and poor packing can turn a shipment into hard lumps. Here is how to choose the grade, compare offers and accept a lot without losses.\n\n## What soda ash is and how it differs from caustic soda\n\nSoda ash is anhydrous sodium carbonate, sold as powder or granules. It is made either by the ammonia-soda (Solvay) process from salt and limestone or from natural trona ore. It is a milder alkali than caustic soda (sodium hydroxide, NaOH) and must not be confused with baking soda (sodium bicarbonate, NaHCO₃). If you need sodium hydroxide, see our separate guide to [caustic soda in bulk](/blog/caustic-soda).\n\nThe customs code is HS 2836.20 (disodium carbonate; Russian/EAEU code 2836 20 000 0), CAS number 497-19-8. Soda ash is not classed as dangerous goods for transport, but it irritates the eyes, so handlers need goggles and dust masks.\n\n## Grades: dense and light soda ash (GOST 5100-85)\n\nIn Russia, technical soda ash is produced to GOST 5100-85 or to plant specifications. The standard has two grades:\n\n- **Grade A (granular)** — coarse, dense particles with little dust; in trade terms this is dense soda ash;\n- **Grade B (powder)** — fine powder with low bulk density, i.e. light soda ash.\n\nNa₂CO₃ content is typically at least 99.0–99.4% depending on the class, comparable to the 99.2% min often quoted in international specifications. Beyond purity, buyers look at chlorides (NaCl), sulphates, water-insolubles and above all iron (Fe₂O₃): for clear glass it is limited to thousandths of a percent.\n\n[[fig:1]]\n\n## Where soda ash is used and which grade to choose\n\nThe largest consumer is the glass industry: flat glass, container glass and glass fibre. Glassmakers buy dense soda ash because granules do not segregate from sand in the batch and do not dust in the furnace. For the glass market itself, read about [flat glass wholesale](/blog/glass-flat). Other uses:\n\n- **detergents and cleaners** — usually light ash, which blends better with powdered ingredients;\n- **chemicals** — sodium silicate, phosphates and other sodium salts;\n- **metallurgy** — desulphurisation of hot metal, non-ferrous ore processing;\n- **water treatment and pulp** — pH adjustment and water softening.\n\n## Packing, storage and delivery\n\nSoda ash ships in 25–50 kg bags (woven polypropylene with a PE liner), in 0.5–1 t big bags (FIBC) and in bulk — in covered hopper wagons or pneumatic road tankers. Light ash takes almost twice the volume per tonne, so less of it fits in a wagon or container; factor this into freight costs. A 20 ft container typically carries about 20–25 t of dense ash in bags.\n\n> Soda ash is hygroscopic: it absorbs moisture and CO₂ from the air and cakes. Store it in a dry, covered warehouse on pallets and refuse torn bags or big bags without a liner.\n\n[[fig:2]]\n\n## Documents and quality control\n\nFor every lot, ask for a certificate of analysis with the batch number, a certificate or declaration of conformity, a safety data sheet (SDS) and, for imports, a certificate of origin. Compare offers on the same Incoterms 2020 basis (for example FCA plant or CPT your station) and the same packing: bags, big bags and bulk change the price per tonne noticeably. Always compare the delivered cost to your warehouse, not the ex-works price. On receipt, take a retained sample and, if in doubt, have Na₂CO₃, iron and moisture checked by an independent lab.\n\n## How to buy soda ash wholesale on the portal\n\nFind producers and distributors in the [catalog](/catalog?q=soda+ash): set grade, packing and volume and compare delivered prices to your site. For regular supply or wagon lots, post a [tender](/rfq) — suppliers quote, and a reverse auction pushes prices down. Payment can go through an escrow deal: the seller is paid only after the lot is accepted and the certificate of analysis checked.\n\n[[fig:3]]",
+  "faq": [
+    {"q": "What is the difference between soda ash, baking soda and caustic soda?", "a": "Soda ash is sodium carbonate Na₂CO₃, baking soda is sodium bicarbonate NaHCO₃ and caustic soda is sodium hydroxide NaOH. They differ in alkalinity and cannot be swapped in a process without recalculation."},
+    {"q": "Which soda ash grade is used for glass?", "a": "Glass plants normally buy dense (granular) soda ash with low iron content. It does not dust and mixes evenly with sand in the batch."},
+    {"q": "What is the minimum wholesale quantity?", "a": "Distributors sell from one pallet of bags or one big bag. Producers typically ship by the truckload of about 20 t or by hopper wagon, and large consumers take regular wagon deliveries."},
+    {"q": "How should soda ash be stored to prevent caking?", "a": "In a dry, covered warehouse, on pallets, in intact packing with a PE liner. The guaranteed shelf life is stated in the standard and the producer's certificate; re-test lots that have passed it."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Light vs dense soda ash", "columns": ["", "Light (Grade B)", "Dense (Grade A)"], "rows": [
+      {"label": "Form", "values": ["Fine powder", "Granules"]},
+      {"label": "Bulk density", "values": ["≈0.5–0.65 t/m³", "≈0.9–1.1 t/m³"]},
+      {"label": "Dusting", "values": ["High", "Low"]},
+      {"label": "Main buyers", "values": ["Detergents, chemicals", "Glass, metallurgy"]},
+      {"label": "Wagon load", "values": ["Lower tonnage", "Higher tonnage"]}
+    ]},
+    {"type": "facts", "title": "Soda ash: key data", "items": [
+      {"value": "Na₂CO₃", "label": "Chemical formula"},
+      {"value": "≥99.0%", "label": "Main substance"},
+      {"value": "2836 20", "label": "HS code"},
+      {"value": "497-19-8", "label": "CAS number"},
+      {"value": "25 kg – 1 t", "label": "Bags and big bags"}
+    ]},
+    {"type": "steps", "title": "How to buy soda ash wholesale", "steps": [
+      {"title": "Choose the grade", "text": "Light or dense, limits on iron and chlorides"},
+      {"title": "Request documents", "text": "Certificate of analysis, SDS, conformity"},
+      {"title": "Compare delivered price", "text": "Same Incoterms basis and same packing"},
+      {"title": "Run a tender", "text": "Reverse auction for regular lots"},
+      {"title": "Accept the lot", "text": "Sample, intact packing, pay after acceptance"}
+    ]}
+  ]
+}

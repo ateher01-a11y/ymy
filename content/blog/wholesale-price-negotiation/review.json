@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 64.0,
+    "classicNausea": 3.16
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean. All legal claims confirmed against the source texts: GK 434.1 p.1-4 (zakonrf), 507 p.1-2, 424 p.2, 511 p.1 (opened at zakonrf.info/gk/511/; the sources field still links rulaws.ru, so switch it to zakonrf on the next edit). There is one recommendation (put rate, basis and payment term in one specification) and one typical mistake. Agrees with platform-facts: letter of credit by agreement with the supplier, no escrow. Water 64% is above the 60% target but within the limit; only 4/10 paragraphs carry a fact, so trim on the next edit. Minor: 'поставщик вправе попросить показать предложение конкурента' is not a legal right; make it 'может попросить'."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

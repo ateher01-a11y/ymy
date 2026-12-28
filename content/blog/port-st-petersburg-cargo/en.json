@@ -1,0 +1,114 @@
+{
+  "title": "Cargo Terminals of the Big Port of Saint Petersburg by Register Data",
+  "metaTitle": "Port of Saint Petersburg Russia: terminals, berths and limits",
+  "description": "Terminal operators, berths, vessel limits and capacity of the Big Port of Saint Petersburg from the Russian seaport register, and how to pick a terminal for a cargo.",
+  "keywords": [
+    "port of saint petersburg russia",
+    "st petersburg port terminals",
+    "big port saint petersburg berths",
+    "petersburg oil terminal",
+    "baltic port vessel draught"
+  ],
+  "body": "All 30 marine terminal operators of the Big Port of Saint Petersburg on the Baltic are listed in one official record, the Register of Seaports of the Russian Federation. Under Rosmorrechflot order AD-39-r of 12.03.2010 as amended on 24.07.2023, the port has 147 berths and 21,713.63 m of quay. A cargo owner shipping to the port of Saint Petersburg Russia uses this register to pick the right operator for a parcel of containers, oil products, fertilizers or general cargo.\n\n## The Big Port of Saint Petersburg in the seaport register\n\nThe port is entry B-1 in the register, run by the Administration of Baltic Sea Seaports. Navigation is year-round, with icebreaker support in winter. The register gives maximum vessel dimensions of 13 m draught, 347 m length and 50 m beam, but each quay has its own, smaller limits.\n\nThe register puts the port's throughput capacity at 111,004 thousand tonnes a year. Of this, liquid bulk accounts for 19.78 million tonnes, dry cargo for 37.23 million tonnes, ro-ro for 0.75 million tonnes and containers for 4.31 million TEU. Tank storage holds 341.6 thousand t of oil products and 251.5 thousand t of chemicals. Capacity describes what the facilities can handle, not the actual annual throughput.\n\n[[fig:1]]\n\n## Container terminals and berths\n\nThe largest container operator in the register, First Container Terminal (PKT), works at berths 82–87 with a capacity of 1.25 million TEU a year and 547.7 thousand m² of open storage. Berth 85 takes vessels up to 294.05 m long at a draught of 10.9 m, while berths 83, 86 and 87 accept 11 m draught at lengths of up to 216.3, 268.8 and 249.05 m respectively. Petrolesport is listed as a multipurpose operator with 13 berths and 14.016 million tonnes a year, including 1 million TEU of containers and 2.016 million tonnes of dry cargo.\n\nFor an importer this means that the line and the discharge terminal decide where the box waits for release and how many days of free storage apply. Container services to Turkey are covered in the article on [container shipping from St Petersburg to Turkey](/blog/container-shipping-spb-turkey).\n\n## Oil terminals and liquid bulk berths\n\nSeveral operators handle liquid cargo. Petersburg Oil Terminal (PNT) has 7 berths in the register, a capacity of 15 million tonnes of liquid cargo a year and tanks for 338.84 thousand t of oil products. At its berths 3 and 4 the operator takes vessels with up to 11 m draught, 240 m length and 45 m beam. Smaller oil berths take small ships: Gazpromneft Terminal SPb handles 800 thousand t a year and vessels up to 6.3 m draught, TRANSOIL 240 thousand t a year and vessels up to 6.5 m draught. How a parcel moves from rail tank car to tanker is described in the article on [petroleum transshipment at port](/blog/oil-products-transshipment-port).\n\n## Multipurpose and fertilizer terminals\n\nSea Port Saint Petersburg JSC is listed as a multipurpose operator on 29 berths with 9,734.6 thousand t a year, of which 9,399.8 thousand t is dry cargo. Baltic Bulk Terminal (BBT) is registered as a mineral fertilizer facility with 2 berths, 8.2 million tonnes a year and vessels up to 11 m draught. Its tanks for chemical cargo hold 251 thousand t.\n\n[[fig:2]]\n\n## Choosing a terminal at the Port of Saint Petersburg\n\nWe recommend starting with berth limits rather than the operator's name. Draught, length and beam for each quay are recorded in the register, and if the ship that suits your parcel cannot come alongside, the freight rate for a smaller vessel changes the economics of the delivery. A common mistake is reading register capacity as spare capacity. The register shows what a facility can do, while its current load and the cut-off times for a sailing are confirmed with the operator. Ports on a route are compared on the [ports page](/ports), delivery to the consignee's city is worked out in the [delivered-price calculator](/tools), and supplier offers shipping through the port are in the [catalog](/catalog?q=petroleum+products).",
+  "faq": [
+    {
+      "q": "How many terminals does the Big Port of Saint Petersburg have?",
+      "a": "The Russian seaport register, under Rosmorrechflot order AD-39-r of 12.03.2010 as amended on 24.07.2023, lists 30 marine terminal operators and 147 berths."
+    },
+    {
+      "q": "What is the largest vessel the port can take?",
+      "a": "The register gives maximum vessel dimensions for the port of 13 m draught, 347 m length and 50 m beam. Limits at a given berth are lower and are stated in the terminal's entry."
+    },
+    {
+      "q": "Is the port open in winter?",
+      "a": "Yes, navigation is year-round, with icebreaker support in winter."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rosmorrechflot order No. AD-39-r of 12.03.2010 (as amended 24.07.2023) on the Big Port of Saint Petersburg in the Register of Seaports (in Russian)",
+      "url": "https://rulaws.ru/acts/Rasporyazhenie-Rosmorrechflota-ot-12.03.2010-N-AD-39-r/"
+    },
+    {
+      "title": "Register of Seaports: Rosmorrechflot order AD-39-r (pravo.ppt.ru, in Russian)",
+      "url": "https://pravo.ppt.ru/rasporyazheniye/143135"
+    }
+  ],
+  "figures": [
+    {
+      "type": "bars",
+      "title": "Port capacity by cargo type in the register",
+      "unit": "thousand t a year",
+      "note": "Russian seaport register, version of 24.07.2023",
+      "bars": [
+        {
+          "label": "Dry cargo",
+          "value": 37232.8,
+          "display": "37,232.8"
+        },
+        {
+          "label": "Liquid bulk",
+          "value": 19780,
+          "display": "19,780"
+        },
+        {
+          "label": "Ro-ro cargo",
+          "value": 750,
+          "display": "750"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Major port terminals in the register (24.07.2023)",
+      "columns": [
+        "Terminal",
+        "Profile",
+        "Berths",
+        "Capacity a year"
+      ],
+      "rows": [
+        {
+          "label": "First Container Terminal",
+          "values": [
+            "Containers",
+            "5",
+            "1,250 thousand TEU"
+          ]
+        },
+        {
+          "label": "Petrolesport",
+          "values": [
+            "Multipurpose",
+            "13",
+            "14,016 thousand t"
+          ]
+        },
+        {
+          "label": "PNT",
+          "values": [
+            "Oil products",
+            "7",
+            "15,000 thousand t"
+          ]
+        },
+        {
+          "label": "Sea Port Saint Petersburg",
+          "values": [
+            "Multipurpose",
+            "29",
+            "9,734.6 thousand t"
+          ]
+        },
+        {
+          "label": "Baltic Bulk Terminal",
+          "values": [
+            "Fertilizers",
+            "2",
+            "8,200 thousand t"
+          ]
+        }
+      ]
+    }
+  ]
+}

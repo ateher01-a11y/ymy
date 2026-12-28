@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint ok; 'incoterms 2020' in metaTitle. Confirmed this run in the ICC Introduction: what the rules do not cover (contract, specification, payment, remedies, title, sanctions, tariffs, prohibitions, force majeure, dispute resolution), EXW seller better off under FCA, DDP obligations in buyer's country -> DAP/DPU, containers FCA rather than FOB, place as specific as possible and year (CIF Shanghai Incoterms 2020), A9/B9 cost lists and stating changes, DAT->DPU, CIF (C)/CIP (A), FCA on-board B/L, own transport FCA/DAP/DPU/DDP, security in A4/A7; ITA: 11 rules, 7 any mode / 4 sea and inland waterway, 2020 rules from 1 January 2020. Hub role kept, details left to FOB/CFR/CIF and DAP/DDP articles; recommendation and drafting mistake present. Minor: the EXW bullet's 'loading and export clearance problems' is a paraphrase; keep it close to ICC wording."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok. Confirmed: ICC Introduction (what the rules do not cover, DAT→DPU, CIF (C)/CIP (A), FCA on-board B/L, own transport FCA/DAP/DPU/DDP, A4/A7 security, A9/B9, precise place and year), ICC checklist (EXW mainly domestic, loading/unloading charges disputes, DDP caution, FCA/CPT/CIP for containers, FOB for bulk/general cargo), alta (in force 01.01.2020, earlier editions usable). Works as the hub: groups and contract wording, detailed comparisons left to the linked FOB/CFR/CIF and DAP/DDP articles. Minor: the checklist PDF is ©2022 (URL says 2024 update); 'чек-лист ICC 2024 года' is acceptable but 'обновлённый чек-лист ICC' would be safer."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

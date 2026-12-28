@@ -1,0 +1,136 @@
+{
+  "title": "Types of Synthetic Rubber and Their Codes in HS Heading 4002",
+  "metaTitle": "Synthetic rubber types by HS code: SBR, BR, NBR, EPDM",
+  "description": "How HS heading 4002 sorts synthetic elastomers by chemical type and form, where oil-extended grades and SBS belong and what a buyer should state in the supply contract.",
+  "keywords": [
+    "synthetic rubber",
+    "types of synthetic rubber",
+    "sbr rubber",
+    "HS code 4002",
+    "synthetic rubber specification"
+  ],
+  "body": "The types of synthetic rubber in trade are easiest to tell apart by HS heading 4002, which sorts them by chemical type and, within a type, by form: latex or other forms such as bales, crumb and sheet. The first six digits are the same in every country that uses the Harmonized System, while the ten-digit codes quoted here belong to the EAEU tariff used by Russian exporters. The type abbreviation (SBR, BR, IIR, CR, NBR, IR, EPDM) reads the same to the producer, the customs broker and the buyer abroad, so a specification starts with it.\n\n## SBR rubber and butadiene rubber BR\n\nSBR and carboxylated XSBR share one group of subheadings. Latex falls under 4002.11 and other forms under 4002.19. Inside 4002.19 the EAEU tariff splits the code further at ten digits, so the broker needs the polymerisation route and the form of the rubber to pick the line. Butadiene BR has its own subheading, 4002.20, with no split between latex and other forms.\n\nThe EAEU explanatory notes keep oil-extended grades with up to 50% oil in heading 4002. A product compounded before or after coagulation with substances that Note 5(A) to Chapter 40 does not allow moves to heading 4005 or 4006 as a compounded mix.\n\n[[fig:1]]\n\n## Butyl IIR and halobutyl CIIR and BIIR\n\nIsobutene-isoprene polymer, or butyl (IIR), is classified in 4002.31. The halogenated versions, chlorobutyl (CIIR) and bromobutyl (BIIR), go to 4002.39. The family is one, but the codes differ, so a contract that just says \"butyl\" leaves the broker guessing.\n\n## Chloroprene, nitrile and isoprene types of synthetic rubber\n\nChloroprene (chlorobutadiene) CR splits into latex, 4002.41, and other forms, 4002.49. Nitrile NBR follows the same pattern, with latex in 4002.51 and other forms in 4002.59. Isoprene IR sits in 4002.60, and ethylene-propylene-non-conjugated diene EPDM in 4002.70.\n\nThe explanatory notes place carboxylated nitrile XNBR, isoprene-acrylonitrile NIR and factice derived from oils in EAEU subheading 4002 99 900 0. Mixtures of unsaturated synthetic elastomers with saturated polymers, such as NBR blended with PVC, also stay in heading 4002.\n\n## What counts as synthetic rubber under the HS\n\nNote 4 to Chapter 40 limits the term to unsaturated substances that pass tests for vulcanisation, elongation and recovery. A pure sample is tested. Pigments other than those added for identification, plasticisers, fillers and organic solvents are not allowed in it. Thioplastics (TM), made by reacting aliphatic dihalides with sodium polysulphide, are included without these tests and are valued for solvent resistance.\n\nElastomers that fail the Note 4 criteria usually go to Chapter 39. A typical importer's mistake is to write a single word, \"thermoplastic elastomer\", in the specification without the chemistry. Styrene-butadiene-styrene block copolymer (SBS) made by solution polymerisation, as pellets, crumb or powder, has its own EAEU code, 4002 19 200 0, while a thermoplastic elastomer of other chemistry that fails Note 4 is classified in Chapter 39, and no broker can tell which from a trade name. We advise stating in the contract the type abbreviation, the form (latex, bales, crumb) and the oil content, because the ten-digit code depends on them.\n\n[[fig:2]]\n\n## Writing the contract specification for a lot\n\nBesides type and form, the supply contract fixes the producer's grade and requires a quality certificate for each lot. The [HS code reference](/hs) helps check the code, and the final classification decision is best agreed with your customs broker.\n\nOffers from producers and traders are in the [catalog of elastomers](/catalog?q=synthetic+rubber). The filler that goes into the same compounds is covered in the article on [carbon black grades](/blog/carbon-black), and a regular volume can be put out as a [tender](/rfq) with the type, form and grade.",
+  "faq": [
+    {
+      "q": "What is the HS code for butadiene rubber?",
+      "a": "Butadiene rubber BR is classified in subheading 4002.20, in the EAEU tariff 4002 20 000 0. Latex and solid forms are not split."
+    },
+    {
+      "q": "Does oil-extended rubber stay in heading 4002?",
+      "a": "Yes. The EAEU explanatory notes list oil-extended grades with up to 50% oil among the products of heading 4002."
+    },
+    {
+      "q": "Where does halogenated butyl go?",
+      "a": "Chlorobutyl CIIR and bromobutyl BIIR go to 4002.39, plain butyl IIR to 4002.31."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Explanatory notes to the EAEU tariff, heading 4002 (TKS.RU)",
+      "url": "https://www.tks.ru/db/tnved/c4002"
+    },
+    {
+      "title": "EAEU tariff, heading 4002, subheading codes (IFCG)",
+      "url": "https://www.ifcg.ru/kb/tnved/4002/"
+    },
+    {
+      "title": "EAEU tariff code 4002 19 200 0: styrene-butadiene-styrene block copolymer (IFCG)",
+      "url": "https://www.ifcg.ru/kb/tnved/4002192000/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Synthetic rubber in HS heading 4002",
+      "columns": [
+        "Type",
+        "Latex",
+        "Other forms"
+      ],
+      "rows": [
+        {
+          "label": "SBR, XSBR",
+          "values": [
+            "4002 11",
+            "4002 19"
+          ]
+        },
+        {
+          "label": "BR",
+          "values": [
+            "4002 20",
+            "4002 20"
+          ]
+        },
+        {
+          "label": "IIR / CIIR, BIIR",
+          "values": [
+            "4002 31 / 4002 39",
+            "4002 31 / 4002 39"
+          ]
+        },
+        {
+          "label": "CR",
+          "values": [
+            "4002 41",
+            "4002 49"
+          ]
+        },
+        {
+          "label": "NBR",
+          "values": [
+            "4002 51",
+            "4002 59"
+          ]
+        },
+        {
+          "label": "IR",
+          "values": [
+            "4002 60",
+            "4002 60"
+          ]
+        },
+        {
+          "label": "EPDM",
+          "values": [
+            "4002 70",
+            "4002 70"
+          ]
+        },
+        {
+          "label": "Other",
+          "values": [
+            "4002 91",
+            "4002 99"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "What to write in the specification",
+      "steps": [
+        {
+          "title": "Type",
+          "text": "Abbreviation: SBR, BR, NBR, EPDM and so on"
+        },
+        {
+          "title": "Form",
+          "text": "Latex, bales, crumb or sheet"
+        },
+        {
+          "title": "Oil",
+          "text": "Oil content of oil-extended grades"
+        },
+        {
+          "title": "Grade",
+          "text": "Producer's grade and certificate per lot"
+        },
+        {
+          "title": "Code",
+          "text": "Ten-digit code agreed with the broker"
+        }
+      ]
+    }
+  ]
+}

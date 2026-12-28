@@ -1,5 +1,6 @@
 // Demo data for local development and previews. All companies are fictional.
 import { PrismaClient, Prisma, type Incoterm } from "@prisma/client";
+import { applyDemoContent, applyDemoExtras, applyDemoLots, applyDemoTerms, dictionaryFaq } from "./demo-extras";
 
 const db = new PrismaClient();
 const D = (v: number | string) => new Prisma.Decimal(v);
@@ -25,24 +26,25 @@ async function main() {
     await db.currencyRate.create({ data: { quote, perUsd: D(perUsd) } });
   }
 
-  const cats = [
-    ["metals", "Metals & rolled products", "Металлы и прокат", "🔩"],
-    ["chemicals", "Chemicals & polymers", "Химия и полимеры", "🧪"],
-    ["machinery", "Machinery & equipment", "Оборудование и техника", "⚙️"],
-    ["construction", "Building materials", "Стройматериалы", "🧱"],
-    ["energy", "Energy & oil products", "Энергоносители и нефтепродукты", "🛢️"],
-    ["agro", "Agriculture & food", "Агро и продукты питания", "🌾"],
-    ["textiles", "Textiles", "Текстиль", "🧵"],
-    ["auto", "Auto parts", "Автокомпоненты", "🚛"],
-  ] as const;
+  // Category names in every UI language. Product texts fall back to English until translated.
+  const cats: [string, string, Record<string, string>][] = [
+    ["metals", "🔩", { en: "Metals & rolled products", ru: "Металлы и прокат", zh: "金属及轧材", de: "Metalle & Walzprodukte", es: "Metales y laminados", it: "Metalli e laminati", fr: "Métaux et produits laminés", tr: "Metaller ve haddelenmiş ürünler", ar: "المعادن والمنتجات المدرفلة", pt: "Metais e laminados" }],
+    ["chemicals", "🧪", { en: "Chemicals & polymers", ru: "Химия и полимеры", zh: "化工及聚合物", de: "Chemie & Polymere", es: "Química y polímeros", it: "Chimica e polimeri", fr: "Chimie et polymères", tr: "Kimya ve polimerler", ar: "الكيماويات والبوليمرات", pt: "Química e polímeros" }],
+    ["machinery", "⚙️", { en: "Machinery & equipment", ru: "Оборудование и техника", zh: "机械设备", de: "Maschinen & Anlagen", es: "Maquinaria y equipos", it: "Macchinari e attrezzature", fr: "Machines et équipements", tr: "Makine ve ekipman", ar: "الآلات والمعدات", pt: "Máquinas e equipamentos" }],
+    ["construction", "🧱", { en: "Building materials", ru: "Стройматериалы", zh: "建筑材料", de: "Baustoffe", es: "Materiales de construcción", it: "Materiali da costruzione", fr: "Matériaux de construction", tr: "Yapı malzemeleri", ar: "مواد البناء", pt: "Materiais de construção" }],
+    ["energy", "🛢️", { en: "Energy & oil products", ru: "Энергоносители и нефтепродукты", zh: "能源及石油产品", de: "Energie & Mineralölprodukte", es: "Energía y derivados del petróleo", it: "Energia e prodotti petroliferi", fr: "Énergie et produits pétroliers", tr: "Enerji ve petrol ürünleri", ar: "الطاقة والمنتجات النفطية", pt: "Energia e derivados de petróleo" }],
+    ["agro", "🌾", { en: "Agriculture & food", ru: "Агро и продукты питания", zh: "农业及食品", de: "Landwirtschaft & Lebensmittel", es: "Agricultura y alimentos", it: "Agricoltura e alimenti", fr: "Agriculture et alimentation", tr: "Tarım ve gıda", ar: "الزراعة والأغذية", pt: "Agricultura e alimentos" }],
+    ["textiles", "🧵", { en: "Textiles", ru: "Текстиль", zh: "纺织品", de: "Textilien", es: "Textiles", it: "Tessile", fr: "Textile", tr: "Tekstil", ar: "المنسوجات", pt: "Têxteis" }],
+    ["auto", "🚛", { en: "Auto parts", ru: "Автокомпоненты", zh: "汽车零部件", de: "Autoteile", es: "Autopartes", it: "Ricambi auto", fr: "Pièces automobiles", tr: "Otomotiv parçaları", ar: "قطع غيار السيارات", pt: "Autopeças" }],
+  ];
   const cat: Record<string, string> = {};
-  for (const [i, [slug, en, ru, icon]] of cats.entries()) {
-    const c = await db.category.create({ data: { slug, name: { en, ru }, icon, sort: i } });
+  for (const [i, [slug, icon, name]] of cats.entries()) {
+    const c = await db.category.create({ data: { slug, name, icon, sort: i } });
     cat[slug] = c.id;
   }
 
   const company = (type: Prisma.CompanyCreateInput["type"], name: string, country: string, city: string, verified = true, rating?: number, dealsDone = 0) =>
-    db.company.create({ data: { type, name, country, city, verified, rating: rating ? D(rating) : undefined, dealsDone } });
+    db.company.create({ data: { type, name, country, city, verified, demo: true, rating: rating ? D(rating) : undefined, dealsDone } });
 
   const anatolia = await company("MANUFACTURER", "Anatolia Steel Works (demo)", "TR", "Iskenderun", true, 4.8, 42);
   const yangtze = await company("MANUFACTURER", "Yangtze Polymer Co. (demo)", "CN", "Ningbo", true, 4.6, 31);
@@ -70,7 +72,7 @@ async function main() {
     { company: ural.id, cat: "machinery", slug: "mining-dump-truck-body", en: "Dump truck body for 90 t mining trucks", ru: "Кузов карьерного самосвала 90 т", origin: "RU", unit: "pcs", currency: "RUB", moq: 1, lead: 60, inc: ["EXW", "FCA", "DAP"], tiers: [[1, 4_900_000], [5, 4_650_000]], attrs: [{ key: "Steel", value: "Hardox 450" }, { key: "Volume", value: "55 m³" }] },
     { company: gulf.id, cat: "energy", slug: "diesel-en590", en: "Diesel fuel EN 590, 10 ppm", ru: "Дизельное топливо EN 590, 10 ppm", origin: "AE", unit: "t", currency: "USD", moq: 1000, lead: 10, inc: ["FOB", "CIF"], tiers: [[1000, 735], [10000, 712]], attrs: [{ key: "Sulfur", value: "≤10 ppm" }, { key: "Cetane", value: "≥51" }] },
     { company: agro.id, cat: "agro", slug: "milling-wheat-12-5", en: "Milling wheat, protein 12.5%", ru: "Пшеница продовольственная, протеин 12,5%", origin: "KZ", unit: "t", currency: "USD", moq: 500, lead: 7, inc: ["FCA", "CPT", "DAP"], tiers: [[500, 232], [5000, 221]], attrs: [{ key: "Protein", value: "≥12.5%" }, { key: "Moisture", value: "≤14%" }] },
-    { company: gulf.id, cat: "construction", slug: "portland-cement-cem1", en: "Portland cement CEM I 42.5R", ru: "Портландцемент ЦЕМ I 42,5Н", origin: "AE", unit: "t", currency: "USD", moq: 500, lead: 14, inc: ["FOB", "CFR"], tiers: [[500, 58], [5000, 53]], attrs: [{ key: "Packing", value: "Bulk / 50 kg bags / jumbo bags" }] },
+    { company: gulf.id, cat: "construction", slug: "portland-cement-cem1", en: "Portland cement CEM I 42.5R", ru: "Портландцемент ЦЕМ I 42,5Б", origin: "AE", unit: "t", currency: "USD", moq: 500, lead: 14, inc: ["FOB", "CFR"], tiers: [[500, 58], [5000, 53]], attrs: [{ key: "Packing", value: "Bulk / 50 kg bags / jumbo bags" }] },
   ];
   for (const p of products) {
     await db.product.create({
@@ -100,6 +102,10 @@ async function main() {
     { carrierId: baltic.id, mode: "MULTIMODAL", origin: "Saint Petersburg", originCountry: "RU", destination: "Almaty", destCountry: "KZ", via: ["Baltic Port Terminal", "Moscow"], transitDays: 12, capacity: D(500), capacityUnit: "TEU", price: D(2400), currency: "USD" },
   ] });
 
+  await applyDemoExtras(db);
+  await applyDemoTerms(db);
+  await applyDemoLots(db);
+  await applyDemoContent(db, await dictionaryFaq());
   console.log("Seeded demo data.");
 }
 

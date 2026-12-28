@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 56.5,
+    "classicNausea": 3.0
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "ГОСТ 12966-85 is current (files.stroyinf.ru: 'действует'). Its Table 1 values (Al₂O₃ 16/16/15, insoluble 0.3/0.3/0.7, Fe₂O₃ 0.02/0.02/0.30, As 0.001/0.001/0.003, ≤20 mm and ≤10 kg forms, closed storage, purpose) are confirmed. ГОСТ 34879-2022 PDF confirms: from 01.03.2023, 7.0–50.0% Al₂O₃, ВО/СО/НО, basicity and hydrolysis, no secondary raw material for drinking water, marking list, 25 kg and 1000 kg bags, lot definition, and the three consumer cases for the extended analysis."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

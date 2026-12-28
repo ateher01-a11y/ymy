@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 62.2,
+  "classicNausea": 4.24
+ },
+ "langs": {
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ru": {
+   "verdict": "pass",
+   "notes": "Lint ok; water 62.2% (above the 60% target, below the 65% limit). Every number was checked against the meganorm texts: ГОСТ 19903-2015 (0.4–160 / 1.2–25 mm, А/Б, ПО–ПН, forms I–IV, 10/50 mm steps, table 3 for widths over 1000 to 1500 mm: ±0.12/0.15, ±0.16/0.18, ±0.19/0.21) and ГОСТ 19904-90 (0.35–5.00 / 0.35–3.50 mm, ВТ/АТ/БТ, ВШ…, ВД…, table 2 for widths over 1000 to 1500 mm: ±0.06/0.09/0.11, ±0.09/0.13/0.16, ±0.13/0.16/0.19). The article has a recommendation with a reason and a typical mistake; no other topic targets this query."
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

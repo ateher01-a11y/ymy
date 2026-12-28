@@ -1,0 +1,113 @@
+{
+  "title": "Types of Wood Pulp and Where Each Is Used",
+  "metaTitle": "Wood pulp types from kraft and sulphite to dissolving grades",
+  "description": "How kraft, sulphite and dissolving grades, semi-chemical and mechanical pulp differ, what brightness each bleaching level means and how air-dry tonnes are counted.",
+  "keywords": [
+    "wood pulp",
+    "types of wood pulp",
+    "bleached softwood kraft pulp",
+    "dissolving pulp alpha-cellulose",
+    "air-dry tonne of pulp"
+  ],
+  "body": "Types of wood pulp are defined by the pulping method. Under GOST R 53636-2009, the Russian terminology standard, sulphate (kraft) pulp is cooked in a liquor based on caustic soda and sulphite pulp in a liquor based on sulphurous acid. Semi-chemical grades give a higher fibre yield, and mechanical grades are made by treating the wood mechanically. The method, the wood species and the bleaching level decide whether a grade goes into kraftliner, newsprint or viscose.\n\n## Kraft pulp from softwood and hardwood in packaging\n\nThe standard calls kraft pulp a sulphate product of increased mechanical strength used for kraft paper and kraft board, and notes that in many countries the two terms are treated as synonyms in trade. In the FAO classification kraftliner is board made from unbleached or bleached sulphate pulp or principally from recovered paper, and sack kraft paper is bleached or unbleached kraft paper used for single- and multi-wall sacks.\n\nSoftwood and hardwood sulphate grades are traded as separate products, so the species belongs in the specification, and an order for bleached softwood kraft pulp states the cooking method, the species and the bleaching level instead of just \"sulphate\".\n\n[[fig:1]]\n\n## Sulphite and dissolving grades\n\nSulphite fibre, cooked in a liquor based on sulphurous acid, counts as chemical in FAO terms. FAO treats chemical wood pulp as fibre obtained by a series of chemical treatments of pulpwood or chips, and it lists dissolving grades as a separate group. A dissolving grade has a very high alpha-cellulose content, usually 90% or more, and serves principally as a source of cellulose for man-made fibres such as viscose rather than for paper. The cooking method alone does not reveal the end use, which is why a viscose producer writes the alpha-cellulose content into the specification as a separate line.\n\n## Semi-chemical pulp and mechanical wood pulp for fluting and newsprint\n\nSemi-chemical fibre under GOST R 53636-2009 gives a yield of about 65–75%. The standard names neutral sulphite semi-chemical fibre, with a yield of 65–90%, as a raw material for corrugated board. FAO lists semi-chemical fluting, a medium made wholly or principally of such fibre, as a separate item.\n\nMechanical and thermomechanical grades are produced by treating wood mechanically, and they go mainly into newsprint, which under the FAO definition is uncoated paper containing at least 65% mechanical or thermomechanical fibre and usually weighs 40–57 g/m².\n\n## Brightness and bleaching levels\n\nGOST R 53636-2009 sets the bleaching level through brightness. Unbleached material has brightness of no more than 65%, semi-bleached 66–71%, bleached at least 72% and high-brightness grades at least 88%. Sack kraft and kraftliner in the FAO classification come both bleached and unbleached, so the buyer sets the bleaching level.\n\n[[fig:2]]\n\n## Air-dry tonnes and how a lot is weighed\n\nThe standard calls the product air-dry when its moisture is in equilibrium with the surrounding atmosphere. The commercial mass is the gross mass multiplied by the absolute dryness and divided by the theoretical commercial dryness. Under Russian requirements and trade agreements that theoretical dryness is 88–90%, while FAO capacity statistics take air-dry pulp at 10% moisture.\n\nA typical mistake is to compare offers in gross tonnes. If two suppliers ship bales of different dryness, the same tonnage carries a different amount of fibre, which is why we would write the conventional dryness and the conversion method into the contract and check the weight certificate against them on arrival.\n\n## Finding pulp and paper suppliers\n\nThe [pulp and paper catalog](/catalog?q=pulp) shows offers with delivery to the buyer's city, and for regular volumes a [tender](/rfq) with a specification is convenient. Run a new counterparty through the [company check](/check) before the first payment, because the weight and dryness of the bales are only confirmed at destination, long after the money has left. The timber side of the forest sector is covered in the article on [export grades of sawn softwood](/blog/sawn-timber-export). Payment is by bank transfer under the contract with the supplier.",
+  "faq": [
+    {
+      "q": "How does bleached pulp differ from unbleached?",
+      "a": "Under GOST R 53636-2009 bleached pulp has brightness of at least 72% and unbleached no more than 65%. Semi-bleached lies between them at 66–71%."
+    },
+    {
+      "q": "Which pulp is viscose made from?",
+      "a": "From dissolving pulp, which has a very high alpha-cellulose content, usually 90% or more, and is used principally as a source of cellulose for man-made fibres."
+    },
+    {
+      "q": "What is an air-dry tonne of pulp?",
+      "a": "It is pulp whose moisture is in equilibrium with the atmosphere; FAO statistics take air-dry pulp at 10% moisture. The conventional dryness for settlement is best written into the contract."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST R 53636-2009 Pulp, paper, board. Terms and definitions (in Russian)",
+      "url": "https://meganorm.ru/Data2/1/4293808/4293808955.htm"
+    },
+    {
+      "title": "FAO: Pulp and paper capacities survey, definitions",
+      "url": "https://www.fao.org/docs/statisticslibraries/questionnaires/pulp-and-paper-capacities/pulp-and-paper-capacities-survey-definitions.pdf?sfvrsn=ca5dd57c_1"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Pulp types and where they are used",
+      "columns": [
+        "Type",
+        "How it is made",
+        "Use"
+      ],
+      "rows": [
+        {
+          "label": "Sulphate (kraft)",
+          "values": [
+            "Caustic soda and sodium sulphide",
+            "Kraftliner, sacks"
+          ]
+        },
+        {
+          "label": "Sulphite",
+          "values": [
+            "Sulphurous acid, its salts",
+            "Paper and board"
+          ]
+        },
+        {
+          "label": "Dissolving",
+          "values": [
+            "Alpha-cellulose ≥ 90%",
+            "Man-made fibres"
+          ]
+        },
+        {
+          "label": "Semi-chemical",
+          "values": [
+            "Cooking and refining",
+            "Fluting"
+          ]
+        },
+        {
+          "label": "Mechanical",
+          "values": [
+            "Mechanically",
+            "Newsprint"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "bars",
+      "title": "Pulp brightness under GOST R 53636-2009",
+      "unit": "%",
+      "note": "Unbleached at most, others at least",
+      "bars": [
+        {
+          "label": "Unbleached",
+          "value": 65,
+          "display": "≤ 65"
+        },
+        {
+          "label": "Semi-bleached",
+          "value": 66,
+          "display": "66–71"
+        },
+        {
+          "label": "Bleached",
+          "value": 72,
+          "display": "≥ 72"
+        },
+        {
+          "label": "High brightness",
+          "value": 88,
+          "display": "≥ 88"
+        }
+      ]
+    }
+  ]
+}

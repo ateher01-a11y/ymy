@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.3,
+    "classicNausea": 4.12
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "ГОСТ 17479.3-85 (groups А/Б/В 15/25 МПа, 80/90 °C, classes 5–150, ISO 3448, Appendix 2 HH/HL/HM/HV), ГОСТ 17479.4-87 (И-Г-С-46, И-ГН-Е-68, table 6, classes 2–1500), ISO 6743-4:2015 (HM/HV, HETG–HEPR, HFAE >95%, HFC >35% water) confirmed. Water 63.3% is above the 60% target but under the 65% limit; trim on the next edit."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

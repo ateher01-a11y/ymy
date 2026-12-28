@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61.7,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: sieve norms confirmed by parsing the table structure (colspan/rowspan) of meganorm Data1/33/33069/index.htm: марка А 1,25К 100 (высший), 1К ≤3 (высший), 01К ≤7/15/25, 2К ≤5 for 1st/2nd (added), марка Б «то же» (not normed). «высшая категория» → «высший сорт»; МКР claim restated as п. 5.1 (soda for long storage packed in МКР-1,0 С/М) plus п. 6.2 guarantees; one term «марка» throughout; transport restated per п. 5.3 (А: special wagons содовозы/сажевозы/цементовозы; Б: special bulk wagons and trucks of those types, covered wagons by agreement)."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

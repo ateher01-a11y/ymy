@@ -1,0 +1,36 @@
+{
+  "title": "Bakır katot ve bakır filmaşin: kaliteler, LME fiyatı ve yük kontrolü",
+  "description": "Toptan bakır katot ve bakır filmaşin alırken: Grade A ve Cu-ETP, LME artı prim fiyatlama, ambalaj, GTİP kodları ve sahte yüklere karşı korunma yolları.",
+  "keywords": ["bakır katot", "bakır filmaşin", "bakır katot Grade A", "8 mm bakır filmaşin", "LME bakır fiyatı prim", "toptan bakır"],
+  "body": "Bakır katot ve bakır filmaşin, rafine bakır ticaretinin iki temel ürünüdür: katot elektroliz tesisinden çıkar ve yeniden ergitilir, filmaşin ise katottan döküm ve haddeleme ile üretilir ve kablo ile tel fabrikalarına gider. Her ikisi de LME fiyatı artı prim üzerinden işlem görür; bu nedenle alıcının yalnızca kaliteyi değil, fiyat formülünü, ambalajı ve yükün nasıl kontrol edileceğini de bilmesi gerekir. Bu yazıda iki ürünün farklarını, istenecek belgeleri ve en sık para kaybedilen noktaları ele alıyoruz.\n\n## Bakır katot: kaliteler ve standartlar\n\nKatot, elektrolizle elde edilen yaklaşık 1 m² büyüklüğünde ve genellikle 50–150 kg ağırlığında rafine bakır levhadır. Uluslararası referans, EN 1978 (Cu-CATH-1) ve ASTM B115'e göre yaklaşık %99,99 bakır içeren **Grade A** kalitesidir; tescilli markaların Grade A katotları LME depolarına teslim edilebilir. Rusya ve BDT'de GOST 859-2014 ve GOST 546-2001 geçerlidir: **M00k** (en az %99,99 Cu), ayrıca daha fazla safsızlığa izin veren M0k ve M1k.\n\nKatotlar çelik çemberle bağlanmış 2–3 tonluk paketler halinde, paletsiz sevk edilir. Bir LME lotu 25 tondur; bu da kabaca bir 20 feet konteynerin yüküdür.\n\n## Bakır filmaşin: Cu-ETP ve Cu-OF\n\nFilmaşin, çoğunlukla 8 mm çapında (12,5–20 mm de olur) yuvarlak bir çubuktur ve 3–5 tonluk kangallar halinde sarılır. Uluslararası alanda EN 1977 ve ASTM B49, Rusya'da GOST R 53803-2010'a göre üretilir. İki ana teknoloji vardır:\n\n- **sürekli döküm ve haddeleme (Cu-ETP, CW004A)** — oksijeni kontrollü elektrolitik bakır; pazarın büyük kısmı, enerji kablosu ve sargı teli için;\n- **upcast (Cu-OF, CW008A)** — ince tel, emaye tel ve hassas elektronik için oksijensiz bakır.\n\nAlıcı için temel değerler: en az %100–101 IACS iletkenlik, elektrik özdirenci, uzama ve yüzey kalitesi (tufal ve boşluk olmamalı).\n\n[[fig:1]]\n\n## Bakır fiyatı nasıl oluşur\n\nSözleşmeler neredeyse her zaman formüllüdür: **LME kotasyonu + prim**. Katotta prim bölgeyi ve markayı yansıtır (Avrupa, Asya, Rotterdam veya Şanghay teslim); filmaşinde buna katotu çubuğa dönüştürme primi eklenir. Kotasyon dönemini açıkça belirleyin: yükleme ayının ortalaması, sonraki ayın ortalaması veya sabit bir tarih. Kotasyonların ayrıntıları için [LME metal fiyatları](/blog/metal-pricing-lme) yazımıza bakın.\n\nÖdeme genellikle iki aşamada yapılır: yüklemede değerin %90–95'i için geçici fatura, tartım, analiz ve kotasyon döneminin kapanmasından sonra kesin fatura.\n\n[[fig:2]]\n\n## GTİP kodları ve belgeler\n\n| Ürün | HS / GTİP | Ana standart |\n|---|---|---|\n| Katotlar ve katot parçaları | 7403 11 | EN 1978, ASTM B115 |\n| Filmaşin (kesiti 6 mm'den büyük) | 7408 11 | EN 1977, ASTM B49 |\n\nHer parti için şunları isteyin: kimyasal analizli kalite sertifikası (filmaşinde EN 10204'e göre 3.1 muayene belgesi), ağırlık ve paketleme listesi, menşe şahadetnamesi, konşimento veya demiryolu taşıma senedi. LME markalı katotlarda marka tescilinin kanıtı. Kesin kodu ve vergileri gümrük müşavirinizle teyit edin.\n\n> Bakır en çok sahtesi yapılan metallerden biridir. Boyanmış levhalar, içine kurşun konmuş paketler ve bağımsız gözetimi olmayan sertifikalar tipik dolandırıcılık yöntemleridir. Fiyat LME'nin belirgin şekilde altındaysa ve satıcı tam peşin ödeme istiyorsa işlemi durdurun.\n\n## Yük nasıl kontrol edilir\n\nBüyük sevkiyatlarda bağımsız bir gözetim şirketi tutun: paketleri veya kangalları tartar, işaretleri ve lot numaralarını kontrol eder, numune alır ve konteyneri mühürler. Satıcıyı da — şirket geçmişi, davalar, gerçek depo — [karşı taraf kontrolü](/check) ile inceleyin. Bakır hurdası ve ikincil bakır farklı kurallar ve fiyatlarla işlem görür; asla katot diye satılmamalıdır.\n\n[[fig:3]]\n\n## Portalda bakır nasıl alınır\n\n[Bakır kataloğunda](/catalog?q=bakır+katot+filmaşin) teklifleri kaliteye, teslim şekline ve teslim edilmiş fiyata göre karşılaştırın. Düzenli hacimler için bir [ihale](/rfq) açın: tedarikçiler LME artı prim formülüyle teklif verir, emanet hesap (escrow) ile yapılan ödeme ise satıcıya ancak gözetim ve kabulden sonra aktarılır.",
+  "faq": [
+    {"q": "Bakır katot ile filmaşin arasındaki fark nedir?", "a": "Katot, elektrolizle elde edilen ve yeniden ergitilen rafine bakır levhadır. Filmaşin ise katottan döküm ve haddeleme ile üretilen, genellikle 8 mm çaplı, sonra tel ve kabloya çekilen çubuktur."},
+    {"q": "Grade A bakır ne demek?", "a": "EN 1978 (Cu-CATH-1) ve ASTM B115'e göre yaklaşık %99,99 bakır içeren en yüksek kalite katottur. Rusya'daki karşılığı GOST 546-2001'e göre M00k kalitesidir."},
+    {"q": "Bakır filmaşin fiyatı nasıl hesaplanır?", "a": "Genellikle anlaşılan dönemin LME kotasyonu artı bölgesel katot primi ve filmaşine dönüştürme primi olarak. Teslim şekli ve ödeme koşulları primi değiştirir."},
+    {"q": "Bakırda tipik minimum sipariş ne kadardır?", "a": "Çoğu zaman bir konteyner ya da bir LME lotu, yani yaklaşık 25 ton. Filmaşin bir veya iki kangaldan da satılabilir, ancak prim daha yüksektir."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Bakır katot ve filmaşin karşılaştırması", "columns": ["", "Katot", "Filmaşin"], "rows": [
+      {"label": "Biçim", "values": ["Yaklaşık 1 m² levha", "Kangalda 8 mm çubuk"]},
+      {"label": "Standartlar", "values": ["EN 1978, ASTM B115", "EN 1977, ASTM B49"]},
+      {"label": "Kaliteler", "values": ["Grade A, M00k", "Cu-ETP, Cu-OF"]},
+      {"label": "Ambalaj", "values": ["2–3 t paket", "3–5 t kangal"]},
+      {"label": "GTİP", "values": ["7403 11", "7408 11"]},
+      {"label": "Fiyat", "values": ["LME + prim", "LME + prim + dönüştürme"]}
+    ]},
+    {"type": "steps", "title": "Bir bakır işlemi nasıl yürür", "steps": [
+      {"title": "Sözleşme", "text": "Kalite, marka, LME + prim formülü, kotasyon dönemi"},
+      {"title": "Ödeme güvencesi", "text": "Akreditif veya emanet hesap (escrow)"},
+      {"title": "Yükleme ve gözetim", "text": "Tartım, numune, gözetim mühürleri"},
+      {"title": "Geçici fatura", "text": "Belgeler karşılığı değerin %90–95'i"},
+      {"title": "Kesin fatura", "text": "Analiz ve kotasyon kapanışından sonra"}
+    ]},
+    {"type": "facts", "title": "Rakamlarla bakır", "items": [
+      {"value": "≥ %99,99", "label": "Grade A katotta bakır"},
+      {"value": "8 mm", "label": "Standart filmaşin çapı"},
+      {"value": "≥ 100% IACS", "label": "İletkenlik"},
+      {"value": "25 t", "label": "LME lotu"},
+      {"value": "8,96 g/cm³", "label": "Bakırın yoğunluğu"}
+    ]}
+  ]
+}

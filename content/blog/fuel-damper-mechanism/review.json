@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T12:00:00+00:00",
+  "advego": {
+    "water": 63.9,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "All formula elements confirmed in п.27 ст.200 (ред. 30.11.2026): 0,68/0,65, К вр=1 since 01.10.2023, А ДТ 10 425, В СПР ×7,3 and zero from 2029, Ц вр 2026–2028, thresholds 20%/30%, middle distillates 01.07.2026–30.06.2027 by 363-ФЗ of 30.11.2026, 10-day publication; thresholds arithmetic correct. Water 63.9% near the limit; «цена» used 7 times (at the cap)."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

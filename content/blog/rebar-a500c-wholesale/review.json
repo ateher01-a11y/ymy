@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61.7,
+    "classicNausea": 3.61
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok; Advego water 61.7% (above 60% target, within 65% limit), nausea 3.61. All numbers checked against ГОСТ 34028-2016 on meganorm: table 5 (500/600 Н/мм², 1.05, δ5 14%, δр 2.0 / δmax 2.5, chosen by customer), table 4 chemistry and Cэкв 0.50 (0.52), nominal masses 0.617/0.888/1.578/3.853 kg, lengths 6–18 m incl. 11.7/11.9, +100 mm, curvature 6 mm/m, marking ≤1.8 m, up to 4 heats per batch, bend 3d/6d, retest on double count. Effective date 01.01.2019 confirmed by Rosstandart order 2100-ст. Intent, recommendation, typical mistake and portal facts fine. Optional: lower water toward 60%."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

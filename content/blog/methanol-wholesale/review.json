@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 59.6,
+    "classicNausea": 3.46
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Main query 'methanol grades' in metaTitle. GOST 2222-2025 (in force 01.03.2026, Table 1 limits, Annex A uses, combined-sample properties 1-3/5/9, UN 1230, 3222/319, flash 6 C, 440 C, 6.98-35.5%, 15/5 mg/m3, 30 g, PPE, sampling, 6 months) and IMPCA v9 10 Jun 2021 limits confirmed; comparison logic correct."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Checked against ГОСТ 2222-2025 text (meganorm): date 01.03.2026, replaces ГОСТ 2222-95, 16 indicators, А/Б limits (water, aldehydes, chlorides, sulfur, volatile Fe, permanganate), density, boiling range, А-only indicators, cl. 6.4 reservoir sample, 6/440 °C, 6,98–35,5%, class 3, 30 g, ПДК 15/5, filters A/AX/SX, 3.2/3222/319/UN 1230, forbidden packaging, sampling, 6-month guarantee, annex A uses. Lint ok."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

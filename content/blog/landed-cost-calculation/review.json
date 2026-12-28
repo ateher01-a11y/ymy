@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 60.8,
+  "classicNausea": 3.0
+ },
+ "langs": {
+  "ru": {
+   "verdict": "pass",
+   "notes": "Arithmetic checked: 5 911 844 ₽, 59 118 ₽/т, ~18%, bars 291,8. Confirmed: НДС 22%, ТК ст.40, сборы 1231–73 860 ₽. CIF (C) / CIP (A) is standard Incoterms 2020. Water 60.8%."
+  },
+  "en": {
+   "verdict": "pass",
+   "notes": "Lint clean; 'landed cost' in metaTitle. Confirmed: WTO CVA Art. 1 (price actually paid or payable) and Art. 8.2 (a)-(c); CIF = ICC (C), CIP = ICC (A) on iccwbo.org/business-solutions/incoterms-rules. Worked example arithmetic checks (5,911,844; 59,118/t; ~18%). Fix when next edited: ICC Academy URL in sources is Cloudflare-blocked, replace it with iccwbo.org Incoterms page; turn 'Need wider protection on a CIF purchase? Then...' into a statement."
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

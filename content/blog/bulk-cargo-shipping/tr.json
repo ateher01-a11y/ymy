@@ -1,0 +1,137 @@
+{
+  "title": "Dökme Yük Taşımacılığı: Gemi Tipleri, Çarter, Starya ve Sürastarya",
+  "description": "Deniz yoluyla dökme yük taşımacılığı: partiye uygun dökme yük gemisi, sefer ve zaman çarteri, starya, sürastarya, draft survey ve gerekli belgeler tek rehberde.",
+  "keywords": [
+    "dökme yük taşımacılığı",
+    "dökme kuru yük",
+    "dökme yük gemisi navlunu",
+    "sefer çarteri",
+    "starya ve sürastarya",
+    "draft survey",
+    "IMSBC Kodu"
+  ],
+  "body": "Dökme yük taşımacılığı; kömür, tahıl, gübre, cevher, çimento, kükürt veya agreganın ambalajsız ve konteynersiz olarak dökme yük gemisinin (bulk carrier) ambarlarında taşınmasıdır. Birkaç bin tonluk partilerde ton başına en ucuz yöntemdir, ama aynı zamanda en çok pazarlık edilenidir: maliyeti ve riski bir tarifeden çok çarter şartları belirler — gemi büyüklüğü, yükleme hızı, starya süresi ve tartım yöntemi. Deniz yoluyla dökme yükün nasıl taşındığını ve alıcı ile ihracatçının en sık nerede para kaybettiğini anlatıyoruz.\n\n## Hangi yükler dökme taşınır ve IMSBC Kodu ne ister\n\nDökme kuru yükler ana yükler (demir cevheri, kömür, tahıl) ve küçük yükler (gübre, çimento, kükürt, hurda, agrega, tuz, ham şeker) olarak ayrılır. Deniz taşımasını Uluslararası Denizcilik Katı Dökme Yükler Kodu (IMSBC Kodu) düzenler ve üç grup tanımlar:\n\n- **Grup A** — fazla nemde sıvılaşabilir (cevher konsantreleri, bazı kömürler); nem ve TML (taşınabilir nem sınırı) sertifikası gerekir;\n- **Grup B** — kimyasal tehlike taşır (amonyum nitrat, kükürt, bazı gübreler);\n- **Grup C** — ne sıvılaşır ne tehlikelidir (tahılın çoğu, kırma taş, birçok cevher).\n\nYükleyici, yüklemeden önce kaptana yük beyanı verir. Tahıl kendi stabilite kurallarına tabidir ve çoğu zaman ambarda fumigasyon yapılır. Yüke özel ayrıntılar için [termik ve koklaşabilir kömür](/blog/coal-thermal-coking) ile [gübre ihracatı lojistiği](/blog/fertilizer-export-logistics) yazılarına bakın.\n\n## Partiye uygun dökme yük gemisi\n\nGemi büyüdükçe ton başına navlun düşer, ancak liman derinliği ve parti büyüklüğü gereksinimi artar. Tipik sınıflar:\n\n| Sınıf | DWT, bin ton (yaklaşık) | Kullanım |\n|---|---|---|\n| Koster / nehir-deniz | 3–7 | Baltık, Karadeniz, Azak Denizi, iç su yolları |\n| Handysize | 25–40 | Küçük limanlar, gübre ve çelik partileri |\n| Supramax / Ultramax | 50–66 | Çok yönlü: kömür, tahıl, kendi vinçleri |\n| Panamax / Kamsarmax | 65–85 | Uzun rotalarda kömür ve tahıl |\n| Capesize | 150–210 | Cevher ve kömür, yalnızca derin limanlar |\n\n[[fig:1]]\n\nSupramax ve Handysize gemilerin çoğunda kepçeli kendi vinçleri bulunur. Miktar neredeyse her zaman opsiyonla yazılır, örneğin \"50.000 t ±%10 armatör opsiyonunda\" (MOLOO) — aynı toleransı satış sözleşmenize de koyun.\n\n## Sefer çarteri, zaman çarteri veya COA\n\nTek seferlik partisi olan yük sahibi gemiyi sefer bazında kiralar: ton başına navlun öder, yakıt ve liman masraflarını armatör üstlenir. Düzenli yükleyiciler için COA (taşıma hacmi sözleşmesi), yani belirli formülle bir dizi sefer daha uygundur. Zaman çarterinde gemi ve mürettebat bir süre için kiralanır, yakıt ve limanları kiracı öder; trader ve operatörler kullanır.\n\n[[fig:2]]\n\nSefer çarterinde (standart form GENCON 94) elleçlemeyi kimin ödediğini netleştirin. FIO, FIOS ve FIOT şartları; yükleme, tahliye, istif ve trimin armatöre değil yük tarafına ait olduğunu gösterir. Bunun teslim şekliyle ilişkisi [FOB, CFR ve CIF](/blog/fob-cif-cfr-difference) yazısında anlatılıyor.\n\n## Starya, sürastarya ve dispeç\n\nStarya (laytime), geminin ek ücret olmadan rıhtımda kalabileceği süredir; örneğin \"günde 10.000 t SHINC\" (pazar ve tatiller dahil) veya SHEX (hariç). Süre genellikle hazırlık bildiriminin (NOR) verilmesi ve bekleme süresinin dolmasıyla başlar.\n\n- **Sürastarya (demurrage)** — staryayı aşan her gün için ödenir; piyasaya ve gemi büyüklüğüne göre günde birkaç bin ile on binlerce dolar arasında olabilir.\n- **Dispeç (despatch)** — erken bitirme primi, geleneksel olarak sürastaryanın yarısı.\n\n> Terminalin size yazılı olarak garanti etmediği bir yükleme hızını armatöre veya alıcıya asla taahhüt etmeyin. Kuyruk, yağmur (tahıl ve gübrede) ya da vagon eksikliği kaynaklı bekleme, o hızı imzalayan tarafa kalır.\n\n## Yükün tartımı ve belgeler\n\nGemideki miktar genellikle draft survey ile belirlenir: yükleme öncesi ve sonrası su çekimi okunur, balast, yakıt ve tatlı su için düzeltilir. Yöntemin hassasiyeti yaklaşık ±%0,3–0,5'tir; bu yüzden satış sözleşmesinde hangi sörveyörün ve hangi yöntemin (draft survey veya kantar) esas alınacağını belirleyin.\n\nTipik belge seti: çarter parti ve fixture recap, IMSBC yük beyanı, kalite ve menşe sertifikaları, Grup A için nem/TML sertifikası, tahıl için bitki sağlık sertifikası, mate's receipt, konşimento, draft survey raporu, ağırlık sertifikası ve ambar temizlik raporu. Konşimentodaki ağırlık ve tanım akreditifle aynı olmalıdır.\n\n[[fig:3]]\n\n## Dökme yük taşımasını portalda organize etmek\n\n[Deniz navlunu](/freight) bölümünde navlun ve rotaları karşılaştırın, [limanlar](/ports) bölümünde uygun derinlik ve ekipmana sahip yükleme limanını seçin; tarihleri esnek bir parti için [taşıma ihalesi](/rfq) açın: armatörler ve brokerler gemi ve navlun teklif eder, ters açık artırma fiyatı düşürür. Navlunun neye göre oluştuğunu [deniz navlun fiyatları](/blog/sea-freight-rates) yazısında bulabilirsiniz. Kömür, gübre ve agrega gibi yükün kendisi [katalogda](/catalog?q=kömür+gübre+dökme).",
+  "faq": [
+    {
+      "q": "Hangi miktardan itibaren dökme taşıma konteynerden ucuzdur?",
+      "a": "Genellikle birkaç bin tonluk homojen yükten itibaren. 3–5 bin tonluk partiler koster ve nehir-deniz gemileriyle gider; daha küçük miktarlar çoğu zaman konteyner veya big bag ile daha uygundur."
+    },
+    {
+      "q": "Dökme yük taşımacılığında sürastarya nedir?",
+      "a": "Geminin çarterde kararlaştırılan starya süresini aşarak beklediği her gün için armatöre ödenen bedeldir. Oran ve hesaplama yöntemi çarter partide önceden belirlenir."
+    },
+    {
+      "q": "Dökme yük gemisinde yükün ağırlığı nasıl ölçülür?",
+      "a": "Çoğunlukla draft survey ile: bağımsız sörveyör yükleme öncesi ve sonrası su çekimini okur ve tona çevirir. Yöntemin hassasiyeti yaklaşık ±%0,3–0,5'tir."
+    },
+    {
+      "q": "Çarterde FIOS ne anlama gelir?",
+      "a": "Free In and Out, Stowed: yükleme, tahliye ve istif masrafını armatör değil yük tarafı öder. Bunu satıcının mı alıcının mı ödeyeceği satış sözleşmesindeki teslim şekline bağlıdır."
+    }
+  ],
+  "figures": [
+    {
+      "type": "bars",
+      "title": "DWT'ye göre dökme yük gemisi sınıfları",
+      "unit": "bin ton",
+      "note": "Yaklaşık değerler",
+      "bars": [
+        {
+          "label": "Nehir-deniz",
+          "value": 5,
+          "display": "3–7"
+        },
+        {
+          "label": "Handysize",
+          "value": 33,
+          "display": "25–40"
+        },
+        {
+          "label": "Supramax",
+          "value": 58,
+          "display": "50–66"
+        },
+        {
+          "label": "Panamax",
+          "value": 78,
+          "display": "65–85"
+        },
+        {
+          "label": "Capesize",
+          "value": 180,
+          "display": "150–210"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Dökme yük gemisi kiralama türleri",
+      "columns": [
+        "",
+        "Sefer çarteri",
+        "Zaman çarteri",
+        "COA"
+      ],
+      "rows": [
+        {
+          "label": "Ödeme",
+          "values": [
+            "Ton başına navlun",
+            "Günlük kira",
+            "Ton başına navlun"
+          ]
+        },
+        {
+          "label": "Yakıt ve liman",
+          "values": [
+            "Armatör",
+            "Kiracı",
+            "Armatör"
+          ]
+        },
+        {
+          "label": "Bekleme riski",
+          "values": [
+            "Sürastarya",
+            "Kiracı",
+            "Sürastarya"
+          ]
+        },
+        {
+          "label": "Kimin için",
+          "values": [
+            "Tek parti",
+            "Trader, operatör",
+            "Düzenli ihracat"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Dökme yük seferi nasıl ilerler",
+      "steps": [
+        {
+          "title": "Gemi kiralama",
+          "text": "Talep, teklif, recap ve çarter parti"
+        },
+        {
+          "title": "Hazırlık bildirimi",
+          "text": "Gemi geldi, starya işlemeye başlar"
+        },
+        {
+          "title": "Yükleme ve draft survey",
+          "text": "Önce ve sonra su çekimi, gemideki ağırlık"
+        },
+        {
+          "title": "Konşimento",
+          "text": "B/L ve yük belgeleri düzenlenir"
+        },
+        {
+          "title": "Tahliye ve hesaplaşma",
+          "text": "Time sheet, sürastarya veya dispeç, navlun"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+ "checkedAt": "2026-12-23",
+ "advego": {
+  "water": 64.8,
+  "classicNausea": 3.74
+ },
+ "langs": {
+  "ar": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "de": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "en": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "es": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "fr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "it": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "pt": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "ru": {
+   "verdict": "pass",
+   "notes": "Facts confirmed in ТК ЕАЭС gl.16 and 23 (ст.98 п.3 pipeline exclusion, 99, 100 1 hour, 101 4 months/6 months/no extension, 102, 155, 156 180 days, 157 3 years/180 days/60 days, 158 incl. п.5, 159 5 working days; Commission exclusion list in ст.155 п.5). No platform contradictions, clear recommendation and typical mistake. Note for next edit: water 64.8% is just under the 65 limit, target ≤60."
+  },
+  "tr": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  },
+  "zh": {
+   "verdict": "fail",
+   "notes": "old draft, not rewritten yet"
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 60.4,
+    "classicNausea": 3.0
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "223-ФЗ art. 4 on legalacts is still 'ред. от 08.08.2024' (with changes in force from 01.01.2025). Part 2 requires a plan of at least one year, and part 15 p.1 sets 100 thousand rub. and 500 thousand rub. for revenue above 5 bn rub. No change to these thresholds found after 08.08.2024. ПП № 932 (ред. 31.10.2022) confirms the exclusion from the plan and the ОКВЭД2/ОКПД2 columns. Platform claims match platform-facts.md. Not blocking: only 4/9 paragraphs carry a figure or document (target 60%), and the anchor 'каталог промышленных товаров' points to /catalog?q=подшипники; consider aligning them."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

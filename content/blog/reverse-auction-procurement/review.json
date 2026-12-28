@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.4,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "44-ФЗ ст.49 (шаг 0,5–5% НМЦК, 4 мин, 5 ч, 10 мин, анонимность, переход на повышение), ст.37 (>15 млн, 25%, x1,5, ≥10% НМЦК, ≥аванса), ст.24 ч.5 confirmed at source. Optional polish: 'а сами ставки сравнивают одно число' is clumsy; water 63.4% above the 60% target."
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "metaTitle has 'reverse auction'. 44-FZ art. 49 (0.5–5% of NMCK, 4 min + 4 min, 5 h, 10 min extra offer, zero/own-previous bids rejected, anonymous display, switch at 0.5%), art. 37 (>15 mln, 25%, 1.5x, not less than 10% or advance), art. 24, GK 447 p.5–6, 223-FZ art. 3 p.3.1 confirmed."
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

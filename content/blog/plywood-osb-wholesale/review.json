@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 55.7,
+    "classicNausea": 3.16
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "All figures confirmed in ГОСТ 3916.1-2018 and ГОСТ 32567-2013 (ФСФ/ФК, 24 h soak vs 1/6 h boil, sorts E–IV, moisture 5–10%, 25 MPa, ОСП-1–4 swelling 25/20/15/12%, ОСП-3 18–25 mm 18/9 MPa, E0,5/E1/E2 4/8/30 mg, annex Д, strand >50 mm/<2 mm, 0,01 m³). Optional: the list of outer-layer species omits ильм; add it or write «например»."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

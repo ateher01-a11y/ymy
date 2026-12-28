@@ -1,0 +1,116 @@
+{
+  "title": "Fuel hedging for companies through supply contracts and futures",
+  "metaTitle": "Fuel hedging with fixed-price contracts and gasoil futures",
+  "description": "How a diesel buyer protects its budget: fixed and formula prices in the supply contract, ICE gasoil, CME HO and Brent futures, basis risk and margin calls.",
+  "keywords": [
+    "fuel hedging",
+    "fuel price hedging",
+    "diesel hedging with futures",
+    "ICE low sulphur gasoil futures",
+    "formula price in a fuel supply contract"
+  ],
+  "body": "Fuel hedging for a company that buys diesel in bulk comes down to two routes. The first is a fixed or formula price agreed with the supplier for a period. The second is a futures position that gains when quotes rise and offsets the higher bill for physical deliveries. Most companies combine the two. Almost any buyer can use the first route, while the second needs a broker, cash for margin and someone who understands basis risk. This is an overview, not investment advice: agree the structure, accounting and tax treatment with your broker and accountant.\n\n## Who needs a hedge on diesel and why\n\nA hedge suits a business that sells at a fixed rate and pays for diesel at market. Think of a haulier on an annual contract, a farm that has already costed its harvest and a contractor with a fixed-sum bid. The aim is a predictable budget rather than trading profit, so a good hedge sometimes looks like a missed opportunity when quotes fall. Buyers of Russian-origin product carry one more risk, which is government policy, and it is in force now: Russian Government Decree No. 954 of 30 July 2026, as amended by Decree No. 1436 of 31 October 2026, bans exports of diesel, marine fuel and gasoils until 31 January 2027. A supply contract with export delivery should therefore say what happens to fixed volumes while the ban lasts and if it is extended again.\n\n## Fixed and formula prices in the supply contract\n\nThe simplest tool is a fixed figure per tonne for a quarter or for a set volume, where the supplier takes the risk and in return builds in a premium and asks for a lifting commitment. A softer option is a formula: a published benchmark plus a constant premium for freight and services, with a cap or a collar.\n\nFor seaborne diesel the benchmark is usually a Platts or Argus assessment, and how those are built is explained in the article on [Platts and Argus benchmarks](/blog/platts-argus-price-benchmarks). For deliveries inside Russia the basis can be a petroleum product index of the St Petersburg International Mercantile Exchange (SPIMEX), whose calculation methods were approved by the Exchange Committee of the Federal Antimonopoly Service. The contract names the benchmark and its publisher, the grade (EN 590 or GOST 32511), the averaging period such as a calendar month, the lifting schedule and the penalty for under-lifting.\n\n[[fig:1]]\n\n## Futures for fuel hedging: gasoil, ULSD and Brent\n\nICE Low Sulphur Gasoil futures trade in lots of 100 metric tonnes of 10 ppm diesel, which is 118.35 m³ at 0.845 kg/litre, quoted in US dollars and cents per tonne. The contract is physically delivered in the ARA region (Amsterdam, Rotterdam, Antwerp, including Flushing and Ghent) between the 16th and the last day of the delivery month. A hedger who does not want barges of diesel closes the position before expiry, which is what most commercial users do.\n\nOn NYMEX, part of CME Group, NY Harbor ULSD futures cover 42,000 US gallons (1,000 barrels, about 159 m³), quoted in dollars and cents per gallon and delivered free on board from a seller's shore facility in New York Harbor. The Moscow Exchange lists cash-settled Brent futures: BR for 10 barrels and BRM for 1 barrel, quoted in dollars per barrel with monthly expiries. Which of these venues your broker can reach, and on what terms, is settled before the first trade. Venues and their contracts are listed on the [commodity exchanges page](/exchanges).\n\n## Basis risk when hedging fuel with crude futures\n\nA crude contract protects only the crude share of the diesel bill. According to the EIA, crude made up on average about 51% of the US retail diesel price in 2004–2025. That is a US retail figure, and the share in a wholesale cargo is different. A Brent position can gain less than diesel rises when refinery outages or export restrictions widen the product margin, and the reverse also happens.\n\nProduct futures reduce this gap. A gasoil or ULSD contract sits closer to what you burn, and its delivery point is ARA or New York Harbor. Freight to your port stays unhedged, and currency adds another layer when the hedge is in dollars and the supply contract is in another currency.\n\nA typical mistake is to hedge the whole annual volume with one instrument and forget about variation margin. Margin is paid in cash. When quotes fall, the broker calls for it the same day, while the saving on physical diesel only shows up in later invoices. Without a cash reserve the company may be forced to close the hedge at the worst moment.\n\n[[fig:2]]\n\n## How to start fuel price hedging\n\nWe recommend starting with the supply contract and covering part of the planned volume rather than all of it, because actual consumption almost always differs from plan. First calculate the monthly volume in tonnes and pick the benchmark your purchases follow. Then check on 12–24 months of history how closely it tracks the futures contract you intend to use, and approve loss limits before the first trade, because without limits a hedge turns into a bet.\n\nOffers with fixed and formula terms are easy to compare through a [supply tender](/rfq) that states the grade and the pricing basis. Current offers with delivery to your city are in the [diesel fuel catalog](/catalog?q=diesel+fuel), and payment goes by bank transfer under the contract with the supplier.",
+  "faq": [
+    {
+      "q": "Which futures contract is closest to diesel?",
+      "a": "ICE Low Sulphur Gasoil (100 t of 10 ppm diesel, delivered in ARA) and NYMEX NY Harbor ULSD (42,000 gallons, New York Harbor). Brent futures cover only the crude share of the diesel bill."
+    },
+    {
+      "q": "How much of the volume should be hedged?",
+      "a": "We advise starting with part of the planned volume, because actual consumption differs from plan. The rest is bought at market or under a formula linked to a benchmark."
+    },
+    {
+      "q": "Can a company hedge fuel without an exchange?",
+      "a": "Yes. A fixed price, or a formula with a cap in the supply contract, moves the risk to the supplier, who charges a premium and asks for a lifting commitment."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Fuel hedging tools for a company",
+      "columns": [
+        "Tool",
+        "What it fixes",
+        "Main risk"
+      ],
+      "rows": [
+        {
+          "label": "Fixed price in contract",
+          "values": [
+            "Per-tonne figure for the period",
+            "Premium, under-lifting penalty"
+          ]
+        },
+        {
+          "label": "Formula on SPIMEX index",
+          "values": [
+            "Link to exchange, cap",
+            "Choice of index and period"
+          ]
+        },
+        {
+          "label": "ULSD futures (NYMEX)",
+          "values": [
+            "ULSD quote in USD",
+            "Broker, basis, USD"
+          ]
+        },
+        {
+          "label": "BR futures (MOEX)",
+          "values": [
+            "Brent quote in USD",
+            "Crude share only"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Exchange contract sizes",
+      "items": [
+        {
+          "value": "42,000 gal",
+          "label": "NY Harbor ULSD on NYMEX, about 159 m³"
+        },
+        {
+          "value": "10 bbl",
+          "label": "BR futures on Moscow Exchange"
+        },
+        {
+          "value": "1 bbl",
+          "label": "BRM mini futures"
+        },
+        {
+          "value": "≈51%",
+          "label": "Crude share of US retail diesel, 2004–2025"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "ICE: Low Sulphur Gasoil Futures, contract specifications",
+      "url": "https://www.ice.com/products/34361119/Low-Sulphur-Gasoil-Futures/specs"
+    },
+    {
+      "title": "CME Group Rulebook, NYMEX chapter 150: NY Harbor ULSD futures",
+      "url": "https://www.cmegroup.com/rulebook/NYMEX/1a/150.pdf"
+    },
+    {
+      "title": "Moscow Exchange: Brent crude futures BR and BRM (one pager)",
+      "url": "https://fs.moex.com/f/21045/one-pager-br.pdf"
+    },
+    {
+      "title": "EIA: Diesel fuel explained, factors affecting diesel prices",
+      "url": "https://www.eia.gov/energyexplained/diesel-fuel/factors-affecting-diesel-prices.php"
+    },
+    {
+      "title": "TKS.ru: Russian ban on diesel exports extended to 31 January 2027 (Decree No. 1436 of 31.10.2026)",
+      "url": "https://www.tks.ru/news/nearby/2026/10/31/0003/zapret-na-eksport-diztopliva-iz-rossii-prodlen-do-kontsa-yanvarya-2027-goda/"
+    },
+    {
+      "title": "FAS Russia: Exchange Committee approved SPIMEX methods for petroleum product price indices",
+      "url": "https://en.fas.gov.ru/press-center/news/detail.html?id=55821"
+    }
+  ]
+}

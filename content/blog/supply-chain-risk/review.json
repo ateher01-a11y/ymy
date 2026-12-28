@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.3,
+    "classicNausea": 3.16
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean. GK 401 p.3 and 520 p.1 were confirmed against zakonrf. The insurance and /check wording match platform-facts: insurance is an estimate, /check has a profile, sanctions check and register links, and payment is by bank transfer with a letter of credit by agreement. There is one recommendation and one typical mistake (backup seller without a signed contract). Only 3/8 paragraphs carry a fact; when editing, add concrete documents or numbers to the map section. The 520 source URL is rulaws.ru; switch it to zakonrf."
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint clean; query in metaTitle. Confirmed: GK Art. 401(3) (counterparties' breaches, absence of goods on the market, lack of funds are not force majeure, unless law/contract provide otherwise); GK Art. 520 (buy undelivered goods from others, all necessary and reasonable expenses on supplier). Platform statements match platform-facts.md. Improve on next edit: only 3 of 8 paragraphs carry a figure/document (target 60%)."
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

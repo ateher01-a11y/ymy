@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T11:19:09.460471+00:00",
+  "advego": {
+    "water": 62.9,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "All numbers confirmed in ГОСТ 23683-2021 (table 1, uses per п. 3.2, packaging 25/50 kg, брикеты 4–30, гранулы 20–35, поддоны 600–1000 кг, партия, проба ≥2 кг, сроки 1/2 года, ввод 01.01.2022) and Alta 2712 20 «менее 0,75 мас.%». Minor: ГОСТ calls Т-1…С «очищенные … технического назначения»; «технические» acceptable. Water 62.9 (above 60 target, below 65)."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

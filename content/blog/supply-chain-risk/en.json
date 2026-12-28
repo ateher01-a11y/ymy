@@ -1,0 +1,106 @@
+{
+  "title": "How to reduce supply chain risk in bulk purchasing of fuel and materials",
+  "metaTitle": "Supply chain risk management for bulk buyers of fuel and metals",
+  "description": "A practical method for bulk buyers: map each link from producer to warehouse, read force majeure against the law, keep a second supplier under contract and verify the trader's source.",
+  "keywords": [
+    "supply chain risk management",
+    "supplier risk",
+    "second source supplier",
+    "force majeure in supply contracts"
+  ],
+  "body": "Supply chain risk management in bulk purchasing comes down to three things: a map of every link from the producer to your warehouse, a contract that does not shift other people's failures onto you, and a fallback for each link that has no substitute. For buyers of petroleum products and industrial goods the main risk is usually a single one: the whole volume depends on one trader with one source of product.\n\n## Mapping supply chain risk link by link\n\nThe map is drawn for one product line. It records who produces the goods, which tank farm, warehouse or port they pass through, by what transport and on which delivery basis they travel, and who receives them. For each link you note what can break, how many days pass before a failure becomes visible and whether there is a replacement. A one-page table is enough. The most dangerous point shows up at once: a link with no replacement that carries more than half of the annual volume.\n\n[[fig:1]]\n\n## Failure at the trader's refinery and force majeure\n\nIf the supply contract is governed by Russian law, the rule is strict. Under Article 401(3) of the Russian Civil Code a supplier acting in business is liable for non-performance unless it proves force majeure. The law also says expressly that breaches by the debtor's own counterparties, the absence of the goods on the market and the debtor's lack of funds are not force majeure. So a failure at the plant your trader buys from generally stays the trader's risk, unless the contract says otherwise.\n\nRead the force majeure section before signing. An extended list that includes \"supplier failures\" or \"lack of raw materials\" moves onto the buyer exactly the risks the law protects it from. Under a different governing law the clause is checked with a lawyer against that law.\n\n## Second supplier and cover purchase\n\nA penalty payment does not put product in your tank. Article 520 of the Russian Civil Code lets a buyer who was not supplied on time purchase the undelivered goods from others and recover all necessary and reasonable expenses from the supplier. That right can be used quickly only when the second supplier is already checked and a framework contract with it is signed.\n\nA typical mistake is to find a backup seller in advance but never sign with it. Then a failed delivery costs a week of negotiating the text while the equipment stands idle. It pays to put part of the regular volume, for example every fifth lot, out to [tender](/rfq), so that the second supplier works with you all the time, and to keep alternatives at hand in the [petroleum products catalog](/catalog?q=petroleum+products).\n\n## The trader's source as a supply chain risk\n\nA trader is only as reliable as its source. Before an annual contract, ask the trader two things. Which refinery or tank farm do the goods ship from, and what document shows its right to dispose of them? It may be a contract with the plant, a storage agreement with the tank farm or the terminal's letter confirming the product is there. On the first lot, check that the quality certificate was issued by the producer the trader named and that the dispatch station or point in the transport document matches the declared terminal. A mismatch means the chain has one more link you did not know about. An on-site check of a producer is described in the article on [supplier and factory audits](/blog/supplier-audit-factory).\n\n## Transport, counterparty and payment\n\nTransport risks are reduced by the choice of delivery basis, cargo insurance and spare time on the route. On YMY the insurance is only estimated, and the policy is arranged with an insurer or through a forwarder. Before the first payment the seller is checked through the [counterparty check](/check): profile and payment discipline on YMY, sanctions lists and links to official registers. Payment goes by bank transfer under the contract with the supplier, and a letter of credit agreed with the supplier reduces the risk of prepaying for goods that never ship, as explained in the article on [the letter of credit](/blog/letter-of-credit).\n\n[[fig:2]]",
+  "faq": [
+    {
+      "q": "Is a failure at my supplier's own supplier force majeure?",
+      "a": "Under Article 401(3) of the Russian Civil Code, breaches by the debtor's counterparties are not force majeure unless the law or the contract provides otherwise. Under another governing law, check the clause with a lawyer."
+    },
+    {
+      "q": "Can I buy from another seller if my supplier misses the date?",
+      "a": "Under Russian law, yes. Article 520 of the Civil Code allows the buyer to purchase the undelivered goods from others and recover the necessary and reasonable expenses from the supplier."
+    },
+    {
+      "q": "How do I find out where a trader's product comes from?",
+      "a": "Ask for the name of the refinery or tank farm and a document showing the right to dispose of the goods, then on the first lot compare the producer in the quality certificate and the dispatch point in the transport document."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Russian Civil Code, Art. 401: grounds of liability for breach of obligation (in Russian)",
+      "url": "https://www.zakonrf.info/gk/401/"
+    },
+    {
+      "title": "Russian Civil Code, Art. 520: buyer's rights in case of short delivery (in Russian)",
+      "url": "https://rulaws.ru/gk-rf-chast-2/Razdel-IV/Glava-30/paragraph-3/Statya-520/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Links of the supply chain and how to protect them",
+      "columns": [
+        "Link",
+        "What breaks",
+        "Protection"
+      ],
+      "rows": [
+        {
+          "label": "Supplier",
+          "values": [
+            "Missed date",
+            "Penalty, cover purchase (Art. 520)"
+          ]
+        },
+        {
+          "label": "Product source",
+          "values": [
+            "No product at the plant",
+            "Narrow force majeure (Art. 401)"
+          ]
+        },
+        {
+          "label": "Single seller",
+          "values": [
+            "No substitute on failure",
+            "Second supplier under contract"
+          ]
+        },
+        {
+          "label": "Transport",
+          "values": [
+            "Delay, damage",
+            "Basis, insurance, spare time"
+          ]
+        },
+        {
+          "label": "Payment",
+          "values": [
+            "Prepayment without shipment",
+            "Counterparty check, letter of credit"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Checking a trader's source of product",
+      "steps": [
+        {
+          "title": "Source",
+          "text": "Name of the refinery or tank farm"
+        },
+        {
+          "title": "Right to the goods",
+          "text": "Contract with the plant or storage agreement"
+        },
+        {
+          "title": "Certificate",
+          "text": "Producer matches the one declared"
+        },
+        {
+          "title": "Transport document",
+          "text": "Dispatch point matches the tank farm"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint ok (price words 6). Confirmed in Argus European Products Nov 2026: 8:30-17:30 for cif Le Havre 25-30kt cargo and German 10ppm fob barge, 8:30-16:30 for cif ARA 30-60kt and LR2 90-100kt, 1,000-2,000t barges 2-15 days, EFP VWA, 3,000t rule only for Eurobob with 16:30 assessment; IOSCO FR06/12 principle 2.2 order and 2.10 five years."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean. Confirmed in Argus European Products (Nov 2026): windows 8:30-17:30 and 8:30-16:30 for cif ARA 30-60kt and LR2 90-100kt, cif Le Havre, 25-30kt/10-25 days, barges 1-2kt/2-15 days, EFP, Eurobob 3,000t/16:30 rule; IOSCO FR06/12 p.2.2(b) hierarchy and 2.10 five years. Water 61%."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

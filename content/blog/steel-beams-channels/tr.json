@@ -1,0 +1,38 @@
+{
+  "title": "I profil ve U profil toptan: profil tipleri, standartlar, çelik kaliteleri",
+  "description": "I profil ve U profil toptan alımı: GOST profillerin IPE, HEA ve UPN karşılıkları, çelik kaliteleri, metre ağırlığı ve teslim fiyatını doğru karşılaştırma.",
+  "keywords": ["I profil toptan", "U profil toptan", "NPI NPU profil fiyatları", "IPE HEA profil", "çelik kiriş tedarikçileri", "GOST profil karşılığı"],
+  "body": "I profil ve U profil toptan alımları; sanayi binaları, boru köprüleri, köprüler, makine şaseleri ve döşemelerin taşıyıcı sistemini oluşturur. İnşaat demirinden farklı olarak burada yanlış profil veya yanlış çelik kalitesi yalnızca malzeme israfına değil, statik hesabın çökmesine yol açar. Bu rehberde Rusya ve BDT profil gösterimlerinin nasıl okunduğunu, IPE, HEA ve UPN ile nasıl eşleştiğini, ağırlığın nasıl hesaplandığını ve teklif karşılaştırmayı anlatıyoruz.\n\n## I profil ve U profil çeşitleri\n\nI profilin (geniş başlıklılarda H profil) bir gövdesi ve iki başlığı vardır; U profilde iki başlık aynı taraftadır. Başlıca BDT standartları:\n\n- **GOST R 57837-2017** — paralel başlıklı sıcak haddelenmiş I profiller (GOST 26020-83'ün yerine); B (normal), Ş (geniş başlıklı), K (kolon) ve D (ek) serileri;\n- **GOST 8239-89** — iç başlık yüzeyi eğimli I profiller, 10–60 numaralar (NPI'ya yakın);\n- **GOST 8240-97** — sıcak haddelenmiş U profiller: U (eğimli başlık), P (paralel başlık), E (ekonomik), L (hafif), S (özel);\n- **GOST 8278-83** — saçtan soğuk bükülmüş eşit kenarlı U profiller; daha hafif ve ucuz, ancak farklı yükler için.\n\nNumara, profil yüksekliğini santimetre olarak verir: 20B1 yaklaşık 200 mm yüksekliğinde birinci boy normal kiriştir; 16P ise paralel başlıklı 160 mm U profildir. B kirişler döşeme kirişlerine, K profiller kolonlara, Ş profiller yanal rijitlik gereken yerlere uygundur.\n\n[[fig:1]]\n\n## Çelik kalitesi: St3, S255 veya 09G2S\n\nAynı profil farklı çeliklerden haddelenir; bu da fiyatı ve kullanım alanını belirler.\n\n| Kalite | Standart | En yakın karşılık | Tipik kullanım |\n|---|---|---|---|\n| St3sp / St3ps | GOST 380-2005, GOST 535-2005 | S235JR, Q235B | Genel çelik yapı, çerçeve, platform |\n| S245 / S255 | GOST 27772-2015 | S235–S275 | Bina çelik konstrüksiyonu |\n| 09G2S / S345 | GOST 19281-2014, GOST 27772 | S355J2, Q355B | Soğuk iklim, yüksek yük |\n\nSoğuk bölgelerdeki ısıtılmayan yapılar için projeciler genellikle sıfırın altındaki sıcaklıkta garantili darbe dayanımı olan düşük alaşımlı çelik ister. Projede S345 veya S355 yazıyorsa, \"aynı fiyata\" sıradan çelikle değiştirmek statikçinin onayı olmadan kabul edilemez.\n\n## Ağırlık ve fiyat nasıl hesaplanır\n\nProfiller ton fiyatıyla satılır, ancak projede metre olarak hesaplanır. Dönüşüm standarttaki teorik metre ağırlığıyla yapılır: 20U U profil yaklaşık 18,4 kg/m, 20B1 kiriş yaklaşık 22,4 kg/m gelir. Partinin gerçek ağırlığı, gövde ve başlık kalınlık toleransları nedeniyle teorik ağırlıktan yüzde birkaç sapabilir; bu yüzden sözleşmede kantar tartımına mı yoksa teorik ağırlığa mı göre ödeme yapılacağı yazılmalıdır.\n\n[[fig:2]]\n\nTon fiyatı genellikle şunları içerir:\n\n1. profil ve çelik kalitesine göre baz fiyat;\n2. sabit boy veya ölçüye kesim farkı;\n3. küçük parti veya eksik ebat farkı;\n4. uzun dorse tır veya açık vagonla nakliye ve boşaltma.\n\nDepo fiyat listesini değil, şantiyeye teslim fiyatını karşılaştırın: [teslim fiyatı hesaplayıcısı](/tools) fiyatı, navlunu ve masrafları tek rakamda gösterir.\n\n> Standart kiriş boyu 12 m'dir; 40 fitlik konteynerin iç uzunluğu ise 12 m'yi ancak biraz aşar. Konteynerle ithalatta 11,7–11,8 m sabit boy isteyin, aksi halde çeliğin kesilmesi gerekir.\n\n## Belgeler ve teslim kontrolü\n\nHer partiyle birlikte döküm numarası, çelik kalitesi, mekanik özellikler ve kimyasal analizi gösteren kalite sertifikası gelir (Rusya'da GOST 7566-2018'e göre; uluslararası ticarette EN 10204 tip 3.1 muayene belgesi). Demet etiketindeki döküm numarası sertifikayla aynı olmalıdır. Teslimde profil yüksekliği, gövde ve başlık kalınlığı kumpasla, doğrusallık, katmer ve haddeleme hataları kontrol edilir, kamyon tartılır. Sıcak haddelenmiş I ve U profiller GTİP 7216 pozisyonundadır. İhracat belgeleri için [çelik ihracat belgeleri](/blog/metals-export-documents) yazımıza bakın.\n\n[[fig:3]]\n\n## Portalda I profil ve U profil nasıl alınır\n\nProfili [profil kataloğunda](/catalog?q=I+profil+U+profil) bulun, şehrinize teslimli depo ve fabrika tekliflerini karşılaştırın ve ödemeden önce satıcıyı kontrol edin. Bir proje için onlarca kalemlik listeniz varsa [ihale](/rfq) açın: tedarikçiler listenin tamamına fiyat verir, ters açık artırma toplamı düşürür. Emanet (escrow) ödemede para satıcıya ancak malı kabul ettikten sonra geçer.",
+  "faq": [
+    {"q": "GOST I profil ile IPE veya HEA aynı mıdır?", "a": "Benzerdir ama aynı değildir: ölçüler ve kesit değerleri biraz farklıdır. Her ikame statik mühendisi tarafından kontrol edilmelidir."},
+    {"q": "20B1, 20Ş1 ve 20K1 arasındaki fark nedir?", "a": "Hepsi yaklaşık 200 mm yüksekliktedir ancak başlık genişliği ve kalınlığı farklıdır. B normal kiriş, Ş geniş başlıklı, K ise metre ağırlığı en yüksek kolon profilidir."},
+    {"q": "U ve P serisi U profiller arasındaki fark nedir?", "a": "U serisinde başlıkların iç yüzeyi eğimli, P serisinde paraleldir. Ağırlık benzerdir, ancak P cıvatalı ve kaynaklı birleşimlerde daha kullanışlıdır."},
+    {"q": "Kirişler hangi boylarda teslim edilir?", "a": "Çoğunlukla 12 m sabit boyda; 6, 9 ve 11,7 m ile 4–12 m arası değişken boylar da yaygındır. Ölçüye kesim genellikle ek ücretlidir."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Profiller ve yakın EN karşılıkları", "columns": ["Profil", "Standart", "Başlık", "EN karşılığı"], "rows": [
+      {"label": "I profil B", "values": ["GOST R 57837", "Paralel", "IPE"]},
+      {"label": "I profil Ş", "values": ["GOST R 57837", "Paralel", "HEA"]},
+      {"label": "I profil K", "values": ["GOST R 57837", "Paralel", "HEB / HEM"]},
+      {"label": "Normal I profil", "values": ["GOST 8239-89", "Eğimli", "IPN (NPI)"]},
+      {"label": "U profil U", "values": ["GOST 8240-97", "Eğimli", "UPN (NPU)"]},
+      {"label": "U profil P", "values": ["GOST 8240-97", "Paralel", "UPE"]}
+    ]},
+    {"type": "bars", "title": "U serisi U profil metre ağırlığı", "unit": "kg/m", "note": "GOST 8240-97'ye göre teorik ağırlık, yaklaşık", "bars": [
+      {"label": "10U", "value": 8.59, "display": "8,6"},
+      {"label": "12U", "value": 10.4, "display": "10,4"},
+      {"label": "16U", "value": 14.2, "display": "14,2"},
+      {"label": "20U", "value": 18.4, "display": "18,4"},
+      {"label": "24U", "value": 24.0, "display": "24,0"},
+      {"label": "30U", "value": 31.8, "display": "31,8"},
+      {"label": "40U", "value": 48.3, "display": "48,3"}
+    ]},
+    {"type": "facts", "title": "Profil lojistiğinde temel rakamlar", "items": [
+      {"value": "12 m", "label": "Yaygın sabit boy"},
+      {"value": "11,7–11,8 m", "label": "40 fit konteyner için boy"},
+      {"value": "20 t'a kadar", "label": "Uzun dorse tır, yaklaşık"},
+      {"value": "69–70 t'a kadar", "label": "Açık vagon"},
+      {"value": "7216", "label": "GTİP pozisyonu"}
+    ]}
+  ]
+}

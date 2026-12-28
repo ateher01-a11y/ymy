@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.7,
+    "classicNausea": 4.12
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok; Advego water 62.7, nausea 4.12. Confirmed this run on sudact: KTM 142 (application, shipper guarantee), 143 (sea waybill, excluded 144 p.2 para 2, 146-148, 149 p.2), 144 (11 items; p.2 on-board bill and exchange), 145 (reservations; no note = good condition), 146, 147, 148, 149 p.2 (all originals or security); legislation.gov.uk Hague-Visby III(3), III(4), III(6) one-year bar, III(7). Minor style fix for next pass: FAQ 1 reads ambiguously ('индоссаментом, именной или бланковой передаточной надписью'), better 'ордерный передают именной или бланковой передаточной надписью (индоссаментом)'."
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint clean; KTM 142-149 and Hague-Visby III r3/r4/r6/r7, IV, X checked on sudact.ru and legislation.gov.uk in this run; recommendation and typical mistake present."
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "title": "Rupee Payments and Customs Deadlines in Trade with India",
+  "metaTitle": "Exporting to India: rupee vostro accounts and Bill of Entry",
+  "description": "How rupee settlement through Special Rupee Vostro Accounts works, what to check in the bank route, and when the Bill of Entry must be filed for sea cargo into India.",
+  "keywords": [
+    "exporting to india",
+    "rupee vostro account srva",
+    "trade settlement in indian rupees",
+    "bill of entry deadline india",
+    "trade with india"
+  ],
+  "body": "Exporting to India from Russia starts with two decisions taken before the contract is signed. The first is in which currency and through which banks the money will move, the second is which party under the Incoterms rule handles freight and the data filed with Indian customs. The Reserve Bank of India (RBI) allowed settlement in rupees through Special Rupee Vostro Accounts in July 2022, and for sea cargo the Bill of Entry usually has to be filed before the vessel arrives.\n\n## Rupee payments when exporting to India through SRVA\n\nThe mechanism is set out in RBI A.P. (DIR Series) Circular No. 10 of 11 July 2022. Authorised Dealer Category-I banks in India open Special Rupee Vostro Accounts (SRVA) for correspondent banks of the partner country, and exports and imports under this arrangement can be invoiced and paid in Indian rupees. The exchange rate between the two currencies is market-determined. RBI's FAQ on the mechanism, updated on 30 July 2026, covers opening an SRVA, several such accounts held by one bank and the investment of balances. The correspondent may place the balance in Indian treasury bills and government securities within the limits. Which RBI document applies on the date of the deal is confirmed with the bank.\n\n[[fig:1]]\n\n## Letters of credit, advances and set-off\n\nSRVA transactions are documented and reported under the usual Indian foreign exchange rules (FEMA), and letters of credit are opened under UCP with an Incoterms delivery rule. An Indian exporter may receive a rupee advance subject to the bank's checks. Export proceeds may be set off against payments for imports with the same buyer and supplier, on the terms of RBI's directions on export of goods and services. How a documentary credit works is explained in the article on the [letter of credit](/blog/letter-of-credit).\n\nBefore signing a rupee contract we recommend getting from the Indian partner the name of its AD bank. Then confirm that this bank holds an SRVA with a correspondent your own bank works through, because under paragraph 3 of Circular No. 10 it is the Indian AD bank that opens the account under Regulation 7(1) of the FEMA (Deposit) Regulations, 2016. A frequent mistake looks like this: the currency and the contract amount are agreed, but the banking route is tested only at the first payment, when the goods have already sailed.\n\n## Bill of Entry deadlines for sea cargo into India\n\nIn India the import declaration is called the Bill of Entry. After the Finance Act 2021 amended Section 46 of the Customs Act, 1962, the importer must file it before the end of the day preceding the vessel's arrival, holidays included, unless the Board sets another time. In any case it is filed no later than the end of the arrival day. CBIC listed the other cases in Circular No. 08/2021-Customs of 29 March 2021.\n\nUnder that circular, at a seaport cargo from Bangladesh, Maldives, Myanmar, Pakistan and Sri Lanka may be declared until the end of the arrival day. The previous-day rule applies to other countries, and at an inland container depot (ICD) it covers all imports. Late filing attracts late charges. The same circular dropped the requirement to quote the master bill of lading (MBL) in an advance declaration, so the house bill (HBL) is enough, while the option of adding the MBL later through ICEGATE with automatic approval is only proposed there. When selling CIF or CFR from a Russian port, the exporter therefore sends the Indian broker the invoice, packing list and bill of lading data before the vessel arrives. This deadline belongs in the contract.\n\n[[fig:2]]\n\n## Documents and partner checks for exporting to India\n\nThe invoice is issued in the contract currency, which under the SRVA scheme is rupees (paragraph 2 of Circular No. 10). The description of the goods and their HS code in the invoice must match what the Indian broker declares in the Bill of Entry. The packing list and bill of lading must agree with the invoice on description, number of packages and weight. Before the first shipment the YMY [counterparty check](/check) shows the company profile and verification level, its deals, disputes and payment discipline on the portal, a sanctions-list check and links to official registers.\n\nOn the portal, payment is made by bank transfer under the contract between the buyer and the supplier, and a letter of credit or deferred payment is agreed between them. Supplier offers with export shipment and delivery calculation are in the [YMY catalog](/catalog?q=export), and delivery rules are compared in the [Incoterms reference](/incoterms).",
+  "faq": [
+    {
+      "q": "Can trade with India be settled in rupees?",
+      "a": "Yes. Since July 2022 RBI has allowed exports and imports to be invoiced and paid in rupees through Special Rupee Vostro Accounts (SRVA), which Indian AD banks open for correspondent banks of the partner country. The exchange rate is market-determined."
+    },
+    {
+      "q": "What can be done with a rupee balance on an SRVA?",
+      "a": "The balance can be invested in Indian debt instruments such as treasury bills and government securities, within the limits set by RBI."
+    },
+    {
+      "q": "When is the Bill of Entry filed for sea imports into India?",
+      "a": "Under Section 46 of the Customs Act as amended in 2021, before the end of the day preceding the vessel's arrival. For cargo from Bangladesh, Maldives, Myanmar, Pakistan and Sri Lanka, CBIC Circular No. 08/2021 allows filing until the end of the arrival day."
+    }
+  ],
+  "sources": [
+    {
+      "title": "RBI, A.P. (DIR Series) Circular No. 10 of 11.07.2022: International Trade Settlement in Indian Rupees",
+      "url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12358"
+    },
+    {
+      "title": "RBI FAQ: International Trade Settlement in INR (updated 30.07.2026)",
+      "url": "https://rbi.org.in/commonman/Upload/English/FAQs/PDFs/ITSIR16012025.pdf"
+    },
+    {
+      "title": "CBIC Circular No. 08/2021-Customs of 29.03.2021: clarifications on the changes in Section 46 of the Customs Act, 1962",
+      "url": "https://info.eepcindia.org/files/210331125522.pdf"
+    }
+  ],
+  "figures": [
+    {
+      "type": "steps",
+      "title": "A rupee payment through an SRVA",
+      "steps": [
+        {
+          "title": "Contract",
+          "text": "Amount and invoice in Indian rupees"
+        },
+        {
+          "title": "Bank in India",
+          "text": "AD bank opens an SRVA for the correspondent"
+        },
+        {
+          "title": "Payment",
+          "text": "Rupees are credited to the vostro account"
+        },
+        {
+          "title": "Exchange rate",
+          "text": "Market-determined"
+        },
+        {
+          "title": "Balance",
+          "text": "Can be invested in Indian government securities"
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "India settlement and customs in dates and deadlines",
+      "items": [
+        {
+          "value": "11.07.2022",
+          "label": "RBI circular on rupee settlement"
+        },
+        {
+          "value": "SRVA",
+          "label": "Special Rupee Vostro Account"
+        },
+        {
+          "value": "Day before",
+          "label": "Bill of Entry: by end of day before arrival"
+        },
+        {
+          "value": "08/2021",
+          "label": "CBIC circular on filing deadlines"
+        }
+      ]
+    }
+  ]
+}

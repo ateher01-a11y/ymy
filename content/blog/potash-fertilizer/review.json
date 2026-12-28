@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 58.3,
+    "classicNausea": 3.32
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Main query in metaTitle. GOST 4568-95 (Table 1, notes, round-hole sieves, Annex B, packing, transport, storage, 6/24 months, sampling) and Mosaic (60-63% K2O, 45-47% Cl, iron oxide tint, banding beside seed, rapid dissolution) confirmed. Minor: GOST says 'therapeutic-prophylactic salt'; 'low-sodium' is our gloss."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "Checked against ГОСТ 4568-95 (meganorm): 01.07.1997, marks and uses (кожа, каучук, дрожжи; agriculture granulated or coarse crystals, fine by agreement), table 1 per mark/сорт (60/58%, water 0,5/1,0%, 1–4 mm 95%, <1 mm 5%, 80% strength, рассыпчатость with antislip), round-sieve norms 2/65/5%, salt without reagents, annex В, bulk transport, bags 50±1 kg, retail 3 kg, class 3, ПДК 5 mg/m³, 6/24 months, sampling 10 containers / 2. Lint ok."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

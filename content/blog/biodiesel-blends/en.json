@@ -1,0 +1,127 @@
+{
+  "title": "Biodiesel blends B7, B10, B20 and B30 and their standards",
+  "metaTitle": "B20 biodiesel and other blends: EN 590, EN 16709, ASTM D7467",
+  "description": "What the B7, B10, B20 and B30 biodiesel blends mean and which European, US and Russian standards cover each level. Also which engines may use them and how they are classified in HS.",
+  "keywords": [
+    "b20 biodiesel",
+    "biodiesel blends",
+    "b7 diesel",
+    "EN 16709 B20 B30",
+    "ASTM D7467"
+  ],
+  "body": "B20 biodiesel is diesel fuel with up to 20% by volume of fatty acid methyl esters (FAME), the rest being petroleum diesel. The number after the letter B gives the maximum FAME share, so B7 means up to 7% and B10 up to 10%. Each FAME level has its own standard, and the standard, not the label on the tank, decides which engines may run on it.\n\n## FAME biodiesel and the B100 standards\n\nBiodiesel itself is the methyl esters made from vegetable oils or fats. The neat product is called B100. In Europe its requirements for diesel engines and heating are set by EN 14214, and the current blend standards refer to the edition EN 14214:2012+A2:2019. Under European rules every B7, B10, B20 or B30 grade is made only from FAME that meets EN 14214. In the United States the U.S. Department of Energy advises starting any mixture from B100 that meets ASTM D6751.\n\n## B7 diesel under EN 590 and GOST 32511\n\nGOST 32511-2013, based on EN 590:2009, limits FAME in diesel fuel to 7.0% by volume, and the value is measured only when FAME was added. There is no separate grade name. B7 is sold as ordinary Euro diesel, and vehicles built for EN 590 run on it without a special manufacturer approval.\n\nAll other requirements for B7 are the same as for diesel without FAME, including a density at 15 °C of 820.0–845.0 kg/m³ for the summer grades. Where GOST 32511 and EN 590 differ is explained in the article on the [EN 590 diesel specification](/blog/diesel-en590-specification).\n\n[[fig:1]]\n\n## B10 diesel under EN 16734\n\nEN 16734:2022 covers automotive B10 with up to 10.0% FAME by volume and replaces the 2016 edition with its 2018 amendment. It is meant for vehicles compatible with B10, so check the owner's manual or the engine maker's approval before you order. The standard also leaves each country free to restrict sales of this fuel by national law.\n\n> We would not accept B10 for a fleet until the contract names EN 16734 and the certificate states the actual FAME content. Otherwise the buyer cannot prove it received B10 rather than B7 or a higher blend, and a quality claim against the supplier has nothing to rest on, even if the engines start to run worse.\n\n## B20 biodiesel under ASTM D7467 in the United States\n\nThe American system splits blends at different points. According to the U.S. Department of Energy, blends of B5 and lower must meet ASTM D975, the ordinary diesel specification, while blends of 6% to 20% must meet ASTM D7467. The same 2017 DOE fact sheet says nearly 80% of engine makers already approve blends up to B20 in some or all of their diesel vehicles, and it advises checking with the manufacturer or a dealer which level a given engine accepts.\n\n## B20 and B30 biodiesel for fleets under EN 16709\n\nIn Europe, EN 16709:2024 sets requirements for B20 with up to 20% FAME and B30 with up to 30% by volume, the rest being EN 590 diesel. The standard targets fleets with their own fuelling depots and vehicles designed or converted for such fuel. National law may restrict its sale here as well.\n\nA typical mistake is to fill B20 or B30 into vehicles approved only for EN 590 because it is the same diesel. The standard ties these fuels to compatible vehicles and to quality control at the fleet depot, and a warranty claim on an unapproved engine is hard to defend.\n\n[[fig:2]]\n\n## HS codes for biodiesel blends\n\nBlends containing 70% or more petroleum oils by weight together with biodiesel go to subheading 2710 20, while blends with less petroleum go to 3826 00. In the EAEU tariff, FAME with an ester content of 96.5% by volume or more is line 3826 00 100 0. The 70% threshold is by mass while the B grade is by volume, so for a blend near B30 the code is confirmed with a customs broker against the actual composition. Heading 2710 itself is covered in the guide to [HS code 2710 lines](/blog/fuel-hs-codes-2710), and codes can be looked up in the [HS reference](/hs).\n\nThese fuels change volume with temperature the same way as diesel, and the Measurement Canada correction table to 15 °C applies to biodiesel and blends up to B100. Supplier offers are listed in the [biodiesel catalogue](/catalog?q=biodiesel), and the blend level of each lot is checked against its quality certificate.",
+  "faq": [
+    {
+      "q": "Can B7 be used as normal diesel?",
+      "a": "Yes. B7 is ordinary diesel under GOST 32511-2013 and EN 590, which allow up to 7.0% FAME. No separate engine approval is needed."
+    },
+    {
+      "q": "How does B10 differ from B7?",
+      "a": "B10 contains up to 10.0% FAME and has its own standard, EN 16734:2022. It is used only in vehicles compatible with B10."
+    },
+    {
+      "q": "Which standard covers B20 in the United States?",
+      "a": "Blends of 6% to 20% biodiesel must meet ASTM D7467, while B5 and lower meet ASTM D975. The B100 used for blending should meet ASTM D6751."
+    },
+    {
+      "q": "What is the HS code for B100 biodiesel?",
+      "a": "In the EAEU tariff FAME with 96.5% by volume of esters or more is 3826 00 100 0. Blends with 70% or more petroleum oils by weight go to 2710 20."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 32511-2013 (EN 590:2009) Diesel fuel EURO. Specifications",
+      "url": "https://www.nge.ru/g_32511-2013.htm"
+    },
+    {
+      "title": "EN 16734:2022 Automotive fuels. Automotive B10 diesel fuel",
+      "url": "https://standards.iteh.ai/catalog/standards/cen/683147ef-eebe-450c-bd7d-15f16aaa5524/en-16734-2022"
+    },
+    {
+      "title": "BS EN 16709:2024 Automotive fuels. High FAME diesel fuel (B20 and B30)",
+      "url": "https://knowledge.bsigroup.com/products/automotive-fuels-high-fame-diesel-fuel-b20-and-b30-requirements-and-test-methods-3"
+    },
+    {
+      "title": "U.S. Department of Energy, Biodiesel Basics (DOE/GO-102017-5048, 2017)",
+      "url": "https://afdc.energy.gov/files/u/publication/biodiesel_basics.pdf?642b65deb7="
+    },
+    {
+      "title": "EAEU CN 3826 00 100 0 Biodiesel (FAMAE)",
+      "url": "https://www.alta.ru/tnved/code/3826001000/"
+    },
+    {
+      "title": "EAEU CN 2710 20: petroleum oils containing biodiesel",
+      "url": "https://www.alta.ru/tnved/code/2710203109/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Biodiesel and blended diesel grades",
+      "columns": [
+        "Grade",
+        "FAME, % vol",
+        "Standard"
+      ],
+      "rows": [
+        {
+          "label": "B7",
+          "values": [
+            "up to 7.0",
+            "GOST 32511-2013, EN 590"
+          ]
+        },
+        {
+          "label": "B10",
+          "values": [
+            "up to 10.0",
+            "EN 16734:2022"
+          ]
+        },
+        {
+          "label": "B20",
+          "values": [
+            "up to 20",
+            "EN 16709:2024"
+          ]
+        },
+        {
+          "label": "B30",
+          "values": [
+            "up to 30",
+            "EN 16709:2024"
+          ]
+        },
+        {
+          "label": "B100 (FAME)",
+          "values": [
+            "esters from 96.5 (HS)",
+            "EN 14214"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "Biodiesel in the numbers of the standards",
+      "items": [
+        {
+          "value": "7.0% vol",
+          "label": "FAME in diesel by GOST 32511"
+        },
+        {
+          "value": "10.0% vol",
+          "label": "FAME in B10"
+        },
+        {
+          "value": "96.5% vol",
+          "label": "Esters for 3826 00 100 0"
+        },
+        {
+          "value": "70% wt",
+          "label": "Petroleum threshold for 2710 20"
+        }
+      ]
+    }
+  ]
+}

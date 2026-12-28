@@ -1,0 +1,36 @@
+{
+  "title": "Warmgewalztes und kaltgewalztes Stahlblech: Unterschiede und Einkauf",
+  "description": "Warmgewalztes und kaltgewalztes Stahlblech im Vergleich: Dicken, Oberfläche, Toleranzen, Güten nach EN, GOST und ASTM, Blechgewicht und Großhandelseinkauf.",
+  "keywords": ["warmgewalztes und kaltgewalztes Stahlblech", "Warmband Großhandel", "kaltgewalztes Blech DC01", "Stahlblech Gewicht berechnen", "Grobblech S235JR", "Coil oder Tafel kaufen"],
+  "body": "Warmgewalztes und kaltgewalztes Stahlblech ist das mengenmäßig wichtigste Flachprodukt im Stahlhandel: Daraus entstehen Stahlbau, Behälter, Maschinenteile, Trapezprofile und Haushaltsgeräte. Beide Bleche sehen ähnlich aus, unterscheiden sich aber in Maßgenauigkeit, Oberfläche, Umformbarkeit und Preis. Eine Fehlentscheidung kostet Geld — entweder zahlt man den Aufpreis für Kaltband, wo Warmband gereicht hätte, oder man produziert Ausschuss an der Presse. Hier die Unterschiede, Normen und Regeln für den Einkauf im Großhandel.\n\n## Warmgewalzt oder kaltgewalzt: die Unterschiede\n\n**Warmgewalztes Blech** wird aus einer Bramme bei über 900 °C gewalzt. Heißer Stahl lässt sich leicht umformen, daher reicht das Spektrum von etwa 1,5–2 mm bis 50 mm und mehr (Grobblech). Die Oberfläche trägt Walzzunder, die Dickentoleranzen liegen im Zehntelmillimeterbereich. In Europa gelten EN 10051 (Band und Blech) und EN 10029 (Grobblech), in Russland GOST 19903-2015.\n\n**Kaltgewalztes Blech** entsteht aus Warmband: Es wird gebeizt, bei Raumtemperatur auf meist 0,35–3 mm (nach GOST 19904-90 bis 5 mm) gewalzt, anschließend geglüht und dressiert. Die Oberfläche ist glatt und hell, die Toleranzen liegen im Hundertstelbereich, das Material lässt sich gut tiefziehen und lackieren. Kaltband ist auch das Vormaterial für verzinktes und bandbeschichtetes Blech.\n\nDazwischen liegt **gebeiztes und geöltes Warmband** (HRPO): ohne Zunder, aber mit Warmband-Toleranzen — ideal zum Schweißen und Lackieren ohne Kaltwalz-Aufpreis.\n\n[[fig:1]]\n\n## Stahlgüten und Normen\n\nFür den Stahlbau bestellt man warmgewalztes Blech meist in S235JR oder S355J2 nach EN 10025-2; bei Ware aus der GUS heißen die Entsprechungen St3sp (GOST 14637-89, GOST 380-2005) und die niedriglegierte 09G2S (GOST 19281-2014), die bis etwa −40…−70 °C zäh bleibt. Kaltblech zum Umformen ist DC01–DC04 nach EN 10130, in Russland 08ps, 08Yu oder 08kp nach GOST 9045-93 und GOST 16523-97.\n\nEs gibt keine exakte Eins-zu-eins-Entsprechung — Chemie und Mechanik immer vergleichen:\n\n| Russische Güte | Europa (EN) | USA (ASTM) | China (GB) |\n|---|---|---|---|\n| St3sp (warm) | S235JR, EN 10025-2 | A36, A1011 | Q235B |\n| 09G2S (warm) | nahe S355J2 | nahe A572 Gr50 | Q355B |\n| 08ps, 08Yu (kalt) | DC01–DC04, EN 10130 | A1008 CS/DS | SPCC/DC01 |\n\n## Coil oder Tafel, Formate und Gewicht\n\nFlachstahl wird als **Coil** (meist 5–25 t), als **Tafel** und als **Spaltband** geliefert. Übliche Tafelformate sind 1250×2500, 1500×3000 und 1500×6000 mm. Coils sind pro Tonne günstiger, erfordern aber eine eigene Querteilanlage; Tafeln passen für kleine Betriebe und Baustellen.\n\nDie Gewichtsformel ist einfach: 1 m² Stahl mit 1 mm Dicke wiegt 7,85 kg. Eine Tafel 2×1250×2500 mm wiegt etwa 49 kg, ein Grobblech 10×1500×6000 mm etwa 707 kg. Werke walzen oft an der unteren Toleranzgrenze, das Ist-Gewicht kann 1–3 % unter dem theoretischen liegen.\n\n[[fig:2]]\n\n> Legen Sie im Vertrag fest, ob nach Waagegewicht oder theoretischem Gewicht abgerechnet wird. Bei einigen hundert Tonnen sind 2 % Differenz mehrere Tonnen Stahl.\n\n## Dokumente und Wareneingangsprüfung\n\nFordern Sie für jede Partie ein Abnahmeprüfzeugnis 3.1 nach EN 10204 mit Schmelzennummer, Chemie und Prüfwerten. Beim Eingang Etiketten am Coil oder Bund mit dem Zeugnis abgleichen, Dicke mit der Mikrometerschraube an mehreren Stellen messen, Planheit, Rost und Kantenschäden prüfen. Zolltarif: Flacherzeugnisse ab 600 mm Breite fallen unter Position 7208 (warmgewalzt) bzw. 7209 (kaltgewalzt), schmalere unter 7211. Den Code im [HS-Verzeichnis](/hs) und mit Ihrem Zollagenten prüfen. Mehr zu Exportpapieren: [Dokumente für den Stahlexport](/blog/metals-export-documents).\n\n[[fig:3]]\n\n## Stahlblech über das Portal kaufen\n\nIm [Katalog](/catalog?q=warmgewalztes+Stahlblech) filtern Sie nach Dicke, Güte und Lieferform — Coil oder Tafel. Vergleichen Sie den Lieferpreis, nicht den Lagerpreis: Der [Rechner](/tools) addiert Bahn- oder Lkw-Fracht bis zu Ihrem Ort. Kaltgewalztes Blech ist meist teurer als warmgewalztes derselben Güte, und die Preise folgen den Rohstoffnotierungen — siehe [LME-Metallpreise erklärt](/blog/metal-pricing-lme). Für regelmäßige Mengen stellen Sie eine [Ausschreibung](/rfq) ein; das Treuhandgeschäft gibt die Zahlung erst nach Abnahme frei.",
+  "faq": [
+    {"q": "Wie erkenne ich warmgewalztes und kaltgewalztes Blech mit bloßem Auge?", "a": "Warmband hat eine dunkle, verzunderte Oberfläche und leicht gerundete Kanten, Kaltband ist glatt, hellgrau und scharfkantig. Sicher ist nur der Abgleich mit Zeugnis und Norm auf dem Etikett."},
+    {"q": "Welches Blech eignet sich für den Stahlbau?", "a": "Für Rahmen, Bühnen und Behälter nimmt man meist warmgewalztes Blech in S235 oder S355: günstiger und in großen Dicken verfügbar. Kaltblech braucht man für Präzision, Umformung und Sichtflächen."},
+    {"q": "Wie viel wiegt ein Stahlblech?", "a": "Ein Quadratmeter Stahl mit 1 mm Dicke wiegt rund 7,85 kg. Fläche in m² mal Dicke in mm mal 7,85 ergibt das theoretische Gewicht in Kilogramm."},
+    {"q": "Coil oder Tafel — was ist günstiger?", "a": "Coils sind pro Tonne günstiger, wenn eine eigene Querteilanlage vorhanden ist. Ohne sie lohnt sich der Zuschnitt beim Händler meist durch weniger Verschnitt und einfacheres Handling."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Warmgewalztes und kaltgewalztes Blech", "columns": ["", "Warmgewalzt", "Kaltgewalzt"], "rows": [
+      {"label": "Dicke", "values": ["1,5 bis 50+ mm", "0,35–3 (bis 5) mm"]},
+      {"label": "Oberfläche", "values": ["Walzzunder", "Glatt, hell"]},
+      {"label": "Dickentoleranz", "values": ["Zehntel-mm", "Hundertstel-mm"]},
+      {"label": "Russische Norm", "values": ["GOST 19903-2015", "GOST 19904-90"]},
+      {"label": "EN-Norm", "values": ["EN 10025, EN 10051", "EN 10130, EN 10131"]},
+      {"label": "Einsatz", "values": ["Stahlbau, Behälter", "Umformen, Beschichten"]}
+    ]},
+    {"type": "bars", "title": "Gewicht von 1 m² Stahlblech", "unit": "kg", "note": "Theoretisches Gewicht, Dichte 7,85 g/cm³", "bars": [
+      {"label": "1 mm", "value": 7.85, "display": "7,85"},
+      {"label": "2 mm", "value": 15.7, "display": "15,7"},
+      {"label": "4 mm", "value": 31.4, "display": "31,4"},
+      {"label": "6 mm", "value": 47.1, "display": "47,1"},
+      {"label": "10 mm", "value": 78.5, "display": "78,5"}
+    ]},
+    {"type": "steps", "title": "Eingangsprüfung einer Blechpartie", "steps": [
+      {"title": "Zeugnis", "text": "Schmelze, Chemie, Mechanik, GOST oder EN"},
+      {"title": "Etiketten", "text": "Coil- oder Bundetikett passt zum Dokument"},
+      {"title": "Maße", "text": "Dicke per Mikrometer an mehreren Stellen"},
+      {"title": "Oberfläche", "text": "Rost, Dellen, Welligkeit, Kanten"},
+      {"title": "Gewicht", "text": "Wiegen und mit Sollgewicht vergleichen"}
+    ]}
+  ]
+}

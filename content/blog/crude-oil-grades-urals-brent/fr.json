@@ -1,0 +1,151 @@
+{
+  "title": "Qualités de pétrole Urals et Brent : différences et enjeux",
+  "description": "Qualités de pétrole Urals, Brent, WTI et Dubaï comparées : degré API, soufre, brut doux et acide, fonctionnement du différentiel et impact sur les prix des carburants.",
+  "keywords": [
+    "qualités de pétrole Urals Brent",
+    "différence entre Urals et Brent",
+    "bruts de référence",
+    "degré API pétrole",
+    "brut doux et brut acide",
+    "décote de l'Urals sur le Brent",
+    "barils par tonne de brut"
+  ],
+  "body": "Les qualités de pétrole Urals et Brent sont citées dans chaque actualité du marché, mais derrière ces noms se cachent des propriétés concrètes : densité, teneur en soufre et part de produits légers qu'une raffinerie peut extraire. Pour un acheteur de gazole ou de bitume, le brut traité par une raffinerie détermine ses produits, leur qualité et leur prix. Ce guide explique en quoi les principaux bruts diffèrent, comment on les compare et pourquoi l'Urals se négocie avec une décote par rapport au Brent.\n\n## Qualités de pétrole Urals et Brent : les deux repères essentiels\n\n**Le Brent** est la référence de la majeure partie du commerce international de brut. Ce n'est plus un seul gisement, mais un panier de bruts de mer du Nord (Brent, Forties, Oseberg, Ekofisk, Troll et, depuis 2023, le WTI Midland américain). C'est un brut léger et doux : environ 38° API et près de 0,4 % de soufre. Il sert de base à la cotation Dated Brent et aux contrats à terme ICE Brent.\n\n**L'Urals** est le principal brut d'exportation russe : un mélange de brut plus lourd et soufré de la région Volga-Oural et de brut plus léger de Sibérie occidentale, constitué dans le réseau d'oléoducs principaux. Sa qualité typique est de 30–32° API pour environ 1,2–1,8 % de soufre. Il est chargé surtout à Primorsk, Oust-Louga et Novorossiïsk. Sans contrat à terme propre, il est évalué par Argus et Platts comme un différentiel par rapport au Dated Brent.\n\n[[fig:1]]\n\n## Comment classer un brut : API, soufre, type\n\nLa qualité d'un brut se décrit par quelques paramètres :\n\n- **degré API** : plus il est élevé, plus le brut est léger. Au-dessus d'environ 31° API, il est dit léger ; sous 22° API, lourd. Formule : API = 141,5 / densité relative à 60 °F − 131,5 ;\n- **teneur en soufre** : sous 0,5 %, le brut est doux (sweet) ; au-delà, acide (sour) ;\n- **rendement de distillation** : part de naphta, de kérosène et de gazole obtenue ;\n- **acidité (TAN), métaux, paraffines** : ils influent sur la corrosion et les catalyseurs.\n\nEn Russie s'applique aussi la norme GOST R 51858-2002, qui répartit le brut en classes de soufre, en types selon la densité (d'extra-léger à bitumineux) et en groupes selon l'eau, les sels et les chlorures. Les contrats d'export indiquent en général, outre le GOST, le degré API, le soufre et les méthodes ASTM.\n\n[[fig:2]]\n\n## Autres bruts de référence\n\n| Brut | Origine | Degré API | Soufre, % |\n|---|---|---|---|\n| WTI | États-Unis, hub de Cushing | 39–41 | 0,2–0,4 |\n| Dubaï / Oman | Golfe Persique | 31–34 | 1–2 |\n| ESPO | Sibérie orientale, port de Kozmino | 34–36 | 0,5–0,6 |\n| CPC Blend | Kazakhstan et Russie, Novorossiïsk | 44–47 | 0,5–0,7 |\n| Siberian Light | Sibérie occidentale | 34–36 | environ 0,6 |\n\nLe WTI sert de repère pour les Amériques, Dubaï/Oman pour l'Asie et les bruts acides du Moyen-Orient. Les raffineurs asiatiques apprécient l'ESPO pour sa faible teneur en soufre, tandis que le CPC Blend est proche d'un condensat léger. Les évaluations des agences sont détaillées dans notre article sur [Platts et Argus](/blog/platts-argus-price-benchmarks).\n\n## Pourquoi l'Urals est moins cher que le Brent\n\nHistoriquement, l'Urals se vendait quelques dollars par baril sous le Brent pour des raisons objectives : plus de soufre, un degré API plus faible, moins de produits légers et un besoin d'hydrotraitement et de conversion profonde. L'ampleur de la décote dépend du fret, de l'activité des raffineries en Europe et en Asie, de la demande de brut acide et des marges du fioul lourd. Depuis 2022, le différentiel est devenu bien plus large et volatil en raison des restrictions visant le commerce du pétrole russe : les anciens niveaux « normaux » ne sont plus un repère.\n\n> Ne considérez jamais la décote Urals-Brent lue dans la presse comme une valeur fixe. Elle varie chaque jour et dépend de la base de livraison (FOB port de chargement ou CIF/DAP destination). Pour toute opération sur le brut, vérifiez les restrictions en vigueur avec un juriste.\n\n## Ce que la qualité du brut change pour l'acheteur de produits pétroliers\n\nÀ partir d'un brut léger et doux, même une raffinerie simple produit davantage d'essence et de gazole à basse teneur en soufre. L'Urals acide, sans conversion profonde, donne plus de fioul lourd, et son gazole comme son essence doivent être hydrotraités pour atteindre l'Euro 5. Deux conséquences pratiques :\n\n1. les prix du gazole et de l'essence suivent le brut avec retard et de façon lissée, surtout en Russie, où s'appliquent les accises et le mécanisme d'amortisseur (« damper ») ;\n2. les mini-raffineries et installations simples traitant du brut acide livrent plus souvent des produits hors spécification : vérifiez toujours le certificat de qualité.\n\nL'influence de la charge sur les rendements est expliquée dans notre article sur les [rendements de raffinerie](/blog/refinery-products-yield). Pour les conversions : une tonne d'Urals représente environ 7,2–7,3 barils, une tonne de Brent environ 7,5–7,6.\n\n[[fig:3]]\n\n## Acheter du brut et des produits pétroliers sur le portail\n\nLe portail est centré sur les produits pétroliers : dans le [catalogue](/catalog?q=pétrole+brut+produits+pétroliers), trouvez des fournisseurs de charges, de condensat, de fioul et de gazole, comparez les prix rendus dans votre ville et payez via une transaction sous séquestre. Pour un gros lot, publiez une [demande de cotation](/rfq) précisant le brut, l'API, le soufre, l'Incoterm et la formule de prix : les fournisseurs feront leurs offres, avec vérification de la contrepartie et inspecteur indépendant.",
+  "faq": [
+    {
+      "q": "Quelle est la différence entre l'Urals et le Brent ?",
+      "a": "L'Urals est un brut moyen et acide (environ 30–32° API, 1,2–1,8 % de soufre), le Brent un brut léger et doux (environ 38° API, près de 0,4 % de soufre). Le Brent donne plus facilement des produits légers, d'où son prix plus élevé."
+    },
+    {
+      "q": "Qu'est-ce que le degré API ?",
+      "a": "C'est l'échelle de l'American Petroleum Institute : plus le degré API est élevé, plus le brut est léger. L'eau est à 10° API ; un brut au-dessus de 31° est léger, sous 22° lourd."
+    },
+    {
+      "q": "Pourquoi l'Urals n'a-t-il pas de prix de bourse propre ?",
+      "a": "L'Urals se négocie de gré à gré et des agences comme Argus et Platts évaluent son prix comme un différentiel par rapport au Dated Brent sur une base de livraison donnée."
+    },
+    {
+      "q": "Combien de barils dans une tonne de pétrole ?",
+      "a": "Cela dépend de la densité : en général 7,2–7,3 barils pour l'Urals, environ 7,5–7,6 pour le Brent et près de 7,9–8,0 pour le CPC Blend, plus léger."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Urals et Brent : principales différences",
+      "columns": [
+        "",
+        "Urals",
+        "Brent"
+      ],
+      "rows": [
+        {
+          "label": "Degré API",
+          "values": [
+            "30–32",
+            "environ 38"
+          ]
+        },
+        {
+          "label": "Soufre, %",
+          "values": [
+            "1,2–1,8",
+            "environ 0,4"
+          ]
+        },
+        {
+          "label": "Type",
+          "values": [
+            "Moyen, acide",
+            "Léger, doux"
+          ]
+        },
+        {
+          "label": "Prix",
+          "values": [
+            "Différentiel au Dated Brent",
+            "Dated Brent, future ICE"
+          ]
+        },
+        {
+          "label": "Ports",
+          "values": [
+            "Primorsk, Oust-Louga, Novorossiïsk",
+            "Mer du Nord"
+          ]
+        },
+        {
+          "label": "Barils par tonne",
+          "values": [
+            "7,2–7,3",
+            "7,5–7,6"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "bars",
+      "title": "Degré API des bruts",
+      "unit": "°API",
+      "note": "Valeurs approximatives, selon la cargaison",
+      "bars": [
+        {
+          "label": "CPC Blend",
+          "value": 45,
+          "display": "44–47"
+        },
+        {
+          "label": "WTI",
+          "value": 40,
+          "display": "39–41"
+        },
+        {
+          "label": "Brent",
+          "value": 38,
+          "display": "~38"
+        },
+        {
+          "label": "ESPO",
+          "value": 35,
+          "display": "34–36"
+        },
+        {
+          "label": "Dubaï",
+          "value": 31,
+          "display": "30–32"
+        },
+        {
+          "label": "Urals",
+          "value": 31,
+          "display": "30–32"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Comment se forme le prix d'une cargaison d'Urals",
+      "steps": [
+        {
+          "title": "Dated Brent",
+          "text": "Prix de référence par baril"
+        },
+        {
+          "title": "Différentiel",
+          "text": "Décote ou prime selon qualité et marché"
+        },
+        {
+          "title": "Base de livraison",
+          "text": "FOB port de chargement ou CIF destination"
+        },
+        {
+          "title": "Période de cotation",
+          "text": "Moyenne des jours convenus autour du B/L"
+        },
+        {
+          "title": "Prix du lot",
+          "text": "Barils convertis en tonnes selon la densité"
+        }
+      ]
+    }
+  ]
+}

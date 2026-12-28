@@ -1,0 +1,34 @@
+{
+  "title": "Endüstriyel boya ve kaplamalar: sistem seçimi ve toptan alım",
+  "description": "Endüstriyel boya toptan alımı: ISO 12944 korozyon kategorileri, boya türleri, hacimce katı madde ile m² maliyeti, belgeler ve tehlikeli madde olarak taşıma.",
+  "keywords": ["endüstriyel boya", "endüstriyel kaplama", "çelik için antikorozif boya", "epoksi astar", "poliüretan son kat boya", "ISO 12944 boya sistemi"],
+  "body": "Endüstriyel boya ve kaplamalar çelik yapıları, boru hatlarını, tankları ve ekipmanları korozyondan korur; yanlış seçim ise boyanın kendisinden çok daha pahalıya patlar: bir köprüyü ya da tankı iskele ve kumlama ile yeniden boyamak, ilk boyamadan kat kat pahalıdır. Bu yüzden satın almacı \"kilo ile boya\" değil, kullanım ortamına ve istenen ömre uygun bir kaplama sistemi almalıdır. Sistemi nasıl tanımlayacağınızı, teklifleri nasıl karşılaştıracağınızı ve belgeleri nasıl kontrol edeceğinizi anlatıyoruz.\n\n## ISO 12944'e göre korozyon kategorileri ve dayanım süresi\n\nBaşlangıç noktası ISO 12944 standardıdır (Türkiye'de TS EN ISO 12944). Rus projelerinde ayrıca GOST 9.032 (kaplama sınıfları) ve GOST 9.402 (yüzey hazırlığı) da geçer. Standart ortamları korozyon kategorilerine ayırır:\n\n- **C1–C2** — ısıtılan iç mekânlar ve kırsal alanlar, düşük korozyon;\n- **C3** — kentsel ve orta derecede endüstriyel atmosfer;\n- **C4** — sanayi bölgeleri ve orta tuzluluktaki kıyı alanları;\n- **C5 ve CX** — deniz iklimi, kimya tesisleri, açık deniz;\n- **Im1–Im4** — tatlı suya, toprağa veya deniz suyuna daldırma.\n\nİkinci parametre ilk büyük bakıma kadar beklenen dayanım süresidir: düşük, orta, yüksek veya çok yüksek. Kategori ve dayanım birlikte kat sayısını ve toplam kuru film kalınlığını belirler.\n\n[[fig:1]]\n\n## Başlıca endüstriyel boya türleri\n\n| Tür | Kullanım | Özellikler |\n|---|---|---|\n| Alkid | C2–C3, kapalı alandaki çelik yapılar | Ucuz, tek bileşen, sınırlı dayanım |\n| Epoksi | Astar ve ara katlar, tanklar | Yüksek yapışma ve kimyasal dayanım, güneşte tebeşirlenir |\n| Poliüretan | Dış ortam son katı | UV altında renk ve parlaklığı korur |\n| Çinko zengin | C4–C5 için astar | Katodik koruma, Sa 2½ gerektirir |\n| Toz boya | Parçaların fabrikada boyanması | Solventsiz, fırın gerekir |\n\nÇelik yapılar için yangın geciktirici boyalar ayrıca alınır ve kendi yangın sertifikasına sahiptir. İnceltici ve tinerleri aynı üreticiden almak en doğrusudur; ayrıntılar için [toptan endüstriyel solventler](/blog/industrial-solvents) yazımıza bakın.\n\n[[fig:2]]\n\n## Teklifler nasıl karşılaştırılır: hacimce katı madde ve sarfiyat\n\nKilo veya litre fiyatı pek bir şey söylemez. Karşılaştırılan, bitmiş kaplamanın metrekare maliyetidir. Teknik föyde (TDS) **hacimce katı madde oranına** (%) ve önerilen kuru film kalınlığına (DFT, µm) bakın. Teorik sarfiyat: m²/L = hacimce katı madde % × 10 / DFT µm. %60 katı madde ve 120 µm kat ile yaklaşık 5 m²/L elde edilir. Buna püskürtme kayıpları ve yüzey pürüzlülüğü eklenir; yönteme ve yapının şekline göre genellikle %20–50.\n\n> Hacimce %40 katı maddeli ucuz bir boya, metrekare başına %70'lik üründen daha pahalıya gelebilir: yaklaşık bir buçuk kat fazla boya gerekir ve fazladan bir katın işçiliği boyadan daha pahalıdır.\n\n## Belgeler, depolama ve taşıma\n\nHer parti için parti numarası ve üretim tarihi içeren kalite sertifikası, teknik föy, güvenlik bilgi formu (SDS/GBF) ve zorunlu olduğu durumlarda uygunluk belgesi isteyin. Raf ömrüne dikkat edin: çoğu boyada 6–24 aydır; iki bileşenli sistemlerin karıştırıldıktan sonra kullanım süresi (pot life) sınırlıdır. Depolama genellikle +5…+30 °C'de yapılır, su bazlı ürünlerin çoğu donmamalıdır.\n\nSolvent bazlı boyalar tehlikeli maddedir: genellikle UN 1263, sınıf 3 (alevlenir sıvılar), ADR, RID ve IMDG kurallarına tabidir. Taşıyıcının yetki belgesi, ambalajın (20 L kova, 200 L varil, 1.000 L IBC) etiketi olmalıdır. Gümrükte boyalar çoğunlukla GTİP 3208–3210 pozisyonlarına girer; tam kodu gümrük müşavirinizle ve [HS kodu sorgulama](/hs) aracımızla teyit edin.\n\n[[fig:3]]\n\n## Portalda endüstriyel boya nasıl alınır\n\nÜretici ve distribütörleri [endüstriyel boya kataloğunda](/catalog?q=endüstriyel+boya) bulun, teknik föy ve parti sertifikalarını isteyin ve fiyatı ton başına değil metrekare başına karşılaştırın. Bir proje veya yıllık ihtiyaç için korozyon kategorisi, dayanım süresi ve sistem kalınlığını belirterek [ihale](/rfq) açın: tedarikçiler kendi sistemlerini önerir, ters açık artırma fiyatı düşürür. Ödeme emanet (escrow) işlemiyle yapılabilir; üreticiyi [fabrikada tedarikçi denetimi](/blog/supplier-audit-factory) ile kontrol edebilirsiniz.",
+  "faq": [
+    {"q": "Dış ortamdaki çelik yapılar için hangi boya sistemi seçilmeli?", "a": "Kentsel ve endüstriyel atmosferde (C3–C4) genellikle epoksi veya çinko zengin astar, epoksi ara kat ve poliüretan son kat kullanılır. Toplam kalınlık ve kat sayısı istenen dayanıma göre ISO 12944'e göre seçilir."},
+    {"q": "Bir proje için boya sarfiyatı nasıl hesaplanır?", "a": "Teorik sarfiyat m²/L cinsinden, hacimce katı madde yüzdesinin 10 ile çarpılıp mikron cinsinden kuru film kalınlığına bölünmesiyle bulunur. Uygulama kayıpları için %20–50 eklenir."},
+    {"q": "Endüstriyel boyalar özel lojistik gerektirir mi?", "a": "Evet, solvent bazlı boyalar genellikle ADR veya IMDG'ye göre sınıf 3 tehlikeli madde (UN 1263) olarak taşınır. Su bazlı ürünler çoğu zaman tehlikeli değildir ama dondan korunmalıdır."},
+    {"q": "Endüstriyel boyaların raf ömrü ne kadardır?", "a": "Açılmamış orijinal ambalajda genellikle 6–24 ay. Kesin süre ve depolama koşulları teknik föyde ve parti sertifikasında yazar."}
+  ],
+  "figures": [
+    {"type": "facts", "title": "ISO 12944 korozyon kategorileri", "items": [
+      {"value": "C1–C2", "label": "İç mekân, kırsal alan"},
+      {"value": "C3", "label": "Kentsel atmosfer"},
+      {"value": "C4", "label": "Sanayi ve kıyı"},
+      {"value": "C5 / CX", "label": "Deniz, kimya, açık deniz"},
+      {"value": "Im1–Im4", "label": "Su ve toprağa daldırma"}
+    ]},
+    {"type": "compare", "title": "C4 için tipik boya sistemi", "columns": ["", "Malzeme", "Kat kalınlığı"], "rows": [
+      {"label": "Astar", "values": ["Çinko zengin veya epoksi", "60–80 µm"]},
+      {"label": "Ara kat", "values": ["Epoksi", "100–160 µm"]},
+      {"label": "Son kat", "values": ["Poliüretan", "50–80 µm"]},
+      {"label": "Hazırlık", "values": ["Aşındırıcı kumlama", "Sa 2½"]}
+    ]},
+    {"type": "steps", "title": "Endüstriyel boya satın alma", "steps": [
+      {"title": "Koşullar", "text": "Korozyon kategorisi ve dayanım süresi"},
+      {"title": "Sistem", "text": "Katlar, kalınlıklar, yüzey hazırlığı"},
+      {"title": "Karşılaştırma", "text": "Katı maddeye göre m² maliyeti"},
+      {"title": "Belgeler", "text": "Teknik föy, SDS, parti sertifikası"},
+      {"title": "Teslimat", "text": "Sınıf 3 tehlikeli madde, dondurmayın"}
+    ]}
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "title": "Transporte marítimo de graneles sólidos: buques, fletamento, plancha",
+  "description": "Transporte marítimo de graneles sólidos para cargadores: qué bulkcarrier elegir, fletamento por viaje o por tiempo, plancha, demora, draft survey y documentos.",
+  "keywords": [
+    "transporte marítimo de graneles sólidos",
+    "carga a granel",
+    "flete de bulkcarrier",
+    "fletamento por viaje",
+    "plancha y demora",
+    "draft survey",
+    "Código IMSBC"
+  ],
+  "body": "El transporte marítimo de graneles sólidos consiste en llevar carbón, cereales, fertilizantes, mineral, cemento, azufre o áridos sueltos en las bodegas de un buque granelero (bulkcarrier), sin embalaje ni contenedores. Para partidas de varios miles de toneladas es la opción más barata por tonelada, pero también la más negociada: el coste y el riesgo dependen menos de una tarifa que de las condiciones del fletamento — tamaño del buque, ritmos de carga, plancha y forma de pesar la carga. Veamos cómo funciona y dónde suelen perder dinero compradores y exportadores.\n\n## Qué cargas viajan a granel y qué exige el Código IMSBC\n\nSe distinguen graneles mayores (mineral de hierro, carbón, cereales) y menores (fertilizantes, cemento, azufre, chatarra, áridos, sal, azúcar crudo). Su transporte por mar lo regula el Código Marítimo Internacional de Cargas Sólidas a Granel (Código IMSBC), con tres grupos:\n\n- **Grupo A** — pueden licuarse con exceso de humedad (concentrados de mineral, algunos carbones); exige certificado de humedad y de TML (límite de humedad admisible para el transporte);\n- **Grupo B** — riesgo químico (nitrato de amonio, azufre, algunos fertilizantes);\n- **Grupo C** — ni se licúan ni son peligrosos (la mayoría de cereales, piedra triturada, muchos minerales).\n\nEl cargador entrega al capitán una declaración de la carga antes de embarcar. Los cereales siguen reglas propias de estabilidad y a menudo se fumigan en bodega. Para detalles de cada producto, vea [carbón térmico y coquizable](/blog/coal-thermal-coking) y [logística de exportación de fertilizantes](/blog/fertilizer-export-logistics).\n\n## Qué tamaño de granelero elegir\n\nCuanto mayor el buque, más barato el flete por tonelada, pero más exigentes el calado del puerto y el tamaño de la partida. Clases típicas:\n\n| Clase | Peso muerto, miles de t (aprox.) | Uso habitual |\n|---|---|---|\n| Cabotero / río-mar | 3–7 | Báltico, mar Negro y de Azov, vías interiores |\n| Handysize | 25–40 | Puertos pequeños, fertilizantes y acero |\n| Supramax / Ultramax | 50–66 | Polivalente: carbón, cereales, grúas propias |\n| Panamax / Kamsarmax | 65–85 | Carbón y cereales en rutas largas |\n| Capesize | 150–210 | Mineral y carbón, solo puertos profundos |\n\n[[fig:1]]\n\nLos Supramax y Handysize suelen llevar grúas propias con cucharas. La cantidad casi siempre se pacta con opción, por ejemplo «50.000 t 10 % más o menos a opción del armador» (MOLOO): refleje esa tolerancia en su contrato de compraventa.\n\n## Fletamento por viaje, por tiempo o contrato de volumen\n\nQuien tiene una partida puntual fleta un buque por viaje: paga un flete por tonelada y el armador asume combustible y gastos portuarios. Para cargadores regulares conviene un contrato de fletamento por volumen (COA), una serie de viajes con fórmula pactada. En el fletamento por tiempo se alquila buque y tripulación por un periodo y el fletador paga combustible y puertos; lo usan traders y operadores.\n\n[[fig:2]]\n\nEn el fletamento por viaje (formulario típico GENCON 94) aclare quién paga las operaciones de carga. Las cláusulas FIO, FIOS y FIOT indican que carga, descarga, estiba y trimado corren por cuenta de la carga, no del armador. Cómo encaja con el Incoterm se explica en [FOB, CFR y CIF](/blog/fob-cif-cfr-difference).\n\n## Plancha, demora y pronto despacho\n\nLa plancha (laytime) es el tiempo que el buque puede permanecer en atraque sin coste extra. Se fija como ritmo, por ejemplo «10.000 t por día SHINC» (domingos y festivos incluidos) o SHEX (excluidos). Suele empezar a contar tras la entrega de la Notice of Readiness (NOR) y un tiempo de cortesía.\n\n- **Demora (demurrage)** — se paga por cada día que exceda la plancha; según el mercado y el tamaño del buque, de miles a decenas de miles de dólares al día.\n- **Pronto despacho (despatch)** — premio por terminar antes, tradicionalmente la mitad de la demora.\n\n> No prometa a un armador o comprador un ritmo de carga que la terminal no le haya garantizado por escrito. Colas, lluvia (en cereales y fertilizantes) o falta de vagones recaen sobre quien firmó ese ritmo.\n\n## Pesaje de la carga y documentos\n\nLa cantidad a bordo se determina normalmente por draft survey (arqueo por calados): se leen los calados antes y después de cargar y se corrigen por lastre, combustible y agua dulce. Su precisión ronda ±0,3–0,5 %, así que fije en el contrato qué inspector y qué método (calados o báscula en tierra) son definitivos.\n\nDocumentos habituales: póliza de fletamento y recap, declaración de carga IMSBC, certificados de calidad y origen, certificado de humedad/TML para el grupo A, certificado fitosanitario para cereales, recibo del piloto (mate's receipt), conocimiento de embarque, informe de draft survey, certificado de peso e inspección de bodegas. El peso y la descripción del conocimiento deben coincidir con la carta de crédito.\n\n[[fig:3]]\n\n## Cómo organizar el transporte a granel en el portal\n\nCompare fletes y rutas en [flete marítimo](/freight), elija un puerto de carga con el calado y los medios adecuados en [puertos](/ports) y, para una partida con fechas abiertas, publique una [licitación de transporte](/rfq): armadores y brókeres ofrecen buque y flete, y una subasta inversa baja el precio. Qué determina el flete en sí se explica en el artículo sobre [tarifas de flete marítimo](/blog/sea-freight-rates). La mercancía — carbón, fertilizantes, áridos — está en el [catálogo](/catalog?q=carbón+fertilizantes+granel).",
+  "faq": [
+    {
+      "q": "¿A partir de qué volumen es más barato el granel que el contenedor?",
+      "a": "Normalmente a partir de unos miles de toneladas de carga homogénea. Partidas desde 3–5 mil t viajan en caboteros y buques río-mar; volúmenes menores suelen salir mejor en contenedor o big bag."
+    },
+    {
+      "q": "¿Qué es la demora en el transporte de graneles?",
+      "a": "Es el pago al armador por cada día que el buque permanece retenido más allá de la plancha pactada en la póliza. La tarifa y el cálculo se fijan de antemano en el fletamento."
+    },
+    {
+      "q": "¿Cómo se mide el peso de la carga en un granelero?",
+      "a": "Casi siempre por draft survey: un inspector independiente lee los calados antes y después de cargar y los convierte en toneladas. La precisión es de alrededor de ±0,3–0,5 %."
+    },
+    {
+      "q": "¿Qué significa FIOS en una póliza de fletamento?",
+      "a": "Free In and Out, Stowed: carga, descarga y estiba las paga la parte de la carga, no el armador. Si paga el vendedor o el comprador depende del Incoterm del contrato de compraventa."
+    }
+  ],
+  "figures": [
+    {
+      "type": "bars",
+      "title": "Clases de graneleros por peso muerto",
+      "unit": "miles de t",
+      "note": "Valores aproximados",
+      "bars": [
+        {
+          "label": "Río-mar",
+          "value": 5,
+          "display": "3–7"
+        },
+        {
+          "label": "Handysize",
+          "value": 33,
+          "display": "25–40"
+        },
+        {
+          "label": "Supramax",
+          "value": 58,
+          "display": "50–66"
+        },
+        {
+          "label": "Panamax",
+          "value": 78,
+          "display": "65–85"
+        },
+        {
+          "label": "Capesize",
+          "value": 180,
+          "display": "150–210"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Formas de fletar un granelero",
+      "columns": [
+        "",
+        "Por viaje",
+        "Por tiempo",
+        "Contrato de volumen"
+      ],
+      "rows": [
+        {
+          "label": "Pago",
+          "values": [
+            "Flete por tonelada",
+            "Tarifa diaria",
+            "Flete por tonelada"
+          ]
+        },
+        {
+          "label": "Combustible y puertos",
+          "values": [
+            "Armador",
+            "Fletador",
+            "Armador"
+          ]
+        },
+        {
+          "label": "Riesgo de espera",
+          "values": [
+            "Demora",
+            "Fletador",
+            "Demora"
+          ]
+        },
+        {
+          "label": "Ideal para",
+          "values": [
+            "Partida puntual",
+            "Trader, operador",
+            "Exportación regular"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Cómo transcurre un viaje a granel",
+      "steps": [
+        {
+          "title": "Fletamento",
+          "text": "Consulta, oferta, recap y póliza firmada"
+        },
+        {
+          "title": "Notice of Readiness",
+          "text": "El buque llega y empieza a contar la plancha"
+        },
+        {
+          "title": "Carga y draft survey",
+          "text": "Calados antes y después, peso a bordo"
+        },
+        {
+          "title": "Conocimiento de embarque",
+          "text": "Se emiten el B/L y los documentos de la carga"
+        },
+        {
+          "title": "Descarga y liquidación",
+          "text": "Time sheet, demora o despacho, flete"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "title": "Trasporto marittimo di rinfuse secche: navi, noleggio, stallie",
+  "description": "Trasporto marittimo di rinfuse secche per chi spedisce: quale bulk carrier scegliere, noleggio a viaggio o a tempo, stallie, controstallie, draft survey e documenti.",
+  "keywords": [
+    "trasporto marittimo di rinfuse secche",
+    "trasporto merci alla rinfusa",
+    "nolo bulk carrier",
+    "noleggio a viaggio",
+    "stallie e controstallie",
+    "draft survey",
+    "Codice IMSBC"
+  ],
+  "body": "Il trasporto marittimo di rinfuse secche significa spedire carbone, cereali, fertilizzanti, minerali, cemento, zolfo o inerti sfusi nelle stive di una nave portarinfuse (bulk carrier), senza imballaggi né container. Per partite di alcune migliaia di tonnellate è la soluzione più economica a tonnellata, ma anche la più negoziata: costi e rischi dipendono meno da una tariffa e più dalle condizioni del noleggio — dimensione della nave, ritmi di caricazione, stallie e modalità di pesatura. Ecco come funziona e dove compratori ed esportatori perdono più spesso denaro.\n\n## Quali merci viaggiano alla rinfusa e cosa chiede il Codice IMSBC\n\nSi distinguono rinfuse maggiori (minerale di ferro, carbone, cereali) e minori (fertilizzanti, cemento, zolfo, rottami, inerti, sale, zucchero grezzo). Il trasporto via mare è regolato dall'International Maritime Solid Bulk Cargoes Code (Codice IMSBC), con tre gruppi:\n\n- **Gruppo A** — possono liquefarsi se troppo umidi (concentrati di minerale, alcuni carboni); serve il certificato di umidità e di TML (limite di umidità trasportabile);\n- **Gruppo B** — pericoli chimici (nitrato d'ammonio, zolfo, alcuni fertilizzanti);\n- **Gruppo C** — né liquefacibili né pericolosi (gran parte dei cereali, pietrisco, molti minerali).\n\nIl caricatore consegna al comandante una dichiarazione del carico prima dell'imbarco. I cereali seguono regole di stabilità proprie e spesso vengono fumigati in stiva. Per i dettagli sulle singole merci vedi [carbone da vapore e da coke](/blog/coal-thermal-coking) e [logistica dell'export di fertilizzanti](/blog/fertilizer-export-logistics).\n\n## Quale portarinfuse scegliere per la partita\n\nPiù grande è la nave, più basso il nolo a tonnellata, ma più alti i requisiti di pescaggio del porto e di dimensione della partita. Classi tipiche:\n\n| Classe | Portata lorda, migliaia di t (circa) | Impiego |\n|---|---|---|\n| Coaster / fiume-mare | 3–7 | Baltico, Mar Nero e d'Azov, vie interne |\n| Handysize | 25–40 | Porti piccoli, fertilizzanti e acciaio |\n| Supramax / Ultramax | 50–66 | Versatile: carbone, cereali, gru di bordo |\n| Panamax / Kamsarmax | 65–85 | Carbone e cereali su rotte lunghe |\n| Capesize | 150–210 | Minerale e carbone, solo porti profondi |\n\n[[fig:1]]\n\nSupramax e Handysize hanno di solito gru proprie con benne. La quantità si fissa quasi sempre con opzione, ad esempio «50.000 t 10% in più o in meno a scelta dell'armatore» (MOLOO): riportate la stessa tolleranza nel contratto di vendita.\n\n## Noleggio a viaggio, a tempo o contratto di tonnellaggio\n\nChi ha una partita singola noleggia la nave a viaggio: paga un nolo a tonnellata e l'armatore sostiene bunker e costi portuali. Per spedizioni regolari conviene un contratto di tonnellaggio (COA), una serie di viaggi con formula concordata. Nel noleggio a tempo si prende nave ed equipaggio per un periodo e il noleggiatore paga bunker e porti: lo usano trader e operatori.\n\n[[fig:2]]\n\nNel noleggio a viaggio (formulario tipico GENCON 94) chiarite chi paga le operazioni di carico. Le clausole FIO, FIOS e FIOT indicano che caricazione, scaricazione, stivaggio e livellamento sono a carico della merce, non dell'armatore. Il legame con il termine di resa è spiegato in [FOB, CFR e CIF](/blog/fob-cif-cfr-difference).\n\n## Stallie, controstallie e premio di acceleramento\n\nLe stallie (laytime) sono il tempo in cui la nave può restare in banchina senza costi aggiuntivi, ad esempio «10.000 t al giorno SHINC» (domeniche e festivi inclusi) o SHEX (esclusi). Di norma decorrono dopo la consegna della Notice of Readiness (NOR) e un periodo di franchigia.\n\n- **Controstallie (demurrage)** — dovute per ogni giorno oltre le stallie; secondo mercato e taglia della nave, da migliaia a decine di migliaia di dollari al giorno.\n- **Premio di acceleramento (despatch)** — compenso per aver finito prima, tradizionalmente metà delle controstallie.\n\n> Non promettete all'armatore o al compratore un ritmo di carico che il terminal non vi abbia garantito per iscritto. Code, pioggia (per cereali e fertilizzanti) o carenza di vagoni ricadono su chi ha firmato quel ritmo.\n\n## Pesatura del carico e documenti\n\nLa quantità a bordo si determina di solito con il draft survey: si leggono i pescaggi prima e dopo la caricazione, corretti per zavorra, bunker e acqua dolce. La precisione è di circa ±0,3–0,5%, quindi stabilite nel contratto quale perito e quale metodo (draft survey o pesa a terra) fanno fede.\n\nDocumenti tipici: charter party e recap, dichiarazione del carico IMSBC, certificati di qualità e origine, certificato di umidità/TML per il gruppo A, certificato fitosanitario per i cereali, mate's receipt, polizza di carico, rapporto di draft survey, certificato di peso e verbale di pulizia stive. Peso e descrizione in polizza devono corrispondere alla lettera di credito.\n\n[[fig:3]]\n\n## Come organizzare il trasporto alla rinfusa sul portale\n\nConfrontate noli e rotte nella sezione [nolo marittimo](/freight), scegliete un porto di carico con il pescaggio adatto in [porti](/ports) e, per una partita con date aperte, pubblicate una [gara di trasporto](/rfq): armatori e broker offrono nave e nolo, e un'asta inversa abbassa il prezzo. Da cosa dipende il nolo è spiegato nell'articolo sulle [tariffe di nolo marittimo](/blog/sea-freight-rates). La merce — carbone, fertilizzanti, inerti — è nel [catalogo](/catalog?q=carbone+fertilizzanti+rinfusa).",
+  "faq": [
+    {
+      "q": "Da quale volume la rinfusa costa meno del container?",
+      "a": "Di solito da alcune migliaia di tonnellate di merce omogenea. Partite da 3–5 mila t viaggiano su coaster e navi fiume-mare; volumi minori spesso conviene spedirli in container o big bag."
+    },
+    {
+      "q": "Cosa sono le controstallie nel trasporto di rinfuse?",
+      "a": "È il compenso all'armatore per ogni giorno in cui la nave resta ferma oltre le stallie concordate nel contratto di noleggio. Tariffa e calcolo sono fissati in anticipo nella charter party."
+    },
+    {
+      "q": "Come si misura il peso del carico su una portarinfuse?",
+      "a": "Quasi sempre con il draft survey: un perito indipendente legge i pescaggi prima e dopo la caricazione e li converte in tonnellate. La precisione è di circa ±0,3–0,5%."
+    },
+    {
+      "q": "Cosa significa FIOS nella charter party?",
+      "a": "Free In and Out, Stowed: caricazione, scaricazione e stivaggio sono a carico della merce, non dell'armatore. Se paga il venditore o il compratore dipende dal termine di resa del contratto."
+    }
+  ],
+  "figures": [
+    {
+      "type": "bars",
+      "title": "Classi di portarinfuse per portata lorda",
+      "unit": "migliaia di t",
+      "note": "Valori indicativi",
+      "bars": [
+        {
+          "label": "Fiume-mare",
+          "value": 5,
+          "display": "3–7"
+        },
+        {
+          "label": "Handysize",
+          "value": 33,
+          "display": "25–40"
+        },
+        {
+          "label": "Supramax",
+          "value": 58,
+          "display": "50–66"
+        },
+        {
+          "label": "Panamax",
+          "value": 78,
+          "display": "65–85"
+        },
+        {
+          "label": "Capesize",
+          "value": 180,
+          "display": "150–210"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Tipi di noleggio di una portarinfuse",
+      "columns": [
+        "",
+        "A viaggio",
+        "A tempo",
+        "Contratto COA"
+      ],
+      "rows": [
+        {
+          "label": "Pagamento",
+          "values": [
+            "Nolo a tonnellata",
+            "Tariffa giornaliera",
+            "Nolo a tonnellata"
+          ]
+        },
+        {
+          "label": "Bunker e porti",
+          "values": [
+            "Armatore",
+            "Noleggiatore",
+            "Armatore"
+          ]
+        },
+        {
+          "label": "Rischio attese",
+          "values": [
+            "Controstallie",
+            "Noleggiatore",
+            "Controstallie"
+          ]
+        },
+        {
+          "label": "Adatto a",
+          "values": [
+            "Partita singola",
+            "Trader, operatore",
+            "Export regolare"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Come si svolge un viaggio di rinfuse",
+      "steps": [
+        {
+          "title": "Noleggio",
+          "text": "Richiesta, offerta, recap e charter party"
+        },
+        {
+          "title": "Notice of Readiness",
+          "text": "La nave arriva, decorrono le stallie"
+        },
+        {
+          "title": "Carico e draft survey",
+          "text": "Pescaggi prima e dopo, peso a bordo"
+        },
+        {
+          "title": "Polizza di carico",
+          "text": "Emissione di B/L e documenti della merce"
+        },
+        {
+          "title": "Scarico e conteggi",
+          "text": "Time sheet, controstallie o premio, nolo"
+        }
+      ]
+    }
+  ]
+}

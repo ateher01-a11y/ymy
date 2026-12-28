@@ -1,0 +1,38 @@
+{
+  "title": "Vigas de acero y perfiles U al por mayor: perfiles, normas y calidades",
+  "description": "Vigas de acero y perfiles U al por mayor: equivalencias GOST con IPE, HEA y UPN, calidades de acero, peso por metro y cómo comparar el precio puesto en obra.",
+  "keywords": ["vigas de acero al por mayor", "perfiles U al por mayor", "vigas IPE HEA", "perfil UPN precio por tonelada", "proveedores de vigas de acero", "equivalencia vigas GOST"],
+  "body": "Las vigas de acero y los perfiles U al por mayor forman la estructura de naves industriales, racks de tuberías, puentes, bastidores de equipos y forjados. A diferencia de la varilla corrugada, un perfil o una calidad de acero equivocados no solo desperdician metal: invalidan el cálculo estructural. Esta guía explica cómo se designan los perfiles rusos y de la CEI, cómo se corresponden con IPE, HEA y UPN, cómo calcular el peso y cómo comparar ofertas de perfiles estructurales.\n\n## Tipos de vigas doble T y perfiles U\n\nLa viga doble T (viga I o H) tiene un alma y dos alas; el perfil U (canal) tiene las dos alas hacia un mismo lado. Las principales normas de la CEI son:\n\n- **GOST R 57837-2017** — vigas laminadas en caliente con caras de ala paralelas (sustituyó a GOST 26020-83); series B (normal), Sh (ala ancha), K (columna) y D (adicional);\n- **GOST 8239-89** — vigas con cara interior de ala inclinada, tamaños 10 a 60;\n- **GOST 8240-97** — perfiles U laminados en caliente: U (alas inclinadas), P (alas paralelas), E (económicos), L (ligeros), S (especiales);\n- **GOST 8278-83** — perfiles U conformados en frío a partir de chapa, más ligeros y baratos, pero para otras cargas.\n\nEl número es la altura del perfil en centímetros: 20B1 es una viga normal de unos 200 mm de altura, primer tamaño; 16P es un perfil U de 160 mm con alas paralelas. Las vigas B sirven para forjados, las K para columnas y las Sh cuando se necesita más rigidez lateral.\n\n[[fig:1]]\n\n## Calidad del acero: St3, S255 o 09G2S\n\nEl mismo perfil se lamina en distintos aceros, y eso define el precio y el uso.\n\n| Calidad | Norma | Equivalente cercano | Uso típico |\n|---|---|---|---|\n| St3sp / St3ps | GOST 380-2005, GOST 535-2005 | S235JR, Q235B, A36 (aprox.) | Construcción general, pórticos, plataformas |\n| S245 / S255 | GOST 27772-2015 | S235–S275 | Estructuras de edificación |\n| 09G2S / S345 | GOST 19281-2014, GOST 27772 | S355J2, Q355B | Clima frío, cargas elevadas |\n\nPara estructuras sin calefacción en zonas frías, los proyectistas suelen exigir acero de baja aleación con tenacidad garantizada a temperaturas bajo cero. Si el plano indica S345 o S355, cambiarlo por acero común «al mismo precio» no es aceptable sin la aprobación del calculista.\n\n## Cómo calcular el peso y el precio\n\nLos perfiles se venden por tonelada pero se proyectan en metros. Se convierte con el peso teórico por metro de la norma: un perfil U 20U pesa unos 18,4 kg/m y una viga 20B1 unos 22,4 kg/m. El peso real del lote puede diferir del teórico en un pequeño porcentaje por las tolerancias de espesor, así que el contrato debe fijar si se paga por báscula o por peso teórico.\n\n[[fig:2]]\n\nEl precio por tonelada suele incluir:\n\n1. el precio base del perfil y de la calidad de acero;\n2. un recargo por largo fijo o corte a medida;\n3. un recargo por lote pequeño o surtido incompleto;\n4. el transporte en camión plataforma o vagón abierto, más la descarga.\n\nCompare el precio puesto en obra, no la lista del almacén: la [calculadora de precio con entrega](/tools) muestra precio, flete y tasas en una sola cifra.\n\n> El largo estándar de una viga es 12 m y el largo interior de un contenedor de 40 pies apenas supera los 12 m. Para importar en contenedor, pida largos fijos de 11,7–11,8 m o tendrá que cortar el acero.\n\n## Documentos e inspección\n\nCada lote llega con un certificado de calidad (en Rusia según GOST 7566-2018; en comercio internacional, certificado de inspección EN 10204 tipo 3.1) con número de colada, calidad, propiedades mecánicas y composición química. El número de colada de la etiqueta del paquete debe coincidir con el certificado. En la recepción revise altura, espesor de alma y ala con calibre, rectitud, laminaciones y solapes, y pese el camión. Las vigas y perfiles U laminados en caliente se clasifican en la partida arancelaria 7216. Sobre la documentación de exportación, consulte nuestra guía de [documentos para exportar acero](/blog/metals-export-documents).\n\n[[fig:3]]\n\n## Cómo comprar vigas y perfiles U en el portal\n\nBusque el perfil en el [catálogo de perfiles estructurales](/catalog?q=vigas+de+acero+perfil+U), compare ofertas de almacenes y acerías con entrega en su ciudad y verifique al vendedor antes de pagar. Si tiene una lista de decenas de medidas para una obra, publique una [licitación](/rfq): los proveedores cotizan toda la lista y una subasta inversa reduce el total. Con el pago en custodia (escrow), el vendedor cobra solo después de que usted acepte el material.",
+  "faq": [
+    {"q": "¿Una viga GOST es lo mismo que una IPE o HEA?", "a": "Son parecidas pero no idénticas: las dimensiones y propiedades de sección varían ligeramente. Cualquier sustitución debe revisarla el ingeniero estructural."},
+    {"q": "¿Qué diferencia hay entre 20B1, 20Sh1 y 20K1?", "a": "Todas miden unos 200 mm de altura, pero cambian el ancho y el espesor de las alas. B es una viga normal, Sh de ala ancha y K un perfil de columna con el mayor peso por metro."},
+    {"q": "¿En qué se diferencian los perfiles U de las series U y P?", "a": "En la serie U la cara interior de las alas es inclinada; en la P es paralela. El peso es similar, pero la P facilita las uniones atornilladas y soldadas."},
+    {"q": "¿En qué largos se suministran las vigas?", "a": "Normalmente en largo fijo de 12 m; también son habituales 6, 9 y 11,7 m o largos variables de 4 a 12 m. El corte a medida suele tener recargo."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Perfiles y equivalentes EN cercanos", "columns": ["Perfil", "Norma", "Alas", "Equivalente EN"], "rows": [
+      {"label": "Viga B", "values": ["GOST R 57837", "Paralelas", "IPE"]},
+      {"label": "Viga Sh", "values": ["GOST R 57837", "Paralelas", "HEA"]},
+      {"label": "Viga K", "values": ["GOST R 57837", "Paralelas", "HEB / HEM"]},
+      {"label": "Viga normal", "values": ["GOST 8239-89", "Inclinadas", "IPN"]},
+      {"label": "Perfil U serie U", "values": ["GOST 8240-97", "Inclinadas", "UPN"]},
+      {"label": "Perfil U serie P", "values": ["GOST 8240-97", "Paralelas", "UPE"]}
+    ]},
+    {"type": "bars", "title": "Peso por metro del perfil U, serie U", "unit": "kg/m", "note": "Peso teórico según GOST 8240-97, aproximado", "bars": [
+      {"label": "10U", "value": 8.59, "display": "8,6"},
+      {"label": "12U", "value": 10.4, "display": "10,4"},
+      {"label": "16U", "value": 14.2, "display": "14,2"},
+      {"label": "20U", "value": 18.4, "display": "18,4"},
+      {"label": "24U", "value": 24.0, "display": "24,0"},
+      {"label": "30U", "value": 31.8, "display": "31,8"},
+      {"label": "40U", "value": 48.3, "display": "48,3"}
+    ]},
+    {"type": "facts", "title": "Datos logísticos de perfiles estructurales", "items": [
+      {"value": "12 m", "label": "Largo fijo habitual"},
+      {"value": "11,7–11,8 m", "label": "Largo para contenedor de 40 pies"},
+      {"value": "hasta 20 t", "label": "Camión plataforma, aprox."},
+      {"value": "hasta 69–70 t", "label": "Vagón abierto"},
+      {"value": "7216", "label": "Partida SA"}
+    ]}
+  ]
+}

@@ -14,9 +14,12 @@ npm run seed                # demo data (fictional companies)
 npm run dev                 # http://localhost:3000 → redirects to /en or /ru
 ```
 
+## Deploy to your own server
+See [deploy/README.ru.md](deploy/README.ru.md): one script (`deploy/install.sh`) sets up Node.js, PostgreSQL, pm2, nginx with HTTPS and cron on a clean Ubuntu/Debian VPS; `deploy/update.sh` updates the site.
+
 ## Structure
 - `prisma/schema.prisma` — data model: companies, products with volume price tiers, tenders and bids, logistics offers, deals, currency rates.
-- `src/app/[lang]/` — pages per locale (`en`, `ru`): home, catalog, tenders, logistics.
+- `src/app/[lang]/` — pages per locale (en, ru, zh, de, es, it, fr, tr, ar with RTL, pt): home, catalog, tenders, logistics.
 - `src/dictionaries/` — UI translations.
 - `src/config/site.ts` — brand and currencies (brand is configurable for regional versions).
 - `src/proxy.ts` — redirects `/` to the visitor's language.

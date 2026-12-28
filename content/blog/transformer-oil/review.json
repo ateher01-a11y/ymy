@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 63.9,
+    "classicNausea": 4.12
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok, Advego water 63.9 (above the 60 target, within the 65 limit) / nausea 4.12. The following facts are confirmed: RD 34.43.105-89 on meganorm (valid 1.12.1989–1.12.1991, unpublished; table 1 viscosity 9/1200/1500, acid number 0.01/0.02, tg δ 0.5/2.2, flash point 135, density 895, oxidised acid number 0.10, pour point −45 per 2.7; table 3 areas of use; 4.2 mixing incl. ГБ/Т-1500/Т-750, lowest voltage class, ionol 0.25%); table 4 on dnaop (breakdown voltage 30/35/60/70 kV, moisture 10/20 g/t, tg δ 2.2 and 0.5/0.7, acid number 0.02/0.01); GOST 982-80 (ТК, Т-750, Т-1500, ПТ, GOST 1510, 5 years). Optional fix: RD 4.2 also recommends Т-1500/Т-750 for 220 kV and above, so the recommendation could mention them next to ГК."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

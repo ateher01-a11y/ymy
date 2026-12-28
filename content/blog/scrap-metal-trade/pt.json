@@ -1,0 +1,36 @@
+{
+  "title": "Sucata no atacado: como comprar e vender sucata metálica legalmente",
+  "description": "Sucata no atacado para empresas: sucata ferrosa e não ferrosa, padrões ISRI e GOST, impurezas, controle radiológico, impostos e documentos de exportação.",
+  "keywords": ["sucata no atacado", "comércio de sucata", "venda de sucata metálica", "sucata ferrosa", "sucata não ferrosa", "exportação de sucata", "HMS 1&2"],
+  "body": "A sucata no atacado é a matéria-prima das siderúrgicas com forno elétrico, das fundições e das refusoras de cobre e alumínio. Para indústrias com resíduos de produção, empresas de demolição e recicladores, vender sucata metálica em grandes volumes é uma receita constante, mas em quase todos os países é uma atividade licenciada, com regras rígidas de recebimento, registro e tributação. Veja como funciona o comércio legal de sucata, o que define o preço e quais documentos cada parte precisa, com foco na Rússia e em operações internacionais.\n\n## Quem pode comprar e vender sucata\n\nNa Rússia, coleta, armazenagem, processamento e venda de sucata ferrosa e não ferrosa exigem licença emitida para pátios específicos. Uma fábrica que vende seus próprios resíduos de produção normalmente não precisa dela, mas só pode vender para um comprador licenciado. No Brasil valem outras regras, como licenciamento ambiental e controle do MTR. Antes do primeiro negócio, verifique:\n\n- a licença e os endereços dos pátios que ela cobre;\n- balanças aferidas e detector de radiação em cada pátio;\n- registro da empresa, processos judiciais e histórico fiscal pela [verificação de contraparte](/check).\n\n> Comprar sucata sem comprovação de origem ou vender para pátio sem licença pode terminar em apreensão da carga e autuação fiscal. Fuja de propostas \"no dinheiro, sem nota\", mesmo que o preço pareça melhor.\n\n## Tipos de sucata: ferrosa e não ferrosa\n\nA sucata ferrosa russa é classificada pela norma GOST 2787: o tipo 3A é sucata pesada de aço com no mínimo 4 mm de espessura, o 5A é sucata fora de medida que precisa de corte e o 17A é ferro fundido; cavacos e sucata leve são tipos à parte. A sucata não ferrosa (cobre, latão, alumínio, inox, chumbo) é classificada pela GOST 1639 conforme a composição química. No comércio internacional valem as especificações ISRI (hoje ReMA): HMS 1&2, shredded, Zorba, Berry/Candy e outras.\n\n[[fig:1]]\n\n## Como se forma o preço da sucata\n\nO preço depende do tipo, das impurezas, do volume e da base de entrega. A sucata ferrosa acompanha os preços internos das siderúrgicas e referências de exportação como HMS 1&2 80:20 CFR Turquia. A não ferrosa costuma ser negociada como percentual da cotação LME do metal; veja nosso artigo sobre [preços de metais na LME](/blog/metal-pricing-lme).\n\nO valor final depende de:\n\n1. **Impurezas**: terra, óleo, plástico e madeira; o percentual combinado é descontado do peso.\n2. **Tamanho**: peças fora de medida precisam de corte e valem menos.\n3. **Frete**: o transporte até a usina pode consumir boa parte do valor, principalmente na sucata leve.\n4. **Volume e regularidade**: as usinas pagam mais por lotes constantes de vagão ou caminhão.\n\n## Recebimento: peso, impurezas e segurança\n\nCada carga passa por controle radiológico, e a sucata ferrosa também é inspecionada contra risco de explosão: recipientes fechados, cilindros de gás e munição não são aceitos. Peso bruto e tara são registrados em balanças aferidas, e as impurezas são avaliadas visualmente e por triagem de amostras. O resultado é um termo de recebimento com tipo, peso, desconto e dados do vendedor.\n\n[[fig:2]]\n\n## Documentos, impostos e exportação\n\nUma operação B2B de sucata na Rússia costuma incluir contrato de fornecimento, termo de recebimento, certificado de segurança contra explosão (para a ferrosa), laudo de controle radiológico e fatura. Desde 2018, o comprador contribuinte do IVA russo em geral atua como agente fiscal e recolhe o imposto ele mesmo. Confirme os detalhes com seu contador.\n\nA exportação é regulada à parte: alguns tipos têm imposto de exportação ou restrições temporárias. Os códigos SH são a posição 7204 para sucata ferrosa e 7404 e 7602 para cobre e alumínio. Consulte o regime em vigor com seu despachante aduaneiro antes de assinar.\n\n[[fig:3]]\n\n## Como negociar sucata no marketplace B2B\n\nNo [catálogo](/catalog?q=sucata) você encontra recicladores licenciados e siderúrgicas compradoras, compara preços com frete e verifica cada contraparte. Para coletas regulares ou compras grandes, publique uma [cotação](/rfq): os participantes fazem ofertas e um leilão reverso reduz o preço. O pagamento em conta garantia (escrow) protege os dois lados: o vendedor recebe após o recebimento e a assinatura do termo.",
+  "faq": [
+    {"q": "Preciso de licença para vender sucata no atacado?", "a": "Na Rússia, a empresa que vende seus próprios resíduos de produção normalmente não precisa, mas o comprador sim. Quem recebe sucata de terceiros precisa de licença; no Brasil e em outros países valem regras próprias."},
+    {"q": "O que são impurezas na sucata?", "a": "É a parcela de material estranho como terra, plástico, óleo ou madeira. Ela é avaliada no recebimento e descontada do peso, por isso sucata limpa vale mais."},
+    {"q": "Quem paga o imposto na venda de sucata na Rússia?", "a": "Se o comprador for contribuinte do IVA, em geral ele atua como agente fiscal e recolhe o imposto. Confirme os detalhes com seu contador."},
+    {"q": "O que é HMS 1&2 80:20?", "a": "É um tipo comum de exportação de sucata pesada de aço: cerca de 80% HMS 1 e 20% HMS 2. Seu preço CFR Turquia é uma referência muito acompanhada."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Principais tipos de sucata", "columns": ["Tipo de sucata", "Exemplos", "Padrão internacional"], "rows": [
+      {"label": "Aço 3A / 5A", "values": ["Vigas, chapas, tubos", "HMS 1&2"]},
+      {"label": "Ferro fundido 17A", "values": ["Radiadores, bases", "Cast iron scrap"]},
+      {"label": "Cavaco de aço", "values": ["Resíduo de usinagem", "Turnings"]},
+      {"label": "Aço inox", "values": ["Tanques, tubos", "Stainless scrap"]},
+      {"label": "Cobre e latão", "values": ["Fios, conexões", "Berry/Candy, Honey"]},
+      {"label": "Alumínio", "values": ["Perfis, latinhas", "Taint/Tabor, Zorba"]}
+    ]},
+    {"type": "steps", "title": "Como funciona o recebimento de sucata", "steps": [
+      {"title": "Licença", "text": "Licença do comprador para este pátio"},
+      {"title": "Controle radiológico", "text": "Detector na entrada, laudo"},
+      {"title": "Segurança", "text": "Inspeção, certificado para a ferrosa"},
+      {"title": "Peso e desconto", "text": "Balança aferida, menos impurezas"},
+      {"title": "Termo e pagamento", "text": "Termo de recebimento, fatura, imposto"}
+    ]},
+    {"type": "facts", "title": "Códigos SH da sucata", "items": [
+      {"value": "7204", "label": "Sucata ferrosa e cavacos"},
+      {"value": "7404", "label": "Sucata de cobre"},
+      {"value": "7602", "label": "Sucata de alumínio"},
+      {"value": "7503", "label": "Sucata de níquel"},
+      {"value": "7802", "label": "Sucata de chumbo"}
+    ]}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T12:43:41.125337+00:00",
+  "advego": {
+    "water": 55.8,
+    "classicNausea": 2.83
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint en ok; metaTitle has 'petroleum exports to Turkey'. Opened and confirmed in this run: tks.ru 31.10.2026 (Decree 954 as amended by 1436, ban on diesel/marine fuel/gasoils to 31.01.2027 incl. producers, para 2 exemptions: transit, humanitarian, vehicle tanks, stores, Russian facilities abroad, undisclosed provisions; 2.15 Mt plan for November), Law 5015 on lexpera (adopted 04.12.2003, RG 20.12.2003/25322, Art. 9 import only by refinery/distributor/ihrakiye licence holders, distributor limited to licensed fuel types after notice with marketing projection, authorised customs posts with measuring equipment; Art. 4(ı) technical regulations), GOST 2517-2012 cl. 6.2 (five parts), 6.7 (45 days / 3 months), 6.9 (4 months). Recommendation (ask for EPDK licence) and typical mistake present; payment text matches platform-facts."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: п. 6.2 только делит экспортную пробу на 5 частей; 45 сут по п. 6.7, 4 месяца по п. 6.9 с оговоркой о 3 мес п. 6.7, срок в контракте; Закон 5015 принят 04.12.2003, опубликован/вступил в силу 20.12.2003. Lint ru ok, Адвего 57% / 3,16."
+    },
+    "tr": {
+      "verdict": "pass",
+      "notes": "Lint tr ok (query 'Rusya'dan akaryakıt ithalatı' in metaTitle). Confirmed this run: tks.ru (PP 954 as amended by 1436: diesel/marine fuel/gasoil export ban to 31.01.2027 incl. refiners, earlier 31.10.2026 term removed, p.2 exceptions incl. supplies to Russian organisations abroad); lexpera 5015 (adopted 04.12.2003, RG 20.12.2003/25322, art. 9 licences, sub-headings, notification on marketing projection, authorised customs offices; art. 4 technical regulations); GOST 2517-2012 pp. 6.2 (five parts), 6.7 (45 days / 3 months), 6.9 (4 months). Natural Turkish, importer framing fits TR buyer, consistent with ru. Nit: 'Türkiye tarafında ürün yine 2710 pozisyonunda sınıflandırılır' has no source (true at HS-4 level); keep or cite GTİP."
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

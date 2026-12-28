@@ -1,0 +1,36 @@
+{
+  "title": "Cátodos de cobre y alambrón: grados, precio LME y control de la carga",
+  "description": "Cátodos de cobre y alambrón de cobre al por mayor: Grado A y Cu-ETP, precio LME más prima, embalaje, códigos HS y cómo protegerse de cargas falsificadas.",
+  "keywords": ["cátodos de cobre", "alambrón de cobre", "cátodos de cobre grado A", "alambrón de cobre 8 mm", "precio cobre LME prima", "cobre al por mayor"],
+  "body": "Los cátodos de cobre y el alambrón de cobre son los dos productos básicos del comercio de cobre refinado: los cátodos salen de la nave de electrólisis y se refunden, y el alambrón se cuela y lamina a partir de ellos para abastecer a fábricas de cables y alambres. Ambos se cotizan sobre la LME más una prima, así que el comprador debe entender no solo el grado, sino también la fórmula de precio, el embalaje y la verificación de la carga. Veamos en qué se diferencian, qué documentos pedir y dónde se pierde dinero con más frecuencia.\n\n## Cátodos de cobre: grados y normas\n\nUn cátodo es una plancha de cobre refinado de aproximadamente 1 m² y normalmente 50–150 kg, obtenida por electrólisis. La referencia internacional es el **Grado A** según EN 1978 (Cu-CATH-1) y ASTM B115, con cerca de 99,99 % de cobre; los cátodos Grado A de marcas registradas son entregables en almacenes de la LME. En Rusia y la CEI rigen GOST 859-2014 y GOST 546-2001: **M00k** (mínimo 99,99 % Cu), además de M0k y M1k con más impurezas.\n\nLos cátodos se envían en paquetes de 2–3 t flejados con acero, sin palés. Un lote LME es de 25 t, aproximadamente lo que cabe en un contenedor de 20 pies.\n\n## Alambrón de cobre: Cu-ETP y Cu-OF\n\nEl alambrón es una varilla redonda, casi siempre de 8 mm de diámetro (también de 12,5–20 mm), enrollada en bobinas de 3–5 t. Se fabrica según EN 1977 y ASTM B49, y en Rusia según GOST R 53803-2010. Hay dos tecnologías principales:\n\n- **colada y laminación continua (Cu-ETP, CW004A)** — cobre electrolítico con oxígeno controlado; la mayor parte del mercado, para cables de energía y alambre de bobinado;\n- **upcast (Cu-OF, CW008A)** — cobre libre de oxígeno para alambre fino, alambre esmaltado y electrónica exigente.\n\nParámetros clave: conductividad de al menos 100–101 % IACS, resistividad eléctrica, alargamiento y estado de la superficie (sin cascarilla ni cavidades).\n\n[[fig:1]]\n\n## Cómo se forma el precio del cobre\n\nLos contratos casi siempre usan fórmula: **cotización LME + prima**. En los cátodos la prima refleja región y marca (Europa, Asia, entrega en Róterdam o Shanghái); en el alambrón se suma una prima de transformación. Acuerde con claridad el período de cotización: promedio del mes de embarque, del mes siguiente o una fecha fija. Más detalles en nuestra guía sobre [precios de metales en la LME](/blog/metal-pricing-lme).\n\nEl pago suele hacerse en dos pasos: factura provisional por el 90–95 % del valor al embarque y factura final tras el pesaje, el análisis y el cierre del período de cotización.\n\n[[fig:2]]\n\n## Códigos HS y documentos\n\n| Producto | Código HS | Norma principal |\n|---|---|---|\n| Cátodos y secciones de cátodos | 7403 11 | EN 1978, ASTM B115 |\n| Alambrón (sección mayor de 6 mm) | 7408 11 | EN 1977, ASTM B49 |\n\nPara cada lote pida: certificado de calidad con análisis químico (para el alambrón, certificado tipo 3.1 según EN 10204), lista de pesos y de embalaje, certificado de origen y conocimiento de embarque o carta de porte ferroviaria. Para cátodos de marca LME, prueba del registro de la marca. Confirme el código exacto y los aranceles con su agente de aduanas.\n\n> El cobre es uno de los metales más falsificados. Planchas pintadas, paquetes con plomo dentro y certificados sin inspección independiente son esquemas típicos. Si el precio está muy por debajo de la LME y el vendedor exige prepago total, retírese.\n\n## Cómo verificar una carga\n\nEn envíos grandes contrate a un inspector independiente: pesa los paquetes o bobinas, revisa marcas y números de lote, toma muestras y precinta el contenedor. Compruebe también al vendedor — historial, litigios y almacén real — con la [verificación de contrapartes](/check). La chatarra de cobre y el cobre secundario se negocian con otras reglas y precios y nunca deben venderse como cátodo.\n\n[[fig:3]]\n\n## Cómo comprar cobre en el portal\n\nEn el [catálogo de cobre](/catalog?q=cátodos+de+cobre+alambrón) compare ofertas por grado, base de entrega y precio puesto en destino. Para volúmenes regulares publique una [licitación](/rfq): los proveedores cotizan con la fórmula LME más prima, y el pago mediante operación en depósito de garantía (escrow) se libera al vendedor solo tras la inspección y la aceptación.",
+  "faq": [
+    {"q": "¿Qué diferencia hay entre cátodo de cobre y alambrón?", "a": "El cátodo es una plancha de cobre refinado por electrólisis que se refunde. El alambrón es una varilla, normalmente de 8 mm, colada y laminada a partir del cátodo y luego trefilada en alambre y cable."},
+    {"q": "¿Qué significa cobre Grado A?", "a": "Es el cátodo de máxima calidad según EN 1978 (Cu-CATH-1) y ASTM B115, con cerca de 99,99 % de cobre. Su equivalente ruso es el grado M00k según GOST 546-2001."},
+    {"q": "¿Cómo se calcula el precio del alambrón de cobre?", "a": "Normalmente como la cotización LME del período acordado más una prima regional del cátodo y una prima de transformación. La base de entrega y las condiciones de pago modifican la prima."},
+    {"q": "¿Cuál es el pedido mínimo habitual de cobre?", "a": "A menudo un contenedor o un lote LME, unas 25 t. El alambrón puede venderse desde una o dos bobinas, pero con una prima más alta."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Cátodo de cobre frente a alambrón", "columns": ["", "Cátodo", "Alambrón"], "rows": [
+      {"label": "Forma", "values": ["Plancha de 1 m² aprox.", "Varilla de 8 mm en bobina"]},
+      {"label": "Normas", "values": ["EN 1978, ASTM B115", "EN 1977, ASTM B49"]},
+      {"label": "Grados", "values": ["Grado A, M00k", "Cu-ETP, Cu-OF"]},
+      {"label": "Embalaje", "values": ["Paquetes de 2–3 t", "Bobinas de 3–5 t"]},
+      {"label": "Código HS", "values": ["7403 11", "7408 11"]},
+      {"label": "Precio", "values": ["LME + prima", "LME + prima + transformación"]}
+    ]},
+    {"type": "steps", "title": "Cómo funciona una operación de cobre", "steps": [
+      {"title": "Contrato", "text": "Grado, marca, fórmula LME + prima, período de cotización"},
+      {"title": "Garantía de pago", "text": "Carta de crédito u operación escrow"},
+      {"title": "Carga e inspección", "text": "Pesaje, muestras, precintos del inspector"},
+      {"title": "Factura provisional", "text": "90–95 % del valor contra documentos"},
+      {"title": "Factura final", "text": "Tras el análisis y el cierre de la cotización"}
+    ]},
+    {"type": "facts", "title": "El cobre en cifras", "items": [
+      {"value": "≥ 99,99 %", "label": "Cobre en cátodo Grado A"},
+      {"value": "8 mm", "label": "Diámetro habitual del alambrón"},
+      {"value": "≥ 100% IACS", "label": "Conductividad"},
+      {"value": "25 t", "label": "Lote LME"},
+      {"value": "8,96 g/cm³", "label": "Densidad del cobre"}
+    ]}
+  ]
+}

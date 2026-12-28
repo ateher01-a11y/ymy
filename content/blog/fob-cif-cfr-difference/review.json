@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 58.9,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "metaTitle has 'fob vs cif'. Clauses (C)/(A), CFR when buyer does not want seller to pay for insurance (checklist), FCA instead of FOB for containers (intro para 66), UCC 2-319 (a)/(b), UCP 600 art. 14(c) 21 days confirmed. Distinct from the other two Incoterms topics."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "blockers fixed per review: unopenable RulesSea source removed with its details (110%, A4/A5/A7 numbers, ICC CFR advice); CIF minimum cover kept as Clauses (C) per opened Introduction, CFR line rests on the opened ICC checklist ('if you do not want the seller to pay for an insurance cover'); generalisation and meta lead-in removed; figure/FAQ/description/keywords without 110%."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

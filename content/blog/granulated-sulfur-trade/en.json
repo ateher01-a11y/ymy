@@ -1,0 +1,113 @@
+{
+  "title": "Granulated Sulfur and Prills Specifications and Bulk Shipping Rules",
+  "metaTitle": "Sulfur prills in bulk: GOST 127.1-93 grades, IMSBC Group C",
+  "description": "Grades of technical sulfur under GOST 127.1-93, why formed sulfur ships as IMSBC Group C while lump is Class 4.1, how a hold is prepared and which HS code applies.",
+  "keywords": [
+    "sulfur prills",
+    "granulated sulphur",
+    "granulated sulphur trade",
+    "formed sulfur IMSBC Group C",
+    "HS code 2503 sulfur"
+  ],
+  "body": "Sulfur prills, granules and pastilles are all formed sulfur. Two documents frame the bulk trade in them. GOST 127.1-93, the Russian standard for the technical product, sets the grade by purity and limits impurities, while the IMSBC Code for sea carriage treats the formed material as a Group C cargo and lump or crushed material as Group B and Class 4.1. The physical form decides the wagon, the hold preparation and the customs code, so it goes into the contract next to the grade.\n\n## Sulfur prills, granules and lump: how the forms differ\n\nSpecial Provision 242 of the dangerous goods rules (ADR, RID and the IMDG Code) exempts material formed to a specific shape, such as prills, granules, pellets, pastilles or flakes. Grupa Azoty Siarkopol ships its granulated product in bulk on that basis, as an IMSBC Group C cargo. Crushed, lump and coarse-grained sulfur under UN 1350 is Group B and IMDG Class 4.1, a flammable solid. The Canadian Coast Guard accepted in 1989 that formed material does not meet the Class 4.1 criteria.\n\nGOST 127.1-93 itself sets no granule size. The size fraction and the share of fines are agreed in the contract, while the grade still comes from the table of the standard. Lump product for export under the same standard must contain no pieces larger than 200 mm.\n\n> We advise putting the exact IMSBC shipping name into the contract and the cargo declaration: it decides whether the ship treats the cargo as dangerous goods.\n\n[[fig:1]]\n\n## Technical sulfur grades under GOST 127.1-93\n\nGOST 127.1-93 has applied since 1 January 1997, partly replacing GOST 127-76. It has five grades. The grade number is the minimum content of the element by mass: grade 9998 has at least 99.98%, grade 9920 at least 99.20%. The standard also limits ash, organic matter, acids and water. Mechanical impurities are not allowed in any grade.\n\n| Grade | Sulfur, min | Ash, max | Organics, max | Acids (H₂SO₄), max | Water, max |\n|---|---|---|---|---|---|\n| 9998 | 99.98% | 0.02% | 0.01% | 0.0015% | 0.2% |\n| 9995 | 99.95% | 0.03% | 0.03% | 0.003% | 0.2% |\n| 9990 | 99.90% | 0.05% | 0.06% | 0.004% | 0.2% |\n| 9950 | 99.50% | 0.2% | 0.25% | 0.01% | 0.2% |\n| 9920 | 99.20% | 0.4% | 0.5% | 0.02% | 1.0% |\n\nGrade 9920 may hold up to 1.0% water, five times more than the others. Water in the cargo is paid for as if it were product and corrodes steel on the way, so the moisture limit gets its own line in the specification. Western data sheets quote ASTM methods. Moeve's prill sheet gives purity above 99.5% on a dry basis, ash below 0.05% by ASTM D4574, moisture below 0.5% and acidity by ASTM D4569.\n\n## Moving sulfur by rail\n\nUnder GOST 127.1-93 lump material ships loose in open wagons with bottom hatches, or in covered wagons by agreement with the consignee. Liquid sulfur, UN 2448, travels in dedicated heated tank cars. Granules are not mentioned, so the wagon type and the unloading method are agreed with the carrier before the first shipment.\n\n## Hold preparation for sulfur prills\n\nWet sulfur strongly corrodes steel. The first corrosion product, iron sulphide, is pyrophoric and can ignite by itself. The corrosion rate roughly doubles with every 10 °C rise in temperature, and sodium and potassium chlorides speed it up. A static spark at the loading spouts can ignite dry cargo, and heating or welding nearby releases SO2, so the hold is ventilated and its atmosphere tested before anyone enters.\n\nThe preparation sequence follows the UK P&I Club guidance. The hold is brought to grain-clean standard, with cargo residues and loose scale removed, then washed with sea water and afterwards with fresh water. Damaged paint is repaired, and a lime wash of about 60 kg of lime per 200 litres of fresh water is applied over sound paint and left to dry before loading. In experience with Canadian cargoes such a coat lasted about 30–40 days. Bilge strainers are covered with burlap, and bilge water is kept below the tank top during the voyage.\n\nA typical charterer's mistake is to treat prills as inert because they are Group C and to skip hold preparation. Group C does not stop corrosion. After discharge the residues are removed, the hold is washed with sea and fresh water, rust is scraped and bare steel repainted, and who pays for that cleaning is best written into the charter party in advance.\n\n[[fig:2]]\n\n## HS code 2503 for sulfur\n\nHS heading 2503 covers all kinds except the sublimed, precipitated and colloidal forms (heading 2802); retail fungicide packs fall in 3808. The EAEU notes place material recovered from sour natural gas and crude oil under 2503 00 100 0, crude or unrefined, and the refined product in sticks, small lumps or powder under 2503 00 900 0. Siarkopol lists its granules under CN 2503 00 90, so the line depends on the product. Confirm the code with a customs broker; descriptions are in the [HS reference](/hs).\n\nPort handling of bulk chemical cargoes is covered in the piece on [fertilizer export logistics](/blog/fertilizer-export-logistics).\n\n## Granulated sulfur offers on YMY\n\nThe [granulated sulfur catalog](/catalog?q=granulated+sulfur) shows supplier offers with delivery to your city, so they are compared on equal terms. For regular supply you can post a [tender](/rfq) with the grade, the granule fraction, the moisture limit and the transport mode. Before the first payment check the supplier with the [counterparty check](/check); payment goes by bank transfer under the contract with the supplier, and a letter of credit or deferred payment is agreed with the supplier.",
+  "faq": [
+    {
+      "q": "Are sulfur prills dangerous goods at sea?",
+      "a": "Sulfur formed into prills, granules, pellets, pastilles or flakes ships as an IMSBC Group C cargo and is exempt from the dangerous goods rules under Special Provision 242. Lump, crushed and coarse-grained sulfur, UN 1350, is Group B and Class 4.1."
+    },
+    {
+      "q": "What is the difference between sulfur grade 9998 and 9920?",
+      "a": "Under GOST 127.1-93 grade 9998 has at least 99.98% sulfur, ash up to 0.02% and water up to 0.2%. Grade 9920 has at least 99.20% sulfur, ash up to 0.4% and water up to 1.0%."
+    },
+    {
+      "q": "Does GOST 127.1-93 set a granule size?",
+      "a": "No, it describes lump and liquid sulfur and sets grades by composition. The granule fraction and the share of fines are agreed in the contract specification."
+    },
+    {
+      "q": "Why is a sulfur hold coated with lime?",
+      "a": "Wet sulfur corrodes steel. A lime wash over sound paint, about 60 kg of lime per 200 litres of fresh water, protected steel for about 30–40 days in experience with Canadian sulfur."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 127.1-93 Technical sulphur. Specifications",
+      "url": "https://meganorm.ru/Data1/18/18297/index.htm"
+    },
+    {
+      "title": "UK P&I Club, Carefully to Carry 2023: sulphur in bulk",
+      "url": "https://ukpandi.com/fileadmin/uploads/ukpandi/Documents/uk-p-i-club/carefully-to-carry/2023/UKPI_Carefully_to_Carry_2023_9.pdf"
+    },
+    {
+      "title": "Grupa Azoty Siarkopol: granulated sulphur (SP 242, IMSBC Group C, CN 25030090)",
+      "url": "https://siarkopol.grupaazoty.com/en/group-s-offer/sulfur/siarka-granulowana"
+    },
+    {
+      "title": "Moeve: prill sulfur product specification",
+      "url": "https://chemicals.moeveglobal.com/stfls/chemicals/Ficheros/ing_Prill-sulfur-2026.pdf"
+    },
+    {
+      "title": "EAEU explanatory notes, heading 2503",
+      "url": "https://www.tks.ru/db/tnved/prim/c2503/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Forms of sulfur in transport",
+      "columns": [
+        "Form",
+        "IMSBC and UN",
+        "Transport under GOST 127.1-93"
+      ],
+      "rows": [
+        {
+          "label": "Granulated",
+          "values": [
+            "Group C",
+            "Not described, by contract"
+          ]
+        },
+        {
+          "label": "Lump, crushed",
+          "values": [
+            "Group B, UN 1350, Class 4.1",
+            "Open wagons, loose"
+          ]
+        },
+        {
+          "label": "Liquid",
+          "values": [
+            "UN 2448",
+            "Heated tank cars"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Preparing a hold for sulfur",
+      "steps": [
+        {
+          "title": "Cleaning",
+          "text": "Grain-clean, no residues or loose scale"
+        },
+        {
+          "title": "Washing",
+          "text": "Sea water, then fresh water"
+        },
+        {
+          "title": "Paint",
+          "text": "Repair damaged paint"
+        },
+        {
+          "title": "Lime",
+          "text": "About 60 kg per 200 l of fresh water, let it dry"
+        },
+        {
+          "title": "Bilges",
+          "text": "Strainers under burlap, water below tank top"
+        }
+      ]
+    }
+  ]
+}

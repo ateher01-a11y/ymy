@@ -1,0 +1,103 @@
+{
+  "title": "Large diameter pipe standards, types and strength classes in GOST",
+  "metaTitle": "Large diameter pipe to GOST 20295 and 31447, LSAW and spiral",
+  "description": "Pipe types 1–3 under GOST 20295-85 and GOST 31447-2012, strength classes K34–K60, cold-resistant execution, hydrotesting, lengths and the link to API 5L.",
+  "keywords": [
+    "large diameter pipe",
+    "lsaw pipe",
+    "GOST 31447-2012",
+    "K60 strength class",
+    "spiral welded line pipe"
+  ],
+  "body": "Large diameter pipe for Russian trunk lines is made to two standards. GOST 20295-85 covers welded products for gas and oil trunk lines, product pipelines and field lines, and GOST 31447-2012 covers trunk gas, oil and product pipelines with working pressure up to 9.8 MPa. Both span welded sizes from 114 to 1420 mm. In the 530–1420 mm range they cover straight-seam pipe with one or two welds and spiral-seam pipe, the products known abroad as LSAW and SSAW.\n\n## LSAW, spiral and HFW: pipe types by welding method\n\nBoth standards divide the product into three types. Type 1 is straight-seam tube welded by high-frequency current, the HFW or ERW family; GOST 20295-85 covers it in 114–630 mm and GOST 31447-2012 in 114–530 mm. Type 2 has a spiral seam, submerged-arc welded in 159–1420 mm. Type 3 is straight-seam pipe with one or two longitudinal submerged-arc welds in 530–1420 mm, which matches what buyers call LSAW pipe.\n\nA spiral seam is welded from coil and a straight seam from plate, so edge preparation differs between types 2 and 3. Under GOST 20295-85 the bevel for types 1 and 3 with walls from 5 mm is 25–30°, for type 2 it is 30–35°, and the root face is 1.0–3.0 mm.\n\n[[fig:1]]\n\n## Strength classes of large-diameter pipe in two GOST editions\n\nA strength class is written as the letter K and a number close to tensile strength in kgf/mm². Both documents use the same series: K34, K38, K42, K48, K50, K52, K54, K55, K56 and K60. The values behind them are not always the same. For K60 the 1985 document requires tensile strength of at least 588 N/mm² and yield strength of at least 412 N/mm², whereas the 2012 one sets 590 and 460 N/mm². That is a yield gap of 48 N/mm².\n\n> We advise writing the class together with the standard in the order, for example \"K60 to GOST 31447-2012\", because the same K number under different standards means a different minimum yield strength.\n\nA typical buyer's mistake is a specification with only diameter, wall and class. The supplier may then ship pipe to either document. A later dispute about yield strength is hard to win.\n\n[[fig:2]]\n\n## Cold-resistant execution for northern routes\n\nGOST 31447-2012 is designed for ambient temperatures down to −60 °C and has two executions. In the normal one, impact toughness is tested on V-notch specimens at 0 °C and U-notch specimens at −40 °C. In the cold-resistant one the test temperatures are −20 °C and −60 °C. The older GOST sets KCU of at least 29.4 J/cm² at −40 °C for most types and 39.2 J/cm² for heat-treated spiral-seam products. For a route with winter lows near −60 °C, the cold-resistant execution is named separately in the order.\n\n## Hydrostatic testing and the mill certificate\n\nEach length is hydrotested at a pressure based on hoop stress of 95% of the specified yield strength. Holding time under GOST 31447 is at least 10 s, or at least 20 s for diameters above 426 mm. Under the 1985 standard every weld is non-destructively tested.\n\nA batch consists of lengths of one size, steel grade, strength class and heat treatment. The certificate shows the maker, type, dimensions, class, steel grade, heat number, test results, test pressure and a note on non-destructive testing. From 530 mm the newer standard requires inside marking with the strength class, batch number and carbon equivalent. How to read such a document is covered in the article on [EN 10204 3.1 material certificates](/blog/quality-certificates-materials).\n\n## Pipe length and the link to API 5L\n\nLength under the 1985 standard is 10.6–12.2 m, or up to 24.8 m for type 3 by agreement. The 2012 standard gives random lengths of 10.5–12.0 m and, by agreement, 12–24 m. Section length is therefore planned around transport in advance, and route details are on the [freight page](/freight). API Spec 5L and EN 10208-2 were taken into account when the 2012 standard was drafted, but it gives no direct one-to-one match between its classes and API grades.\n\n## Buying large-diameter pipe on YMY\n\nSupplier offers can be compared in the [large diameter pipe catalog](/catalog?q=large+diameter+pipe), and a big order with a specification to a named standard can be put out to [tender](/rfq).",
+  "faq": [
+    {
+      "q": "How does GOST 31447-2012 differ from GOST 20295-85?",
+      "a": "Both cover welded pipe of 114–1420 mm in three types and classes K34–K60. GOST 31447-2012 is designed for up to 9.8 MPa and down to −60 °C, and its K60 has a higher minimum yield strength: 460 against 412 N/mm²."
+    },
+    {
+      "q": "What lengths does large diameter pipe come in?",
+      "a": "Under GOST 20295-85 10.6–12.2 m, under GOST 31447-2012 10.5–12.0 m. Longer sections, up to 24 m and more, are supplied by agreement with the mill."
+    },
+    {
+      "q": "What does cold-resistant execution mean?",
+      "a": "In GOST 31447-2012 the cold-resistant execution is impact-tested at −20 °C on a V-notch and −60 °C on a U-notch, the normal one at 0 °C and −40 °C."
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Welded pipe types under GOST 31447-2012",
+      "columns": [
+        "Type",
+        "Seam and welding",
+        "Diameter, mm"
+      ],
+      "rows": [
+        {
+          "label": "Type 1",
+          "values": [
+            "Straight, high-frequency",
+            "114–530"
+          ]
+        },
+        {
+          "label": "Type 2",
+          "values": [
+            "Spiral, submerged arc",
+            "159–1420"
+          ]
+        },
+        {
+          "label": "Type 3",
+          "values": [
+            "One or two straight, submerged arc",
+            "530–1420"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "title": "Class K60 in two standards",
+      "columns": [
+        "Property",
+        "GOST 20295-85",
+        "GOST 31447-2012"
+      ],
+      "rows": [
+        {
+          "label": "Tensile, N/mm², min",
+          "values": [
+            "588",
+            "590"
+          ]
+        },
+        {
+          "label": "Yield, N/mm², min",
+          "values": [
+            "412",
+            "460"
+          ]
+        },
+        {
+          "label": "Length, m",
+          "values": [
+            "10.6–12.2",
+            "10.5–12.0"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 20295-85 Welded steel pipes for gas and oil trunk pipelines. Specifications",
+      "url": "https://meganorm.ru/Data2/1/4294852/4294852652.htm"
+    },
+    {
+      "title": "GOST 31447-2012 Welded steel pipes for trunk gas, oil and oil product pipelines. Specifications",
+      "url": "https://meganorm.ru/Data2/1/4293777/4293777623.htm"
+    }
+  ]
+}

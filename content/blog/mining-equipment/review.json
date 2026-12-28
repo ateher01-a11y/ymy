@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 57,
+    "classicNausea": 3.74
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Решение Совета ЕЭК № 36 (перечень на сертификацию п. 11, 12, 13, 14, 15, 18; декларирование: конвейеры/насосы/компрессоры/пылеулавливающие/вентиляторы кроме горнодобывающих, стационарные дробилки и мельницы п. 60; прил. № 4 п. 1.1.2, 1.1.9, 1.1.14; 01.09.2031) and ТР ТС 012/2011 (группы I/II, три уровня, отключение по рудничному газу, пылезащищённость, только сертификация) confirmed. 2026-12-23 correction: EEC Council Decision No. 36 (docs.eaeunion.org/documents/461/10603/, opened) takes effect 01.09.2026, but the new annex 3 list applies from 01.04.2028; dates in the text corrected accordingly, lint and Advego re-checked."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

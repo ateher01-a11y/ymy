@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 62.3,
+    "classicNausea": 4.36
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean. Facts checked against sources: GOST 33133-2014 table 1 (penetration ranges, softening 42-55 °C, Fraass -21..-11 °C, ductility at 0 °C, PI as additional, 160 °C transport limit, Annex A climate rows), GOST R 52056-2025 (order 1166-st, in force 2026-04-01, softening 45/47/53/57/60/62 °C, viscosity 135 °C <= 3.0 Pa·s, mass change ±1.0%, brittleness -40..-15 °C, elasticity 85/80 and 75/70%, 4.4, 190 °C loading, 135 °C unloading), GOST R 52056-2003 (softening 45/47/49/51/54/56 °C), GOST 6617-2021 (BN grades, 90/10 pen 5-20, softening 90-105, ductility 25 °C >= 1.0, no brittleness). ГОСТ Р 58400.8 (BBR) is cited in text but not in sources; consider adding. Water 62.3% is above the 60% target (below the 65% limit). Minor polish optional: 'главный показатель эластичность' reads better with a grammatical dash; 'Его сначала проверяют' has an unclear antecedent; 'Основные показатели для всех шести' while ductility at 0 °C excludes two grades."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

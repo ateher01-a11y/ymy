@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23",
+  "advego": {
+    "water": 61.2,
+    "classicNausea": 4.36
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint ok, Advego water 61.2 / nausea 4.36 (close to the 4.5 limit). The following facts are confirmed: GOST 17479.1-2015 tables A.2/A.3 (3з–6з → 5W–20W, 14/16 → SAE 40, 5з/14 → 15W-40, NEQ, Д2=CD, Е2=CF-4, no analogue for CH/CJ); API (CK-4 for 2017 MY and Tier 4 and backward compatible with CJ-4/CI-4 PLUS/CI-4/CH-4, FA-4 XW-30 not interchangeable, SP May 2020); Infineum ACEA 2022 Rev.1 Oct 2023 (E6/E9 replaced by E8/E11, sulphated ash 1.0/2.0, mandatory 1 May 2023, 2016 oils marketable until 1 May 2024); TR TS 030/2012 (1Д/2Д, marking incl. batch number and storage conditions, the single mark on each package unit and in the passport, passport language, open-cup flash point ≥135 °C). The example calculation is labelled as conditional."
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

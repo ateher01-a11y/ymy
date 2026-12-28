@@ -1,0 +1,36 @@
+{
+  "title": "Kupferkathoden und Kupferdraht: Güten, LME-Preis und Ladungsprüfung",
+  "description": "Kupferkathoden und Kupferdraht (Walzdraht) im Großhandel kaufen: Grade A und Cu-ETP, Preis nach LME plus Prämie, Verpackung, Zolltarif und Schutz vor Fälschungen.",
+  "keywords": ["Kupferkathoden", "Kupferkathoden kaufen", "Kupfer Walzdraht 8 mm", "Kupferdraht Großhandel", "Cu-ETP Walzdraht", "LME Kupferpreis Prämie"],
+  "body": "Kupferkathoden und Kupferdraht in Form von Walzdraht sind die beiden Grundprodukte des Handels mit raffiniertem Kupfer: Kathoden kommen aus der Elektrolyse und werden umgeschmolzen, Walzdraht wird daraus gegossen und gewalzt und beliefert Kabel- und Drahtwerke. Beide werden auf Basis der LME-Notierung plus Prämie gehandelt. Einkäufer müssen deshalb nicht nur die Güte kennen, sondern auch die Preisformel, die Verpackung und die Prüfung der Ware. Hier die Unterschiede, die nötigen Dokumente und die typischen Verlustquellen.\n\n## Kupferkathoden: Güten und Normen\n\nEine Kathode ist eine Platte aus raffiniertem Kupfer von etwa 1 m² und meist 50–150 kg, hergestellt durch Elektrolyse. Internationaler Maßstab ist **Grade A** nach DIN EN 1978 (Cu-CATH-1) und ASTM B115 mit rund 99,99 % Kupfer; Grade-A-Kathoden registrierter Marken sind an LME-Lagerhäuser lieferbar. In Russland und der GUS gelten GOST 859-2014 und GOST 546-2001: **M00k** (mindestens 99,99 % Cu), dazu M0k und M1k mit höheren Verunreinigungen.\n\nKathoden werden in Bündeln von 2–3 t mit Stahlband umreift und ohne Paletten verschifft. Ein LME-Lot umfasst 25 t, etwa die Ladung eines 20-Fuß-Containers.\n\n## Kupfer-Walzdraht: Cu-ETP und Cu-OF\n\nWalzdraht ist ein Runddraht, meist mit 8 mm Durchmesser (auch 12,5–20 mm), in Coils von 3–5 t. International gelten DIN EN 1977 und ASTM B49, in Russland GOST R 53803-2010. Zwei Verfahren dominieren:\n\n- **Gießwalzen (Cu-ETP, CW004A)** — sauerstoffhaltiges Elektrolytkupfer mit kontrolliertem Sauerstoff; der Großteil des Marktes, für Energiekabel und Wickeldraht;\n- **Upcast (Cu-OF, CW008A)** — sauerstofffreies Kupfer für Feindraht, Lackdraht und anspruchsvolle Elektronik.\n\nWichtige Kennwerte: elektrische Leitfähigkeit von mindestens 100–101 % IACS, spezifischer Widerstand, Bruchdehnung und Oberfläche (ohne Zunder und Lunker).\n\n[[fig:1]]\n\n## Wie der Kupferpreis entsteht\n\nVerträge sind fast immer formelbasiert: **LME-Notierung + Prämie**. Bei Kathoden spiegelt die Prämie Region und Marke (Europa, Asien, Lieferung Rotterdam oder Shanghai), beim Walzdraht kommt eine Verarbeitungsprämie hinzu. Klar vereinbaren sollten Sie die Notierungsperiode: Durchschnitt des Verlademonats, des Folgemonats oder ein fester Tag. Mehr zu den Notierungen lesen Sie im Beitrag [LME-Metallpreise erklärt](/blog/metal-pricing-lme).\n\nBezahlt wird meist in zwei Schritten: vorläufige Rechnung über 90–95 % des Werts bei Verladung und Schlussrechnung nach Verwiegung, Analyse und Ende der Notierungsperiode.\n\n[[fig:2]]\n\n## Zolltarifnummern und Dokumente\n\n| Ware | HS-Code | Hauptnorm |\n|---|---|---|\n| Kathoden und Kathodenteile | 7403 11 | DIN EN 1978, ASTM B115 |\n| Walzdraht (Querschnitt über 6 mm) | 7408 11 | DIN EN 1977, ASTM B49 |\n\nFür jede Partie verlangen Sie: Qualitätszertifikat mit chemischer Analyse (beim Walzdraht ein Abnahmeprüfzeugnis 3.1 nach EN 10204), Gewichts- und Packliste, Ursprungszeugnis sowie Konnossement oder Bahnfrachtbrief. Bei LME-Marken zusätzlich den Nachweis der Markenregistrierung. Code und Zölle klären Sie mit Ihrem Zollagenten.\n\n> Kupfer gehört zu den am häufigsten gefälschten Metallen. Lackierte Platten, Bündel mit Blei im Inneren und Zertifikate ohne unabhängige Inspektion sind typische Maschen. Liegt der Preis deutlich unter der LME und verlangt der Verkäufer volle Vorkasse, Finger weg.\n\n## So prüfen Sie eine Ladung\n\nBei großen Partien beauftragen Sie einen unabhängigen Surveyor: Er verwiegt Bündel oder Coils, prüft Markierungen und Chargennummern, zieht Proben und verplombt den Container. Prüfen Sie auch den Verkäufer — Firmengeschichte, Gerichtsverfahren, reales Lager — mit der [Geschäftspartnerprüfung](/check). Kupferschrott und Sekundärkupfer folgen anderen Regeln und Preisen und dürfen nie als Kathode ausgegeben werden.\n\n[[fig:3]]\n\n## Kupfer auf dem Portal kaufen\n\nIm [Katalog für Kupfer](/catalog?q=Kupferkathoden+Walzdraht) vergleichen Sie Angebote nach Güte, Lieferbasis und Preis frei Haus. Für regelmäßige Mengen starten Sie eine [Ausschreibung](/rfq): Lieferanten bieten nach der Formel LME plus Prämie, und die Zahlung per Treuhand-Deal geht erst nach Inspektion und Abnahme an den Verkäufer.",
+  "faq": [
+    {"q": "Was ist der Unterschied zwischen Kupferkathode und Walzdraht?", "a": "Die Kathode ist eine Platte aus Elektrolytkupfer, die umgeschmolzen wird. Walzdraht ist ein meist 8 mm starker Draht, aus Kathoden gegossen und gewalzt, und wird zu Draht und Kabel gezogen."},
+    {"q": "Was bedeutet Kupfer Grade A?", "a": "Es ist Kathodenkupfer höchster Qualität nach EN 1978 (Cu-CATH-1) und ASTM B115 mit rund 99,99 % Kupfer. Das russische Gegenstück ist die Güte M00k nach GOST 546-2001."},
+    {"q": "Wie wird der Preis für Kupfer-Walzdraht berechnet?", "a": "Meist als LME-Notierung der vereinbarten Periode plus regionale Kathodenprämie und Verarbeitungsprämie. Lieferbasis und Zahlungsbedingungen verändern die Prämie."},
+    {"q": "Welche Mindestmenge ist im Kupferhandel üblich?", "a": "Oft ein Container oder ein LME-Lot von etwa 25 t. Walzdraht gibt es auch ab ein bis zwei Coils, dann aber mit höherer Prämie."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Kupferkathode und Walzdraht im Vergleich", "columns": ["", "Kathode", "Walzdraht"], "rows": [
+      {"label": "Form", "values": ["Platte ca. 1 m²", "8-mm-Draht im Coil"]},
+      {"label": "Normen", "values": ["EN 1978, ASTM B115", "EN 1977, ASTM B49"]},
+      {"label": "Güten", "values": ["Grade A, M00k", "Cu-ETP, Cu-OF"]},
+      {"label": "Verpackung", "values": ["Bündel 2–3 t", "Coils 3–5 t"]},
+      {"label": "HS-Code", "values": ["7403 11", "7408 11"]},
+      {"label": "Preis", "values": ["LME + Prämie", "LME + Prämie + Verarbeitung"]}
+    ]},
+    {"type": "steps", "title": "Ablauf eines Kupfergeschäfts", "steps": [
+      {"title": "Vertrag", "text": "Güte, Marke, Formel LME + Prämie, Notierungsperiode"},
+      {"title": "Zahlungssicherung", "text": "Akkreditiv oder Treuhand-Deal"},
+      {"title": "Verladung und Inspektion", "text": "Verwiegung, Proben, Plomben des Surveyors"},
+      {"title": "Vorläufige Rechnung", "text": "90–95 % des Werts gegen Dokumente"},
+      {"title": "Schlussrechnung", "text": "Nach Analyse und Ende der Notierung"}
+    ]},
+    {"type": "facts", "title": "Kupfer in Zahlen", "items": [
+      {"value": "≥ 99,99 %", "label": "Kupfer in Grade-A-Kathode"},
+      {"value": "8 mm", "label": "Üblicher Walzdraht-Durchmesser"},
+      {"value": "≥ 100% IACS", "label": "Leitfähigkeit"},
+      {"value": "25 t", "label": "LME-Lot"},
+      {"value": "8,96 g/cm³", "label": "Dichte von Kupfer"}
+    ]}
+  ]
+}

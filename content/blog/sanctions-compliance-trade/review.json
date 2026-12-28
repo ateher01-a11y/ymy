@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T18:00:00Z",
+  "advego": {
+    "water": 64.6,
+    "classicNausea": 3.87
+  },
+  "langs": {
+    "ru": {
+      "verdict": "pass",
+      "notes": "Lint clean; OFAC FAQ 401 (50% rule, examples 1-3, due diligence) and Decree 81 p.1 (ruble loans, securities/real estate, controlled persons, Government Commission permits) confirmed. Optional: the sentence 'Это касается расчётов, аванса нерезиденту и отсрочки платежа' has no source, so cite one or soften it."
+    },
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "pass",
+      "notes": "Lint clean; 'sanctions screening' in metaTitle. Confirmed: OFAC FAQ 401 (50% in aggregate, indirect ownership, examples 1-3 as in the figure, due diligence urged); Decree 81 p.1 (ruble credits/loans, securities and real estate, controlled persons wherever registered, Government Commission permits). /check description matches platform-facts.md. No evasion advice; legal conclusions referred to a lawyer."
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}

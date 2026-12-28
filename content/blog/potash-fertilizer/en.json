@@ -1,0 +1,115 @@
+{
+  "title": "Potassium Chloride Grades Under GOST 4568-95 and Their Uses",
+  "metaTitle": "Potassium chloride fertilizer (MOP): GOST grades and specs",
+  "description": "How Russian muriate of potash is graded under GOST 4568-95, what K₂O each class holds, which sieves to test on and how the product is packed, shipped and stored.",
+  "keywords": [
+    "potassium chloride fertilizer",
+    "muriate of potash",
+    "mop fertilizer",
+    "potassium chloride GOST 4568-95",
+    "granular potash specification"
+  ],
+  "body": "Potassium chloride fertilizer, better known in trade as muriate of potash or MOP, comes in Russia under GOST 4568-95 in two grades. The granular grade goes to agriculture, while the fine grade serves industry: synthetic leather, synthetic rubber, and baker's and fodder yeast. Each grade splits into first and second class, and the class sets the potassium content: at least 60% K₂O in first class and at least 58% in second. Mosaic's agronomy library gives a similar range for MOP on world markets, 60 to 63% K₂O with 45 to 47% chloride.\n\n## Potassium chloride grades under GOST 4568-95\n\nThe standard has been in force since 1 July 1997, and the limits for both grades sit in its Table 1. The granular product consists of pressed granules of irregular shape, greyish white or reddish brown, and coarse crystals count as granular too. The fine product is made of small crystals or grains of the same shades. Colour tells you nothing about the class. Mosaic notes that the red tint comes from traces of iron oxide and that red and white MOP do not differ agronomically, so the grade and class are checked in the lot's quality certificate.\n\nClasses differ only in potassium. The grade sets the rest. Physical limits are stricter for the granular grade, which may hold no more than 0.5% water against 1.0% for the fine grade. Both grades must be 100% free-flowing if treated with an anti-caking agent; the buyer may order untreated product, and then flowability is not specified.\n\n[[fig:1]]\n\n## Granule size and strength of granular MOP\n\nFor the granular grade Table 1 requires no fraction above 6 mm, at least 95% of the 1–4 mm fraction, no more than 5% below 1 mm, and dynamic strength of at least 80% unbroken granules. These figures apply to sieves with square openings. If the buyer tests the lot on round-hole sieves, other limits apply: up to 2% above 6 mm, at least 65% in the 1–4 mm fraction and up to 5% below 1 mm. The fine grade has no such limits.\n\n> A typical mistake is to test granule size on round-hole sieves against the square-hole limits. The lot then seems to fail on the 1–4 mm fraction although it meets the standard, which is why we would write the sieve type into the supply contract.\n\n## Uses of potassium chloride fertilizer and industrial grades\n\nA note to Table 1 says that potassium chloride for agriculture ships as granular or coarse-crystal product, and the fine grade only by agreement with the buyer. Reference Annex B calls it a high-analysis fertilizer with 58–60% K₂O and advises applying it as a basal dressing in autumn or early spring. The same annex rates it as especially effective on light soils (sands, sandy loams, light loams) and on peaty soils.\n\nMosaic adds what happens when potassium chloride meets water: it dissolves rapidly in soil water, and an especially pure grade can be dissolved for fluid fertilizers or fed through irrigation systems. Because the dissolving salt raises the salt concentration near the seed, banded MOP is placed to the side of the seed row. Industry takes the greyish white fine grade, and therapeutic low-sodium salt needs the same product without anti-caking agents, a requirement to state separately in the order. Complex fertilizers that carry potassium together with nitrogen and phosphate are covered in our guide to [choosing an NPK formula](/blog/npk-fertilizers).\n\n## Packing, bulk transport and storage\n\nIn bulk, potassium chloride travels by rail in special self-discharging wagons, by single wagon or by block train if agreed, by river in holds with closed hatches and no transshipment on the way, and by truck under a cover. For dyes, rubber and yeast the product is packed in bags of no more than 50 kg net with a tolerance of ±1 kg, and for retail in packs of up to 3 kg. Bagged cargo moves in covered transport, while big bags may go on open rolling stock.\n\nStorage is in closed warehouses. Big bags may stand on a hard-surfaced open yard under a roof. The safety section rates the product as non-combustible and free of fire and explosion risk, hazard class 3 on the Russian scale, with a limit of 5 mg/m³ for dust in workplace air. Sea export routes for potash are described in the article on [fertilizer export logistics](/blog/fertilizer-export-logistics).\n\n[[fig:2]]\n\n## Quality certificate and shelf life\n\nThe producer guarantees conformity for 6 months from production. Retail packs get 24 months, provided transport and storage rules are kept. The quality certificate is checked for grade and class, actual K₂O, water, granule size and strength, production date and lot number. For product in big bags, 10 bags are sampled, and when the lot has fewer than 20 bags, at least two.\n\n## Potash suppliers on YMY\n\nThe [potassium chloride catalog](/catalog?q=potassium+chloride) shows supplier offers with delivery to your city, and the [delivered price calculator](/tools) puts them on one basis. For a seasonal volume, a [tender](/rfq) that names grade, class and packing is the quicker route. Payment goes by bank transfer under the contract with the supplier, and a letter of credit or deferred payment is agreed with that supplier.",
+  "faq": [
+    {
+      "q": "What is the common name for potassium chloride?",
+      "a": "In the fertilizer trade it is called muriate of potash, or MOP. Muriate is an old name for a chloride salt."
+    },
+    {
+      "q": "How do first and second class potassium chloride differ?",
+      "a": "Only in potassium: at least 60% K₂O in first class and at least 58% in second under GOST 4568-95. Water, granule size and strength are the same within one grade."
+    },
+    {
+      "q": "What happens when potassium chloride is mixed with water?",
+      "a": "It dissolves rapidly, which is why a very pure grade is used for fluid fertilizers and fertigation. The dissolved salt raises the salt level near the seed, so banded MOP goes beside the seed row."
+    },
+    {
+      "q": "How long can potassium chloride be stored?",
+      "a": "GOST 4568-95 guarantees 6 months from production, or 24 months for retail packs, if transport and storage rules are kept."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOST 4568-95 Potassium chloride. Specifications",
+      "url": "https://meganorm.ru/Data2/1/4294823/4294823808.htm"
+    },
+    {
+      "title": "GOST 4568-95: document record",
+      "url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/22/gost_4568-95_mezhgosudarstvennyy_standart_kaliy_khloristyy.html"
+    },
+    {
+      "title": "Mosaic Crop Nutrition: potassium chloride",
+      "url": "https://www.cropnutrition.com/resource-library/potassium-chloride/"
+    }
+  ],
+  "figures": [
+    {
+      "type": "compare",
+      "title": "Potassium chloride grades under GOST 4568-95",
+      "columns": [
+        "Property",
+        "Granular",
+        "Fine"
+      ],
+      "rows": [
+        {
+          "label": "K₂O, 1st / 2nd class",
+          "values": [
+            "60 / 58%",
+            "60 / 58%"
+          ]
+        },
+        {
+          "label": "Water, max",
+          "values": [
+            "0.5%",
+            "1.0%"
+          ]
+        },
+        {
+          "label": "1–4 mm fraction",
+          "values": [
+            "At least 95%",
+            "Not specified"
+          ]
+        },
+        {
+          "label": "Dynamic strength",
+          "values": [
+            "At least 80%",
+            "Not specified"
+          ]
+        },
+        {
+          "label": "Use",
+          "values": [
+            "Agriculture",
+            "Industry"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Moving potassium chloride in bulk",
+      "steps": [
+        {
+          "title": "Rail",
+          "text": "Self-discharging wagons, single or block train"
+        },
+        {
+          "title": "River",
+          "text": "Holds with closed hatches, no transshipment"
+        },
+        {
+          "title": "Truck",
+          "text": "Covered body or tarpaulin"
+        },
+        {
+          "title": "Warehouse",
+          "text": "Closed, no rain or groundwater"
+        }
+      ]
+    }
+  ]
+}

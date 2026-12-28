@@ -1,0 +1,36 @@
+{
+  "title": "Termik kömür ve koklaşabilir kömür: türler, özellikler, satın alma",
+  "description": "Termik kömür ve koklaşabilir kömür farkı: sınıflar, sözleşmeye yazılacak değerler (NAR, kül, kükürt, CSR) ve teklifleri doğru karşılaştırma yolları.",
+  "keywords": ["termik kömür ve koklaşabilir kömür", "toptan kömür", "ithal kömür kalori", "koklaşabilir kömür özellikleri", "kömür NAR GAR farkı", "metalurjik kömür CSR"],
+  "body": "Termik kömür ve koklaşabilir kömür çoğu zaman aynı havzalardan çıkar, aynı vagonlarda ve dökme yük gemilerinde taşınır; ancak alıcısı, spesifikasyonu ve fiyatı farklı iki ayrı emtiadır. Termik (buhar) kömür termik santrallerde, kazan dairelerinde ve çimento fırınlarında ısı için yakılır; koklaşabilir ya da metalurjik kömür ise kok fırınlarında yüksek fırın koku elde etmek için koklaştırılır. Bu rehber ikisini sınıf ve analizle nasıl ayıracağınızı, sözleşmeye hangi değerlerin yazılması gerektiğini ve alıcının en çok nerede para kaybettiğini anlatır.\n\n## Termik kömür ve koklaşabilir kömür: temel fark\n\nBelirleyici özellik koklaşma yeteneğidir. Havasız ortamda ısıtılan koklaşabilir kömür plastik hale gelir ve sağlam, gözenekli kok oluşturur. Termik kömür koklaşmaz ya da çok zayıf koklaşır; onda önemli olan ısıl değerdir. Bu yüzden aynı ton farklı değerlendirilir: termik kömür alıcısı kilokaloriye, koklaşabilir kömür alıcısı koklaşma yeteneğine, kok dayanımına ve düşük kül ile kükürde para öder.\n\n[[fig:1]]\n\n## Kömür sınıfları: GOST 25543-2013 ve uluslararası sınıflar\n\nRusya ve BDT tedarikçileri kömürü GOST 25543-2013 standardına göre; uçucu madde, koklaşma (plastik tabaka kalınlığı y) ve vitrinit yansımasına bakarak sınıflandırır. Basitçe:\n\n- **termik sınıflar** — B (linyit), D (uzun alevli), DG, SS (zayıf koklaşan), T (yağsız), A (antrasit);\n- **koklaşabilir sınıflar** — G (gaz), GJ, J (yağlı), KJ, K (kok), KO, KS, OS.\n\nSınır kesin değildir: G ve T kömürleri bazen santrallere gider, zayıf koklaşan kömürler ise yüksek fırına toz kömür enjeksiyonunda (PCI) kullanılır. Koklaşabilir kömür genellikle yıkanmış konsantre olarak, termik kömür ise tüvenan (DR, 0–300 mm) ya da elenmiş, örneğin DO fındık (25–50 mm) olarak satılır. Uluslararası sözleşmelerde hard coking coal (HCC), semi-soft (SSCC), PCI ve thermal coal sınıfları kullanılır; rank ASTM D388'e göre belirlenir.\n\n## Sözleşmeye yazılması gereken değerler\n\nTermik kömürde spesifikasyon genellikle şunları içerir:\n\n1. **Teslim alındığı haliyle alt ısıl değer** (NAR) — taşkömüründe tipik olarak 5.000–6.300 kcal/kg, linyitte yaklaşık 2.500–4.000.\n2. **Kül** (kuru bazda) — ihraç kömüründe çoğu zaman %13–15'e kadar.\n3. **Toplam nem** — taşkömüründe %8–15, linyitte %25–40.\n4. **Kükürt** — genellikle %0,5–1'e kadar.\n5. **Uçucu madde** ve tane boyutu.\n\nKoklaşabilir konsantrede teknolojik değerler öne çıkar: kül genellikle %7–10, kükürt %0,6–1'e kadar, şişme indeksi (CSN/FSI, ISO 501), Gieseler akışkanlığı ve reaksiyon sonrası kok dayanımı CSR (ISO 18894) — premium kalitelerde 60–65'in üzerinde.\n\n[[fig:2]]\n\n> Kalori bazını kontrol edin. NAR (alt, teslim alındığı haliyle) ile GAR (üst) arasında yaklaşık 250–500 kcal/kg fark vardır, ADB (havada kurutulmuş) daha da yüksektir. \"6.000 kalori\" yazan iki teklif farklı kömürleri anlatıyor olabilir.\n\n## Kömür fiyatı nasıl oluşur\n\nTermik kömür endekslere bağlanır: API2 (CIF ARA), API4 (FOB Richards Bay) ve NEWC (FOB Newcastle); hepsi 6.000 kcal/kg NAR bazındadır. Gerçek ısıl değer düşükse fiyat orantılı olarak düşürülür, fazla kül veya kükürt için kesinti uygulanır. Koklaşabilir kömürün kendi referansları vardır (örneğin Premium Low Vol HCC FOB Avustralya) ve PCI ya da termik kömürle arasındaki fark büyük olabilir. Rusya'dan alımlarda demiryolu, liman elleçlemesi ve navlun eklenir: teslim fiyatını [hesaplayıcı](/tools) ile karşılaştırın ve [Incoterms](/incoterms) teslim şeklini netleştirin.\n\n## Numune alma, gözetim ve lojistik\n\nKömür homojen olmayan bir yüktür; kalite anlaşmazlıklarını doğru numune çözer: ISO 13909 veya ISO 18283 (Rusya'da GOST 10742-71), bağımsız laboratuvar analizi ve deniz yüklerinde draft survey yapan bir gözetim şirketi. Risklere dikkat: kömür stok sahasında ve ambarda kendiliğinden ısınıp tutuşabilir (IMSBC Kodu, Grup B), kışın açık vagonlarda donar ve her aktarmada toz oranı artar. Deniz taşıması için [dökme yük taşımacılığı](/blog/bulk-cargo-shipping) rehberine, sonraki ürün için [metalurjik kok](/blog/coke-metallurgical) yazısına bakın.\n\n## Portalda kömür nasıl alınır\n\n[Kömür kataloğunda](/catalog?q=termik+kömür) tedarikçileri bulun, teklifleri aynı kalori bazında ve teslim fiyatıyla karşılaştırın, satıcıyı [firma kontrolü](/check) ile doğrulayın. Düzenli hacimler için spesifikasyonunuzla (sınıf, boyut, NAR, kül, kükürt, nem) bir [ihale](/rfq) açın: tedarikçiler teklif verir, emanet (escrow) işlem ise ödemeyi ancak teslim alma ve laboratuvar analizinden sonra satıcıya aktarır.\n\n[[fig:3]]",
+  "faq": [
+    {"q": "Koklaşabilir kömür termik kömür gibi yakılabilir mi?", "a": "Teknik olarak evet, ama genellikle mantıklı değildir: koklaşabilir konsantre aynı kalorideki termik kömürden belirgin şekilde pahalıdır. Ayrıca koklaşan kömürler ızgaralarda cüruf yapabilir."},
+    {"q": "NAR ile GAR arasındaki fark nedir?", "a": "NAR teslim alındığı haliyle alt ısıl değer, GAR ise üst ısıl değerdir. Fark tipik olarak 250–500 kcal/kg'dır; teklifleri aynı bazda karşılaştırın."},
+    {"q": "PCI kömürü nedir?", "a": "Kokun bir kısmının yerine yüksek fırına toz halinde püskürtülen kömürdür. Fiyat olarak termik ve koklaşabilir kömür arasında yer alır."},
+    {"q": "Kömürün GTİP kodu nedir?", "a": "Taşkömürü ve antrasit HS 2701 pozisyonunda yer alır, birçok tarifede koklaşabilir kömür için ayrı alt pozisyon bulunur; linyit 2702'dedir. Kesin kodu gümrük müşavirinizle teyit edin."}
+  ],
+  "figures": [
+    {"type": "compare", "title": "Termik ve koklaşabilir kömür", "columns": ["Özellik", "Termik", "Koklaşabilir"], "rows": [
+      {"label": "Kullanım", "values": ["Santral, kazan, çimento", "Kok üretimi"]},
+      {"label": "Sınıflar (GOST 25543)", "values": ["B, D, DG, SS, T, A", "G, GJ, J, KJ, K, OS"]},
+      {"label": "Ana özellik", "values": ["Isıl değer", "Koklaşma, CSR"]},
+      {"label": "Teslim şekli", "values": ["Tüvenan veya elenmiş", "Yıkanmış konsantre"]},
+      {"label": "Kül", "values": ["Çoğu zaman %13–15'e kadar", "Genellikle %7–10"]},
+      {"label": "Fiyat referansı", "values": ["API2, API4, NEWC", "HCC, PCI endeksleri"]}
+    ]},
+    {"type": "facts", "title": "Tipik kömür değerleri", "items": [
+      {"value": "5000–6300", "label": "Taşkömürü, kcal/kg NAR"},
+      {"value": "2500–4000", "label": "Linyit, kcal/kg NAR"},
+      {"value": "%7–10", "label": "Konsantrede kül"},
+      {"value": "≤%0,6–1", "label": "Kükürt, olağan sınır"},
+      {"value": ">60–65", "label": "Premium HCC'de CSR"}
+    ]},
+    {"type": "steps", "title": "Bir kömür partisi nasıl alınır", "steps": [
+      {"title": "Spesifikasyon", "text": "Sınıf, boyut, NAR, kül, kükürt, nem"},
+      {"title": "Baz", "text": "NAR veya GAR; FCA, FOB veya CIF"},
+      {"title": "Tedarikçi", "text": "Firma ve maden kontrolü"},
+      {"title": "Numune", "text": "ISO 13909, bağımsız laboratuvar"},
+      {"title": "Hesaplaşma", "text": "Fiyat gerçek kaliteye göre düzeltilir"}
+    ]}
+  ]
+}

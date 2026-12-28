@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-23T11:19:09.460471+00:00",
+  "advego": {
+    "water": 63.0,
+    "classicNausea": 3.16
+  },
+  "langs": {
+    "ar": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "de": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "en": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "es": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "fr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "it": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "pt": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "ru": {
+      "verdict": "pass",
+      "notes": "All numbers confirmed in ГОСТ 18499-73 PDF (изд. 1984): table, примечания 1–2 (пиролиз, 1,4% S), партия, удвоенная выборка, проба 2 дм³, ГОСТ 1510, 1 год, 250 °C, 1,4–7,5%, 100 мг/м³, тушение кроме воды, песок. Status: the PDF shows validity extended only to 01.07.89, consistent with «отменён». UN 1223 class 3 not re-opened (CAMEO), standard knowledge. Minor wording: pyrolysis is a use of the same grades, not a separate grade. Water 63.0."
+    },
+    "tr": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    },
+    "zh": {
+      "verdict": "fail",
+      "notes": "old draft, not rewritten yet"
+    }
+  }
+}
