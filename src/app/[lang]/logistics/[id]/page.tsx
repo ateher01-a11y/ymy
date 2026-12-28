@@ -1,3 +1,4 @@
+import { ExampleBadge } from "@/components/site/example";
 import type { Metadata } from "next";
 import { pageMeta, sentences } from "@/lib/seo";
 import { urlKey } from "@/lib/slug";
@@ -188,7 +189,7 @@ async function Offer({ params, searchParams }: { params: PageProps<"/[lang]/logi
         <aside className="space-y-4">
           <div className="rounded-lg border border-slate-200 bg-white p-5 text-sm">
             <div className="text-xs uppercase text-slate-500">{t.carrier}</div>
-            <div className="mt-1 font-semibold">{o.carrier.name} {o.carrier.verified && <VerifiedBadge label={dict.catalog.verified} />}</div>
+            <div className="mt-1 font-semibold">{o.carrier.name} <ExampleBadge of={o.carrier} dict={dict} /> {o.carrier.verified && <VerifiedBadge label={dict.catalog.verified} />}</div>
             <div className="text-slate-600">{dict.auth.types[o.carrier.type]} · {countryName(o.carrier.country, lang)}</div>
             <Link href={`/${lang}/companies/${urlKey(o.carrier)}`} className="mt-2 inline-block text-blue-700">{dict.account.publicPage} →</Link>
             {!isCarrier && <div className="mt-3"><ContactButton lang={lang} dict={dict} to={o.carrier.id} subject={`${o.origin} → ${o.destination}`} contextType="OFFER" contextId={o.id} label={dict.bx.chat.writeCarrier} signedIn={!!user} compact /></div>}

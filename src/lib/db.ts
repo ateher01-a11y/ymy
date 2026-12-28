@@ -7,11 +7,12 @@ const base = globalForPrisma.prisma ?? new PrismaClient();
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = base;
 
 /**
- * Demo data switch (Admin → Overview → "Demo data", setting "demoMode"): "hide" keeps the demo
+ * Demo data switch (Admin → Overview → "Demo data", setting "demoMode"): "show" (the default) lets visitors see
+ * the demo companies and what they publish, marked "Example" (components/site/example); "hide" keeps the demo
  * companies (Company.demo) and everything they publish out of every read, so visitors see only real
  * suppliers, while the rows stay in the database and come back with "show". Read once per 30 s.
  */
-export const DEMO_MODE_DEFAULT = "hide";
+export const DEMO_MODE_DEFAULT = "show";
 const TTL = 30_000;
 
 export async function demoHidden(): Promise<boolean> {

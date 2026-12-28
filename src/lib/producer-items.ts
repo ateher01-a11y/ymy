@@ -89,7 +89,9 @@ async function list(f: ItemFilter, where: Prisma.Sql[], usd: Prisma.Sql, score?:
   const take = f.take ?? ITEMS_PER_PAGE;
   // Names in the visitor's language first, then English; one item of each company in turn.
   const byName = Prisma.sql`(CASE WHEN i.lang = ${f.lang} THEN 0 WHEN i.lang = 'en' THEN 1 ELSE 2 END), i.rank, i.key`;
-  const close = score ? Prisma.sql`${score} DESC, ${byName}` : byName;
+  // Goods with a published price go before "price on request".
+  const priced = Prisma.sql`(i.price IS NULL), ${byName}`;
+  const close = score ? Prisma.sql`${score} DESC, ${priced}` : priced;
   const order = f.sort === "cheap" ? Prisma.sql`${usd} ASC NULLS LAST, ${byName}` : f.sort === "expensive" ? Prisma.sql`${usd} DESC NULLS LAST, ${byName}`
     : kinds ? Prisma.sql`${kinds} DESC, row_number() OVER (PARTITION BY i."categoryId" ORDER BY ${close}), ${close}` : close;
   const from = Prisma.sql`FROM "ProducerItem" i JOIN "Producer" p ON p.id = i."producerId" WHERE ${Prisma.join(where, " AND ")}`;

@@ -123,7 +123,7 @@
     "findDelivery": "Trouver un transport pour la marchandise"
   },
   "footer": {
-    "demo": "Aperçu avec des données de démonstration. Toutes les entreprises sont fictives.",
+    "demo": "Les fiches marquées « Exemple » sont inventées et montrent le fonctionnement du portail. Les produits des fabricants proviennent des sites d’entreprises réelles.",
     "api": "API pour développeurs",
     "earlyNote": "Les fournisseurs nous rejoignent en ce moment. Soyez parmi les premiers : la publication est gratuite."
   },
@@ -2312,5 +2312,9 @@
     "similar": "Pas encore de correspondance exacte pour « {q} ». Voici des produits similaires.",
     "any": "Rien de semblable à « {q} ». Voici d'autres produits du catalogue.",
     "ask": "Publier une demande pour « {q} »"
+  },
+  "example": {
+    "badge": "Exemple",
+    "note": "L’entreprise, les produits et les prix sont inventés : la fiche montre le fonctionnement du portail. Les offres réelles ne portent pas cette mention."
   }
 }

@@ -1,3 +1,4 @@
+import { ExampleBadge, ExampleNote } from "@/components/site/example";
 import { urlKey } from "@/lib/slug";
 import { isCuid } from "@/lib/slug";
 import Link from "next/link";
@@ -108,9 +109,10 @@ async function Company({ params, searchParams }: { params: PageProps<"/[lang]/co
 
   return (
     <div className="space-y-10">
-      <JsonLd data={companyLd(c, lang, { products: c.products.length, reviewCount: c.reviewsGot.length + productReviews._count, categories: cats.map((k) => k.name) })} />
+      {!c.demo && <JsonLd data={companyLd(c, lang, { products: c.products.length, reviewCount: c.reviewsGot.length + productReviews._count, categories: cats.map((k) => k.name) })} />}
       <Breadcrumbs items={[{ name: s.home, url: `/${lang}` }, { name: dict.site.suppliersTitle, url: `/${lang}/suppliers` }, { name: c.name, url: `/${lang}/companies/${urlKey(c)}` }]} />
 
+      <ExampleNote of={c} dict={dict} />
       <header className="flex flex-wrap items-start gap-4 border border-line p-4 sm:gap-6 sm:p-6">
         <div className="flex h-20 w-32 shrink-0 items-center sm:h-28 sm:w-40 justify-center border border-line bg-white p-3 text-center text-lg font-bold text-navy">
           {c.logoUrl ? <img src={c.logoUrl} alt={c.name} className="max-h-full max-w-full object-contain" /> : c.name}

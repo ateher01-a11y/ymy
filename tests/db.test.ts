@@ -6,6 +6,7 @@ import { releaseStock } from "@/lib/deal-stock";
 import { applyPaymentEvent } from "@/lib/payments/events";
 import { resetSearchWords } from "@/lib/search";
 import { findItems, itemsToDrafts } from "@/lib/producer-items";
+import { refreshDemoDates } from "@/lib/demo-dates";
 import { grantStaff } from "@/lib/staff";
 import { forgive, tooMany } from "@/lib/throttle";
 import { loadProducerItems } from "../prisma/producer-items";
@@ -161,4 +162,20 @@ test("search: a request always gets goods, and says when they are only close", a
   assert.deepEqual(await mine("barrenblock", { origin: "FR" }), ["wider", true], "not from that country");
   assert.equal((await find("ъъъщщщыыы")).match, "any");
   assert.ok((await find("ъъъщщщыыы")).total > 0);
+});
+
+test("examples: expired lots and trips of demo companies move forward, real ones and those with real bids stay", async () => {
+  const past = new Date(Date.now() - 3 * 86_400_000);
+  const [demo, demoCarrier, real, seller] = await Promise.all([company("BUYER", { demo: true }), company("CARRIER", { demo: true }), company("BUYER"), company()]);
+  const [mine, theirs, touched] = await Promise.all([rfq(demo.id, { closesAt: past }), rfq(real.id, { closesAt: past }), rfq(demo.id, { closesAt: past })]);
+  await db.bid.create({ data: { rfqId: touched.id, supplierId: seller.id, unitPrice: 1, currency: "USD", incoterm: "DAP", leadTimeDays: 1, paymentTerms: "x", originCountry: "DE" } as never });
+  const trip = await db.logisticsOffer.create({ data: { carrierId: demoCarrier.id, mode: "SEA", origin: "Mersin", originCountry: "TR", destination: "Hamburg", destCountry: "DE", departsAt: past, auctionEndsAt: new Date(past.getTime() - 86_400_000), transitDays: 5, capacity: 10, capacityUnit: "TEU", price: 100, currency: "USD" } });
+  await refreshDemoDates(db);
+  const closes = async (id: string) => (await db.rfq.findUniqueOrThrow({ where: { id } })).closesAt.getTime();
+  assert.equal(await closes(mine.id), past.getTime() + 14 * 86_400_000);
+  assert.equal(await closes(theirs.id), past.getTime());
+  assert.equal(await closes(touched.id), past.getTime());
+  const t = await db.logisticsOffer.findUniqueOrThrow({ where: { id: trip.id } });
+  assert.ok(t.auctionEndsAt!.getTime() > Date.now() + 86_400_000);
+  assert.equal(t.departsAt!.getTime() - t.auctionEndsAt!.getTime(), 86_400_000);
 });

@@ -1,3 +1,4 @@
+import { ExampleBadge } from "@/components/site/example";
 import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import { toggleLotFavorite } from "@/app/actions/lots";
@@ -72,7 +73,7 @@ export function LotTable({
                 </td>
                 <td className="px-3 py-3 text-end">{positions}</td>
                 <td className="px-3 py-3">
-                  <Link href={`/${lang}/companies/${urlKey(r.buyer)}`} className="hover:underline">{r.buyer.name}</Link>
+                  <Link href={`/${lang}/companies/${urlKey(r.buyer)}`} className="hover:underline">{r.buyer.name}</Link> <ExampleBadge of={r.buyer} dict={dict} />
                   <div className="text-xs text-muted">{flag(r.destCountry)} {r.destination}, {countryName(r.destCountry, lang)}</div>
                 </td>
                 <td className="whitespace-nowrap px-3 py-3 text-end">{r.targetPrice != null ? <>{formatMoney(r.targetPrice, r.currency, lang)}<span className="text-xs text-muted"> / {r.unit}</span></> : "—"}</td>

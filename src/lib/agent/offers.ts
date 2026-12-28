@@ -84,6 +84,8 @@ function shape(p: Row, lang: Locale, extra: { lot: ReturnType<typeof lotFor>; de
     slug: p.slug,
     name: t(p.name, lang),
     url: `${extra.base}/${lang}/products/${p.slug}`,
+    /** An invented offer of a demo company: shows how the portal works, can't be bought. */
+    example: p.company.demo,
     category: p.category.slug,
     hsCode: p.hsCode,
     origin: p.originCountry,

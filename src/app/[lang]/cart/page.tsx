@@ -1,3 +1,4 @@
+import { ExampleBadge } from "@/components/site/example";
 import { supplyFor } from "@/lib/lot";
 import { urlKey } from "@/lib/slug";
 import { privateMeta } from "@/lib/seo";
@@ -84,6 +85,7 @@ async function Cart({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <header className="flex flex-wrap items-center gap-3 bg-tile-light px-5 py-3">
             <span className="text-sm text-muted">{dict.site.card.supplier}:</span>
             <Link href={`/${lang}/companies/${urlKey(g.company)}`} className="font-bold text-navy hover:underline">{g.company.name}</Link>
+            <ExampleBadge of={g.company} dict={dict} />
             <span className="text-sm text-muted">{flag(g.company.country)} {countryName(g.company.country, lang)}</span>
             {g.company.verified && <VerifiedBadge label={dict.catalog.verified} />}
           </header>

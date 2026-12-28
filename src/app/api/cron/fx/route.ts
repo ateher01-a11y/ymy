@@ -1,4 +1,5 @@
-import { db } from "@/lib/db";
+import { db, dbAll } from "@/lib/db";
+import { refreshDemoDates } from "@/lib/demo-dates";
 import { refreshFx } from "@/lib/fx-refresh";
 import { refreshCrypto } from "@/lib/crypto-rates";
 
@@ -11,5 +12,7 @@ export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) return Response.json({ error: "unauthorized" }, { status: 401 });
   const [r, crypto] = await Promise.all([refreshFx(db), refreshCrypto(db)]);
-  return Response.json({ ...r, crypto }, { status: r.ok || crypto.ok ? 200 : 502 });
+  // The same daily job keeps the example auctions, trips and promotions open.
+  const examples = await refreshDemoDates(dbAll).catch((e) => ({ error: String(e) }));
+  return Response.json({ ...r, crypto, examples }, { status: r.ok || crypto.ok ? 200 : 502 });
 }

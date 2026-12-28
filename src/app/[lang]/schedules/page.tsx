@@ -1,3 +1,4 @@
+import { ExampleBadge } from "@/components/site/example";
 import { connection } from "next/server";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -82,7 +83,7 @@ async function Schedules({ lang, dict, q, live = false }: { lang: Locale; dict: 
                     <td className="p-2 font-medium">{date(o.departsAt!)}{o.hot && <span className="ms-1 bg-ymyred px-1 text-[10px] text-white">HOT</span>}</td>
                     <td className="p-2"><Link href={`/${lang}/logistics/${o.id}`} className="text-brand hover:underline">{o.origin} → {o.destination}</Link>{o.via.length > 0 && <span className="block text-xs text-muted">{t.via} {o.via.join(", ")}</span>}</td>
                     <td className="p-2">{modes[o.mode] ?? o.mode}</td>
-                    <td className="p-2">{o.carrier.name}{o.carrier.verified && <span className="ms-1 text-emerald-700" title="verified">✓</span>}</td>
+                    <td className="p-2">{o.carrier.name}{o.carrier.verified && <span className="ms-1 text-emerald-700" title="verified">✓</span>} <ExampleBadge of={o.carrier} dict={dict} /></td>
                     <td className="p-2 text-end">{o.transitDays} {t.days}</td>
                     <td className="p-2">{date(arr)}</td>
                     <td className="p-2 text-end">{formatNumber(o.capacity, lang)} {o.capacityUnit}</td>

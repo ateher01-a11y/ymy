@@ -123,7 +123,7 @@
     "findDelivery": "Lieferung für Fracht finden"
   },
   "footer": {
-    "demo": "Vorschau mit Demodaten. Alle gezeigten Unternehmen sind fiktiv.",
+    "demo": "Karten mit dem Hinweis „Beispiel“ sind erfunden und zeigen, wie das Portal funktioniert. Die Waren der Hersteller stammen von den Websites echter Unternehmen.",
     "api": "API für Entwickler",
     "earlyNote": "Lieferanten kommen gerade hinzu. Seien Sie unter den Ersten: Die Platzierung ist kostenlos."
   },
@@ -2312,5 +2312,9 @@
     "similar": "Noch kein genauer Treffer für „{q}“. Angezeigt werden ähnliche Waren.",
     "any": "Nichts Ähnliches zu „{q}“ gefunden. Angezeigt werden andere Waren des Katalogs.",
     "ask": "Anfrage für „{q}“ einstellen"
+  },
+  "example": {
+    "badge": "Beispiel",
+    "note": "Unternehmen, Waren und Preise sind erfunden: Die Karte zeigt, wie das Portal funktioniert. Echte Angebote tragen diesen Hinweis nicht."
   }
 }

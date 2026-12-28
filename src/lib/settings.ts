@@ -19,7 +19,7 @@ export const DEFAULTS = {
   aiSelftest: "", // JSON result of the last run of the assistant's examples
   feedRedirects: "", // JSON { "old address": "new address" }: approved repairs of tariff readers
   producersIndex: "", // "index": unclaimed producer pages (/producers/...) open to search engines; empty = noindex
-  demoMode: "", // "hide" | "show": invented demo companies for visitors (src/lib/db.ts); empty = DEMO_MODE env or "hide" // last budget alert sent to Telegram ("day:2026-12-19" / "month:2026-12"), so it goes once
+  demoMode: "", // "hide" | "show": invented demo companies for visitors (src/lib/db.ts); empty = DEMO_MODE env or "show" // last budget alert sent to Telegram ("day:2026-12-19" / "month:2026-12"), so it goes once
 } as const;
 export type SettingKey = keyof typeof DEFAULTS;
 

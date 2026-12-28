@@ -1,3 +1,4 @@
+import { ExampleBadge, ExampleNote } from "@/components/site/example";
 import { urlKey } from "@/lib/slug";
 import { isCuid } from "@/lib/slug";
 import Link from "next/link";
@@ -107,11 +108,12 @@ async function RfqDetail({ params, searchParams }: { params: PageProps<"/[lang]/
 
   return (
     <div className="space-y-10">
-      {r.status === "OPEN" && <JsonLd data={demandLd(r, lang, r.buyer.name)} />}
+      {r.status === "OPEN" && !r.buyer.demo && <JsonLd data={demandLd(r, lang, r.buyer.name)} />}
       <JsonLd data={breadcrumbLd([{ name: dict.supplier.home, url: `/${lang}` }, { name: l.title, url: `/${lang}/rfq` }, { name: r.title, url: back }])} />
       <nav className="text-sm text-muted">
         <Link href={`/${lang}`} className="hover:underline">{dict.supplier.home}</Link> / <Link href={`/${lang}/rfq`} className="hover:underline">{l.title}</Link> / {r.title}
       </nav>
+      <ExampleNote of={r.buyer} dict={dict} />
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
         <div>
           <h1 className="text-[28px] leading-tight text-black sm:text-[32px]">

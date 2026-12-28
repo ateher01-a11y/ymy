@@ -114,7 +114,7 @@ export type LotRow = Awaited<ReturnType<typeof getLots>>[number];
 /** What the lot table shows of a lot (the full rows of getLots fit it). */
 export type LotTableRow = Omit<LotRow, "r"> & {
   r: Pick<LotRow["r"], "id" | "slug" | "hot" | "title" | "format" | "oneOff" | "destCountry" | "destination" | "targetPrice" | "currency" | "unit" | "createdAt">
-    & { category: { name: Prisma.JsonValue } | null; buyer: { id: string; slug: string | null; name: string }; _count: { bids: number } };
+    & { category: { name: Prisma.JsonValue } | null; buyer: { id: string; slug: string | null; name: string; demo: boolean }; _count: { bids: number } };
 };
 
 /**
@@ -136,7 +136,7 @@ export async function defaultLots(lang: Locale) {
     r: {
       id: r.id, slug: r.slug, hot: r.hot, title: r.title, format: r.format, oneOff: r.oneOff, destCountry: r.destCountry, destination: r.destination,
       targetPrice: r.targetPrice, currency: r.currency, unit: r.unit, createdAt: r.createdAt,
-      category: r.category && { name: oneLang(r.category.name, lang) }, buyer: { id: r.buyer.id, slug: r.buyer.slug, name: r.buyer.name }, _count: { bids: r._count.bids },
+      category: r.category && { name: oneLang(r.category.name, lang) }, buyer: { id: r.buyer.id, slug: r.buyer.slug, name: r.buyer.name, demo: r.buyer.demo }, _count: { bids: r._count.bids },
     },
   }));
   return { lots: plain(rows), countries: countries.map((c) => c.destCountry) };
