@@ -24,7 +24,7 @@ export const GET = handle(async (request: Request) => {
     db.product.count({ where }),
   ]);
   return Response.json({
-    data: items.map((p) => ({ ...productOut(p), seller: { id: p.company.id, name: p.company.name, country: p.company.country, verified: p.company.verified } })),
+    data: items.map((p) => ({ ...productOut(p), seller: { id: p.company.id, name: p.company.name, country: p.company.country, verified: p.company.verified, example: p.company.demo } })),
     total,
     limit,
     offset,

@@ -166,7 +166,7 @@ async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; d
 
   // Goods read from producers' own sites: beside the offers, for the filters that make sense without a seller's terms.
   const itemsPage = Math.max(1, Math.min(5000, Math.floor(num(sp.mp) ?? 1)));
-  const termsFit = !(want || world || bench || incoterm || supplier || promo || hits || fresh || maxDays != null);
+  const termsFit = !(world || bench || incoterm || supplier || promo || hits || fresh || maxDays != null);
   // A search that found no offers still shows goods, even with filters only offers can meet.
   const itemsFit = page === 1 && (termsFit || (!!q && total === 0));
   const read = !itemsFit || (hs && !q) ? { total: 0, items: [], match: "exact" as const }
@@ -319,7 +319,7 @@ async function CatalogView({ lang, dict, sp, category, live }: { lang: Locale; d
       )}
       {goodsOf.items.length > 0 && <ItemsSection lang={lang} dict={dict} tree={tree} items={goodsOf.items} total={goodsOf.total} page={itemsPage} perPage={ITEMS_PER_PAGE} pageHref={itemsHref} converted={live} />}
       {/* Structured data once per page: in the visitor's view, which also knows the page number and filters. */}
-      {live && <CatalogLd lang={lang} dict={dict} category={active} page={page} products={!filtered && sort === "new" ? products.slice((page - 1) * PER_PAGE, page * PER_PAGE) : null} />}
+      {live && <CatalogLd lang={lang} dict={dict} category={active} page={page} products={!filtered && sort === "new" ? products.filter((p) => !p.company.demo).slice((page - 1) * PER_PAGE, page * PER_PAGE) : null} />}
     </>
   );
 }

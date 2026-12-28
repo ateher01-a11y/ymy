@@ -1,3 +1,4 @@
+import { ExampleBadge } from "@/components/site/example";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { cachedCoverage, getCoverage } from "@/lib/queries";
 import { countryName } from "@/lib/money";
@@ -10,6 +11,8 @@ export async function Coverage({ lang, dict, cached = false }: { lang: Locale; d
   if (!cov.companies) return null; // nothing to show yet (demo data hidden, no real suppliers)
   return (
     <div className="mt-6 border border-line bg-tile-light p-6">
+      {/* The figures count the example companies too while they are shown. */}
+      <ExampleBadge of={cov} dict={dict} className="mb-3" />
       <dl className="mb-5 flex flex-wrap gap-10">
         {([[cov.countries.length, st.countries], [cov.routes, st.routes], [cov.companies, st.companies]] as const).map(([n, label]) => (
           <div key={label}>

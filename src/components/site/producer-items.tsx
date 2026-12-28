@@ -5,6 +5,7 @@ import { TileGrid } from "@/components/site/product-tile";
 import { unitLabel } from "@/components/site/landed";
 import type { GoodsTree } from "@/lib/goods";
 import { t, type Dictionary, type Locale } from "@/lib/i18n";
+import { attrLabel } from "@/lib/attr-labels";
 import { countryName, formatMoney, formatNumber } from "@/lib/money";
 import type { ItemMatch, ItemTile } from "@/lib/producer-items";
 
@@ -41,6 +42,11 @@ export function ItemCard({ i, tree, lang, dict, converted = false }: { i: ItemTi
       <div className="mt-1 truncate text-xs text-muted">{flag(i.country)} <Link href={`/${lang}/producers/${i.producerSlug}`} className="hover:text-brand" title={countryName(i.country, lang)}>{i.producer}</Link></div>
       <Link href={href} tabIndex={-1} aria-hidden className="my-3 flex h-[120px]"><NoPhoto icon={cat?.icon} label={x.noPhoto} className="w-full" /></Link>
       {cat && <div className="mb-2 truncate text-xs"><Link href={`/${lang}/catalog/${cat.slug}`} className="text-brand hover:underline">{t(cat.name, lang)}</Link></div>}
+      {i.attributes.length > 0 && (
+        <dl className="mb-2 space-y-0.5 text-xs" data-testid="item-attrs">
+          {i.attributes.map((a) => <div key={a.key} className="line-clamp-2" dir="auto"><dt className="inline text-muted">{attrLabel(a.key, lang)}: </dt><dd className="inline text-slate-800">{a.value}</dd></div>)}
+        </dl>
+      )}
       <div className="mt-auto">
         <ApproxPrice price={i.price} currency={i.currency} unit={i.unit} lang={lang} dict={dict} />
         {converted && i.price != null && i.currency && <InDisplay amount={i.price} currency={i.currency} lang={lang} dict={dict} />}

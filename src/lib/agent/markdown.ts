@@ -5,7 +5,7 @@ import { urlKey } from "@/lib/slug";
  * and /md/{lang}/… copies of product, supplier, tender and catalog pages — no menus or scripts, facts first,
  * every number with its unit and currency.
  */
-import { db, demoHidden } from "@/lib/db";
+import { db } from "@/lib/db";
 import { site } from "@/config/site";
 import { locales, t, type Locale } from "@/lib/i18n";
 import { countryName } from "@/lib/money";
@@ -17,15 +17,17 @@ import { type GoodsCategory, categoryChildren, goodsTree, inCategory } from "@/l
 
 const n = (v: unknown, lang: string) => new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(Number(v));
 const money = (v: unknown, cur: string, lang: string) => `${n(v, lang)} ${cur}`;
+/** Marks the pages of the demo companies, whose lists AI readers don't get at all. */
+const EXAMPLE = "> Example: an invented company with invented prices, shows how the portal works. Not a real offer.\n\n";
 const line = (k: string, v: unknown) => (v == null || v === "" ? "" : `- **${k}:** ${v}\n`);
 
 export async function llmsTxt() {
   const base = siteBase();
   const [cats, suppliers, products, companies] = await Promise.all([
-    db.category.findMany({ where: { parentId: null }, orderBy: { sort: "asc" }, include: { _count: { select: { products: { where: { published: true, company: { blocked: false, ...((await demoHidden()) ? { demo: false } : {}) } } } } } } }),
-    db.company.findMany({ where: { blocked: false, products: { some: { published: true } } }, orderBy: [{ verified: "desc" }, { dealsDone: "desc" }], take: 25 }),
-    db.product.count({ where: { published: true } }),
-    db.company.count({ where: { blocked: false } }),
+    db.category.findMany({ where: { parentId: null }, orderBy: { sort: "asc" }, include: { _count: { select: { products: { where: { published: true, company: { blocked: false, demo: false } } } } } } }),
+    db.company.findMany({ where: { blocked: false, demo: false, products: { some: { published: true } } }, orderBy: [{ verified: "desc" }, { dealsDone: "desc" }], take: 25 }),
+    db.product.count({ where: { published: true, company: { demo: false } } }),
+    db.company.count({ where: { blocked: false, demo: false } }),
   ]);
   return `# ${site.brand}
 
@@ -78,7 +80,7 @@ ${suppliers.map((c) => `- [${c.name}](${base}/md/en/companies/${urlKey(c)}): ${c
 export async function llmsFull() {
   const base = siteBase();
   const rows = await db.product.findMany({
-    where: { published: true, company: { blocked: false } },
+    where: { published: true, company: { blocked: false, demo: false } },
     include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } },
     orderBy: [{ category: { sort: "asc" } }, { updatedAt: "desc" }],
     take: 5000,
@@ -102,7 +104,7 @@ export async function productMd(slug: string, lang: Locale, o: { city?: string |
   const x = r.offer;
   const base = siteBase();
   const attrs = Array.isArray(p.attributes) ? (p.attributes as { key: string; value: string }[]) : [];
-  let md = `# ${t(p.name, lang)}\n\n`;
+  let md = `# ${t(p.name, lang)}\n\n${p.company.demo ? EXAMPLE : ""}`;
   md += `${t(p.description, lang) || ""}\n\n`;
   md += line("Supplier", `[${p.company.name}](${base}/md/${lang}/companies/${urlKey(p.company)}) — ${countryName(p.company.country, lang)}${p.company.city ? `, ${p.company.city}` : ""}${p.company.verified ? " (verified)" : ""}${p.company.rating ? `, rating ${Number(p.company.rating)}/5` : ""}`);
   md += line("Category", t(p.category.name, lang));
@@ -135,7 +137,7 @@ export async function companyMd(id: string, lang: Locale) {
   const c = await db.company.findFirst({ where: { OR: [{ id }, { slug: id }], blocked: false }, include: { products: { where: { published: true }, include: { priceTiers: { orderBy: { minQty: "asc" } } }, take: 200, orderBy: { updatedAt: "desc" } }, _count: { select: { products: { where: { published: true } } } } } });
   if (!c) return null;
   const base = siteBase();
-  let md = `# ${c.name}\n\n${t(c.description, lang) || ""}\n\n`;
+  let md = `# ${c.name}\n\n${c.demo ? EXAMPLE : ""}${t(c.description, lang) || ""}\n\n`;
   md += line("Type", c.type.toLowerCase()) + line("Country", countryName(c.country, lang)) + line("City", c.city) + line("Verified by the platform", c.verified ? "yes" : "no");
   md += line("Rating", c.rating ? `${Number(c.rating)}/5 from completed deals` : null) + line("Completed deals", c.dealsDone) + line("Website", c.website) + line("Products", c._count.products);
   md += line("Payment methods", acceptedPayments(c.paymentMethods).join(", ")) + line("Delivery regions", c.deliveryRegions.join(", ")) + line("Minimum order sum", c.minOrder == null ? null : money(c.minOrder, c.termsCurrency ?? "USD", lang));
@@ -151,7 +153,7 @@ export async function companyMd(id: string, lang: Locale) {
 export async function rfqMd(id: string, lang: Locale) {
   const r = await db.rfq.findFirst({ where: { OR: [{ id }, { slug: id }], status: { not: "DRAFT" } }, include: { buyer: true, category: true, items: { orderBy: { sort: "asc" } }, _count: { select: { bids: true } } } });
   if (!r) return null;
-  let md = `# Tender: ${r.title}\n\n${r.description ?? ""}\n\n`;
+  let md = `# Tender: ${r.title}\n\n${r.buyer.demo ? EXAMPLE : ""}${r.description ?? ""}\n\n`;
   md += line("Status", r.status) + line("Quantity", `${n(r.quantity, lang)} ${r.unit}`) + line("Delivery to", `${r.destination}, ${countryName(r.destCountry, lang)}`);
   md += line("Target price", r.targetPrice == null ? null : `${money(r.targetPrice, r.currency, lang)} per ${r.unit}`) + line("Format", r.format) + line("Incoterms", r.incoterms.join(", "));
   md += line("Closes", r.closesAt.toISOString().slice(0, 10)) + line("Offers so far", r._count.bids) + line("Only verified suppliers", r.verifiedOnly ? "yes" : "no") + line("Category", r.category ? t(r.category.name, lang) : null);
@@ -165,7 +167,7 @@ export async function catalogMd(lang: Locale, category?: string | null) {
   const cat = category ? tree.bySlug.get(category) : undefined;
   const link = (c: GoodsCategory) => `[${t(c.name, lang)}](${base}/md/${lang}/catalog/${c.slug})`;
   const rows = await db.product.findMany({
-    where: { published: true, company: { blocked: false }, ...(cat ? { category: inCategory(cat.slug) } : {}) },
+    where: { published: true, company: { blocked: false, demo: false }, ...(cat ? { category: inCategory(cat.slug) } : {}) },
     include: { company: true, priceTiers: { orderBy: { minQty: "asc" } } },
     orderBy: { updatedAt: "desc" },
     take: 300,

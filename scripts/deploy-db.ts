@@ -17,6 +17,7 @@ import { applyDemoWorldPrices } from "../prisma/world-prices";
 import { applyEntitySlugs, applyReadableSlugs } from "../prisma/readable-slugs";
 import { applyProducers } from "../prisma/producers";
 import { applyProducerItems } from "../prisma/producer-items";
+import { refreshDemoDates } from "../src/lib/demo-dates";
 import { applyGoodsTree } from "../prisma/goods-tree";
 import { applyDemoContent, applyDemoExtras, applyDemoLots, applyDemoTerms, dictionaryFaq } from "../prisma/demo-extras";
 
@@ -36,6 +37,7 @@ async function main() {
   if (await applyDemoContent(db, await dictionaryFaq())) console.log("Demo blog posts and Q&A added");
   const catalog = await applyDemoCatalog(db);
   if (catalog) console.log(`Demo catalog added: ${catalog.companies} companies, ${catalog.products} products`);
+  console.log("Dates of the example lots, trips and promotions moved forward:", JSON.stringify(await refreshDemoDates(db)));
   const volumes = await applyDemoVolumes(db);
   if (volumes) console.log(`Unit volumes filled for ${volumes} demo products`);
   const capacity = await applyDemoCapacity(db);

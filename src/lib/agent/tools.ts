@@ -126,7 +126,7 @@ export const TOOLS: Tool[] = [
   {
     name: "search_products",
     title: "Search the catalog",
-    description: "Searches products of all suppliers by words, category and origin. With quantity and deliver_to, each result has the lot price and the full delivered price ('landed') with its cost lines and ready-by date.",
+    description: "Searches products of all suppliers by words, category and origin. With quantity and deliver_to, each result has the lot price and the full delivered price ('landed') with its cost lines and ready-by date. Results with example: true are invented samples, not real offers.",
     input: searchInput,
     access: "public",
     annotations: READ,
@@ -206,7 +206,7 @@ export const TOOLS: Tool[] = [
       const c = await db.company.findFirst({ where: { id: a.id, blocked: false }, include: { _count: { select: { products: { where: { published: true } } } } } });
       if (!c) throw new ToolError("not_found", "No such company");
       return {
-        id: c.id, name: c.name, type: c.type, country: countryName(c.country, l), city: c.city, verified: c.verified, rating: c.rating == null ? null : Number(c.rating), dealsDone: c.dealsDone,
+        id: c.id, name: c.name, example: c.demo, type: c.type, country: countryName(c.country, l), city: c.city, verified: c.verified, rating: c.rating == null ? null : Number(c.rating), dealsDone: c.dealsDone,
         description: t(c.description, l), website: c.website, products: c._count.products,
         terms: { payments: acceptedPayments(c.paymentMethods), deferDays: c.deferDays, minOrder: c.minOrder == null ? null : Number(c.minOrder), currency: c.termsCurrency, deliveryRegions: c.deliveryRegions, returnPolicy: c.returnPolicy },
         url: `${siteBase()}/${l}/companies/${urlKey(c)}`,
@@ -223,11 +223,11 @@ export const TOOLS: Tool[] = [
     run: async (a: { query?: string; category?: string; dest_country?: string; limit?: number; lang?: string }) => {
       const rows = await db.rfq.findMany({
         where: { status: "OPEN", closesAt: { gt: new Date() }, buyer: { blocked: false }, ...(a.category ? { category: inCategory(a.category) } : {}), ...(a.dest_country ? { destCountry: a.dest_country.toUpperCase() } : {}), ...(a.query ? { title: { contains: a.query, mode: "insensitive" as const } } : {}) },
-        include: { category: true, _count: { select: { bids: true } } },
+        include: { category: true, buyer: { select: { demo: true } }, _count: { select: { bids: true } } },
         orderBy: { closesAt: "asc" },
         take: a.limit ?? 20,
       });
-      return rows.map((r) => ({ id: r.id, title: r.title, quantity: Number(r.quantity), unit: r.unit, destination: r.destination, destCountry: r.destCountry, format: r.format, closesAt: r.closesAt, bids: r._count.bids, url: `${siteBase()}/${langOf(a.lang)}/rfq/${urlKey(r)}` }));
+      return rows.map((r) => ({ id: r.id, example: r.buyer.demo, title: r.title, quantity: Number(r.quantity), unit: r.unit, destination: r.destination, destCountry: r.destCountry, format: r.format, closesAt: r.closesAt, bids: r._count.bids, url: `${siteBase()}/${langOf(a.lang)}/rfq/${urlKey(r)}` }));
     },
   },
   {

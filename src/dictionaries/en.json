@@ -123,7 +123,7 @@
     "findDelivery": "Find delivery for cargo"
   },
   "footer": {
-    "demo": "Preview with demo data. All companies shown are fictional.",
+    "demo": "Cards marked “Example” are invented and show how the portal works. Goods of manufacturers come from the sites of real companies.",
     "api": "API for developers",
     "earlyNote": "Suppliers are joining now. Be among the first: listing is free."
   },
@@ -4565,5 +4565,9 @@
     "similar": "No exact match for “{q}” yet. Showing similar goods.",
     "any": "Nothing similar to “{q}” was found. Showing other goods of the catalog.",
     "ask": "Post a request for “{q}”"
+  },
+  "example": {
+    "badge": "Example",
+    "note": "The company, goods and prices are invented: this card shows how the portal works. Real offers carry no such mark."
   }
 }

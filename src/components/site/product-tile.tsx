@@ -1,3 +1,4 @@
+import { ExampleBadge } from "@/components/site/example";
 import { urlKey } from "@/lib/slug";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -53,6 +54,7 @@ export function ProductTile({ p, lang, dict, fav = false, to, lot, query, now }:
         </div>
       </div>
       <Link href={href} aria-label={image ? undefined : t(p.name, lang)} className="relative my-3 flex h-[150px] items-center justify-center bg-white">
+        <ExampleBadge of={p.company} dict={dict} className="absolute bottom-0 start-0 z-[1]" />
         {promo && <span className="absolute start-0 top-0 z-[1] bg-ymyred px-2 py-0.5 text-sm font-bold text-white">−{p.promoPercent}%</span>}
         {image ? (
           <img src={image} alt={t(p.name, lang)} loading="lazy" className="max-h-full max-w-full object-contain" />

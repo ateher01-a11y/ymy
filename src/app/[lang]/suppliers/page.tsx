@@ -1,3 +1,4 @@
+import { ExampleBadge } from "@/components/site/example";
 import { urlKey } from "@/lib/slug";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -48,7 +49,7 @@ async function List({ lang, dict, q, live = false }: { lang: Locale; dict: Dicti
   if (!list.length) return <EmptyNote dict={dict} invite={lang} />;
   return (
     <div className="divide-y divide-line border-y border-line">
-      {!live && <ListLd lang={lang} name={dict.site.suppliersTitle} items={list.map((c) => ({ path: `/companies/${urlKey(c)}`, name: c.name }))} />}
+      {!live && <ListLd lang={lang} name={dict.site.suppliersTitle} items={list.filter((c) => !c.demo).map((c) => ({ path: `/companies/${urlKey(c)}`, name: c.name }))} />}
       {list.map((c) => (
         <Link key={c.id} href={`/${lang}/companies/${urlKey(c)}`} className="flex flex-wrap items-center gap-6 px-2 py-5 hover:bg-tile-light">
           <div className="flex h-16 w-28 shrink-0 items-center justify-center border border-line bg-white p-2 text-center text-sm font-bold text-navy">
@@ -56,7 +57,7 @@ async function List({ lang, dict, q, live = false }: { lang: Locale; dict: Dicti
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 text-lg font-medium text-black">
-              {c.name} {c.verified && <VerifiedBadge label={dict.catalog.verified} />}
+              {c.name} {c.verified && <VerifiedBadge label={dict.catalog.verified} />} <ExampleBadge of={c} dict={dict} />
             </div>
             <div className="text-sm text-muted">
               {flag(c.country)} {countryName(c.country, lang)}{c.city ? `, ${c.city}` : ""} · {dict.auth.types[c.type]}

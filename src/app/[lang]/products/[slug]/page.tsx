@@ -1,3 +1,4 @@
+import { ExampleBadge, ExampleNote } from "@/components/site/example";
 import { slugBase } from "@/lib/slug";
 import { urlKey } from "@/lib/slug";
 import Link from "next/link";
@@ -100,7 +101,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
           {p.priceTiers[0] && <meta property="product:price:currency" content={p.currency} />}
         </>
       )}
-      {p.published && (
+      {p.published && !p.company.demo && (
         <JsonLd data={[productLd({ ...p, images: productImages(p, lang, true) }, lang, dict, reviews), ...(faq.length ? [faqLd(faq)] : [])]} />
       )}
       <Breadcrumbs ld={p.published} items={[
@@ -109,6 +110,7 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
         ...(await goodsTree()).path(p.category.slug).map((c) => ({ name: t(c.name, lang), url: `/${lang}/catalog/${c.slug}` })),
         { name: t(p.name, lang), url: `/${lang}/products/${p.slug}` },
       ]} />
+      <ExampleNote of={p.company} dict={dict} />
       {!p.published && <p className="bg-amber-50 px-3 py-2 text-sm text-amber-800">{d.draft}</p>}
       {sp.request === "ok" && <p className="border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{x.requestSent}</p>}
 

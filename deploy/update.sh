@@ -172,6 +172,17 @@ if ! healthy 3000 60; then
   exit 1
 fi
 pm2 save >/dev/null
+# The health check only proves that the server and the database answer. Pages of each kind are opened too, and what
+# failed is shown with the reason from the log, so a broken section is noticed now and not by visitors.
+BROKEN=""
+for PAGE in /ru /ru/catalog /ru/catalog/metals /ru/hs/2710 /ru/blog; do
+  CODE="$(curl -s -m 60 -o /dev/null -w '%{http_code}' "http://127.0.0.1:3000$PAGE" || true)"
+  [ "$CODE" = 200 ] || BROKEN="$BROKEN $PAGE ($CODE)"
+done
+if [ -n "$BROKEN" ]; then
+  echo "== WARNING: these pages do not open:$BROKEN. The last errors of the site:" >&2
+  pm2 logs ymy --err --nostream --lines 40 >&2 || true
+fi
 # Customs tariffs take minutes to download: in the background, at low priority, one load at a time. The site already works.
 LOG=/var/log/ymy/tariffs.log
 [ -w /var/log/ymy ] || LOG=/tmp/ymy-tariffs.log

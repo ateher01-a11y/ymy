@@ -123,7 +123,7 @@
     "findDelivery": "Encontrar transporte para a carga"
   },
   "footer": {
-    "demo": "Prévia com dados de demonstração. Todas as empresas exibidas são fictícias.",
+    "demo": "As fichas com a marca «Exemplo» são inventadas e mostram como o portal funciona. Os produtos dos fabricantes vêm dos sites de empresas reais.",
     "api": "API para desenvolvedores",
     "earlyNote": "Os fornecedores estão entrando agora. Seja um dos primeiros: anunciar é grátis."
   },
@@ -2312,5 +2312,9 @@
     "similar": "Ainda não há correspondência exata para “{q}”. Mostramos produtos semelhantes.",
     "any": "Nada semelhante a “{q}” foi encontrado. Mostramos outros produtos do catálogo.",
     "ask": "Publicar um pedido de “{q}”"
+  },
+  "example": {
+    "badge": "Exemplo",
+    "note": "A empresa, os produtos e os preços são inventados: a ficha mostra como o portal funciona. As ofertas reais não têm esta marca."
   }
 }

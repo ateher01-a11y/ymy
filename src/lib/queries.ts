@@ -71,7 +71,8 @@ async function findProducts(opts: ProductFilter) {
       ...(opts.newDays ? { createdAt: { gt: new Date(Date.now() - opts.newDays * 86400_000) } } : {}),
     },
     include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } },
-    orderBy: { createdAt: "desc" },
+    // Offers of real companies before the examples.
+    orderBy: [{ company: { demo: "asc" } }, { createdAt: "desc" }],
     take: ids ? undefined : opts.take,
   });
   if (!ids) return products;
@@ -100,7 +101,7 @@ export async function catalogFilterLists() {
   cacheTag(CATALOG_TAG);
   const [origins, suppliers] = await Promise.all([
     db.product.findMany({ where: { published: true, company: { blocked: false } }, select: { originCountry: true }, distinct: ["originCountry"] }),
-    db.company.findMany({ where: { type: { in: ["MANUFACTURER", "SUPPLIER", "PLATFORM"] }, blocked: false }, select: { id: true, name: true }, orderBy: [{ verified: "desc" }, { dealsDone: "desc" }, { name: "asc" }] }),
+    db.company.findMany({ where: { type: { in: ["MANUFACTURER", "SUPPLIER", "PLATFORM"] }, blocked: false }, select: { id: true, name: true }, orderBy: [{ demo: "asc" }, { verified: "desc" }, { dealsDone: "desc" }, { name: "asc" }] }),
   ]);
   return { origins: origins.map((r) => r.originCountry), suppliers };
 }
@@ -119,10 +120,10 @@ type TileRow = Awaited<ReturnType<typeof findHits>>[number];
  * mark, of the category its name and icon. Only for ProductTile.
  */
 function tileRow(p: TileRow, lang: string): TileRow {
-  const { id, slug, name, verified, country, type, logoUrl } = p.company;
+  const { id, slug, name, verified, country, type, logoUrl, demo } = p.company;
   return plain({
     ...p, oldSlugs: [], name: oneLang(p.name, lang), description: null, attributes: null,
-    company: { id, slug, name, verified, country, type, logoUrl } as TileRow["company"],
+    company: { id, slug, name, verified, country, type, logoUrl, demo } as TileRow["company"],
     category: { id: p.category.id, slug: p.category.slug, icon: p.category.icon, name: oneLang(p.category.name, lang) } as TileRow["category"],
   });
 }
@@ -143,22 +144,22 @@ export async function supplierList(lang: string, take = 100) {
   cacheTag(CATALOG_TAG);
   const rows = await findSuppliers({ take });
   return rows.map((c) => ({
-    id: c.id, slug: c.slug, name: c.name, logoUrl: c.logoUrl, verified: c.verified, country: c.country, city: c.city, type: c.type,
+    id: c.id, slug: c.slug, name: c.name, logoUrl: c.logoUrl, demo: c.demo, verified: c.verified, country: c.country, city: c.city, type: c.type,
     description: oneLang(c.description, lang), _count: c._count,
   }));
 }
 
-/** Figures and the first suppliers of the "become a supplier" page (/info/how). */
+/** Figures and the first suppliers of the "become a supplier" page (/info/how): claims about the platform, so without the examples. */
 export async function landingFigures() {
   "use cache";
   cacheLife("hours");
   cacheTag(CATALOG_TAG);
   const [companies, products, countries, lots, suppliers] = await Promise.all([
-    db.company.count({ where: { blocked: false } }),
-    db.product.count({ where: { published: true } }),
-    db.company.findMany({ where: { blocked: false }, distinct: ["country"], select: { country: true } }),
-    db.rfq.count({ where: { status: "OPEN", closesAt: { gt: new Date() } } }),
-    findSuppliers({ take: 12 }),
+    db.company.count({ where: { blocked: false, demo: false } }),
+    db.product.count({ where: { published: true, company: { demo: false } } }),
+    db.company.findMany({ where: { blocked: false, demo: false }, distinct: ["country"], select: { country: true } }),
+    db.rfq.count({ where: { status: "OPEN", closesAt: { gt: new Date() }, buyer: { demo: false } } }),
+    findSuppliers({ take: 12, real: true }),
   ]);
   return {
     companies, products, countries: countries.length, lots,
@@ -170,7 +171,7 @@ export async function landingFigures() {
 export function findDepartures(f: { from?: string; to?: string; mode?: TransportMode; weeks: number }, now = new Date()) {
   return db.logisticsOffer.findMany({
     where: { ...openTrips(now), departsAt: { gte: now, lte: new Date(now.getTime() + f.weeks * 7 * 86400_000) }, ...(f.from ? { originCountry: f.from } : {}), ...(f.to ? { destCountry: f.to } : {}), ...(f.mode ? { mode: f.mode } : {}), carrier: { blocked: false } },
-    include: { carrier: { select: { id: true, name: true, verified: true } } },
+    include: { carrier: { select: { id: true, name: true, verified: true, demo: true } } },
     orderBy: { departsAt: "asc" },
     take: 300,
   });
@@ -206,7 +207,7 @@ export async function logisticsDefault() {
   cacheLife("hours");
   cacheTag(CATALOG_TAG, MARKET_TAG);
   const [offers, countries] = await Promise.all([findLogisticsOffers({}), findRouteCountries()]);
-  return { countries, offers: plain(offers.map(({ carrier, ...o }) => ({ ...o, carrier: { id: carrier.id, slug: carrier.slug, name: carrier.name, verified: carrier.verified } }))) };
+  return { countries, offers: plain(offers.map(({ carrier, ...o }) => ({ ...o, carrier: { id: carrier.id, slug: carrier.slug, name: carrier.name, verified: carrier.verified, demo: carrier.demo } }))) };
 }
 
 export async function getProductBySlug(slug: string) {
@@ -239,7 +240,7 @@ export async function getOpenRfqs(take?: number) {
   return db.rfq.findMany({
     where: { status: "OPEN", closesAt: { gt: new Date() }, buyer: { blocked: false } },
     include: { buyer: true, category: true, _count: { select: { bids: true } } },
-    orderBy: { closesAt: "asc" },
+    orderBy: [{ buyer: { demo: "asc" } }, { closesAt: "asc" }],
     take,
   });
 }
@@ -267,7 +268,7 @@ function findLogisticsOffers(opts: LogisticsFilter) {
       ...(names.length ? { OR: names.flatMap((n) => [{ origin: { contains: n, mode: "insensitive" as const } }, { destination: { contains: n, mode: "insensitive" as const } }]) } : {}),
     },
     include: { carrier: true },
-    orderBy: [{ hot: "desc" }, { departsAt: "asc" }],
+    orderBy: [{ carrier: { demo: "asc" } }, { hot: "desc" }, { departsAt: "asc" }],
     take: opts.take,
   });
 }
@@ -301,15 +302,16 @@ export async function getSuppliers(opts: { q?: string; take?: number } = {}) {
   return findSuppliers(opts);
 }
 
-function findSuppliers(opts: { q?: string; take?: number }) {
+function findSuppliers(opts: { q?: string; take?: number; real?: boolean }) {
   return db.company.findMany({
     where: {
       type: { in: ["MANUFACTURER", "SUPPLIER", "PLATFORM"] },
       blocked: false,
+      ...(opts.real ? { demo: false } : {}),
       ...(opts.q?.trim() ? { name: { contains: opts.q.trim(), mode: "insensitive" as const } } : {}),
     },
     include: { _count: { select: { products: { where: { published: true } } } } },
-    orderBy: [{ verified: "desc" }, { dealsDone: "desc" }, { name: "asc" }],
+    orderBy: [{ demo: "asc" }, { verified: "desc" }, { dealsDone: "desc" }, { name: "asc" }],
     take: opts.take,
   });
 }
@@ -366,7 +368,7 @@ function findHits(take: number) {
   return db.product.findMany({
     where: { published: true, company: { blocked: false } },
     include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } },
-    orderBy: [{ dealItems: { _count: "desc" } }, { rfqs: { _count: "desc" } }, { company: { dealsDone: "desc" } }, { createdAt: "desc" }],
+    orderBy: [{ company: { demo: "asc" } }, { dealItems: { _count: "desc" } }, { rfqs: { _count: "desc" } }, { company: { dealsDone: "desc" } }, { createdAt: "desc" }],
     take,
   });
 }
@@ -385,15 +387,16 @@ export async function cachedCoverage() {
 }
 
 async function findCoverage() {
-  const [origins, routes, companies] = await Promise.all([
+  const [origins, routes, companies, examples] = await Promise.all([
     db.product.findMany({ where: { published: true }, select: { originCountry: true }, distinct: ["originCountry"] }),
     db.logisticsOffer.findMany({ where: openTrips(), select: { originCountry: true, destCountry: true } }),
     // Companies one can deal with now: sellers with goods and carriers with open trips, not every registration.
     db.company.count({ where: { blocked: false, OR: [{ products: { some: { published: true } } }, { logisticsOffers: { some: openTrips() } }] } }),
+    db.company.count({ where: { blocked: false, demo: true }, take: 1 }),
   ]);
   // Countries of the goods only: a port of call on somebody's route is not a country of suppliers.
   const countries = new Set(origins.map((o) => o.originCountry));
-  return { countries: [...countries].sort(), routes: routes.length, companies };
+  return { countries: [...countries].sort(), routes: routes.length, companies, demo: examples > 0 };
 }
 
 /** Products with a running promotion, biggest discount first. */
@@ -411,7 +414,7 @@ function findPromos(take?: number) {
       OR: [{ promoUntil: null }, { promoUntil: { gt: new Date() } }],
     },
     include: { company: true, category: true, priceTiers: { orderBy: { minQty: "asc" } } },
-    orderBy: [{ promoPercent: "desc" }, { createdAt: "desc" }],
+    orderBy: [{ company: { demo: "asc" } }, { promoPercent: "desc" }, { createdAt: "desc" }],
     take,
   });
 }
@@ -453,10 +456,10 @@ export async function getBoughtTogether(productId: string, take = 8) {
 }
 
 /** True when this product has the lowest best-tier price among same-category products in the same unit and currency. */
-export async function isBestPrice(p: { id: string; categoryId: string; unit: string; currency: string }) {
+export async function isBestPrice(p: { id: string; categoryId: string; unit: string; currency: string; company: { demo: boolean } }) {
   await connection();
   const peers = await db.product.findMany({
-    where: { published: true, categoryId: p.categoryId, unit: p.unit, currency: p.currency },
+    where: { published: true, categoryId: p.categoryId, unit: p.unit, currency: p.currency, company: { demo: p.company.demo } },
     select: { id: true, priceTiers: { select: { price: true } } },
   });
   if (peers.length < 2) return false;

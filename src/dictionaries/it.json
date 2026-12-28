@@ -123,7 +123,7 @@
     "findDelivery": "Trova la spedizione per il carico"
   },
   "footer": {
-    "demo": "Anteprima con dati dimostrativi. Tutte le aziende mostrate sono fittizie.",
+    "demo": "Le schede con l’indicazione «Esempio» sono inventate e mostrano come funziona il portale. I prodotti dei produttori provengono dai siti di aziende reali.",
     "api": "API per sviluppatori",
     "earlyNote": "I fornitori si stanno unendo ora. Sia tra i primi: la pubblicazione è gratuita."
   },
@@ -2312,5 +2312,9 @@
     "similar": "Nessuna corrispondenza esatta per «{q}» per ora. Sono mostrati prodotti simili.",
     "any": "Non è stato trovato nulla di simile a «{q}». Sono mostrati altri prodotti del catalogo.",
     "ask": "Pubblica una richiesta per «{q}»"
+  },
+  "example": {
+    "badge": "Esempio",
+    "note": "L’azienda, i prodotti e i prezzi sono inventati: la scheda mostra come funziona il portale. Le offerte reali non hanno questa indicazione."
   }
 }

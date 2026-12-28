@@ -1,3 +1,4 @@
+import { ExampleBadge } from "@/components/site/example";
 import { urlKey } from "@/lib/slug";
 import type { Prisma } from "@prisma/client";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -6,7 +7,7 @@ import { countryName, formatMoney, formatNumber } from "@/lib/money";
 
 type ProductWithRelations = Prisma.ProductGetPayload<{ include: { company: true; category: true; priceTiers: true } }>;
 type RfqWithRelations = Prisma.RfqGetPayload<{ include: { buyer: true; category: true; _count: { select: { bids: true } } } }>;
-type OfferWithCarrier = Prisma.LogisticsOfferGetPayload<object> & { carrier: { name: string } };
+type OfferWithCarrier = Prisma.LogisticsOfferGetPayload<object> & { carrier: { name: string; demo?: boolean } };
 
 const modeIcon: Record<string, string> = { SEA: "🚢", RAIL: "🚆", AIR: "✈️", ROAD: "🚚", MULTIMODAL: "🔀" };
 
@@ -72,7 +73,7 @@ export function RfqCard({ r, lang, dict }: { r: RfqWithRelations; lang: Locale; 
       </div>
       <h3 className="mt-2 font-semibold leading-snug"><a href={`/${lang}/rfq/${urlKey(r)}`} className="hover:text-blue-700 hover:underline">{r.title}</a></h3>
       <div className="mt-1 text-xs text-slate-600">
-        {r.buyer.name} · {countryName(r.buyer.country, lang)}
+        {r.buyer.name} · {countryName(r.buyer.country, lang)} <ExampleBadge of={r.buyer} dict={dict} className="ms-1" />
       </div>
       <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-600">
         <dt>{dict.rfq.quantity}</dt>
@@ -105,7 +106,7 @@ export function OfferCard({ o, lang, dict }: { o: OfferWithCarrier; lang: Locale
         {countryName(o.originCountry, lang)} → {countryName(o.destCountry, lang)}
         {o.via.length > 0 && <> · {dict.logistics.via} {o.via.join(", ")}</>}
       </div>
-      <div className="mt-1 text-xs text-slate-600">{o.carrier.name}</div>
+      <div className="mt-1 text-xs text-slate-600">{o.carrier.name} <ExampleBadge of={o.carrier} dict={dict} className="ms-1" /></div>
       <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-600">
         {o.departsAt && (
           <>
